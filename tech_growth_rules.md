@@ -1,11 +1,12 @@
 # Tech-Takt: Wann kommt das nächste Tech-Video? (TikTok tech.nik4)
 
-Ziel Nr. 1: Geld verdienen → Reichweite, Zuschauerbindung, Abos. Ein neues Tech-Video kommt erst, wenn das letzte
-TikTok-Video von tech.nik4 langsam aufhört zu wachsen. TikTok gibt oft erst nach einer Verzögerung („Sock-Delay“)
-plötzlich einen Schub – deshalb lieber etwas zu spät als zu früh posten.
+Ziel Nr. 1: Geld verdienen → Reichweite, Zuschauerbindung, Abos. **Seit 01.12.2026 (Wunsch des Nutzers): schneller
+posten mit kürzeren Abständen.** Ein neues Tech-Video kommt, sobald das letzte TikTok-Video von tech.nik4 nicht mehr
+deutlich wächst – spätestens nach 6 Stunden. (Bis 01.12.: erst posten, wenn es langsam aufhört zu wachsen, Notbremse
+24 h, ein laufender Schub hatte immer Vorrang – siehe Änderungen unten.)
 Jedes NEUE Tech-Video geht auf alle 3 Kanäle: YouTube techtbe24, TikTok tech.nik4, Instagram technik96.
 
-## Ablauf jede Stunde
+## Ablauf alle 2 Stunden (8:37–22:37 Uhr Berlin)
 1. Windsor get_data: connector tiktok_organic, **accounts ["_000O2MjrBlBL3ioBnyTn44UQykVqxO0TFdj"]** (= „Tech Nik“ =
    tech.nik4), fields [video_id, video_create_datetime, video_caption, video_views_count, video_likes, video_shares,
    video_average_time_watched, video_full_watched_rate, video_new_followers, data_fetched_at], date_preset last_7dT,
@@ -29,31 +30,29 @@ Jedes NEUE Tech-Video geht auf alle 3 Kanäle: YouTube techtbe24, TikTok tech.ni
    Nur mode shareNow lässt den Post als Entwurf liegen (getestet 2026-11-27). Danach mit `get_post` prüfen:
    scheduled → sending → sent (dauert ~2 min), externalLink = TikTok-Link.
 
-## Regeln (aktuell)
-1. **Sock-Delay:** Nicht posten, solange das letzte Video jünger als 4 h ist.
+## Regeln (aktuell, seit 01.12.2026)
+Letztes Video = neuestes nach video_create_datetime (bzw. der letzte Eintrag im Post-Protokoll, solange das gerade
+gepostete Video noch nicht in den Windsor-Daten ist). Alter = Stunden seit Veröffentlichung.
+1. **Mindestalter:** Nicht posten, solange das letzte Video jünger als 2 h ist.
 2. **Nachtruhe:** Nicht posten zwischen 00:00 und 07:59 Uhr Europe/Berlin.
-3. **Stillstand → posten:** Alter ≥ 4 h UND Aufrufe-Zuwachs der letzten 3 h (frische Snapshots)
-   < max(5, 5 % der aktuellen Aufrufe) UND Zuwachs der letzten Stunde nicht größer als der der Stunde davor
-   (kein beginnender Schub).
-4. **Schub hat Vorrang:** Wächst das Video noch, NICHT posten.
-5. **Cache:** Ist data_fetched_at gleich wie in der letzten Zeile desselben Videos, ist es veralteter Cache: Zeile
-   trotzdem loggen, aber als „unbekannt“ werten, nicht als Stillstand. Stehen die Daten mehrere Stunden
-   (Datenalter ≥ 3 h), gilt ab Alter ≥ 8 h Zuwachs 0 als Stillstand – **aber nur, wenn das Video schon beim letzten
-   frischen Snapshot flach war** (Zuwachs in den 3 h vor diesem Snapshot < Schwelle aus Regel 3). Wuchs es da noch
-   (Status WAECHST_ZULETZT), auf den nächsten frischen Snapshot warten – Schub hat Vorrang; Notbremse (Regel 6) gilt.
-6. **Notbremse:** Alter ≥ 24 h → posten (zur nächsten erlaubten Uhrzeit). Ein laufender Schub hält sie auf
-   (Regel 4): frische Daten mit Zuwachs 3 h ≥ Schwelle (WAECHST) **oder** – seit 28.11. – Cache-Daten, bei denen das
-   Video beim letzten Snapshot noch wuchs (WAECHST_ZULETZT), solange dieser Snapshot jünger als 7 h ist (ein
-   Windsor-Zyklus ~6 h + 1 h Toleranz). Kommt bis dahin kein frischer Snapshot, greift die Notbremse.
-7. **Abstand:** Mindestens 4 h zwischen zwei Tech-Posts, auch bei TikTok-only Nachhol-Posts. Zählt der neuere
-   Zeitpunkt aus „neuestes TikTok-Video“ und „letzter Eintrag im Post-Protokoll“. Ist ein gerade gepostetes Video
-   noch nicht in den Windsor-Daten, wird gewartet (sonst droht ein Doppel-Post auf alten Cache-Daten).
+3. **Stillstand → posten:** Alter ≥ 2 h UND Zuwachs seit dem vorigen Snapshot < max(5, 5 % der aktuellen Aufrufe).
+4. **Starkes Wachstum → warten, aber höchstens bis Alter 6 h:** Zuwachs größer als im Intervall davor UND > 10 % der
+   Aufrufe (Status WAECHST_STARK). Verglichen wird der Zuwachs pro Stunde, weil Windsor nur unregelmäßig (alle ~3–6 h)
+   frische Zahlen liefert; bei gleich langen Intervallen ist das dasselbe wie „Zuwachs größer als im Snapshot davor“.
+   Wächst das Video normal (Zuwachs ≥ Schwelle aus Regel 3), wird ebenfalls gewartet (WAECHST).
+5. **Cache:** Gleiches data_fetched_at wie in der letzten Zeile desselben Videos = veralteter Cache (Zeile trotzdem
+   loggen). Steht der Cache, gilt ab Alter ≥ 4 h Zuwachs 0 als Stillstand (→ posten), vorher „unbekannt“ (warten).
+   Ein gerade gepostetes Video, das noch gar nicht in den Windsor-Daten ist, zählt genauso (keine Zahlen = Cache steht).
+6. **Notbremse:** Alter ≥ 6 h → posten (zur nächsten erlaubten Uhrzeit), auch bei starkem Wachstum.
+7. **Abstand:** Mindestens 2 h zwischen zwei Tech-Posts, auch bei TikTok-only Nachhol-Posts. Zählt der neuere
+   Zeitpunkt aus „neuestes TikTok-Video“ und „letzter Eintrag im Post-Protokoll“.
 
 ## So rechnet growth_check.py
 - Zeiten: video_create_datetime und data_fetched_at sind UTC (geprüft am 2026-11-26: Short 06 um 16:59:11 UTC
   committet, TikTok-Erstellzeit 16:59:58).
-- Kurve = (Veröffentlichung, 0 Aufrufe) + alle eindeutigen Snapshots (gleiches data_fetched_at = ein Snapshot),
-  dazwischen linear. Zuwächse werden vom neuesten Snapshot aus zurückgerechnet (3 h, letzte Stunde, Stunde davor).
+- Kurve = (Veröffentlichung, 0 Aufrufe) + alle eindeutigen Snapshots (gleiches data_fetched_at = ein Snapshot).
+  Seit 01.12.: Zuwachs = neuester Snapshot minus vorheriger Snapshot (beim ersten Snapshot: seit Veröffentlichung),
+  „Intervall davor“ = Zuwachs zwischen den beiden Snapshots davor; Vergleich für Regel 4 pro Stunde.
 - Die Parameter stehen oben im Skript. Regeländerung = Skript UND diese Datei anpassen und unten eintragen.
 - Vor einer Regeländerung prüfen, was sie früher entschieden hätte: `python3 tools/tech/growth_replay.py` (jeder Post
   im Protokoll) oder mit Zeitpunkten; alte Version zum Vergleich mit `--script` (z. B. aus `git show`).
@@ -153,8 +152,19 @@ Jedes NEUE Tech-Video geht auf alle 3 Kanäle: YouTube techtbe24, TikTok tech.ni
   einen Stillstand-Post blockiert hätte. Rückblick-Test (alle Posts im Protokoll + jede Stunde 26.11. 23:38 bis
   28.11. 17:39 UTC): keine frühere Entscheidung ändert sich.
 - Hinweis 2026-12-01: Die geplante Aufgabe wurde um 13:03:39 UTC geändert (schneller posten: alle 2 h, Notbremse 6 h,
-  Abstand 2 h). Der Lauf von 13:03 UTC lief noch mit dem alten Auftrag und diesen Regeln; die Entscheidung (posten) wäre
-  unter beiden gleich gewesen. Die neuen Regeln übernimmt der nächste Lauf in diese Datei und growth_check.py.
+  Abstand 2 h). Der Lauf von 13:03 UTC lief noch mit dem alten Auftrag und den alten Regeln; die Entscheidung (posten)
+  wäre unter beiden gleich gewesen.
+- 2026-12-01 (13:20 UTC): **Neue, schnellere Regeln (Wunsch des Nutzers, Auftrag vom 01.12.).** Mindestalter und Abstand
+  4 h → 2 h; Stillstand = Zuwachs seit dem vorigen Snapshot < max(5, 5 %) statt 3-h-Fenster + Stundenvergleich;
+  Cache-Stillstand ab 4 h statt 8 h und ohne die WAECHST_ZULETZT-Ausnahme; Notbremse 24 h → 6 h, ohne Schub-Ausnahme
+  (starkes Wachstum wartet höchstens bis 6 h); Lauf alle 2 h statt stündlich. Ein gerade gepostetes Video, das noch
+  nicht in Windsor ist, wird nach Post-Protokoll-Alter bewertet (vorher: warten bis 24 h). Umgesetzt in growth_check.py,
+  mit 11 Testfällen geprüft (u. a. 0,1/3/4,5/6,5 h ohne Windsor-Daten, starkes Wachstum vor/nach 6 h, Nachtruhe).
+  Rückblick-Test (2-h-Raster 26.–28.11.): Mit den neuen Regeln wäre am 27.11. nach Ball Grows um 07:37 UTC und nach
+  Ball Shrinks schon um 13:37 UTC gepostet worden (statt 08:41 / 17:40), und nach Escape the Rings am 28.11. um
+  07:37 UTC (08:37 Berlin, Notbremse nach Nachtruhe) – also mitten in dessen späten Schub (617 → 3532 Aufrufe zwischen
+  9 h und 24 h). **Offene Frage:** Bremst ein neues Video den laufenden Schub des vorherigen? Beim nächsten Schub
+  beobachten (Aufrufe des älteren Videos in den Snapshots nach dem neuen Post).
 
 ## Post-Protokoll (neueste unten)
 Format: `- JJJJ-MM-TTTHH:MM:SSZ | Video | Kanäle | Grund (Aufrufe/Kurve des vorherigen Videos)`

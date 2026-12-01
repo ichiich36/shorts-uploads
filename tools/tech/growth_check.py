@@ -32,21 +32,18 @@ HEADER = ["fetched_at_utc", "video_id", "created_at_utc", "caption_short", "view
 BERLIN = ZoneInfo("Europe/Berlin")
 
 # --- Parameter (gleich wie in tech_growth_rules.md; Aenderungen dort mit Datum + Grund eintragen) ---
-KEEP_DAYS = 3              # nur Videos der letzten 3 Tage loggen
-MIN_AGE_H = 4.0            # Sock-Delay: vorher nie posten
-MIN_GAP_H = 4.0            # Mindestabstand zwischen zwei Tech-Posts (auch TikTok-only Nachhol-Posts)
+# Seit 2026-12-01 neue, schnellere Regeln (Wunsch des Nutzers: schneller posten, kuerzere Abstaende; Lauf alle 2 h,
+# 8:37-22:37 Berlin). Alte Werte in Klammern.
+KEEP_DAYS = 3              # nur Videos der letzten 3 Tage loggen (das neueste Tech-Video immer)
+MIN_AGE_H = 2.0            # vorher nie posten (4 h)
+MIN_GAP_H = 2.0            # Mindestabstand zwischen zwei Tech-Posts, auch TikTok-only Nachhol-Posts (4 h)
 QUIET_UNTIL = 8            # 00:00-07:59 Uhr Berlin: nicht posten
-WIN_H = 3.0                # Zeitfenster fuer den Zuwachs
-MIN_ABS, MIN_REL = 5, 0.05  # Stillstand: Zuwachs in WIN_H < max(5, 5 % der aktuellen Aufrufe)
-STALE_H = 3.0              # Daten aelter als das = "stehen mehrere Stunden" (Cache)
-STALE_AGE_H = 8.0          # ... dann ab diesem Alter Zuwachs 0 = Stillstand (seit 28.11. nur, wenn das Video beim
-                           #     letzten frischen Snapshot schon flach war, sonst WAECHST_ZULETZT -> warten)
-EMERGENCY_H = 24.0         # Notbremse
-PUSH_HOLD_H = 7.0          # seit 28.11. 08:38 UTC: WAECHST_ZULETZT haelt die Notbremse auch auf, solange der letzte
-                           #     Snapshot juenger ist als das (Windsor-Zyklus ~6 h + 1 h Toleranz); danach greift sie
-MISSING_TOL_H = 0.25      # Post-Protokoll neuer als neuestes Video + Toleranz -> Video fehlt noch in den Daten
-EPS = 1e-6                 # seit 01.12.: Rundungsfehler beim Vergleich "letzte Stunde > Stunde davor" ignorieren (zwischen
-                           #     zwei Snapshots ist die Kurve linear, beide Werte sind gleich; float machte daraus +2 > +2)
+MIN_ABS, MIN_REL = 5, 0.05  # Stillstand: Zuwachs seit dem vorigen Snapshot < max(5, 5 % der aktuellen Aufrufe)
+STRONG_REL = 0.10          # stark: Zuwachs/h hoeher als im Intervall davor UND Zuwachs > 10 % der Aufrufe -> warten
+STALE_AGE_H = 4.0          # Cache steht (kein neuer Snapshot): ab diesem Alter Zuwachs 0 = Stillstand (8 h)
+EMERGENCY_H = 6.0          # Notbremse: ab diesem Alter immer posten, auch bei starkem Wachstum (24 h + Schub-Ausnahme)
+MISSING_TOL_H = 0.25       # Post-Protokoll neuer als neuestes Video + Toleranz -> Video fehlt noch in den Daten
+EPS = 1e-6                 # Rundungsfehler bei Vergleichen ignorieren
 
 # Seit 2026-11-27 liefert Windsor tiktok_organic 3 Konten (Tech Nik, FactPulse = Autos, Tiny Tales = Storys).
 # Abruf deshalb mit accounts [TECH_ACCOUNT_ID]. Liefert der nur Cache, Ersatz-Abruf ohne Filter (eigener Windsor-Cache,
@@ -134,7 +131,7 @@ def append(path, payload, now, dry):
                "new_followers": cell(d.get("video_new_followers"))}
         if last_fetch.get(vid) == fetched:
             print(f"Cache: '{row['caption_short']}' hat dasselbe data_fetched_at ({fetched}) wie die letzte Zeile"
-                  " -> zaehlt als unbekannt, nicht als Stillstand")
+                  " -> Cache: vor Alter 4 h unbekannt, ab 4 h Zuwachs 0 (Regel 5)")
         new.append(row)
     if foreign:
         print(f"Hinweis: {len(foreign)} Video(s) anderer Konten uebersprungen ({'; '.join(foreign)}) - normal beim"
@@ -186,80 +183,74 @@ def decide(rows, now, posts):
     rs = by[vid]
     created = utc(rs[-1]["created_at_utc"])
     name = rs[-1]["caption_short"]
-    age = hours(now - created)
+    missing = bool(posts) and max(posts) > created + timedelta(hours=MISSING_TOL_H)
 
-    snaps = {}                                   # gleiches data_fetched_at = derselbe (Cache-)Snapshot
-    for r in rs:
-        try:
-            snaps[utc(r["fetched_at_utc"])] = float(r["views"])
-        except (KeyError, ValueError):
-            pass
-    pts = [(created, 0.0)] + sorted((t, v) for t, v in snaps.items() if t > created)
-    t_last, v_last = pts[-1]
-    have = len(pts) > 1
-    data_age = hours(now - t_last) if have else float("inf")
-    stale_run = len(rs) >= 2 and rs[-1]["fetched_at_utc"] == rs[-2]["fetched_at_utc"]
-    fresh = have and not stale_run and data_age < STALE_H
-    g3 = max(0.0, v_last - views_at(pts, t_last - timedelta(hours=WIN_H)))
-    g1 = max(0.0, v_last - views_at(pts, t_last - timedelta(hours=1)))
-    g0 = max(0.0, views_at(pts, t_last - timedelta(hours=1)) - views_at(pts, t_last - timedelta(hours=2)))
-    thr = max(MIN_ABS, MIN_REL * v_last)
-
-    if not have:
-        status, why = "UNBEKANNT", "noch kein Snapshot"
-    elif fresh:
-        if g3 >= thr:
-            status, why = "WAECHST", f"+{g3:.0f} Aufrufe in 3 h (Schwelle {thr:.0f})"
-        elif g1 > g0 + EPS:
-            status, why = "SCHUB_BEGINNT", f"letzte Stunde +{g1:.0f} > Stunde davor +{g0:.0f}"
+    if missing:
+        # gerade gepostetes Video ist noch nicht in den Windsor-Daten: Alter ab Post-Protokoll, keine Zahlen = Cache steht
+        t0 = max(posts)
+        age = hours(now - t0)
+        name = f"letzter Post laut Protokoll ({iso(t0)} UTC, noch nicht in den Windsor-Daten)"
+        print(f"Letztes Video: {name}, Alter {age:.1f} h")
+        if age >= STALE_AGE_H:
+            status, why = "STILLSTAND", f"keine Zahlen (Cache steht), Alter >= {STALE_AGE_H:.0f} h -> Zuwachs 0"
         else:
-            status, why = "STILLSTAND", (f"+{g3:.0f} Aufrufe in 3 h (< {thr:.0f}), letzte Stunde +{g1:.0f}"
-                                         f" nicht mehr als davor (+{g0:.0f})")
-    elif data_age >= STALE_H and age >= STALE_AGE_H and g3 >= thr:
-        # seit 2026-11-28: Escape the Rings lag beim letzten frischen Snapshot (3 h) bei 267 und hatte 6 h spaeter 617
-        # -> wer beim letzten frischen Stand noch wuchs, gilt nicht als Stillstand, nur weil Windsor nichts Neues liefert
-        status, why = "WAECHST_ZULETZT", (f"Daten stehen seit {data_age:.1f} h (Cache), beim letzten frischen Snapshot"
-                                          f" aber noch +{g3:.0f} Aufrufe in 3 h (Schwelle {thr:.0f}) -> Schub hat"
-                                          " Vorrang, auf frische Daten warten")
-    elif data_age >= STALE_H and age >= STALE_AGE_H:
-        status, why = "STILLSTAND", (f"Daten stehen seit {data_age:.1f} h (Cache), Alter >= {STALE_AGE_H:.0f} h, beim"
-                                     f" letzten frischen Snapshot schon flach (+{g3:.0f} in 3 h < {thr:.0f})"
-                                     " -> Zuwachs 0")
+            status, why = "UNBEKANNT", "noch keine Zahlen in Windsor"
     else:
-        status, why = "UNBEKANNT", ("veralteter Cache (data_fetched_at wie in der letzten Zeile)" if stale_run
-                                    else f"Daten {data_age:.1f} h alt")
-
-    print(f"Letztes Video: '{name}' ({vid}), veroeffentlicht {iso(created)} UTC, Alter {age:.1f} h")
-    if have:
-        print(f"Aufrufe {v_last:.0f} (Snapshot {iso(t_last)} UTC, Datenalter {data_age:.1f} h,"
-              f" {'frisch' if fresh else 'Cache/alt'}, {len(pts) - 1} Snapshot(s))")
-        print(f"Zuwachs 3 h: +{g3:.0f} (Schwelle {thr:.0f}) | letzte Stunde: +{g1:.0f} | Stunde davor: +{g0:.0f}")
+        t0 = created
+        age = hours(now - created)
+        snaps = {}                               # gleiches data_fetched_at = derselbe (Cache-)Snapshot
+        for r in rs:
+            try:
+                snaps[utc(r["fetched_at_utc"])] = float(r["views"])
+            except (KeyError, ValueError):
+                pass
+        pts = [(created, 0.0)] + sorted((t, v) for t, v in snaps.items() if t > created)
+        stale_run = len(rs) >= 2 and rs[-1]["fetched_at_utc"] == rs[-2]["fetched_at_utc"]
+        print(f"Letztes Video: '{name}' ({vid}), veroeffentlicht {iso(created)} UTC, Alter {age:.1f} h")
+        if len(pts) < 2:
+            status, why = (("STILLSTAND", f"noch kein Snapshot (Cache steht), Alter >= {STALE_AGE_H:.0f} h -> Zuwachs 0")
+                           if age >= STALE_AGE_H else ("UNBEKANNT", "noch kein Snapshot"))
+        else:
+            (t_prev, v_prev), (t_last, v_last) = pts[-2], pts[-1]
+            g = v_last - v_prev
+            h = max(hours(t_last - t_prev), 1e-9)
+            g_prev = (v_prev - pts[-3][1]) if len(pts) >= 3 else 0.0
+            h_prev = max(hours(t_prev - pts[-3][0]), 1e-9) if len(pts) >= 3 else 1.0
+            thr = max(MIN_ABS, MIN_REL * v_last)
+            print(f"Aufrufe {v_last:.0f} (Snapshot {iso(t_last)} UTC, Datenalter {hours(now - t_last):.1f} h,"
+                  f" {'Cache wie im letzten Lauf' if stale_run else 'neuer Snapshot'}, {len(pts) - 1} Snapshot(s))")
+            print(f"Zuwachs seit dem Snapshot davor: +{g:.0f} in {h:.1f} h ({g / h:.1f}/h, Schwelle {thr:.0f})"
+                  f" | Intervall davor: +{g_prev:.0f}" + (f" in {h_prev:.1f} h ({g_prev / h_prev:.1f}/h)"
+                                                          if len(pts) >= 3 else " (Veroeffentlichung)"))
+            if stale_run:
+                if age >= STALE_AGE_H:
+                    status, why = "STILLSTAND", (f"Cache steht (data_fetched_at {iso(t_last)} UTC wie im letzten Lauf),"
+                                                 f" Alter >= {STALE_AGE_H:.0f} h -> Zuwachs 0")
+                else:
+                    status, why = "UNBEKANNT", f"Cache steht (wie im letzten Lauf), Alter < {STALE_AGE_H:.0f} h"
+            elif g < thr:
+                status, why = "STILLSTAND", f"+{g:.0f} Aufrufe seit dem Snapshot davor (< Schwelle {thr:.0f})"
+            elif g / h > g_prev / h_prev + EPS and g > STRONG_REL * v_last:
+                status, why = "WAECHST_STARK", (f"+{g:.0f} ({g / h:.1f}/h) > Intervall davor ({g_prev / h_prev:.1f}/h)"
+                                                f" und > {STRONG_REL:.0%} der Aufrufe -> warten, hoechstens bis"
+                                                f" Alter {EMERGENCY_H:.0f} h")
+            else:
+                status, why = "WAECHST", f"+{g:.0f} Aufrufe seit dem Snapshot davor (Schwelle {thr:.0f})"
     print(f"Status: {status} - {why}")
     print(f"Berlin: {berlin:%Y-%m-%d %H:%M}" + (" (Nachtruhe)" if quiet else ""))
 
     last_post = max([created] + posts)
     gap = hours(now - last_post)
-    missing = bool(posts) and max(posts) > created + timedelta(hours=MISSING_TOL_H)
-    if missing and gap < EMERGENCY_H:
-        return "WARTEN", (f"letzter Post laut Protokoll ({iso(max(posts))} UTC) ist noch nicht in den Windsor-Daten"
-                          f" ({gap:.1f} h her)")
     if age < MIN_AGE_H or gap < MIN_GAP_H:
-        return "WARTEN", f"Sock-Delay/Abstand: letzter Tech-Post erst {min(age, gap):.1f} h her (< 4 h); {status}"
-    want = None
-    # Schub haelt die Notbremse auf: frisch gemessen (WAECHST) oder beim letzten Snapshot noch gewachsen und der ist
-    # hoechstens einen Windsor-Zyklus alt (WAECHST_ZULETZT) - sonst wuerde nur der Cache-Takt mitten im Schub posten
-    push_holds = (fresh and status == "WAECHST") or (status == "WAECHST_ZULETZT" and data_age < PUSH_HOLD_H)
-    if age >= EMERGENCY_H and not push_holds:
+        return "WARTEN", (f"zu frueh: letztes Video {age:.1f} h alt, letzter Tech-Post {gap:.1f} h her (Minimum"
+                          f" {MIN_AGE_H:.0f} h); {status}")
+    if age >= EMERGENCY_H:
         want = f"Notbremse: '{name}' ist {age:.1f} h alt ({status}: {why})"
     elif status == "STILLSTAND":
         want = f"Stillstand bei '{name}' nach {age:.1f} h: {why}"
-    if want is None:
-        if age >= EMERGENCY_H:
-            if status == "WAECHST_ZULETZT":
-                return "WARTEN", (f"Schub hat Vorrang vor der Notbremse: {why} (Notbremse greift, falls bis"
-                                  f" {iso(t_last + timedelta(hours=PUSH_HOLD_H))} UTC kein frischer Snapshot kommt)")
-            return "WARTEN", f"Schub hat Vorrang vor der Notbremse: {why}"
-        return "WARTEN", f"{status}: {why}"
+    else:
+        return "WARTEN", (f"{status}: {why} (Notbremse bei Alter {EMERGENCY_H:.0f} h ="
+                          f" {iso(t0 + timedelta(hours=EMERGENCY_H))} UTC)")
     if quiet:
         return "WARTEN", f"{want} - aber Nachtruhe ({berlin:%H:%M} Berlin), Post ab 08:00"
     return "POSTEN", want
