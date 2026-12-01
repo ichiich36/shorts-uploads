@@ -1,13 +1,13 @@
 [
- {"niche":"tech","when":"laufend","what":"Neues Video, sobald das letzte auf TikTok nicht mehr wächst (Wächter prüft alle 2 h um :37, 8–22 Uhr)","channels":"TikTok · YouTube · Instagram"},
- {"niche":"tech","when":"Di 01.12. 14:07","what":"What if: 1 Reiskorn auf dem Schachbrett (gepostet)","channels":"TikTok · YouTube · Instagram"},
- {"niche":"tech","when":"als Nächstes","what":"Neue Simulation (Wechsel Simulation ↔ What if)","channels":"TikTok · YouTube · Instagram"},
- {"niche":"autos","when":"Mo/Mi/Sa 18:30","what":"Neuer Teil „How Cars Work“","channels":"TikTok · YouTube (Instagram 18:33)"},
- {"niche":"autos","when":"Fr 27.11. 18:30","what":"Teil 3 – Automatik","channels":"TikTok · YouTube"},
- {"niche":"autos","when":"Fr 27.11. 18:33","what":"Teil 2 – Getriebe (Aufholen)","channels":"Instagram"},
- {"niche":"autos","when":"Sa 28.11. 18:30","what":"Teil 4 – Differential","channels":"TikTok · YouTube"},
- {"niche":"autos","when":"So 29.11. 12:30","what":"Teil 4 (Aufholen, danach synchron)","channels":"Instagram"},
- {"niche":"storys","when":"Di/Do/Fr 20:31","what":"Neue wahre Story mit Mia & Leo","channels":"TikTok · YouTube · Instagram"},
- {"niche":"storys","when":"Fr 27.11. 20:31","what":"The man who SOLD the Eiffel Tower","channels":"TikTok · YouTube · Instagram"},
- {"niche":"alle","when":"So 19:12","what":"Wöchentlicher Geld-Check (Monetarisierung)","channels":"Push-Meldung"}
+ {"niche": "tech", "when": "laufend", "what": "Neues Video, sobald das letzte auf TikTok nicht mehr wächst (Wächter prüft alle 2 h um :37, 8–22 Uhr)", "channels": "TikTok · YouTube · Instagram"},
+ {"niche": "tech", "when": "Di 01.12. 14:07", "what": "What if: 1 Reiskorn auf dem Schachbrett (gepostet)", "channels": "TikTok · YouTube · Instagram"},
+ {"niche": "tech", "when": "als Nächstes", "what": "Neue Simulation (Wechsel Simulation ↔ What if)", "channels": "TikTok · YouTube · Instagram"},
+ {"niche": "autos", "when": "Mo/Mi/Sa 18:30", "what": "Neuer Teil „How Cars Work“", "channels": "TikTok · YouTube (Instagram 18:33)"},
+ {"niche": "autos", "when": "Fr 27.11. 18:30", "what": "Teil 3 – Automatik", "channels": "TikTok · YouTube"},
+ {"niche": "autos", "when": "Fr 27.11. 18:33", "what": "Teil 2 – Getriebe (Aufholen)", "channels": "Instagram"},
+ {"niche": "autos", "when": "Sa 28.11. 18:30", "what": "Teil 4 – Differential", "channels": "TikTok · YouTube"},
+ {"niche": "autos", "when": "So 29.11. 12:30", "what": "Teil 4 (Aufholen, danach synchron)", "channels": "Instagram"},
+ {"niche": "body", "when": "Di/Do/Sa 19:31", "what": "Neuer Teil „How Your Body Works“ (früherer Story-Kanal)", "channels": "TikTok · YouTube · Instagram"},
+ {"niche": "body", "when": "Di 01.12. 19:54", "what": "Teil 1 – The Heart (gepostet)", "channels": "TikTok · YouTube · Instagram"},
+ {"niche": "alle", "when": "So 19:12", "what": "Wöchentlicher Geld-Check (Monetarisierung)", "channels": "Push-Meldung"}
 ]

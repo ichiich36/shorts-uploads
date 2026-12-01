@@ -24,3 +24,8 @@ sauerstoffreich rot; Seitenhinweis „YOUR RIGHT / YOUR LEFT“, weil Diagramme 
 3. `python3 align.py voice.mp3` → timeline.json. Szenen in `render.py` (Wort-Zeiten via ws(seg, key)), sfx.py anpassen.
 4. Arbeitsordner mit timeline.json: `python3 render.py stills t1 t2 …` prüfen, dann 4× `render.py range a b partN.mp4`
    parallel, `python3 sfx.py voice.mp3` → mix.wav, concat + loudnorm (2 Durchgänge, -14 LUFS), > 62 s.
+
+## Gepostet
+- Teil 1 Heart (01.12.2026 19:54, 67,5 s): TikTok Buffer-Post 6b0f17c9357211e6081a1b12 (sent, Cover 15,8 s), YouTube k2HptfKc6Zs (Make-Exec a0a9d4fa852e4c95b5815d280c9821d9), Instagram Media 18110094860193503 (Erstkommentar 18205029979386927). ElevenLabs-Flow Qe6Cflb1M4u88A3AR5xF.
+- Alte Story-Videos auf YouTube (noch öffentlich, sollen privat): f3l-KyAoiiA (Pig War), -urotO-zV-c (Eiffel Tower), v5IOrJmSbeU (Emu War). Make-Szenario 8920980 „TEMP: alte Story-Videos auf privat (einmalig)“ ist dafür fertig, aber inaktiv (Free-Plan: max. 2 aktive Szenarien).
+

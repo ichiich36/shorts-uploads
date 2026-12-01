@@ -19,9 +19,11 @@ Videos in `videos/` are public on purpose: Buffer and Windsor fetch them from
   For a scheduled YouTube post use privacy "private" + publish_at (ISO 8601 with offset).
 - Buffer organization 6b07fd269d5a54e153d3cd07 (timezone Europe/Berlin). Windsor YouTube upload is broken (always "rate-limited"): do not use.
 
-- **Stories (ichiichii631@gmail.com, English, stick-figure cartoon, voice Brian nPczCjzI2devNBz1zQrb):**
-  YouTube (Make scenario 8829688 with channel "story"), TikTok tinytales.584 (Buffer channel 6b0866ce8541f09ecbb2852a),
-  Instagram tinytales.584 (Windsor instagram account 17841445178149404). Files: videos/Story_NN_<Name>.mp4, tools in tools/story/.
+- **How Your Body Works (ab 01.12.2026, früherer Story-Kanal ichiichii631@gmail.com, English, voice Jessica cgSgspJ2msm6clMCkdW9, eleven_v4, 1 take):**
+  YouTube „Tiny Tales“ (Make scenario 8829688 with channel "story"), TikTok tinytales.584 (Buffer channel 6b0866ce8541f09ecbb2852a),
+  Instagram tinytales.584 (Windsor instagram account 17841445178149404). Files: videos/HowBodyWorks_PartN_<Topic>.mp4,
+  framework + series plan in tools/body/ (README.md there). Same design as How Cars Work, accent rose. No medical advice.
+  (Old Mia & Leo stories: tools/story2/, stories_done.md – series ended 01.12.2026.)
 - Make scenario 8829688 = "YouTube Upload (alle Kanäle)": input channel "" or "tech" -> techtbe24, "autos" -> FactPulse90, "story" -> story channel.
 
 ## Pipeline
