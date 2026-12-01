@@ -3,3 +3,10 @@
 
 - Story_02 (27.11.2026): The man who SOLD the Eiffel Tower (Victor Lustig, 1925) – erstes Video im neuen Stil mit Mia & Leo
   - gepostet 27.11.2026 20:34 (74 s): YouTube via Make (Exec a5db2a2648914d8db7d37c6fef472107, SUCCESS), TikTok Buffer-Post 6b09db29c02ca0988aacbe46, Instagram Media 18113461736214343 (Erstkommentar 18383269846209791)
+
+- Story_03 (01.12.2026): The Pig War – USA und Großbritannien fast im Krieg wegen eines Schweins (San Juan Island, 1859) – Mia & Leo, 82,5 s, 998 Credits
+  - Skript tools/story2/stories/pig_war.py, Stimmen tools/story2/stories/voice/pig_war/ (ElevenLabs-Flow xWv2evqKEqrnor8tcE2L)
+  - Fakten geprüft mit: NPS San Juan Island NHP „The Pig War“, HistoryLink Essay 5037, The Canadian Encyclopedia „Pig War“
+    (15.06.1859 Lyman Cutlar erschießt HBC-Schwein im Kartoffelbeet; Pickett landet mit 64 Mann; Ende Aug. 461 US-Soldaten + 14 Kanonen
+    vs. 5 britische Kriegsschiffe / 2.140 Mann; Baynes: „involve two great nations in a war over a squabble about a pig“; 12 Jahre gemeinsame
+    Besetzung, Offiziere gemeinsam in der Kirche, Whisky & Zigarren; 1872 Schiedsspruch Kaiser Wilhelm I. → USA; einziges Opfer: das Schwein)

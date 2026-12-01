@@ -15,4 +15,7 @@ Flacher Vektor-Cartoon (wie CartoonFabric, aber 9:16 Vollbild) mit zwei Moderato
 4. story2.py kopieren und anpassen: LINES, SCENE_OF, SCENES, Szenen-Funktionen, Story-Figuren (Char aus toon.py), Hintergründe, Requisiten, SFX-Zeitpunkte, Titel oben (2 Zeilen, 2. Zeile gelb).
    Layout bleibt: Moderatoren-Modus 'side' (x 150/930, Fuß 1610, scale 0.95) in Story-Szenen, 'center' im Wohnzimmer (Anfang + Ende), Untertitel mit Sprechername (Mia türkis, Leo gelb) bei y 1440 bzw. 580, Follow-Button am Ende, Musik + Ducking, Crossfade + Whoosh zwischen Szenen, leichter Kamera-Push.
    Toon-Stil: keine Outlines, flache Farben, große Köpfe mit großen Augen, Blinzeln, Lip-Sync aus Lautstärke.
+   Ab Story_03: Skript je Story unter `stories/<name>.py` (Vorlage: `stories/pig_war.py`), Stimmen in `stories/voice/<name>/NN.mp3`,
+   Ausgabe in `stories/out/<name>/` (nicht committen). Wort-Zeiten kommen automatisch aus `align_line` (Pausen ↔ Satzzeichen, Silben dazwischen):
+   Ereignisse mit `WT('07', '461')` (Wortanfang) / `WE(...)` (Wortende) setzen. ~1.000 Zeichen ≈ 80 s Audio → für 65–75 s eher 850–900 Zeichen.
 5. Länge > 62 s (TikTok-Bedingung). `python3 story2.py info`, 10–15 Standbilder prüfen (nichts überlappt, Gesichter frei, Text lesbar), dann 4 Teile parallel rendern, concat, mix.wav dazu, loudnorm -14 LUFS.
