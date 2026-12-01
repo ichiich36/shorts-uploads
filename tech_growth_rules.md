@@ -110,6 +110,13 @@ Jedes NEUE Tech-Video geht auf alle 3 Kanäle: YouTube techtbe24, TikTok tech.ni
   ≥ Schwelle 177). Lücke: zwischen 11:38 und 17:38 UTC gibt es keine Tech-Takt-Commits (Läufe 12:38–16:38 fehlen;
   vermutlich auch kein Windsor-Abruf, sonst wäre der Cache schon ~14:38 erneuert worden) → die 9 h zwischen den
   Snapshots sind linear interpoliert. Nächster frischer Stand voraussichtlich nachts (~6 h nach 17:39 UTC, Nachtruhe).
+- **Schub vorbei (01.12. 13:03 UTC, frisch):** Escape the Rings 3532 nach 24,0 h → **3688 nach 91,4 h** = +156 in 67 h
+  (Ø ~2/h) → der späte Schub endete um ~24 h herum (genauer Zeitpunkt unbekannt). Endstand bestes Tech-Video:
+  3688 Aufrufe, 23 Likes, 0 Shares, 0 Follower, Ø 9,4 s gesehen, 2,4 % bis zum Ende. Gleicher Snapshot: Ball Shrinks 215,
+  Ball Grows 215, Perfect Sync 176, Red vs Blue 80 → nur minimales Plus. **Lücke:** zwischen 28.11. 17:39 und 01.12.
+  13:03 UTC kein einziger Tech-Takt-Lauf (2,8 Tage; andere Aufgaben zeigen am 30.11./01.12. „Nutzungslimit erreicht“,
+  vermutlich derselbe Grund) → die Notbremse kam ~2,8 Tage zu spät, der Kanal war so lange ohne neues Video.
+  Antwort auf die offene Frage „wie lange hält ein später Schub“: hier ~3 h bis ~24 h nach Veröffentlichung.
 
 ## Änderungen an den Regeln (Datum – was – warum)
 - 2026-11-26: Datei mit den Startregeln angelegt. Festgelegt: Notbremse gegen laufenden Schub (Regel 6) und Abstand
@@ -138,6 +145,16 @@ Jedes NEUE Tech-Video geht auf alle 3 Kanäle: YouTube techtbe24, TikTok tech.ni
   letzten; kommt keiner, greift die Notbremse wie bisher (simuliert: ohne neuen Snapshot Post um 18:38 UTC wie vorher).
   Rückblick-Test (growth_replay.py, alle Posts im Protokoll und jede Stunde 26.11. 23:38 bis 28.11. 08:38 UTC): keine
   einzige frühere Entscheidung ändert sich.
+- 2026-12-01 (13:05 UTC): **Zwei Fehlerkorrekturen in growth_check.py, keine Regeländerung.** (1) Das neueste Tech-Video
+  wird immer geloggt, auch wenn es älter als 3 Tage ist. Grund: nach 2,8 Tagen ohne Läufe war Escape the Rings 3,8 Tage
+  alt → 0 neue Zeilen, und die Entscheidung lief auf 67 h alten Log-Daten (Status WAECHST_ZULETZT statt frisch
+  gemessenem Stillstand). (2) „Letzte Stunde > Stunde davor“ mit Toleranz EPS = 1e-6. Grund: zwischen zwei Snapshots ist
+  die Kurve linear, beide Werte sind gleich; Rundungsfehler machten daraus „+2 > +2“ = SCHUB_BEGINNT, was ohne Notbremse
+  einen Stillstand-Post blockiert hätte. Rückblick-Test (alle Posts im Protokoll + jede Stunde 26.11. 23:38 bis
+  28.11. 17:39 UTC): keine frühere Entscheidung ändert sich.
+- Hinweis 2026-12-01: Die geplante Aufgabe wurde um 13:03:39 UTC geändert (schneller posten: alle 2 h, Notbremse 6 h,
+  Abstand 2 h). Der Lauf von 13:03 UTC lief noch mit dem alten Auftrag und diesen Regeln; die Entscheidung (posten) wäre
+  unter beiden gleich gewesen. Die neuen Regeln übernimmt der nächste Lauf in diese Datei und growth_check.py.
 
 ## Post-Protokoll (neueste unten)
 Format: `- JJJJ-MM-TTTHH:MM:SSZ | Video | Kanäle | Grund (Aufrufe/Kurve des vorherigen Videos)`
@@ -146,3 +163,4 @@ Format: `- JJJJ-MM-TTTHH:MM:SSZ | Video | Kanäle | Grund (Aufrufe/Kurve des vor
 - 2026-11-26T23:23:15Z | Short 03 Ball Grows | TikTok | vor Einführung des Takts (Zeit laut Windsor)
 - 2026-11-27T08:41:36Z | Short 04 Ball Shrinks (Nachholen, Buffer-Entwurf) | TikTok | Ball Grows: 200 Aufrufe beim letzten frischen Snapshot (05:38 UTC, 6,2 h alt; davor 11 nach 3 min), seitdem 3,0 h nur Cache, Alter 9,3 h → Regel 5 (Cache-Stillstand ab 8 h). TikTok https://tiktok.com/@tech.nik4/video/7712768294368840999
 - 2026-11-27T17:40:39Z | Short 05 Escape the Rings (Nachholen, letzter Buffer-Entwurf) | TikTok (YouTube/Instagram schon online) | Ball Shrinks: 198 Aufrufe nach 3,0 h (11:38 UTC), 204 nach 9,0 h (frischer Snapshot 17:38 UTC) → +6 in 6 h; Zuwachs 3 h +3 < Schwelle 10, letzte Stunde +1 = davor +1 → Regel 3 (Stillstand). TikTok https://tiktok.com/@tech.nik4/video/7712907204097035559
+- 2026-12-01T13:07:08Z | Short 07 Rice Chessboard (What if, aus tech_queue.txt) | YouTube + TikTok + Instagram | Escape the Rings: 3532 Aufrufe nach 24,0 h (28.11. 17:39 UTC), 3688 nach 91,4 h (frischer Snapshot 01.12. 13:03 UTC) → +156 in 67 h; Zuwachs 3 h +7 < Schwelle 184 = Stillstand, Alter ≥ 24 h → Regel 6 (Notbremse, seit ~2,8 Tagen fällig, dazwischen keine Läufe). YouTube Make-Exec 13e66eee09b64eb5bf227a07395bef6b (SUCCESS); TikTok https://tiktok.com/@tech.nik4/video/7714321626506054951 (Buffer 6b0ec67cccf97bc066de2a8d, sent 13:09 UTC); Instagram Media 17932350444429848 (Erstkommentar 18150712549598418)

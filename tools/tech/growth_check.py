@@ -45,6 +45,8 @@ EMERGENCY_H = 24.0         # Notbremse
 PUSH_HOLD_H = 7.0          # seit 28.11. 08:38 UTC: WAECHST_ZULETZT haelt die Notbremse auch auf, solange der letzte
                            #     Snapshot juenger ist als das (Windsor-Zyklus ~6 h + 1 h Toleranz); danach greift sie
 MISSING_TOL_H = 0.25      # Post-Protokoll neuer als neuestes Video + Toleranz -> Video fehlt noch in den Daten
+EPS = 1e-6                 # seit 01.12.: Rundungsfehler beim Vergleich "letzte Stunde > Stunde davor" ignorieren (zwischen
+                           #     zwei Snapshots ist die Kurve linear, beide Werte sind gleich; float machte daraus +2 > +2)
 
 # Seit 2026-11-27 liefert Windsor tiktok_organic 3 Konten (Tech Nik, FactPulse = Autos, Tiny Tales = Storys).
 # Abruf deshalb mit accounts [TECH_ACCOUNT_ID]. Liefert der nur Cache, Ersatz-Abruf ohne Filter (eigener Windsor-Cache,
@@ -97,15 +99,21 @@ def append(path, payload, now, dry):
     data = payload.get("data", []) if isinstance(payload, dict) else payload
     rows = read_log(path)
     last_fetch = {r["video_id"]: r["fetched_at_utc"] for r in rows}   # letzte Zeile je Video
-    new, foreign, older = [], [], []
+    new, foreign, older, tech = [], [], [], []
     for d in data or []:
         acc = d.get("account_name")
         cap = (d.get("video_caption") or "").lower()
         if (acc is not None and acc != TECH_ACCOUNT) or (acc is None and any(t in cap for t in FOREIGN_TAGS)):
             foreign.append(f"{acc or '?'}: {short(d.get('video_caption'), 30)}")
             continue
+        tech.append(d)
+    # Seit 2026-12-01: das neueste Tech-Video wird immer geloggt, auch wenn es aelter als KEEP_DAYS ist. Grund: nach
+    # 2,8 Tagen ohne Laeufe war Escape the Rings 3,8 Tage alt -> ohne Ausnahme 0 neue Zeilen und decide() haette auf
+    # 67 h alten Log-Daten entschieden (Status WAECHST_ZULETZT statt frisch gemessenem Stillstand).
+    newest = str(max(tech, key=lambda x: utc(x["video_create_datetime"]))["video_id"]) if tech else None
+    for d in tech:
         created = utc(d["video_create_datetime"])
-        if hours(now - created) > KEEP_DAYS * 24:
+        if hours(now - created) > KEEP_DAYS * 24 and str(d["video_id"]) != newest:
             continue
         if d.get("data_fetched_at"):
             fetched = iso(utc(d["data_fetched_at"]))
@@ -202,7 +210,7 @@ def decide(rows, now, posts):
     elif fresh:
         if g3 >= thr:
             status, why = "WAECHST", f"+{g3:.0f} Aufrufe in 3 h (Schwelle {thr:.0f})"
-        elif g1 > g0:
+        elif g1 > g0 + EPS:
             status, why = "SCHUB_BEGINNT", f"letzte Stunde +{g1:.0f} > Stunde davor +{g0:.0f}"
         else:
             status, why = "STILLSTAND", (f"+{g3:.0f} Aufrufe in 3 h (< {thr:.0f}), letzte Stunde +{g1:.0f}"

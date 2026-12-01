@@ -12,3 +12,7 @@
 
 ## 2026-11-27 – Storys: Story_02 Eiffelturm aus der Warteschlange gepostet (74 s, 0 Credits)
 - Erkenntnis aus Zahlen (Buffer TikTok, Stand 27.11. 16 Uhr): Story_01 Emu War 307 Views, 20 Likes, 1 Kommentar, Ø 13,1 s von 57 s (~23 %) -> wie bei den Autos sind die ersten 3 s der größte Hebel; Story_02 testet Ja/Nein-Erlebnisfrage in Caption („Would YOU have fallen for it?“) + IG-Erstkommentar mit Themenwunsch-Frage („Which crazy true story should Mia & Leo tell next?“). Beim nächsten Story-Lauf Emu War (alter Stil, 57 s) vs. Eiffelturm (Mia & Leo, 74 s) vergleichen: Views, Ø-Wiedergabe, Kommentare.
+
+## 2026-12-01 – Tech: Short_07 Rice Chessboard (What if) gepostet (aus der Warteschlange)
+- Cover jetzt auf allen Kanälen gesetzt: TikTok (Buffer thumbnailOffset 23500) und Instagram (thumb_offset 23500) = Frachtschiff-Szene (bunt, großer Zähler, verrät die Auflösung nicht).
+- Erkenntnis aus Zahlen (Windsor TikTok, 01.12.): Escape the Rings (Simulation) 3688 Aufrufe = mit Abstand bestes Tech-Video (andere Simulationen 80–215); später Schub zwischen ~3 h und ~24 h, danach flach. Aber 0 Follower, 0 Shares, Ø 9,4 s → Reichweite ja, Bindung nein. Rice Chessboard ist das erste What-if: nach 24 h mit Escape the Rings vergleichen (Aufrufe, Ø-Wiedergabe, Follower) und danach entscheiden, welches Format öfter kommt.
