@@ -27,3 +27,7 @@
 - Lernpunkt: Jessica spricht als Einzelsprecherin ≈ 16 Zeichen/s (1.061 Zeichen → 66,6 s Audio). Für 65–70 s reichen ~1.050 Zeichen.
 - Credits: vor der Generierung 22.325 übrig; bei Autos (Mo/Mi/Fr) + Body (Di/Do/Sa) bis zum Reset 25.12. noch 21 Voice-Videos × 1.100 = 23.100 → knapp zu wenig. Skripte daher bei ~1.000–1.050 Zeichen halten, sonst fällt das letzte Video vor dem Reset aus.
 
+
+## 2026-12-02 – Tech: Short_08 „1 Ball To 1,000?“ (Simulation, 29,4 s, Generator tools/tech/thousand.py, GAP=56 SEED=5)
+- Neues Format auf Basis des besten Videos (Escape the Rings): rotierender Regenbogen-Ring, jede Flucht = 2 neue Bälle, Zähler 1 → 1,000 wächst exponentiell (10 bei 8,6 s, 100 bei 17,8 s, 1,000 bei 25,4 s), dann zerspringt der Ring und alle Bälle regnen heraus.
+- Verbesserung ggü. Escape the Rings: Zähler/Timer jetzt im sicheren Bereich (über den unteren 22 %) mit dunkler Hinterlegung, damit fallende Bälle die Schrift nicht verdecken; Mitmach-Zeile „Guess the time 👇“ ab Frame 0 (Emoji gerendert); „+2“-Einblendung bei den ersten Fluchten erklärt die Regel; Riser-Sound vor dem Höhepunkt, Tonhöhe der Pops steigt mit der Ballzahl; Follow-CTA am Ende; letzte 0,5 s blenden ins erste Bild (Loop).
