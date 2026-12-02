@@ -1,3 +1,4 @@
 # What-if Fragen (nie wiederholen)
 
 - 2026-11-27: 1 Reiskorn auf dem Schachbrett, pro Feld verdoppelt (Short_07). Vergleiche: Prise, Beutel, Mensch (Waage), LKW, Frachtschiff, Berg, Finale Strand (mehr Körner als Sand an allen Stränden, Schätzung ~7,5 Trillionen). Gepostet 01.12.2026 ~14:07 Berlin (YouTube, TikTok, Instagram).
+- 2026-12-02: Sprung in ein Loch quer durch die Erde (Short_09). Physik mit echtem Dichtemodell PREM (RK4, geprüft: Erdmasse 5,973e24 kg, g 9,82): 38 min 10 s bis zur anderen Seite, Spitze 35.708 km/h (22.188 mph) im Erdmittelpunkt nach 19 min 5 s, danach Zurückfallen für immer. Vergleiche (Neon-Wettrennen): Auto 130 km/h, Jet 900 km/h, Schallmauer 1.235 km/h, tiefstes Bohrloch Kola 12,3 km, Gewehrkugel ~3.000 km/h (bei 35 km = Ende der Kruste), ISS 27.600 km/h (2.923 km tief, direkt hinter der Kern-Mantel-Grenze). Gepostet 02.12.2026 ~19:00 Berlin.
