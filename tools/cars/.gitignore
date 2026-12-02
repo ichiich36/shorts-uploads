@@ -1,1 +1,8 @@
 __pycache__/
+part*.mp4
+*.tmp.mp4
+render_*.log
+mix.wav
+ln.json
+parts.txt
+still_*.png
