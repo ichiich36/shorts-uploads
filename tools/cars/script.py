@@ -1,18 +1,17 @@
-"""Narration script for 'How Cars Work - Part 4: The Differential' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 5: The Brakes' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Your wheels spin at different speeds in every corner. So how can one engine drive both? Part four of our car series."),
-    ("B", "The outside wheel has farther to go. On a solid axle, both would turn at the same speed, so one tire would skid."),
-    ("C", "The fix is the differential. The driveshaft spins a small pinion gear, which turns a big ring gear."),
-    ("D", "Bolted to the ring gear is a cage holding small spider gears. They mesh with two side gears, one per wheel."),
-    ("E", "Going straight, the spider gears don't turn on their pin. The whole cage spins as one block, so both wheels turn equally."),
-    ("F", "In a corner, the inside wheel slows down. The spider gears start to turn, and the outside wheel speeds up by exactly that much."),
-    ("G", "Ring gear at one hundred RPM? Ninety inside, one hundred ten outside. The average stays one hundred."),
-    ("H", "But there's a catch: an open differential sends equal torque to both wheels. If one is on ice, it spins, and the other gets almost nothing."),
-    ("I", "That's why many sports cars and off-roaders use limited-slip or locking differentials."),
-    ("K", "Next: the brakes, and how one foot can stop a two-ton car. Follow for part five!"),
+    ("A", "How can one foot stop a two-ton car? Part five of our car series."),
+    ("B", "At sixty miles per hour, that car carries enough energy to lift itself about twelve stories. The brakes have to turn that energy into heat."),
+    ("C", "It starts at the pedal. The pedal is a lever, so it multiplies your push about four times. Then a booster multiplies it again."),
+    ("D", "That force pushes a piston in the master cylinder. Brake fluid barely compresses, so the pressure travels through thin lines to every wheel."),
+    ("E", "Two separate circuits mean one leak can't take out all four brakes."),
+    ("F", "At each wheel, a caliper uses a much wider piston, so the same pressure makes more force. Fifty pounds from your foot can become two tons."),
+    ("G", "The caliper clamps two pads onto a disc that spins with the wheel. Friction turns the motion into heat, and the car slows."),
+    ("H", "The front brakes do about seventy percent of the work, because the weight shifts forward when you stop. That's why front discs are bigger."),
+    ("K", "Next: steering, and why your front wheels don't point the same way in a turn. Follow for part six!"),
 ]
 
 
