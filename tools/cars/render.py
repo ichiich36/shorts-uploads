@@ -1,4 +1,4 @@
-"""How Cars Work - Part 5: The Brakes.  python3 render.py stills t... | range a b out.mp4"""
+"""How Cars Work - Part 6: Steering.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -11,7 +11,7 @@ from common import *
 
 _tl = S.load_timeline('timeline.json')
 TL = S.Timeline(_tl['words'], _tl['duration'])
-OUTRO = 2.5                     # voice ends at 61.5 s -> visual outro keeps the video > 62 s (TikTok pays > 1 min)
+OUTRO = 2.0                     # voice ends at 64.7 s -> short visual outro with the comment cards (> 62 s, TikTok pays > 1 min)
 DUR = TL.duration + OUTRO
 N_FRAMES = int(math.ceil(DUR * FPS))
 LOOP = 0.6                      # last 0.6 s blend into frame 0 -> seamless loop
@@ -30,63 +30,57 @@ GREY = (120, 128, 140)
 TIRE = (30, 34, 44)
 DARK = (14, 22, 40)
 PADC = (150, 110, 80)
+WOOD = (176, 120, 72)
 
 # --- word times (every visual event is keyed to the spoken word)
-FOOT_S = ws('A', 'foot')
-STOP_S = ws('A', 'stop')
-TON_S = ws('A', 'two-ton')
-CAR_A = ws('A', 'car')
+TURN_A = ws('A', 'turn')
 PART_S = ws('A', 'part')
-SIXTY_S = ws('B', 'sixty')
-ENERGY_S = ws('B', 'energy')
-LIFT_S = ws('B', 'lift')
-TWELVE_S = ws('B', 'twelve')
-STORIES_S = ws('B', 'stories')
-BRAKES_B = ws('B', 'brakes')
-HEAT_B = ws('B', 'heat')
-STARTS_S = ws('C', 'starts')
-PEDAL_S = ws('C', 'pedal')
-LEVER_S = ws('C', 'lever')
-MULT_S = ws('C', 'multiplies')
+STEERING_B = ws('B', 'steering')
+SHAFT_S = ws('B', 'shaft')
+PINION_B = ws('B', 'pinion')
+TOOTHED_S = ws('B', 'toothed')
+RACK_B = ws('B', 'rack')
+TURN_C = ws('C', 'turn')
+SPINS_S = ws('C', 'spins')
+SLIDES_S = ws('C', 'slides')
+TIE_S = ws('C', 'tie')
 PUSH_S = ws('C', 'push')
-FOUR_S = ws('C', 'four')
-BOOSTER_S = ws('C', 'booster')
-AGAIN_S = ws('C', 'again')
-PUSHES_S = ws('D', 'pushes')
-MASTER_S = ws('D', 'master')
-FLUID_S = ws('D', 'fluid')
-BARELY_S = ws('D', 'barely')
-PRESSURE_D = ws('D', 'pressure')
-EVERY_S = ws('D', 'every')
-CIRCUITS_S = ws('E', 'circuits')
-LEAK_S = ws('E', 'leak')
-CANT_S = ws('E', "can't")
-ALL_S = ws('E', 'all')
-CALIPER_F = ws('F', 'caliper')
-WIDER_S = ws('F', 'wider')
-SAME_S = ws('F', 'same')
+PULL_S = ws('C', 'pull')
+WHEELS_C = ws('C', 'wheels')
+PIVOT_S = ws('C', 'pivot')
+SLOW_S = ws('D', 'slow')
+FIFTEEN_S = ws('D', 'fifteen')
+ONE_D = ws('D', 'one')
+SMALL_S = ws('D', 'small')
+EASY_S = ws('D', 'easy')
+PARKING_S = ws('E', 'parking')
+FORCE_S = ws('E', 'force')
+ELECTRIC_S = ws('E', 'electric')
+SENSOR_S = ws('E', 'sensor')
+TWIST_S = ws('E', 'twist')
+MOTOR2_S = ws('E', 'motor', 2)
+HELPS_S = ws('E', 'helps')
+TRICK_S = ws('F', 'trick')
+TURN_F = ws('F', 'turn')
+CIRCLE_S = ws('F', 'circle')
+CENTER_S = ws('F', 'center')
+INNER_F = ws('F', 'inner')
+SMALLER_S = ws('F', 'smaller')
 MORE_S = ws('F', 'more')
-FIFTY_S = ws('F', 'fifty')
-TONS_S = ws('F', 'tons')
-CLAMPS_S = ws('G', 'clamps')
-PADS_S = ws('G', 'pads')
-DISC_S = ws('G', 'disc')
-SPINS_S = ws('G', 'spins')
-FRICTION_S = ws('G', 'friction')
-HEAT_G = ws('G', 'heat')
-SLOWS_S = ws('G', 'slows')
-FRONT_H = ws('H', 'front')
-SEVENTY_S = ws('H', 'seventy')
-WEIGHT_S = ws('H', 'weight')
-SHIFTS_S = ws('H', 'shifts')
-STOP_H = ws('H', 'stop')
-FRONT2_H = ws('H', 'front', 2)
-BIGGER_S = ws('H', 'bigger')
-STEER_S = ws('K', 'steering')
-WHEELS_K = ws('K', 'wheels')
-POINT_S = ws('K', 'point')
-SAMEWAY_S = ws('K', 'same')
-TURN_S = ws('K', 'turn')
+T35_S = ws('G', 'thirty-five')
+T27_S = ws('G', 'twenty-seven')
+BOTH_S = ws('G', 'both')
+SAME_G = ws('G', 'same')
+SCRUB_S = ws('G', 'scrub')
+ANGLED_S = ws('H', 'angled')
+ARMS_S = ws('H', 'arms')
+AUTO_S = ws('H', 'automatically')
+ACKER_S = ws('H', 'ackermann')
+HORSE_S = ws('H', 'horse')
+E1818_S = ws('H', 'eighteen')
+SUSP_S = ws('K', 'suspension')
+SHOCK_S = ws('K', 'shock')
+BOUNCE_S = ws('K', 'bouncing')
 FOLLOW_S = ws('K', 'follow')
 
 
@@ -108,40 +102,37 @@ def pop_k(t, t0, d=0.35):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW CARS WORK', CYAN)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 5: ', WHITE), ('THE BRAKES', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 6: ', WHITE), ('STEERING', YEL)], font(F_BLACK, 76)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('ONE FOOT · TWO TONS?', YEL)),
-          (PART_S, T['B'], badge('FROM YOUR FOOT TO FOUR WHEELS')),
-          (T['B'], T['C'], badge('THE PROBLEM: HUGE ENERGY', ORANGE)),
-          (T['C'], BOOSTER_S, badge('STEP 1: THE PEDAL IS A LEVER', YEL)),
-          (BOOSTER_S, T['D'], badge('STEP 2: THE BOOSTER', YEL)),
-          (T['D'], T['E'], badge('STEP 3: HYDRAULIC PRESSURE', BLUE)),
-          (T['E'], T['F'], badge('SAFETY: TWO SEPARATE CIRCUITS', GREEN)),
-          (T['F'], T['G'], badge('STEP 4: A MUCH WIDER PISTON', YEL)),
-          (T['G'], T['H'], badge('STEP 5: PADS SQUEEZE THE DISC', ORANGE)),
-          (T['H'], T['K'], badge('THE FRONT DOES MOST OF THE WORK', CYAN))]
+BADGES = [(0.0, PART_S, badge('SAME TURN · DIFFERENT ANGLES?', YEL)),
+          (PART_S, T['B'], badge('FROM YOUR HANDS TO THE TIRES')),
+          (T['B'], TURN_C, badge('STEP 1: RACK AND PINION', YEL)),
+          (TURN_C, T['D'], badge('STEP 2: TIE RODS PIVOT THE WHEELS', CYAN)),
+          (T['D'], T['E'], badge('STEP 3: GEARED SLOW ON PURPOSE', YEL)),
+          (T['E'], T['F'], badge('STEP 4: AN ELECTRIC MOTOR HELPS', GREEN)),
+          (T['F'], T['G'], badge('THE TRICK: ONE SHARED CENTER', ORANGE)),
+          (T['G'], T['H'], badge('THE INNER WHEEL TURNS MORE', BLUE)),
+          (T['H'], T['K'], badge('ACKERMANN STEERING', YEL)),
+          (T['K'], 1e9, badge('NEXT: SUSPENSION', CYAN))]
 TXT = {k: text_sprite([(k, c)], font(F_BLACK, 46), shadow=0.6) for k, c in
-       [('1 FOOT', WHITE), ('ENERGY', YEL), ('HEAT', ORANGE), ('LEVER', YEL), ('BOOSTER', ORANGE),
-        ('50 LB', YEL), ('200 LB', ORANGE), ('800 LB', ORANGE), ('4,000 LB', RED), ('BARELY COMPRESSES', BLUE),
-        ('CIRCUIT 1', BLUE), ('CIRCUIT 2', GREEN), ('LEAK!', RED), ('STILL BRAKES', GREEN), ('WEIGHT', WHITE),
-        ('BIGGER', ORANGE), ('1', ORANGE), ('4', YEL), ('BRAKES', WHITE), ('FRONT', WHITE)]}
+       [('SCRUB!', RED), ('ACKERMANN STEERING', YEL), ('HOW DO YOU STEER?', WHITE), ('ONE HAND', WHITE),
+        ('BOTH HANDS', WHITE), ('PATENTED', M_LIGHT)]}
 TXT_S = {k: text_sprite([(k, c)], font(F_BLACK, 36), shadow=0.6) for k, c in
-         [('REAR 30%', WHITE), ('FRONT 70%', (10, 14, 24)), ('2 TONS', WHITE), ('STOP', WHITE),
-          ('≈ 37 M · 120 FT', M_HI)]}
+         [('YOU', WHITE), ('MOTOR', (10, 14, 24)), ('CENTER', WHITE), ('COMMENT BELOW', M_LIGHT)]}
 BIG = {k: fit(text_sprite([(k, c)], font(F_BLACK, 130), stroke=6, shadow=0.8), 980) for k, c in
-       [('HOW?', YEL), ('×4', YEL), ('×5', YEL), ('≠', RED)]}
-SPR_AREA = text_sprite([('AREA', YEL)], font(F_BLACK, 40), shadow=0.6)
+       [('WHY?', YEL), ('≠', RED), ('15 : 1', YEL), ('1818', WHITE)]}
+SPR_P = text_sprite([('P', WHITE)], font(F_BLACK, 80), shadow=0)
 SPR_HEAD1 = fit(text_sprite([('THE', WHITE)], font(F_BLACK, 110), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('BRAKES', YEL)], font(F_BLACK, 112), shadow=0.8))
-SPR_PART6 = fit(text_sprite([('PART 6: ', WHITE), ('STEERING', YEL)], font(F_BLACK, 74)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 6', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
-SPR_AHA = fit(text_sprite([('50 LB', YEL), ('  →  ', WHITE), ('2 TONS', RED)], font(F_BLACK, 84), stroke=6, shadow=0.8), 980)
-UNIT = {k: text_sprite([(k, M_LIGHT)], font(F_XBOLD, 24), tracking=3, shadow=0.3) for k in ('MPH', 'STORIES')}
+SPR_HEAD2 = fit(text_sprite([('STEERING', YEL)], font(F_BLACK, 112), shadow=0.8))
+SPR_PART7 = fit(text_sprite([('PART 7: ', WHITE), ('SUSPENSION', YEL)], font(F_BLACK, 74)))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 7', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
+UNIT = {k: text_sprite([(k, M_LIGHT)], font(F_XBOLD, 24), tracking=3, shadow=0.3) for k in
+        ('INNER', 'OUTER', 'STEERING WHEEL', 'TIRES', 'BOUNCES', 'STEERING FORCE', 'TYPICAL CAR')}
 _num = {}
 
 
@@ -393,16 +384,86 @@ def with_alpha(frame, a, fn):
     return cv2.addWeighted(frame, 1 - a, tmp, a, 0)
 
 
-# ------------------------------------------------------------------ force chain (persistent progress row)
-CHAIN = [('YOUR FOOT', '50 LB', WHITE), ('PEDAL ×4', '200 LB', YEL), ('BOOSTER', '800 LB', ORANGE),
-         ('CALIPER', '4,000 LB', RED)]
-CH_T = [STARTS_S, FOUR_S, AGAIN_S, MORE_S]
-CH_X = [150, 410, 670, 930]
+
+# ------------------------------------------------------------------ steering helpers
+def steering_wheel(img, glow, x, y, R, ang, k=1.0, hl=0.0):
+    """Face-on steering wheel; ang in rad, + = counter-clockwise on screen (= steering left)."""
+    a = -ang
+    circle(img, x, y, R, C3(M_HI, k), th=R * 0.17)
+    for off in (0.0, math.pi, math.pi / 2):
+        aa = a + off
+        line(img, x + R * 0.22 * math.cos(aa), y + R * 0.22 * math.sin(aa), x + R * 0.92 * math.cos(aa),
+             y + R * 0.92 * math.sin(aa), C3(M_HI, k), R * 0.14)
+    circle(img, x, y, R * 0.27, C3(M_MID, k))
+    circle(img, x, y, R * 0.27, C3(M_HI, k), th=max(3, R * 0.04))
+    circle(img, x + R * math.cos(a - math.pi / 2), y + R * math.sin(a - math.pi / 2), R * 0.1, C3(YEL, k))
+    if hl > 0.01:
+        circle(glow, x, y, R + 14, C3(YEL, 0.45 * hl), th=18, s=0.5)
+
+
+def wedge(img, x, y, r, a0, a1, col, k=1.0):
+    """pie slice between screen angles a0..a1 (rad)."""
+    if abs(a1 - a0) < 1e-4 or k <= 0.01:
+        return
+    n = max(3, int(abs(a1 - a0) / 0.05))
+    pts = [(x, y)] + [(x + r * math.cos(a0 + (a1 - a0) * i / n), y + r * math.sin(a0 + (a1 - a0) * i / n))
+                      for i in range(n + 1)]
+    poly(img, pts, C3(mixc(DARK, col, 0.4), k))
+    polyline(img, pts, C3(col, k), 3, closed=True)
+
+
+def dashed_arc(img, cx, cy, r, th0, th1, col, th=5, phase=0.0):
+    """arc around (cx, cy) from math angle th0 to th1 (counter-clockwise = up from +x); dashes move with phase."""
+    L = abs(th1 - th0) * r
+    if L < 2:
+        return
+    sg = 1 if th1 > th0 else -1
+    step, on = 34.0, 20.0
+    d = -(phase % step)
+    while d < L:
+        a, b = max(0.0, d), min(L, d + on)
+        if b > a:
+            ta, tb = th0 + sg * a / r, th0 + sg * b / r
+            pts = [(cx + r * math.cos(ta + (tb - ta) * i / 4), cy - r * math.sin(ta + (tb - ta) * i / 4)) for i in range(5)]
+            polyline(img, pts, col, th)
+        d += step
+
+
+def deg_box(img, x, y, v, col, unit, k=1.0, pop=0.0, hw=92):
+    if k <= 0.01:
+        return
+    rrect(img, x - hw, y - 54, x + hw, y + 54, 18, C3(DARK, k))
+    rrect_outline(img, x - hw, y - 54, x + hw, y + 54, 18, C3(col, k), 4)
+    blit(img, num_sprite(f'{int(round(abs(v)))}°', col), x, y - 10, opacity=k, scale=1 + 0.3 * pop)
+    blit(img, UNIT[unit], x, y + 33, opacity=k)
+
+
+def rack_bar(img, glow, x0, x1, y, k=1.0, hl=0.0):
+    rrect(img, x0, y - 16, x1, y + 16, 8, C3(M_LIGHT, k))
+    xx = x0 + 12
+    while xx < x1 - 10:
+        poly(img, [(xx - 6, y - 15), (xx + 6, y - 15), (xx + 2, y - 28), (xx - 2, y - 28)], C3(M_LIGHT, k))
+        xx += 16
+    if hl > 0.01:
+        line(glow, x0, y, x1, y, C3(M_HI, 0.5 * min(1.0, hl)), 30, s=0.5)
+
+
+def faded(img, k, fn):
+    if k <= 0.01:
+        return
+    img[:] = with_alpha(img, k, fn)
+
+
+# ------------------------------------------------------------------ chain: hands -> tyres (persistent progress row)
+CHAIN = [('STEERING', 'TWIST', WHITE), ('PINION', 'SPINS', YEL), ('RACK', 'SLIDES', M_HI),
+         ('TIE RODS', 'PUSH', CYAN), ('WHEELS', 'PIVOT', ORANGE)]
+CH_T = [STEERING_B, PINION_B, RACK_B, TIE_S, WHEELS_C]
+CH_V = [TURN_C, SPINS_S, SLIDES_S, PUSH_S, PIVOT_S]
+CH_X = [120, 330, 540, 750, 960]
 CH_Y = 522
-CH_SPR = [(text_sprite([(a, M_LIGHT)], font(F_XBOLD, 24), tracking=2, shadow=0.3),
-           fit(text_sprite([(b, c)], font(F_BLACK, 44), shadow=0.5), 200)) for a, b, c in CHAIN]
-SPR_TYP = text_sprite([('TYPICAL CAR · FORCE AFTER EACH STEP', M_LIGHT)], font(F_XBOLD, 21), tracking=2, shadow=0.3)
-CH_T0, CH_T1 = T['C'] - 0.15, T['G'] - 0.15
+CH_SPR = [(text_sprite([(a, M_LIGHT)], font(F_XBOLD, 22), tracking=2, shadow=0.3),
+           fit(text_sprite([(b, c)], font(F_BLACK, 38), shadow=0.5), 170)) for a, b, c in CHAIN]
+CH_T0, CH_T1 = T['B'] - 0.15, T['D'] - 0.15
 
 
 def chain_alpha(t):
@@ -413,107 +474,163 @@ def chain_alpha(t):
 
 def draw_chain(img, t):
     glow_list = []
-    for i, ((lbl, val), x, tc) in enumerate(zip(CH_SPR, CH_X, CH_T)):
+    for i, ((lbl, val), x, tc, tv) in enumerate(zip(CH_SPR, CH_X, CH_T, CH_V)):
         col = CHAIN[i][2]
         k = ramp(t, tc - 0.1, 0.25)
-        rrect(img, x - 115, CH_Y - 48, x + 115, CH_Y + 48, 16, C3(DARK))
-        rrect_outline(img, x - 115, CH_Y - 48, x + 115, CH_Y + 48, 16, C3(mixc(M_DARK, col, k)), 3 + 2 * k)
+        kv = ramp(t, tv - 0.1, 0.25)
+        rrect(img, x - 96, CH_Y - 46, x + 96, CH_Y + 46, 16, C3(DARK))
+        rrect_outline(img, x - 96, CH_Y - 46, x + 96, CH_Y + 46, 16, C3(mixc(M_DARK, col, max(0.5 * k, kv))), 3 + 2 * kv)
         if i > 0:
-            cx_ = x - 130
-            poly(img, [(cx_ - 7, CH_Y - 12), (cx_ + 8, CH_Y), (cx_ - 7, CH_Y + 12)], C3(mixc(M_DARK, col, k)))
+            cx_ = x - 105
+            poly(img, [(cx_ - 6, CH_Y - 11), (cx_ + 7, CH_Y), (cx_ - 6, CH_Y + 11)], C3(mixc(M_DARK, col, kv)))
         if k > 0.01:
-            pop = pop_k(t, tc, 0.4)
-            if i == 0:
-                pop = max(pop, pop_k(t, FIFTY_S, 0.6))
-            if i == 3:
-                pop = max(pop, pop_k(t, TONS_S, 0.6))
-            blit(img, lbl, x, CH_Y - 25, opacity=k)
-            blit(img, val, x, CH_Y + 13, opacity=k, scale=1 + 0.25 * pop)
+            blit(img, lbl, x, CH_Y - 21 * ease_io(kv), opacity=k)
+        if kv > 0.01:
+            pop = pop_k(t, tv, 0.45)
+            blit(img, val, x, CH_Y + 16, opacity=kv, scale=1 + 0.25 * pop)
             if pop > 0.01:
                 glow_list.append((x, col, pop))
-    blit(img, SPR_TYP, 540, CH_Y + 70, opacity=0.9)
     return glow_list
 
 
-# ------------------------------------------------------------------ 1 intro: car at 60 mph, one foot vs two tons
-ROAD_Y = 1140
-CAR_X = 560
+# ------------------------------------------------------------------ top view car (typical car: wheelbase 2.7 m, pivot track 1.5 m)
+PXM = 118
+WB, TRK = 2.7 * PXM, 1.5 * PXM
+KXI, KXO = 606.0, 606.0 + 1.5 * PXM      # inner (left) / outer (right) front pivot in a left turn
+AYF, AYR = 861.0, 861.0 + 2.7 * PXM
+CXM = (KXI + KXO) / 2
+THW, THH = 17, 42
+ARM_L = 92.0
+ARM_A = math.atan((CXM - KXI) / WB)       # steering arms point at the middle of the rear axle (classic rule)
+BOX_I, BOX_O, BOX_Y = 620, 900, 545
+D35 = math.radians(35)
 
 
-SHOE = [(-70, 0), (80, 0), (92, 10), (94, 22), (84, 34), (58, 44), (20, 54), (-12, 72), (-24, 82), (-58, 84),
-        (-72, 56), (-76, 24)]
+def ack_out(di):
+    return math.atan(1.0 / (1.0 / math.tan(di) + TRK / WB)) if di > 1e-4 else di
 
 
-def shoe(img, cx, cy, a, sc=1.0, k=1.0):
-    """Sneaker in side view, sole facing right when a = 0 (toes up). (cx, cy) = ball of the foot on the sole."""
-    eu = (math.sin(a), -math.cos(a))
-    ev = (-math.cos(a), -math.sin(a))
-
-    def L(u, v):
-        u, v = (u - 30) * sc, v * sc
-        return (cx + eu[0] * u + ev[0] * v, cy + eu[1] * u + ev[1] * v)
-    ax, ay = L(-40, 70)
-    line(img, ax, ay, ax + (0.75 * ev[0] + 0.66 * eu[0]) * 330 * sc, ay + (0.75 * ev[1] + 0.66 * eu[1]) * 330 * sc,
-         C3((54, 70, 104), k), 58 * sc)
-    pts = [L(u, v) for u, v in SHOE]
-    poly(img, pts, C3((44, 52, 70), k))
-    poly(img, [L(-70, 0), L(80, 0), L(92, 10), L(-73, 10)], C3(M_HI, k))
-    polyline(img, pts, C3(M_HI, k), 3, closed=True)
-    for j in range(3):
-        p0, p1 = L(18 + j * 16, 50 - j * 4), L(30 + j * 16, 40 - j * 4)
-        line(img, p0[0], p0[1], p1[0], p1[1], C3(M_LIGHT, k), 3)
+def center_x(di):
+    return KXI - WB / math.tan(max(di, 1e-3))
 
 
-def foot_icon(img, x, y, press, k=1.0):
-    """small pedal + shoe (side view), pad at (x, y)."""
-    ang = math.radians(-10 + 14 * press)
-    pv = (x + 30, y - 150)
-    px, py = pv[0] + 150 * math.sin(ang), pv[1] + 150 * math.cos(ang)
-    line(img, pv[0], pv[1], px, py, C3(M_LIGHT, k), 12)
-    circle(img, pv[0], pv[1], 12, C3(M_HI, k))
-    rrect(img, px - 12, py - 40, px + 12, py + 40, 6, C3(M_HI, k))
-    shoe(img, px - 14, py + 8, -ang, 0.62, k)
+def arm_tip(left, d):
+    if left:
+        return KXI + ARM_L * math.sin(ARM_A + d), AYF + ARM_L * math.cos(ARM_A + d)
+    return KXO + ARM_L * math.sin(d - ARM_A), AYF + ARM_L * math.cos(d - ARM_A)
 
 
-def stop_sign(img, x, y, r, k=1.0):
-    pts = [(x + r * math.cos(math.radians(22.5 + 45 * i)), y + r * math.sin(math.radians(22.5 + 45 * i))) for i in range(8)]
-    poly(img, pts, C3(RED, k))
-    polyline(img, pts, C3(WHITE, k), 5, closed=True)
-    blit(img, TXT_S['STOP'], x, y + 2, opacity=k, scale=r / 70)
+_L0 = (KXO - KXI) - 2 * ARM_L * math.sin(ARM_A)
 
 
+def link_out(di):
+    """outer wheel angle produced by the trapezoid linkage (tie rod length fixed)."""
+    px, py = arm_tip(True, di)
+    lo, hi = -0.3, max(di, 0.0) + 0.3
+    for _ in range(36):
+        m = (lo + hi) / 2
+        qx, qy = arm_tip(False, m)
+        if math.hypot(qx - px, qy - py) < _L0:
+            lo = m
+        else:
+            hi = m
+    return (lo + hi) / 2
+
+
+def car_top(img, glow, t, di, do, hl_i=0.0, hl_o=0.0, shake=0.0, arms=0.0, wedges=(0.0, 0.0, 0.0)):
+    bx0, bx1 = CXM - 0.9 * PXM, CXM + 0.9 * PXM
+    by0, by1 = AYF - 0.95 * PXM, AYR + 0.9 * PXM
+    rrect(img, bx0, by0, bx1, by1, 64, C3(mixc(DARK, CYAN, 0.14)))
+    rrect_outline(img, bx0, by0, bx1, by1, 64, C3(CYAN, 0.7), 4)
+    glass = C3(mixc(DARK, CYAN, 0.32))
+    poly(img, [(bx0 + 20, AYF + 62), (bx1 - 20, AYF + 62), (bx1 - 30, AYF + 122), (bx0 + 30, AYF + 122)], glass)
+    poly(img, [(bx0 + 30, AYR - 58), (bx1 - 30, AYR - 58), (bx1 - 20, AYR - 14), (bx0 + 20, AYR - 14)], glass)
+    line(img, KXI, AYF, KXO, AYF, C3(M_MID), 8)
+    line(img, KXI, AYR, KXO, AYR, C3(M_MID), 8)
+    ki, ko, bad = wedges
+    for x, d, col, k in ((KXI, di, BLUE, ki), (KXO, do, mixc(ORANGE, RED, bad), ko)):
+        if k > 0.01:
+            dashed(img, x, AYF, x, AYF - 125, C3(M_LIGHT, k), 3, 10, 8)
+            wedge(img, x, AYF, 115, -math.pi / 2 - d, -math.pi / 2, col, k)
+    ph = -t * 0.9
+    tire_rot(img, KXI, AYR, THW, THH, 0.0, M_HI, phase=ph)
+    tire_rot(img, KXO, AYR, THW, THH, 0.0, M_HI, phase=ph)
+    tire_rot(img, KXI, AYF, THW, THH, -di, BLUE, phase=ph)
+    tire_rot(img, KXO + shake, AYF, THW, THH, -do, mixc(ORANGE, RED, bad), phase=ph)
+    if arms > 0.01:
+        pl, pr = arm_tip(True, di), arm_tip(False, do)
+        line(img, KXI, AYF, pl[0], pl[1], C3(M_HI, arms), 10)
+        line(img, KXO, AYF, pr[0], pr[1], C3(M_HI, arms), 10)
+        line(img, pl[0], pl[1], pr[0], pr[1], C3(CYAN, arms), 8)
+        for p in (pl, pr, (KXI, AYF), (KXO, AYF)):
+            circle(img, p[0], p[1], 8, C3(YEL, arms))
+    for x, h, col in ((KXI, hl_i, BLUE), (KXO, hl_o, ORANGE)):
+        if h > 0.01:
+            circle(glow, x, AYF, 64, C3(col, 0.6 * h), th=14, s=0.5)
+
+
+def wheel_paths(img, glow, t, di, k=1.0, sweep=1.0, hl=0.0):
+    if k <= 0.01 or sweep <= 0.01:
+        return
+    cx, cy = center_x(di), AYR
+    span = 0.42 * sweep
+    for x, y, col, w in ((KXI, AYR, M_LIGHT, 4), (KXO, AYR, M_LIGHT, 4), (KXO, AYF, ORANGE, 5), (KXI, AYF, BLUE, 5 + 4 * hl)):
+        r = math.hypot(x - cx, y - cy)
+        th0 = math.atan2(cy - y, x - cx)
+        dashed_arc(img, cx, cy, r, th0, th0 + span, C3(col, k), w, phase=t * 120)
+    if hl > 0.01:
+        r = math.hypot(KXI - cx, AYF - cy)
+        th0 = math.atan2(cy - AYF, KXI - cx)
+        pts = [(cx + r * math.cos(th0 + span * i / 16), cy - r * math.sin(th0 + span * i / 16)) for i in range(17)]
+        polyline(glow, pts, C3(BLUE, 0.6 * hl * k), 18, s=0.5)
+
+
+def axle_lines(img, t, di, do, k=1.0, bad=0.0, ok=0.0, lbl=0.0):
+    if k <= 0.01 or di < 0.08:
+        return
+    cx = center_x(di)
+    dashed(img, KXI - 22, AYR, cx, AYR, C3(M_LIGHT, k), 4)
+    dashed(img, KXI, AYF, cx, AYR, C3(BLUE, k), 4)
+    xo = KXO - WB / math.tan(max(do, 1e-3))
+    dashed(img, KXO, AYF, xo, AYR, C3(mixc(ORANGE, RED, bad), k), 4)
+    circle(img, cx, AYR, 12, C3(WHITE, k))
+    circle(img, cx, AYR, 24 + 6 * math.sin(t * 6), C3(WHITE, 0.5 * k), th=3)
+    if lbl > 0.01:
+        blit(img, TXT_S['CENTER'], cx + 8, AYR + 58, opacity=lbl * k)
+    if bad > 0.3 and abs(xo - cx) > 20:
+        circle(img, xo, AYR, 10, C3(RED, k))
+        red_x(img, xo, AYR - 46, 18, min(1.0, (bad - 0.3) / 0.5))
+    if ok > 0.01:
+        check(img, cx, AYR - 62, 26, ok * k)
+
+
+def curb(img, t, k=1.0):
+    cx, cy = center_x(D35), AYR
+    for j in range(14):
+        th = (j * 0.16 - t * 0.45) % 2.24 - 0.3
+        if -0.25 < th < 1.7:
+            a, b = th, th + 0.07
+            line(img, cx + 330 * math.cos(a), cy - 330 * math.sin(a), cx + 330 * math.cos(b), cy - 330 * math.sin(b),
+                 C3(M_MID, k), 6)
+
+
+def angle_boxes(img, t, di, do, k, bad=0.0, ne=0.0):
+    deg_box(img, BOX_I, BOX_Y, math.degrees(di), BLUE, 'INNER', k, pop_k(t, T35_S, 0.45))
+    deg_box(img, BOX_O, BOX_Y, math.degrees(do), mixc(ORANGE, RED, bad), 'OUTER', k, pop_k(t, T27_S, 0.45))
+    if ne > 0.01:
+        blit(img, BIG['≠'], (BOX_I + BOX_O) / 2, BOX_Y - 4, opacity=ne, scale=0.55)
+
+
+# ------------------------------------------------------------------ 1 intro: car in a turn, front wheels at different angles
 def scene_intro(img, glow, t):
-    road_side(img, ROAD_Y, t * 900)
-    for j in range(7):
-        yy = ROAD_Y - 34 - j * 24
-        xx = 300 - ((t * 1100 + j * 173) % 420)
-        line(img, xx, yy, xx + 110, yy, C3(M_MID, 0.8), 4)
-    # STOP sign ahead
-    if t >= STOP_S - 0.1:
-        k = ease_out3((t - STOP_S + 0.1) / 0.25)
-        line(img, 945, 940, 945, ROAD_Y, C3(M_LIGHT), 10)
-        stop_sign(img, 945, 870, 74 * (0.6 + 0.4 * k), k)
-    # 2-ton weight lands on the roof
-    land = TON_S + 0.05
-    sq = 12 * pop_k(t, land, 0.35)
-    car_side(img, glow, CAR_X, ROAD_Y, 1.0, wang=-t * 9, body_dy=sq, brake=0.0)
-    if t >= TON_S - 0.3:
-        f = eramp(t, TON_S - 0.3, 0.35)
-        roof = ROAD_Y - 62 - 152 + sq
-        y = 560 + (roof - 50 - 560) * f
-        weight_block(img, CAR_X - 12, y)
-        if t >= land:
-            circle(glow, CAR_X - 12, roof, 160, C3(WHITE, 0.4 * pop_k(t, land, 0.5)), s=0.5)
-    # speed
-    counter(img, 880, 620, 60, CYAN, 'MPH')
-    # one foot on a pedal
-    if t >= FOOT_S - 0.1:
-        k = ease_out3((t - FOOT_S + 0.1) / 0.25)
-        foot_icon(img, 250, 760, 0.5 + 0.5 * math.sin(t * 6), k)
-        blit(img, TXT['1 FOOT'], 205, 880, opacity=k, scale=1.3 - 0.3 * k)
-    if t >= CAR_A - 0.1:
-        k = ease_out3((t - CAR_A + 0.1) / 0.3)
-        blit(img, BIG['HOW?'], 540, 1335, opacity=k, scale=1.5 - 0.5 * k)
+    do = ack_out(D35)
+    curb(img, t)
+    wheel_paths(img, glow, t, D35, 1.0, 1.0)
+    car_top(img, glow, t, D35, do, wedges=(1.0, 1.0, 0.0))
+    angle_boxes(img, t, D35, do, 1.0, ne=1.0)
+    if t >= TURN_A - 0.1:
+        k = ease_out3((t - TURN_A + 0.1) / 0.3)
+        blit(img, BIG['WHY?'], 330, 1335, opacity=k, scale=1.5 - 0.5 * k)
 
 
 def scene_title(img, glow, t):
@@ -521,555 +638,367 @@ def scene_title(img, glow, t):
     blit(img, SPR_HEAD1, 540, 690, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
     blit(img, SPR_HEAD2, 540, 850, opacity=k2, scale=2.0 - k2)
-    brake_disc(img, glow, 520, 1110, 125, t * 3.0, heat=0.0, clamp=0.0)
+    steering_wheel(img, glow, 540, 1110, 125, math.radians(50) * math.sin((t - PART_S) * 2.4))
 
 
-# ------------------------------------------------------------------ 2 energy: 60 mph = lifting the car 12 stories
-BLD_X0, BLD_X1, BLD_G, FLOOR_H = 120, 370, 1330, 56
-BLD_TOP = BLD_G - 12 * FLOOR_H
-LIFT_X = 600
-LIFT_T0, LIFT_T1 = LIFT_S - 0.05, STORIES_S + 0.35
-DISC_E = (880, 1215)
+# ------------------------------------------------------------------ 2+3 rack and pinion, tie rods (side view gear, top view wheels)
+SWX, SWY, SWR = 540, 714, 112
+PNX, PNY, PNR = 540, 1062, 44
+PN_PITCH = 36.0
+RKY = 1132
+RK0, RK1 = 330, 750
+WLX, WRX, WTY = 175, 905, 960
+RARM, RARM_A = 150.0, math.radians(18)
 
 
-def lift_f(t):
-    return eramp(t, LIFT_T0, LIFT_T1 - LIFT_T0)
+def sa_c(t):
+    a = math.radians(5) * math.sin(2 * math.pi * (t - STEERING_B) / 2.2) * ramp(t, STEERING_B, 0.4) * (1 - ramp(t, TURN_C - 0.5, 0.4))
+    if t > TURN_C - 0.1:
+        a = math.radians(110) * eramp(t, TURN_C - 0.1, SLIDES_S + 0.5 - TURN_C)
+    if t > PUSH_S - 0.15:
+        a = math.radians(110) * (1 - 2 * eramp(t, PUSH_S - 0.15, PIVOT_S + 0.45 - PUSH_S))
+    return a
 
 
-def scene_energy(img, glow, t):
-    line(img, 40, BLD_G, 1040, BLD_G, C3(M_MID), 4)
-    rrect(img, BLD_X0, BLD_TOP, BLD_X1, BLD_G, 8, C3((30, 42, 64)))
-    rrect_outline(img, BLD_X0, BLD_TOP, BLD_X1, BLD_G, 8, C3(M_MID), 3)
-    f = lift_f(t)
-    car_g = BLD_G - f * 12 * FLOOR_H
-    for fl in range(12):
-        y0 = BLD_G - (fl + 1) * FLOOR_H
-        lit = f * 12 >= fl + 0.5
-        for wx in range(3):
-            x0 = BLD_X0 + 28 + wx * 72
-            rrect(img, x0, y0 + 14, x0 + 50, y0 + FLOOR_H - 10, 4, C3(YEL if lit else (52, 66, 92)))
-        if lit and fl == int(f * 12 - 0.5) and f < 1:
-            circle(glow, (BLD_X0 + BLD_X1) / 2, y0 + FLOOR_H / 2, 90, C3(YEL, 0.35), s=0.5)
-        if fl > 0:
-            line(img, BLD_X0 + 6, y0 + FLOOR_H, BLD_X1 - 6, y0 + FLOOR_H, C3((22, 32, 50)), 3)
-    # driving at 60 mph before the lift (streaks), then lifted
-    if t < LIFT_T0:
-        for j in range(5):
-            yy = BLD_G - 20 - j * 18
-            xx = LIFT_X - 160 - ((t * 900 + j * 151) % 260)
-            line(img, xx, yy, xx + 80, yy, C3(M_MID, 0.8), 4)
-    if 0.0 < f:
-        dashed(img, LIFT_X, BLD_G - 4, LIFT_X, car_g + 6, C3(YEL, 0.7), 5)
-    aura = ramp(t, ENERGY_S - 0.1, 0.3) * (1 - 0.7 * ramp(t, BRAKES_B, 1.5))
-    wang = -min(t, LIFT_T0) * 8.0
-    car_side(img, glow, LIFT_X, car_g, s=0.55, wang=wang, aura=aura)
-    if 0.0 < f < 0.999:
-        arrow(img, LIFT_X, car_g - 135, LIFT_X, car_g - 200, C3(YEL), 10, 26)
-    if t >= ENERGY_S - 0.1 and t < BRAKES_B + 0.4:
-        k = ramp(t, ENERGY_S - 0.1, 0.25) * (1 - ramp(t, BRAKES_B, 0.4))
-        blit(img, TXT['ENERGY'], LIFT_X, car_g - 165 - (60 if 0 < f < 0.999 else 0), opacity=k)
-    # right column: speed, stories, height
-    if t >= SIXTY_S - 0.1:
-        k = ramp(t, SIXTY_S - 0.1, 0.25)
-        counter(img, 885, 660, 60, CYAN, 'MPH', k, pop_k(t, SIXTY_S, 0.5))
-    if t >= LIFT_T0:
-        k = ramp(t, LIFT_T0, 0.25)
-        counter(img, 885, 900, min(12, int(f * 12 + 0.5)), YEL, 'STORIES', k, pop_k(t, TWELVE_S, 0.5))
-    if t >= TWELVE_S - 0.05:
-        k = ramp(t, TWELVE_S - 0.05, 0.25) * (1 - ramp(t, BRAKES_B, 0.3))
-        blit(img, TXT_S['≈ 37 M · 120 FT'], 885, 1002, opacity=k)
-    # the brakes must turn it all into heat
-    if t >= BRAKES_B - 0.1:
-        k = ramp(t, BRAKES_B - 0.1, 0.25)
-        heat = eramp(t, HEAT_B - 0.1, 0.5)
-        brake_disc(img, glow, DISC_E[0], DISC_E[1], 92, t * 4.0, heat=heat)
-        blit(img, TXT['BRAKES'], DISC_E[0], DISC_E[1] - 150, opacity=k * (1 - ramp(t, HEAT_B - 0.1, 0.2)))
-        # energy flows from the lifted car into the brake
-        if t < HEAT_B + 0.6:
-            src = (LIFT_X + 60, car_g + 10)
-            pts = [src, (760, 900), (DISC_E[0] - 60, DISC_E[1] - 100)]
-            for j in range(7):
-                p = ((t - BRAKES_B) * 1.3 + j / 7) % 1.0
-                q = path_point(pts, p)
-                circle(img, q[0], q[1], 9, C3(YEL, k))
-                circle(glow, q[0], q[1], 18, C3(YEL, 0.6 * k), s=0.5)
-        if heat > 0.01:
-            flames(img, glow, DISC_E[0], DISC_E[1] - 96, t, heat, n=3, sz=0.9)
-            blit(img, TXT['HEAT'], DISC_E[0], DISC_E[1] - 215, opacity=heat, scale=1.25 - 0.25 * heat)
+def rack_u(t):
+    return PN_PITCH * sa_c(t)
 
 
-# ------------------------------------------------------------------ 3 pedal lever + booster
-PV = (360, 670)
-ARM = 470
-ROD = ARM / 4.0
-BST = (620, 860)               # booster x-range
-LAB_CYCLE = None
+def wheel_angles_c(u):
+    s = math.sin(RARM_A)
+    dl = math.asin(max(-1.0, min(1.0, s + u / RARM))) - RARM_A
+    dr = math.asin(max(-1.0, min(1.0, u / RARM - s))) + RARM_A
+    return dl, dr
 
 
-def pedal_phi(t):
-    return math.radians(-8 + 15 * eramp(t, MULT_S - 0.1, 0.9))
+def tips_c(u):
+    dl, dr = wheel_angles_c(u)
+    return ((WLX + RARM * math.sin(RARM_A + dl), WTY + RARM * math.cos(RARM_A + dl)),
+            (WRX + RARM * math.sin(dr - RARM_A), WTY + RARM * math.cos(dr - RARM_A)), dl, dr)
 
 
-def pedal_pts(t):
-    ph = pedal_phi(t)
-    pad = (PV[0] + ARM * math.sin(ph), PV[1] + ARM * math.cos(ph))
-    pin = (PV[0] + ROD * math.sin(ph), PV[1] + ROD * math.cos(ph))
-    return ph, pad, pin
+def scene_rack(img, glow, t):
+    sa = sa_c(t)
+    u = PN_PITCH * sa
+    tl, tr, dl, dr = tips_c(u)
+    k_sw = ease_out3(ramp(t, STEERING_B - 0.1, 0.3))
+    k_sh = eramp(t, SHAFT_S - 0.1, 0.45)
+    k_pn = ease_out3(ramp(t, PINION_B - 0.1, 0.3))
+    k_rk = ease_out3(ramp(t, TOOTHED_S - 0.1, 0.3))
+    k_wh = ramp(t, TURN_C - 0.15, 0.3)
+    hl_tie = ramp(t, TIE_S - 0.1, 0.25) * (1 - ramp(t, PIVOT_S + 0.4, 0.4))
+    if k_sh > 0.01:
+        y1 = SWY + (PNY - SWY) * k_sh
+        line(img, SWX, SWY, SWX, y1, C3(M_MID), 18)
+        line(img, SWX - 4, SWY, SWX - 4, y1, C3(M_LIGHT), 4)
+        if k_sh > 0.7:
+            circle(img, SWX, 925, 15, C3(M_LIGHT))
+    if k_rk > 0.01:
+        rrect_outline(img, 400, RKY - 34, 680, RKY + 34, 14, C3(M_MID, k_rk), 3)
+        rack_bar(img, glow, RK0 + u, RK1 + u, RKY, k_rk, hl=pop_k(t, SLIDES_S, 0.9) + pop_k(t, RACK_B, 0.6))
+
+    def wheels(f):
+        for (px, py), (qx, qy), x, d, col in ((tl, (RK0 + u, RKY), WLX, dl, BLUE), (tr, (RK1 + u, RKY), WRX, dr, ORANGE)):
+            line(f, qx, qy, px, py, C3(CYAN), 9 + 4 * hl_tie)
+            if hl_tie > 0.01:
+                line(glow, qx, qy, px, py, C3(CYAN, 0.6 * hl_tie), 26, s=0.5)
+            tire_rot(f, x, WTY, 28, 66, -d, col, phase=0.0)
+            line(f, x, WTY, px, py, C3(M_HI), 12)
+            circle(f, x, WTY, 9, C3(YEL))
+            circle(f, px, py, 8, C3(YEL))
+    faded(img, k_wh, wheels)
+    if k_pn > 0.01:
+        gp = max(pop_k(t, PINION_B, 0.6), pop_k(t, SPINS_S, 0.9))
+        gear(img, glow, PNX, PNY, PNR * (0.6 + 0.4 * k_pn), 12, -sa, YEL, glow_k=0.6 * gp)
+    steering_wheel(img, glow, SWX, SWY, SWR * (0.7 + 0.3 * k_sw), sa, k_sw, hl=pop_k(t, TURN_C, 0.9))
+    # rack direction arrow
+    for t0, t1, sg in ((SLIDES_S - 0.1, TIE_S - 0.2, 1), (PUSH_S - 0.1, PIVOT_S + 0.3, -1)):
+        if t0 <= t < t1 + 0.25:
+            k = ramp(t, t0, 0.2) * (1 - ramp(t, t1, 0.25))
+            arrow(img, 540 - 70 * sg, RKY + 70, 540 + 70 * sg, RKY + 70, C3(YEL, k), 10, 28)
+    if PIVOT_S - 0.25 <= t < PIVOT_S + 0.9:
+        k = ramp(t, PIVOT_S - 0.25, 0.2) * (1 - ramp(t, PIVOT_S + 0.65, 0.25))
+        for x in (WLX, WRX):
+            arc_arrow(img, x, WTY, 98, -2.35, -0.8, C3(ORANGE, k), 7, 22)
 
 
-def scene_pedal(img, glow, t):
-    ph, pad, pin = pedal_pts(t)
-    lever_k = ramp(t, LEVER_S - 0.1, 0.25)
-    # mounting bracket + pivot
-    rrect(img, PV[0] - 60, PV[1] - 52, PV[0] + 60, PV[1] - 20, 8, C3(M_DARK))
-    # pushrod -> booster
-    assist = eramp(t, AGAIN_S - 0.15, 0.5)
-    rod_end = BST[0] + 40
-    rrect(img, pin[0], pin[1] - 9, rod_end, pin[1] + 9, 4, C3(M_LIGHT))
-    # booster
-    kb = ramp(t, BOOSTER_S - 0.15, 0.3)
+# ------------------------------------------------------------------ 4 geared slow on purpose: 15 deg at the wheel = 1 deg at the tyres
+SWD = (290, 800, 126)
+TRD = (790, 800)
+
+
+def sw_d(t):
+    a = 0.0
+    t0, t1 = SLOW_S - 0.25, FIFTEEN_S - 0.4
+    if t0 < t < t1:
+        a = 180 * math.sin(math.pi * (t - t0) / (t1 - t0)) ** 2
+    if t >= FIFTEEN_S - 0.1:
+        a = 15 * eramp(t, FIFTEEN_S - 0.1, 0.45)
+    if t >= SMALL_S - 0.05:
+        a = 15 * math.cos(2 * math.pi * (t - SMALL_S + 0.05) / 1.3)
+    return a
+
+
+def scene_ratio(img, glow, t):
+    a = sw_d(t)
+    ta = a / 15.0
+    x, y, R = SWD
+    kw = ramp(t, SLOW_S - 0.3, 0.3)
+    wedge(img, x, y, R + 44, -math.pi / 2 - math.radians(a), -math.pi / 2, YEL, kw)
+    steering_wheel(img, glow, x, y, R, math.radians(a), hl=pop_k(t, FIFTEEN_S, 0.9))
+    tx, ty = TRD
+    tr = math.radians(ta)
+    dashed(img, tx, ty - 290, tx, ty + 130, C3(M_MID), 3)
+    wedge(img, tx, ty, 290, -math.pi / 2 - tr, -math.pi / 2, ORANGE, kw)
+    line(img, tx, ty, tx - 290 * math.sin(tr), ty - 290 * math.cos(tr), C3(ORANGE), 4)
+    tire_rot(img, tx, ty, 44, 110, -tr, ORANGE, phase=0.0)
+    if abs(ta) > 0.05:
+        circle(glow, tx, ty, 120, C3(ORANGE, 0.3 * pop_k(t, ONE_D, 0.9)), th=20, s=0.5)
+    k = ramp(t, T['D'] - 0.15, 0.3)
+    deg_box(img, x, 1085, a, YEL, 'STEERING WHEEL', k, pop_k(t, FIFTEEN_S, 0.45), hw=150)
+    deg_box(img, tx, 1085, ta, ORANGE, 'TIRES', k, pop_k(t, ONE_D, 0.45), hw=110)
+    if t >= ONE_D:
+        k2 = ease_out3((t - ONE_D) / 0.3)
+        blit(img, BIG['15 : 1'], 540, 1245, opacity=k2, scale=(1.4 - 0.4 * k2) * 0.75)
+        blit(img, UNIT['TYPICAL CAR'], 540, 1320, opacity=k2)
+    if t >= EASY_S - 0.15:
+        check(img, 760, 1245, 28, ease_out3((t - EASY_S + 0.15) / 0.3))
+
+
+# ------------------------------------------------------------------ 5 electric power steering: sensor + motor help
+PSX, PSY, PSR = 380, 722, 104
+SENS_Y = 866
+MOT = (470, 925, 660, 1005)
+FBAR = (832, 640, 988, 1200)
+PNY_E, RKY_E = 1122, 1192
+
+
+def sa_e(t):
+    return math.radians(55) * math.sin(2 * math.pi * (t - T['E'] + 0.3) / 2.6)
+
+
+def scene_power(img, glow, t):
+    sa = sa_e(t)
+    rate = abs(math.cos(2 * math.pi * (t - T['E'] + 0.3) / 2.6))
+    hk = eramp(t, HELPS_S - 0.25, 0.6)
+    if t >= PARKING_S - 0.1:
+        k = ease_out3((t - PARKING_S + 0.1) / 0.25)
+        s = 50 * (0.6 + 0.4 * k)
+        rrect(img, 160 - s, 640 - s, 160 + s, 640 + s, 14, C3(BLUE, k))
+        rrect_outline(img, 160 - s, 640 - s, 160 + s, 640 + s, 14, C3(WHITE, k), 4)
+        blit(img, SPR_P, 160, 642, opacity=k, scale=s / 50)
+    u = PN_PITCH * sa
+    rack_bar(img, glow, 170 + u, 590 + u, RKY_E)
+    line(img, PSX, PSY, PSX, PNY_E - 40, C3(M_MID), 18)
+    line(img, PSX - 4, PSY, PSX - 4, PNY_E - 40, C3(M_LIGHT), 4)
+    gear(img, glow, PSX, PNY_E, 44, 12, -sa, YEL)
+    km = ease_out3(ramp(t, ELECTRIC_S - 0.1, 0.35))
+    spin = t * (2.0 + 9.0 * hk)
+    if km > 0.01:
+        gear(img, glow, PSX, 965, 34 * km, 10, -sa, M_LIGHT)
+        gear(img, glow, PSX + 52, 965, 28 * km, 8, sa * 1.25, M_LIGHT)
+        x0, y0, x1, y1 = MOT
+        rrect(img, x0, y0, x1, y1, 18, C3(DARK, km))
+        stripes(img, x0 + 10, y0 + 8, x1 - 10, y1 - 8, spin * 40, mixc(DARK, CYAN, 0.55 * km), gap=24)
+        rrect_outline(img, x0, y0, x1, y1, 18, C3(CYAN, km), 5)
+        if hk > 0.01:
+            circle(glow, (x0 + x1) / 2, (y0 + y1) / 2, 110, C3(CYAN, 0.45 * hk), th=24, s=0.5)
+    ks = ramp(t, SENSOR_S - 0.1, 0.3)
+    if ks > 0.01:
+        sens = ks * (0.4 + 0.6 * rate)
+        rrect(img, PSX - 28, SENS_Y - 17, PSX + 28, SENS_Y + 17, 8, C3(mixc(M_MID, YEL, sens)))
+        circle(glow, PSX, SENS_Y, 44, C3(YEL, 0.5 * sens), s=0.5)
+        if t > TWIST_S - 0.1:
+            kk = ramp(t, TWIST_S - 0.1, 0.3)
+            dashed(img, PSX + 30, SENS_Y, MOT[0], 945, C3(YEL, kk), 4, 12, 9)
+            f = ((t - TWIST_S) * 1.6) % 1.0
+            circle(img, PSX + 30 + (MOT[0] - PSX - 30) * f, SENS_Y + (945 - SENS_Y) * f, 9, C3(YEL, kk))
+    steering_wheel(img, glow, PSX, PSY, PSR, sa, hl=0.6 * ramp(t, TWIST_S - 0.1, 0.2) * (1 - ramp(t, TWIST_S + 0.8, 0.3)))
+    if TWIST_S - 0.15 <= t < TWIST_S + 1.2:
+        k = ramp(t, TWIST_S - 0.15, 0.2) * (1 - ramp(t, TWIST_S + 0.9, 0.3))
+        arc_arrow(img, PSX, PSY, PSR + 34, -2.6, -1.5, C3(YEL, k), 8, 24)
+        arc_arrow(img, PSX, PSY, PSR + 34, -0.54, -1.64, C3(YEL, k), 8, 24)
+    # force bar: what the steering needs while parking, and who provides it
+    kb = ramp(t, FORCE_S - 0.3, 0.3)
     if kb > 0.01:
-        y0, y1 = pin[1] - 130, pin[1] + 130
-        rrect(img, BST[0], y0, BST[1], y1, 46, C3(mixc(DARK, M_MID, 0.75), kb))
-        rrect_outline(img, BST[0], y0, BST[1], y1, 46, C3(ORANGE if t < T['D'] - 0.4 else M_HI, kb), 5)
-        xd = (BST[0] + BST[1]) / 2 - 20 + 22 * assist
-        line(img, xd, y0 + 18, xd, y1 - 18, C3(M_HI, kb), 6)
-        if assist > 0.01:
-            for dy in (-70, 0, 70):
-                arrow(img, BST[0] + 30, pin[1] + dy, xd - 10, pin[1] + dy, C3(CYAN, assist * kb), 6, 16)
-        out_x = BST[1] + 120 + 14 * assist
-        rrect(img, BST[1], pin[1] - 9, out_x, pin[1] + 9, 4, C3(M_LIGHT, kb))
-        blit(img, TXT['BOOSTER'], (BST[0] + BST[1]) / 2, y1 + 42, opacity=kb)
-        if t >= AGAIN_S - 0.1:
-            k = ramp(t, AGAIN_S - 0.1, 0.25)
-            arrow(img, BST[1] + 20, pin[1] - 62, BST[1] + 190, pin[1] - 62, C3(ORANGE, k), 16, 34)
-            blit(img, TXT['800 LB'], BST[1] + 100, pin[1] - 118, opacity=k, scale=1 + 0.3 * pop_k(t, AGAIN_S, 0.4))
-    # pedal arm (lever): long arm yellow, short arm orange once "lever" is said
-    line(img, PV[0], PV[1], pad[0], pad[1], C3(mixc(M_LIGHT, YEL, lever_k)), 16)
-    line(img, PV[0], PV[1], pin[0], pin[1], C3(mixc(M_LIGHT, ORANGE, lever_k)), 20)
-    circle(img, pin[0], pin[1], 11, C3(M_HI))
-    circle(img, PV[0], PV[1], 18, C3(M_HI))
-    circle(img, PV[0], PV[1], 7, C3(DARK))
-    if lever_k > 0:
-        circle(glow, PV[0], PV[1], 40, C3(YEL, 0.5 * lever_k * (0.6 + 0.4 * math.sin(t * 7))), s=0.5)
-        mx, my = (PV[0] + pad[0]) / 2, (PV[1] + pad[1]) / 2
-        blit(img, TXT['4'], mx - 62, my, opacity=lever_k)
-        blit(img, TXT['1'], (PV[0] + pin[0]) / 2 + 48, (PV[1] + pin[1]) / 2 + 4, opacity=lever_k)
-    # pad (face toward the driver) + foot
-    dx, dy = math.sin(ph), math.cos(ph)
-    nx, ny = dy, -dx
-    pad_poly = [(pad[0] + dx * 58 + nx * 4, pad[1] + dy * 58 + ny * 4), (pad[0] - dx * 58 + nx * 4, pad[1] - dy * 58 + ny * 4),
-                (pad[0] - dx * 58 - nx * 26, pad[1] - dy * 58 - ny * 26), (pad[0] + dx * 58 - nx * 26, pad[1] + dy * 58 - ny * 26)]
-    poly(img, pad_poly, C3(M_HI))
-    kf = ramp(t, T['C'] - 0.1, 0.3)
-    shoe(img, pad[0] - 28 * math.cos(ph), pad[1] + 28 * math.sin(ph) + 10, -ph, 0.95, kf)
-    # forces
-    if t >= PUSH_S - 0.1:
-        k = ramp(t, PUSH_S - 0.1, 0.25)
-        arrow(img, pad[0] - 230, pad[1] + 118, pad[0] - 40, pad[1] + 118, C3(YEL, k), 10, 26)
-        blit(img, TXT['50 LB'], pad[0] - 135, pad[1] + 172, opacity=k, scale=1 + 0.3 * pop_k(t, PUSH_S, 0.4))
-    if t >= FOUR_S - 0.1:
-        k = ramp(t, FOUR_S - 0.1, 0.25)
-        arrow(img, pin[0] + 40, pin[1] + 62, pin[0] + 230, pin[1] + 62, C3(ORANGE, k), 16, 34)
-        blit(img, TXT['200 LB'], pin[0] + 135, pin[1] + 116, opacity=k, scale=1 + 0.3 * pop_k(t, FOUR_S, 0.4))
-    if t >= LEVER_S - 0.1:
-        k1 = ramp(t, LEVER_S - 0.1, 0.25) * (1 - ramp(t, FOUR_S - 0.15, 0.15))
-        blit(img, TXT['LEVER'], 640, 1080, opacity=k1, scale=1.2 - 0.2 * ramp(t, LEVER_S - 0.1, 0.25))
-    if t >= FOUR_S - 0.1:
-        k2 = ease_out3((t - FOUR_S + 0.1) / 0.25)
-        blit(img, BIG['×4'], 640, 1080, opacity=k2, scale=(1.4 - 0.4 * k2) * 0.75)
-        circle(glow, 640, 1080, 120, C3(YEL, 0.3 * k2 * (0.5 + 0.5 * pop_k(t, FOUR_S, 0.8))), s=0.5)
+        x0, yt, x1, yb = FBAR
+        blit(img, UNIT['STEERING FORCE'], (x0 + x1) / 2 - 40, yt - 40, opacity=kb)
+        rrect(img, x0, yt, x1, yb, 16, C3(DARK, kb))
+        full = eramp(t, FORCE_S - 0.2, 0.7)
+        you = full * (1 - 0.75 * hk)
+        hy = (yb - yt - 8) * you
+        hm = (yb - yt - 8) * full * 0.75 * hk
+        if hy > 2:
+            rrect(img, x0 + 4, yb - 4 - hy, x1 - 4, yb - 4, 12, C3(mixc(ORANGE, RED, 0.3 * (1 - hk)), kb))
+            blit(img, TXT_S['YOU'], (x0 + x1) / 2, yb - 4 - hy / 2 if hy > 60 else yb - 34, opacity=kb)
+        if hm > 2:
+            rrect(img, x0 + 4, yb - 4 - hy - hm, x1 - 4, yb - 4 - hy, 12, C3(CYAN, kb))
+            blit(img, TXT_S['MOTOR'], (x0 + x1) / 2, yb - 4 - hy - hm / 2, opacity=kb * min(1.0, hm / 80))
+        rrect_outline(img, x0, yt, x1, yb, 16, C3(M_LIGHT, kb), 3)
 
 
-# ------------------------------------------------------------------ 4 hydraulics + two circuits (top view, front up)
-CAR_O = (270, 690, 810, 1360)
-WX_L, WX_R = 215, 865
-WY_F, WY_R = 800, 1240
-MC_X0, MC_X1, MC_Y0, MC_Y1 = 440, 640, 870, 930
-RES = (480, 815, 600, 862)
-CAL_L, CAL_R = 278, 802
-PATHS = {'FL': [(620, 870), (620, WY_F), (CAL_L, WY_F)], 'FR': [(620, 870), (620, WY_F), (CAL_R, WY_F)],
-         'RL': [(470, 930), (470, WY_R), (CAL_L, WY_R)], 'RR': [(470, 930), (470, WY_R), (CAL_R, WY_R)]}
-FRONT_CIRC = ('FL', 'FR')
-LEAK_P = (395, WY_F)
+# ------------------------------------------------------------------ 6-8 shared centre, 35 vs 27 deg, scrub, angled arms (top view)
+def di_turn(t):
+    d = 35 * eramp(t, TURN_F - 0.1, 0.7)
+    if t > ANGLED_S - 0.25:
+        d = 35 * (1 - eramp(t, ANGLED_S - 0.25, 0.6))
+    if t > AUTO_S - 0.15:
+        d = 35 * eramp(t, AUTO_S - 0.15, 0.9)
+    return math.radians(d)
 
 
-def hydro_circuit_col(name, t):
-    if name in FRONT_CIRC:
-        return BLUE
-    return mixc(BLUE, GREEN, eramp(t, CIRCUITS_S - 0.1, 0.4))
+def smoke(img, x, y, t, k):
+    if k <= 0.01:
+        return
+    for j in range(8):
+        age = ((t - SCRUB_S) * 1.5 + j / 8) % 1.0
+        r = 12 + 44 * age
+        px = x + 36 + 80 * age + 12 * math.sin(j * 2.1)
+        py = y + 30 * ((j % 3) - 1) - 30 * age
+        circle(img, px, py, r, C3(mixc(DARK, M_LIGHT, 0.6 * (1 - age)), k))
 
 
-def scene_hydro(img, glow, t):
-    k_out = 0.45
-    rrect_outline(img, *CAR_O, 80, C3(CYAN, k_out), 4)
-    arrow(img, 540, 676, 540, 612, C3(CYAN, 0.8), 8, 22)
-    leak = eramp(t, LEAK_S - 0.05, 0.6)
-    arrive = EVERY_S + 0.3
-    # wheels + calipers
-    for name, (x, y) in (('FL', (WX_L, WY_F)), ('FR', (WX_R, WY_F)), ('RL', (WX_L, WY_R)), ('RR', (WX_R, WY_R))):
-        front = name in FRONT_CIRC
-        tire_top(img, x, y, 40, 92, 0.0, M_HI)
-        cx_ = CAL_L - 12 if x < 540 else CAL_R + 12
-        active = t >= arrive and not (front and leak > 0.5)
-        col = RED if active else (90, 50, 54)
-        rrect(img, cx_ - 12, y - 36, cx_ + 12, y + 36, 6, C3(col))
-        if t >= arrive:
-            g = pop_k(t, arrive, 0.7)
-            if front:
-                g *= (1 - leak)
-            else:
-                g = max(g, 0.6 * ramp(t, ALL_S - 0.1, 0.3) * (0.6 + 0.4 * math.sin(t * 8)))
-            if g > 0.01:
-                circle(glow, x, y, 110, C3(GREEN if (not front and t > CIRCUITS_S) else YEL, 0.5 * g), th=16, s=0.5)
-    # lines: empty tubes, fill with fluid on "fluid"
-    fill = eramp(t, FLUID_S - 0.1, 0.7)
-    for name, pts in PATHS.items():
-        polyline(img, pts, C3((26, 34, 52)), 18)
-        polyline(img, pts, C3(M_DARK), 4)
-    for name, pts in PATHS.items():
-        if fill <= 0.001:
-            continue
-        col = hydro_circuit_col(name, t)
-        if name in FRONT_CIRC and leak > 0:
-            col = mixc(col, (70, 60, 70), leak)
-        segs = [pts[0]]
-        L_tot = sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
-        n = 24
-        for j in range(1, n + 1):
-            segs.append(path_point(pts, fill * j / n))
-        polyline(img, segs, C3(col), 10)
-    # master cylinder + reservoir + pushrod
-    push = eramp(t, PUSHES_S - 0.1, 0.4)
-    rrect(img, RES[0], RES[1], RES[2], RES[3], 8, C3((40, 52, 74)))
-    rrect(img, RES[0] + 6, RES[1] + 16, RES[2] - 6, RES[3] - 4, 5, C3(BLUE))
-    rrect_outline(img, RES[0], RES[1], RES[2], RES[3], 8, C3(M_HI), 3)
-    rrect(img, MC_X0, MC_Y0, MC_X1, MC_Y1, 14, C3(M_MID))
-    rrect(img, MC_X0 + 40 + 26 * push, MC_Y0 + 10, MC_X1 - 10, MC_Y1 - 10, 8, C3(BLUE if fill > 0.05 else (40, 52, 74)))
-    rrect(img, MC_X0 + 14 + 26 * push, MC_Y0 + 8, MC_X0 + 40 + 26 * push, MC_Y1 - 8, 5, C3(M_HI))
-    rrect_outline(img, MC_X0, MC_Y0, MC_X1, MC_Y1, 14, C3(M_HI), 3)
-    rrect(img, 300 + 26 * push, 892, MC_X0 + 14 + 26 * push, 908, 4, C3(M_LIGHT))
-    if t >= PUSHES_S - 0.1:
-        k = ramp(t, PUSHES_S - 0.1, 0.25) * (1 - ramp(t, T['E'] - 0.3, 0.3))
-        arrow(img, 300, 960, 420, 960, C3(ORANGE, k), 14, 30)
-        blit(img, TXT['800 LB'], 360, 1012, opacity=k)
-    # pressure pulses to every wheel
-    if PRESSURE_D - 0.1 <= t < arrive + 0.2:
-        span = arrive - PRESSURE_D
-        for name, pts in PATHS.items():
-            for j in range(3):
-                p = (t - PRESSURE_D) / span - j * 0.14
-                if 0 <= p <= 1:
-                    q = path_point(pts, p)
-                    circle(img, q[0], q[1], 12, C3(YEL))
-                    circle(glow, q[0], q[1], 24, C3(YEL, 0.8), s=0.5)
-    if t >= BARELY_S - 0.1:
-        k = ramp(t, BARELY_S - 0.1, 0.25) * (1 - ramp(t, T['E'] - 0.3, 0.3))
-        blit(img, TXT['BARELY COMPRESSES'], 540, 1300, opacity=k, scale=0.85 * (1.15 - 0.15 * ramp(t, BARELY_S - 0.1, 0.25)))
-    # two circuits
-    if t >= CIRCUITS_S - 0.1:
-        k = ramp(t, CIRCUITS_S - 0.1, 0.3)
-        blit(img, TXT['CIRCUIT 1'], 400, 745, opacity=k)
-        blit(img, TXT['CIRCUIT 2'], 660, 1298, opacity=k)
-    if t >= LEAK_S - 0.1:
-        k = ramp(t, LEAK_S - 0.1, 0.2)
-        rng = np.random.default_rng(4)
-        for j in range(9):
-            ph0 = rng.random()
-            f = ((t - LEAK_S) * 1.6 + ph0) % 1.0
-            x = LEAK_P[0] + (rng.random() - 0.5) * 50
-            y = LEAK_P[1] + 14 + 120 * f
-            circle(img, x, y, 8 * (1 - 0.5 * f), C3(BLUE, k * (1 - f)))
-        circle(glow, LEAK_P[0], LEAK_P[1], 40, C3(RED, 0.7 * k * (0.6 + 0.4 * math.sin(t * 12))), s=0.5)
-        blit(img, TXT['LEAK!'], LEAK_P[0], LEAK_P[1] + 175, opacity=k, scale=1.2 - 0.2 * k)
-    if t >= CANT_S - 0.05:
-        k = ease_out3((t - CANT_S + 0.05) / 0.25)
-        red_x(img, WX_L, WY_F, 34, k)
-        red_x(img, WX_R, WY_F, 34, k)
-    if t >= ALL_S - 0.1:
-        k = ramp(t, ALL_S - 0.1, 0.25)
-        check(img, WX_L, WY_R, 30, k)
-        check(img, WX_R, WY_R, 30, k)
-        blit(img, TXT['STILL BRAKES'], 680, 1110, opacity=k, scale=1.2 - 0.2 * k)
+def carriage(img, x, y, k=1.0, t=0.0):
+    wood, dark = C3(WOOD, k), C3(mixc(WOOD, (0, 0, 0), 0.35), k)
+    line(img, x + 60, y + 4, x + 175, y - 22, wood, 7)
+    rrect(img, x - 86, y - 92, x + 74, y - 78, 6, dark)
+    rrect(img, x - 76, y - 80, x + 64, y + 14, 12, wood)
+    rrect(img, x - 58, y - 64, x - 8, y - 22, 6, C3(DARK, k))
+    rrect(img, x + 6, y - 64, x + 48, y - 22, 6, C3(DARK, k))
+    for wx, wr in ((x - 46, 46), (x + 50, 34)):
+        wy = y + 70 - wr
+        circle(img, wx, wy, wr, wood, th=7)
+        for j in range(8):
+            a = -t * 2.0 * 46 / wr + j * math.pi / 4
+            line(img, wx, wy, wx + (wr - 3) * math.cos(a), wy + (wr - 3) * math.sin(a), wood, 3)
+        circle(img, wx, wy, 6, wood)
+    line(img, x - 140, y + 72, x + 190, y + 72, C3(M_MID, k), 3)
 
 
-# ------------------------------------------------------------------ 5 wider piston = more force (Pascal)
-NX0, NX1 = 160, 270            # master cylinder (narrow)
-WX0, WX1 = 560, 810            # caliper piston (wide)
-TOP_N, TOP_W, BOT, PIPE_Y0 = 760, 880, 1215, 1135
+def scene_turn(img, glow, t):
+    di = di_turn(t)
+    arms = ramp(t, ARMS_S - 0.35, 0.3)
+    base = ack_out(di) + (link_out(di) - ack_out(di)) * arms
+    sk = eramp(t, SAME_G - 0.3, 0.45) * (1 - eramp(t, T['H'] - 0.3, 0.5))
+    do = base + (di - base) * sk
+    kp = ramp(t, CIRCLE_S - 0.25, 0.3) * (1 - ramp(t, BOTH_S - 0.2, 0.4))
+    hl = ramp(t, INNER_F - 0.1, 0.3) * (1 - ramp(t, MORE_S + 0.5, 0.4))
+    wheel_paths(img, glow, t, di, kp, eramp(t, CIRCLE_S - 0.25, 0.9), hl)
+    ka = min(1.0, ramp(t, CENTER_S - 0.15, 0.3) * (1 - ramp(t, ANGLED_S - 0.35, 0.3)) + ramp(t, AUTO_S + 0.55, 0.35))
+    axle_lines(img, t, di, do, ka, sk, ramp(t, AUTO_S + 0.85, 0.3), lbl=1 - ramp(t, T['G'], 0.4))
+    kw_i = ramp(t, MORE_S - 0.2, 0.3)
+    kw_o = ramp(t, T27_S - 0.15, 0.3)
+    scrub = ramp(t, SCRUB_S - 0.1, 0.2) * sk
+    car_top(img, glow, t, di, do, hl_i=max(hl, pop_k(t, T35_S, 0.8)), hl_o=pop_k(t, T27_S, 0.8),
+            shake=4 * math.sin(t * 70) * scrub, arms=arms, wedges=(kw_i, kw_o, sk))
+    smoke(img, KXO + 10, AYF, t, scrub)
+    kx = arms * (1 - ramp(t, AUTO_S + 0.1, 0.4))
+    if kx > 0.01:
+        for px in (KXI, KXO):
+            dashed(img, px, AYF, CXM, AYR, C3(YEL, kx), 5)
+        circle(img, CXM, AYR, 11, C3(YEL, kx))
+    if scrub > 0.01:
+        blit(img, TXT['SCRUB!'], 930, 760, opacity=scrub, scale=1 + 0.3 * pop_k(t, SCRUB_S, 0.4))
+    kb = ramp(t, MORE_S - 0.2, 0.3)
+    angle_boxes(img, t, di, do, kb, sk, kb * (1 - ramp(t, ANGLED_S - 0.3, 0.3)) * (1 - sk) * (di > 0.3))
+    if t >= ACKER_S - 0.1:
+        k = ease_out3((t - ACKER_S + 0.1) / 0.3)
+        blit(img, TXT['ACKERMANN STEERING'], 330, 1335, opacity=k, scale=1.3 - 0.3 * k)
+    if t >= HORSE_S - 0.15:
+        k = ease_out3((t - HORSE_S + 0.15) / 0.3)
+        carriage(img, 290, 690, k, t)
+    if t >= E1818_S - 0.1:
+        k = ease_out3((t - E1818_S + 0.1) / 0.25)
+        blit(img, TXT['PATENTED'], 300, 815, opacity=k)
+        blit(img, BIG['1818'], 300, 900, opacity=k, scale=(1.6 - 0.6 * k) * 0.7)
 
 
-def scene_pascal(img, glow, t):
-    push = eramp(t, SAME_S - 0.2, 0.9)
-    yn = 830 + 60 * push               # narrow piston top
-    yw = 975 - 12 * push               # wide piston top (moves 1/5 as far)
-    fluid = BLUE
-    wall = M_HI
-    # fluid body
-    poly(img, [(NX0, yn + 34), (NX1, yn + 34), (NX1, PIPE_Y0), (WX0, PIPE_Y0), (WX0, yw + 38), (WX1, yw + 38),
-               (WX1, BOT), (NX0, BOT)], C3(mixc(DARK, fluid, 0.75)))
-    # walls
-    for xs, ytop in ((NX0, TOP_N), (NX1, TOP_N), (WX0, TOP_W), (WX1, TOP_W)):
-        ybot = PIPE_Y0 if xs in (NX1, WX0) else BOT
-        line(img, xs, ytop, xs, ybot, C3(wall), 8)
-    line(img, NX1, PIPE_Y0, WX0, PIPE_Y0, C3(wall), 8)
-    line(img, NX0 - 4, BOT, WX1 + 4, BOT, C3(wall), 8)
-    # pistons
-    rrect(img, NX0 + 6, yn, NX1 - 6, yn + 34, 6, C3(M_LIGHT))
-    rrect(img, WX0 + 6, yw, WX1 - 6, yw + 38, 6, C3(RED))
-    rrect(img, (NX0 + NX1) / 2 - 10, yn - 60, (NX0 + NX1) / 2 + 10, yn, 4, C3(M_LIGHT))
-    # equal pressure arrows: 1 under the narrow piston, 5 under the wide one
-    if t >= SAME_S - 0.1:
-        k = ramp(t, SAME_S - 0.1, 0.25)
-        xs_n = [(NX0 + NX1) / 2]
-        xs_w = [WX0 + (WX1 - WX0) * (j + 0.5) / 5 for j in range(5)]
-        for x in xs_n:
-            arrow(img, x, yn + 110, x, yn + 46, C3(YEL, k), 8, 20)
-        for x in xs_w:
-            arrow(img, x, yw + 118, x, yw + 50, C3(YEL, k), 8, 20)
-        rrect(img, 284, 1036, 546, 1090, 14, C3(DARK, k))
-        blit(img, label_sprite('SAME PRESSURE', BLUE), 415, 1064, opacity=k, scale=0.82)
-    # labels under the vessel
-    k = ramp(t, CALIPER_F - 0.1, 0.25)
-    blit(img, label_sprite('MASTER CYLINDER', WHITE), (NX0 + NX1) / 2 + 40, BOT + 50, opacity=max(0.6, k))
-    blit(img, label_sprite('CALIPER PISTON', RED), (WX0 + WX1) / 2, BOT + 50, opacity=k)
-    # width: much wider -> 5x the area
-    if t >= WIDER_S - 0.1:
-        k = ramp(t, WIDER_S - 0.1, 0.25)
-        for x0, x1, y in ((NX0, NX1, TOP_N - 26), (WX0, WX1, TOP_W - 26)):
-            line(img, x0 + 4, y, x1 - 4, y, C3(YEL, k), 4)
-            line(img, x0 + 4, y - 14, x0 + 4, y + 14, C3(YEL, k), 4)
-            line(img, x1 - 4, y - 14, x1 - 4, y + 14, C3(YEL, k), 4)
-        kk = ease_out3((t - WIDER_S + 0.1) / 0.25)
-        blit(img, BIG['×5'], 945, 880, opacity=kk, scale=(1.4 - 0.4 * kk) * 0.7)
-        blit(img, SPR_AREA, 945, 965, opacity=kk)
-    # forces: 800 lb in, 4,000 lb out
-    k = ramp(t, T['F'], 0.3)
-    xc = (NX0 + NX1) / 2
-    arrow(img, xc, yn - 160, xc, yn - 64, C3(ORANGE, k), 16, 34)
-    blit(img, TXT['800 LB'], xc + 150, yn - 112, opacity=k)
-    if t >= MORE_S - 0.1:
-        k = ramp(t, MORE_S - 0.1, 0.25)
-        xw = (WX0 + WX1) / 2
-        L = 150 + 20 * math.sin(t * 6) * 0.3
-        arrow(img, xw, yw - 12, xw, yw - 12 - L, C3(RED, k), 30, 54)
-        blit(img, TXT['4,000 LB'], xw, yw - 12 - L - 46, opacity=k, scale=1 + 0.3 * pop_k(t, MORE_S, 0.5))
-        circle(glow, xw, yw - 60, 130, C3(RED, 0.4 * k * (0.5 + 0.5 * pop_k(t, MORE_S, 0.8))), s=0.5)
-    if t >= TONS_S - 0.12:
-        k = ease_out3((t - TONS_S + 0.12) / 0.3)
-        blit(img, SPR_AHA, 540, 1345, opacity=k, scale=1.3 - 0.3 * k)
-        circle(glow, 540, 1345, 150, C3(YEL, 0.16 * k * (0.4 + 0.6 * pop_k(t, TONS_S, 1.0))), s=0.5)
+# ------------------------------------------------------------------ 9 teaser: suspension (a car without shock absorbers keeps bouncing)
+GY_K, CXK = 1000, 540
+V_K = 650.0
+T_HIT = BOUNCE_S - 0.35
+F_B = 1.4
 
 
-# ------------------------------------------------------------------ 6 caliper clamps the pads onto the spinning disc
-DCX, DCY = 400, 930
-RT_O, RT_I, RD = 300, 248, 205
-BOX = (750, 700, 1035, 1160)
-G_T0 = T['G'] - 0.3
-G_T1, G_T2 = FRICTION_S, SLOWS_S + 0.45
-
-
-def disc_angle(t):
-    w0 = 5.0
-    if t <= G_T1:
-        return w0 * (t - G_T0)
-    u = min(t, G_T2) - G_T1
-    d = G_T2 - G_T1
-    return w0 * (G_T1 - G_T0) + w0 * (u - u * u / (2 * d))
-
-
-def speed_g(t):
-    if t <= G_T1:
-        return 60.0
-    return 60.0 * max(0.0, 1 - (t - G_T1) / (G_T2 - G_T1))
-
-
-def scene_disc(img, glow, t):
-    a = disc_angle(t)
-    heat = eramp(t, HEAT_G - 0.4, 0.7)
-    clamp = eramp(t, CLAMPS_S - 0.1, 0.25)
-    # tyre around the disc (spins with it)
-    circle(img, DCX, DCY, RT_O, C3(TIRE))
-    for j in range(36):
-        aa = a + j * 2 * math.pi / 36
-        line(img, DCX + (RT_O - 30) * math.cos(aa), DCY + (RT_O - 30) * math.sin(aa), DCX + (RT_O - 4) * math.cos(aa),
-             DCY + (RT_O - 4) * math.sin(aa), C3((70, 78, 94)), 7)
-    circle(img, DCX, DCY, RT_I, C3((22, 28, 42)))
-    circle(img, DCX, DCY, RT_I, C3(M_MID), th=3)
-    brake_disc(img, glow, DCX, DCY, RD, a, heat=heat, clamp=clamp)
-    if t >= SPINS_S - 0.1 and t < FRICTION_S + 0.3:
-        k = ramp(t, SPINS_S - 0.1, 0.25) * (1 - ramp(t, FRICTION_S, 0.3))
-        a0 = -2.6 + (t - SPINS_S) * 2.0
-        arc_arrow(img, DCX, DCY, RT_O + 34, a0, a0 + 1.3, C3(CYAN, k), 10, 28)
-    # zoom: cross-section of the caliper
-    kz = ramp(t, T['G'] - 0.1, 0.3)
-    zx, zy = DCX + RD - 25, DCY
-    circle(img, zx, zy, 118, C3(WHITE, 0.7 * kz), th=3)
-    line(img, zx + 80, zy - 87, BOX[0], BOX[1] + 20, C3(WHITE, 0.5 * kz), 2)
-    line(img, zx + 80, zy + 87, BOX[0], BOX[3] - 20, C3(WHITE, 0.5 * kz), 2)
-    rrect(img, *BOX, 22, C3(DARK, kz))
-    rrect_outline(img, *BOX, 22, C3(M_MID, kz), 3)
-    dcol = heat_col(heat)
-    gap = 12 * (1 - clamp)
-    # disc slab (spinning -> stripes run down)
-    rrect(img, 886, 905, 914, 1145, 10, C3(dcol, kz))
-    o = (a * 40) % 30
-    y = 905 + o
-    while y < 1140:
-        line(img, 889, y, 911, y, C3(mixc(dcol, DARK, 0.3), kz), 3)
-        y += 30
-    # caliper U around the disc edge
-    rrect(img, 795, 838, 1005, 868, 8, C3(RED, kz))
-    rrect(img, 795, 838, 852, 1045, 10, C3(RED, kz))
-    rrect(img, 948, 838, 1005, 1045, 10, C3(RED, kz))
-    rrect(img, 806, 925, 832 - 0, 1000, 5, C3(BLUE, kz))
-    rrect(img, 830, 922, 868 - gap, 1003, 6, C3(M_HI, kz))
-    # pads
-    padc = mixc(PADC, ORANGE, 0.6 * heat)
-    rrect(img, 868 - gap, 905, 884 - gap, 1020, 4, C3(padc, kz))
-    rrect(img, 916 + gap, 905, 932 + gap, 1020, 4, C3(padc, kz))
-    line(img, 866 - gap, 905, 866 - gap, 1020, C3(M_HI, kz), 4)
-    line(img, 934 + gap, 905, 934 + gap, 1020, C3(M_HI, kz), 4)
-    if t >= PADS_S - 0.1:
-        k = ramp(t, PADS_S - 0.1, 0.25)
-        blit(img, label_sprite('2 PADS', ORANGE), 900, 772, opacity=k, scale=1 + 0.2 * pop_k(t, PADS_S, 0.4))
-    if t >= DISC_S - 0.1:
-        k = ramp(t, DISC_S - 0.1, 0.25)
-        blit(img, label_sprite('DISC', M_HI), 972, 1112, opacity=k)
-    if clamp > 0.0 and t < FRICTION_S + 0.8:
-        circle(glow, 900, 960, 60, C3(WHITE, 0.4 * pop_k(t, CLAMPS_S + 0.1, 0.5)), s=0.5)
-    # friction: sparks + glow
-    if t >= FRICTION_S - 0.1:
-        sparks(img, glow, 900, 1030, t, FRICTION_S - 0.1, dur=G_T2 - FRICTION_S, seed=9, n=34)
-        sparks(img, glow, DCX + RD - 10, DCY + 105, t, FRICTION_S - 0.1, dur=G_T2 - FRICTION_S, seed=10, n=26)
-        k = ramp(t, FRICTION_S - 0.1, 0.3)
-        circle(glow, 900, 960, 70, C3(ORANGE, 0.5 * k), s=0.5)
-    # heat shimmer
-    if heat > 0.02:
-        for j in range(5):
-            x0 = DCX - 120 + j * 60
-            pts = [(x0 + 10 * math.sin(yy * 0.05 + t * 7 + j), yy) for yy in range(DCY - RT_O - 10, DCY - RT_O - 120, -8)]
-            polyline(img, pts, C3(ORANGE, 0.6 * heat), 4)
-        blit(img, TXT['HEAT'], DCX, 1292, opacity=heat, scale=1.25 - 0.25 * heat)
-    counter(img, 892, 1288, speed_g(t), RED if t > FRICTION_S else CYAN, 'MPH', 1.0, pop_k(t, SLOWS_S, 0.5))
-
-
-# ------------------------------------------------------------------ 7 weight shifts forward -> front brakes do ~70 %
-FCX, FGY, FSC = 540, 1060, 1.25
-H_T0, H_T1 = T['H'] - 0.15, STOP_H + 0.3
-
-
-def road_off_h(t):
-    v0 = 700.0
-    d = H_T1 - H_T0
-    u = min(max(t, H_T0), H_T1) - H_T0
-    return v0 * (u - u * u / (2 * d))
-
-
-def scene_front(img, glow, t):
-    road_side(img, FGY, road_off_h(t))
-    shift = eramp(t, SHIFTS_S - 0.1, 0.5)
-    settle = eramp(t, STOP_H + 0.35, 0.5)
-    pitch = math.radians(3.2) * shift * (1 - 0.6 * settle) + math.radians(0.6) * math.sin((t - STOP_H) * 9) * pop_k(t, STOP_H + 0.35, 0.8)
-    wang = road_off_h(t) / (62 * FSC)
-    big = 1 + 0.12 * pop_k(t, BIGGER_S, 0.6)
-    hl_f = ramp(t, FRONT_H - 0.1, 0.3) * (0.7 + 0.3 * math.sin(t * 6)) if t < T['K'] else 0
-    if t >= BIGGER_S - 0.1:
-        hl_f = 1.0
-    brake = 0.6 + 0.4 * pop_k(t, STOP_H, 0.8)
-    car_side(img, glow, FCX, FGY, FSC, wang=wang, pitch=pitch, brake=brake, discs=(51 * big, 39), hl=(hl_f, 0.0))
-    # centre of mass marker moves forward
-    if t >= WEIGHT_S - 0.15:
-        k = ramp(t, WEIGHT_S - 0.15, 0.25)
-        mx, my = FCX - 10 + 70 * shift, FGY - 150 + 6 * shift
-        r = 24
-        circle(img, mx, my, r + 4, C3(DARK, k))
-        for q in range(4):
-            col = YEL if q % 2 == 0 else (20, 20, 20)
-            cv2.ellipse(img, P(mx, my), (int(r * SC), int(r * SC)), 0, q * 90, q * 90 + 90, C3(col, k), -1, cv2.LINE_AA, SH)
-        blit(img, TXT['WEIGHT'], FCX, 700, opacity=k)
-        if shift > 0.02:
-            arrow(img, FCX - 60, 758, FCX - 60 + 230 * shift, 758, C3(ORANGE, k), 14, 32)
-    # 70 / 30 split bar
-    if t >= SEVENTY_S - 0.1:
-        k = ramp(t, SEVENTY_S - 0.1, 0.25)
-        f = eramp(t, SEVENTY_S - 0.1, 0.6)
-        x0, x1, y0, y1 = 140, 940, 1192, 1262
-        xs = x0 + (x1 - x0) * 0.3
-        rrect(img, x0, y0, x1, y1, 18, C3(DARK, k))
-        rrect(img, x0, y0, x0 + (xs - x0) * f, y1, 18, C3(BLUE, k))
-        rrect(img, xs + 6, y0, xs + 6 + (x1 - xs - 6) * f, y1, 18, C3(ORANGE, k))
-        rrect_outline(img, x0, y0, x1, y1, 18, C3(M_HI, k), 3)
-        if f > 0.6:
-            kk = ramp(t, SEVENTY_S + 0.3, 0.25)
-            blit(img, TXT_S['REAR 30%'], (x0 + xs) / 2, (y0 + y1) / 2 + 1, opacity=kk)
-            blit(img, TXT_S['FRONT 70%'], (xs + x1) / 2, (y0 + y1) / 2 + 1, opacity=kk, scale=1 + 0.25 * pop_k(t, SEVENTY_S + 0.3, 0.5))
-    if t >= BIGGER_S - 0.1:
-        k = ramp(t, BIGGER_S - 0.1, 0.25)
-        fx = FCX + 165 * FSC
-        blit(img, TXT['BIGGER'], fx + 60, 660, opacity=k, scale=1.2 - 0.2 * k)
-        line(img, fx + 40, 690, fx + 8, FGY - 62 * FSC - 60, C3(ORANGE, k), 4)
-        circle(img, fx + 8, FGY - 62 * FSC - 60, 7, C3(ORANGE, k))
-
-
-# ------------------------------------------------------------------ 8 teaser: steering (front wheels point differently)
-AX_F, AX_R = 690, 1010
-WIN_X, WOUT_X = 620, 900
-SW = (250, 700)
-
-
-def steer_s(t):
-    s = eramp(t, WHEELS_K - 0.2, 0.6)
-    if t > TURN_S + 0.8:
-        u = t - (TURN_S + 0.8)
-        s = 1 - 0.55 * (0.5 - 0.5 * math.cos(2 * math.pi * u / 2.2))
-    return s
+def bump_h(x, t):
+    xb = (CXK + 165) - V_K * (t - T_HIT)
+    d = abs(x - xb)
+    return 26 * math.cos(math.pi * d / 110) ** 2 if d < 55 else 0.0
 
 
 def scene_teaser(img, glow, t):
-    s = steer_s(t)
-    d_in = math.radians(34) * s
-    if s > 0.01:
-        xc = WIN_X - (AX_R - AX_F) / math.tan(d_in)
-        d_out = math.atan((AX_R - AX_F) / (WOUT_X - xc))
-    else:
-        xc, d_out = -1e4, 0.0
-    # chassis outline + rear axle
-    rrect_outline(img, WIN_X - 60, AX_F - 120, WOUT_X + 60, AX_R + 110, 60, C3(CYAN, 0.35), 4)
-    line(img, WIN_X, AX_F, WOUT_X, AX_F, C3(M_MID), 10)
-    line(img, WIN_X, AX_R, WOUT_X, AX_R, C3(M_MID), 10)
-    tire_top(img, WIN_X, AX_R, 34, 74, 0.0, M_HI)
-    tire_top(img, WOUT_X, AX_R, 34, 74, 0.0, M_HI)
-    kd = ramp(t, POINT_S, 0.3)
-    if kd > 0.01 and s > 0.05:
-        for x, d, col in ((WIN_X, d_in, BLUE), (WOUT_X, d_out, ORANGE)):
-            dashed(img, x, AX_F, xc, AX_R, C3(col, kd), 4)
-        dashed(img, WIN_X, AX_R, xc, AX_R, C3(M_LIGHT, kd), 4)
-        circle(img, xc, AX_R, 10, C3(WHITE, kd))
-    tire_rot(img, WIN_X, AX_F, 34, 74, -d_in, BLUE, phase=t * 0.6)
-    tire_rot(img, WOUT_X, AX_F, 34, 74, -d_out, ORANGE, phase=t * 0.6)
-    if t >= SAMEWAY_S - 0.1:
-        k = ease_out3((t - SAMEWAY_S + 0.1) / 0.25)
-        blit(img, BIG['≠'], (WIN_X + WOUT_X) / 2, AX_F - 130, opacity=k, scale=(1.4 - 0.4 * k) * 0.8)
-    # steering wheel
-    ksw = ramp(t, T['K'] - 0.1, 0.3)
-    sa = -math.radians(70) * s
-    circle(img, SW[0], SW[1], 105, C3(M_HI, ksw), th=18)
-    circle(img, SW[0], SW[1], 26, C3(M_HI, ksw))
-    for j in range(3):
-        aa = sa + math.pi / 2 + j * 2 * math.pi / 3
-        line(img, SW[0], SW[1], SW[0] + 96 * math.cos(aa), SW[1] + 96 * math.sin(aa), C3(M_HI, ksw), 14)
-    circle(img, SW[0] + 96 * math.cos(sa - math.pi / 2), SW[1] + 96 * math.sin(sa - math.pi / 2), 10, C3(YEL, ksw))
-    blit(img, SPR_PART6, W / 2, 1180)
+    road_side(img, GY_K, t * V_K)
+    xb = (CXK + 165) - V_K * (t - T_HIT)
+    if -80 < xb < W + 80:
+        pts = [(xb + dx, GY_K - bump_h(xb + dx, t)) for dx in range(-56, 57, 4)]
+        poly(img, pts + [(xb + 56, GY_K + 2), (xb - 56, GY_K + 2)], C3(M_DARK))
+        polyline(img, pts, C3(M_MID), 4)
+    u = t - T_HIT
+    dy = -18 * math.sin(2 * math.pi * F_B * u) if u > 0 else 0.0
+    pitch = 0.035 * math.sin(2 * math.pi * F_B * u - 0.9) if u > 0 else 0.0
+    R = 62
+    wy = GY_K - R
+    ca, sa = math.cos(pitch), math.sin(pitch)
+
+    def Q(uu, v):
+        return (CXK + uu * ca + v * sa, wy + dy + uu * sa - v * ca)
+    poly(img, [Q(a, b) for a, b in CAR_BODY], C3(CYAN))
+    poly(img, [Q(a, b) for a, b in CAR_WIN1], C3(DARK))
+    poly(img, [Q(a, b) for a, b in CAR_WIN2], C3(DARK))
+    hx, hy = Q(256, 64)
+    circle(img, hx, hy, 9, C3(YEL))
+    ksp = 0.55 + 0.45 * ramp(t, SUSP_S - 0.1, 0.3)
+    for uu in (165, -165):
+        x = CXK + uu
+        y = wy - bump_h(x, t)
+        mx, my = Q(uu, 128)
+        pts = [(x + (0 if j in (0, 10) else (15 if j % 2 else -15)), y + (my - y) * j / 10) for j in range(11)]
+        polyline(img, pts, C3(YEL, ksp), 6)
+        wheel_icon(img, x, y, R, -t * V_K / R, M_HI)
+    if t >= SHOCK_S - 0.1:
+        k = ease_out3((t - SHOCK_S + 0.1) / 0.3)
+        rrect(img, 912, 905, 948, 975, 8, C3(M_MID, k))
+        line(img, 930, 855, 930, 905, C3(M_LIGHT, k), 8)
+        rrect(img, 905, 846, 955, 858, 4, C3(M_LIGHT, k))
+        red_x(img, 930, 912, 44, k)
+    if u > 0:
+        n = int(F_B * u) + 1
+        k = ramp(t, T_HIT, 0.2)
+        counter(img, 930, 760, n, ORANGE, 'BOUNCES', k, pop=pop_k(t, T_HIT + (n - 1) / F_B, 0.3))
+    if t >= SUSP_S - 0.1:
+        blit(img, SPR_PART7, W / 2, 1185, opacity=ease_out3((t - SUSP_S + 0.1) / 0.3))
+    kc = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
+    if kc > 0.01:
+        blit(img, TXT['HOW DO YOU STEER?'], 540, 512, opacity=kc)
+        for x, key, col, hands in ((298, 'ONE HAND', BLUE, (-0.45,)), (782, 'BOTH HANDS', ORANGE, (-1.57, 1.57))):
+            rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
+            rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
+            steering_wheel(img, glow, x - 180, 605, 30, 0.0, kc)
+            for a in hands:
+                circle(img, x - 180 + 30 * math.sin(a), 605 - 30 * math.cos(a), 9, C3(YEL, kc))
+            blit(img, TXT[key], x + 38, 607, opacity=kc)
+        blit(img, TXT_S['COMMENT BELOW'], 540, 690, opacity=kc)
 
 
-SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_energy),
-          (T['C'] - 0.15, scene_pedal), (T['D'] - 0.15, scene_hydro), (T['F'] - 0.15, scene_pascal),
-          (T['G'] - 0.15, scene_disc), (T['H'] - 0.15, scene_front), (T['K'] - 0.15, scene_teaser)]
+SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_rack),
+          (T['D'] - 0.15, scene_ratio), (T['E'] - 0.15, scene_power), (T['F'] - 0.15, scene_turn),
+          (T['K'] - 0.15, scene_teaser)]
 FADE = 0.25
-LABELS = [('BRAKE PEDAL', WHITE, 640, 1225, lambda t: (pedal_pts(t)[1][0] + 14, pedal_pts(t)[1][1] + 30), PEDAL_S, T['D'] - 0.4),
-          ('MASTER CYLINDER', WHITE, 760, 1000, lambda t: (MC_X1 - 10, MC_Y1 - 4), MASTER_S, T['E'] - 0.3),
-          ('BRAKE FLUID', BLUE, 300, 1110, lambda t: (470, 1080), FLUID_S, T['E'] - 0.3)]
+
+
+def _tie_mid(t):
+    u = rack_u(t)
+    (px, py) = tips_c(u)[1]
+    return ((px + RK1 + u) / 2, (py + RKY) / 2)
+
+
+LABELS = [('SHAFT', WHITE, 790, 905, lambda t: (SWX + 10, 905), SHAFT_S, T['D'] - 0.4),
+          ('PINION', YEL, 800, 1014, lambda t: (PNX + 40, PNY - 14), PINION_B, T['D'] - 0.4),
+          ('RACK', M_HI, 320, 1250, lambda t: (RK0 + rack_u(t) + 160, RKY + 16), RACK_B, T['D'] - 0.4),
+          ('TIE ROD', CYAN, 880, 1250, _tie_mid, TIE_S, T['D'] - 0.4),
+          ('TORQUE SENSOR', YEL, 160, 965, lambda t: (PSX - 30, SENS_Y + 6), SENSOR_S, T['F'] - 0.4),
+          ('ELECTRIC MOTOR', CYAN, 600, 1085, lambda t: (565, 1006), ELECTRIC_S, T['F'] - 0.4),
+          ('STEERING ARMS', WHITE, 370, 1000, lambda t: arm_tip(True, di_turn(t)), ARMS_S, T['K'] - 0.4)]
 
 
 def render_core(t):
@@ -1095,7 +1024,7 @@ def render_core(t):
         gl = []
         frame = with_alpha(frame, ca, lambda f: gl.extend(draw_chain(f, t)))
         for x, col, p in gl:
-            circle(glow, x, CH_Y, 130, C3(col, 0.45 * p * ca), th=20, s=0.5)
+            circle(glow, x, CH_Y, 110, C3(col, 0.45 * p * ca), th=20, s=0.5)
     if t >= FOLLOW_S - 0.1:
         fa = min(1, (t - FOLLOW_S + 0.1) / 0.25)
         pulse = 1 + 0.05 * math.sin((t - FOLLOW_S) * 8)

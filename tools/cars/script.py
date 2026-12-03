@@ -1,17 +1,17 @@
-"""Narration script for 'How Cars Work - Part 5: The Brakes' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 6: Steering' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "How can one foot stop a two-ton car? Part five of our car series."),
-    ("B", "At sixty miles per hour, that car carries enough energy to lift itself about twelve stories. The brakes have to turn that energy into heat."),
-    ("C", "It starts at the pedal. The pedal is a lever, so it multiplies your push about four times. Then a booster multiplies it again."),
-    ("D", "That force pushes a piston in the master cylinder. Brake fluid barely compresses, so the pressure travels through thin lines to every wheel."),
-    ("E", "Two separate circuits mean one leak can't take out all four brakes."),
-    ("F", "At each wheel, a caliper uses a much wider piston, so the same pressure makes more force. Fifty pounds from your foot can become two tons."),
-    ("G", "The caliper clamps two pads onto a disc that spins with the wheel. Friction turns the motion into heat, and the car slows."),
-    ("H", "The front brakes do about seventy percent of the work, because the weight shifts forward when you stop. That's why front discs are bigger."),
-    ("K", "Next: steering, and why your front wheels don't point the same way in a turn. Follow for part six!"),
+    ("A", "Why don't your front wheels point the same way in a turn? Part six of our car series."),
+    ("B", "It starts at the steering wheel. Its shaft ends in a small gear, the pinion, meshed with a toothed bar: the rack."),
+    ("C", "Turn the wheel, the pinion spins, and the rack slides sideways. Tie rods at each end push and pull the wheels, so they pivot."),
+    ("D", "It's geared slow on purpose: on a typical car, fifteen degrees at the wheel turns the tires about one. Small corrections stay easy."),
+    ("E", "Parking takes real force, so most cars add an electric motor. A sensor feels how hard you twist, and the motor helps."),
+    ("F", "Now the trick. In a turn, each wheel rolls on its own circle around one shared center. The inner circle is smaller, so that wheel must turn more."),
+    ("G", "The inner wheel might turn thirty-five degrees, the outer only about twenty-seven. Turn both the same, and the tires scrub sideways."),
+    ("H", "Angled steering arms solve this automatically. It's called Ackermann steering, patented for horse carriages in eighteen eighteen."),
+    ("K", "Next: suspension, and why a car without shock absorbers would keep bouncing. Follow for part seven!"),
 ]
 
 
