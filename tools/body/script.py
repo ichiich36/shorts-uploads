@@ -1,17 +1,17 @@
-"""Narration script for 'How Your Body Works - Part 1: The Heart' and timing helpers."""
+"""Narration script for 'How Your Body Works - Part 2: The Lungs' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Your heart beats about a hundred thousand times a day. So what actually happens in just one beat? Part one of How Your Body Works."),
-    ("B", "Your heart is a muscle about the size of your fist, with four chambers: two atria on top, two ventricles below."),
-    ("C", "The right side collects blood coming back from your body. It's low on oxygen, so the right ventricle pumps it to your lungs."),
-    ("D", "There, it drops off carbon dioxide, picks up fresh oxygen, and flows back into the left side of your heart."),
-    ("E", "The left ventricle has the thickest wall, because it has to push that blood through the aorta to your whole body."),
-    ("F", "Four valves work like one-way doors. When they snap shut, you hear your heartbeat: lub, dub."),
-    ("G", "And the signal? It comes from a tiny spot called the sinoatrial node, your built-in pacemaker. Its electrical spark makes the top chambers squeeze first, then the bottom ones."),
-    ("H", "At rest, your heart moves about five liters of blood every minute. That's roughly all the blood in your body."),
-    ("K", "Next: the lungs, and how you breathe about twenty thousand times a day. Follow for part two!"),
+    ("A", "Your lungs can't pull in air on their own. So how do you breathe 20,000 times a day? Part 2 of How Your Body Works."),
+    ("B", "Meet the diaphragm, a dome-shaped muscle under your lungs."),
+    ("C", "When it tightens, it flattens and moves down, and muscles between your ribs lift them up and out. Your chest gets bigger, the pressure drops, and air rushes in."),
+    ("D", "To breathe out, it just relaxes, and your stretchy lungs spring back and push the air out."),
+    ("E", "Air flows down your windpipe, which splits into two bronchi, then into smaller and smaller branches, like an upside-down tree."),
+    ("F", "At the end sit about 480 million tiny air sacs called alveoli, each wrapped in tiny blood vessels. Their walls are just one cell thick."),
+    ("G", "So oxygen slips into your blood, and carbon dioxide slips out, to leave with your next breath."),
+    ("H", "And what makes you breathe? Mostly rising carbon dioxide, not low oxygen. Your brainstem senses it and keeps you breathing, even while you sleep."),
+    ("K", "Next: the brain, the boss behind all of this. Follow for part 3!"),
 ]
 
 
@@ -21,10 +21,16 @@ def norm(w):
 
 # spoken syllables where the vowel-group rule is off (abbreviations, silent e, medical words)
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "atria": 3, "sinoatrial": 5, "aorta": 3, "dioxide": 3,
-                "pacemaker": 3, "valves": 1, "called": 1, "makes": 1, "ones": 1, "moves": 1, "times": 1, "comes": 1}
+                "pacemaker": 3, "valves": 1, "called": 1, "makes": 1, "ones": 1, "moves": 1, "times": 1, "comes": 1,
+                "diaphragm": 3, "alveoli": 4, "shaped": 1, "wrapped": 1, "lungs": 1}
+# numerals: spoken syllables keyed by the raw token without punctuation
+NUM_SYL = {"20000": 4, "480": 5}
 
 
 def syllables(word):
+    d = re.sub(r"[^0-9]", "", word)
+    if d and d in NUM_SYL:
+        return NUM_SYL[d]
     w = re.sub(r"[^a-z]", "", word.lower())
     if w in SYL_OVERRIDE:
         return SYL_OVERRIDE[w]

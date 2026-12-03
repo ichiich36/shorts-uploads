@@ -1,4 +1,4 @@
-"""How Your Body Works - Part 1: The Heart.  python3 render.py stills t... | range a b out.mp4"""
+"""How Your Body Works - Part 2: The Lungs.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -24,26 +24,25 @@ def ws(seg, key, nth=1):
 
 T = {s: TL.seg_start(s) for s, _ in S.SEGMENTS}
 GREEN = (74, 222, 128)
-BLUE = (96, 165, 250)
 RED = (248, 72, 72)
 DARK = (14, 22, 40)
 BLUE_T = (130, 176, 255)
 RED_T = (255, 122, 134)
 
 # --- word times (every visual event is keyed to the spoken word)
-DAY_A, WHAT_A, ONE_A, BEAT_A, PART_S = ws('A', 'day'), ws('A', 'what'), ws('A', 'one'), ws('A', 'beat'), ws('A', 'part')
-MUSCLE_B, FIST_B, FOUR_B, CHAMB_B = ws('B', 'muscle'), ws('B', 'fist'), ws('B', 'four'), ws('B', 'chambers')
-ATRIA_B, VENT_B = ws('B', 'atria'), ws('B', 'ventricles')
-RIGHT_C, COMING_C, LOW_C, OXY_C = ws('C', 'right'), ws('C', 'coming'), ws('C', 'low'), ws('C', 'oxygen')
-PUMPS_C, LUNGS_C = ws('C', 'pumps'), ws('C', 'lungs')
-CARBON_D, PICKS_D, OXY_D, FLOWS_D, LEFT_D = ws('D', 'carbon'), ws('D', 'picks'), ws('D', 'oxygen'), ws('D', 'flows'), ws('D', 'left')
-THICK_E, PUSH_E, AORTA_E, WHOLE_E = ws('E', 'thickest'), ws('E', 'push'), ws('E', 'aorta'), ws('E', 'whole')
-VALVES_F, ONEWAY_F, DOORS_F, SNAP_F = ws('F', 'valves'), ws('F', 'one-way'), ws('F', 'doors'), ws('F', 'snap')
-LUB_F, DUB_F = ws('F', 'lub'), ws('F', 'dub')
-SIGNAL_G, SINO_G, PACE_G, ELEC_G, SPARK_G = ws('G', 'signal'), ws('G', 'sinoatrial'), ws('G', 'pacemaker'), ws('G', 'electrical'), ws('G', 'spark')
-TOP_G, BOTTOM_G = ws('G', 'top'), ws('G', 'bottom')
-FIVE_H, EVERY_H, MINUTE_H, ALL_H = ws('H', 'five'), ws('H', 'every'), ws('H', 'minute'), ws('H', 'all')
-LUNGS_K, BREATHE_K, TWENTY_K, DAY_K, FOLLOW_S = ws('K', 'lungs'), ws('K', 'breathe'), ws('K', 'twenty'), ws('K', 'day'), ws('K', 'follow')
+CANT_A, HOW_A, N20K_A, DAY_A, PART_S = ws('A', "can't"), ws('A', 'how'), ws('A', '20000'), ws('A', 'day'), ws('A', 'part')
+DIA_B, DOME_B, MUSCLE_B = ws('B', 'diaphragm'), ws('B', 'dome-shaped'), ws('B', 'muscle')
+TIGHT_C, FLAT_C, DOWN_C, RIBS_C, LIFT_C, OUT_C = ws('C', 'tightens'), ws('C', 'flattens'), ws('C', 'down'), ws('C', 'ribs'), ws('C', 'lift'), ws('C', 'out')
+CHEST_C, BIGGER_C, PRESSURE_C, DROPS_C, AIR_C = ws('C', 'chest'), ws('C', 'bigger'), ws('C', 'pressure'), ws('C', 'drops'), ws('C', 'air')
+RELAX_D, SPRING_D, PUSH_D, OUT2_D = ws('D', 'relaxes'), ws('D', 'spring'), ws('D', 'push'), ws('D', 'out', 2)
+WINDPIPE_E, SPLITS_E, TWO_E, BRONCHI_E = ws('E', 'windpipe'), ws('E', 'splits'), ws('E', 'two'), ws('E', 'bronchi')
+SMALLER_E, BRANCHES_E, UPSIDE_E, TREE_E = ws('E', 'smaller'), ws('E', 'branches'), ws('E', 'upside-down'), ws('E', 'tree')
+N480_F, MILLION_F, ALV_F, WRAPPED_F, BLOOD_F = ws('F', '480'), ws('F', 'million'), ws('F', 'alveoli'), ws('F', 'wrapped'), ws('F', 'blood')
+WALLS_F, CELL_F = ws('F', 'walls'), ws('F', 'cell')
+OXY_G, CARBON_G, SLIPS2_G, LEAVE_G, BREATH_G = ws('G', 'oxygen'), ws('G', 'carbon'), ws('G', 'slips', 2), ws('G', 'leave'), ws('G', 'breath')
+WHAT_H, MOSTLY_H, RISING_H, CARBON_H, NOT_H = ws('H', 'what'), ws('H', 'mostly'), ws('H', 'rising'), ws('H', 'carbon'), ws('H', 'not')
+BRAINSTEM_H, SENSES_H, KEEPS_H, EVEN_H, SLEEP_H = ws('H', 'brainstem'), ws('H', 'senses'), ws('H', 'keeps'), ws('H', 'even'), ws('H', 'sleep')
+NEXT_K, BRAIN_K, BOSS_K, ALL_K, FOLLOW_S = ws('K', 'next'), ws('K', 'brain'), ws('K', 'boss'), ws('K', 'all'), ws('K', 'follow')
 
 
 def ramp(t, t0, d=0.3):
@@ -67,44 +66,47 @@ def bump(x, c, w):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW YOUR BODY WORKS', ROSE)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 1: ', WHITE), ('THE HEART', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 2: ', WHITE), ('THE LUNGS', YEL)], font(F_BLACK, 76)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('100,000 BEATS EVERY DAY', YEL)),
-          (PART_S, T['B'], badge('THE PUMP THAT NEVER STOPS')),
-          (T['B'], T['C'], badge('1 MUSCLE · 4 CHAMBERS', ROSE)),
-          (T['C'], T['D'], badge('RIGHT SIDE → LUNGS', BLUE_T)),
-          (T['D'], T['E'], badge('IN THE LUNGS: CO₂ OUT · O₂ IN', O2C)),
-          (T['E'], T['F'], badge('LEFT SIDE → WHOLE BODY', RED_T)),
-          (T['F'], T['G'], badge('4 VALVES = ONE-WAY DOORS')),
-          (T['G'], T['H'], badge('THE SPARK: YOUR PACEMAKER', YEL)),
-          (T['H'], T['K'], badge('5 LITERS EVERY MINUTE', GREEN))]
+BADGES = [(0.0, PART_S, badge('20,000 BREATHS EVERY DAY', YEL)),
+          (PART_S, T['B'], badge('BREATHING ON AUTOPILOT')),
+          (T['B'], T['C'], badge('THE SECRET: YOUR DIAPHRAGM', ROSE)),
+          (T['C'], T['D'], badge('BREATHE IN: THE CHEST GROWS', O2C)),
+          (T['D'], T['E'], badge('BREATHE OUT: JUST RELAX', CO2C)),
+          (T['E'], T['F'], badge('THE AIRWAY TREE', GREEN)),
+          (T['F'], T['G'], badge('480 MILLION AIR SACS', YEL)),
+          (T['G'], T['H'], badge('O₂ IN · CO₂ OUT', O2C)),
+          (T['H'], T['K'], badge('THE TRIGGER: CO₂', YEL))]
 TXT = {k: text_sprite([(k, c)], font(F_BLACK, 46), shadow=0.6) for k, c in
-       [('MUSCLE', ROSE), ('FIST', SKIN), ('HEART', ROSE), ('4 CHAMBERS', YEL), ('FROM BODY', BLUE_T), ('TO LUNGS', BLUE_T),
-        ('LOW O₂', BLUE_T), ('LUNGS', LUNG), ('CO₂ OUT', CO2C), ('O₂ IN', O2C), ('RICH IN O₂', RED_T),
-        ('TO WHOLE BODY', RED_T), ('SIGNAL?', YEL), ('PACEMAKER', YEL), ('5 LITERS', RED_T), ('1 MIN', WHITE),
-        ('≈ ALL YOUR BLOOD', RED_T), ('BREATHS A DAY', LUNG), ('BEATS A DAY', ROSE), ('≈', WHITE)]}
+       [('BREATHS A DAY', LUNG), ("LUNGS CAN'T PULL AIR IN", WHITE), ('DOME-SHAPED MUSCLE', ROSE), ('TIGHTENS → MOVES DOWN', YEL),
+        ('RIBS: UP & OUT', YEL), ('CHEST GETS BIGGER', WHITE), ('PRESSURE DROPS', BLUE_T), ('AIR RUSHES IN', O2C),
+        ('BREATHING OUT', CO2C), ('JUST RELAXES', WHITE), ('SPRING BACK', ROSE), ('AIR OUT', CO2C), ('2 BRONCHI', YEL),
+        ('SMALLER & SMALLER', WHITE), ('UPSIDE-DOWN TREE', GREEN), ('TINY AIR SACS', LUNG), ('WRAPPED IN BLOOD VESSELS', RED_T),
+        ('1 CELL THICK', YEL), ('O₂ → INTO YOUR BLOOD', O2C), ('CO₂ → OUT', CO2C), ('OUT WITH YOUR NEXT BREATH', CO2C),
+        ('WHAT MAKES YOU BREATHE?', YEL), ('MOSTLY: RISING CO₂', WHITE), ('BRAINSTEM SENSES IT', YEL),
+        ('AUTOMATIC BREATHING', O2C), ('EVEN WHILE YOU SLEEP', M_HI), ('NEURONS', WHITE)]}
 SMALL = {k: text_sprite([(k, c)], font(F_XBOLD, 30), tracking=2, shadow=0.5) for k, c in
-         [('YOUR RIGHT', M_LIGHT), ('YOUR LEFT', M_LIGHT), ('ATRIA', YEL), ('VENTRICLES', YEL), ('CO₂', (40, 46, 58)),
-          ('O₂', (12, 40, 64))]}
-BIG = {k: fit(text_sprite([(k, c)], font(F_BLACK, 130), stroke=6, shadow=0.8), 980) for k, c in
-       [('1 BEAT?', YEL), ('LUB', WHITE), ('DUB', WHITE)]}
+         [('PRESSURE', M_HI), ('CO₂', CO2C), ('O₂', O2C), ('O₂ ', (12, 40, 64)), ('CO₂ ', (40, 46, 58)), ('RISING', CO2C),
+          ('NOT LOW O₂', RED_T), ('AIR', M_HI), ('BLOOD', RED_T), ('Z', M_HI)]}
+BIG = {k: fit(text_sprite([(k, c)], font(F_BLACK, 120), stroke=6, shadow=0.8), 980) for k, c in
+       [('HOW?', YEL), ('THE BOSS', YEL)]}
+SPR_Q = text_sprite([('?', YEL)], font(F_BLACK, 70), stroke=4, shadow=0.6)
 SPR_HEAD1 = fit(text_sprite([('THE', WHITE)], font(F_BLACK, 110), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('HEART', YEL)], font(F_BLACK, 150), shadow=0.8))
-SPR_PART2 = fit(text_sprite([('PART 2: ', WHITE), ('THE LUNGS', YEL)], font(F_BLACK, 74)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 2', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
-JUG_LBL = {i: text_sprite([(f'{i} L', WHITE)], font(F_XBOLD, 30), shadow=0.4) for i in range(1, 6)}
+SPR_HEAD2 = fit(text_sprite([('LUNGS', YEL)], font(F_BLACK, 150), shadow=0.8))
+SPR_PART3 = fit(text_sprite([('PART 3: ', WHITE), ('THE BRAIN', YEL)], font(F_BLACK, 74)))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 3', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
 _num = {}
 
 
 def num_sprite(v, col, size=110):
     key = (v, col, size)
     if key not in _num:
-        _num[key] = text_sprite([(f'{v:,}', col)], font(F_BLACK, size), stroke=5, shadow=0.7)
+        _num[key] = text_sprite([(v if isinstance(v, str) else f'{v:,}', col)], font(F_BLACK, size), stroke=5, shadow=0.7)
     return _num[key]
 
 
@@ -129,76 +131,68 @@ def check(img, cx, cy, r, k=1.0):
     polyline(img, [(cx - r, cy), (cx - r * 0.3, cy + r * 0.7), (cx + r, cy - r * 0.7)], C3(GREEN, k), 12)
 
 
-HB_T = 0.8
-HB_T0 = BEAT_A - 0.27 * HB_T - 7 * HB_T          # an R-peak lands exactly on "beat"
+def seq_text(img, t, items, x=540, y=520):
+    for t0, t1, spr in items:
+        if t0 - 0.1 <= t < t1 + 0.1:
+            k = ramp(t, t0 - 0.1, 0.2) * (1 - ramp(t, t1 - 0.1, 0.2))
+            blit(img, spr, x, y, opacity=k, scale=1.15 - 0.15 * ramp(t, t0 - 0.1, 0.25))
 
 
-def hb_phase(t):
-    return ((t - HB_T0) / HB_T) % 1.0
+def breath_cycle(t, t0=0.0, P=2.4):
+    return 0.5 - 0.5 * math.cos(2 * math.pi * (t - t0) / P)
 
 
-def beat_sa(ph):
-    return bump(ph, 0.17, 0.05)
+def dia_y(x, flat):
+    base, h, wd = 212 + 24 * flat, 58 - 42 * flat, 272
+    return base - h * (1 - (x / wd) ** 2)
 
 
-def beat_sv(ph):
-    return bump(ph, 0.36, 0.08)
+AIR_PATHS = [Path([(0, -345), (0, -122), (sd * 98, -32), (sd * 150, 70)]) for sd in (-1, 1)]
 
 
-# ------------------------------------------------------------------ intro: beating heart, counter, monitor
-MON_Y, MON_X0, MON_X1, MON_PER = 1335, 90, 990, 2.4
+def chest_air(img, glow, X, vol, dv, k=1.0, gain=2.2, n=7):
+    """air particles in the windpipe: move in while the lungs fill, out while they empty"""
+    if k <= 0.01:
+        return
+    col = O2C if dv >= 0 else CO2C
+    inten = min(1.0, 0.3 + 25 * abs(dv))
+    for pi, P_ in enumerate(AIR_PATHS):
+        u = ((np.arange(n) / n) + gain * vol + 0.5 * pi / n) % 1.0
+        for (x, y), uu in zip(X(P_.at(u)), u):
+            q = k * inten * min(1.0, 5 * uu, 5 * (1 - uu))
+            if q > 0.12:                                          # fade = shrink (never darken: lungs are light)
+                r = 10 * X.s * q
+                circle(img, x, y, r + 2, C3(mixc(col, (10, 14, 24), 0.4)))
+                circle(img, x, y, r, C3(col))
+                circle(glow, x / 2, y / 2, r * 0.7, C3(col, 0.5 * q), s=1.0)
 
 
-def draw_monitor(img, glow, t, k=1.0):
-    head = (t % MON_PER) / MON_PER
-    xs = np.linspace(MON_X0, MON_X1, 300)
-    fr = (xs - MON_X0) / (MON_X1 - MON_X0)
-    age = (head - fr) % 1.0
-    tau = t - age * MON_PER
-    ys = MON_Y - 72 * ecg_wave(((tau - HB_T0) / HB_T) % 1.0)
-    pts = np.stack([xs, ys], 1)
-    line(img, MON_X0, MON_Y, MON_X1, MON_Y, C3(M_DARK, k), 2)
-    cur = fr <= head
-    old = fr > head + 0.05
-    if cur.sum() > 1:
-        fline(img, pts[cur], C3(ROSE, k), 5)
-        fline(glow, pts[cur] / 2, C3(ROSE, 0.5 * k), 4)
-    if old.sum() > 1:
-        fline(img, pts[old], C3(mixc(ROSE, DARK, 0.6), k), 4)
-    hi = int(np.argmin(np.abs(fr - head)))
-    circle(img, pts[hi, 0], pts[hi, 1], 9, C3(WHITE, k))
-    circle(glow, pts[hi, 0] / 2, pts[hi, 1] / 2, 14, C3(ROSE, 0.9 * k), s=1.0)
-
-
-U_SVC_RA = P_SVC.cum[2] / P_SVC.L
-U_PV_LA = P_PV.cum[1] / P_PV.L
-U_PV_AO = P_PV.cum[9] / P_PV.L
+# ------------------------------------------------------------------ A: intro (lungs breathe, counter, "how?")
+IX = Xf(540, 1020, 1.12)
 
 
 def scene_intro(img, glow, t):
-    ph = hb_phase(t)
-    big = 1 + 1.3 * pop_k(t, BEAT_A - 0.05, 0.7)
-    X = Xf(540, 1040, 0.70)
-    st = heart_state(cut=0.0, sa=beat_sa(ph), sv=beat_sv(ph) * big, outline_glow=0.55 * bump(ph, 0.3, 0.06) * big)
-    draw_heart(img, glow, X, st)
-    circle(glow, 270, 520, 170, C3(RED_B, 0.3 * bump(ph, 0.32, 0.09) * big), s=1.0)
-    # blood in the visible vessels
-    blood(img, glow, X, P_SVC, t, 190, 26, BLUE_B, u_hi=U_SVC_RA, fade_end=True)
-    for p in (P_TO_LL, P_TO_RL):
-        blood(img, glow, X, p, t, 190, 6, BLUE_B, u_lo=0.05)
-    blood(img, glow, X, P_PV, t, 190, 40, RED_B, u_lo=U_PV_AO, fade_end=True)
-    blood(img, glow, X, P_PV, t, 190, 40, RED_B, u_hi=U_PV_LA, fade_end=True)
-    draw_monitor(img, glow, t)
-    # counter: 0 -> 100,000 beats a day
-    kc = 1 - ramp(t, WHAT_A, 0.3)
-    if kc > 0.01:
-        v = int(round(7214 + 92786 * ease_out3(min(1.0, t / max(0.5, DAY_A + 0.05)))))
-        v = int(round(v / 37.0) * 37) if v < 100000 else 100000
-        blit(img, num_sprite(v, WHITE), 540, 548, opacity=kc, scale=1 + 0.12 * pop_k(t, DAY_A, 0.4))
-        blit(img, TXT['BEATS A DAY'], 540, 640, opacity=kc)
-    if t >= ONE_A - 0.1:
-        k = ease_out3((t - ONE_A + 0.1) / 0.3)
-        blit(img, BIG['1 BEAT?'], 540, 585, opacity=k, scale=1.5 - 0.5 * k)
+    b = breath_cycle(t, -0.6)
+    draw_chest(img, glow, IX, breath=b, flat=b, lift=0.6 * b, dia_k=0.3, rib_k=0.8)
+    chest_air(img, glow, IX, b, b - breath_cycle(t - 0.05, -0.6))
+    kc = 1 - ramp(t, PART_S - 0.3, 0.3)
+    v = int(round(1240 + 18760 * ease_out3(min(1.0, t / max(0.5, DAY_A + 0.05)))))
+    v = int(round(v / 13.0) * 13) if v < 20000 else 20000
+    blit(img, num_sprite(v, WHITE), 540, 525, opacity=kc, scale=1 + 0.12 * pop_k(t, DAY_A, 0.4))
+    blit(img, TXT['BREATHS A DAY'], 540, 615, opacity=kc)
+    k1 = ramp(t, CANT_A - 0.15, 0.2) * (1 - ramp(t, HOW_A - 0.15, 0.2))
+    if k1 > 0.01:
+        w = TXT["LUNGS CAN'T PULL AIR IN"].shape[1] / 2 - 10
+        rrect(img, 540 - w - 60, 1295, 540 + w + 10, 1375, 26, C3(DARK, 0.9 * k1))
+        rrect_outline(img, 540 - w - 60, 1295, 540 + w + 10, 1375, 26, C3(RED, k1), 4)
+        red_x(img, 540 - w - 15, 1335, 16, k1)
+        blit(img, TXT["LUNGS CAN'T PULL AIR IN"], 540 + 15, 1337, opacity=k1, scale=1 + 0.15 * pop_k(t, CANT_A - 0.15, 0.3))
+    if t >= HOW_A - 0.15:
+        k = ease_out3(ramp(t, HOW_A - 0.15, 0.3)) * kc
+        blit(img, BIG['HOW?'], 540, 1335, opacity=k, scale=1.5 - 0.5 * k)
+        x, y = IX.pt(0, 150)
+        blit(img, SPR_Q, x, y, opacity=k, scale=1 + 0.15 * math.sin(t * 8))
+        circle(glow, x / 2, y / 2, 40, C3(YEL, 0.5 * k), s=1.0)
 
 
 def scene_title(img, glow, t):
@@ -206,442 +200,422 @@ def scene_title(img, glow, t):
     blit(img, SPR_HEAD1, 540, 640, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
     blit(img, SPR_HEAD2, 540, 800, opacity=k2, scale=2.0 - k2)
-    ph = hb_phase(t)
-    X = Xf(540, 1150, 0.42)
-    draw_heart(img, glow, X, heart_state(cut=0.0, sa=beat_sa(ph), sv=beat_sv(ph), outline_glow=0.5 * bump(ph, 0.3, 0.06)))
-    circle(glow, 270, 575, 120, C3(RED_B, 0.3 * bump(ph, 0.32, 0.09)), s=1.0)
+    b = breath_cycle(t)
+    X = Xf(540, 1175, 0.6)
+    draw_chest(img, glow, X, breath=b, flat=b, lift=0.6 * b, dia_k=0.3, rib_k=0.8)
+    chest_air(img, glow, X, b, b - breath_cycle(t - 0.05))
 
 
-# ------------------------------------------------------------------ main heart scene (B .. G)
-KEYS = [(0.0, (370, 1010, 0.58)), (FOUR_B - 0.05, (370, 1010, 0.58)), (FOUR_B + 0.55, (540, 1010, 0.82)),
-        (T['C'] - 0.35, (540, 1010, 0.82)), (T['C'] + 0.3, (540, 1045, 0.72)),
-        (T['F'] - 0.35, (540, 1045, 0.72)), (T['F'] + 0.3, (540, 1075, 0.76)),
-        (T['G'] - 0.35, (540, 1075, 0.76)), (T['G'] + 0.3, (540, 990, 0.78))]
+# ------------------------------------------------------------------ B-D: diaphragm, ribs, pressure, air in/out
+CX = Xf(540, 1000, 1.38)
 
 
-def heart_xf(t):
-    for (t0, a), (t1, b) in zip(KEYS, KEYS[1:]):
-        if t < t1:
-            f = ease_io((t - t0) / max(1e-6, t1 - t0)) if t >= t0 else 0.0
-            return Xf(*(a[i] + (b[i] - a[i]) * f for i in range(3)))
-    return Xf(*KEYS[-1][1])
+def chest_state(t):
+    idle = 0.2 * breath_cycle(t) * ((1 - ramp(t, TIGHT_C - 0.4, 0.3)) + ramp(t, OUT2_D + 0.4, 0.4))
+    fl = eramp(t, TIGHT_C - 0.1, DOWN_C - TIGHT_C + 0.4)
+    li = eramp(t, LIFT_C - 0.15, OUT_C - LIFT_C + 0.45)
+    ai = eramp(t, AIR_C - 0.15, 0.8)
+    rel = eramp(t, RELAX_D - 0.15, 0.6)
+    defl = 0.35 * eramp(t, RELAX_D - 0.1, 0.6) + 0.65 * eramp(t, SPRING_D - 0.15, OUT2_D + 0.35 - SPRING_D)
+    infl = (0.45 * fl + 0.2 * li + 0.35 * ai) * (1 - defl)
+    if t > SPRING_D:
+        infl += 0.06 * math.sin(2 * math.pi * (t - SPRING_D) / 0.4) * math.exp(-(t - SPRING_D) / 0.35)
+    return max(0.0, infl) + idle, fl * (1 - rel) + idle, li * (1 - eramp(t, RELAX_D, 0.7)) + 0.5 * idle
 
 
-def HPt(t, x, y):
-    return heart_xf(t).pt(x, y)
+def pressure(t):
+    return (0.5 - 0.38 * eramp(t, DROPS_C - 0.05, 0.35) + 0.38 * eramp(t, AIR_C + 0.35, 0.7)
+            + 0.3 * bump(t, PUSH_D + 0.1, 0.55) + 0.015 * math.sin(t * 9))
 
 
-LUNG_S = 0.84
-LL_C, RL_C = (215, 872), (865, 872)
+CHEST_TXT = [(DOME_B, TIGHT_C, TXT['DOME-SHAPED MUSCLE']), (TIGHT_C, LIFT_C, TXT['TIGHTENS → MOVES DOWN']),
+             (LIFT_C, CHEST_C, TXT['RIBS: UP & OUT']), (CHEST_C, DROPS_C, TXT['CHEST GETS BIGGER']),
+             (DROPS_C, AIR_C, TXT['PRESSURE DROPS']), (AIR_C, T['D'], TXT['AIR RUSHES IN']),
+             (T['D'], RELAX_D, TXT['BREATHING OUT']), (RELAX_D, SPRING_D, TXT['JUST RELAXES']),
+             (SPRING_D, PUSH_D, TXT['SPRING BACK']), (PUSH_D, T['E'], TXT['AIR OUT'])]
 
 
-def lungs_k(t):
-    return eramp(t, LUNGS_C - 0.25, 0.35) * (1 - eramp(t, T['F'] - 0.35, 0.3))
+def scene_chest(img, glow, t):
+    b, fl, li = chest_state(t)
+    b0, _, _ = chest_state(t - 0.05)
+    dg = ramp(t, DIA_B - 0.1, 0.25) * (1 - ramp(t, DOWN_C + 0.6, 0.4)) * (0.65 + 0.35 * math.sin(t * 7))
+    dg = max(dg, 0.8 * ramp(t, RELAX_D - 0.1, 0.2) * (1 - ramp(t, RELAX_D + 0.7, 0.3)))
+    rg = ramp(t, RIBS_C - 0.15, 0.25) * (1 - ramp(t, OUT_C + 0.6, 0.4)) * (0.65 + 0.35 * math.sin(t * 7))
+    lg = 0.7 * ramp(t, AIR_C - 0.1, 0.2) * (1 - ramp(t, AIR_C + 0.9, 0.4))
+    draw_chest(img, glow, CX, breath=b, flat=fl, lift=li, dia_k=0.3 + 0.7 * ramp(t, DIA_B - 0.2, 0.3), rib_k=1.0,
+               dia_glow=dg, rib_glow=rg, lung_glow=lg)
+    chest_air(img, glow, CX, b, b - b0, gain=2.6)
+    seq_text(img, t, CHEST_TXT)
+    # diaphragm moves down / back up
+    k = ramp(t, TIGHT_C - 0.1, 0.2) * (1 - ramp(t, DOWN_C + 0.6, 0.3))
+    if k > 0.01:
+        x0, y0 = CX.pt(0, 40)
+        arrow(img, x0, y0, x0, y0 + 95 + 20 * math.sin(t * 6), C3(YEL, k), 12, 32)
+    k = ramp(t, RELAX_D - 0.1, 0.2) * (1 - ramp(t, SPRING_D - 0.1, 0.3))
+    if k > 0.01:
+        x0, y0 = CX.pt(0, 150)
+        arrow(img, x0, y0, x0, y0 - 95 - 20 * math.sin(t * 6), C3(WHITE, k), 12, 32)
+    # ribs lift up and out
+    k = ramp(t, LIFT_C - 0.1, 0.2) * (1 - ramp(t, OUT_C + 0.7, 0.3))
+    if k > 0.01:
+        for sd in (-1, 1):
+            x0, y0 = CX.pt(sd * 292, 40)
+            x1, y1 = CX.pt(sd * 335, -25)
+            arrow(img, x0, y0, x1, y1, C3(YEL, k), 10, 26)
+    # chest gets bigger
+    k = ramp(t, CHEST_C - 0.1, 0.2) * (1 - ramp(t, BIGGER_C + 0.8, 0.3))
+    if k > 0.01:
+        e = 10 * math.sin(t * 7)
+        for sd in (-1, 1):
+            x0, y0 = CX.pt(sd * 288, 125)
+            arrow(img, x0, y0, x0 + sd * (48 + e), y0, C3(WHITE, k), 10, 24)
+        x0, y0 = CX.pt(0, 262)
+        arrow(img, x0, y0 - 6, x0, y0 + 34 + e * 0.5, C3(WHITE, k), 10, 22)
+    # lungs spring back
+    k = ramp(t, SPRING_D - 0.1, 0.2) * (1 - ramp(t, OUT2_D + 0.4, 0.3))
+    if k > 0.01:
+        e = 8 * math.sin(t * 9)
+        for sd in (-1, 1):
+            x0, y0 = CX.pt(sd * 335, 60)
+            arrow(img, x0, y0, x0 - sd * (52 + e), y0, C3(ROSE, k), 10, 24)
+    # pressure gauge
+    kg = ramp(t, PRESSURE_C - 0.25, 0.25) * (1 - ramp(t, T['E'] - 0.45, 0.3))
+    if kg > 0.01:
+        p = pressure(t)
+        draw_gauge(img, glow, 175, 645, 62, p, kg)
+        blit(img, SMALL['PRESSURE'], 175, 742, opacity=kg)
+        if t >= DROPS_C - 0.1:
+            kd = ramp(t, DROPS_C - 0.1, 0.2) * (1 - ramp(t, AIR_C + 0.6, 0.3))
+            if kd > 0.02:
+                arrow(img, 270, 600, 270, 690, C3(BLUE_T, kd * kg), 10, 24)
+                circle(glow, 175 / 2, 645 / 2, 45, C3(BLUE_B, 0.6 * kd * kg), th=10, s=1.0)
 
 
-def valve_state(t):
-    av, sl = 1.0, 0.85                       # flow scenes: everything open enough for the particles
-    if t >= T['F'] - 0.3:
-        av, sl = 1.0, 0.0                    # filling phase
-        if t >= SNAP_F - 0.05:
-            av = 1 - ramp(t, SNAP_F - 0.05, 0.1)
-        if t >= SNAP_F + 0.6:
-            av = ramp(t, SNAP_F + 0.6, 0.25)
-        if t >= LUB_F - 0.06:
-            av = 1 - ramp(t, LUB_F - 0.06, 0.08)
-            sl = ramp(t, LUB_F + 0.12, 0.2)
-        if t >= DUB_F - 0.06:
-            sl = 1 - ramp(t, DUB_F - 0.06, 0.08)
-            av = ramp(t, DUB_F + 0.25, 0.3)
-    return dict(tri=av, mit=av, pul=sl, aor=sl)
+# ------------------------------------------------------------------ E: windpipe -> bronchi -> branches
+TXF = Xf(540, 990, 1.05)
+_leaves = [i for i, sg in enumerate(AIRTREE) if not sg['kids'] and sg['g'] >= 6]
+LEAF = max(_leaves, key=lambda i: AIRTREE[i]['p1'][1] - 0.3 * AIRTREE[i]['p1'][0])     # low on the right
+FOCUS = TXF.pt(*AIRTREE[LEAF]['p1'])
+_rng = np.random.default_rng(3)
+FLOW_LEAVES = list(_rng.choice(_leaves, 16, replace=False))
+GEN1 = [i for i, sg in enumerate(AIRTREE) if sg['g'] == 1]
+BRONCHIOLE_T = max((i for i, sg in enumerate(AIRTREE) if sg['g'] == 5),
+                   key=lambda i: -AIRTREE[i]['p1'][0] + 0.5 * AIRTREE[i]['p1'][1])          # low on the left
+TREE_TXT = [(TWO_E, SMALLER_E, TXT['2 BRONCHI']), (SMALLER_E, UPSIDE_E, TXT['SMALLER & SMALLER'])]
 
 
-def side_k(t):
-    kr = 1 - 0.55 * eramp(t, FLOWS_D - 0.1, 0.4) * (1 - eramp(t, T['F'] - 0.3, 0.4))
-    kl = 1 - 0.55 * eramp(t, RIGHT_C - 0.1, 0.3) * (1 - eramp(t, FLOWS_D - 0.1, 0.4))
-    return kr, kl
+def tree_xf(t):
+    z = 1 + 2.5 * eramp(t, T['F'] - 0.45, 0.6)
+    fx, fy = FOCUS
+    return Xf(fx + (TXF.cx - fx) * z, fy + (TXF.cy - fy) * z, TXF.s * z)
 
 
-def lung_loop(c, side):
-    cx, cy = c
-    s = LUNG_S
-    return Path([(cx - side * 10, cy - 4), (cx + side * 40 * s, cy - 60 * s), (cx + side * 75 * s, cy - 115 * s),
-                 (cx + side * 95 * s, cy), (cx + side * 75 * s, cy + 110 * s), (cx + side * 35 * s, cy + 70 * s),
-                 (cx - side * 10, cy + 10)])
+def scene_tree(img, glow, t):
+    X = tree_xf(t)
+    kl = ramp(t, T['E'] - 0.15, 0.3)
+    for p in TREE_LUNGS:
+        fpoly(img, X(p), C3(mixc(LUNG, DARK, 0.82), kl))
+        fline(img, X(p), C3(mixc(LUNG_D, DARK, 0.4), kl), 4, closed=True)
+
+    def gf(g):
+        if g == 0:
+            return 1.0
+        if g == 1:
+            return eramp(t, SPLITS_E - 0.1, 0.35)
+        t0 = SMALLER_E - 0.15 + (g - 2) * (BRANCHES_E + 0.45 - SMALLER_E) / 7
+        return eramp(t, t0, 0.28)
+    hl = {0: ramp(t, WINDPIPE_E - 0.1, 0.2) * (1 - ramp(t, SPLITS_E, 0.3)),
+          1: ramp(t, TWO_E - 0.1, 0.2) * (1 - ramp(t, SMALLER_E, 0.3))}
+    tg = 0.6 * bump(t, TREE_E + 0.1, 0.35)
+    if tg > 0.01:
+        hl = {g: max(hl.get(g, 0), tg) for g in range(9)}
+    draw_airtree(img, glow, X, gf, hl=hl)
+    # air flowing down the tree
+    grown = t >= BRANCHES_E + 0.5
+    ends = FLOW_LEAVES if grown else GEN1
+    for j, li in enumerate(ends):
+        P_ = Path(tree_path(li))
+        u = (j / len(ends) + (t - T['E']) * 260 / P_.L) % 1.0
+        x, y = X.pt(*P_.at(u)[0])
+        q = min(1.0, 6 * u, 6 * (1 - u))
+        if q > 0.12:
+            circle(img, x, y, 8 * X.s * q + 2, C3(mixc(O2C, DARK, 0.4)))
+            circle(img, x, y, 8 * X.s * q, C3(O2C))
+    seq_text(img, t, TREE_TXT)
+    if t >= UPSIDE_E - 0.15:
+        k = ramp(t, UPSIDE_E - 0.15, 0.25)
+        seq_text(img, t, [(UPSIDE_E, T['F'] + 0.5, TXT['UPSIDE-DOWN TREE'])], x=440)
+        draw_tree_icon(img, 875, 525, 0.9, math.pi * eramp(t, UPSIDE_E, 0.6), k)
 
 
-LOOP_L, LOOP_R = lung_loop(LL_C, -1), lung_loop(RL_C, 1)
+# ------------------------------------------------------------------ F-G: air sacs, capillaries, gas exchange
+def alv_xf(t):
+    e = eramp(t, T['F'] - 0.15, 0.6)
+    fx, fy = FOCUS
+    return Xf(fx + (540 - fx) * e, fy + (1065 - fy) * e, 0.12 + 0.88 * e)
 
 
-def lung_blood(img, glow, t, path, k):
-    if k <= 0.01:
-        return
-    n = 9
-    u = ((np.arange(n) / n) + t * 160 / path.L) % 1.0
-    pts = path.at(u)
-    ex = eramp(t, CARBON_D, 1.2)                 # gas exchange turns the blood red
-    for (x, y), uu in zip(pts, u):
-        f = ex * min(1.0, max(0.0, (uu - 0.3) / 0.35))
-        col = mixc(BLUE_B, RED_B, f)
-        circle(img, x, y, 9.5, C3(mixc(col, (10, 14, 24), 0.35), k))
-        circle(img, x, y, 8, C3(col, k))
+SAC_ANG = [2.4, 2.0, 1.2, 0.8, 3.0, 2.2, 1.6, 0.6, 2.6, 1.8, 1.0]
 
 
-def gas_bubbles(img, glow, t):
-    for c, side in ((LL_C, -1), (RL_C, 1)):
-        cx, cy = c
-        if t >= CARBON_D - 0.1:                   # CO2 leaves (up and out)
-            k = ramp(t, CARBON_D - 0.1, 0.3) * (1 - ramp(t, T['E'] + 0.4, 0.4))
-            for j in range(4):
-                f = ((t - CARBON_D) * 0.55 + j / 4) % 1.0
-                x = cx + side * (30 + 50 * math.sin(j * 2.1 + f * 3))
-                y = cy - 40 - 230 * f
-                q = k * min(1.0, 3 * (1 - f))
-                if q > 0.05:
-                    circle(img, x, y, 26 * q, C3(CO2C))
-                    blit(img, SMALL['CO₂'], x, y + 1, opacity=q, scale=0.75 * q)
-        if t >= OXY_D - 0.25:                     # O2 comes in (down into the lung)
-            k = ramp(t, OXY_D - 0.25, 0.3) * (1 - ramp(t, T['E'] + 0.4, 0.4))
-            for j in range(4):
-                f = ((t - OXY_D) * 0.55 + j / 4) % 1.0
-                x = cx + side * (55 + 40 * math.cos(j * 1.7 + f * 2))
-                y = cy - 270 + 230 * f
-                q = k * min(1.0, 3 * (1 - f), 4 * f)
-                if q > 0.05:
-                    circle(img, x, y, 24 * q, C3(O2C))
-                    blit(img, SMALL['O₂'], x, y + 1, opacity=q, scale=0.75 * q)
+def cap_blood(img, X, t, ox, k=1.0, n=16):
+    u = ((np.arange(n) / n) + t * 170 / P_CAP.L) % 1.0
+    loc = P_CAP.at(u)
+    for (lx, ly), (x, y) in zip(loc, X(loc)):
+        col = mixc(BLUE_B, RED_B, oxy_at(lx, ox))
+        r = 11 * X.s
+        circle(img, x, y, r + 1.5, C3(mixc(col, (10, 14, 24), 0.35), k))
+        circle(img, x, y, r, C3(col, k))
 
 
-def door_inset(img, glow, t):
-    k = ramp(t, ONEWAY_F - 0.2, 0.25) * (1 - ramp(t, SNAP_F + 0.7, 0.3))
-    if k <= 0.01:
-        return
-    cx, cy = 540, 600
-    rrect(img, cx - 250, cy - 72, cx + 250, cy + 72, 30, C3(DARK, k))
-    rrect_outline(img, cx - 250, cy - 72, cx + 250, cy + 72, 30, C3(M_LIGHT, k), 4)
-    rrect(img, cx - 228, cy - 46, cx + 228, cy + 46, 20, C3(mixc(DARK, RED_B, 0.3), k))
-    back = t >= DOORS_F + 0.35
-    op = 0.0 if back else ease_io(ramp(t, ONEWAY_F - 0.1, 0.25))
-    a = math.radians(75) * op
-    for hy, sg in ((cy - 46, 1), (cy + 46, -1)):
-        tx, ty = cx + 44 * math.sin(a), hy + sg * 44 * math.cos(a)
-        line(img, cx, hy, tx, ty, C3(VALVE, k), 10)
-        circle(img, cx, hy, 7, C3(VALVE, k))
-    if not back:
+def gas(img, X, t, spr, col, x, y, q):
+    if q > 0.05:
+        circle(img, x, y, 19 * X.s * q, C3(col))
+        blit(img, spr, x, y + 1, opacity=q, scale=0.62 * q * X.s)
+
+
+def wall_inset(img, glow, t, k):
+    cx, cy, r = 830, 700, 125
+    x0, y0, x1, y1 = cx - r - 4, cy - r - 4, cx + r + 4, cy + r + 4
+    sx, sy = alv_xf(t).pt(229, -158)
+    line(img, sx, sy, cx - r * 0.55, cy + r * 0.83, C3(M_HI, k), 4)
+    circle(img, sx, sy, 8, C3(M_HI, k))
+    before = img[y0:y1, x0:x1].copy()
+    rrect(img, x0 + 3, y0 + 3, cx - 16, y1 - 3, 0, C3(mixc(LUNG, DARK, 0.72)))    # inside the air sac
+    rrect(img, cx + 16, y0 + 3, x1 - 3, y1 - 3, 0, C3((92, 18, 34)))               # inside the capillary
+    for j in range(4):                                                         # two single-cell layers
+        yy = y0 + 4 + j * 64
+        for xa, col in ((cx - 16, (236, 150, 170)), (cx + 2, (224, 120, 132))):
+            rrect(img, xa, yy + 3, xa + 14, yy + 61, 7, C3(col))
+            circle(img, xa + 7, yy + 32, 6, C3(mixc(col, (90, 30, 60), 0.6)))
+    f = ((t - WALLS_F) * 0.45) % 1.0                                           # red blood cell drifting by
+    by = y0 + 30 + (y1 - y0 - 60) * f
+    cv2.ellipse(img, P(cx + 70, by), (int(34 * SC), int(24 * SC)), 0, 0, 360, C3(RED_B), -1, cv2.LINE_AA, SH)
+    cv2.ellipse(img, P(cx + 70, by), (int(16 * SC), int(10 * SC)), 0, 0, 360, C3(mixc(RED_B, DARK, 0.35)), -1, cv2.LINE_AA, SH)
+    for j in range(2):                                                         # O2 crosses in, CO2 crosses out
+        fo = ((t - WALLS_F) * 0.7 + j * 0.5) % 1.0
+        q = min(1.0, 5 * fo, 5 * (1 - fo))
+        oy = cy - 70 + 90 * j
+        circle(img, cx - 95 + 190 * fo, oy, 14 * q + 1, C3(O2C))
+        fc = ((t - WALLS_F) * 0.6 + j * 0.5 + 0.25) % 1.0
+        qc = min(1.0, 5 * fc, 5 * (1 - fc))
+        circle(img, cx + 95 - 190 * fc, oy + 45, 13 * qc + 1, C3(CO2C))
+    blit(img, SMALL['AIR'], cx - 60, cy + 50, scale=0.7)
+    blit(img, SMALL['BLOOD'], cx + 62, cy + 50, scale=0.7)
+    after = img[y0:y1, x0:x1].astype(np.float32)
+    mask = np.zeros((y1 - y0, x1 - x0), np.uint8)
+    cv2.circle(mask, P(cx - x0, cy - y0), r * SC, 255, -1, cv2.LINE_AA, SH)
+    m = (mask.astype(np.float32) / 255.0)[..., None] * k
+    img[y0:y1, x0:x1] = (before.astype(np.float32) * (1 - m) + after * m).astype(np.uint8)
+    circle(img, cx, cy, r, C3(M_HI, k), th=6)
+
+
+ALV_TXT = [(WRAPPED_F, WALLS_F, TXT['WRAPPED IN BLOOD VESSELS']), (WALLS_F, T['G'], TXT['1 CELL THICK']),
+           (OXY_G, CARBON_G, TXT['O₂ → INTO YOUR BLOOD']), (CARBON_G, LEAVE_G, TXT['CO₂ → OUT']),
+           (LEAVE_G, T['H'], TXT['OUT WITH YOUR NEXT BREATH'])]
+
+
+def scene_alveoli(img, glow, t):
+    X = alv_xf(t)
+    cap_k = eramp(t, WRAPPED_F - 0.1, 0.8)
+    ox = 0.12 * cap_k + 0.88 * eramp(t, OXY_G - 0.1, 2.0)
+    br = breath_cycle(t, 0.0, 2.6)
+    draw_sacs(img, glow, X, t, ox=ox, cap_k=cap_k, breath=br)
+    if cap_k > 0.01:
+        cap_blood(img, X, t, ox, cap_k)
+    if t >= ALV_F - 0.1:
+        g = ramp(t, ALV_F - 0.1, 0.25) * (1 - ramp(t, WRAPPED_F, 0.4))
+        for cx, cy, r in SACS:
+            x, y = X.pt(cx, cy)
+            circle(glow, x / 2, y / 2, r * X.s / 2, C3(YEL, 0.5 * g), th=6, s=1.0)
+    # gas exchange
+    ko = ramp(t, OXY_G - 0.2, 0.3) * (1 - ramp(t, T['H'] - 0.4, 0.3))
+    kc = ramp(t, CARBON_G - 0.2, 0.3) * (1 - ramp(t, T['H'] - 0.4, 0.3))
+    for i, (cx, cy, r) in enumerate(SACS):
+        a = SAC_ANG[i]
+        if ko > 0.01:
+            f = ((t - OXY_G) * 0.75 + i / 11) % 1.0
+            x, y = X.pt(cx + math.cos(a) * r * (0.1 + 0.95 * f), cy + math.sin(a) * r * (0.1 + 0.95 * f))
+            gas(img, X, t, SMALL['O₂ '], O2C, x, y, ko * min(1.0, 4 * f, 4 * (1 - f)))
+        if kc > 0.01 and i % 2 == 0:
+            f = ((t - CARBON_G) * 0.7 + i / 11) % 1.0
+            x, y = X.pt(cx - math.cos(a) * r * (1.05 - 0.95 * f), cy - math.sin(a) * r * (1.05 - 0.95 * f))
+            gas(img, X, t, SMALL['CO₂ '], CO2C, x, y, kc * min(1.0, 4 * f, 4 * (1 - f)))
+    kl = ramp(t, LEAVE_G - 0.2, 0.3) * (1 - ramp(t, T['H'] - 0.4, 0.3))
+    if kl > 0.01:
         for j in range(5):
-            f = ((t - ONEWAY_F) * 0.9 + j / 5) % 1.0
-            circle(img, cx - 210 + 420 * f, cy, 11, C3(RED_B, k * min(1, 4 * f) * min(1, 4 * (1 - f))))
-        arrow(img, cx - 200, cy - 100, cx + 200, cy - 100, C3(GREEN, k), 8, 22)
-        check(img, cx + 230, cy - 100, 18, k)
-    else:
-        kb = ramp(t, DOORS_F + 0.35, 0.2)
-        arrow(img, cx + 200, cy - 100, cx + 30, cy - 100, C3(RED, k * kb), 8, 22)
-        red_x(img, cx, cy - 100, 18, k * kb)
+            f = ((t - LEAVE_G) * 0.8 + j / 5) % 1.0
+            x, y = X.pt(0, -150 - 330 * f)
+            gas(img, X, t, SMALL['CO₂ '], CO2C, x, y, kl * min(1.0, 4 * f, 4 * (1 - f)))
+    # counter: 480 million air sacs
+    k = ramp(t, N480_F - 0.35, 0.25) * (1 - ramp(t, ALV_F + 0.9, 0.3))
+    if k > 0.01:
+        f = ease_out3(ramp(t, N480_F - 0.35, MILLION_F + 0.25 - N480_F))
+        v = int(round(480 * f)) * 1000000
+        blit(img, num_sprite(v, WHITE), 540, 515, opacity=k, scale=1 + 0.1 * pop_k(t, MILLION_F + 0.2, 0.4))
+        blit(img, TXT['TINY AIR SACS'], 540, 600, opacity=k)
+    seq_text(img, t, ALV_TXT)
+    ki = ramp(t, WALLS_F - 0.25, 0.3) * (1 - ramp(t, T['H'] - 0.45, 0.3))
+    if ki > 0.01:
+        wall_inset(img, glow, t, ki)
+
+
+# ------------------------------------------------------------------ H: what makes you breathe? (CO2 -> brainstem -> diaphragm)
+HB = Xf(330, 740, 0.6)
+HC = Xf(330, 1140, 0.5)
+CORD_TOP = HB.pt(108, 275)
+NERVES = [Path([CORD_TOP, (CORD_TOP[0], 1030), HC.pt(sd * 140, 172)]) for sd in (-1, 1)]
+BR_H = 1.7
+MX1, MX2 = 725, 945
+
+
+def h_breath(t):
+    """small idle breaths, a pause while CO2 builds up, then automatic breaths triggered by nerve signals"""
+    idle = 0.25 * breath_cycle(t, 0.0, 2.2) * (1 - ramp(t, RISING_H - 0.3, 0.4))
+    t0 = KEEPS_H - 0.2
+    auto = 0.9 * breath_cycle(t, t0, BR_H) if t >= t0 else 0.0
+    return idle + auto
+
+
+def co2_level(t):
+    v = 0.35 + 0.5 * eramp(t, RISING_H - 0.1, 1.2)
+    if t >= KEEPS_H - 0.2:
+        v -= 0.32 * eramp(t, KEEPS_H - 0.2, 1.0) * (0.75 + 0.25 * math.cos(2 * math.pi * (t - KEEPS_H + 0.2) / BR_H))
+    return v
+
+
+H_TXT = [(WHAT_H, MOSTLY_H, TXT['WHAT MAKES YOU BREATHE?']), (MOSTLY_H, BRAINSTEM_H, TXT['MOSTLY: RISING CO₂']),
+         (BRAINSTEM_H, KEEPS_H, TXT['BRAINSTEM SENSES IT']), (KEEPS_H, EVEN_H, TXT['AUTOMATIC BREATHING']),
+         (EVEN_H, T['K'] + 0.3, TXT['EVEN WHILE YOU SLEEP'])]
+
+
+def scene_control(img, glow, t):
+    sg = ramp(t, BRAINSTEM_H - 0.1, 0.25) * (0.6 + 0.4 * math.sin(t * 8))
+    draw_brain(img, glow, HB, stem_glow=sg)
+    for P_ in NERVES:
+        fline(img, P_.p, C3(mixc(YEL, DARK, 0.55)), 6)
+    b = h_breath(t)
+    b0 = h_breath(t - 0.05)
+    draw_chest(img, glow, HC, breath=b, flat=b, lift=0.6 * b, rib_k=0.9)
+    chest_air(img, glow, HC, b, b - b0, gain=1.6, n=5)
+    if t >= SENSES_H - 0.1:                                       # brainstem senses the CO2
+        x, y = HB.pt(100, 190)
+        for j in range(2):
+            f = ((t - SENSES_H) * 1.2 + j * 0.5) % 1.0
+            circle(img, x, y, 20 + 70 * f, C3(YEL, (1 - f) * ramp(t, SENSES_H - 0.1, 0.2)), th=4)
+    if t >= KEEPS_H - 0.2 - 0.45:                                 # nerve signals, one per breath
+        for n in range(-1, 8):
+            ts = KEEPS_H - 0.2 + n * BR_H - 0.45
+            f = (t - ts) / 0.45
+            if 0 <= f <= 1:
+                for P_ in NERVES:
+                    x, y = P_.at(f)[0]
+                    circle(img, x, y, 11, C3(WHITE))
+                    circle(glow, x / 2, y / 2, 16, C3(YEL, 0.9), s=1.0)
+        for n in range(0, 8):
+            g = bump(t, KEEPS_H - 0.2 + n * BR_H, 0.25)
+            if g > 0.02:
+                fline(glow, HC(dia_curve(b)) / 2, C3(YEL, 0.7 * g), 10)
+    # meters: CO2 rises, O2 stays high
+    km = ramp(t, T['H'] - 0.2, 0.3)
+    co2 = co2_level(t)
+    draw_meter(img, glow, MX1, 680, 1120, 80, co2, CO2C, km, thr=0.7)
+    draw_meter(img, glow, MX2, 680, 1120, 80, 0.9 + 0.02 * math.sin(t * 3), O2C, km)
+    blit(img, SMALL['CO₂'], MX1, 640, opacity=km)
+    blit(img, SMALL['O₂'], MX2, 640, opacity=km)
+    if co2 > 0.7:
+        rrect_outline(glow, MX1 - 52, 668, MX1 + 52, 1132, 22, C3(YEL, 0.8 * min(1.0, (co2 - 0.7) * 8)), 8, s=0.5)
+    if t >= RISING_H - 0.1:
+        k = ramp(t, RISING_H - 0.1, 0.25)
+        arrow(img, MX1, 1215, MX1, 1150 - 8 * math.sin(t * 7), C3(CO2C, k), 10, 24)
+        blit(img, SMALL['RISING'], MX1, 1250, opacity=k)
+    if t >= CARBON_H - 0.1:
+        check(img, MX1, 1305, 24, ramp(t, CARBON_H - 0.1, 0.25))
+    if t >= NOT_H - 0.1:
+        k = ramp(t, NOT_H - 0.1, 0.25)
+        red_x(img, MX2, 1190, 26, k)
+        blit(img, SMALL['NOT LOW O₂'], MX2, 1250, opacity=k, scale=1 + 0.2 * pop_k(t, NOT_H, 0.3))
+    seq_text(img, t, H_TXT)
+    if t >= EVEN_H - 0.1:                                        # night: dim the scene, moon + Zzz
+        kn = ramp(t, EVEN_H - 0.1, 0.4)
+        night = np.array((8, 12, 40), np.float32)
+        img[440:1400] = (img[440:1400].astype(np.float32) * (1 - 0.3 * kn) + night * 0.3 * kn).astype(np.uint8)
+        draw_moon(img, glow, 585, 610, 38, kn)
         for j in range(3):
-            f = ((t - DOORS_F) * 0.8 + j / 3) % 1.0
-            circle(img, cx + 200 - 150 * f, cy, 11, C3(RED_B, k * kb * min(1, 4 * f)))
+            f = ((t - EVEN_H) * 0.6 + j / 3) % 1.0
+            blit(img, SMALL['Z'], 500 + 70 * f + 12 * j, 650 - 110 * f, opacity=kn * min(1.0, 4 * (1 - f), 6 * f),
+                 scale=0.8 + 0.6 * f)
 
 
-def ecg_g(tau):
-    tau = np.asarray(tau, np.float64)
-    g = lambda c, w: np.exp(-((tau - c) / w) ** 2)
-    p_t, r_t = TOP_G + 0.35, BOTTOM_G + 0.05
-    return 0.24 * g(p_t, 0.12) - 0.12 * g(r_t - 0.045, 0.02) + 1.0 * g(r_t, 0.03) - 0.26 * g(r_t + 0.05, 0.025) + 0.3 * g(r_t + 0.55, 0.13)
-
-
-G_T0, G_T1, ECG_Y, ECG_X0, ECG_X1 = ELEC_G - 0.2, T['H'] - 0.25, 1338, 150, 930
-
-
-def ecg_x(tau):
-    return ECG_X0 + (tau - G_T0) / (G_T1 - G_T0) * (ECG_X1 - ECG_X0)
-
-
-def draw_ecg_g(img, glow, t, k):
-    line(img, ECG_X0, ECG_Y, ECG_X1, ECG_Y, C3(M_DARK, k), 2)
-    if t < G_T0:
-        return
-    th = min(t, G_T1)
-    taus = np.linspace(G_T0, th, max(2, int(500 * (th - G_T0) / (G_T1 - G_T0))))
-    pts = np.stack([ecg_x(taus), ECG_Y - 82 * ecg_g(taus)], 1)
-    fline(img, pts, C3(ROSE, k), 5)
-    fline(glow, pts / 2, C3(ROSE, 0.5 * k), 4)
-    circle(img, pts[-1, 0], pts[-1, 1], 9, C3(WHITE, k))
-    circle(glow, pts[-1, 0] / 2, pts[-1, 1] / 2, 14, C3(ROSE, 0.9 * k), s=1.0)
-    p_t, r_t = TOP_G + 0.35, BOTTOM_G + 0.05
-    if t >= p_t:
-        blit(img, SMALL['ATRIA'], ecg_x(p_t), ECG_Y - 52, opacity=k * ramp(t, p_t, 0.2))
-    if t >= r_t:
-        blit(img, SMALL['VENTRICLES'], ecg_x(r_t) - 20, ECG_Y - 118, opacity=k * ramp(t, r_t, 0.2))
-
-
-SIG_A = Path([SA_NODE, (-110, -60), (-40, -95), (40, -110), (120, -100), (190, -80)])
-SIG_B = Path([SA_NODE, (-120, -60), (-60, -25), AV_NODE])
-
-
-def scene_heart(img, glow, t):
-    X = heart_xf(t)
-    kr, kl = side_k(t)
-    ph = hb_phase(t)
-    amp = 0.45
-    sa, sv = amp * beat_sa(ph), amp * beat_sv(ph)
-    if t >= T['F'] - 0.3:
-        sa = 0.0
-        sv = 0.9 * bump(t, LUB_F + 0.25, 0.2)
-    if t >= T['G'] - 0.3:
-        sa = 1.2 * bump(t, TOP_G + 0.45, 0.28)
-        sv = 1.2 * bump(t, BOTTOM_G + 0.25, 0.28)
-    if PUMPS_C - 0.1 <= t < T['F'] - 0.3:
-        sv += 0.9 * bump(t, PUMPS_C + 0.15, 0.18) + 0.9 * bump(t, PUSH_E + 0.15, 0.18)
-    cut = eramp(t, CHAMB_B - 0.05, 0.6)
-    vg = {}
-    if VALVES_F - 0.1 <= t < SNAP_F + 0.4:
-        g = ramp(t, VALVES_F - 0.1, 0.2) * (0.6 + 0.4 * math.sin(t * 9))
-        vg = dict(tri=g, mit=g, pul=g, aor=g)
-    vg = {n: max(vg.get(n, 0), pop_k(t, SNAP_F, 0.6)) for n in ('tri', 'mit', 'pul', 'aor')} if t >= SNAP_F else vg
-    if t >= LUB_F - 0.05:
-        for n in ('tri', 'mit'):
-            vg[n] = max(vg.get(n, 0), pop_k(t, LUB_F - 0.02, 0.6))
-    if t >= DUB_F - 0.05:
-        for n in ('pul', 'aor'):
-            vg[n] = max(vg.get(n, 0), pop_k(t, DUB_F - 0.02, 0.6))
-    wall = ramp(t, THICK_E - 0.1, 0.3) * (1 - ramp(t, PUSH_E + 0.3, 0.4)) * (0.7 + 0.3 * math.sin(t * 8))
-    og = 0.8 * pop_k(t, MUSCLE_B, 0.9)
-    lk = lungs_k(t)
-    if lk > 0.01:                                  # lungs + their connections
-        br = 0.5 - 0.5 * math.cos((t - LUNGS_C) * 2 * math.pi / 2.2)
-        tint = eramp(t, CARBON_D, 1.2)
-        for c, side, end in ((LL_C, -1, P_TO_LL.p[-1]), (RL_C, 1, P_TO_RL.p[-1])):
-            e = X.pt(*end)
-            tube(img, [e, (c[0] - side * 6, c[1] - 4)], 40 * X.s, BLUE_V, lk)
-            draw_lung(img, glow, c[0], c[1], LUNG_S, side, breath=br, k=lk, tint=tint)
-        for pv in PV_R:
-            a = X.pt(*pv[0])
-            tube(img, [(RL_C[0] - 6, RL_C[1] + 8), a], 30 * X.s, RED_V, lk * max(0.5, kl))
-    st = heart_state(cut=cut, sa=sa, sv=sv, kr=kr, kl=kl, valves=valve_state(t), vglow=vg, wall=wall, outline_glow=og)
-    draw_heart(img, glow, X, st)
-    # chamber highlights in B
-    if T['B'] <= t < T['C'] + 0.2:
-        ke = 1 - ramp(t, T['C'] - 0.3, 0.4)
-        for t0, pts, col in ((ATRIA_B, ((-150, -85), (160, -92)), YEL), (VENT_B, ((-100, 130), (135, 120)), YEL)):
-            g = ramp(t, t0 - 0.1, 0.25) * (0.5 + 0.5 * pop_k(t, t0, 0.8)) * ke
-            if g > 0:
-                for p in pts:
-                    x, y = X.pt(*p)
-                    circle(glow, x / 2, y / 2, 70 * X.s, C3(col, 0.45 * g), th=10, s=1.0)
-    # blood flow
-    fk = 1 - ramp(t, T['F'] - 0.4, 0.3)
-    if fk > 0.01 and t >= COMING_C - 0.2:
-        kb = ramp(t, COMING_C - 0.2, 0.3) * fk
-        blood(img, glow, X, P_SVC, t, 175, 17, BLUE_B, k=kb, u_hi=1.0, r=11)
-        blood(img, glow, X, P_IVC, t, 175, 17, BLUE_B, k=kb, u_hi=1.0, phase=0.5, r=11)
-        ko = ramp(t, PUMPS_C - 0.2, 0.3) * fk
-        blood(img, glow, X, P_TO_LL, t, 175, 4, BLUE_B, k=ko, r=11)
-        blood(img, glow, X, P_TO_RL, t, 175, 4, BLUE_B, k=ko, phase=0.3, r=11)
-        lung_blood(img, glow, t, LOOP_L, ramp(t, LUNGS_C - 0.1, 0.3) * fk)
-        lung_blood(img, glow, t, LOOP_R, ramp(t, LUNGS_C - 0.1, 0.3) * fk)
-        kp = ramp(t, FLOWS_D - 0.2, 0.3) * fk
-        blood(img, glow, X, P_PV, t, 175, 24, RED_B, k=kp, u_hi=U_PV_AO, r=11)
-        ka = ramp(t, PUSH_E - 0.1, 0.3) * fk
-        blood(img, glow, X, P_PV, t, 175, 24, RED_B, k=ka, u_lo=U_PV_AO, fade_end=True, r=11)
-        for j, pb in enumerate(P_BR):
-            blood(img, glow, X, pb, t, 175, 4, RED_B, k=ka, u_lo=0.55, phase=0.33 * j, fade_end=True)
-    # --- B: muscle, fist, chambers
-    if T['B'] - 0.2 <= t < CHAMB_B + 0.4:
-        k = ramp(t, MUSCLE_B - 0.1, 0.25) * (1 - ramp(t, FOUR_B, 0.3))
-        blit(img, TXT['MUSCLE'], 370, 690, opacity=k, scale=1.2 - 0.2 * ramp(t, MUSCLE_B - 0.1, 0.25))
-        kf = ease_out3(ramp(t, FIST_B - 0.15, 0.3)) * (1 - ramp(t, FOUR_B + 0.05, 0.3))
-        if kf > 0.01:
-            draw_fist(img, 790, 1000, 1.0 * (1.3 - 0.3 * kf), kf)
-            blit(img, TXT['FIST'], 790, 1240, opacity=kf)
-            blit(img, TXT['HEART'], 370, 1240, opacity=kf)
-            blit(img, TXT['≈'], 585, 1010, opacity=kf, scale=1.6)
-    if CHAMB_B - 0.1 <= t < T['C'] - 0.1:
-        k = ramp(t, CHAMB_B - 0.1, 0.25) * (1 - ramp(t, T['C'] - 0.4, 0.3))
-        blit(img, TXT['4 CHAMBERS'], 540, 560, opacity=k, scale=1.2 - 0.2 * ramp(t, CHAMB_B - 0.1, 0.25))
-    if ATRIA_B - 0.1 <= t < T['F'] - 0.1:
-        k = ramp(t, ATRIA_B - 0.1, 0.3) * (1 - ramp(t, T['F'] - 0.4, 0.3))
-        blit(img, SMALL['YOUR RIGHT'], 200, 478, opacity=k)
-        blit(img, SMALL['YOUR LEFT'], 880, 478, opacity=k)
-    # --- C: right side -> lungs
-    if T['C'] - 0.2 <= t < T['D'] + 0.3:
-        ke = 1 - ramp(t, T['D'], 0.3)
-        k = ramp(t, COMING_C - 0.2, 0.25) * ke
-        x, y = X.pt(-182, -440)
-        blit(img, TXT['FROM BODY'], x, y - 50, opacity=k)
-        if k > 0.01:
-            xi, yi = X.pt(-272, 330)
-            arrow(img, xi - 60, yi + 70, xi - 8, yi + 10, C3(BLUE_T, k), 8, 22)
-        kl_ = ramp(t, LOW_C - 0.1, 0.25) * ke
-        if kl_ > 0.01:
-            x, y = X.pt(-150, -85)
-            rrect(img, x - 100, y - 34, x + 100, y + 34, 18, C3(DARK, 0.85 * kl_))
-            blit(img, TXT['LOW O₂'], x, y, opacity=kl_, scale=1 + 0.25 * pop_k(t, LOW_C, 0.3))
-        kt = ramp(t, PUMPS_C - 0.1, 0.25) * ke
-        if kt > 0.01:
-            blit(img, TXT['TO LUNGS'], 540, 590, opacity=kt)
-            arrow(img, 410, 590, 300, 640, C3(BLUE_T, kt), 8, 22)
-            arrow(img, 670, 590, 780, 640, C3(BLUE_T, kt), 8, 22)
-    if LUNGS_C - 0.2 <= t < T['F'] - 0.1:
-        k = lk
-        blit(img, TXT['LUNGS'], LL_C[0], 1100, opacity=k)
-        blit(img, TXT['LUNGS'], RL_C[0], 1100, opacity=k)
-    # --- D: gas exchange, back to the left side
-    if T['D'] - 0.2 <= t < T['E'] + 0.9:
-        gas_bubbles(img, glow, t)
-        ke = 1 - ramp(t, T['E'] - 0.2, 0.3)
-        k1 = ramp(t, CARBON_D - 0.1, 0.25) * (1 - ramp(t, PICKS_D - 0.1, 0.25))
-        blit(img, TXT['CO₂ OUT'], 540, 590, opacity=k1, scale=1.2 - 0.2 * ramp(t, CARBON_D - 0.1, 0.25))
-        k2 = ramp(t, PICKS_D - 0.1, 0.25) * (1 - ramp(t, FLOWS_D - 0.1, 0.25))
-        blit(img, TXT['O₂ IN'], 540, 590, opacity=k2, scale=1.2 - 0.2 * ramp(t, PICKS_D - 0.1, 0.25))
-        k3 = ramp(t, FLOWS_D - 0.1, 0.25) * ke
-        blit(img, TXT['RICH IN O₂'], 540, 590, opacity=k3, scale=1.2 - 0.2 * ramp(t, FLOWS_D - 0.1, 0.25))
-        if t >= LEFT_D - 0.1:
-            g = ramp(t, LEFT_D - 0.1, 0.25) * ke
-            for p in ((160, -92), (135, 120)):
-                x, y = X.pt(*p)
-                circle(glow, x / 2, y / 2, 70 * X.s, C3(RED_B, 0.5 * g), th=10, s=1.0)
-    if T['C'] - 0.1 <= t < T['D']:
-        g = ramp(t, RIGHT_C - 0.1, 0.25) * (1 - ramp(t, T['D'] - 0.3, 0.3))
-        for p in ((-150, -85), (-100, 130)):
-            x, y = X.pt(*p)
-            circle(glow, x / 2, y / 2, 70 * X.s, C3(BLUE_B, 0.5 * g), th=10, s=1.0)
-    # --- E: thickest wall, aorta, whole body
-    if WHOLE_E - 0.1 <= t < T['F'] + 0.1:
-        k = ramp(t, WHOLE_E - 0.1, 0.25) * (1 - ramp(t, T['F'] - 0.3, 0.3))
-        blit(img, TXT['TO WHOLE BODY'], 540, 560, opacity=k, scale=1.2 - 0.2 * ramp(t, WHOLE_E - 0.1, 0.25))
-        for a, b in AO_BR:
-            x0, y0 = X.pt(*b)
-            arrow(img, x0, y0 - 6, x0 + (x0 - 650) * 0.15, y0 - 60, C3(RED_T, k), 8, 20)
-        x0, y0 = X.pt(255, -60)
-        arrow(img, x0 + 70, y0 - 40, x0 + 110, y0 + 90, C3(RED_T, k), 8, 22)
-    # --- F: valves
-    door_inset(img, glow, t)
-    for spr, t0, x in ((BIG['LUB'], LUB_F, 330), (BIG['DUB'], DUB_F, 750)):
-        if t0 - 0.05 <= t < T['G'] + 0.1:
-            k = ease_out3(ramp(t, t0 - 0.05, 0.2)) * (1 - ramp(t, T['G'] - 0.3, 0.3))
-            blit(img, spr, x, 600, opacity=k, scale=1.5 - 0.5 * k)
-            circle(glow, x / 2, 300, 70, C3(ROSE, 0.3 * pop_k(t, t0, 0.5)), s=1.0)
-    # --- G: the electrical signal
-    if T['G'] - 0.3 <= t < T['H'] + 0.2:
-        kg = ramp(t, T['G'] - 0.3, 0.3)
-        k = ramp(t, SIGNAL_G - 0.1, 0.25) * (1 - ramp(t, SINO_G - 0.1, 0.3))
-        blit(img, TXT['SIGNAL?'], 540, 600, opacity=k, scale=1.2 - 0.2 * ramp(t, SIGNAL_G - 0.1, 0.25))
-        if t >= SINO_G - 0.15:
-            kn = ramp(t, SINO_G - 0.15, 0.25)
-            x, y = X.pt(*SA_NODE)
-            pulse = 0.5 + 0.5 * math.sin(t * 7)
-            circle(img, x, y, 15, C3(YEL, kn))
-            circle(img, x, y, 15 + 10 * pulse, C3(YEL, kn * (1 - pulse)), th=3)
-            circle(glow, x / 2, y / 2, 20 + 6 * pulse, C3(YEL, 0.8 * kn), s=1.0)
-        if t >= PACE_G - 0.1:
-            k = ramp(t, PACE_G - 0.1, 0.25)
-            blit(img, TXT['PACEMAKER'], 760, 600, opacity=k, scale=1.2 - 0.2 * k)
-        if t >= SPARK_G - 0.1:
-            f = eramp(t, SPARK_G - 0.1, 0.9)
-            for pth in (SIG_A, SIG_B):
-                n = max(2, int(40 * f))
-                pts = X(pth.at(np.linspace(0, f, n)))
-                fline(img, pts, C3(YEL), 6)
-                fline(glow, pts / 2, C3(YEL, 0.8), 6)
-                hx, hy = pts[-1]
-                circle(img, hx, hy, 10, C3(WHITE))
-            ga = bump(t, TOP_G + 0.45, 0.35)
-            for p in ((-150, -85), (160, -92)):
-                x, y = X.pt(*p)
-                circle(glow, x / 2, y / 2, 62 * X.s, C3(YEL, 0.55 * ga), th=12, s=1.0)
-        if t >= BOTTOM_G - 0.6:
-            f = eramp(t, BOTTOM_G - 0.6, 0.6)
-            for pth in BUNDLE:
-                pp = Path(pth)
-                n = max(2, int(40 * f))
-                pts = X(pp.at(np.linspace(0, f, n)))
-                fline(img, pts, C3(YEL), 6)
-                fline(glow, pts / 2, C3(YEL, 0.8), 6)
-            gv = bump(t, BOTTOM_G + 0.25, 0.35)
-            for p in ((-100, 130), (135, 120)):
-                x, y = X.pt(*p)
-                circle(glow, x / 2, y / 2, 75 * X.s, C3(YEL, 0.55 * gv), th=12, s=1.0)
-        draw_ecg_g(img, glow, t, kg)
-
-
-LABELS = [('RIGHT ATRIUM', BLUE_T, 205, 760, lambda t: HPt(t, -175, -95), ATRIA_B, T['C'] - 0.4),
-          ('LEFT ATRIUM', RED_T, 875, 760, lambda t: HPt(t, 190, -100), ATRIA_B + 0.1, T['C'] - 0.4),
-          ('RIGHT VENTRICLE', BLUE_T, 290, 1325, lambda t: HPt(t, -110, 140), VENT_B, T['C'] - 0.4),
-          ('LEFT VENTRICLE', RED_T, 790, 1325, lambda t: HPt(t, 140, 130), VENT_B + 0.1, T['C'] - 0.4),
-          ('THICKEST WALL', YEL, 860, 1255, lambda t: HPt(t, 240, 110), THICK_E - 0.05, T['F'] - 0.4),
-          ('AORTA', RED_T, 890, 655, lambda t: HPt(t, 215, -370), ws('E', 'aorta') - 0.05, T['F'] - 0.4),
-          ('SINOATRIAL (SA) NODE', YEL, 300, 560, lambda t: HPt(t, *SA_NODE), SINO_G - 0.05, T['H'] - 0.4)]
-
-
-# ------------------------------------------------------------------ H: five liters a minute
-BX = Xf(290, 985, 0.78)
-P_ART = [Path(p) for p in BODY_ART]
-P_VEN = [Path([(x + 14, y + 6) for x, y in reversed(p)]) for p in BODY_ART]
-
-
-def scene_liters(img, glow, t):
-    fill = eramp(t, ALL_H - 0.1, 0.6)
-    draw_body(img, glow, BX, 1.0, fill)
-    for p in P_VEN:
-        fline(img, BX(p.p), C3(BLUE_V), 9)
-    for p in P_ART:
-        fline(img, BX(p.p), C3(RED_V), 9)
-    for p in P_ART:
-        blood(img, glow, BX, p, t, 220, max(3, int(p.L / 55)), RED_B, r=7)
-    for p in P_VEN:
-        blood(img, glow, BX, p, t, 220, max(3, int(p.L / 55)), BLUE_B, r=7)
-    ph = hb_phase(t)
-    hx, hy = BX.pt(22, -130)
-    mini_heart(img, glow, hx, hy, 26, RED_B, beat=bump(ph, 0.32, 0.08))
-    if t >= ALL_H - 0.1:
-        k = ramp(t, ALL_H - 0.1, 0.25)
-        blit(img, TXT['≈ ALL YOUR BLOOD'], 300, 548, opacity=k, scale=1.2 - 0.2 * k)
-    level = 0.0
-    if t >= FIVE_H - 0.2:
-        level = eramp(t, FIVE_H - 0.2, MINUTE_H + 0.5 - FIVE_H)
-    kj = ramp(t, T['H'] - 0.15, 0.3)
-    draw_jug(img, glow, 790, 1010, level, kj, JUG_LBL)
-    if level > 0.01 and level < 0.999:                     # stream into the jug
-        line(img, 790, 760, 790, 1190 - 350 * level, C3(RED_B), 16)
-    frac = eramp(t, EVERY_H - 0.1, MINUTE_H + 0.5 - EVERY_H)
-    stopwatch(img, glow, 790, 655, 62, frac, kj)
-    if t >= MINUTE_H - 0.1:
-        blit(img, TXT['1 MIN'], 628, 655, opacity=ramp(t, MINUTE_H - 0.1, 0.25))
-    if t >= FIVE_H - 0.1:
-        k = ramp(t, FIVE_H - 0.1, 0.25)
-        blit(img, TXT['5 LITERS'], 790, 1285, opacity=k, scale=1.2 - 0.2 * k)
-
-
-# ------------------------------------------------------------------ K: teaser lungs
-KLC = 540, 905
+# ------------------------------------------------------------------ K: teaser brain
+KB = Xf(540, 845, 1.0)
+_r2 = np.random.default_rng(9)
+SYN_PH = _r2.uniform(0, 1, len(SYN))
+SYN_PER = _r2.uniform(0.9, 1.6, len(SYN))
+STEM_END = KB.pt(108, 275)
+LINKS = [Path([STEM_END, (STEM_END[0] - 120, 1085), (235, 1050)]), Path([STEM_END, (STEM_END[0] + 70, 1090), (812, 1040)])]
 
 
 def scene_teaser(img, glow, t):
-    br = 0.5 - 0.5 * math.cos((t - T['K']) * 2 * math.pi / 1.7)
-    s = 1.02
-    draw_trachea(img, KLC[0], KLC[1], s)
-    draw_lung(img, glow, KLC[0] - 122, KLC[1], s, -1, breath=br)
-    draw_lung(img, glow, KLC[0] + 122, KLC[1], s, 1, breath=br)
-    inhale = math.sin((t - T['K']) * 2 * math.pi / 1.7) > 0
-    for j in range(6):
-        f = ((t * 0.9) + j / 6) % 1.0
-        y = KLC[1] - 265 * s + 150 * s * (f if inhale else 1 - f)
-        circle(img, KLC[0], y, 8, C3(O2C if inhale else CO2C, 0.9))
-    if t >= TWENTY_K - 0.1:
-        k = ramp(t, TWENTY_K - 0.1, 0.25)
-        v = int(round(20000 * ease_out3(ramp(t, TWENTY_K - 0.1, DAY_K - TWENTY_K + 0.1))))
-        v = int(round(v / 13.0) * 13) if v < 20000 else 20000
-        blit(img, num_sprite(v, WHITE, 100), 540, 510, opacity=k)
-        blit(img, TXT['BREATHS A DAY'], 540, 595, opacity=k)
-    blit(img, SPR_PART2, W / 2, 1180)
+    act = 0.35 + 0.65 * ramp(t, BOSS_K - 0.1, 0.3)
+    kb = ramp(t, BOSS_K - 0.1, 0.2)
+    draw_brain(img, glow, KB, glow_k=0.4 + 0.5 * kb * (0.6 + 0.4 * math.sin(t * 6)), stem_glow=0.5 * ramp(t, ALL_K - 0.2, 0.3))
+    for e, (i, j) in enumerate(SYN):                              # neurons firing: bright dot + short trail
+        f = ((t * act) / SYN_PER[e] + SYN_PH[e]) % 1.0
+        if f < 0.22:
+            q = f / 0.22
+            a, b = np.asarray(KB.pt(*NEURONS[i])), np.asarray(KB.pt(*NEURONS[j]))
+            p = a + (b - a) * q
+            tail = a + (b - a) * max(0.0, q - 0.3)
+            line(img, tail[0], tail[1], p[0], p[1], C3(YEL), 4)
+            circle(img, p[0], p[1], 6, C3(WHITE))
+            circle(glow, p[0] / 2, p[1] / 2, 9, C3(YEL, 0.9), s=1.0)
+    for x, y in KB(NEURONS):
+        circle(img, x, y, 6, C3(mixc(BRAIN_D, WHITE, 0.3)))
+    # links to the heart (part 1) and the lungs (part 2)
+    kl = ramp(t, ALL_K - 0.3, 0.3)
+    if kl > 0.01:
+        gr = eramp(t, ALL_K - 0.3, 0.5)
+        for P_ in LINKS:
+            n = max(2, int(30 * gr))
+            fline(img, P_.at(np.linspace(0, gr, n)), C3(YEL, kl), 5)
+            f = ((t - ALL_K) * 1.5) % 1.0
+            x, y = P_.at(f)[0]
+            circle(glow, x / 2, y / 2, 12, C3(YEL, kl), s=1.0)
+        mini_heart(img, glow, 190, 1045, 44, RED_B, kl, beat=bump((t * 1.25) % 1.0, 0.3, 0.08))
+        bl = breath_cycle(t, 0.0, 1.8)
+        draw_lung(img, glow, 872 - 52, 1040, 0.4, -1, breath=bl, k=kl)
+        draw_lung(img, glow, 872 + 52, 1040, 0.4, 1, breath=bl, k=kl)
+    # counter: ~86 billion neurons, then "the boss"
+    kc = ramp(t, NEXT_K - 0.2, 0.25) * (1 - ramp(t, BOSS_K - 0.15, 0.2))
+    if kc > 0.01:
+        f = ease_out3(ramp(t, NEXT_K - 0.2, BRAIN_K + 0.6 - NEXT_K))
+        v = int(round(86 * f))
+        blit(img, num_sprite(f'≈{v} BILLION' if v >= 86 else f'{v} BILLION', WHITE, 96), 540, 478, opacity=kc)
+        blit(img, TXT['NEURONS'], 540, 562, opacity=kc)
+    if t >= BOSS_K - 0.15:
+        k = ease_out3(ramp(t, BOSS_K - 0.15, 0.3))
+        blit(img, BIG['THE BOSS'], 540, 515, opacity=k, scale=1.5 - 0.5 * k)
+    blit(img, SPR_PART3, W / 2, 1180)
 
 
-SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_heart),
-          (T['H'] - 0.15, scene_liters), (T['K'] - 0.15, scene_teaser)]
+LABELS = [('DIAPHRAGM', YEL, 190, 1345, lambda t: CX.pt(-200, dia_y(-200, chest_state(t)[1])), DIA_B - 0.05, RIBS_C - 0.3),
+          ('RIBS', YEL, 905, 640, lambda t: CX.pt(*rib_pts(1, 1, chest_state(t)[2])[22]), RIBS_C - 0.05, T['D'] - 0.3),
+          ('WINDPIPE', WHITE, 270, 640, lambda t: tree_xf(t).pt(0, -300), WINDPIPE_E - 0.05, T['F'] - 0.45),
+          ('BRONCHI', YEL, 830, 700, lambda t: tree_xf(t).pt(75, -25), BRONCHI_E - 0.05, T['F'] - 0.45),
+          ('BRONCHIOLES', LUNG, 250, 1345, lambda t: tree_xf(t).pt(*AIRTREE[BRONCHIOLE_T]['p1']), SMALLER_E + 0.4, T['F'] - 0.45),
+          ('ALVEOLI', YEL, 205, 760, lambda t: alv_xf(t).pt(-240, -150), ALV_F - 0.05, T['G'] - 0.3),
+          ('CAPILLARIES', RED_T, 540, 1368, lambda t: alv_xf(t).pt(-20, 191), BLOOD_F - 0.05, T['G'] - 0.3),
+          ('BRAINSTEM', YEL, 185, 935, lambda t: HB.pt(100, 200), BRAINSTEM_H - 0.05, T['K'] - 0.4)]
+
+SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_chest), (T['E'] - 0.15, scene_tree),
+          (T['F'] - 0.15, scene_alveoli), (T['H'] - 0.15, scene_control), (T['K'] - 0.15, scene_teaser)]
 FADE = 0.25
+LOOP = 0.6
+_F0 = []
 
 
-def render_frame(t):
+def render_frame(t, loop=True):
     frame = BG.copy()
     glow = np.zeros((H // 2, W // 2, 3), np.uint8)
     for i, (t0, fn) in enumerate(SCENES):
@@ -680,6 +654,11 @@ def render_frame(t):
             blit(frame, spr, W / 2, 395, opacity=1.0 if first else min(1.0, (t - b0 + 0.05) / 0.25),
                  scale=1.0 if first else 0.9 + 0.1 * ease_out3((t - b0) / 0.25))
     draw_caption(frame, t)
+    if loop and t > DUR - LOOP:                                   # loop: the last frames blend into frame 0
+        if not _F0:
+            _F0.append(render_frame(0.0, loop=False))
+        a = ease_io((t - (DUR - LOOP)) / LOOP)
+        frame = cv2.addWeighted(frame, 1 - a, _F0[0], a, 0)
     return frame
 
 

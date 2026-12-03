@@ -405,3 +405,314 @@ def ecg_wave(ph):
     ph = np.asarray(ph, np.float64)
     g = lambda c, w: np.exp(-((ph - c) / w) ** 2)
     return 0.13 * g(0.12, 0.035) - 0.10 * g(0.255, 0.008) + 1.0 * g(0.27, 0.011) - 0.24 * g(0.29, 0.01) + 0.27 * g(0.52, 0.05)
+
+
+# ================================================================== Part 2: chest, airway tree, air sacs, brain, icons
+BONE = (226, 232, 240)
+BONE_D = (150, 160, 178)
+AIRW = (226, 232, 240)
+DIA = (206, 74, 96)
+DIA_D = (138, 40, 62)
+DIA_HI = (238, 130, 148)
+BRAIN = (240, 166, 190)
+BRAIN_D = (168, 92, 124)
+BRAIN_L = (214, 128, 160)
+
+
+def smooth_open(pts, it=3):
+    P = np.asarray(pts, np.float64)
+    for _ in range(it):
+        Q = [P[0]]
+        for a, b in zip(P[:-1], P[1:]):
+            Q += [0.75 * a + 0.25 * b, 0.25 * a + 0.75 * b]
+        Q.append(P[-1])
+        P = np.asarray(Q)
+    return P
+
+
+def dia_curve(flat=0.0, n=48):
+    """diaphragm dome (local chest coords); flat 0 = relaxed dome, 1 = tightened (flat + lower)"""
+    base, h, wd = 212 + 24 * flat, 58 - 42 * flat, 272
+    xs = np.linspace(-wd, wd, n)
+    return np.stack([xs, base - h * (1 - (xs / wd) ** 2)], 1)
+
+
+def rib_pts(i, side, lift=0.0):
+    yb = -175 + i * 58
+    wi = (0.78, 0.88, 0.95, 1.0, 1.0, 0.97)[i]
+    out = []
+    for x, y in ((28, yb), (120, yb - 34), (222, yb - 14), (268, yb + 38), (262, yb + 92)):
+        dx = (x - 28) * wi
+        out.append((side * (28 + dx * (1 + 0.06 * lift)), y - lift * 0.11 * dx))
+    return smooth_open(out, 3)
+
+
+def lung_pts2(cx, side, fx=1.0, fy=1.0, pts=None):
+    """lung outline (or bronchus line) in local chest coords, stretched downwards from the apex (y=-190)"""
+    p = (LUNG_R if pts is None else np.asarray(pts, np.float64)).copy()
+    p[:, 0] *= side
+    return np.stack([cx + p[:, 0] * fx, -190 + (p[:, 1] + 190) * fy], 1)
+
+
+def draw_chest(img, glow, X, breath=0.0, flat=0.0, lift=0.0, k=1.0, dia_k=1.0, rib_k=1.0, dia_glow=0.0, rib_glow=0.0,
+               lung_glow=0.0):
+    """front view: lungs + windpipe, diaphragm dome below, ribs as a translucent layer on top"""
+    s = X.s
+    fx, fy = 1 + 0.05 * breath, 1 + 0.12 * breath
+    for side in (-1, 1):
+        arr = X(lung_pts2(side * 120, side, fx, fy))
+        fpoly(img, arr, C3(mixc(LUNG, (255, 255, 255), 0.06 * breath), k))
+        fline(img, arr, C3(LUNG_D, k), 4 * s + 1, closed=True)
+        for br in BRONCHI:
+            fline(img, X(lung_pts2(side * 120, side, fx, fy, br)), C3(LUNG_D, k), max(2, 7 * s))
+        if lung_glow > 0:
+            fline(glow, arr / 2, C3(O2C, lung_glow * k), 6, closed=True)
+    tube(img, X([(0, -300), (0, -118)]), 40 * s, AIRW, k)
+    for side in (-1, 1):
+        tube(img, X([(0, -122), (side * 98, -32)]), 28 * s, AIRW, k)
+    for j in range(6):
+        (x0, y0), (x1, y1) = X.pt(-14, -285 + 28 * j), X.pt(14, -285 + 28 * j)
+        line(img, x0, y0, x1, y1, C3((170, 178, 192), k), max(2, 4 * s))
+    if dia_k > 0.01:
+        c = dia_curve(flat)
+        d = X(c)
+        fline(img, d, C3(DIA_D, dia_k), 26 * s + 6)
+        fline(img, d, C3(DIA, dia_k), 26 * s)
+        tg = np.gradient(c, axis=0)
+        tg /= np.linalg.norm(tg, axis=1, keepdims=True)
+        for j in range(3, len(c) - 3, 3):
+            nx, ny = -tg[j, 1], tg[j, 0]
+            (x0, y0), (x1, y1) = X.pt(c[j, 0] - nx * 9, c[j, 1] - ny * 9), X.pt(c[j, 0] + nx * 9, c[j, 1] + ny * 9)
+            line(img, x0, y0, x1, y1, C3(DIA_HI, dia_k), max(2, 3 * s))
+        if dia_glow > 0:
+            fline(glow, d / 2, C3(YEL, dia_glow), 10)
+    if rib_k > 0.01:
+        ribs = [X(rib_pts(i, sd, lift)) for i in range(6) for sd in (-1, 1)]
+        allp = np.concatenate(ribs)
+        pad = 12 * s + 6
+        x0, y0 = int(max(0, allp[:, 0].min() - pad)), int(max(0, allp[:, 1].min() - pad))
+        x1, y1 = int(min(W, allp[:, 0].max() + pad)), int(min(H, allp[:, 1].max() + pad))
+        before = img[y0:y1, x0:x1].astype(np.float32)
+        for r in ribs:
+            fline(img, r, C3(BONE_D), 17 * s + 4)
+            fline(img, r, C3(BONE), 17 * s)
+        a = 0.5 * rib_k
+        img[y0:y1, x0:x1] = (before * (1 - a) + img[y0:y1, x0:x1].astype(np.float32) * a).astype(np.uint8)
+        if rib_glow > 0:
+            for r in ribs:
+                fline(glow, r / 2, C3(YEL, rib_glow), 5)
+
+
+# ------------------------------------------------------------------ airway tree (windpipe -> bronchi -> bronchioles)
+TREE_LUNGS = [lung_pts2(sd * 170, sd, 1.75, 1.35) for sd in (-1, 1)]
+
+
+def build_airtree(gens=8, seed=11):
+    rng = np.random.default_rng(seed)
+    polys = [p.astype(np.float32) for p in TREE_LUNGS]
+    segs = [dict(g=0, p0=(0.0, -380.0), p1=(0.0, -60.0), w=46.0, par=-1, kids=[])]
+
+    def rec(par, p, d, L, w, g, sd):
+        q = (p[0] + d[0] * L, p[1] + d[1] * L)
+        if g > 1 and cv2.pointPolygonTest(polys[(sd + 1) // 2], (float(q[0]), float(q[1])), True) < 10:
+            return
+        segs.append(dict(g=g, p0=p, p1=q, w=w, par=par, kids=[]))
+        me = len(segs) - 1
+        segs[par]['kids'].append(me)
+        if g >= gens:
+            return
+        for sg in (-1, 1):
+            a = sg * math.radians(rng.uniform(22, 34))
+            ca, sa = math.cos(a), math.sin(a)
+            rec(me, q, (d[0] * ca - d[1] * sa, d[0] * sa + d[1] * ca), L * rng.uniform(0.66, 0.74), w * 0.74, g + 1, sd)
+    n = math.hypot(150, 70)
+    for sd in (-1, 1):
+        rec(0, (0.0, -60.0), (sd * 150 / n, 70 / n), n, 32.0, 1, sd)
+        bi = [i for i, sg in enumerate(segs) if sg['g'] == 1 and sg['p1'][0] * sd > 0][0]
+        rec(bi, segs[bi]['p1'], (sd * 0.42, -0.91), 112, 24.0, 2, sd)          # upper-lobe branch
+    return segs
+
+
+AIRTREE = build_airtree()
+
+
+def tree_path(i):
+    """local polyline from the top of the windpipe to the end of segment i"""
+    pts = [AIRTREE[i]['p1']]
+    while i >= 0:
+        pts.append(AIRTREE[i]['p0'])
+        i = AIRTREE[i]['par']
+    return pts[::-1]
+
+
+def draw_airtree(img, glow, X, gen_f, k=1.0, hl=None):
+    """gen_f(g) -> 0..1 growth of generation g; hl: {g: glow strength}"""
+    s = X.s
+    for sg in AIRTREE:
+        f = gen_f(sg['g'])
+        if f <= 0.01:
+            continue
+        p0 = np.asarray(sg['p0'])
+        p1 = p0 + (np.asarray(sg['p1']) - p0) * f
+        col = mixc(AIRW, LUNG, min(1.0, sg['g'] / 6))
+        if sg['g'] <= 1:
+            tube(img, X([p0, p1]), sg['w'] * s, col, k)
+        else:
+            (x0, y0), (x1, y1) = X.pt(*p0), X.pt(*p1)
+            line(img, x0, y0, x1, y1, C3(col, k), max(2, sg['w'] * s))
+            circle(img, x1, y1, max(1, sg['w'] * s / 2), C3(col, k))
+        if hl and hl.get(sg['g'], 0) > 0:
+            fline(glow, X([p0, p1]) / 2, C3(YEL, hl[sg['g']] * k), max(3, sg['w'] * s / 3))
+
+
+# ------------------------------------------------------------------ air sacs (alveoli) + capillaries
+SACS = [(-185, -95, 78), (-60, -150, 72), (70, -150, 74), (190, -90, 78), (-230, 45, 74), (-105, 20, 82), (30, 0, 84),
+        (165, 40, 80), (-150, 165, 78), (-20, 150, 82), (115, 170, 78)]
+ARTERIOLE = [(-470, 300), (-380, 255), (-300, 190), (-255, 120)]
+VENULE = [(250, 150), (320, 215), (390, 265), (470, 300)]
+P_CAP = Path(smooth_open([(-470, 300), (-330, 230), (-250, 120), (-160, 60), (-60, 80), (40, 40), (140, 80), (250, 150),
+                          (330, 240), (470, 300)], 3))
+
+
+def cap_curves():
+    out = []
+    for i, (cx, cy, r) in enumerate(SACS):
+        for yo in (-0.5, 0.0, 0.5):
+            hc = math.sqrt(1 - yo * yo) * r * 0.92
+            xs = np.linspace(cx - hc, cx + hc, 14)
+            ys = cy + yo * r + 5 * np.sin(xs * 0.08 + i * 1.7)
+            out.append(np.stack([xs, ys], 1))
+    return out
+
+
+CAPS = cap_curves()
+
+
+def oxy_at(x, f):
+    return min(1.0, max(0.0, (x + 260) / 520)) * f
+
+
+def draw_sacs(img, glow, X, t, ox=0.0, cap_k=1.0, k=1.0, breath=0.0):
+    s = X.s
+    tube(img, X([(0, -430), (0, -200)]), 40 * s, mixc(AIRW, LUNG, 0.45), k)
+    if cap_k > 0.01:
+        tube(img, X(smooth_open(ARTERIOLE, 2)), 26 * s, BLUE_V, k * cap_k)
+        tube(img, X(smooth_open(VENULE, 2)), 26 * s, mixc(BLUE_V, RED_V, ox), k * cap_k)
+    for i, (cx, cy, r) in sorted(enumerate(SACS), key=lambda e: e[1][1]):
+        rr = r * (1 + 0.035 * breath + 0.012 * math.sin(t * 3 + i))
+        x, y = X.pt(cx, cy)
+        circle(img, x, y, rr * s + 3, C3(LUNG_D, k))
+        circle(img, x, y, rr * s, C3(LUNG, k))
+        circle(img, x - rr * s * 0.3, y - rr * s * 0.35, rr * s * 0.28, C3(mixc(LUNG, (255, 255, 255), 0.35), k))
+    if cap_k > 0.01:
+        for c in CAPS:
+            n = max(2, int(len(c) * min(1.0, cap_k * 1.6)))
+            pts = X(c[:n])
+            for a, b, q in zip(pts[:-1], pts[1:], c[:n - 1]):
+                col = mixc(BLUE_B, RED_B, oxy_at(q[0], ox))
+                line(img, a[0], a[1], b[0], b[1], C3(col, k), max(2, 6 * s))
+
+
+# ------------------------------------------------------------------ brain (side view, facing left)
+BRAIN_OUT = chaikin([(-290, 30), (-300, -60), (-255, -150), (-170, -215), (-60, -245), (60, -240), (170, -205), (255, -140),
+                     (300, -50), (295, 40), (240, 85), (150, 72), (60, 95), (-20, 120), (-120, 112), (-220, 92)], 3)
+CEREB_C, CEREB_R = (185, 128), (100, 60)
+STEM = [(92, 60), (100, 170), (108, 275)]
+GYRI = [smooth_open(g, 3) for g in (
+    [(30, -238), (5, -170), (22, -100), (-8, -30), (6, 40)], [(-215, 55), (-150, 30), (-80, 18), (-10, 8), (80, -22)],
+    [(-250, -120), (-200, -95), (-160, -140), (-110, -120), (-60, -180)], [(-275, -30), (-220, -50), (-170, -10), (-110, -60), (-50, -40)],
+    [(80, -205), (120, -150), (180, -165), (230, -110)], [(60, -100), (120, -70), (180, -95), (250, -30)],
+    [(-180, 95), (-120, 80), (-60, 92), (10, 70)], [(-120, -200), (-90, -150), (-40, -120), (-60, -80)],
+    [(110, 0), (160, -30), (220, 20), (270, 0)])]
+CEREB_LINES = [smooth_open([(CEREB_C[0] - 80, CEREB_C[1] + o), (CEREB_C[0], CEREB_C[1] + o - 12), (CEREB_C[0] + 80, CEREB_C[1] + o)], 2)
+               for o in (-22, 2, 26)]
+
+
+def draw_brain(img, glow, X, k=1.0, glow_k=0.0, stem_glow=0.0):
+    s = X.s
+    tube(img, X(STEM), 54 * s, BRAIN_L, k)
+    if stem_glow > 0:
+        fline(glow, X(STEM) / 2, C3(YEL, stem_glow), 18 * s)
+    ce = X(ell(*CEREB_C, *CEREB_R))
+    fpoly(img, ce, C3(BRAIN_L, k))
+    fline(img, ce, C3(BRAIN_D, k), 4 * s + 1, closed=True)
+    for c in CEREB_LINES:
+        fline(img, X(c), C3(BRAIN_D, k), max(2, 4 * s))
+    out = X(BRAIN_OUT)
+    fpoly(img, out, C3(BRAIN, k))
+    fpoly(img, X(squeeze(ell(-120, -120, 90, 60), (-120, -120), 1.0)), C3(mixc(BRAIN, (255, 255, 255), 0.18), k))
+    for g in GYRI:
+        fline(img, X(g), C3(BRAIN_D, k), max(2, 6 * s))
+    fline(img, out, C3(BRAIN_D, k), 5 * s + 1, closed=True)
+    if glow_k > 0:
+        fline(glow, out / 2, C3(ROSE, glow_k * k), 8, closed=True)
+
+
+def brain_points(n=34, seed=5):
+    rng = np.random.default_rng(seed)
+    poly_ = BRAIN_OUT.astype(np.float32)
+    pts = []
+    while len(pts) < n:
+        q = (float(rng.uniform(-290, 290)), float(rng.uniform(-240, 110)))
+        if cv2.pointPolygonTest(poly_, q, True) > 25 and all(math.dist(q, p) > 55 for p in pts):
+            pts.append(q)
+    edges = [(i, j) for i in range(n) for j in range(i + 1, n) if math.dist(pts[i], pts[j]) < 125]
+    return np.asarray(pts), edges
+
+
+NEURONS, SYN = brain_points()
+
+
+# ------------------------------------------------------------------ small icons
+def draw_tree_icon(img, cx, cy, s, ang, k=1.0):
+    ca, sa = math.cos(ang), math.sin(ang)
+
+    def R(x, y):
+        return cx + (x * ca - y * sa) * s, cy + (x * sa + y * ca) * s
+    poly(img, [R(-11, 10), R(11, 10), R(9, 80), R(-9, 80)], C3((150, 98, 60), k))
+    for (x, y, r) in ((0, -34, 50), (-42, -2, 38), (42, -2, 38), (0, 12, 40)):
+        px, py = R(x, y)
+        circle(img, px, py, r * s + 3, C3((30, 110, 60), k))
+    for (x, y, r) in ((0, -34, 50), (-42, -2, 38), (42, -2, 38), (0, 12, 40)):
+        px, py = R(x, y)
+        circle(img, px, py, r * s, C3((74, 190, 110), k))
+
+
+def draw_moon(img, glow, cx, cy, r, k=1.0):
+    a = np.linspace(math.radians(60), math.radians(300), 40)
+    outer = np.stack([cx + r * np.cos(a), cy + r * np.sin(a)], 1)
+    b = np.linspace(math.radians(300), math.radians(60), 40)
+    inner = np.stack([cx + 0.42 * r + 0.78 * r * np.cos(b), cy + 0.78 * r * np.sin(b)], 1)
+    fpoly(img, np.concatenate([outer, inner]), C3(YEL, k))
+    circle(glow, cx / 2, cy / 2, r * 0.7, C3(YEL, 0.5 * k), s=1.0)
+
+
+def draw_gauge(img, glow, cx, cy, r, v, k=1.0):
+    circle(img, cx, cy, r + 12, C3((22, 32, 54), k))
+    circle(img, cx, cy, r + 12, C3(M_HI, k), th=5)
+    a0, a1 = math.radians(150), math.radians(390)
+    for j in range(24):
+        f0, f1 = j / 24, (j + 1) / 24
+        col = mixc(BLUE_B, ROSE, f0)
+        p0 = (cx + (r - 10) * math.cos(a0 + (a1 - a0) * f0), cy + (r - 10) * math.sin(a0 + (a1 - a0) * f0))
+        p1 = (cx + (r - 10) * math.cos(a0 + (a1 - a0) * f1), cy + (r - 10) * math.sin(a0 + (a1 - a0) * f1))
+        line(img, p0[0], p0[1], p1[0], p1[1], C3(col, k), 10)
+    a = a0 + (a1 - a0) * min(1.0, max(0.0, v))
+    line(img, cx, cy, cx + (r - 20) * math.cos(a), cy + (r - 20) * math.sin(a), C3(WHITE, k), 7)
+    circle(img, cx, cy, 10, C3(WHITE, k))
+
+
+def draw_meter(img, glow, x, y0, y1, w, v, col, k=1.0, thr=None):
+    rrect(img, x - w / 2 - 8, y0 - 8, x + w / 2 + 8, y1 + 8, 20, C3((22, 32, 54), k))
+    rrect_outline(img, x - w / 2 - 8, y0 - 8, x + w / 2 + 8, y1 + 8, 20, C3(M_HI, k), 4)
+    v = min(1.0, max(0.0, v))
+    if v > 0.02:
+        yt = y1 - (y1 - y0) * v
+        rrect(img, x - w / 2, yt, x + w / 2, y1, 14, C3(col, k))
+        poly(img, [(x - w / 2 + 4, yt), (x + w / 2 - 4, yt), (x + w / 2 - 4, yt + 10), (x - w / 2 + 4, yt + 10)],
+             C3(mixc(col, (255, 255, 255), 0.35), k))
+    if thr is not None:
+        yy = y1 - (y1 - y0) * thr
+        for j in range(5):
+            xa = x - w / 2 - 14 + j * (w + 28) / 5
+            line(img, xa, yy, xa + (w + 28) / 10, yy, C3(YEL, k), 4)

@@ -2,3 +2,7 @@ __pycache__/
 still_*.png
 mix.wav
 part*.mp4
+video_only.mp4
+parts.txt
+ln.txt
+render_*.log
