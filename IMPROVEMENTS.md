@@ -49,3 +49,7 @@
 - Lernpunkt Länge: Todd sprach 1.084 Zeichen in 64,8 s (≈ 16,7 Zeichen/s) → mit 2,0 s Outro 67,7 s.
 - Credits: vor der Generierung 20.223 übrig, danach 19.139; bis zum Reset 25.12. noch ca. 19 Voice-Videos → max. ~1.000 Zeichen pro Skript.
 - Gepostet 03.12.2026 ~08:31 Berlin: TikTok factpulse084 (Buffer-Post 6b111aa65b599d9ceabc471c, Cover 14,0 s), YouTube FactPulse90 (Make 8829633, Execution e0694e4138d948eaad6adc5e9c485b9e, Status 1 = success), Instagram fact.pulse90 (Reel, Media-ID 18198709129403261, Cover 14,0 s). Kein IG-Erstkommentar (Frage steht jetzt im Video).
+
+## 2026-12-03 – Tech: Short_10 „1 BALL vs 10 RINGS“ (Simulation, 26,7 s, -14 LUFS, Generator tools/tech/breaker.py, SEED=1, SPD=0.05)
+- Neue Mechanik im Look des besten Videos (Escape the Rings): 10 Regenbogen-Ringe mit Lebenspunkten (10–55 HP), jeder Treffer −1 HP, jeder zerbrochene Ring = +1 Ball und +5 % Tempo → ein Bruch alle ~2–2,8 s, Finale bei 23,1 s (86 % = Höhepunkt in den letzten 15 %).
+- Verbesserung ggü. Short_08: jeder Treffer spielt die nächste Note von „In the Hall of the Mountain King“ (Grieg 1875, gemeinfrei, synthetisiert) – mit mehr Bällen wird die Melodie von selbst schneller wie im Original, Schlussakkord in A-Dur; große HP-Zahl in der Ringmitte (poppt bei jedem Treffer, aufgehellt für dunkle Ringfarben); Risse im aktiven Ring wachsen mit dem Schaden, beim Bruch Splitter + Kamera-Wackeln; „−1“-Popups am ersten Ring erklären die Regel in den ersten 2 s; Loop-Ende (letzte 0,5 s blenden in Bild 0).
