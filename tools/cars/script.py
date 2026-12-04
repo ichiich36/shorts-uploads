@@ -1,17 +1,17 @@
-"""Narration script for 'How Cars Work - Part 6: Steering' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 7: Suspension' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Why don't your front wheels point the same way in a turn? Part six of our car series."),
-    ("B", "It starts at the steering wheel. Its shaft ends in a small gear, the pinion, meshed with a toothed bar: the rack."),
-    ("C", "Turn the wheel, the pinion spins, and the rack slides sideways. Tie rods at each end push and pull the wheels, so they pivot."),
-    ("D", "It's geared slow on purpose: on a typical car, fifteen degrees at the wheel turns the tires about one. Small corrections stay easy."),
-    ("E", "Parking takes real force, so most cars add an electric motor. A sensor feels how hard you twist, and the motor helps."),
-    ("F", "Now the trick. In a turn, each wheel rolls on its own circle around one shared center. The inner circle is smaller, so that wheel must turn more."),
-    ("G", "The inner wheel might turn thirty-five degrees, the outer only about twenty-seven. Turn both the same, and the tires scrub sideways."),
-    ("H", "Angled steering arms solve this automatically. It's called Ackermann steering, patented for horse carriages in eighteen eighteen."),
-    ("K", "Next: suspension, and why a car without shock absorbers would keep bouncing. Follow for part seven!"),
+    ("A", "Why doesn't your car keep bouncing after every bump? Part 7 of our car series."),
+    ("B", "The suspension has two jobs: keep the tires pressed onto the road for grip, and keep the body calm."),
+    ("C", "First, the spring. Hit a bump, and the wheel jumps up. The coil spring squeezes and stores that energy, so the body barely moves."),
+    ("D", "But a spring gives its energy back. With springs alone, the body would keep bouncing, about once per second, again and again."),
+    ("E", "So every wheel also gets a shock absorber, really a damper. Inside, a piston pushes oil through tiny holes."),
+    ("F", "That resistance turns the bouncing into heat, so dampers get warm. One gentle rebound, and the body settles."),
+    ("G", "Quick check: push down hard on one corner of a parked car. If it bounces more than once or twice, the dampers may be worn."),
+    ("H", "Up front, many cars combine both: the spring wraps around the damper, forming a MacPherson strut, named after its inventor."),
+    ("K", "Next: the turbocharger, spun by exhaust gas over 100,000 times a minute. Follow for part 8!"),
 ]
 
 
@@ -22,7 +22,13 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3}  # abbreviations are spoken letter by letter
 
 
+NUM_SYL = {"7": 2, "8": 1, "100000": 5}  # numbers written as digits (saves credits) -> spoken syllables
+
+
 def syllables(word):
+    d = re.sub(r"[^0-9]", "", word)
+    if d:
+        return NUM_SYL.get(d, 2 * len(d))
     w = re.sub(r"[^a-z]", "", word.lower())
     if w in SYL_OVERRIDE:
         return SYL_OVERRIDE[w]

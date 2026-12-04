@@ -12,7 +12,7 @@ Videos in `videos/` are public on purpose: Buffer and Windsor fetch them from
 - **How Cars Work (English, 65-75 s since Part 4 because TikTok only pays for videos over 1 min, voice Todd g14YnDYCsy3k7XLlcKlO, eleven_v4, 1 take):**
   TikTok factpulse084 (Buffer channel 6b0812458541f09ecbadfdb0),
   Instagram fact.pulse90 (Windsor instagram account 17841438794736046; log of posted parts in posted_instagram_cars.txt). Files: `videos/HowCarsWork_PartN_<Topic>.mp4`.
-  Framework in `tools/cars/` (Part 5 version; render_part2/3/4_reference.py keep older scenes): script.py (SEGMENTS), align.py voice.mp3 -> timeline.json,
+  Framework in `tools/cars/` (Part 7 version; render_part2/3/4/5/6_reference.py keep older scenes): script.py (SEGMENTS), align.py voice.mp3 -> timeline.json,
   render.py (scenes), sfx.py voice.mp3 -> mix.wav. Professional tone, no gags. Each part ends with a teaser for the next.
   YouTube FactPulse90 via Make scenario 8829633 (on-demand; inputs video_url, title, description, privacy, publish_at).
 - YouTube techtbe24 via Make scenario 8829688 (same inputs). Make: eu1, org 9757895, team 3788512.
