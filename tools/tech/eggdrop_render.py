@@ -6,7 +6,7 @@ from scipy.signal import resample
 import eggdrop_sim as S
 
 W, H, FPS, SR = 1080, 1920, 30, 44100
-MASSES = [1, 2, 3, 5, 8, 10, 15, 20, 30, 50, 70, 100, 150, 250, 500, 1000]
+MASSES = [1, 3, 5, 8, 10, 15, 20, 30, 50, 100, 250, 500, 1000]
 XL, XR, XC = 78, 1002, 540
 L = XC - XL - 3
 CORE = 15
@@ -41,23 +41,29 @@ def blit(img, spr, cx, cy):
 KG = {m: text_sprite(f"{m}kg", 84) for m in MASSES}
 TITLE = text_sprite("How heavy to break them all?", 62, (255, 225, 90))
 
-def draw_half(img, i, side, theta, xo=0.0, yo=0.0):
-    hy = S.BAR_Y[i] + yo
-    hx = (XL if side == 0 else XR) + xo
-    ux = math.cos(theta) * (1 if side == 0 else -1); uy = math.sin(theta)
-    nx, ny = -math.sin(theta) * (1 if side == 0 else -1), math.cos(theta)
-    def P(s, n): return (hx + s * ux + n * nx, hy + s * uy + n * ny)
-    # hairs behind core
+NSEG = 28
+def draw_half(img, i, side, prof):
+    """prof(u) -> downward offset at u in [0,1] (0 = wall, 1 = center tip)."""
+    hy = S.BAR_Y[i]
+    hx = XL if side == 0 else XR
+    sg = 1 if side == 0 else -1
+    us = np.linspace(0, 1, NSEG + 1)
+    xs = hx + sg * us * L
+    ys = hy + np.array([prof(u) for u in us])
+    pts = np.stack([xs, ys], 1)
+    tang = np.gradient(pts, axis=0); tang /= np.linalg.norm(tang, axis=1, keepdims=True)
+    nrm = np.stack([-tang[:, 1], tang[:, 0]], 1)
     segs = []
-    for s, sd, ln, tl in HAIRS[2 * i + side]:
-        x0, y0 = P(s, sd * CORE * 0.7)
-        x1, y1 = P(s + tl * ln, sd * (CORE + ln))
-        segs.append(np.array([[x0, y0], [x1, y1]], np.int32))
+    for s_, sd, ln, tl in HAIRS[2 * i + side]:
+        u = s_ / L; k = min(NSEG, int(u * NSEG))
+        p, n, tg = pts[k], nrm[k], tang[k]
+        p0 = p + n * sd * CORE * 0.7
+        p1 = p + n * sd * (CORE + ln) + tg * tl * ln
+        segs.append(np.array([p0, p1], np.int32))
     cv2.polylines(img, segs, False, COLS[i], 2, cv2.LINE_AA)
-    poly = np.array([P(0, -CORE), P(L, -CORE), P(L, CORE), P(0, CORE)], np.int32)
-    cv2.fillPoly(img, [poly], COLS[i], cv2.LINE_AA)
-    a, b = P(4, -CORE * 0.35), P(L - 4, -CORE * 0.35)
-    cv2.line(img, tuple(map(int, a)), tuple(map(int, b)), LIGHT[i], 5, cv2.LINE_AA)
+    cv2.polylines(img, [pts.astype(np.int32)], False, COLS[i], CORE * 2, cv2.LINE_AA)
+    hl = (pts - nrm * CORE * 0.35)[1:-1].astype(np.int32)
+    cv2.polylines(img, [hl], False, LIGHT[i], 5, cv2.LINE_AA)
 
 def draw_egg(img, ex, ey):
     cv2.ellipse(img, (int(ex), int(ey)), (54, S.EGG_HH + 1), 0, 0, 360, (255, 255, 255), -1, cv2.LINE_AA)
@@ -103,13 +109,14 @@ for m, t, ey, defl, broken, break_t in frames:
     for i in range(S.NB):
         if broken[i]:
             dtb = t - break_t[i]
-            yo = 0.5 * 2600 * dtb * dtb
-            if yo > H: continue
-            th = math.atan2(S.DMAX, L) + 2.2 * dtb
-            draw_half(img, i, 0, th, -90 * dtb, yo); draw_half(img, i, 1, th, 90 * dtb, yo)
-            continue
-        th = math.atan2(defl[i], L)
-        draw_half(img, i, 0, th); draw_half(img, i, 1, th)
+            k = min(1.0, dtb / 0.35)
+            droop = S.DMAX + (105 - S.DMAX) * (1 - (1 - k) ** 2)
+            droop += 18 * math.sin(dtb * 11) * math.exp(-dtb * 3.5)
+            pr = lambda u, D=droop: D * u ** 2.2
+        else:
+            d = defl[i]
+            pr = lambda u, D=d: D * u * u * (3 - 2 * u)
+        draw_half(img, i, 0, pr); draw_half(img, i, 1, pr)
     if ey < H + 80:
         draw_egg(img, XC, ey)
         blit(img, KG[m], XC, ey - 105)

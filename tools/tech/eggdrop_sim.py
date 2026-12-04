@@ -5,10 +5,10 @@ TOP = 360
 GAP = 125
 BAR_Y = [TOP + i * GAP for i in range(NB)]
 G = 2600.0
-DMAX = 58.0
-ZETA = 0.12
+DMAX = 84.0
+ZETA = 0.07
 EGG_HH = 40  # half height
-K0, KF = 900.0, 1.55
+K0, KF = 450.0, 1.55
 K = [K0 * KF ** i for i in range(NB)]
 MASSES = [1, 2, 3, 5, 8, 10, 15, 20, 30, 50, 100]
 
