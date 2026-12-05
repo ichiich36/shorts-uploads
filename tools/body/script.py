@@ -1,17 +1,17 @@
-"""Narration script for 'How Your Body Works - Part 2: The Lungs' and timing helpers."""
+"""Narration script for 'How Your Body Works - Part 3: The Brain' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Your lungs can't pull in air on their own. So how do you breathe 20,000 times a day? Part 2 of How Your Body Works."),
-    ("B", "Meet the diaphragm, a dome-shaped muscle under your lungs."),
-    ("C", "When it tightens, it flattens and moves down, and muscles between your ribs lift them up and out. Your chest gets bigger, the pressure drops, and air rushes in."),
-    ("D", "To breathe out, it just relaxes, and your stretchy lungs spring back and push the air out."),
-    ("E", "Air flows down your windpipe, which splits into two bronchi, then into smaller and smaller branches, like an upside-down tree."),
-    ("F", "At the end sit about 480 million tiny air sacs called alveoli, each wrapped in tiny blood vessels. Their walls are just one cell thick."),
-    ("G", "So oxygen slips into your blood, and carbon dioxide slips out, to leave with your next breath."),
-    ("H", "And what makes you breathe? Mostly rising carbon dioxide, not low oxygen. Your brainstem senses it and keeps you breathing, even while you sleep."),
-    ("K", "Next: the brain, the boss behind all of this. Follow for part 3!"),
+    ("A", "Your brain is only 2% of your body weight, but it burns 20% of your energy. What is it doing with all that power? Part 3 of How Your Body Works."),
+    ("B", "It's packed with about 86 billion nerve cells called neurons, and they never stop talking."),
+    ("C", "Each has short branches that pick up signals, and one long wire, the axon, that sends them on."),
+    ("D", "A signal is a tiny electrical pulse, racing down the axon at up to 270 miles per hour."),
+    ("E", "At the end is a gap called a synapse. The pulse can't jump it, so chemical messengers carry the signal across."),
+    ("F", "Each neuron links to thousands of others, over 100 trillion connections. All that signaling uses most of that energy."),
+    ("G", "Different areas have different jobs. The front plans and decides. The back handles what you see. The cerebellum keeps your balance, and the brainstem controls breathing and heart rate."),
+    ("H", "And the wiring crosses over: the left side of your brain moves the right side of your body."),
+    ("K", "Next: your muscles, and how a thought becomes a move. Follow for part 4!"),
 ]
 
 
@@ -22,9 +22,10 @@ def norm(w):
 # spoken syllables where the vowel-group rule is off (abbreviations, silent e, medical words)
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "atria": 3, "sinoatrial": 5, "aorta": 3, "dioxide": 3,
                 "pacemaker": 3, "valves": 1, "called": 1, "makes": 1, "ones": 1, "moves": 1, "times": 1, "comes": 1,
-                "diaphragm": 3, "alveoli": 4, "shaped": 1, "wrapped": 1, "lungs": 1}
+                "diaphragm": 3, "alveoli": 4, "shaped": 1, "wrapped": 1, "lungs": 1,
+                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2}
 # numerals: spoken syllables keyed by the raw token without punctuation
-NUM_SYL = {"20000": 4, "480": 5}
+NUM_SYL = {"2": 3, "20": 4, "86": 3, "270": 6, "100": 3}
 
 
 def syllables(word):
