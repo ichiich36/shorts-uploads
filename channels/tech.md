@@ -1,0 +1,53 @@
+# Tech – Satisfying-Simulationen & „What if“ (Kanal-Handbuch)
+
+Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tech_growth_rules.md und
+tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet). Sparsam arbeiten (Claude-Limit).
+
+## Kanal
+- Konto Technik200x@gmail.com. Englischer Text, **keine Stimme** (ElevenLabs nicht benutzen → 0 Credits).
+- Rhythmus: täglich 17:37 Berlin (geplante Aufgabe „Tech“), genau 1 Video pro Lauf.
+- Datei: `videos/Short_NN_<Name>.mp4` (NN = höchste Nummer + 1), 1080x1920, 30 fps, 25–40 s, -14 LUFS, Look beibehalten.
+
+## Ablauf
+1. `tech_queue.txt`: erste Zeile = fertiges Video → posten (Schritt 4), Zeile löschen.
+   Steht dort „NOCH NICHT POSTEN (Nutzer gibt frei)“ → überspringen, nicht posten.
+2. Sonst NEUES Video, abwechselnd (Typ des letzten Videos steht unten im Log):
+   - **What if:** Frage, die noch nicht in `whatif_done.md` steht. Muster `tools/tech/stack.py` (neuestes) bzw. `sunball.py`, `tunnel.py`.
+     Zahlen per Python nachrechnen (`info`-Befehl im Generator), Schätzungen kennzeichnen. Vergleiche immer **bildlich** als
+     Neon-Illustration, ~2,4 s Pause pro Vergleich zum Lesen. Danach Eintrag in whatif_done.md.
+   - **Simulation:** Muster `tools/tech/lastball.py` (neuestes) bzw. `breaker.py`, `thousand.py`.
+     Neue Mechanik im Look von „Escape the Rings“ (Regenbogen-Neon-Ring). Seeds/Parameter per `scan` suchen, bis die
+     Ereignisse gleichmäßig verteilt sind und der Höhepunkt in den letzten 15 % liegt.
+   Generator nach `tools/tech/<name>.py` kopieren und umbauen, NICHT von Grund auf neu schreiben. Nur den Kopf
+   (Docstring, Parameter) und die Teile lesen, die geändert werden. Diese Muster haben `info`, `stills t…` und `build out.mp4`
+   (paralleles Rendern + Ton + 2-Pass-Loudnorm).
+3. 3–4 Standbilder prüfen (Checkliste), dann `python3 tools/tech/<name>.py build videos/Short_NN_<Name>.mp4`.
+   Committen, pushen (Konflikt: `git pull --rebase`).
+4. Posten mit `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<Datei>` – je genau 1×, bei Fehler 1× wiederholen:
+   - **YouTube techtbe24:** Make `scenarios_run` 8829688, responsive true, data {channel "tech", video_url, title (englisch,
+     Neugier + Emoji + #shorts, ≤ 60 Zeichen, ohne < >), description (Frage, Hashtags, ohne < >), privacy "public"}.
+   - **TikTok tech.nik4:** Buffer `create_post`, channelId 6b080aac8541f09ecbadb10f, schedulingType automatic, mode shareNow,
+     englische Caption: Hook · Mitmach-Frage · 5 Hashtags inkl. #fyp.
+   - **Instagram technik96:** Windsor `execute_action`, connector instagram, account 17841466978824968, action create_video_post,
+     share_to_feed true, Caption mit Frage + Hashtags inkl. #reels.
+5. Hier 1 Eintrag unter „Log“ (max. 2 Zeilen, Typ What if/Simulation angeben), nur die letzten 4 behalten. Committen, pushen.
+6. Meldung an den Nutzer (Deutsch, kurz): welches Video, Status pro Kanal.
+
+## Checkliste Standbilder
+- Frame 0: Bewegung + Hook-Text + Mitmach-Zeile („Pick a color 👇“, „Guess the time 👇“, „Guess how high it goes 👇“).
+- Sichtbarer Fortschritt (Zähler, „RINGS LEFT 3“, HP), alle 3–5 s ein Ereignis, Höhepunkt in den letzten 15 %.
+- Zähler/Text im sicheren Bereich (nicht obere 11 % / untere 22 %), dunkel hinterlegt, nichts verdeckt.
+- Ende: Ergebnis + „Follow for a new one every day“, letzte 0,5 s blenden in Bild 0 (Loop).
+
+## Was funktioniert
+- Bestes Video mit Abstand: „Escape the Rings“ (Short_05, 3.688 TikTok-Aufrufe) → Ring-Mechaniken bevorzugen.
+- Jeder Treffer = eigener Ton (Pentatonik oder gemeinfreie Melodie, z. B. Grieg) → Musik entsteht aus der Simulation.
+- „Wachsende Lücke mit Reset“ statt fester Lücke → gleichmäßiges Tempo statt langer Pausen.
+- Mindest-Abprallwinkel 25° verhindert „Wand-Reiten“. Regel in den ersten 2 s mit Popups erklären („+2“, „−1“).
+- Stimme nur als kurzes Wort-Meme (z. B. „Egg.“ 1× generieren, Rest lokal pitchen) – nur auf Wunsch des Nutzers.
+
+## Log (neueste unten, max. 4)
+- 2026-12-03 Short_11 Sun Basketball (What if, sunball.py).
+- 2026-12-04 Short_12 Last Ball Inside Wins (Simulation, lastball.py).
+- 2026-12-05 Short_16 Trillion Dollar Stack (What if, stack.py). Short_14 Huss Chaos + Short_15 Egg Breaker warten auf Freigabe.
+- 2026-12-05 Handbuch eingeführt. Nächstes neues Video: **Simulation**.

@@ -1,5 +1,9 @@
 # shorts-uploads
 
+**Für jeden Lauf nur das Kanal-Handbuch lesen:** `channels/factpulse.md` (Autos), `channels/body.md` (Körper),
+`channels/tech.md` (Tech). Build für Voice-Serien: `python3 tools/build.py tools/<cars|body> videos/<Datei>.mp4`.
+Diese README, QUALITY.md und IMPROVEMENTS.md sind Archiv.
+
 Videos in `videos/` are public on purpose: Buffer and Windsor fetch them from
 `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<file>.mp4`.
 
