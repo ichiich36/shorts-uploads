@@ -29,7 +29,7 @@ Videos in `videos/` are public on purpose: Buffer and Windsor fetch them from
   framework + series plan in tools/body/ (README.md there). Same design as How Cars Work, accent rose. No medical advice.
   (Old Mia & Leo stories: tools/story2/, stories_done.md – series ended 01.12.2026.)
 - Make scenario 8829688 = "YouTube Upload (alle Kanäle)": input channel "" or "tech" -> techtbe24, "autos" -> FactPulse90, "story" -> story channel.
-- **How It Was Built (Bau-Kanal, ab 06.12.2026):** Handbuch `channels/howitwasbuilt.md`, Framework `tools/howitwasbuilt/`, Make channel "neu".
+- **How It Was Built (Bau-Kanal, ab 06.12.2026):** Handbuch `channels/howitwasbuilt.md (+ Kritik-Handbuch channels/howitwasbuilt_kritik.md)`, Framework `tools/howitwasbuilt/`, Make channel "neu".
 
 ## Pipeline
 1. Voice only from ElevenLabs (creative_generate_speech, generations_count 1, flow xot9linTH2GumUUt2pV3);

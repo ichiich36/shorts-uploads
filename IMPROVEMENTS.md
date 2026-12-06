@@ -101,3 +101,10 @@
 - 3. Autos hat Vorrang (Vorschlag, der Nutzer entscheidet): beste Umwandlung (YouTube 0,76 %, Instagram 0,61 %) und die beiden nächsten Schwellen → reichen die ElevenLabs-Credits bis zum Reset 25.12. nicht für alle Teile, lieber einen Body-Teil auslassen als einen Autos-Teil. Keine Pausen: nach der 4-Tage-Pause 29.11.–01.12. holten Teil 5–7 auf TikTok nur Ø 300 Aufrufe statt Ø 1.490 (Teil 3–4); YouTube/Instagram blieben stark (vermutlicher Zusammenhang, nicht bewiesen).
 - Hinweis: Instagram tinytales.584 erreicht kaum jemanden (Herz 112 Aufrufe mit 87 % Wegwischen in den ersten 3 s, Gehirn 4 Aufrufe nach 1 Tag; TikTok/YouTube derselben Videos 284–1.338) → Nutzer soll in der Instagram-App den Kontostatus prüfen.
 - Empfehlung 1 und 2 zusätzlich in channels/tech.md und channels/body.md eingetragen, weil die Video-Aufgaben IMPROVEMENTS.md laut Handbuch nicht mehr lesen.
+
+## 2026-12-06 – How It Was Built: Ep 03 Great Wall (86,2 s, 214 Wörter, Kokoro bm_fable, Animation-Studio-Skill)
+- Neu: erstmals mit dem Animation-Studio-Skill gebaut (Canvas + JS, score.js als einzige Zeitquelle für Bild, Effekte und Untertitel).
+  Karim 1:1 nach JS portiert (ep03/karim.js, neue Posen hold/throw/ram/stir/pass/carry), lebt unter der Kamera → geht bei Zoom/Schwenk mit.
+- Alis Feedback zu v1 (alles im Kritik-Handbuch channels/howitwasbuilt_kritik.md): Stampfer rechts bewegte sich nicht; Hände beim Ziegel und bei
+  der Schüssel sahen komisch aus (beide Hände gespreizt, Objekt schwebte); Feuerstelle unter dem Kessel fehlte; Hintergrundfigur hielt den
+  Stab mit zwei Händen, ohne dass er durch die Hände ging. v2/v3 behoben, Helfer `held()` zeichnet Stäbe durch beide Handpunkte.

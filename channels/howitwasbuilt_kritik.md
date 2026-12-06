@@ -1,0 +1,49 @@
+# How It Was Built – Alis Kritik-Handbuch
+
+Alles, was Ali bisher kritisiert oder gelobt hat, als feste Regel. **Vor jedem Video komplett lesen und vor dem Rendern Punkt für Punkt
+an den Standbildern prüfen** (jede Szene, jede Aktion, Ausschnitte in voller Größe). Ziel: Ali muss nichts zweimal sagen.
+Neue Kritik sofort hier ergänzen (Datum + Video).
+
+## Arbeitsweise
+- **Erst Standbilder, dann Video** („mach erstmal fotos“). Video erst rendern, wenn die Bilder passen.
+- Nie posten oder hochladen ohne Alis OK.
+- Für Ali immer zusätzlich eine kleine Vorschau exportieren (~12 MB, crf 26). Die 44-MB-Datei spielt die App nicht ab. (Ep 03)
+
+## Karim (Hauptfigur)
+- Sieht immer gleich aus, nur die Kleidung wechselt je Epoche. (Ep 01)
+- **Gesicht neutral.** Kein ständiger Wechsel des Ausdrucks („mach einfach nur sein gesicht einfach neutral“). Nur wechseln, wenn es wirklich nötig ist. (Ep 01)
+- **Bewegt sich natürlich mit der Kamera.** Zoomt oder schwenkt die Kamera, bleibt er nicht starr stehen, sondern ist Teil der Welt. (Ep 01)
+- Positioniert sich nach Cuts neu und macht etwas: helfen, tragen, werfen, schieben. Spricht aber nie mit anderen. (Ep 01)
+- Gelobt: die Szene, in der er den Stein schiebt. So etwas pro Video mindestens einmal. (Ep 01)
+- **Arme und Hände:** Karims Arme sitzen hinter dem Körper. Nie beide Hände „vor“ den Bauch legen, sonst stehen sie gespreizt neben dem Körper
+  und das Objekt schwebt davor. Kleine Dinge (Ziegel, Schüssel) hält er in EINER Hand seitlich, große über dem Kopf. (Ep 03)
+- Ein Wurf ist eine echte Bewegung: halten, ausholen, das Objekt fliegt ab der Hand. (Ep 03)
+- Offene, gespreizte Hände nur zum Zeigen oder Schieben, beim Halten eine Faust. (Ep 03)
+- Ärmel sitzen mittig um den Arm. (Ep 01)
+
+## Kleidung
+- **Kleidung fließt:** Oberteil und Rock sind EIN Umriss mit weichen Kurven, ohne Stufe an der Taille. Gürtel und Kragen liegen darauf und
+  folgen dem Körper (gebogen statt gerade aufgeklebt). Gilt auch für die Hintergrundfiguren. (Ep 03)
+
+## Hintergrundfiguren und Requisiten
+- **Hände halten wirklich, was sie halten.** Ein Stab mit zwei Händen wird durch beide Handpunkte gezeichnet, nie daneben. (Ep 03)
+- **Werkzeug bewegt sich mit der Hand.** Der Stampferkopf hebt sich mit, statt am Boden zu kleben. Alle, die dieselbe Arbeit machen,
+  bewegen sich gleich. (Ep 03)
+- Rauch und Dampf nie über einem Gesicht. (Ep 03)
+
+## Szenen und Aufbau
+- **Alles steht auf etwas und ergibt Sinn.** Mauern stehen auf Boden. Berge im Hintergrund sind klar Land (grünlich, nie himmelblau),
+  sonst läuft die Mauer scheinbar in den Himmel. (Ep 03)
+- Türme sind in die Mauer gebaut: gleiche Basis am Boden, die Mauer läuft in die Turmseiten. (Ep 03)
+- Wer auf der Mauer steht, steht auf dem sichtbaren Wehrgang, die Zinnen hinter ihm. Leute auf dem Turm stehen auf der Plattform
+  hinter den Zinnen, nicht schwebend darüber. Gerüste stehen auf dem Boden. (Ep 03)
+- Frage pro Figur: „Worauf steht sie, und ergibt es Sinn, dass sie dort steht?“ (Ep 03)
+- **Details, die erklären, wie es funktioniert, fehlen nie.** Beispiel: Der Kessel steht auf Steinen über einer sichtbaren Feuerstelle mit Holz.
+  Frage pro Szene: „Versteht ein Zuschauer, wie es funktioniert?“ (Ep 03)
+- Szenen nicht zu klein im Verhältnis zu Karim. Das Bauwerk soll groß und beeindruckend wirken. (Ep 02, offener Punkt)
+
+## Text und Ton
+- Untertitel **ganz unten, eine Zeile, ohne schwarzen Kasten.** Der Titel oben ist ebenfalls ohne Kasten und passt in die Breite. (Ep 01)
+- Text exakt synchron zum Bild. Schatten an. (Ep 01)
+- Stimme: Kokoro **bm_fable**. Ali hat am_puck probiert und gesagt: „lass doch die Stimme am Anfang“. (Ep 01)
+- 190–215 Wörter, Video länger als 62 s. (Ep 01)
