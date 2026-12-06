@@ -9,6 +9,14 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 - Nie posten oder hochladen ohne Alis OK.
 - Für Ali immer zusätzlich eine kleine Vorschau exportieren (~12 MB, crf 26). Die 44-MB-Datei spielt die App nicht ab. (Ep 03)
 
+## Prüfablauf (Modus: GRÜNDLICH, seit 06.12.2026 – Ali kann jederzeit auf NORMAL zurückstellen)
+- **GRÜNDLICH:** Vor dem Rendern jede Szene in voller Größe ausschneiden und Punkt für Punkt gegen dieses Handbuch prüfen
+  (worauf steht es, wie ist es verbunden, wie kommt man hinein, hält die Hand wirklich, steckt das Werkzeug, wo es arbeitet).
+  Nach dem Rendern ein Raster mit ca. 40 Bildern über das ganze Video ansehen. Erst dann an Ali schicken.
+- **NORMAL:** Nur die geänderten Szenen vor dem Rendern prüfen, nach dem Rendern ein Raster mit ca. 12 Bildern.
+- Ziel: Weniger Verbrauch mit der Zeit. Dafür jede gelöste Sache als **wiederverwendbaren Baustein** in den Code (z. B. `towerOnWall`
+  mit Torbogen, `flatAt` für ebenen Turmgrund, Paddel im Kessel) und jede Kritik als Regel hier. Neue Folgen bauen auf den Bausteinen auf.
+
 ## Karim (Hauptfigur)
 - Sieht immer gleich aus, nur die Kleidung wechselt je Epoche. (Ep 01)
 - **Gesicht neutral.** Kein ständiger Wechsel des Ausdrucks („mach einfach nur sein gesicht einfach neutral“). Nur wechseln, wenn es wirklich nötig ist. (Ep 01)
