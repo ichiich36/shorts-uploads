@@ -15,7 +15,7 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
    - **What if:** Frage, die noch nicht in `whatif_done.md` steht. Muster `tools/tech/stack.py` (neuestes) bzw. `sunball.py`, `tunnel.py`.
      Zahlen per Python nachrechnen (`info`-Befehl im Generator), Schätzungen kennzeichnen. Vergleiche immer **bildlich** als
      Neon-Illustration, ~2,4 s Pause pro Vergleich zum Lesen. Danach Eintrag in whatif_done.md.
-   - **Simulation:** Muster `tools/tech/lastball.py` (neuestes) bzw. `breaker.py`, `thousand.py`.
+   - **Simulation:** Muster `tools/tech/colorwar.py` (neuestes) bzw. `lastball.py`, `breaker.py`.
      Neue Mechanik im Look von „Escape the Rings“ (Regenbogen-Neon-Ring). Seeds/Parameter per `scan` suchen, bis die
      Ereignisse gleichmäßig verteilt sind und der Höhepunkt in den letzten 15 % liegt.
    Generator nach `tools/tech/<name>.py` kopieren und umbauen, NICHT von Grund auf neu schreiben. Nur den Kopf
@@ -47,7 +47,8 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
 - Stimme nur als kurzes Wort-Meme (z. B. „Egg.“ 1× generieren, Rest lokal pitchen) – nur auf Wunsch des Nutzers.
 
 ## Log (neueste unten, max. 4)
-- 2026-12-03 Short_11 Sun Basketball (What if, sunball.py).
 - 2026-12-04 Short_12 Last Ball Inside Wins (Simulation, lastball.py).
 - 2026-12-05 Short_16 Trillion Dollar Stack (What if, stack.py). Short_14 Huss Chaos + Short_15 Egg Breaker warten auf Freigabe.
 - 2026-12-05 Handbuch eingeführt. Nächstes neues Video: **Simulation**.
+- 2026-12-06 Short_17 Color War (Simulation, colorwar.py, SEED=7, 29 s): YouTube Make success, TikTok Buffer sending,
+  Instagram Reel 17982742007979376. Nächstes neues Video: **What if**.
