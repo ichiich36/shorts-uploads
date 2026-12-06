@@ -37,7 +37,7 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
 - Frame 0: Bewegung + Hook-Text + Mitmach-Zeile („Pick a color 👇“, „Guess the time 👇“, „Guess how high it goes 👇“).
 - Sichtbarer Fortschritt (Zähler, „RINGS LEFT 3“, HP), alle 3–5 s ein Ereignis, Höhepunkt in den letzten 15 %.
 - Zähler/Text im sicheren Bereich (nicht obere 11 % / untere 22 %), dunkel hinterlegt, nichts verdeckt.
-- Ende: Ergebnis + „Follow for a new one every day“, letzte 0,5 s blenden in Bild 0 (Loop).
+- Ende: Ergebnis + 1 s Teaser des nächsten Videos + „Follow for #N+1“, letzte 0,5 s blenden in Bild 0 (Loop).
 
 ## Was funktioniert
 - Bestes Video mit Abstand: „Escape the Rings“ (Short_05, 3.688 TikTok-Aufrufe) → Ring-Mechaniken bevorzugen.
@@ -45,6 +45,9 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
 - „Wachsende Lücke mit Reset“ statt fester Lücke → gleichmäßiges Tempo statt langer Pausen.
 - Mindest-Abprallwinkel 25° verhindert „Wand-Reiten“. Regel in den ersten 2 s mit Popups erklären („+2“, „−1“).
 - Stimme nur als kurzes Wort-Meme (z. B. „Egg.“ 1× generieren, Rest lokal pitchen) – nur auf Wunsch des Nutzers.
+- **Ab 07.12. (Geld-Check):** viele Aufrufe, kaum Follower (0,04 %; Autos-Serie 0,63 %) → Folgen-Format: „What if #N“ bzw.
+  „Simulation #N“ in Titel + Bild 0 (nächste: What if #5, Simulation #11), Ende mit Teaser + „Follow for #N+1“. Das
+  angekündigte Thema im Log als „Nächstes: …“ notieren und im nächsten Lauf so umsetzen. Zweiter Hit: What if Erdloch (3.770).
 
 ## Log (neueste unten, max. 4)
 - 2026-12-04 Short_12 Last Ball Inside Wins (Simulation, lastball.py).

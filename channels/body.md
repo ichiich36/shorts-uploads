@@ -55,6 +55,8 @@ Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hie
 - Ursache → Wirkung sichtbar als Kette (Zwerchfell flacht ab → Druck fällt → Luft strömt ein); Zoom ins Detail mit Zähler.
 - Teaser verbindet das nächste Organ mit den bisherigen Teilen. Loop-Ende (0,6 s in Bild 0).
 - Jessica ≈ 15–16 Zeichen/s → ~1.000 Zeichen = 63–66 s. IG-Erstkommentar nicht versuchen.
+- **Ab 07.12. (Geld-Check):** Gehirn-Hook mit Kreisdiagrammen hielt auf TikTok nur Ø 7,8 s / 1 % bis zum Ende (Herz/Lunge
+  Ø 16 s / 4,5–6 %) → Bild 0 wieder konkret: Organ in Aktion + eine große Zahl, keine Diagramme in den ersten 3 s.
 
 ## Offen
 - Alte Story-Videos auf YouTube (f3l-KyAoiiA, -urotO-zV-c, v5IOrJmSbeU) sollen privat werden: Make-Szenario 8920980 ist fertig,
