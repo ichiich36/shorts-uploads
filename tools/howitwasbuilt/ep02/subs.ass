@@ -1,0 +1,91 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Big,Inter Display Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,11,6,5,60,60,0,1
+Style: Top,Inter Display Black,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,2,0,1,7,3,8,60,60,140,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:01:22.76,Top,,0,0,0,,{\fad(250,0)}HOW THE COLOSSEUM WAS BUILT
+Dialogue: 0,0:00:00.26,0:00:01.51,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}This stadium held
+Dialogue: 0,0:00:01.51,0:00:03.06,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}50,000 people,
+Dialogue: 0,0:00:03.06,0:00:03.98,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}and it was
+Dialogue: 0,0:00:03.98,0:00:04.80,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}built in less
+Dialogue: 0,0:00:04.80,0:00:05.82,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}than ten years.
+Dialogue: 0,0:00:05.82,0:00:06.46,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}So how did
+Dialogue: 0,0:00:06.46,0:00:07.49,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}the Romans do
+Dialogue: 0,0:00:07.49,0:00:08.14,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}it?
+Dialogue: 0,0:00:08.14,0:00:09.45,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}In 70 AD,
+Dialogue: 0,0:00:09.45,0:00:10.99,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}Emperor Vespasian drained
+Dialogue: 0,0:00:10.99,0:00:11.97,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}a giant private
+Dialogue: 0,0:00:11.97,0:00:13.15,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}lake that belonged
+Dialogue: 0,0:00:13.15,0:00:13.88,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}to Nero,
+Dialogue: 0,0:00:13.88,0:00:15.11,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}and started building
+Dialogue: 0,0:00:15.11,0:00:15.78,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}right on top
+Dialogue: 0,0:00:15.78,0:00:16.80,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}of it.
+Dialogue: 0,0:00:16.80,0:00:17.68,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}First,
+Dialogue: 0,0:00:17.68,0:00:18.75,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}workers dug deep
+Dialogue: 0,0:00:18.75,0:00:20.09,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}foundations and filled
+Dialogue: 0,0:00:20.09,0:00:21.03,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}them with Roman
+Dialogue: 0,0:00:21.03,0:00:21.74,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}concrete,
+Dialogue: 0,0:00:21.74,0:00:22.66,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}a mix of
+Dialogue: 0,0:00:22.66,0:00:22.99,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}lime,
+Dialogue: 0,0:00:22.99,0:00:24.71,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}volcanic ash and
+Dialogue: 0,0:00:24.71,0:00:25.39,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}rubble.
+Dialogue: 0,0:00:25.39,0:00:26.70,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}Then came the
+Dialogue: 0,0:00:26.70,0:00:27.30,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}stone.
+Dialogue: 0,0:00:27.30,0:00:29.03,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}About 100,000 cubic
+Dialogue: 0,0:00:29.03,0:00:30.39,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}meters of travertine
+Dialogue: 0,0:00:30.39,0:00:31.07,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}were cut in
+Dialogue: 0,0:00:31.07,0:00:32.69,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}quarries near Tivoli.
+Dialogue: 0,0:00:32.69,0:00:33.60,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}Ox carts dragged
+Dialogue: 0,0:00:33.60,0:00:34.74,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}the blocks 20
+Dialogue: 0,0:00:34.74,0:00:36.07,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}kilometers to Rome,
+Dialogue: 0,0:00:36.07,0:00:36.97,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}on a road
+Dialogue: 0,0:00:36.97,0:00:37.93,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}built just for
+Dialogue: 0,0:00:37.93,0:00:38.63,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}them.
+Dialogue: 0,0:00:38.63,0:00:39.58,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}To lift the
+Dialogue: 0,0:00:39.58,0:00:40.57,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}heavy stones,
+Dialogue: 0,0:00:40.57,0:00:41.96,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}cranes were powered
+Dialogue: 0,0:00:41.96,0:00:42.84,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}by men walking
+Dialogue: 0,0:00:42.84,0:00:44.11,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}inside giant wooden
+Dialogue: 0,0:00:44.11,0:00:44.81,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}wheels.
+Dialogue: 0,0:00:44.81,0:00:45.73,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}Every block was
+Dialogue: 0,0:00:45.73,0:00:46.84,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}locked to the
+Dialogue: 0,0:00:46.84,0:00:47.69,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}next with iron
+Dialogue: 0,0:00:47.69,0:00:47.99,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}clamps,
+Dialogue: 0,0:00:47.99,0:00:49.35,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}about 300 tons
+Dialogue: 0,0:00:49.35,0:00:50.46,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}of iron in
+Dialogue: 0,0:00:50.46,0:00:51.26,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}total.
+Dialogue: 0,0:00:51.26,0:00:52.60,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}Level by level,
+Dialogue: 0,0:00:52.60,0:00:53.84,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}80 arches rose
+Dialogue: 0,0:00:53.84,0:00:55.28,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}around the arena,
+Dialogue: 0,0:00:55.28,0:00:56.34,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}until the walls
+Dialogue: 0,0:00:56.34,0:00:57.80,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}stood 48 meters
+Dialogue: 0,0:00:57.80,0:00:58.53,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}tall.
+Dialogue: 0,0:00:58.53,0:00:59.86,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}Thousands of workers
+Dialogue: 0,0:00:59.86,0:01:00.59,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}helped,
+Dialogue: 0,0:01:00.59,0:01:01.66,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}many of them
+Dialogue: 0,0:01:01.66,0:01:02.78,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}prisoners of war
+Dialogue: 0,0:01:02.78,0:01:04.09,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}from Jerusalem.
+Dialogue: 0,0:01:04.09,0:01:04.94,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}Later,
+Dialogue: 0,0:01:04.94,0:01:06.02,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}tunnels under the
+Dialogue: 0,0:01:06.02,0:01:07.10,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}arena got lifts
+Dialogue: 0,0:01:07.10,0:01:07.91,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}that raised wild
+Dialogue: 0,0:01:07.91,0:01:09.12,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}animals straight into
+Dialogue: 0,0:01:09.12,0:01:09.99,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}the fight.
+Dialogue: 0,0:01:09.99,0:01:11.22,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}In 80 AD,
+Dialogue: 0,0:01:11.22,0:01:12.67,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}Emperor Titus opened
+Dialogue: 0,0:01:12.67,0:01:13.74,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}it with 100
+Dialogue: 0,0:01:13.74,0:01:15.09,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}days of games.
+Dialogue: 0,0:01:15.09,0:01:16.86,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}Almost 2,000 years
+Dialogue: 0,0:01:16.86,0:01:17.40,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}later,
+Dialogue: 0,0:01:17.40,0:01:18.65,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}it is still
+Dialogue: 0,0:01:18.65,0:01:19.49,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}standing.
+Dialogue: 0,0:01:19.49,0:01:20.55,Big,,0,0,0,,{\q2\pos(540,1745)\c&H3FD2FF&\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}Follow for more
+Dialogue: 0,0:01:20.55,0:01:21.68,Big,,0,0,0,,{\q2\pos(540,1745)\fscx70\fscy70\t(0,80,\fscx108\fscy108)\t(80,150,\fscx100\fscy100)}ancient builds!

@@ -88,3 +88,8 @@
 - Lernpunkt Länge: Jessica sprach 996 Zeichen in 65,4 s (≈ 15,2 Zeichen/s) → 66,25 s + 1,4 s Outro = 67,7 s.
 - Credits: vor der Generierung 17.145 übrig, danach ca. 16.149; bis zum Reset 25.12. noch ca. 16 Voice-Videos → max. ~1.000 Zeichen pro Skript.
 - Gepostet 05.12.2026 ~19:54 Berlin: TikTok tinytales.584 (Buffer-Post 6b145db01c202fc1dc135b94, sent, Cover 14,0 s), YouTube „Tiny Tales“ (Make 8829688 channel story, Execution ee54d5e13ae84278b340b379b29f10dc, Status 1 = success), Instagram tinytales.584 (Reel, Media-ID 17924665284241146, Cover 14,0 s, AI-Label). Kein IG-Erstkommentar (Frage steht im Video).
+
+## 2026-12-06 – How It Was Built: Ep 02 Colosseum (82,8 s, Kokoro bm_fable, 0 Credits)
+- Neu: gemeinsames Framework tools/howitwasbuilt (engine.py, stick2.py, workers.py, vo.py, subs.py, audio.py, build.py) + Handbuch channels/howitwasbuilt.md.
+- Verbesserung ggü. Ep 01 (Nutzer-Feedback): Karim ist jetzt Teil der Welt und geht bei Kamerafahrt/Zoom mit (Ep 01: Kamera fuhr weg, Karim stand starr);
+  läuft mit dem Ochsenkarren mit, tritt in die Kran-Szene und schiebt das Tretrad, trägt einen Block; Gesicht neutral; Untertitel unten einzeilig.
