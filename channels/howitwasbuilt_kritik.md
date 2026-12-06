@@ -30,6 +30,8 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 - **Werkzeug bewegt sich mit der Hand.** Der Stampferkopf hebt sich mit, statt am Boden zu kleben. Alle, die dieselbe Arbeit machen,
   bewegen sich gleich. (Ep 03)
 - Rauch und Dampf nie über einem Gesicht. (Ep 03)
+- **Werkzeug steckt dort, wo es arbeitet.** Ein Rührpaddel taucht sichtbar in den Kessel ein (Eintrittspunkt auf der Suppe, Blatt
+  hinter der Kesselwand), es endet nie neben oder über dem Topf. Gleiches gilt für Kellen, Schaufeln, Stampfer. (Ep 03 v5)
 
 ## Szenen und Aufbau
 - **Alles steht auf etwas und ergibt Sinn.** Mauern stehen auf Boden. Berge im Hintergrund sind klar Land (grünlich, nie himmelblau),
@@ -38,6 +40,9 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 - Wer auf der Mauer steht, steht auf dem sichtbaren Wehrgang, die Zinnen hinter ihm. Leute auf dem Turm stehen auf der Plattform
   hinter den Zinnen, nicht schwebend darüber. Gerüste stehen auf dem Boden. (Ep 03)
 - Frage pro Figur: „Worauf steht sie, und ergibt es Sinn, dass sie dort steht?“ (Ep 03)
+- **Jede Szene erzählt den Satz, der gerade gesprochen wird.** „Rivalisierende Königreiche bauten Erdwälle“ heißt: mehrere getrennte
+  Wallstücke auf dem Boden, jedes mit seiner Stadt dahinter und eigener Flagge, sichtbare Lücken dazwischen. Keine zusammenhanglosen
+  Blöcke auf Hügelkuppen. (Ep 03 v5)
 - **Die Mauer läuft DURCH die Türme.** Jeder Turm hat auf Höhe des Wehrgangs einen Torbogen, durch den der Wehrgang hineinführt
   (kein Tor unten am Boden, wenn der Turm in der Mauer steht). Der Wehrgang trifft links und rechts genau auf die Torschwelle. (Ep 03 v4)
 - **Türme stehen auf ebenem Grund.** Am Hang wird die Mauer rund um den Turm eingeebnet; zwischen den Türmen steigt sie in Stufen.

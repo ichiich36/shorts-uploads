@@ -212,17 +212,30 @@
   };
 
   SH.kingdoms = (ctx, t, lt, d) => {
-    const kx = 230 + 470 * eio(lt / d), G0 = 1500;
+    // Three rival kingdoms, each behind ITS OWN rammed-earth wall: separate pieces with open gaps between them
+    // (later joined by Qin). Every wall stands on the plain, its town sits behind it, its flag is planted on top.
+    const kx = 230 + 470 * eio(lt / d), G0 = 1500, GM = 1330;
     const c = { x: 540 + (kx - 460) * 0.6, y: 1000, z: 1.05 };
     sky(ctx, '#E9C98F', '#F3E3C2'); sun(ctx, 300, 600, 60, '#FFF0C9');
-    cam(ctx, c, () => mountains(ctx, 21, 1080, 70, '#C9A779', { lw: 4 }), 0.3);
+    cam(ctx, c, () => mountains(ctx, 21, 1120, 70, '#C9A779', { lw: 4 }), 0.3);
     cam(ctx, c, () => {
-      mountains(ctx, 22, 1230, 50, '#D8B984', { lw: 5 });
-      const segs = [[-200, 120, 1230, '#C93A30'], [380, 620, 1250, '#3C7D4A'], [900, 1250, 1225, '#6B4C9A']];
-      for (const [a, b, y, flag] of segs) {
-        wall(ctx, () => y, a, b, { h: 110, col: '#C9A06A', dark: '#8B6A3E', bricks: true, crumble: (x) => 1 });
-        const fx = (a + b) / 2; ln(ctx, [[fx, y - 70], [fx, y - 230]], 6, '#5A3B22');
-        const wv = Math.sin(t * 4 + a) * 8; poly(ctx, [[fx, y - 228], [fx + 90, y - 214 + wv], [fx + 80, y - 176 + wv], [fx, y - 186]], flag, 4);
+      poly(ctx, [[-1400, GM - 8], [2600, GM - 8], [2600, 3000], [-1400, 3000]], '#D8B984', 5); // the plain
+      const K3 = [[-330, 130, '#C93A30'], [330, 720, '#3C7D4A'], [930, 1330, '#6B4C9A']];
+      for (const [a, b, flag] of K3) {
+        // the town behind the wall: houses with roofs in the kingdom's colour
+        for (let i = 0; i < 4; i++) {
+          const hx = a + 60 + i * ((b - a - 120) / 3), hw = 70 + hash(a, i) * 30, hh = 165 + hash(a, i, 2) * 45, hy = GM - 14;
+          rect(ctx, hx - hw / 2, hy - hh, hw, hh, '#E7D2A8', 4);
+          poly(ctx, [[hx - hw / 2 - 14, hy - hh], [hx + hw / 2 + 14, hy - hh], [hx, hy - hh - 42]], flag, 4);
+        }
+        // rammed-earth wall: sloped ends, visible pounded layers, standing on the plain
+        const y = GM + 6, h = 125;
+        poly(ctx, [[a, y], [a + 34, y - h], [b - 34, y - h], [b, y]], '#C9A06A', 5);
+        ctx.save(); ctx.globalAlpha = 0.35; for (let r = 1; r < 6; r++) { const yy = y - (r * h) / 6, inset = 34 * (r / 6); ln(ctx, [[a + inset + 4, yy], [b - inset - 4, yy]], 3, '#8B6A3E'); } ctx.restore();
+        // flag planted on top of the wall
+        const fx = (a + b) / 2; ln(ctx, [[fx, y - h + 2], [fx, y - h - 170]], 6, '#5A3B22');
+        const wv = Math.sin(t * 4 + a) * 8; poly(ctx, [[fx, y - h - 168], [fx + 90, y - h - 154 + wv], [fx + 80, y - h - 116 + wv], [fx, y - h - 126]], flag, 4);
+        shadow(ctx, (a + b) / 2, y + 4, (b - a) * 0.5, 0.18);
       }
     }, 0.6);
     cam(ctx, c, () => {
@@ -385,10 +398,25 @@
       fire(ctx, PX, G0 - 30, 1.15, t, 1);
       for (const [dx, sz] of [[-205, 1], [205, 1], [-120, 0.8], [120, 0.8]]) { rect(ctx, PX + dx - 44 * sz, G0 - 140 * sz - 10, 88 * sz, 140 * sz, '#8E8B86', 6, 26 * sz); ln(ctx, [[PX + dx - 20 * sz, G0 - 110 * sz], [PX + dx + 10 * sz, G0 - 120 * sz]], 4, 'rgba(255,255,255,0.3)'); }
       for (let i = 0; i < 10; i++) ell(ctx, PX - 220 + i * 49, G0 - 6 + (i % 2) * 8, 26, 16, i % 2 ? '#8E8B86' : '#7A776F', 4);
-      K(ctx, { x: 170, y: G0 + 20, t, pose: 'stir', prop: (k, hands) => ln(k, [[hands[1][0] - 40, hands[1][1] - 120], [hands[1][0] + 380, hands[1][1] + 300]], 22, '#8A5A33') });
+      // the paddle goes INTO the pot: entry point on the soup surface, the blade below it hidden by the pot wall
+      const M = ctx.getTransform(), SURF = M.transformPoint(new DOMPoint(PX - 70, PY + 6)); let HAND = null;
+      K(ctx, { x: 170, y: G0 + 20, t, pose: 'stir', prop: (k, hands) => { HAND = k.getTransform().transformPoint(new DOMPoint(hands[1][0], hands[1][1])); } });
+      const paddle = (deep) => {
+        const dx = SURF.x - HAND.x, dy = SURF.y - HAND.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, z = M.a;
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        const end = deep ? [SURF.x + ux * 150 * z, SURF.y + uy * 150 * z] : [SURF.x, SURF.y];
+        ln(ctx, [[HAND.x - ux * 90 * z, HAND.y - uy * 90 * z], end], 22 * z, OL); ln(ctx, [[HAND.x - ux * 90 * z, HAND.y - uy * 90 * z], end], 14 * z, '#8A5A33');
+        if (deep) { ctx.save(); ctx.translate(end[0], end[1]); ctx.rotate(Math.atan2(uy, ux)); rect(ctx, -10 * z, -24 * z, 90 * z, 48 * z, '#8A5A33', 5 * z, 12 * z); ctx.restore(); }
+        ctx.restore();
+      };
+      paddle(true);   // whole paddle with blade, behind the pot's front wall
       ctx.beginPath(); ctx.ellipse(PX, PY, 200, 150, 0, 0, Math.PI); ctx.lineTo(PX - 200, PY); ctx.closePath(); ctx.fillStyle = '#2E2C2A'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = OL; ctx.stroke();
       ell(ctx, PX, PY, 200, 40, '#3A3734', 7); ell(ctx, PX, PY + 4, 178, 30, '#F4EFE2', 0);
       for (let i = 0; i < 9; i++) ell(ctx, PX - 140 + hash(2, i) * 280, PY + hash(3, i) * 18 - 4, 10, 6, '#FFFFFF');
+      paddle(false);  // the handle above the soup, drawn over the rim, ending at the surface
+      ctx.save(); ctx.globalAlpha = 0.8; ell(ctx, PX - 70, PY + 8, 34 + 6 * Math.sin(t * 9), 8, '#E2DAC6', 0); ctx.restore();
+      // re-draw Karim's hand over the handle so he clearly grips it
+      { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ell(ctx, HAND.x, HAND.y, 15 * M.a, 15 * M.a, OL); ctx.restore(); }
       smoke(ctx, PX, PY - 20, t, 7, { s: 0.8, rise: 520, col: '255,255,255', a: 0.6, rate: 0.5 });
       label(ctx, 'LIME + STICKY RICE', 540, 560, { size: 56, t, t0: S.shot('mortar').t0 + 2.2, rot: -0.03 });
     });
