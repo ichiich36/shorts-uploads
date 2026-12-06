@@ -68,3 +68,10 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 - Text exakt synchron zum Bild. Schatten an. (Ep 01)
 - Stimme: Kokoro **bm_fable**. Ali hat am_puck probiert und gesagt: „lass doch die Stimme am Anfang“. (Ep 01)
 - 190–215 Wörter, Video länger als 62 s. (Ep 01)
+
+## Sync-Regeln (aus Ep04)
+- Alle Schlag-Zeitpunkte in score.js auf Frame-Grenzen legen (`fq = x => Math.round(x*FPS)/FPS`).
+- Karims Hand hängt 0,1 s hinter ihrem Ziel (ropeArm lag): Schlag-Kurven für Karim mit `t + 0.1` rechnen, Arbeiter (direkte Hände) ohne.
+- Schlagbewegung = langsam hoch, kurz halten, schnell runter (nicht Sinus), Treffer genau beim tiefsten Punkt.
+- Musik-Noten (Marimba) 0,3 s vor bis 0,15 s nach jedem Schlag weglassen, damit der Schlag allein steht.
+- `verify` meldet bei schnellen Bewegungen kurz vor dem Treffer oft −2…−9 Frames, obwohl der Kontakt-Frame stimmt: dann Einzelbilder um den Treffer ansehen statt blind schieben.
