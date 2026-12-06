@@ -75,3 +75,5 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 - Schlagbewegung = langsam hoch, kurz halten, schnell runter (nicht Sinus), Treffer genau beim tiefsten Punkt.
 - Musik-Noten (Marimba) 0,3 s vor bis 0,15 s nach jedem Schlag weglassen, damit der Schlag allein steht.
 - `verify` meldet bei schnellen Bewegungen kurz vor dem Treffer oft −2…−9 Frames, obwohl der Kontakt-Frame stimmt: dann Einzelbilder um den Treffer ansehen statt blind schieben.
+
+- Karim ist der Erzähler: sein Mund bewegt sich immer mit der Stimme (mouthAt aus vo/timing.json, neutraler offener Mund, kein Lächeln/Staunen-O).

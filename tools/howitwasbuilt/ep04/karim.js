@@ -193,7 +193,7 @@
     for (const s of [-1, 1]) { const rg = ctx.createRadialGradient(s * 120, HY + 70, 2, s * 120, HY + 70, 55); rg.addColorStop(0, 'rgba(255,140,140,0.35)'); rg.addColorStop(1, 'rgba(255,140,140,0)'); ctx.beginPath(); ctx.arc(s * 120, HY + 70, 55, 0, Math.PI * 2); ctx.fillStyle = rg; ctx.fill(); }
   }
   // neutral face only (Ali's rule). blink: eyes become short lines.
-  function face(ctx, blink, look = 0) {
+  function face(ctx, blink, look = 0, mouth = 0) {
     const ey = HY + 5;
     for (const s of [-1, 1]) {
       const ex = s * 72 + look * 10;
@@ -202,6 +202,14 @@
       ctx.save(); ctx.translate(s * 72, ey - 72); ctx.beginPath(); ctx.moveTo(-40, 10); ctx.bezierCurveTo(-14, -2, 14, -2, 40, 10); ctx.strokeStyle = OL; ctx.lineWidth = 17; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
     }
     const my = HY + 95;
+    if (mouth > 0.08) {
+      // talking: a neutral open mouth whose height follows the voice (no smile, no frown)
+      const h = 5 + 19 * Math.min(1, mouth), w = 42 - 4 * Math.min(1, mouth);
+      ctx.beginPath(); ctx.ellipse(2, my + 18, w, h, 0, 0, Math.PI * 2); ctx.fillStyle = '#5A2A26'; ctx.fill();
+      ctx.save(); ctx.clip(); ctx.beginPath(); ctx.ellipse(2, my + 18 + h * 0.9, w * 0.7, h * 0.55, 0, 0, Math.PI * 2); ctx.fillStyle = '#C96F6A'; ctx.fill(); ctx.restore();
+      ctx.beginPath(); ctx.ellipse(2, my + 18, w, h, 0, 0, Math.PI * 2); ctx.strokeStyle = OL; ctx.lineWidth = 11; ctx.stroke();
+      return;
+    }
     ctx.beginPath(); ctx.moveTo(-42, my + 14); ctx.bezierCurveTo(-14, my + 24, 16, my + 24, 46, my + 12); ctx.strokeStyle = OL; ctx.lineWidth = 13; ctx.lineCap = 'round'; ctx.stroke();
   }
   function hat(ctx, out) {
@@ -238,7 +246,7 @@
       };
       hands[side] = ropeArm(ctx, side, tgt, t);
     }
-    body(ctx, out); head(ctx); face(ctx, o.blink, o.look || 0); hat(ctx, out);
+    body(ctx, out); head(ctx); face(ctx, o.blink, o.look || 0, o.mouth || 0); hat(ctx, out);
     if (o.prop) o.prop(ctx, hands);
     ctx.restore(); ctx.restore();
   }

@@ -189,7 +189,17 @@
     const cx = 540 + (c.x - 540) * p, cy = 960 + (c.y - 960) * p, z = 1 + (c.z - 1) * p;
     ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-cx, -cy); fn(); ctx.restore();
   }
-  const K = (ctx, o) => Karim.draw(ctx, Object.assign({ s: KS, out: 'stone', blink: ((o.t || 0) % 3.7) < 0.12 }, o));
+  // lip sync: Karim is the narrator, his mouth opens and closes along each spoken word (vo/timing.json)
+  const VW = (globalThis.TIMING && globalThis.TIMING.words) || [];
+  const mouthAt = (t) => {
+    let lo = 0, hi = VW.length - 1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (VW[mid].b < t) lo = mid + 1; else hi = mid - 1; }
+    const w = VW[lo]; if (!w || t < w.a || t > w.b) return 0;
+    const len = w.b - w.a, n = Math.max(1, Math.round(len / 0.17)), u = (t - w.a) / len;
+    const env = Math.min(1, (t - w.a) / 0.04, (w.b - t) / 0.05);
+    return env * (0.12 + 0.88 * Math.abs(Math.sin(Math.PI * n * u))) * (0.85 + 0.3 * hash(7, Math.floor(n * u), w.a * 100 | 0));
+  };
+  const K = (ctx, o) => Karim.draw(ctx, Object.assign({ s: KS, out: 'stone', blink: ((o.t || 0) % 3.7) < 0.12, mouth: mouthAt(o.t || 0) }, o));
   // ---------- Stonehenge building blocks ----------
   const STONE = '#A9A598', STONE_D = '#7E7A6E', BLUE = '#7F8E9C', CHALK = '#ECE7D8', TURF = '#7FA05A', GRASS = '#8DB26A';
   // an upright stone in its own space: base centre at (0,0), top at y=-L. tenons: x offsets of knobs on top.
