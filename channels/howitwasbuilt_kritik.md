@@ -38,6 +38,14 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 - Wer auf der Mauer steht, steht auf dem sichtbaren Wehrgang, die Zinnen hinter ihm. Leute auf dem Turm stehen auf der Plattform
   hinter den Zinnen, nicht schwebend darüber. Gerüste stehen auf dem Boden. (Ep 03)
 - Frage pro Figur: „Worauf steht sie, und ergibt es Sinn, dass sie dort steht?“ (Ep 03)
+- **Die Mauer läuft DURCH die Türme.** Jeder Turm hat auf Höhe des Wehrgangs einen Torbogen, durch den der Wehrgang hineinführt
+  (kein Tor unten am Boden, wenn der Turm in der Mauer steht). Der Wehrgang trifft links und rechts genau auf die Torschwelle. (Ep 03 v4)
+- **Türme stehen auf ebenem Grund.** Am Hang wird die Mauer rund um den Turm eingeebnet; zwischen den Türmen steigt sie in Stufen.
+  Der Turmfuß reicht bis zur tieferen Seite des Hangs hinunter, nichts hängt in der Luft. (Ep 03 v4)
+- **Auch ferne Mauern brauchen Untergrund.** Eine Mauer in der Ferne steht sichtbar auf einem Bergrücken (gefüllte Landfläche bis
+  zum Bildrand), sie endet nie frei im Himmel. Signalfeuer brennen in einer Feuerschale auf der Turmplattform. (Ep 03 v4)
+- **Details immer prüfen, lieber mehr Zeit nehmen.** Jede Szene vor dem Rendern in voller Größe ausschneiden und jedes Bauteil fragen:
+  Wie ist das verbunden, worauf steht es, wie kommt man hinein? (Ep 03 v4)
 - **Details, die erklären, wie es funktioniert, fehlen nie.** Beispiel: Der Kessel steht auf Steinen über einer sichtbaren Feuerstelle mit Holz.
   Frage pro Szene: „Versteht ein Zuschauer, wie es funktioniert?“ (Ep 03)
 - Szenen nicht zu klein im Verhältnis zu Karim. Das Bauwerk soll groß und beeindruckend wirken. (Ep 02, offener Punkt)
