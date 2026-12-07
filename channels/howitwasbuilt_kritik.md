@@ -80,7 +80,9 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 
 ## Tempo und Ton (Ali, 07.12.2026)
 - Ali: Videos waren zu langsam, Stimme zu langsam, mehr Schnitte und Action. ABER: ein Short mit Schnitt alle ~2 s und stark beschleunigter Stimme war „viel zu schnell“ und hatte Rauschen.
-- Standard daher MODERAT: Kokoro Tempo 1,25, Pausen ×0,7 (vo.py: SPEED/GAP). Nicht höher ohne Alis OK. Video bleibt > 62 s.
+- Standard daher MODERAT: ca. 3,1–3,2 Wörter pro Sekunde über das ganze Video. Video bleibt > 62 s.
+- Ali: Stimme zu monoton, jeder Satz fängt gleich an und endet gleich. Ursache: Kokoro Satz für Satz (bzw. Teilsatz) erzeugt. Jetzt erzeugt vo.py 4–5 Sätze am Stück (ein Modell-Durchlauf), findet die Satzpausen selbst und setzt sie auf mind. 0,45 s. Am Stück spricht Kokoro dichter: SPEED 0,88 entspricht etwa dem alten 1,25.
+- Atemgeräusche in Pausen (−30 dB unter Spitze) werden auf digitale Stille gesetzt, sonst hört man sie nach dem Master als Rauschen.
 - Pro Szene ein zweiter Bildausschnitt (Nahaufnahme auf die Handlung, film.js ANG), also Schnitt etwa alle 2,5–3 s. Schnitt möglichst genau auf einen Schlag legen (onHit).
 - In Nahaufnahmen bleiben Labels bildschirmgroß und unter dem Titel (PUNCH in label()).
 - Stimme sauber: Stimme nie per Pitch/Time-Stretch beschleunigen, nur über Kokoro-Tempo. Vor dem Mix: highpass 70, lowpass 10,5 kHz, afftdn nr=8 → vo_clean.wav. Stimme laut genug (GAIN voice 1,8), damit der Master nicht stark hochziehen muss (Drive ~1,5 statt 2,2).

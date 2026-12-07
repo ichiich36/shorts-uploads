@@ -39,5 +39,5 @@ Neue Kritik von Ali sofort dort ergänzen.
 7. Eine Zeile in IMPROVEMENTS.md: was diesmal besser wurde.
 
 ## Serie
-01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v3: schneller + Nahaufnahmen, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon · 06 Machu Picchu ·
+01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon · 06 Machu Picchu ·
 07 Hagia Sophia · 08 Petra · 09 Notre-Dame · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat
