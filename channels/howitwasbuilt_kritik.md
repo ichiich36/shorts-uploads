@@ -92,3 +92,7 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 - Figuren nie am linken Rand anschneiden: Karim steht meist links, also Kamera-x der Szene so wählen, dass er ≥ 120 px vom Rand steht.
 - Nahaufnahme-Fokus fx so wählen, dass Karim drin bleibt: Bildschirm-x = 540 + (x − fx) · Zoom muss ≥ 100 sein (meist fx ≈ 480 statt 560).
 - Zwei Labels in derselben Nahaufnahme werden automatisch untereinander gesetzt (PUNCH.used), nicht übereinander.
+- Karims Props: `prop: (k, hands)` bekommt hands[-1] (links) und hands[1] (rechts), nicht hands[0].
+- Schlag auf einen Stein: Karim steht NEBEN dem Ziel (Körper verdeckt es sonst), Ziel-Oberkante ≈ G0−240, rechter Arm [300, poundY(tt+0.1, −1040, ≈−530)], Ball-Mitte ≈ kx+130. Arme reichen nur ~250 Einheiten von der Schulter.
+- Mauer mit Tür/Fenster: ganze Mauer zeichnen, Öffnungen danach als dunkle Trapeze darüber. Steine wegzulassen hinterlässt Löcher.
+- In Nahaufnahmen Objekte, die nur in der Totalen Sinn ergeben (Symbol-Reihe oben), mit `if (PUNCH.on)` ausblenden, sonst rutschen sie unter den Titel.

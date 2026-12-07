@@ -111,3 +111,6 @@
 
 ## 2026-12-07 – How It Was Built: Ep 05 Parthenon (63,4 s, 192 Wörter, tägliche Aufgabe)
 - Neu: tools/howitwasbuilt/lib/INDEX.md (Helfer mit Zeilennummern + Kurzablauf), damit die nächste Folge nur gezielte Zeilen liest statt die ganze film.js. Handbuch-Ablauf auf die Animation-Studio-Version umgestellt; Nahaufnahme-Labels überlappen nicht mehr (PUNCH.used); Randregel für Karim im Kritik-Handbuch.
+
+## 2026-12-07 – How It Was Built: Ep 06 Machu Picchu (64,3 s, 192 Wörter, tägliche Aufgabe)
+- Schneller dank lib/INDEX.md: nur gezielte Zeilen gelesen. verify diesmal fast komplett grün (5 von 6 Markern exakt), weil alle Schläge über den gemeinsamen Zyklus `cyc()` in score.js laufen. Neue Anden-Bausteine im Index; Musik mit selbstgebauter Panflöte (panFlute in ep06/song.js).
