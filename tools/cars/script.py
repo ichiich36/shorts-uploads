@@ -1,17 +1,18 @@
-"""Narration script for 'How Cars Work - Part 7: Suspension' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 8: Turbocharger' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Why doesn't your car keep bouncing after every bump? Part 7 of our car series."),
-    ("B", "The suspension has two jobs: keep the tires pressed onto the road for grip, and keep the body calm."),
-    ("C", "First, the spring. Hit a bump, and the wheel jumps up. The coil spring squeezes and stores that energy, so the body barely moves."),
-    ("D", "But a spring gives its energy back. With springs alone, the body would keep bouncing, about once per second, again and again."),
-    ("E", "So every wheel also gets a shock absorber, really a damper. Inside, a piston pushes oil through tiny holes."),
-    ("F", "That resistance turns the bouncing into heat, so dampers get warm. One gentle rebound, and the body settles."),
-    ("G", "Quick check: push down hard on one corner of a parked car. If it bounces more than once or twice, the dampers may be worn."),
-    ("H", "Up front, many cars combine both: the spring wraps around the damper, forming a MacPherson strut, named after its inventor."),
-    ("K", "Next: the turbocharger, spun by exhaust gas over 100,000 times a minute. Follow for part 8!"),
+    ("A", "How does a tiny engine make big-engine power? Part 8 of our car series."),
+    ("B", "Engines burn fuel, and every gram of gasoline needs about 15 grams of air. So more air means more power."),
+    ("C", "Normally, the pistons just suck air in. A turbocharger forces more in, using wasted energy: hot exhaust gas."),
+    ("D", "The exhaust spins a turbine, over 100,000 times a minute. A shaft links it to a second wheel on the intake side, the compressor."),
+    ("E", "The compressor squeezes fresh air into the cylinders. At 1 bar of boost, almost twice as much air fits inside."),
+    ("F", "But squeezing heats the air, and hot air is thin. So an intercooler cools it first, packing in even more oxygen."),
+    ("G", "Too much boost could damage the engine, so a valve called the wastegate lets extra exhaust bypass the turbine."),
+    ("H", "The catch: turbo lag. At low revs there's little exhaust, so the turbo needs a moment to spool up."),
+    ("I", "Still, that's how a 1-liter turbo can match a 1.6-liter engine without one."),
+    ("K", "Next: the electric motor, with full torque from a standstill. Follow for part 9!"),
 ]
 
 
@@ -22,7 +23,7 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"7": 2, "8": 1, "100000": 5}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"8": 1, "9": 1, "15": 2, "100000": 5, "1": 1, "16": 3}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):

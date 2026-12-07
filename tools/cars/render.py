@@ -1,4 +1,4 @@
-"""How Cars Work - Part 7: Suspension.  python3 render.py stills t... | range a b out.mp4"""
+"""How Cars Work - Part 8: Turbocharger.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -12,7 +12,7 @@ from common import *
 
 _tl = S.load_timeline('timeline.json')
 TL = S.Timeline(_tl['words'], _tl['duration'])
-OUTRO = max(2.0, 63.5 - TL.duration)   # voice ends at 63.2 s -> 2 s visual outro with the comment cards (> 62 s, TikTok pays > 1 min)
+OUTRO = max(2.0, 63.5 - TL.duration)   # voice ends at 65.5 s -> 2 s visual outro with the comment cards (> 62 s, TikTok pays > 1 min)
 DUR = TL.duration + OUTRO
 N_FRAMES = int(math.ceil(DUR * FPS))
 LOOP = 0.6                      # last 0.6 s blend into frame 0 -> seamless loop
@@ -31,63 +31,65 @@ GREY = (120, 128, 140)
 TIRE = (30, 34, 44)
 DARK = (14, 22, 40)
 OILC = (222, 160, 64)
+COPPER = (214, 128, 60)
 
 # --- word times (every visual event is keyed to the spoken word)
-BOUNCING_A = ws('A', 'bouncing')
-BUMP_A = ws('A', 'bump')
+TINY_S = ws('A', 'tiny')
+BIG_S = ws('A', 'big-engine')
+POWER_A = ws('A', 'power')
 PART_S = ws('A', 'part')
-TWO_S = ws('B', 'two')
-PRESSED_S = ws('B', 'pressed')
-ROAD_S = ws('B', 'road')
-GRIP_S = ws('B', 'grip')
-BODY_B = ws('B', 'body')
-CALM_S = ws('B', 'calm')
-SPRING_C = ws('C', 'spring')
-HIT_S = ws('C', 'hit')
-BUMP_C = ws('C', 'bump')
-WHEEL_C = ws('C', 'wheel')
-JUMPS_S = ws('C', 'jumps')
-COIL_S = ws('C', 'coil')
-SQUEEZE_S = ws('C', 'squeezes')
-STORES_S = ws('C', 'stores')
-ENERGY_C = ws('C', 'energy')
-BARELY_S = ws('C', 'barely')
-GIVES_S = ws('D', 'gives')
-BACK_S = ws('D', 'back')
-ALONE_S = ws('D', 'alone')
-BOUNCING_D = ws('D', 'bouncing')
-ONCE_D = ws('D', 'once')
-SECOND_S = ws('D', 'second')
-SHOCK_S = ws('E', 'shock')
-DAMPER_E = ws('E', 'damper')
-INSIDE_S = ws('E', 'inside')
-PISTON_S = ws('E', 'piston')
-OIL_S = ws('E', 'oil')
-TINY_S = ws('E', 'tiny')
-HOLES_S = ws('E', 'holes')
-RESIST_S = ws('F', 'resistance')
-HEAT_S = ws('F', 'heat')
-WARM_S = ws('F', 'warm')
-ONE_F = ws('F', 'one')
-REBOUND_S = ws('F', 'rebound')
-SETTLES_S = ws('F', 'settles')
-PUSH_G = ws('G', 'push')
-HARD_S = ws('G', 'hard')
-IF_S = ws('G', 'if')
-ONCE_G = ws('G', 'once')
-TWICE_S = ws('G', 'twice')
-WORN_S = ws('G', 'worn')
-FRONT_S = ws('H', 'front')
-COMBINE_S = ws('H', 'combine')
-WRAPS_S = ws('H', 'wraps')
-AROUND_S = ws('H', 'around')
-MACP_S = ws('H', 'macpherson')
-STRUT_S = ws('H', 'strut')
-NAMED_S = ws('H', 'named')
-TURBO_S = ws('K', 'turbocharger')
-SPUN_S = ws('K', 'spun')
-EXHAUST_S = ws('K', 'exhaust')
-NUM_S = ws('K', '100000')
+BURN_S = ws('B', 'burn')
+FUEL_B = ws('B', 'fuel')
+GRAM_S = ws('B', 'gram')
+NEEDS_S = ws('B', 'needs')
+N15_S = ws('B', '15')
+AIR_B = ws('B', 'air')
+MOREAIR_S = ws('B', 'more')
+POWER_B = ws('B', 'power')
+PISTONS_S = ws('C', 'pistons')
+SUCK_S = ws('C', 'suck')
+TURBO_C = ws('C', 'turbocharger')
+FORCES_S = ws('C', 'forces')
+WASTED_S = ws('C', 'wasted')
+HOT_C = ws('C', 'hot')
+SPINS_S = ws('D', 'spins')
+TURBINE_D = ws('D', 'turbine')
+NUM_S = ws('D', '100000')
+SHAFT_S = ws('D', 'shaft')
+LINKS_S = ws('D', 'links')
+WHEEL_D = ws('D', 'wheel')
+INTAKE_S = ws('D', 'intake')
+COMP_D = ws('D', 'compressor')
+SQUEEZE_S = ws('E', 'squeezes')
+CYL_S = ws('E', 'cylinders')
+BAR_S = ws('E', 'bar')
+BOOST_E = ws('E', 'boost')
+TWICE_S = ws('E', 'twice')
+HEATS_S = ws('F', 'heats')
+HOT_F = ws('F', 'hot')
+THIN_S = ws('F', 'thin')
+INTERC_S = ws('F', 'intercooler')
+COOLS_S = ws('F', 'cools')
+OXYGEN_S = ws('F', 'oxygen')
+TOO_S = ws('G', 'too')
+DAMAGE_S = ws('G', 'damage')
+VALVE_S = ws('G', 'valve')
+WGATE_S = ws('G', 'wastegate')
+BYPASS_S = ws('G', 'bypass')
+CATCH_S = ws('H', 'catch')
+LAG_S = ws('H', 'lag')
+LOW_S = ws('H', 'low')
+LITTLE_S = ws('H', 'little')
+SPOOL_S = ws('H', 'spool')
+ONEL_S = ws('I', '1-liter')
+TURBO_I = ws('I', 'turbo')
+MATCH_S = ws('I', 'match')
+L16_S = ws('I', '16-liter')
+WITHOUT_S = ws('I', 'without')
+ELECTRIC_S = ws('K', 'electric')
+FULL_S = ws('K', 'full')
+TORQUE_S = ws('K', 'torque')
+STAND_S = ws('K', 'standstill')
 FOLLOW_S = ws('K', 'follow')
 
 
@@ -109,29 +111,31 @@ def pop_k(t, t0, d=0.35):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW CARS WORK', CYAN)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 7: ', WHITE), ('SUSPENSION', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 8: ', WHITE), ('TURBOCHARGER', YEL)], font(F_BLACK, 76)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('BUMPY ROAD · CALM CAR?', YEL)),
-          (PART_S, T['B'], badge('FROM THE ROAD TO YOUR SEAT')),
-          (T['B'], T['C'], badge('TWO JOBS: GRIP AND A CALM BODY', CYAN)),
-          (T['C'], T['D'], badge('STEP 1: THE SPRING', YEL)),
-          (T['D'], T['E'], badge('SPRINGS ALONE KEEP BOUNCING', RED)),
-          (T['E'], T['F'], badge('STEP 2: THE DAMPER', CYAN)),
-          (T['F'], T['G'], badge('BOUNCING → HEAT', ORANGE)),
-          (T['G'], T['H'], badge('QUICK CHECK: THE PUSH TEST', GREEN)),
-          (T['H'], T['K'], badge('BOTH IN ONE: THE STRUT', YEL)),
-          (T['K'], 1e9, badge('NEXT: TURBOCHARGER', CYAN))]
+BADGES = [(0.0, PART_S, badge('SMALL ENGINE · BIG POWER?', YEL)),
+          (PART_S, T['B'], badge('FROM EXHAUST TO EXTRA POWER')),
+          (T['B'], T['C'], badge('AIR IS THE LIMIT', CYAN)),
+          (T['C'], T['D'], badge('STEP 1: USE THE EXHAUST', YEL)),
+          (T['D'], T['E'], badge('STEP 2: ONE SHAFT, TWO WHEELS', ORANGE)),
+          (T['E'], T['F'], badge('STEP 3: SQUEEZE IN MORE AIR', CYAN)),
+          (T['F'], T['G'], badge('STEP 4: COOL THE AIR', BLUE)),
+          (T['G'], T['H'], badge('SAFETY VALVE: THE WASTEGATE', GREEN)),
+          (T['H'], T['I'], badge('THE CATCH: TURBO LAG', RED)),
+          (T['I'], T['K'], badge('SMALL ENGINE, BIG POWER', GREEN)),
+          (T['K'], 1e9, badge('NEXT: ELECTRIC MOTOR', CYAN))]
 BIG = {k: fit(text_sprite([(k, c)], font(F_BLACK, 130), stroke=6, shadow=0.8), 980) for k, c in
-       [('WHY?', YEL), ('+', WHITE)]}
+       [('HOW?', YEL)]}
 SPR_HEAD1 = fit(text_sprite([('THE', WHITE)], font(F_BLACK, 110), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('SUSPENSION', YEL)], font(F_BLACK, 112), shadow=0.8))
-SPR_PART8 = fit(text_sprite([('PART 8: ', WHITE), ('TURBOCHARGER', YEL)], font(F_BLACK, 74)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 8', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
+SPR_HEAD2 = fit(text_sprite([('TURBOCHARGER', YEL)], font(F_BLACK, 112), shadow=0.8))
+SPR_PART9 = fit(text_sprite([('PART 9: ', WHITE), ('ELECTRIC MOTOR', YEL)], font(F_BLACK, 74)))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 9', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
+
 _tx = {}
 
 
@@ -419,61 +423,218 @@ def chip(img, x, y, spr, col, k=1.0, pop=0.0, h=34, pad=24):
     blit(img, spr, x, y + 2, opacity=k, scale=sc)
 
 
-# ------------------------------------------------------------------ suspension parts
-def coil(img, x, y0, y1, r, n, col, th=9, k=1.0, part='all'):
-    """Coil spring from y0 (top) to y1 (bottom), side view; the back half of each turn is darker."""
-    N = max(8, int(n * 22))
-    pts = [(x + r * math.sin(2 * math.pi * n * i / N), y0 + (y1 - y0) * i / N, math.cos(2 * math.pi * n * i / N))
-           for i in range(N + 1)]
-    for want in (('back', 'front') if part == 'all' else (part,)):
-        for i in range(N):
-            a, b = pts[i], pts[i + 1]
-            front = (a[2] + b[2]) > 0
-            if front != (want == 'front'):
+_txf = {}
+
+
+def txf(text, col=WHITE, size=46, maxw=1030):
+    key = (text, col, size, maxw)
+    if key not in _txf:
+        _txf[key] = fit(text_sprite([(text, col)], font(F_BLACK, size), shadow=0.6), maxw)
+    return _txf[key]
+
+
+def readout(img, x, y, text, col, unit, k=1.0, pop=0.0, hw=110):
+    if k <= 0.01:
+        return
+    rrect(img, x - hw, y - 56, x + hw, y + 56, 18, C3(DARK, k))
+    rrect_outline(img, x - hw, y - 56, x + hw, y + 56, 18, C3(col, k), 4)
+    blit(img, txf(text, col, 56, 2 * hw - 30), x, y - 12, opacity=k, scale=1 + 0.3 * pop)
+    blit(img, UNIT[unit], x, y + 34, opacity=k)
+
+
+# ------------------------------------------------------------------ turbo spin (visual speed; the real shaft turns ~10,000 rad/s)
+_LK = PchipInterpolator([CATCH_S - 0.3, LOW_S, SPOOL_S - 0.15, SPOOL_S + 0.8, ONEL_S], [0.0, 0.25, 1.35, 2.45, 3.0])
+
+
+def lag_tau(t):
+    """graph time (0..3) of the turbo-lag scene"""
+    return float(_LK(min(max(t, CATCH_S - 0.3), ONEL_S)))
+
+
+def boost_curve(tau):
+    """boost (0..1) after the gas pedal goes down at tau = 0.2: lag, then the turbo spools up"""
+    if tau < 1.45:
+        return 0.06 + 0.035 * max(0.0, tau - 0.2)
+    return 0.104 + 0.896 * ease_io(min(1.0, (tau - 1.45) / 0.8))
+
+
+def tg_omega(t):
+    if t < T['C']:
+        return 9.0
+    if t < T['D'] - 0.15:
+        return 9.0 * ease_io(ramp(t, TURBO_C, 1.2))
+    if t < T['E']:
+        return 9.0 + 9.0 * ease_io(ramp(t, SPINS_S - 0.2, NUM_S - SPINS_S + 0.4))
+    if t < T['H'] - 0.15:
+        return 15.0 + 7.0 * ramp(t, TOO_S, DAMAGE_S - TOO_S + 0.3) - 7.0 * ramp(t, BYPASS_S - 0.2, 0.6)
+    if t < ONEL_S - 0.3:
+        return 2.0 + 15.0 * boost_curve(lag_tau(t))
+    return 12.0
+
+
+_TG = np.arange(0.0, DUR + 1.0, 0.01)
+_ANG = np.concatenate([[0.0], np.cumsum([tg_omega(x) * 0.01 for x in _TG[:-1]])])
+
+
+def tang(t):
+    return float(np.interp(t, _TG, _ANG))
+
+
+def blur_of(t):
+    return min(1.0, max(0.0, (tg_omega(t) - 8.0) / 8.0))
+
+
+def boost_val(t):
+    """boost pressure (bar) in the system view"""
+    b = ease_io(ramp(t, SQUEEZE_S, BAR_S - SQUEEZE_S + 0.1))
+    b += 0.6 * ease_io(ramp(t, TOO_S, DAMAGE_S - TOO_S + 0.2))
+    return b - 0.6 * ease_io(ramp(t, BYPASS_S - 0.3, 0.7))
+
+
+def temp_comp(t):
+    """air temperature after the compressor (deg F): 77 -> 245 (118 C)"""
+    return 77 + 168 * ease_io(ramp(t, HEATS_S - 0.1, HOT_F - HEATS_S + 0.2))
+
+
+def temp_eng(t):
+    """air temperature going into the engine (after the intercooler): 245 -> 115 F"""
+    return temp_comp(t) - 130 * ease_io(ramp(t, COOLS_S - 0.1, 0.8))
+
+
+def hotk(f):
+    return min(1.0, max(0.0, (f - 77) / 168))
+
+
+def eng_air(t):
+    a = 0.35 + 0.4 * eramp(t, TWICE_S - 0.1, 0.4)
+    a *= 1 - 0.35 * hotk(temp_eng(t))
+    return a + 0.2 * eramp(t, OXYGEN_S - 0.2, 0.5)
+
+
+# ------------------------------------------------------------------ parts: pipes, particles, engine, turbo
+def plen(path):
+    return sum(math.dist(path[i], path[i + 1]) for i in range(len(path) - 1))
+
+
+def hsh(a, b):
+    v = math.sin(a * 12.9898 + b * 78.233) * 43758.5453
+    return v - math.floor(v)
+
+
+def flow(img, glow, path, t, n, v, col, r=7.0, k=1.0, seed=0, spread=9.0, gk=0.0):
+    """particles moving along path at v px/s; n (may be fractional) sets the density"""
+    if k <= 0.01 or n <= 0.01:
+        return
+    L = plen(path)
+    for j in range(int(math.ceil(n))):
+        s = (t * v / L + j * 0.618034 + 0.37 * seed) % 1.0
+        x, y = path_point(path, s)
+        x += (hsh(j, seed) - 0.5) * 2 * spread
+        y += (hsh(seed + 0.5, j) - 0.5) * 2 * spread
+        a = k * min(1.0, s / 0.05, (1 - s) / 0.05) * (1.0 if j < int(n) else n - int(n))
+        circle(img, x, y, r, C3(col, a))
+        if gk > 0.01:
+            circle(glow, x, y, r * 2.2, C3(col, gk * a), s=0.5)
+
+
+def pipes(img, lst, w=46):
+    """lst = [(points, k)]; outer walls first, then the hollow insides, so joints merge"""
+    for wd, col in ((w, M_MID), (w - 14, CAVITY)):
+        for pts, k in lst:
+            if k <= 0.01:
                 continue
-            line(img, a[0], a[1], b[0], b[1], C3(col if front else mixc(col, DARK, 0.55), k), th)
+            polyline(img, pts, C3(col, k), wd)
+            for p in pts:
+                circle(img, p[0], p[1], wd / 2, C3(col, k))
 
 
-def damper(img, glow, x, y_top, y_bot, k=1.0, heat=0.0, hl=0.0, tube=160, hw=28):
-    """Damper (shock absorber), side view: rod from the body, tube on the wheel side."""
-    ty = y_bot - tube
-    line(img, x, y_top, x, ty + 8, C3(M_HI, k), 12)
-    rrect(img, x - hw, ty, x + hw, y_bot, 10, C3(mixc(M_MID, ORANGE, heat), k))
-    rrect_outline(img, x - hw, ty, x + hw, y_bot, 10, C3(mixc(M_HI, ORANGE, heat), k), 3)
-    rrect(img, x - hw - 6, y_top - 4, x + hw + 6, y_top + 8, 4, C3(M_LIGHT, k))
+def wheel_blades(img, x, y, R, ang, col, n=11, th=9, k=1.0, blur=0.0):
+    for j in range(n):
+        a0 = ang + j * 2 * math.pi / n
+        bp = [(x + R * (0.22 + 0.76 * u) * math.cos(a0 - 0.6 * u * u), y + R * (0.22 + 0.76 * u) * math.sin(a0 - 0.6 * u * u))
+              for u in (0.0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.0)]
+        polyline(img, bp, C3(col, k * (1 - 0.4 * blur)), th)
+    if blur > 0.05:
+        for rr in (0.5, 0.72, 0.92):
+            circle(img, x, y, R * rr, C3(col, 0.3 * blur * k), th=th * 1.4)
+    circle(img, x, y, R * 0.24, C3(M_LIGHT, k))
+    circle(img, x, y, R * 0.1, C3(DARK, k))
+
+
+RH, RW = 118, 88                      # housing / wheel radius at scale 1
+
+
+def turbo_unit(img, glow, cx, cy, s, ang, heat=0.0, hl_t=0.0, hl_s=0.0, hl_c=0.0, k=1.0, blur=0.0, pop=0.0):
+    """compressor (left, cold side) and turbine (right, hot side) on one shaft"""
+    if k <= 0.01:
+        return
+    s = s * (1 + 0.12 * pop)
+    rh, rw, dx = RH * s, RW * s, 160 * s
+    xc, xt = cx - dx, cx + dx
+    rrect(img, xc + rh * 0.6, cy - 34 * s, xt - rh * 0.6, cy + 34 * s, 12 * s, C3(M_DARK, k))
+    rrect_outline(img, xc + rh * 0.6, cy - 34 * s, xt - rh * 0.6, cy + 34 * s, 12 * s, C3(M_MID, k), 3)
+    for x, rim, blade, hl, gc in ((xc, mixc(M_MID, CYAN, 0.3 + 0.7 * hl_c), mixc(M_HI, CYAN, 0.45), hl_c, CYAN),
+                                  (xt, mixc(M_MID, ORANGE, 0.3 + 0.7 * max(hl_t, heat)), mixc(M_HI, ORANGE, 0.3 + 0.5 * heat), hl_t, ORANGE)):
+        circle(img, x, cy, rh, C3(M_DARK, k))
+        circle(img, x, cy, rw + 9 * s, C3(CAVITY, k))
+        circle(img, x, cy, rh, C3(rim, k), th=10 * s)
+        wheel_blades(img, x, cy, rw, ang, blade, 11, 9 * s, k, blur)
+        if hl > 0.01:
+            circle(glow, x, cy, rh + 14 * s, C3(gc, 0.55 * hl * k), th=18 * s, s=0.5)
+    if heat > 0.01:
+        circle(glow, xt, cy, rh * 0.9, C3(ORANGE, 0.3 * heat * k), th=28 * s, s=0.5)
+    line(img, xc, cy, xt, cy, C3(mixc(M_HI, YEL, hl_s), k), 12 * s)
+    if hl_s > 0.01:
+        line(glow, xc, cy, xt, cy, C3(YEL, 0.6 * hl_s * k), 26 * s, s=0.5)
+    for x in (xc, xt):
+        circle(img, x, cy, rw * 0.24, C3(M_LIGHT, k))
+        circle(img, x, cy, rw * 0.1, C3(DARK, k))
+
+
+def engine_block(img, glow, cx, top, w, n, phase, air=0.0, fire=0.0, k=1.0, hl=0.0, hlc=YEL, pop=0.0):
+    """cut-away engine block: n cylinders, moving pistons, air charge (blue dots), combustion flash"""
+    if k <= 0.01:
+        return
+    w = w * (1 + 0.08 * pop)
+    h = w * 0.5
+    x0, x1 = cx - w / 2, cx + w / 2
+    rrect(img, x0, top, x1, top + h, 22, C3(mixc(DARK, M_MID, 0.45), k))
+    rrect_outline(img, x0, top, x1, top + h, 22, C3(mixc(M_MID, hlc, hl), k), 4)
+    rrect(img, x0 + 10, top + 8, x1 - 10, top + 28, 8, C3(M_MID, k))
+    pitch = (w - 40) / n
+    bw = pitch - 22
+    y0b, y1b = top + 38, top + h - 16
+    for i in range(n):
+        bx = x0 + 20 + pitch * (i + 0.5)
+        rrect(img, bx - bw / 2, y0b, bx + bw / 2, y1b, 6, C3(CAVITY, k))
+        ph = phase + i * 2 * math.pi / n
+        py = y0b + 6 + (y1b - y0b - 40) * 0.5 * (1 - math.cos(ph))
+        for q in range(int(round(air * 10))):
+            hx, hy = (q * 0.618 + i * 0.31) % 1.0, (q * 0.382 + i * 0.17) % 1.0
+            circle(img, bx - bw / 2 + 9 + (bw - 18) * hx, y0b + 7 + max(0.0, py - y0b - 14) * hy, 5, C3(BLUE, k))
+        f = fire * max(0.0, math.cos(ph)) ** 8
+        if f > 0.02:
+            rrect(img, bx - bw / 2 + 3, y0b + 2, bx + bw / 2 - 3, max(y0b + 12, py - 2), 4, C3(mixc(ORANGE, YEL, 0.35), k * f))
+            circle(glow, bx, y0b + 16, bw * 0.6, C3(ORANGE, 0.6 * f * k), s=0.5)
+        rrect(img, bx - bw / 2 + 2, py, bx + bw / 2 - 2, py + 28, 5, C3(M_LIGHT, k))
+        line(img, bx, py + 28, bx, y1b, C3(M_MID, k), 8)
     if hl > 0.01:
-        circle(glow, x, (y_top + y_bot) / 2, 130, C3(CYAN, 0.5 * hl), th=16, s=0.5)
+        circle(glow, cx, top + h / 2, w * 0.55, C3(hlc, 0.4 * hl * k), th=26, s=0.5)
 
 
-def env_lift(x, R, hfun, n=24):
-    """Height of a wheel centre (radius R) rolling over the profile hfun, centred at x."""
-    best = 0.0
-    for i in range(-n, n + 1):
-        dx = R * 0.95 * i / n
-        best = max(best, hfun(x + dx) - (R - math.sqrt(R * R - dx * dx)))
-    return best
-
-
-def imp(tau, a, f=1.3, z=0.35):
-    if tau <= 0:
-        return 0.0
-    w = 2 * math.pi * f
-    return a * math.exp(-z * w * tau) * math.sin(w * math.sqrt(1 - z * z) * tau)
-
-
-# ------------------------------------------------------------------ chain: bump -> body (persistent progress row)
-CHAIN = ['BUMP', 'WHEEL', 'SPRING', 'DAMPER', 'BODY']
-CH_COL = [ORANGE, WHITE, YEL, CYAN, CYAN]
-CH_LBL_T = [HIT_S, WHEEL_C, COIL_S, ALONE_S, BARELY_S - 0.35]
-CH_VALS = [[(BUMP_C, 'HITS', ORANGE)],
-           [(JUMPS_S, 'JUMPS', WHITE)],
-           [(SQUEEZE_S, 'SQUEEZES', YEL)],
-           [(ALONE_S, 'NONE', RED), (SHOCK_S + 0.3, 'ADDED', GREEN), (HEAT_S, 'HEAT', ORANGE)],
-           [(BARELY_S, 'CALM', GREEN), (BOUNCING_D, 'BOUNCES', RED), (SETTLES_S, 'CALM', GREEN)]]
+# ------------------------------------------------------------------ chain: exhaust -> engine (persistent progress row)
+CHAIN = ['EXHAUST', 'TURBINE', 'SHAFT', 'COMPRESSOR', 'ENGINE']
+CH_COL = [ORANGE, ORANGE, YEL, CYAN, WHITE]
+CH_LBL_T = [WASTED_S, SPINS_S, SHAFT_S, COMP_D, PISTONS_S]
+CH_VALS = [[(WASTED_S, 'WASTED', RED), (HOT_C, 'HOT', ORANGE), (BYPASS_S, 'BYPASS', GREEN)],
+           [(SPINS_S, 'SPINS', ORANGE), (NUM_S, '100K RPM', YEL)],
+           [(LINKS_S, 'LINKED', YEL)],
+           [(COMP_D, 'PUMPS AIR', CYAN), (BAR_S, '1 BAR', CYAN), (DAMAGE_S, 'TOO HIGH', RED), (BYPASS_S, '1 BAR', GREEN)],
+           [(SUCK_S, '1× AIR', WHITE), (TWICE_S, '2× AIR', GREEN), (THIN_S, 'THIN AIR', ORANGE), (OXYGEN_S, '+ OXYGEN', GREEN)]]
 CH_X = [120, 330, 540, 750, 960]
 CH_Y = 522
 CH_LSPR = [text_sprite([(a, M_LIGHT)], font(F_XBOLD, 22), tracking=2, shadow=0.3) for a in CHAIN]
-CH_T0, CH_T1 = T['C'] - 0.15, T['G'] - 0.15
+CH_T0, CH_T1 = T['C'] - 0.15, T['H'] - 0.15
 _chv = {}
 
 
@@ -512,593 +673,341 @@ def draw_chain(img, t):
     return glow_list
 
 
-# ------------------------------------------------------------------ 1 intro + 2 jobs: car with visible springs on a bumpy road
-GY_I, S_I, V_I = 1180, 1.25, 640.0
-XF_I, XR_I = 540 + 165 * S_I, 540 - 165 * S_I
-BMP_X0, BMP_DX, BMP_HW, BMP_H = XF_I + 20, 448.0, 64.0, 34.0
-HITS_F = [(BMP_X0 + BMP_DX * k - XF_I) / V_I for k in range(40)]
-HITS_R = [(BMP_X0 + BMP_DX * k - XR_I) / V_I for k in range(40)]
+# ------------------------------------------------------------------ 1 hook + 9 payoff: tiny 1.0 L engine vs big 1.6 L engine
+LX, RX = 270, 790
 
 
-def road_h_i(x, t):
-    h = 0.0
-    off = V_I * t
-    for k in range(40):
-        d = x - (BMP_X0 + BMP_DX * k - off)
-        if abs(d) < BMP_HW:
-            h = max(h, BMP_H * math.cos(math.pi * d / (2 * BMP_HW)) ** 2)
-    return h
-
-
-def car_springs(img, glow, t, press=0.0, calm=0.0):
-    gy, s, cx = GY_I, S_I, 540
-    road_side(img, gy, t * V_I)
-    off = V_I * t
-    for k in range(40):
-        xb = BMP_X0 + BMP_DX * k - off
-        if -80 < xb < W + 80:
-            pts = [(xb + dx, gy - BMP_H * math.cos(math.pi * dx / (2 * BMP_HW)) ** 2) for dx in range(-64, 65, 4)]
-            poly(img, pts + [(xb + 64, gy + 2), (xb - 64, gy + 2)], C3(M_DARK))
-            polyline(img, pts, C3(M_MID), 4)
-    bf = sum(imp(t - h, 3.0) for h in HITS_F if h < t)
-    br = sum(imp(t - h, 3.0) for h in HITS_R if h < t)
-    dy, pitch = -(bf + br), -(bf - br) * 0.002
-    R = 62 * s
-    wy = gy - R
-    ca, sa = math.cos(pitch), math.sin(pitch)
-
-    def Q(uu, v):
-        return (cx + s * (uu * ca + v * sa), wy + dy + s * (uu * sa - v * ca))
-    if calm > 0.01:
-        circle(glow, cx, wy - 60 * s, 300 * s, C3(CYAN, 0.3 * calm), th=30, s=0.5)
-    poly(img, [Q(a, b) for a, b in CAR_BODY], C3(CYAN))
-    poly(img, [Q(a, b) for a, b in CAR_WIN1], C3(DARK))
-    poly(img, [Q(a, b) for a, b in CAR_WIN2], C3(DARK))
-    hx, hy = Q(256, 64)
-    circle(img, hx, hy, 9 * s, C3(YEL))
-    tx_, ty_ = Q(-260, 70)
-    rrect(img, tx_ - 7 * s, ty_ - 12 * s, tx_ + 7 * s, ty_ + 12 * s, 3, C3((110, 30, 34)))
-    for uu in (165, -165):
-        x = cx + uu * s
-        y = wy - env_lift(x, R, lambda xx: road_h_i(xx, t), 12)
-        mx, my = Q(uu, 128)
-        pts = [(x + (0 if j in (0, 10) else (15 * s if j % 2 else -15 * s)), y + (my - y) * j / 10) for j in range(11)]
-        polyline(img, pts, C3(YEL), 6)
-        wheel_icon(img, x, y, R, -t * V_I / R, M_HI)
-        if press > 0.01:
-            line(img, x - 44, gy + 4, x + 44, gy + 4, C3(GREEN, press), 8)
-            circle(glow, x, gy, 70, C3(GREEN, 0.5 * press), th=24, s=0.5)
-            for sd in (-1, 1):
-                ax = x + sd * (R + 24)
-                arrow(img, ax, gy - 120, ax, gy - 16, C3(GREEN, press), 8, 22)
-    if calm > 0.01:
-        dashed(img, 130, 898, 950, 898, C3(CYAN, calm), 4, 18, 12)
+def two_engines(img, glow, t, hl_l=0.0, hl_r=0.0, pl=0.0, pr=0.0, tk=1.0, tpop=0.0, thl=0.0):
+    ph = t * 2 * math.pi * 1.6
+    pipes(img, [([(LX - 64, 880), (LX - 64, 934)], tk), ([(LX + 64, 880), (LX + 64, 934)], tk)], w=22)
+    engine_block(img, glow, LX, 930, 270, 3, ph, fire=1.0, hl=hl_l, pop=pl)
+    turbo_unit(img, glow, LX, 850, 0.4, tang(t), heat=0.6, k=tk, pop=tpop, hl_t=thl, hl_c=thl, blur=0.4)
+    engine_block(img, glow, RX, 890, 400, 4, ph * 0.85 + 0.7, fire=1.0, hl=hl_r, pop=pr)
 
 
 def scene_intro(img, glow, t):
-    car_springs(img, glow, t)
-    n = sum(1 for h in HITS_F if h <= t)
-    last = max([h for h in HITS_F if h <= t], default=-9)
-    counter(img, 330, 640, n, ORANGE, 'BUMPS', 1.0, pop=pop_k(t, last, 0.3))
-    counter(img, 750, 640, 0, GREEN, 'BOUNCES', 1.0)
-    if t >= BOUNCING_A - 0.1:
-        k = ease_out3((t - BOUNCING_A + 0.1) / 0.3)
-        blit(img, BIG['WHY?'], 540, 800, opacity=k, scale=1.5 - 0.5 * k)
+    two_engines(img, glow, t, pop_k(t, TINY_S, 0.8), pop_k(t, BIG_S, 0.8), pop_k(t, TINY_S, 0.4), pop_k(t, BIG_S, 0.4))
+    counter(img, LX, 690, 30 + 90 * ease_io(min(1.0, (t + 0.2) / 2.6)), ORANGE, 'HP', 1.0, pop=pop_k(t, TINY_S, 0.4))
+    counter(img, RX, 690, 45 + 75 * ease_io(min(1.0, (t + 0.4) / 2.0)), CYAN, 'HP', 1.0, pop=pop_k(t, BIG_S, 0.4))
+    chip(img, LX, 1140, txf('1.0 L', WHITE, 44), CYAN, 1.0, pop_k(t, TINY_S, 0.4))
+    chip(img, RX, 1150, txf('1.6 L', WHITE, 44), M_LIGHT, 1.0, pop_k(t, BIG_S, 0.4))
+    if t >= POWER_A - 0.1:
+        k = ease_out3((t - POWER_A + 0.1) / 0.3)
+        blit(img, BIG['HOW?'], 540, 1290, opacity=k, scale=1.5 - 0.5 * k)
 
 
-def job_card(img, glow, x, y, num, text, col, k, kt, pop):
-    if k <= 0.01:
-        return
-    c = mixc(M_DARK, col, max(0.45, kt))
-    rrect(img, x - 222, y - 52, x + 222, y + 52, 22, C3(DARK, k))
-    rrect_outline(img, x - 222, y - 52, x + 222, y + 52, 22, C3(c, k), 4)
-    circle(img, x - 166, y, 32, C3(c, k))
-    blit(img, tx(num, DARK, 44), x - 166, y + 2, opacity=k)
-    if kt > 0.01:
-        blit(img, tx(text, WHITE, 44), x + 32, y + 2, opacity=kt, scale=1 + 0.15 * pop)
-    if pop > 0.01:
-        circle(glow, x, y, 210, C3(col, 0.45 * pop), th=20, s=0.5)
+def scene_aha(img, glow, t):
+    kt = ease_out3(ramp(t, TURBO_I - 0.1, 0.3))
+    km = ease_out3(ramp(t, MATCH_S - 0.1, 0.3))
+    two_engines(img, glow, t, pop_k(t, ONEL_S, 0.8) + 0.6 * km, pop_k(t, L16_S, 0.8) + 0.6 * km, pop_k(t, ONEL_S, 0.4),
+                pop_k(t, L16_S, 0.4), tk=kt, tpop=pop_k(t, TURBO_I, 0.45), thl=pop_k(t, TURBO_I, 1.0))
+    for x, c in ((LX, ORANGE), (RX, CYAN)):
+        counter(img, x, 690, 120, mixc(c, GREEN, km), 'HP', 1.0, pop=pop_k(t, MATCH_S, 0.45))
+    chip(img, LX, 1140, txf('1.0 L', WHITE, 44), CYAN, ease_out3(ramp(t, ONEL_S - 0.15, 0.3)), pop_k(t, ONEL_S, 0.4))
+    chip(img, LX, 1225, txf('+ TURBO', ORANGE, 40), ORANGE, kt, pop_k(t, TURBO_I, 0.4))
+    chip(img, RX, 1150, txf('1.6 L', WHITE, 44), M_LIGHT, ease_out3(ramp(t, L16_S - 0.15, 0.3)), pop_k(t, L16_S, 0.4))
+    chip(img, RX, 1235, txf('NO TURBO', M_LIGHT, 40), GREY, ease_out3(ramp(t, WITHOUT_S - 0.1, 0.3)), pop_k(t, WITHOUT_S, 0.4))
+    if km > 0.01:
+        sc = 1 + 0.3 * pop_k(t, MATCH_S, 0.45)
+        for yy in (968, 1004):
+            rrect(img, 497 - 32 * sc, yy - 9 * sc, 497 + 32 * sc, yy + 9 * sc, 6, C3(GREEN, km))
+        circle(glow, 497, 986, 70, C3(GREEN, 0.5 * km), th=20, s=0.5)
 
 
-def scene_jobs(img, glow, t):
-    car_springs(img, glow, t, press=eramp(t, PRESSED_S - 0.1, 0.3), calm=eramp(t, BODY_B - 0.1, 0.3))
-    k = ease_out3(ramp(t, TWO_S - 0.1, 0.3))
-    job_card(img, glow, 300, 640, '1', 'GRIP', GREEN, k, ease_out3(ramp(t, GRIP_S - 0.1, 0.3)), pop_k(t, GRIP_S, 0.4))
-    job_card(img, glow, 780, 640, '2', 'CALM BODY', CYAN, k, ease_out3(ramp(t, CALM_S - 0.1, 0.3)), pop_k(t, CALM_S, 0.4))
-
-
+# ------------------------------------------------------------------ 2 title
 def scene_title(img, glow, t):
     k = ease_out3((t - PART_S + 0.1) / 0.3)
     blit(img, SPR_HEAD1, 540, 690, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
     blit(img, SPR_HEAD2, 540, 850, opacity=k2, scale=2.0 - k2)
-    u = t - PART_S
-    wy = 1198 - 50 * max(0.0, math.sin(2 * math.pi * 1.1 * u)) ** 3
-    line(img, 330, 1270, 750, 1270, C3(M_MID), 5)
-    rrect(img, 400, 978, 680, 1022, 16, C3(CYAN))
-    coil(img, 540, 1030, wy - 84, 34, 5.0, YEL, 8)
-    rrect(img, 488, 1022, 592, 1030, 3, C3(M_LIGHT))
-    rrect(img, 488, wy - 84, 592, wy - 76, 3, C3(M_LIGHT))
-    line(img, 540, wy - 76, 540, wy, C3(M_HI), 12)
-    wheel_icon(img, 540, wy, 70, -u * 5, M_HI)
+    turbo_unit(img, glow, 540, 1150, 0.85, tang(t), heat=0.7, blur=0.3, hl_t=0.5, hl_c=0.5)
 
 
-# ------------------------------------------------------------------ 3-5 quarter car: bump (slow motion), spring, bouncing, damper
-QX, QR, QGY, QBY = 540, 110, 1300, 790
-SPX, DPX = 380, 700
-QH, QPL, QRL = 95.0, 60.0, 70.0
-_DK = [(11.0, -560.0), (14.55, -215.0), (15.45, -100.0), (20.9, 100.0), (21.6, 215.0), (22.3, 470.0),
-       (45.0, 470.0 + 520.0 * 22.7)]
-_DF = PchipInterpolator([a for a, b in _DK], [b for a, b in _DK])
+# ------------------------------------------------------------------ 3 air is the limit: 1 g of fuel needs ~15 g of air
+AIRPOP = [N15_S - 0.9 + i * 0.06 for i in range(15)]
 
 
-def q_d(t):
-    return float(_DF(min(max(t, 11.0), 45.0)))
+def fuel_drop(img, x, y, sc, k):
+    poly(img, [(x - 40 * sc, y + 10 * sc), (x, y - 66 * sc), (x + 40 * sc, y + 10 * sc)], C3(OILC, k))
+    circle(img, x, y + 18 * sc, 44 * sc, C3(OILC, k))
+    circle(img, x - 15 * sc, y + 8 * sc, 10 * sc, C3(mixc(OILC, WHITE, 0.6), k))
 
 
-def q_bump(x):
-    a = abs(x)
-    if a <= QPL:
-        return QH
-    if a >= QPL + QRL:
-        return 0.0
-    return QH * math.cos(math.pi * (a - QPL) / QRL / 2) ** 2
-
-
-def q_lift(t):
-    return env_lift(q_d(t), QR, q_bump)
-
-
-A_B, F_B, ZETA = 55.0, 1.0, 0.35          # springs only: ~1 bounce per second; damper: zeta 0.35
-W_B = 2 * math.pi * F_B
-T_B0 = BACK_S - 0.25 / F_B                # first bounce peaks exactly on 'back'
-T_DAMP = SHOCK_S + 0.3
-_PH = W_B * (T_DAMP - T_B0)
-_Z0, _V0 = A_B * math.sin(_PH), A_B * W_B * math.cos(_PH)
-_WD = W_B * math.sqrt(1 - ZETA ** 2)
-
-
-def q_body(t):
-    """Body height (px, + = up)."""
-    if t < T_B0:
-        return 7.0 * math.sin(math.pi * (t - 15.0) / (T_B0 - 15.0)) if 15.0 < t else 0.0
-    if t < T_DAMP:
-        return A_B * math.sin(W_B * (t - T_B0))
-    tau = t - T_DAMP
-    return math.exp(-ZETA * W_B * tau) * (_Z0 * math.cos(_WD * tau) + (_V0 + ZETA * W_B * _Z0) / _WD * math.sin(_WD * tau))
-
-
-_tg = np.arange(T_B0, T_DAMP + 4.0, 0.004)
-_bg = np.array([q_body(x) for x in _tg])
-PEAKS = [float(_tg[i]) for i in range(1, len(_tg) - 1) if _bg[i] > _bg[i - 1] and _bg[i] >= _bg[i + 1] and _bg[i] > 0.25 * A_B]
-
-
-def quarter(img, glow, t, w, b, dk=0.0, hl_s=0.0, hl_d=0.0, hl_b=0.0):
-    d = q_d(t)
-    poly(img, [(0, QGY), (W, QGY), (W, QGY + 80), (0, QGY + 80)], C3(M_DARK))
-    line(img, 0, QGY, W, QGY, C3(M_MID), 4)
-    o = d % 150
-    for x0 in range(-150, W + 300, 150):
-        xx = x0 - o
-        rrect(img, xx, QGY + 36, xx + 80, QGY + 46, 4, C3(M_LIGHT))
-    xb = QX - d
-    hw = QPL + QRL
-    if -hw - 20 < xb < W + hw + 20:
-        pts = [(xb + dx, QGY - q_bump(dx)) for dx in np.linspace(-hw, hw, 41)]
-        poly(img, pts + [(xb + hw, QGY + 2), (xb - hw, QGY + 2)], C3(M_MID))
-        polyline(img, pts, C3(M_LIGHT), 4)
-    wy = QGY - QR - w
-    by = QBY - b
-    bb, bt = by + 60, wy - 14
-    if hl_s > 0.01:
-        circle(glow, SPX, (bb + bt) / 2, 120, C3(YEL, 0.55 * hl_s), th=16, s=0.5)
-    coil(img, SPX, bb + 10, bt - 10, 36, 6.5, YEL, 9)
-    rrect(img, SPX - 50, bb, SPX + 50, bb + 10, 4, C3(M_LIGHT))
-    rrect(img, SPX - 50, bt - 10, SPX + 50, bt, 4, C3(M_LIGHT))
-    if dk > 0.01:
-        damper(img, glow, DPX, bb, bt, dk, 0.0, hl_d)
-    wheel_icon(img, QX, wy, QR, -d / QR, M_HI)
-    rrect(img, 320, wy - 14, 760, wy + 14, 12, C3(M_MID))
-    rrect_outline(img, 320, wy - 14, 760, wy + 14, 12, C3(M_HI), 3)
-    circle(img, QX, wy, 24, C3(M_HI))
-    if hl_b > 0.01:
-        circle(glow, 540, by, 330, C3(CYAN, 0.35 * hl_b), th=24, s=0.5)
-    rrect(img, 300, by - 60, 780, by + 60, 26, C3(CYAN))
-    blit(img, tx('BODY', DARK, 46), 540, by + 2)
-    return wy, by, bb, bt
-
-
-def energy_bar(img, x, y0, y1, f, k):
-    rrect(img, x - 26, y0, x + 26, y1, 14, C3(DARK, k))
-    rrect_outline(img, x - 26, y0, x + 26, y1, 14, C3(M_MID, k), 3)
-    if f > 0.01:
-        top = y1 - 6 - (y1 - y0 - 12) * min(1.0, f)
-        rrect(img, x - 18, top, x + 18, y1 - 6, 10, C3(YEL, k))
-    blit(img, UNIT['STORED'], x, y1 + 30, opacity=k)
-    blit(img, UNIT['ENERGY'], x, y1 + 58, opacity=k)
-
-
-def scene_quarter(img, glow, t):
-    w, b = q_lift(t), q_body(t)
-    dk = ease_out3(ramp(t, SHOCK_S - 0.1, 0.35))
-    hl_s = max(pop_k(t, SPRING_C, 0.8), pop_k(t, SQUEEZE_S, 0.8))
-    hl_d = max(pop_k(t, SHOCK_S + 0.2, 0.8), pop_k(t, DAMPER_E, 0.8))
-    hl_b = max(pop_k(t, BARELY_S, 0.8), pop_k(t, BOUNCING_D, 0.6))
-    wy, by, bb, bt = quarter(img, glow, t, w, b, dk, hl_s, hl_d, hl_b)
-    # slow motion tag while the wheel crosses the bump
-    ks = ramp(t, HIT_S - 0.35, 0.3) * (1 - ramp(t, GIVES_S - 0.45, 0.3))
-    chip(img, 200, 650, tx('SLOW MOTION', M_LIGHT, 34), M_MID, ks)
-    # wheel lift: rest line + arrow
-    kw = ramp(t, JUMPS_S - 0.15, 0.3) * (1 - ramp(t, GIVES_S, 0.4))
-    if kw > 0.01:
-        y0 = QGY - QR
-        dashed(img, 252, y0, 336, y0, C3(YEL, kw), 4, 12, 8)
-        if y0 - wy > 10:
-            arrow(img, 292, y0, 292, wy, C3(YEL, kw), 8, 22)
-    # stored energy (spring squeezed) -> given back
-    ke = ramp(t, STORES_S - 0.3, 0.3) * (1 - ramp(t, BACK_S + 0.3, 0.3))
-    if ke > 0.01:
-        f = max(0.0, w - b) / QH
-        energy_bar(img, 930, 860, 1130, f * f * 1.05, ke)
-        if f > 0.2 and t < GIVES_S:
-            circle(glow, 930, 1000, 90, C3(YEL, 0.35 * ke * min(1.0, f)), th=16, s=0.5)
-    # the body barely moves
-    kb = ramp(t, BARELY_S - 0.15, 0.3) * (1 - ramp(t, GIVES_S, 0.4))
-    if kb > 0.01:
-        dashed(img, 236, QBY - 62, 844, QBY - 62, C3(GREEN, kb), 4, 16, 10)
-        chip(img, 540, 668, tx('BARELY MOVES', GREEN, 34), GREEN, kb, pop_k(t, BARELY_S))
-    # energy back: spring pushes the body up
-    kg = ramp(t, GIVES_S - 0.1, 0.3) * (1 - ramp(t, ALONE_S - 0.45, 0.3))
-    if kg > 0.01:
-        arrow(img, 292, bt - 40, 292, bb + 6, C3(CYAN, kg), 10, 28)
-        chip(img, 200, 650, tx('ENERGY BACK', CYAN, 34), CYAN, kg, pop_k(t, GIVES_S))
-    # springs only: bouncing, ~1 per second
-    ka = ease_out3(ramp(t, ALONE_S - 0.1, 0.3)) * (1 - ramp(t, SHOCK_S - 0.2, 0.3))
-    chip(img, 200, 650, tx('SPRINGS ONLY', RED, 34), RED, ka, pop_k(t, ALONE_S))
-    kc = ramp(t, T_B0 + 0.1, 0.25)
-    if kc > 0.01:
-        n = sum(1 for p in PEAKS if p <= t)
-        last = max([p for p in PEAKS if p <= t], default=-9)
-        col = RED if t < T_DAMP + 0.4 else GREEN
-        counter(img, 165, 900, n, col, 'BOUNCES', kc, pop=pop_k(t, last, 0.3))
-        k1 = ramp(t, ONCE_D - 0.1, 0.3) * (1 - ramp(t, T_DAMP, 0.4))
-        if k1 > 0.01:
-            blit(img, UNIT['≈ 1 PER SECOND'], 165, 982, opacity=k1 * kc)
-
-
-# ------------------------------------------------------------------ 6 inside the damper: piston, oil, tiny holes -> heat
-CUT_X0, CUT_X1, CUT_Y0, CUT_Y1 = 410, 670, 700, 1250
-HOLES = (470, 540, 610)
-P_T = 1.9
-
-
-def yp(t):
-    return 975 + 150 * math.sin(2 * math.pi * (t - INSIDE_S) / P_T)
-
-
-def vp(t):
-    return 150 * 2 * math.pi / P_T * math.cos(2 * math.pi * (t - INSIDE_S) / P_T)
-
-
-def thermo(img, glow, x, y0, y1, f, k):
-    col = mixc(BLUE, RED, f)
-    rrect(img, x - 22, y0, x + 22, y1, 22, C3(DARK, k))
-    rrect_outline(img, x - 22, y0, x + 22, y1, 22, C3(M_HI, k), 4)
-    for j in range(5):
-        yy = y0 + 40 + j * (y1 - y0 - 80) / 4
-        line(img, x + 30, yy, x + 48, yy, C3(M_MID, k), 4)
-    top = y1 - (y1 - y0 - 24) * (0.12 + 0.88 * f)
-    rrect(img, x - 11, top, x + 11, y1 + 10, 10, C3(col, k))
-    circle(img, x, y1 + 30, 40, C3(col, k))
-    circle(img, x, y1 + 30, 40, C3(M_HI, k), th=4)
-    if f > 0.2:
-        circle(glow, x, y1 + 30, 80, C3(RED, 0.45 * f * k), th=24, s=0.5)
-
-
-def scene_inside(img, glow, t):
-    heat = ease_io(ramp(t, HEAT_S - 0.7, 1.8))
-    oil = mixc(mixc(DARK, OILC, 0.6), mixc(DARK, (244, 110, 44), 0.8), heat)
-    y, v = yp(t), vp(t)
-    mag = min(1.0, abs(v) / 420.0)
-    wall = mixc(M_MID, ORANGE, heat)
-    circle(img, 540, 628, 24, C3(M_LIGHT), th=10)
-    circle(img, 540, CUT_Y1 + 46, 24, C3(M_LIGHT), th=10)
-    rrect(img, 528, CUT_Y1 + 8, 552, CUT_Y1 + 24, 4, C3(M_LIGHT))
-    if heat > 0.01:
-        circle(glow, 540, 975, 300, C3(ORANGE, 0.4 * heat), th=50, s=0.5)
-    rrect(img, CUT_X0 - 14, CUT_Y0 - 14, CUT_X1 + 14, CUT_Y1 + 14, 30, C3(wall))
-    rrect(img, CUT_X0, CUT_Y0, CUT_X1, CUT_Y1, 22, C3(oil))
-    rrect(img, 500, CUT_Y0 - 22, 580, CUT_Y0 + 6, 6, C3(M_HI))
-    rrect(img, 528, 650, 552, y - 20, 6, C3(M_LIGHT))
-    direc = -1 if v > 0 else 1                    # oil is squeezed through the holes against the motion
-    jc = mixc(OILC, YEL, 0.55)
-    for hx in HOLES:
-        for j in range(7):
-            s = (t * 2.4 + j / 7 + hx * 0.013) % 1.0
-            yy = y + direc * (28 + 120 * s)
-            if CUT_Y0 + 10 < yy < CUT_Y1 - 10:
-                circle(img, hx + 7 * math.sin(s * 8 + j * 1.7), yy, 4 + 8 * (1 - s), C3(mixc(oil, jc, mag * (1 - 0.6 * s))))
-    rrect(img, CUT_X0 + 6, y - 24, CUT_X1 - 6, y + 24, 8, C3(M_HI))
-    for hx in HOLES:
-        rrect(img, hx - 8, y - 24, hx + 8, y + 24, 3, C3(mixc(oil, jc, mag)))
-    if pop_k(t, HOLES_S, 0.6) > 0.01:
-        for hx in HOLES:
-            circle(glow, hx, y, 34, C3(YEL, 0.6 * pop_k(t, HOLES_S, 0.6)), th=10, s=0.5)
-    # resistance: the oil pushes back against every move
-    kr = ramp(t, RESIST_S - 0.1, 0.3)
-    if kr > 0.01 and mag > 0.12:
-        sg = 1 if v > 0 else -1
-        a = kr * min(1.0, mag * 1.5)
-        arrow(img, 362, y - sg * 70, 362, y + sg * 70, C3(WHITE, a), 10, 26)
-        arrow(img, 718, y + sg * 70, 718, y - sg * 70, C3(RED, a), 10, 26)
-    # heat
-    if heat > 0.01:
-        for x0 in (300, 790):
-            for j in range(3):
-                pts = [(x0 + (j - 1) * 24 + 9 * math.sin(yy * 0.035 + t * 7 + j * 2), yy) for yy in range(1150, 760, -20)]
-                polyline(img, pts, C3(ORANGE, heat * 0.55), 4)
-    kt = ease_out3(ramp(t, HEAT_S - 0.4, 0.35))
-    if kt > 0.01:
-        thermo(img, glow, 900, 780, 1090, heat, kt)
-    kw = ease_out3(ramp(t, WARM_S - 0.1, 0.3))
-    chip(img, 900, 1205, tx('WARM', ORANGE, 40), ORANGE, kw, pop_k(t, WARM_S))
-
-
-# ------------------------------------------------------------------ 7 springs only vs with damper: one gentle rebound
-GX0, GX1, GY0, GY1, GZ = 130, 950, 690, 1230, 960
-A_G = 190.0
-_WG = 2 * math.pi
-_WDG = _WG * math.sqrt(1 - ZETA ** 2)
-TAU_RB = (math.atan2(_WDG, ZETA * _WG) + math.pi) / _WDG
-
-
-def g_x(tau):
-    return GX0 + 40 + (GX1 - GX0 - 80) * tau / 4.0
-
-
-def z_spr(tau):
-    return A_G * math.sin(_WG * tau) * math.exp(-0.04 * tau)
-
-
-def z_dmp(tau):
-    return A_G * (_WG / _WDG) * math.exp(-ZETA * _WG * tau) * math.sin(_WDG * tau)
-
-
-def scene_graph(img, glow, t):
-    x0 = g_x(0)
-    rrect(img, GX0, GY0, GX1, GY1, 28, C3(DARK))
-    rrect_outline(img, GX0, GY0, GX1, GY1, 28, C3(M_DARK), 3)
-    line(img, x0, GY0 + 60, x0, GY1 - 40, C3(M_MID), 4)
-    dashed(img, x0, GZ, GX1 - 30, GZ, C3(M_MID), 3, 14, 10)
-    blit(img, UNIT['BODY HEIGHT'], x0 + 104, GY0 + 36)
-    blit(img, UNIT['TIME'], GX1 - 74, GZ + 28)
-    line(img, 600, GY0 + 38, 650, GY0 + 38, C3(GREY), 5)
-    blit(img, tx('SPRINGS ONLY', GREY, 28), 760, GY0 + 40)
-    line(img, 600, GY0 + 80, 650, GY0 + 80, C3(CYAN), 8)
-    blit(img, tx('WITH DAMPER', CYAN, 28), 755, GY0 + 82)
-    r = ramp(t, ONE_F - 0.05, (SETTLES_S + 0.25) - (ONE_F - 0.05))
-    tm = 4.0 * r
-    n = max(2, int(200 * r))
-    p1 = [(g_x(tm * i / n), GZ - z_spr(tm * i / n)) for i in range(n + 1)]
-    p2 = [(g_x(tm * i / n), GZ - z_dmp(tm * i / n)) for i in range(n + 1)]
-    for i in range(0, n, 2):
-        line(img, p1[i][0], p1[i][1], p1[i + 1][0], p1[i + 1][1], C3(GREY), 5)
-    polyline(img, p2, C3(CYAN), 8)
-    circle(img, p1[-1][0], p1[-1][1], 9, C3(GREY))
-    circle(img, p2[-1][0], p2[-1][1], 11, C3(CYAN))
-    circle(glow, p2[-1][0], p2[-1][1], 26, C3(CYAN, 0.7), s=0.5)
-    kr = ease_out3(ramp(t, REBOUND_S - 0.1, 0.3))
-    if kr > 0.01:
-        rx, ry = g_x(TAU_RB), GZ - z_dmp(TAU_RB)
-        circle(img, rx, ry, 30 + 10 * pop_k(t, REBOUND_S, 0.4), C3(YEL, kr), th=5)
-        line(img, rx, ry + 32, rx, GY1 - 92, C3(YEL, kr), 3)
-        chip(img, max(rx, 330), GY1 - 58, tx('1 GENTLE REBOUND', YEL, 32), YEL, kr, pop_k(t, REBOUND_S))
-    ks = ease_out3(ramp(t, SETTLES_S - 0.1, 0.3))
-    if ks > 0.01:
-        chip(img, g_x(3.0), GZ - 64, tx('SETTLED ✓', GREEN, 36), GREEN, ks, pop_k(t, SETTLES_S))
-
-
-# ------------------------------------------------------------------ 8 push test: good dampers (1 rebound) vs worn (keeps bouncing)
-GY_A, GY_B, S_P, TH0, F_P = 930, 1270, 0.85, 0.085, 1.3
-Z_OK, Z_WORN = 0.35, 0.06
-T_REL = IF_S - 0.15
-
-
-def push_th(t, zeta):
-    t_on = PUSH_G - 0.05
-    if t < t_on:
-        return 0.0
-    if t < T_REL:
-        return TH0 * ease_io((t - t_on) / 0.45)
-    tau = t - T_REL
-    w = 2 * math.pi * F_P
-    q = math.sqrt(1 - zeta * zeta)
-    return TH0 * math.exp(-zeta * w * tau) * (math.cos(w * q * tau) + zeta / q * math.sin(w * q * tau))
-
-
-def rebounds(zeta):
-    w = 2 * math.pi * F_P
-    wd = w * math.sqrt(1 - zeta * zeta)
-    out, m = [], 1
-    while m < 40:
-        tau = m * math.pi / wd
-        if math.exp(-zeta * w * tau) > 0.15:
-            out.append(T_REL + tau)
-        m += 2
-    return out
-
-
-RB_OK, RB_WORN = rebounds(Z_OK), rebounds(Z_WORN)
-
-
-def push_car(img, glow, t, gy, zeta, rb, verdict):
-    road_side(img, gy, 0.0)
-    th = push_th(t, zeta)
-    s = S_P
-    car_side(img, glow, 540, gy, s=s, pitch=th, body_dy=165 * s * math.sin(th))
-    wy = gy - 62 * s
-    hx = 540 + 200 * s * math.cos(th) + 96 * s * math.sin(th)
-    hy = wy + 165 * s * math.sin(th) + 200 * s * math.sin(th) - 96 * s * math.cos(th)
-    kp = ramp(t, PUSH_G - 0.2, 0.25) * (1 - ramp(t, T_REL, 0.25))
-    if kp > 0.01:
-        up = 110 * ramp(t, T_REL, 0.3)
-        arrow(img, hx, hy - 170 - up, hx, hy - 12 - up, C3(YEL, kp), 14, 36)
-        blit(img, tx('PUSH', YEL, 40), hx + 100, hy - 100 - up, opacity=kp)
-        if pop_k(t, HARD_S, 0.4) > 0.01:
-            circle(glow, hx, hy, 60, C3(YEL, 0.6 * pop_k(t, HARD_S, 0.4)), th=16, s=0.5)
-    kc = ramp(t, T_REL - 0.05, 0.25)
-    if kc > 0.01:
-        n = sum(1 for p in rb if p <= t)
-        last = max([p for p in rb if p <= t], default=-9)
-        counter(img, 905, gy - 125, n, GREEN if zeta > 0.2 else RED, 'BOUNCES', kc, pop=pop_k(t, last, 0.3))
-    if verdict:
-        tv, spr, col = verdict
-        kv = ease_out3(ramp(t, tv - 0.1, 0.3))
-        chip(img, 168, gy - 125, spr, col, kv, pop_k(t, tv), h=38)
-
-
-def scene_push(img, glow, t):
-    push_car(img, glow, t, GY_A, Z_OK, RB_OK, (ONCE_G, tx('OK ✓', GREEN, 44), GREEN))
-    push_car(img, glow, t, GY_B, Z_WORN, RB_WORN, (WORN_S, tx('WORN?', RED, 44), RED))
-
-
-# ------------------------------------------------------------------ 9 the MacPherson strut: spring wrapped around the damper
-SX0, DX0 = 320, 760
-ST_TOP, ST_SU, ST_SL, ST_BOT, ST_TUBE = 772, 806, 1072, 1214, 236
-
-
-def scene_strut(img, glow, t):
-    kc = ease_out3(ramp(t, T['H'] - 0.15, 0.3)) * (1 - eramp(t, COMBINE_S - 0.3, 0.35))
-    if kc > 0.01:
-        faded(img, kc, lambda f: (road_side(f, 1150, 0.0), car_side(f, glow, 540, 1150, s=1.15)))
-        fx, fy = 540 + 165 * 1.15, 1150 - 62 * 1.15
-        pf = 0.6 + 0.4 * math.sin((t - FRONT_S) * 8) if t >= FRONT_S - 0.1 else 0.0
-        if pf > 0.01:
-            circle(glow, fx, fy, 95, C3(YEL, 0.6 * pf * kc), th=22, s=0.5)
-            circle(img, fx, fy, 84, C3(YEL, kc * min(1.0, ramp(t, FRONT_S - 0.1, 0.25))), th=6)
-            chip(img, fx, 760, tx('UP FRONT', YEL, 36), YEL, kc * ramp(t, FRONT_S - 0.1, 0.25), pop_k(t, FRONT_S))
-            arrow(img, fx, 800, fx, fy - 96, C3(YEL, kc * ramp(t, FRONT_S - 0.1, 0.25)), 8, 22)
-    kp = ease_out3(ramp(t, COMBINE_S - 0.2, 0.35))
-    if kp <= 0.01:
-        return
-    f = ease_io(ramp(t, WRAPS_S - 0.1, AROUND_S + 0.4 - (WRAPS_S - 0.1)))
-    sx, dx = SX0 + (540 - SX0) * f, DX0 + (540 - DX0) * f
-    comp = 30 * max(0.0, math.sin(2 * math.pi * 0.9 * (t - AROUND_S - 0.6))) ** 2 if t > AROUND_S + 0.6 else 0.0
-    bot = ST_BOT - comp
-    sl = ST_SL - comp
-    hl = pop_k(t, MACP_S, 0.8)
-    if hl > 0.01:
-        circle(glow, 540, 1000, 260, C3(YEL, 0.45 * hl), th=30, s=0.5)
-    # damper (rod + tube + knuckle) and spring (back half behind the damper, front half in front)
-    coil(img, sx, ST_SU + 8, sl - 8, 58, 5.5, YEL, 10, kp, 'back')
-    ty = bot - ST_TUBE
-    line(img, dx, ST_TOP, dx, ty + 10, C3(M_HI, kp), 14)
-    rrect(img, dx - 30, ty, dx + 30, bot, 12, C3(M_MID, kp))
-    rrect_outline(img, dx - 30, ty, dx + 30, bot, 12, C3(M_HI, kp), 3)
-    poly(img, [(dx - 34, bot - 4), (dx + 34, bot - 4), (dx + 52, bot + 46), (dx - 20, bot + 46)], C3(M_LIGHT, kp))
-    circle(img, dx + 16, bot + 46, 26, C3(M_HI, kp))
-    circle(img, dx + 16, bot + 46, 10, C3(DARK, kp))
-    rrect(img, dx - 70, ST_TOP - 10, dx + 70, ST_TOP + 6, 6, C3(M_LIGHT, kp))
-    coil(img, sx, ST_SU + 8, sl - 8, 58, 5.5, YEL, 10, kp, 'front')
-    rrect(img, sx - 72, ST_SU, sx + 72, ST_SU + 10, 4, C3(M_LIGHT, kp))
-    rrect(img, sx - 72, sl - 10, sx + 72, sl, 4, C3(M_LIGHT, kp))
-    kl = kp * (1 - ramp(t, WRAPS_S, 0.3))
-    if kl > 0.01:
-        blit(img, tx('SPRING', YEL, 38), sx, 1296, opacity=kl)
-        blit(img, tx('DAMPER', CYAN, 38), dx, 1296, opacity=kl)
-        blit(img, BIG['+'], 540, 1000, opacity=kl, scale=0.6 + 0.4 * ease_out3(ramp(t, COMBINE_S, 0.3)))
-    km = ease_out3(ramp(t, MACP_S - 0.1, 0.3))
+def scene_air(img, glow, t):
+    kf = ease_out3(ramp(t, FUEL_B - 0.1, 0.3))
+    if kf > 0.01:
+        fuel_drop(img, 230, 700, 1 + 0.25 * pop_k(t, FUEL_B, 0.4), kf)
+    blit(img, txf('1 g FUEL', OILC, 44), 230, 830, opacity=ease_out3(ramp(t, GRAM_S - 0.1, 0.3)), scale=1 + 0.2 * pop_k(t, GRAM_S, 0.4))
+    kn = ease_out3(ramp(t, NEEDS_S - 0.1, 0.3))
+    if kn > 0.01:
+        arrow(img, 325, 720, 325 + 135 * kn, 720, C3(M_LIGHT, kn), 8, 24)
+        blit(img, txf('NEEDS', M_LIGHT, 30), 392, 676, opacity=kn)
+    n = 0
+    for i, a in enumerate(AIRPOP):
+        if a > t:
+            continue
+        n += 1
+        x, y, r = 590 + (i % 5) * 80, 650 + (i // 5) * 70, 27 * (1 + 0.4 * pop_k(t, a, 0.25))
+        circle(img, x, y, r, C3(BLUE))
+        circle(img, x, y, r, C3(mixc(BLUE, WHITE, 0.5)), th=3)
+        if t - a < 0.3:
+            circle(glow, x, y, 40, C3(BLUE, 0.6 * pop_k(t, a, 0.3)), s=0.5)
+    if n:
+        blit(img, txf(f'{n} g AIR', BLUE, 44), 750, 860, scale=1 + 0.2 * pop_k(t, N15_S, 0.4))
+    km = ease_out3(ramp(t, MOREAIR_S - 0.1, 0.3))
+    kp = ease_out3(ramp(t, POWER_B - 0.1, 0.3))
+    engine_block(img, glow, 540, 935, 400, 3, t * 2 * math.pi * 1.5, air=0.35 + 0.5 * km,
+                 fire=eramp(t, BURN_S - 0.15, 0.3) * (0.55 + 0.45 * kp), hl=max(pop_k(t, BURN_S, 0.6), 0.7 * kp), hlc=GREEN if kp > 0 else ORANGE)
+    chip(img, 300, 1220, txf('MORE AIR', BLUE, 44), BLUE, km, pop_k(t, MOREAIR_S, 0.4))
     if km > 0.01:
-        blit(img, tx('MACPHERSON STRUT', YEL, 54), 540, 1318, opacity=km, scale=1 + 0.15 * pop_k(t, MACP_S))
-    kn = ease_out3(ramp(t, NAMED_S - 0.1, 0.3))
-    chip(img, 540, 680, tx('NAMED AFTER EARLE S. MACPHERSON', WHITE, 30), YEL, kn, pop_k(t, NAMED_S))
+        arrow(img, 455, 1220, 455 + 115 * kp, 1220, C3(M_LIGHT, kp), 8, 24)
+    chip(img, 760, 1220, txf('MORE POWER', GREEN, 44), GREEN, kp, pop_k(t, POWER_B, 0.4))
 
 
-# ------------------------------------------------------------------ 10 teaser: turbocharger (spun by exhaust gas, > 100,000 rpm)
-TB_X, TB_Y, TB_R = 540, 905, 150
-_tk = np.arange(T['K'] - 0.5, DUR + 0.2, 1 / 600)
-_rf = np.clip((_tk - (SPUN_S - 0.3)) / (NUM_S - SPUN_S + 0.3), 0, 1)
-_rf = _rf * _rf * (3 - 2 * _rf)
-_om = 1.2 + 8.0 * _rf
-_an = np.cumsum(_om) / 600
+# ------------------------------------------------------------------ 4-7 system view: engine, pipes, turbo, intercooler, wastegate
+CPX, TBX, TY = 380, 700, 790          # compressor / turbine centres
+EX, ETOP, EW = 540, 1130, 420         # engine block (3 cylinders)
+IC_Y0, IC_Y1, IC_HW = 945, 1045, 80   # intercooler on the intake pipe
+WG_Y, BP_X, WV_X = 1030, 900, 800     # wastegate bypass + valve
+AIR_PRE = [(40, TY), (CPX, TY), (CPX, ETOP + 24)]
+EXH_PRE = [(TBX, ETOP + 24), (TBX, TY), (1060, TY)]
+AIR_IN = [(40, TY), (CPX - RH + 10, TY)]
+AIR_A = [(CPX, TY + RH - 10), (CPX, IC_Y0 + 50)]
+AIR_B = [(CPX, IC_Y0 + 50), (CPX, ETOP + 24)]
+EXH_IN = [(TBX, ETOP + 24), (TBX, TY + RH - 10)]
+EXH_OUT = [(TBX + RH - 10, TY), (1060, TY)]
+BYPASS = [(TBX, WG_Y), (BP_X, WG_Y), (BP_X, TY), (1060, TY)]
+
+
+def intercooler(img, glow, k, pop, cool):
+    if k <= 0.01:
+        return
+    sc = 1 + 0.15 * pop
+    hw, ym = IC_HW * sc, (IC_Y0 + IC_Y1) / 2
+    y0, y1 = ym - 50 * sc, ym + 50 * sc
+    rrect(img, CPX - hw, y0, CPX + hw, y1, 10, C3((22, 40, 70), k))
+    for j in range(1, 12):
+        x = CPX - hw + 2 * hw * j / 12
+        line(img, x, y0 + 6, x, y1 - 6, C3(mixc(M_MID, BLUE, 0.5), k), 3)
+    rrect_outline(img, CPX - hw, y0, CPX + hw, y1, 10, C3(BLUE, k), 4)
+    if cool > 0.01:
+        circle(glow, CPX, ym, hw + 20, C3(BLUE, 0.45 * cool * k), th=22, s=0.5)
+
+
+def scene_system(img, glow, t):
+    kt = ease_out3(ramp(t, TURBO_C - 0.1, 0.3))
+    hot = eramp(t, HOT_C - 0.1, 0.4)
+    boost = boost_val(t)
+    tc, te = temp_comp(t), temp_eng(t)
+    kwg = ease_out3(ramp(t, VALVE_S - 0.1, 0.35))
+    wg = eramp(t, WGATE_S + 0.2, 0.5)
+    pl = [(AIR_PRE, 1.0), (EXH_PRE, 1.0)]
+    if kwg > 0.01:
+        pl.append((BYPASS[:3], kwg))
+    pipes(img, pl)
+    intercooler(img, glow, ease_out3(ramp(t, INTERC_S - 0.1, 0.35)), pop_k(t, INTERC_S, 0.4), eramp(t, COOLS_S - 0.1, 0.5))
+    # air: sucked in slowly, then forced in by the compressor (denser, hot until the intercooler cools it)
+    if t < TURBO_C:
+        flow(img, glow, AIR_PRE, t, 7, 110, BLUE, seed=1)
+    else:
+        dens = 8 + 6 * eramp(t, FORCES_S - 0.1, 0.5) + 10 * min(1.0, boost)
+        flow(img, glow, AIR_IN, t, 9 + 5 * min(1.0, boost), 170, BLUE, seed=2)
+        flow(img, glow, AIR_A, t, dens * (1 - 0.35 * hotk(tc)), 200, mixc(BLUE, ORANGE, hotk(tc)), seed=3, gk=0.25 * hotk(tc))
+        flow(img, glow, AIR_B, t, dens * (1 - 0.35 * hotk(te)) + 6 * eramp(t, OXYGEN_S - 0.2, 0.5), 200,
+             mixc(BLUE, ORANGE, hotk(te)), seed=4, gk=0.25 * hotk(te))
+    # exhaust: wasted out of the tail pipe, then through the turbine (and the bypass once the wastegate opens)
+    ec = mixc(EXH, ORANGE, hot)
+    if t < TURBO_C:
+        flow(img, glow, EXH_PRE, t, 12, 240, ec, r=8, seed=5, gk=0.3 * hot)
+    else:
+        flow(img, glow, EXH_IN, t, 10 * (1 - 0.35 * wg), 240, ec, r=8, seed=6, gk=0.3 * hot)
+        flow(img, glow, EXH_OUT, t, 9 * (1 - 0.3 * wg), 240, ec, r=8, seed=7, gk=0.3 * hot)
+        flow(img, glow, BYPASS, t, 9 * wg, 240, ec, r=8, seed=8, gk=0.3 * hot)
+    kw = pop_k(t, WASTED_S, 1.0)
+    if kw > 0.01:
+        circle(glow, 1000, TY, 80, C3(RED, 0.6 * kw), th=26, s=0.5)
+    if kwg > 0.01:                                   # wastegate flap: closed across the pipe -> swings open
+        a = math.radians(90 - 80 * wg)
+        px, py = WV_X, WG_Y - 17
+        line(img, px, py, px + 34 * math.cos(a), py + 34 * math.sin(a), C3(mixc(M_HI, GREEN, wg), kwg), 9)
+        circle(img, px, py, 7, C3(M_HI, kwg))
+        if wg > 0.01:
+            circle(glow, WV_X, WG_Y, 60, C3(GREEN, 0.5 * pop_k(t, WGATE_S + 0.2, 1.0)), th=18, s=0.5)
+    turbo_unit(img, glow, 540, TY, 1.0, tang(t), heat=hot, k=kt, pop=pop_k(t, TURBO_C, 0.45), blur=blur_of(t),
+               hl_t=pop_k(t, TURBO_C, 1.0), hl_c=max(pop_k(t, TURBO_C, 1.0), pop_k(t, SQUEEZE_S, 1.0)))
+    danger = eramp(t, DAMAGE_S - 0.15, 0.2) * (1 - eramp(t, BYPASS_S, 0.4))
+    if danger > 0.01:
+        hl, hlc = danger * (0.65 + 0.35 * math.sin(t * 16)), RED
+    elif t < T['E']:
+        hl, hlc = pop_k(t, PISTONS_S, 0.8), YEL
+    else:
+        hl, hlc = max(pop_k(t, CYL_S, 0.8), pop_k(t, TWICE_S, 0.8), pop_k(t, OXYGEN_S, 0.8)), GREEN
+    engine_block(img, glow, EX, ETOP, EW, 3, t * 2 * math.pi * 1.5, air=eng_air(t), fire=1.0, hl=hl, hlc=hlc)
+    blit(img, txf('AIR →', BLUE, 30), 130, TY - 54)
+    blit(img, txf('EXHAUST →', mixc(EXH, ORANGE, hot), 30), 948, TY - 54)
+    kb = ease_out3(ramp(t, SQUEEZE_S - 0.2, 0.3))
+    if kb > 0.01:
+        bc = RED if boost > 1.25 else (GREEN if t > BYPASS_S else CYAN)
+        readout(img, 920, 1270, f'{boost:.1f}', bc, 'BAR BOOST', kb, max(pop_k(t, BAR_S, 0.45), pop_k(t, DAMAGE_S, 0.45)))
+    ktp = ease_out3(ramp(t, HEATS_S - 0.2, 0.3))
+    if ktp > 0.01:
+        readout(img, 160, 1270, f'{int(round(te))}°F', mixc(BLUE, ORANGE, hotk(te)), 'AIR TEMP', ktp,
+                max(pop_k(t, HOT_F, 0.45), pop_k(t, COOLS_S + 0.8, 0.45)))
+
+
+# ------------------------------------------------------------------ 5 close-up: turbine, shaft, compressor
+ZS, ZX, ZY = 1.45, 540, 870
+
+
+def scene_turbo(img, glow, t):
+    xc, xt, rh = ZX - 160 * ZS, ZX + 160 * ZS, RH * ZS
+    pipes(img, [([(xt, 1330), (xt, ZY), (1080, ZY)], 1.0), ([(0, ZY), (xc, ZY), (xc, 1330)], 1.0)], w=64)
+    flow(img, glow, [(xt, 1330), (xt, ZY + rh - 12)], t, 9, 260, ORANGE, r=10, seed=1, spread=13, gk=0.35)
+    flow(img, glow, [(xt + rh - 12, ZY), (1080, ZY)], t, 5, 260, mixc(EXH, ORANGE, 0.6), r=10, seed=2, spread=13)
+    kin = eramp(t, INTAKE_S - 0.1, 0.4)
+    flow(img, glow, [(0, ZY), (xc - rh + 12, ZY)], t, 6, 200, BLUE, r=10, seed=3, spread=13, gk=0.35 * kin)
+    flow(img, glow, [(xc, ZY + rh - 12), (xc, 1330)], t, 6 + 8 * eramp(t, COMP_D, 0.6), 220, BLUE, r=10, seed=4, spread=13, gk=0.35 * kin)
+    hl_s = eramp(t, SHAFT_S - 0.1, 0.25) * (1 - eramp(t, WHEEL_D + 0.3, 0.4))
+    turbo_unit(img, glow, ZX, ZY, ZS, tang(t), heat=1.0, hl_t=pop_k(t, TURBINE_D - 0.1, 1.6), hl_s=hl_s,
+               hl_c=eramp(t, WHEEL_D - 0.1, 0.3), blur=blur_of(t))
+    kr = ease_out3(ramp(t, SPINS_S - 0.3, 0.3))
+    if kr > 0.01:
+        if t >= NUM_S - 0.05:
+            readout(img, 540, 1250, '100,000+', YEL, 'RPM', kr, pop_k(t, NUM_S, 0.45), hw=150)
+        else:
+            v = 100000 * ease_io(ramp(t, SPINS_S - 0.2, NUM_S - SPINS_S + 0.25))
+            readout(img, 540, 1250, f'{int(v / 1000) * 1000:,}', WHITE, 'RPM', kr, hw=150)
+
+
+# ------------------------------------------------------------------ 8 turbo lag: boost over time after the gas pedal goes down
+GX0, GX1, GY0, GY1 = 200, 900, 660, 990
+
+
+def gx(tau):
+    return GX0 + (GX1 - GX0) * tau / 3.0
+
+
+def gy(b):
+    return GY1 - (GY1 - GY0) * b
+
+
+def scene_lag(img, glow, t):
+    k = ease_out3(ramp(t, T['H'] - 0.15, 0.4))
+    tau = lag_tau(t)
+    b = boost_curve(tau) if tau >= 0.2 else 0.06
+    if tau > 0.21:
+        us = np.linspace(0.2, tau, 40)
+        poly(img, [(gx(u), gy(1.0)) for u in us] + [(gx(u), gy(boost_curve(u))) for u in us[::-1]], C3(mixc(DARK, RED, 0.38), k))
+    line(img, GX0, GY1, GX1 + 30, GY1, C3(M_LIGHT, k), 4)
+    line(img, GX0, GY1, GX0, GY0 - 40, C3(M_LIGHT, k), 4)
+    blit(img, txf('BOOST', M_LIGHT, 30), GX0 + 55, GY0 - 64, opacity=k)
+    blit(img, txf('TIME →', M_LIGHT, 30), GX1 - 40, GY1 + 38, opacity=k)
+    dashed(img, GX0, gy(1.0), GX1 + 20, gy(1.0), C3(GREEN, k), 3)
+    blit(img, txf('FULL BOOST', GREEN, 28), GX1 - 75, gy(1.0) - 30, opacity=k)
+    kp = k * min(1.0, max(0.0, (tau - 0.15) / 0.08))
+    if kp > 0.01:
+        dashed(img, gx(0.2), GY1, gx(0.2), GY0 - 20, C3(WHITE, kp), 3)
+        blit(img, txf('GAS PEDAL DOWN', WHITE, 26), gx(0.2) + 20, GY1 + 38, opacity=kp)
+    pts = [(gx(u), gy(boost_curve(u) if u >= 0.2 else 0.06)) for u in np.linspace(0, tau, max(2, int(tau * 40)))]
+    polyline(img, pts, C3(YEL, k), 8)
+    circle(img, pts[-1][0], pts[-1][1], 12, C3(YEL, k))
+    circle(glow, pts[-1][0], pts[-1][1], 40, C3(YEL, 0.6 * k), s=0.5)
+    kl = ease_out3(ramp(t, LAG_S - 0.1, 0.3))
+    if kl > 0.01:
+        blit(img, txf('TURBO LAG', RED, 54), gx(0.85), gy(0.55), opacity=kl, scale=1 + 0.25 * pop_k(t, LAG_S, 0.45))
+    # turbo below: little exhaust at low revs -> slow wheel, then it spools up
+    tx_ = 540 + 160 * 0.6
+    pipes(img, [([(tx_, 1360), (tx_, 1200)], k)], w=36)
+    flow(img, glow, [(tx_, 1360), (tx_, 1262)], t, 2 + 12 * b, 200, ORANGE, r=7, k=k, seed=3, spread=6, gk=0.3)
+    turbo_unit(img, glow, 540, 1200, 0.6, tang(t), heat=0.3 + 0.7 * b, k=k, blur=blur_of(t), hl_t=pop_k(t, SPOOL_S, 1.0))
+    klx = ease_out3(ramp(t, LITTLE_S - 0.1, 0.3)) * (1 - eramp(t, SPOOL_S, 0.4))
+    if klx > 0.01:
+        blit(img, txf('LITTLE EXHAUST', ORANGE, 28), 790, 1335, opacity=klx)
+    kr = ease_out3(ramp(t, LOW_S - 0.2, 0.3))
+    if kr > 0.01:
+        rpm = 1500 + 600 * min(1.0, max(0.0, (tau - 0.2) / 1.25)) + 1600 * max(0.0, (b - 0.1) / 0.9)
+        readout(img, 165, 1200, f'{int(rpm / 50) * 50:,}', WHITE, 'ENGINE RPM', kr, pop_k(t, LOW_S, 0.45))
+    readout(img, 915, 1200, f'{b:.1f}', GREEN if b > 0.9 else (RED if tau > 0.2 else M_LIGHT), 'BAR BOOST', k, pop_k(t, SPOOL_S + 0.8, 0.45))
+
+
+# ------------------------------------------------------------------ 10 teaser: electric motor, full torque at 0 rpm
+MX, MY, MR = 540, 915, 160
+
+
+def rotor_ang(t):
+    u = t - STAND_S - 0.35
+    if u <= 0:
+        return 0.0
+    return 4.5 * min(u, 1.2) ** 2 + 10.8 * max(0.0, u - 1.2)
 
 
 def scene_teaser(img, glow, t):
-    ang = float(np.interp(t, _tk, _an))
-    rf = float(np.interp(t, _tk, _rf))
     ke = ease_out3(ramp(t, T['K'] - 0.1, 0.4))
-    # exhaust duct into the bottom of the housing
-    rrect(img, 20, TB_Y + TB_R - 6, TB_X, TB_Y + TB_R + 66, 20, C3(M_DARK))
-    rrect_outline(img, 20, TB_Y + TB_R - 6, TB_X, TB_Y + TB_R + 66, 20, C3(M_MID), 4)
-    for j in range(18):
-        s = (t * (0.35 + 1.1 * rf) + j / 18) % 1.0
-        x = 40 + (TB_X - 60) * s
-        y = TB_Y + TB_R + 30 + 14 * math.sin(j * 2.3 + t * 3)
-        circle(img, x, y, 9 + 6 * abs(math.sin(j * 1.7)), C3(mixc(EXH, ORANGE, 0.35 + 0.5 * rf), ke * (0.35 + 0.65 * math.sin(math.pi * s))))
-    kx = ease_out3(ramp(t, EXHAUST_S - 0.1, 0.3))
-    if kx > 0.01:
-        blit(img, tx('EXHAUST GAS →', ORANGE, 32), 210, TB_Y + TB_R - 40, opacity=kx, scale=1 + 0.15 * pop_k(t, EXHAUST_S))
-    # housing + spinning turbine wheel
-    circle(img, TB_X, TB_Y, TB_R + 30, C3(M_DARK))
-    circle(img, TB_X, TB_Y, TB_R + 30, C3(M_MID), th=12)
-    circle(img, TB_X, TB_Y, TB_R + 4, C3(mixc(DARK, M_MID, 0.4 * rf)))
-    nb = 11
-    for j in range(nb):
-        a0 = -ang + j * 2 * math.pi / nb
-        bp = [(TB_X + TB_R * (0.22 + 0.76 * u) * math.cos(a0 - 0.6 * u * u), TB_Y + TB_R * (0.22 + 0.76 * u) * math.sin(a0 - 0.6 * u * u))
-              for u in np.linspace(0, 1, 9)]
-        polyline(img, bp, C3(mixc(M_HI, ORANGE, 0.3), 1 - 0.45 * rf), 10)
-    circle(img, TB_X, TB_Y, TB_R * 0.24, C3(M_LIGHT))
-    circle(img, TB_X, TB_Y, TB_R * 0.1, C3(DARK))
-    if rf > 0.05:
-        circle(glow, TB_X, TB_Y, TB_R + 40, C3(ORANGE, 0.45 * rf), th=24, s=0.5)
-    # rpm readout
-    kr = ease_out3(ramp(t, SPUN_S - 0.4, 0.3))
-    if kr > 0.01:
-        rx, ry = 890, 905
-        rrect(img, rx - 128, ry - 62, rx + 128, ry + 62, 18, C3(DARK, kr))
-        rrect_outline(img, rx - 128, ry - 62, rx + 128, ry + 62, 18, C3(YEL, kr), 4)
-        if t >= NUM_S - 0.05:
-            blit(img, fit(tx('100,000+', YEL, 54), 230), rx, ry - 12, opacity=kr, scale=1 + 0.3 * pop_k(t, NUM_S, 0.4))
-        else:
-            v = int(round(100000 * rf / 100.0)) * 100
-            blit(img, fit(tx(f'{v:,}', WHITE, 54), 230), rx, ry - 12, opacity=kr)
-        blit(img, UNIT['RPM'], rx, ry + 36, opacity=kr)
-    if t >= TURBO_S - 0.1:
-        blit(img, SPR_PART8, W / 2, 1185, opacity=ease_out3((t - TURBO_S + 0.1) / 0.3))
+    kq = ease_out3(ramp(t, TORQUE_S - 0.1, 0.25))
+    ra = rotor_ang(t)
+    fa = ra + math.pi / 4                             # the magnetic field runs ahead of the rotor and pulls it
+    circle(img, MX, MY, MR + 30, C3(M_DARK, ke))
+    circle(img, MX, MY, MR + 30, C3(M_MID, ke), th=8)
+    circle(img, MX, MY, MR - 4, C3(CAVITY, ke))
+    for j in range(6):
+        a = j * math.pi / 3
+        e = kq * max(0.0, math.cos(a - fa)) ** 4
+        ca, sa = math.cos(a), math.sin(a)
+        pts = [(MX + ca * r - sa * d, MY + sa * r + ca * d) for r, d in ((MR - 40, -34), (MR + 4, -34), (MR + 4, 34), (MR - 40, 34))]
+        poly(img, pts, C3(mixc(COPPER, YEL, e), ke))
+        for q in range(4):
+            r = MR - 34 + q * 11
+            line(img, MX + ca * r - sa * 34, MY + sa * r + ca * 34, MX + ca * r + sa * 34, MY + sa * r - ca * 34, C3(mixc(COPPER, DARK, 0.45), ke), 3)
+        if e > 0.05:
+            circle(glow, MX + ca * (MR - 18), MY + sa * (MR - 18), 46, C3(YEL, 0.6 * e * ke), s=0.5)
+    rr = MR * 0.66
+    for q in range(4):
+        a0 = ra + q * math.pi / 2
+        arc = [(MX + rr * math.cos(a0 + math.pi / 2 * i / 10), MY + rr * math.sin(a0 + math.pi / 2 * i / 10)) for i in range(11)]
+        poly(img, [(MX, MY)] + arc, C3(RED if q % 2 == 0 else BLUE, ke))
+    circle(img, MX, MY, rr, C3(M_HI, ke), th=4)
+    circle(img, MX, MY, MR * 0.16, C3(M_LIGHT, ke))
+    circle(img, MX, MY, MR * 0.07, C3(DARK, ke))
+    # torque bar (left) + rpm (right): full torque while the rotor still stands
+    bx, by0, by1 = 160, 775, 1045
+    rrect(img, bx - 40, by0, bx + 40, by1, 12, C3(DARK, ke))
+    if kq > 0.01:
+        rrect(img, bx - 32, by1 - 8 - (by1 - by0 - 16) * kq, bx + 32, by1 - 8, 8, C3(GREEN, ke))
+        circle(glow, bx, (by0 + by1) / 2, 120, C3(GREEN, 0.4 * pop_k(t, TORQUE_S, 0.8)), th=20, s=0.5)
+        blit(img, txf('MAX', GREEN, 34), bx, by0 - 36, opacity=kq, scale=1 + 0.3 * pop_k(t, TORQUE_S, 0.45))
+    rrect_outline(img, bx - 40, by0, bx + 40, by1, 12, C3(GREEN if kq > 0.5 else M_MID, ke), 4)
+    blit(img, UNIT['TORQUE'], bx, by1 + 34, opacity=ke)
+    ks = ease_out3(ramp(t, FULL_S - 0.3, 0.3))
+    if ks > 0.01:
+        rpm = 3000 * min(1.0, max(0.0, (t - STAND_S - 0.35) / 1.2))
+        readout(img, 915, 915, f'{int(rpm / 10) * 10:,}', YEL if rpm < 1 else WHITE, 'RPM', ks, pop_k(t, STAND_S, 0.45))
+    if t >= ELECTRIC_S - 0.1:
+        blit(img, SPR_PART9, W / 2, 1185, opacity=ease_out3((t - ELECTRIC_S + 0.1) / 0.3))
     kc = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
     if kc > 0.01:
-        blit(img, tx('SOFT OR SPORTY RIDE?', WHITE), 540, 512, opacity=kc)
-        for x, key, col, soft in ((298, 'SOFT & COMFY', BLUE, True), (782, 'FIRM & SPORTY', ORANGE, False)):
+        blit(img, txf('DOES YOUR CAR HAVE A TURBO?', WHITE, 46, 980), 540, 512, opacity=kc)
+        for x, key, col, yes in ((298, 'YES, TURBO', ORANGE, True), (782, 'NO TURBO', BLUE, False)):
             rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
             rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
-            coil(img, x - 186, 576, 634, 16, 3.0 if soft else 6.0, col, 5, kc)
-            blit(img, fit(tx(key, WHITE), 330), x + 30, 607, opacity=kc)
-        blit(img, tx('COMMENT BELOW', M_LIGHT, 36), 540, 690, opacity=kc)
+            wheel_blades(img, x - 176, 605, 30, tang(t) if yes else 0.4, col, 9, 4, kc)
+            if not yes:
+                line(img, x - 204, 633, x - 148, 577, C3(RED, kc), 6)
+            blit(img, txf(key, WHITE, 46, 320), x + 30, 607, opacity=kc)
+        blit(img, txf('COMMENT BELOW', M_LIGHT, 36), 540, 690, opacity=kc)
 
 
-SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_jobs),
-          (T['C'] - 0.15, scene_quarter), (INSIDE_S - 0.15, scene_inside), (ONE_F - 0.15, scene_graph),
-          (T['G'] - 0.15, scene_push), (T['H'] - 0.15, scene_strut), (T['K'] - 0.15, scene_teaser)]
+SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_air),
+          (T['C'] - 0.15, scene_system), (T['D'] - 0.15, scene_turbo), (T['E'] - 0.15, scene_system),
+          (T['H'] - 0.15, scene_lag), (ONEL_S - 0.3, scene_aha), (T['K'] - 0.15, scene_teaser)]
 FADE = 0.25
 
 
-def _spring_mid(t):
-    w, b = q_lift(t), q_body(t)
-    return (SPX - 36, ((QBY - b + 60) + (QGY - QR - w - 14)) / 2)
-
-
-def _damper_mid(t):
-    w = q_lift(t)
-    return (DPX + 28, QGY - QR - w - 14 - 80)
-
-
-LABELS = [('COIL SPRING', YEL, 172, 1010, _spring_mid, SPRING_C, GIVES_S - 0.35),
-          ('SHOCK ABSORBER', CYAN, 850, 1236, _damper_mid, SHOCK_S, DAMPER_E - 0.05),
-          ('DAMPER', YEL, 850, 1236, _damper_mid, DAMPER_E, INSIDE_S - 0.45),
-          ('PISTON', WHITE, 200, 975, lambda t: (CUT_X0 + 10, yp(t)), PISTON_S, RESIST_S - 0.35),
-          ('OIL', ORANGE, 880, 1180, lambda t: (CUT_X1 - 16, 1190), OIL_S, RESIST_S - 0.35),
-          ('TINY HOLES', YEL, 860, 812, lambda t: (HOLES[2] + 4, yp(t) - 6), TINY_S, RESIST_S - 0.35)]
+LABELS = [('TURBOCHARGER', YEL, 540, 620, lambda t: (540, TY - 30), TURBO_C, T['D'] - 0.45),
+          ('COMPRESSOR', CYAN, 270, 625, lambda t: (ZX - 160 * ZS - 30, ZY - RH * ZS + 12), COMP_D, T['E'] - 0.45),
+          ('TURBINE', ORANGE, 810, 625, lambda t: (ZX + 160 * ZS + 30, ZY - RH * ZS + 12), TURBINE_D, T['E'] - 0.45),
+          ('SHAFT', YEL, 540, 1110, lambda t: (540, ZY + 8), SHAFT_S, T['E'] - 0.45),
+          ('INTERCOOLER', BLUE, 190, 1092, lambda t: (CPX - IC_HW, (IC_Y0 + IC_Y1) / 2), INTERC_S, T['G'] - 0.45),
+          ('WASTEGATE', GREEN, 895, 1140, lambda t: (WV_X, WG_Y + 6), WGATE_S, T['H'] - 0.45)]
 
 
 def render_core(t):
