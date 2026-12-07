@@ -118,11 +118,19 @@
       ctx.fillStyle = `rgba(214,190,150,${0.8 * (1 - a / 0.7)})`; ctx.beginPath(); ctx.arc(xx, yy, r, 0, Math.PI * 2); ctx.fill();
     }
   }
+  const PUNCH = { on: false, base: null };
   function label(ctx, text, x, y, { size = 58, t = 99, t0 = -99, bg = '#F4E6C4', col = OL, rot = -0.04, red = false } = {}) {
     const a = t - t0; if (a < 0) return;
     const k = a < 0.12 ? lerp(1.5, 0.95, a / 0.12) : a < 0.24 ? lerp(0.95, 1, (a - 0.12) / 0.12) : 1;
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+    ctx.save();
     ctx.font = `800 ${size}px Inter`; const w = ctx.measureText(text).width + size * 0.9, h = size * 1.5;
+    if (PUNCH.on) {
+      // in a close-up the label stays screen-sized and on screen, below the title
+      const p = PUNCH.base.inverse().transformPoint(ctx.getTransform().transformPoint(new DOMPoint(x, y)));
+      ctx.setTransform(PUNCH.base);
+      x = Math.max(w / 2 + 40, Math.min(1040 - w / 2, p.x)); y = Math.max(300, Math.min(1450, p.y));
+    }
+    ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
     ctx.save(); ctx.globalAlpha = 0.3; rect(ctx, -w / 2 + 8, -h / 2 + 10, w, h, '#000', 0, 14); ctx.restore();
     rect(ctx, -w / 2, -h / 2, w, h, red ? '#C8372D' : bg, 6, 14);
     if (red) { ctx.strokeStyle = 'rgba(255,230,200,0.8)'; ctx.lineWidth = 3; ctx.strokeRect(-w / 2 + 10, -h / 2 + 10, w - 20, h - 20); }
@@ -810,10 +818,37 @@
     ctx.restore();
   }
 
+  // camera angles per shot: [from time, zoom, focus x, focus y] (world coords; z 1 at 540,1000 = the wide shot)
+  const W1 = (t) => [t, 1, 540, 1000];
+  // cut exactly on the strike nearest a word, so the cut and the hit land together
+  const onHit = (hits, t) => hits.reduce((b, h) => (Math.abs(h - t) < Math.abs(b - t) ? h : b), hits[0]);
+  const ANG = {
+    ditch: [[onHit(S.digHits, S.wt(1, 'dug')), 1.5, 330, 1250]],
+    blue: [[S.shot('blue').t0, 1.45, 380, 1250], W1(S.wt(2, 'preseli'))],
+    sarsen: [[S.shot('sarsen').t0, 1.3, 520, 1150], W1(S.wt(3, 'twenty') - 0.1)],
+    sledge: [[S.wt(4, 'sledges'), 1.3, 430, 1100]],
+    hammer: [[onHit(S.hammerHits, S.wt(5, 'pounding')), 1.3, 320, 1050]],
+    pit: [[S.shot('pit').t0, 1.4, 760, 1150], W1(S.wt(6, 'dug'))],
+    raise: [[S.wt(7, 'ropes'), 1.3, 620, 1150]],
+    lintel: [[S.wt(8, 'lifted'), 1.25, 630, 1000]],
+    joints: [[S.wt(9, 'joints') - 0.15, 1.45, 680, 820]],
+    sunrise: [[S.wt(10, 'sunrise') - 0.3, 1.4, 480, 1000]],
+    outro: [[S.wt(12, 'rope'), 1.45, 520, 1350], W1(S.endCard - 0.3)],
+  };
   Studio.film({
     draw(ctx, t) {
       const s = S.shots.find((x) => t >= x.t0 && t < x.t1) || S.shots[S.shots.length - 1];
+      // second camera angle inside a shot: a hard cut to a close-up (Ali 07.12.: more cuts, more action)
+      const A = (ANG[s.name] || []).filter((a) => t >= a[0]).pop();
+      ctx.save();
+      PUNCH.base = ctx.getTransform(); PUNCH.on = !!A && A[1] > 1;
+      if (A) {
+        const [ta, z0, fx0, fy0] = A, z = z0 * (1 + 0.025 * (t - ta));
+        const fx = Math.max(540 / z, Math.min(1080 - 540 / z, fx0)), fy = Math.max(1000 / z, Math.min(1920 - 920 / z, fy0));
+        ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-fx, -fy);
+      }
       SH[s.name](ctx, t, t - s.t0, s.t1 - s.t0);
+      ctx.restore(); PUNCH.on = false;
       title(ctx, t);
       subs(ctx, t);
     },

@@ -45,12 +45,13 @@
   const upright = { t0: fq(slide.land + 0.5), t1: fq(wt(7, 'upright')) };
   // lintel: the timber crib grows one layer per lever stroke
   const LI = shot('lintel');
-  const cribSteps = [0, 1, 2, 3].map((i) => fq(LI.t0 + 1.3 + i * 1.05));
+  const cribGap = Math.min(1.05, (LI.t1 - LI.t0 - 1.6) / 3.3);
+  const cribSteps = [0, 1, 2, 3].map((i) => fq(LI.t0 + 1.0 + i * cribGap));
   const JO = shot('joints');
   const click = fq(wt(9, 'joints') + 0.45);
   const sunUp = fq(wt(10, 'sunrise'));
   const AG = shot('ages');
-  const stages = [0, 1, 2, 3].map((i) => fq(AG.t0 + 0.6 + i * 1.35));
+  const stages = [0, 1, 2, 3].map((i) => fq(AG.t0 + 0.5 + i * Math.min(1.35, (AG.t1 - AG.t0 - 1.0) / 3.4)));
   const endCard = +(SENTS[SENTS.length - 1].b + 0.3).toFixed(3);
 
   // subtitle chunks: max 3 words, one line, break at punctuation and sentence ends

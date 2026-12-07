@@ -77,3 +77,11 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 - `verify` meldet bei schnellen Bewegungen kurz vor dem Treffer oft −2…−9 Frames, obwohl der Kontakt-Frame stimmt: dann Einzelbilder um den Treffer ansehen statt blind schieben.
 
 - Karim ist der Erzähler: sein Mund bewegt sich immer mit der Stimme (mouthAt aus vo/timing.json, neutraler offener Mund, kein Lächeln/Staunen-O).
+
+## Tempo und Ton (Ali, 07.12.2026)
+- Ali: Videos waren zu langsam, Stimme zu langsam, mehr Schnitte und Action. ABER: ein Short mit Schnitt alle ~2 s und stark beschleunigter Stimme war „viel zu schnell“ und hatte Rauschen.
+- Standard daher MODERAT: Kokoro Tempo 1,25, Pausen ×0,7 (vo.py: SPEED/GAP). Nicht höher ohne Alis OK. Video bleibt > 62 s.
+- Pro Szene ein zweiter Bildausschnitt (Nahaufnahme auf die Handlung, film.js ANG), also Schnitt etwa alle 2,5–3 s. Schnitt möglichst genau auf einen Schlag legen (onHit).
+- In Nahaufnahmen bleiben Labels bildschirmgroß und unter dem Titel (PUNCH in label()).
+- Stimme sauber: Stimme nie per Pitch/Time-Stretch beschleunigen, nur über Kokoro-Tempo. Vor dem Mix: highpass 70, lowpass 10,5 kHz, afftdn nr=8 → vo_clean.wav. Stimme laut genug (GAIN voice 1,8), damit der Master nicht stark hochziehen muss (Drive ~1,5 statt 2,2).
+- Musik-Trommeln und Marimba 0,3 s vor bis 0,15 s nach jedem Effekt-Schlag weglassen.

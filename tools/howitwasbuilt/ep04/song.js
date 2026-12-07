@@ -28,9 +28,10 @@ for (let b = 0; b < bars; b++) {
     { const s = I.strings(m(root), 8 * BEAT, { attack: 0.9, release: 1.2, bright: 0.6, seed: b }); str.addStereo(s.L, s.R, t0, 0.07); }
   }
   // frame drum: low on 1, soft on 3, ghost on the and-of-4
-  drum.addMono(I.tom(66, 0.4, b), t0, 0.5);
-  drum.addMono(I.tom(80, 0.25, b + 5), t0 + 2 * BEAT, 0.25);
-  drum.addMono(I.tom(96, 0.12, b + 9), t0 + 3.5 * BEAT, 0.12);
+  const clear = (tt) => !HITS.some((h) => tt > h - 0.3 && tt < h + 0.15);
+  if (clear(t0)) drum.addMono(I.tom(66, 0.4, b), t0, 0.5);
+  if (clear(t0 + 2 * BEAT)) drum.addMono(I.tom(80, 0.25, b + 5), t0 + 2 * BEAT, 0.25);
+  if (clear(t0 + 3.5 * BEAT)) drum.addMono(I.tom(96, 0.12, b + 9), t0 + 3.5 * BEAT, 0.12);
   // marimba: sparse dorian 8ths, kept clear of the hits so each one stands alone
   for (let s = 0; s < 8; s++) {
     const r0 = rnd(), tn = t0 + s * BEAT / 2;
@@ -75,12 +76,12 @@ fx.addMono(I.bell(587, 0.5), sc.endCard, 0.25); verb.addMono(I.bell(587, 0.5), s
 drum.addMono(I.timpani(m('D2')), sc.endCard, 0.5);
 
 // ---------- voice ----------
-const voice = MIX.loadAudio(path.join(__dirname, 'vo', 'vo.wav'), { at: 0, length: DURATION });
+const voice = MIX.loadAudio(path.join(__dirname, 'vo', 'vo_clean.wav'), { at: 0, length: DURATION });
 
 const music = [pluck, str, pad, drum];
 MIX.duck(music, voice, { depth: 0.55 });
 const stems = { pluck, str, pad, drum, fx, voice, verb: reverb(verb, { room: 0.8, damp: 0.35 }), dly: pingpong(dly, BEAT * 0.75, 0.35, 3000) };
-const GAIN = { pluck: 0.75, str: 1.8, pad: 1.4, drum: 0.5, fx: 0.6, voice: 1.0, verb: 1, dly: 0.8 };
+const GAIN = { pluck: 0.75, str: 1.8, pad: 1.4, drum: 0.5, fx: 0.8, voice: 1.8, verb: 1, dly: 0.8 };
 const out = path.join(__dirname, 'out');
 require('fs').mkdirSync(out, { recursive: true });
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? out : null });
