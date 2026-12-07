@@ -87,3 +87,8 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 - In Nahaufnahmen bleiben Labels bildschirmgroß und unter dem Titel (PUNCH in label()).
 - Stimme sauber: Stimme nie per Pitch/Time-Stretch beschleunigen, nur über Kokoro-Tempo. Vor dem Mix: highpass 70, lowpass 10,5 kHz, afftdn nr=8 → vo_clean.wav. Stimme laut genug (GAIN voice 1,8), damit der Master nicht stark hochziehen muss (Drive ~1,5 statt 2,2).
 - Musik-Trommeln und Marimba 0,3 s vor bis 0,15 s nach jedem Effekt-Schlag weglassen.
+
+## Bildrand und Nahaufnahmen (aus Ep05)
+- Figuren nie am linken Rand anschneiden: Karim steht meist links, also Kamera-x der Szene so wählen, dass er ≥ 120 px vom Rand steht.
+- Nahaufnahme-Fokus fx so wählen, dass Karim drin bleibt: Bildschirm-x = 540 + (x − fx) · Zoom muss ≥ 100 sein (meist fx ≈ 480 statt 560).
+- Zwei Labels in derselben Nahaufnahme werden automatisch untereinander gesetzt (PUNCH.used), nicht übereinander.

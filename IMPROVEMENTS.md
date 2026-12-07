@@ -108,3 +108,6 @@
 - Alis Feedback zu v1 (alles im Kritik-Handbuch channels/howitwasbuilt_kritik.md): Stampfer rechts bewegte sich nicht; Hände beim Ziegel und bei
   der Schüssel sahen komisch aus (beide Hände gespreizt, Objekt schwebte); Feuerstelle unter dem Kessel fehlte; Hintergrundfigur hielt den
   Stab mit zwei Händen, ohne dass er durch die Hände ging. v2/v3 behoben, Helfer `held()` zeichnet Stäbe durch beide Handpunkte.
+
+## 2026-12-07 – How It Was Built: Ep 05 Parthenon (63,4 s, 192 Wörter, tägliche Aufgabe)
+- Neu: tools/howitwasbuilt/lib/INDEX.md (Helfer mit Zeilennummern + Kurzablauf), damit die nächste Folge nur gezielte Zeilen liest statt die ganze film.js. Handbuch-Ablauf auf die Animation-Studio-Version umgestellt; Nahaufnahme-Labels überlappen nicht mehr (PUNCH.used); Randregel für Karim im Kritik-Handbuch.

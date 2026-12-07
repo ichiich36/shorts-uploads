@@ -31,13 +31,14 @@ Neue Kritik von Ali sofort dort ergänzen.
 ## Ablauf
 1. Repo pullen, `channels/howitwasbuilt_kritik.md` lesen. Thema wählen (nicht wiederholen, siehe „Serie“ unten). Skript in `tools/howitwasbuilt/epNN/script.json`
    (`title`, `lines` = 12 Sätze ≈ 12 Szenen, `keys` = gelbe Wörter). Fakten kurz prüfen.
-2. `cd tools/howitwasbuilt/epNN && python3 ../vo.py script.json` → vo.wav + timing.json (Länge prüfen, > 62 s).
-3. `epNN/film.py` nach Vorlage `ep02/film.py`: EV (Wort-Zeiten), CAMS, HERO (Position/Pose/walk/inscene je Szene), BG, Szenen sc0..sc11, SFX, SCALE.
-4. `python3 film.py test <Zeiten>` → Standbilder ansehen, korrigieren (keine Überlappungen, Aktion sichtbar auf dem Wort).
-5. `python3 ../build.py epNN ../../../videos/HowItWasBuilt_NN_<Thema>.mp4` (Untertitel, Mix, 4 Teile parallel, −14 LUFS, Längencheck).
+2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep05` kopieren. **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
+   (Helfer mit Zeilennummern + Ablauf in Kurzform), nicht die ganze film.js. Stimme: `vo/script.json` → vo.py → vo_clean → timing.js.
+3. score.js (Ereignisse aus Wort-Zeiten), song.js, film.js (eine Funktion pro Szene + ANG-Nahaufnahme).
+4. Standbilder jeder Szene (Weit + Nah) ansehen, gegen das Kritik-Handbuch prüfen, korrigieren.
+5. video → mux → verify → 40er-Raster; Video nach `videos/HowItWasBuilt_NN_<Thema>.mp4`, Quellen nach `tools/howitwasbuilt/epNN`, Warteschlange „bereit“.
 6. Committen, pushen, dann auf allen 3 Kanälen posten (siehe oben), Buffer get_post → „sent“ prüfen.
 7. Eine Zeile in IMPROVEMENTS.md: was diesmal besser wurde.
 
 ## Serie
-01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon · 06 Machu Picchu ·
+01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon ✓ (gebaut 07.12. von der täglichen Aufgabe, tools/howitwasbuilt/ep05) · 06 Machu Picchu ·
 07 Hagia Sophia · 08 Petra · 09 Notre-Dame · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat
