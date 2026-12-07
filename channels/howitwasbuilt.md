@@ -42,3 +42,4 @@ Neue Kritik von Ali sofort dort ergänzen.
 ## Serie
 01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon ✓ (gebaut 07.12. von der täglichen Aufgabe, tools/howitwasbuilt/ep05) · 06 Machu Picchu ·
 07 Hagia Sophia · 08 Petra · 09 Notre-Dame · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat
+Posten-Hinweis: Windsor create_video_post läuft oft >60 s in einen Timeout, der Post kommt trotzdem an. NICHT wiederholen, sondern mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen.
