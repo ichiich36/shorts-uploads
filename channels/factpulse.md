@@ -11,7 +11,7 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenl
 
 ## Serienplan
 1 Engine ✓ · 2 Manual gearbox ✓ · 3 Automatic ✓ · 4 Differential ✓ · 5 Brakes ✓ · 6 Steering ✓ · 7 Suspension ✓ ·
-8 Turbocharger · 9 Electric motor · 10 EV battery · 11 ABS · 12 Airbags · 13 Cooling system · 14 Fuel injection · 15 Hybrid
+8 Turbocharger ✓ · 9 Electric motor · 10 EV battery · 11 ABS · 12 Airbags · 13 Cooling system · 14 Fuel injection · 15 Hybrid
 Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf
@@ -55,6 +55,7 @@ Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier
 - IG-Erstkommentar wird blockiert → nicht versuchen, Frage steht im Video.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-03 Teil 6 Lenkung, 67,7 s, 1.084 Credits: Kommentar-Karten im Video eingeführt, Ackermann-Winkel live.
 - 2026-12-04 Teil 7 Federung, 66,3 s, 990 Credits: Fortschrittszeile mit wechselnden Werten, Zeitlupe an der Schwelle. Danach 17.154 Credits übrig.
 - 2026-12-05 Handbuch + tools/build.py eingeführt (ein Befehl statt Einzelschritte).
+- 2026-12-07 Teil 8 Turbolader, 68,5 s, 1.005 Credits: wachsendes System-Schaubild (Turbo, Ladeluftkühler, Wastegate),
+  Lag-Graph, Auflösung 1,0 L + Turbo = 1,6 L. Cover 16,5 s (Turbo + Label). Danach 15.144 Credits übrig.
