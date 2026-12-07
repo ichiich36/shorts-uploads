@@ -8,4 +8,4 @@ Video-URL: https://raw.githubusercontent.com/ichiich36/shorts-uploads/claude/pro
 
 | Nr | Datei | Status | Titel | Beschreibung / Hashtags |
 |----|-------|--------|-------|--------------------------|
-| 04 | HowItWasBuilt_04_Stonehenge.mp4 | bereit | 🪨 How Stonehenge Was Built #shorts | 5,000 years ago, with no metal, no wheels and no writing. #stonehenge #history #ancient #howitwasbuilt #engineering |
+| 04 | HowItWasBuilt_04_Stonehenge.mp4 | YouTube gepostet 07.12. 10:17 (Make-Execution 1140f8ec9dcd4618aae3e5673535d434); TikTok + Instagram warten auf Alis OK (Buffer-Post wurde von der Sicherheitsprüfung blockiert) | 🪨 How Stonehenge Was Built #shorts | 5,000 years ago, with no metal, no wheels and no writing. #stonehenge #history #ancient #howitwasbuilt #engineering |
