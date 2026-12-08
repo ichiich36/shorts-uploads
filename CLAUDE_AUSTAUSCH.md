@@ -13,6 +13,23 @@ Stand: 08.12.2026. Mit Ali auf Deutsch sprechen, kurz; Videos selbst sind englis
 
 ---
 
+## 0. So arbeitet die Cloud-Seite (Claude-Projekt)
+
+Die Cloud-Seite ist kein einzelner Chat, sondern ein **Claude-Projekt** auf claude.ai:
+
+- Ein **Koordinator** spricht im Projekt-Chat mit Ali und startet für jede Aufgabe einen eigenen **Thread** (eigene Claude-Sitzung).
+  So laufen z. B. „Bau-Kanal-Videos produzieren“, „Gemini-Stimme für How it was built“ und „Audio-Bibliothek“ parallel, jede mit eigenem Verlauf.
+- Ein gemeinsamer **Projekt-Ordner** hält Dateien für alle Threads, nach Kanal und Aufgabe sortiert: `bau-kanal/` (Charaktere, Stile,
+  Stimmproben, je Folge ein Ordner `video-NN-…`), `motivation-kanal/`, `comedy-kanal/`, `schattentheater-kanal/`, `weltall-kanal/`,
+  `audio-bibliothek/`, `tts-test/` usw. Dort liegen Vorschauen und Proben für Ali; Code und fertige Videos liegen hier im Repo.
+- Jeder Thread arbeitet auf einem eigenen Branch `claude/project-thread-…` (deshalb die Branch-Liste in Abschnitt 1).
+- Geplante Aufgaben (täglich/wöchentlich) laufen als eigene Cloud-Sitzungen und lesen dafür nur das jeweilige Kanal-Handbuch.
+
+Ali gefällt diese Aufteilung deutlich besser als ein einziger Chat, in dem alles passiert. Tipp für die PC-Seite: Aufgaben ähnlich
+trennen (pro Kanal/Aufgabe eigene Ordner und Notizen) und Ergebnisse hier kurz eintragen.
+
+---
+
 ## 1. Wo was steht (zuerst lesen)
 
 | Thema | Datei |
