@@ -105,3 +105,10 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 - Schlag auf einen Stein: Karim steht NEBEN dem Ziel (Körper verdeckt es sonst), Ziel-Oberkante ≈ G0−240, rechter Arm [300, poundY(tt+0.1, −1040, ≈−530)], Ball-Mitte ≈ kx+130. Arme reichen nur ~250 Einheiten von der Schulter.
 - Mauer mit Tür/Fenster: ganze Mauer zeichnen, Öffnungen danach als dunkle Trapeze darüber. Steine wegzulassen hinterlässt Löcher.
 - In Nahaufnahmen Objekte, die nur in der Totalen Sinn ergeben (Symbol-Reihe oben), mit `if (PUNCH.on)` ausblenden, sonst rutschen sie unter den Titel.
+
+## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
+Soundeffekte und Musik nur noch aus `tools/audio/` (README dort): echte Aufnahmen, Pixabay-Lizenz, ohne Namensnennung.
+Keine Sinus/Rauschen-Effekte und kein selbst gebautes Musikbett mehr. Node/animation-studio (song.js im epNN-Ordner):
+`const A = require('../../audio/sfxlib'); const IR = A.realInstruments(I);` Effekte über `IR.*` oder `A.sfx('chisel'|'impact/stone'|'rocks'|'rope'|'boom'|'whoosh'…)`,
+Musik `A.music('egypt'|'rome'|'china'|'middle_east'|'ancient'|'documentary'|'epic', DURATION)` in einen Bus, dann wie bisher `MIX.duck`.
+Beispiel: `tools/audio/beispiel_song_real_petra.js`. Ab Folge 09; fertige Videos (bis 08) bleiben wie sie sind.
