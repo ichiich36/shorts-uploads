@@ -13,7 +13,7 @@ story_queue.txt NICHT lesen (Archiv; die Storys sind seit 01.12.2026 beendet). S
   rosa Fortschrittsbalken, Badges y 395, Captions y 1460, Follow-Button y 1300, Teaser y 1180.
 
 ## Serienplan
-1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles · 5 Bones · 6 Stomach · 7 Eyes · 8 Sleep · 9 Blood · 10 Immune System ·
+1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones · 6 Stomach · 7 Eyes · 8 Sleep · 9 Blood · 10 Immune System ·
 11 Skin · 12 Kidneys · 13 Ears · 14 Liver · 15 Nerves & Reflexes
 Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
@@ -22,8 +22,9 @@ Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hie
 1. Credits: ElevenLabs `account_get_usage`. Übrig < (Voice-Videos bis Reset × 1.000) → auslassen und melden.
 2. `tools/body/script.py`: nur SEGMENTS ersetzen (+ NUM_SYL). A Hook-Frage + „Part N of How Your Body Works.“ …
    K Teaser Teil N+1 + „Follow for part N+1!“. **~1.000 Zeichen**, Zahlen als Ziffern. `python3 script.py x` prüft. Fakten kurz prüfen.
-3. ElevenLabs `creative_create_flow` → `creative_generate_speech` (Werte oben) → `creative_get_generations` → full_res_url
-   mit curl nach `tools/body/voice.mp3`.
+3. ElevenLabs: erst `creative_list_flows` prüfen – gibt es schon einen Flow „…Part N…“ (abgebrochener Lauf), dessen Stimme nehmen
+   (Text = `creative_get_flow_node` prompt, 0 Credits). Sonst `creative_create_flow` → `creative_generate_speech` (Werte oben) →
+   `creative_get_generations` → full_res_url mit curl nach `tools/body/voice.mp3`.
 4. `tools/body/render.py` umbauen. NICHT komplett lesen: nur Zeilen 1–160 und ab `SCENES = ` bis Ende.
    Organe aus `organs.py` wiederverwenden – Liste: `grep -n '^def \|^[A-Z_]* = ' organs.py` (Herz, Lungen + Luftröhre
    `draw_chest`, Bronchialbaum `draw_airtree`, Alveolen `draw_sacs`, Gehirn `draw_brain` mit NEURONS/SYN, Körper-Silhouette,
@@ -63,6 +64,8 @@ Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hie
   aber inaktiv (Free-Plan: max. 2 aktive Szenarien) → nur auf Wunsch des Nutzers ausführen.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-03 Teil 2 Lunge, 67,0 s, 995 Credits: Widerspruchs-Hook, Zoom Bronchien → Alveolen.
 - 2026-12-05 Teil 3 Gehirn, 67,7 s, 996 Credits (Framework Teil 2 liegt in tools/body/part2/).
 - 2026-12-05 Handbuch + tools/build.py eingeführt (ein Befehl statt Einzelschritte).
+- 2026-12-08 Teil 4 Muskeln, 70,1 s, 0 neue Credits (Stimme aus Flow uUN7MBd4TxxWVSKQ7oKs vom Vormittag wiederverwendet), Cover 10,6 s
+  (Titel). TikTok 6b1853cf7c0d254cb124b78a, YouTube K156MP1xa1w, IG 18168678814540800. Danach 14.171 Credits = knapp 14 Voice-Videos
+  bis Reset 25.12. Framework Teil 3 in tools/body/part3/.
