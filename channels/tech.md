@@ -58,3 +58,10 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
   Instagram Reel 18357177676284942. Nächstes neues Video: **Simulation #11**; nächstes What if: **#6 alles Gold als Würfel** (im Video angekündigt).
 - 2026-12-08 Short_19 Hot Potato (Simulation #11, hotpotato.py, 27 s) gepostet: YouTube MxG4ULUx2gM (Make success), TikTok Buffer
   sending, Instagram Reel 18086781068397473. Nächstes neues Video: **What if #6 alles Gold als Würfel** (im Video angekündigt).
+
+## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
+Soundeffekte und Musik nur noch aus `tools/audio/` (README dort): echte Aufnahmen, Pixabay-Lizenz, ohne Namensnennung.
+Keine Sinus/Rauschen-Effekte und kein selbst gebautes Musikbett mehr. Python: `import sfxlib as A` → `A.sfx(kategorie)`,
+`A.music(stimmung, dauer)`, `A.duck(...)`; Schnellumstieg alter Skripte: `globals().update(A.compat(SR))` nach den eigenen defs.
+Node/animation-studio: `require('../../audio/sfxlib')`, `A.realInstruments(I)`. Fertige Videos bleiben wie sie sind.
+Tech-Ausnahme: Treffer-Töne, die die Melodie bilden (Pentatonik), dürfen synthetisch bleiben; Aufprall-, Whoosh- und Knall-Effekte aus der Bibliothek.

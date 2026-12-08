@@ -41,3 +41,9 @@ Neue Kritik von Ali sofort dort ergänzen.
 ## Serie
 01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge · 05 Parthenon · 06 Machu Picchu ·
 07 Hagia Sophia · 08 Petra · 09 Notre-Dame · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat
+
+## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
+Soundeffekte und Musik nur noch aus `tools/audio/` (README dort): echte Aufnahmen, Pixabay-Lizenz, ohne Namensnennung.
+Keine Sinus/Rauschen-Effekte und kein selbst gebautes Musikbett mehr. Python: `import sfxlib as A` → `A.sfx(kategorie)`,
+`A.music(stimmung, dauer)`, `A.duck(...)`; Schnellumstieg alter Skripte: `globals().update(A.compat(SR))` nach den eigenen defs.
+Node/animation-studio: `require('../../audio/sfxlib')`, `A.realInstruments(I)`. Fertige Videos bleiben wie sie sind.

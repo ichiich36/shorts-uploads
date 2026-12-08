@@ -69,3 +69,9 @@ Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hie
 - 2026-12-08 Teil 4 Muskeln, 70,1 s, 0 neue Credits (Stimme aus Flow uUN7MBd4TxxWVSKQ7oKs vom Vormittag wiederverwendet), Cover 10,6 s
   (Titel). TikTok 6b1853cf7c0d254cb124b78a, YouTube K156MP1xa1w, IG 18168678814540800. Danach 14.171 Credits = knapp 14 Voice-Videos
   bis Reset 25.12. Framework Teil 3 in tools/body/part3/.
+
+## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
+Soundeffekte und Musik nur noch aus `tools/audio/` (README dort): echte Aufnahmen, Pixabay-Lizenz, ohne Namensnennung.
+Keine Sinus/Rauschen-Effekte und kein selbst gebautes Musikbett mehr. Python: `import sfxlib as A` → `A.sfx(kategorie)`,
+`A.music(stimmung, dauer)`, `A.duck(...)`; Schnellumstieg alter Skripte: `globals().update(A.compat(SR))` nach den eigenen defs.
+Node/animation-studio: `require('../../audio/sfxlib')`, `A.realInstruments(I)`. Fertige Videos bleiben wie sie sind.

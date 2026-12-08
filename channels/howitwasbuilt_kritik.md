@@ -47,3 +47,9 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
 - Text exakt synchron zum Bild. Schatten an. (Ep 01)
 - Stimme: Kokoro **bm_fable**. Ali hat am_puck probiert und gesagt: „lass doch die Stimme am Anfang“. (Ep 01)
 - 190–215 Wörter, Video länger als 62 s. (Ep 01)
+
+## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
+Soundeffekte und Musik nur noch aus `tools/audio/` (README dort): echte Aufnahmen, Pixabay-Lizenz, ohne Namensnennung.
+Keine Sinus/Rauschen-Effekte und kein selbst gebautes Musikbett mehr. Python: `import sfxlib as A` → `A.sfx(kategorie)`,
+`A.music(stimmung, dauer)`, `A.duck(...)`; Schnellumstieg alter Skripte: `globals().update(A.compat(SR))` nach den eigenen defs.
+Node/animation-studio: `require('../../audio/sfxlib')`, `A.realInstruments(I)`. Fertige Videos bleiben wie sie sind.
