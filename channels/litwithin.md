@@ -9,7 +9,7 @@ Englische Motivations-Shorts, 9:16. Handle überall **litwithin.daily**. Ali hat
 - **Untertitel** oben (y≈250), InterDisplay Black, weiß leuchtend, **ein rotes Schlüsselwort pro Satz**, Wörter poppen im Takt der Sprache auf. Stile: pop (normal), slam (ein Wort, riesig), soft (leise Stellen).
 - Pro Satz eine eigene Szene, harter Schnitt auf jeden Satz, Blitz und Wackler auf den Höhepunkten.
 - Ende: „…get up / go“-Moment mit großem Blitz, dann eine Ausblende (loopt gut).
-- Ton: Drone, Donner, Sub-Impacts auf Schnitten, Riser vor dem Höhepunkt, warmes Pad an leisen Stellen (`ton_lang.py`).
+- **Ton ab Video 04 (Ali, 08.12.): nur echte Musik und echte Soundeffekte aus `tools/audio` (sfxlib.py, Pixabay-Lizenz), keine Synth-Sounds mehr.** Vorlage `tools/litwithin/ton_real.py`: Musikbett `A.music('motivation'|'piano'|'dark'|'epic'|'tension', DUR)` + `A.duck`, Whoosh auf Schnitten, Donner am Anfang, Riser → Boom auf den letzten Satz. Extra-Effekte pro Satz in timing.json unter "sfx" (z.B. clock, heartbeat, alarm, footsteps, ambience/rain). `ton_lang.py` (Synth) nur noch für 02/03.
 
 ## Stimme (fest)
 - Gemini **gemini-3.8-flash-tts**, Stimme **Aoede**, Regie „fröhlich-energisch, große Dynamik, laut ↔ leise“. Vorlage: `tools/litwithin/prompt_02_nobody.txt` (nur DIRECTOR'S NOTES und TRANSCRIPT anpassen).
@@ -23,7 +23,7 @@ Englische Motivations-Shorts, 9:16. Handle überall **litwithin.daily**. Ali hat
 3. `timing.json` schreiben (Format wie `timing_est.json`: key, text, v0, v1 in Stimm-Sekunden, red, style, size). Die Abschnitte aus glitch.py den Sätzen zuordnen. Wenn zwei Sätze in einem Abschnitt liegen, an der leisesten Stelle teilen.
 4. Szenen: `film_lang.py` kopieren und die Szenen-Zweige (`if k == ...`) für das neue Skript anpassen. Bausteine wiederverwenden (Uhr, Kiste, Sofa, Wecker, Tür, Blitz aus der Hand, Liegestütze, Gehen, Rennen, Knien, Aufstehen, Arme hoch).
 5. `python3 film.py timing.json sheet raster.jpg` → 18 Standbilder prüfen (nichts abgeschnitten, Figur steht auf dem Boden, Untertitel lesbar), dann `python3 film.py timing.json video stumm.mp4`.
-6. `python3 ton_lang.py stimme.mp3 timing.json VCUT ton.wav` (Ton-Ereignisse an die Szenen-Keys anpassen), dann `ffmpeg -i stumm.mp4 -i ton.wav -c:v libx264 -crf 21 -c:a aac -b:a 192k -shortest -movflags +faststart videos/LitWithin_NN_Thema.mp4`.
+6. `python3 tools/litwithin/ton_real.py stimme.mp3 timing.json VCUT ton.wav [stimmung]` (Extra-Effekte per "sfx" in timing.json), dann `ffmpeg -i stumm.mp4 -i ton.wav -c:v libx264 -crf 21 -c:a aac -b:a 192k -shortest -movflags +faststart videos/LitWithin_NN_Thema.mp4`.
 7. Eintrag in `channels/litwithin_queue.md` mit Status „bereit“, Titel, Beschreibung und Hashtags.
 Benötigt: `pip install opencv-python-headless`.
 

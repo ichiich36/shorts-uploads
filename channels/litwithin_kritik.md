@@ -11,3 +11,6 @@ Vor jedem Video lesen. Neue Kritik mit Datum ergänzen.
 - **Die Fenster-Szene wurde zu oft benutzt.** Eine Szene darf nur dann mehrmals vorkommen, wenn die Geschichte es braucht
   (z. B. Anfang und Ende als Klammer). Sonst jede Szene neu.
 - Vor dem Rendern im Raster prüfen: Ist jede Szene ein anderes Bild? Trägt jede Szene eine Metapher?
+
+## 08.12.2026 abends (gilt für alle Kanäle)
+- **Echte Soundeffekte und echte Musik statt Synth-Sounds** (Sinus/Rauschen klingt künstlich). Ab Video 04 immer `tools/audio` (sfxlib) nutzen, Vorlage `tools/litwithin/ton_real.py`. 02 und 03 bleiben wie sie sind.
