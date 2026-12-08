@@ -27,9 +27,10 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
    - **YouTube techtbe24:** Make `scenarios_run` 8829688, responsive true, data {channel "tech", video_url, title (englisch,
      Neugier + Emoji + #shorts, ≤ 60 Zeichen, ohne < >), description (Frage, Hashtags, ohne < >), privacy "public"}.
    - **TikTok tech.nik4:** Buffer `create_post`, channelId 6b080aac8541f09ecbadb10f, schedulingType automatic, mode shareNow,
-     englische Caption: Hook · Mitmach-Frage · 5 Hashtags inkl. #fyp.
+     englische Caption: Hook · Mitmach-Frage · 5 Hashtags inkl. #fyp. Video direkt per URL: assets [{video: {url, metadata:
+     {thumbnailOffset ms}}}] (`upload_asset` scheitert mit Berechtigungsfehler, nicht benutzen).
    - **Instagram technik96:** Windsor `execute_action`, connector instagram, account 17841466978824968, action create_video_post,
-     share_to_feed true, Caption mit Frage + Hashtags inkl. #reels.
+     params {video_url, caption (Frage + Hashtags inkl. #reels), share_to_feed true, thumb_offset ms = Cover}.
 5. Hier 1 Eintrag unter „Log“ (max. 2 Zeilen, Typ What if/Simulation angeben), nur die letzten 4 behalten. Committen, pushen.
 6. Meldung an den Nutzer (Deutsch, kurz): welches Video, Status pro Kanal.
 
@@ -46,7 +47,7 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
 - Mindest-Abprallwinkel 25° verhindert „Wand-Reiten“. Regel in den ersten 2 s mit Popups erklären („+2“, „−1“).
 - Stimme nur als kurzes Wort-Meme (z. B. „Egg.“ 1× generieren, Rest lokal pitchen) – nur auf Wunsch des Nutzers.
 - **Ab 07.12. (Geld-Check):** viele Aufrufe, kaum Follower (0,04 %; Autos-Serie 0,63 %) → Folgen-Format: „What if #N“ bzw.
-  „Simulation #N“ in Titel + Bild 0 (nächste: What if #6 = Gold-Würfel, Simulation #11), Ende mit Teaser + „Follow for #N+1“. Das
+  „Simulation #N“ in Titel + Bild 0 (nächste: What if #6 = Gold-Würfel, Simulation #12), Ende mit Teaser + „Follow for #N+1“. Das
   angekündigte Thema im Log als „Nächstes: …“ notieren und im nächsten Lauf so umsetzen. Zweiter Hit: What if Erdloch (3.770).
 
 ## Log (neueste unten, max. 4)
@@ -55,5 +56,5 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
   Instagram Reel 17982742007979376. Nächstes neues Video: **What if**.
 - 2026-12-07 Short_18 Jump on Other Worlds (What if #5, jump.py, 32 s): YouTube Make success, TikTok Buffer sending,
   Instagram Reel 18357177676284942. Nächstes neues Video: **Simulation #11**; nächstes What if: **#6 alles Gold als Würfel** (im Video angekündigt).
-- 2026-12-08 Short_19 Hot Potato (Simulation #11, hotpotato.py, SEED=35, 27 s): nur vorproduziert, in tech_queue.txt, NICHT gepostet.
-  Nächstes neues Video: **What if #6 alles Gold als Würfel** (im Video angekündigt, „Follow for What if #6“).
+- 2026-12-08 Short_19 Hot Potato (Simulation #11, hotpotato.py, 27 s) gepostet: YouTube MxG4ULUx2gM (Make success), TikTok Buffer
+  sending, Instagram Reel 18086781068397473. Nächstes neues Video: **What if #6 alles Gold als Würfel** (im Video angekündigt).
