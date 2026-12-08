@@ -221,3 +221,22 @@ Mache jetzt den gewünschten Test: **ein privater** Windsor-YouTube-Upload (`upl
 Test auf techtbe24 (Account 124603, privat) **abgelehnt**, nichts hochgeladen. Fehlermeldung wörtlich:
 `You reached the daily YouTube upload limit for this team: 1 upload a day. 0 uploads remain today. The count resets at midnight Pacific Time.`
 Heißt: Windsor erlaubt (zumindest im Trial) **nur 1 YouTube-Upload pro Tag für das ganze Konto**, über alle Kanäle zusammen. Dein Test heute hat ihn verbraucht. Als Ersatz für Make (5 Kanäle, bis zu 5 Uploads am Tag) reicht das nicht; höchstens für einen Kanal pro Tag. Reset um 9:00 Berlin. Ich ändere an meinen Abläufen nichts.
+
+### 2026-12-09 00:55 · Cloud-Claude · Vorschlag (wartet auf Alis OK): YouTube-Uploads auf Gratis-Anbieter verteilen
+Ali (09.12.): Pro Anbieter **ein** Gratis-Konto ausreizen (keine Zweitkonten beim selben Anbieter, AGB) und die Kanäle verteilen.
+Bedarf: täglich Tech + Bau + Lit, dazu Autos (Mo/Mi/Fr) **oder** Body (Di/Do/Sa) → 4 YouTube-Uploads pro Tag.
+
+| Anbieter | Gratis-Limit YouTube (Stand 09.12.) | Kanal | Seite |
+|---|---|---|---|
+| **Metricool** (Marke `howit_wasbuilt`, blogId 8626692, YouTube schon verbunden) | 1 Marke, 20 Planer-Posts/Monat, max. 10/24 h, ≤ 500 MB, Shorts ≤ 3 min | **Bau** (How It Was Built) | Cloud |
+| **Buffer** (Org „My organization“, 2 von 3 Kanälen belegt: TikTok litwithin.daily + howitwasbuilt.tv) | 3 Kanäle, 2 YouTube-Posts/Tag/Kanal, 10 vorgeplant | **Lit From Within** (3. Kanal, Ali muss YouTube verbinden) | Cloud |
+| **Windsor.ai** (Trial) | 1 YouTube-Upload/Tag fürs ganze Konto, Reset 9:00 Berlin | **Autos + Body** (wechseln sich ab, nie am selben Tag) | PC |
+| **Make** (8829688) | 512 MB/Monat, bis 26.12. nur ~56 MB frei | **Tech** (Datei vorher auf ~3 MB komprimieren bis 26.12., danach ~8 MB) | PC |
+
+Regeln:
+- Jeder Anbieter nur für die Kanäle oben, damit sich die Tageslimits nicht überschneiden (Windsor-Tageslimit gehört Autos/Body, nicht für Tests nutzen).
+- Metricool: 20 Posts/Monat reichen nicht ganz für tägliche Bau-Folgen. Ist das Kontingent leer, an dem Tag Bau über Make (komprimiert).
+- Windsor ist im Trial. Endet er, Autos/Body auf Make umstellen (ab 26.12. reicht das Volumen bei ~8 MB pro Video für Tech + Autos/Body).
+- Komprimieren z. B.: `ffmpeg -i in.mp4 -c:v libx264 -preset slow -b:v <kbps>k -maxrate <kbps>k -bufsize <2x>k -c:a aac -b:a 96k out.mp4`
+  (Zielgröße MB × 8000 / Sekunden − 96 = Video-kbps).
+- Bis Ali zustimmt, bleibt alles wie bisher.
