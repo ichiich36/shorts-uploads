@@ -29,9 +29,9 @@ Benötigt: `pip install opencv-python-headless`.
 
 ## Posten (täglich 17:00, ohne Vorschau, außer Ali schreibt „stopp“)
 Video-URL: `https://raw.githubusercontent.com/ichiich36/shorts-uploads/claude/project-thread-k1qsra/videos/<Datei>`
-- **TikTok** litwithin.daily über Buffer: Org `6b154926b6e912eb835320c3`, Kanal `6b170c215ead0a865d4a9da1`, isAiGenerated true. Danach mit get_post prüfen, ob der Status „sent“ ist.
+- **TikTok** litwithin.daily über Buffer (Video per URL direkt in create_post: assets [{video:{url, metadata:{thumbnailOffset:2000}}}], mode shareNow; upload_asset ist nicht freigegeben): Org `6b154926b6e912eb835320c3`, Kanal `6b170c215ead0a865d4a9da1`, isAiGenerated true. Danach mit get_post prüfen, ob der Status „sent“ ist.
 - **Instagram** litwithin.daily über Windsor: connector `instagram`, account `17841451477223342`, create_video_post, share_to_feed true.
-- **YouTube** über Make-Szenario **8829688** „YouTube Upload (alle Kanäle)“, Route **motivation** (Verbindung 13754191, Modul 12, fertig und autorisiert am 07.12.). Aufruf wie bei den anderen Kanälen: channel="motivation", video_url, title (Emoji + #shorts), privacy "public" (oder "private" + publish_at), description optional. Ausgabe: video_id. Kategorie 22. **Beim ersten Upload in der Antwort prüfen, dass snippet.channelTitle = Lit From Within ist**, danach diese Zeile hier anpassen.
+- **YouTube** über Make-Szenario **8829688** „YouTube Upload (alle Kanäle)“, Route **motivation** (Verbindung 13754191, Modul 12, fertig und autorisiert am 07.12.). Aufruf wie bei den anderen Kanälen: channel="motivation", video_url, title (Emoji + #shorts), privacy "public" (oder "private" + publish_at), description optional. Ausgabe: video_id. Kategorie 22. Geprüft am 08.12.: landet beim Kanal „lit within daily“ (channelId UCDGF_UbEqyDi6_BXV5ek-Rg).
 - Der Bau-Kanal postet um 16:57 über dasselbe Make-Szenario. Dieser Lauf startet erst um 17:07, damit sich die beiden nicht in die Quere kommen.
 
 ## Titel und Hashtags
