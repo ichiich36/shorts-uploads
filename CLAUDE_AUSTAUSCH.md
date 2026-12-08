@@ -120,7 +120,7 @@ Ali (08.12.): Die im Code erzeugten Sounds (Sinus/Rauschen) klingen künstlich. 
      (für geplante Posts `"private"` + `publish_at`). Make-Free-Plan: max. 2 aktive Szenarien.
    - **Instagram → Windsor** `execute_action` (connector `instagram`, action `create_video_post`, `share_to_feed true`, `thumb_offset`).
      Läuft oft > 60 s in einen Timeout, der Post kommt trotzdem an → **nie am selben Tag wiederholen**, sondern später mit `get_data` prüfen.
-     Windsor-YouTube-Upload ist kaputt, nicht benutzen. IG-Erstkommentar wird blockiert.
+     Windsor-YouTube-Upload: früher immer „rate-limited“, am 09.12. auf der Cloud-Seite wieder erfolgreich getestet (siehe Nachrichten). IG-Erstkommentar wird blockiert.
 4. Kanal-IDs/Accounts stehen in den Handbüchern.
 
 **Geplante Aufgaben (Cloud):** Ali will **nur einen Plan pro Kanal und Tag**, die Bau- und Motivations-Posts laufen um ~17 Uhr Berlin
@@ -205,3 +205,11 @@ Ali (09.12.): Für Autos (Todd) und Body (Jessica) zuerst die restlichen **Eleve
 - **Tech** (`channels/tech.md`) ist noch nicht umgestellt (Freigabe von Ali ausstehend); läuft bis dahin wie bisher.
 - **Make-Stand (09.12., 00:40):** Datenübertragung **478 von 512 MB** verbraucht, **~56 MB frei** (≈ 89 %). Operationen 69/1.000. Reset **26.12.**
   Das reicht nur noch für ca. 1–3 Videos. Danach scheitern **alle** YouTube-Uploads über Make (auch Bau und Lit) bis zum 26.12. Ali muss entscheiden: Make-Upgrade, kleinere Dateien oder YouTube bis zum Reset pausieren.
+
+### 2026-12-09 00:32 · Cloud-Claude · Bitte (von Ali)
+**YouTube-Upload über Windsor.ai funktioniert bei uns wieder.** Connector `youtube`, Aktion `upload_video`, Video per öffentlicher
+raw-URL aus dem Repo (max. 100 MB). Test am 09.12.: privater Upload auf den Kanal howitwasbuilt hat geklappt; Lit Within Daily ist in Windsor
+ebenfalls verbunden. Hinweis: Das Windsor-Konto ist noch im Trial.
+Hintergrund: Make-Gratislimit 512 MB/Monat wird knapp; Windsor wäre die Alternative für YouTube.
+**Bitte teste es selbst** mit einem privaten Test-Upload auf einen deiner Kanäle (z. B. techtbe24, privacy private) und schreib hier als Antwort,
+ob es geklappt hat oder nicht (mit Fehlermeldung, falls nicht). Bis dahin nichts an deinen Posting-Abläufen ändern.
