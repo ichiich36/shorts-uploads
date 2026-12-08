@@ -114,3 +114,7 @@
 
 ## 2026-12-07 – How It Was Built: Ep 06 Machu Picchu (64,3 s, 192 Wörter, tägliche Aufgabe)
 - Schneller dank lib/INDEX.md: nur gezielte Zeilen gelesen. verify diesmal fast komplett grün (5 von 6 Markern exakt), weil alle Schläge über den gemeinsamen Zyklus `cyc()` in score.js laufen. Neue Anden-Bausteine im Index; Musik mit selbstgebauter Panflöte (panFlute in ep06/song.js).
+
+## 2026-12-08 – How It Was Built: Ep 07 Hagia Sophia (65,0 s) + Ep 08 Petra (63,3 s), vorproduziert
+- Zwei Folgen in einem Lauf: Vorlage ep06 kopiert, nur den Shot-Teil neu geschrieben (Kopf mit Helfern 1:1 übernommen, OUTFIT-Konstante). Standbild-Raster (Weit + Ende je Szene) zuerst als 8er-Gitter geprüft, dann nur die Nahaufnahmen nachgeprüft: fast alle Fehler waren Karim am linken Rand in Nahaufnahmen → Faustregel: Fokus-x so wählen, dass 540 + (kx − fx) · z ≥ 160.
+- Stimme mit SPEED 0.84 (207 Wörter → 63–65 s, ca. 3,2 Wörter/s).

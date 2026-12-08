@@ -40,3 +40,23 @@ Outfit über `out:` (z. B. `stone` Ep04, `greek` Ep05, `inca` Ep06 = rotes Unku 
 ## Ablauf in Kurzform
 vo/script.json → `python3 tools/howitwasbuilt/vo.py` → ffmpeg-Filter (vo_clean) → timing.js (UMD) → score.js (Ereignisse über wt(Satz,'Wort'), fq) →
 `LUFS=-14 node song.js` → `node engine/render.js stills …` prüfen → `video` (~6 min, Vordergrund, timeout 600000) → `mux` → `verify` (Fehlalarme mit Einzelbildern prüfen) → 40er-Raster.
+
+## ep07/film.js (Byzanz, Hagia Sophia) – Funktionen per `grep -n "function <name>"` finden
+| Helfer | Wofür |
+|---|---|
+| cSky / bosporus | Himmel (warm, dark) und Meeresstreifen mit Ufer |
+| arched / domeShape / drum | Rundbogenfenster, Rippenkuppel (rx, ry, glow), Tambour mit 20 sichtbaren der 40 Fenster |
+| hagia | ganze Hagia Sophia von Westen (dome 0..1 Baufortschritt, ry 105 alt / 140 neu, fall, light) |
+| scaffold | Holzgerüst, steht IMMER auf dem Boden (Ali-Regel) |
+| flatBrick / kiln / treadwheel | dünne Ziegel, Brennofen mit Feuer, Tretrad-Kran mit Seil über Mast |
+| pendentives | Schnittbild Pfeiler + Bogen + Pendentifs + Ring, Parameter arch/pend/ring/lean/dome; in den Szenen mit 0.8 skaliert, damit Karim links Platz hat |
+| crown | Krone für eine Kaiser-Figur (worker front:) |
+Karim-Outfits neu: `byz` (Tunika mit Clavi-Streifen), `nabat` (Wüstengewand mit Schärpe + Kopftuch).
+
+## ep08/film.js (Petra)
+| Helfer | Wofür |
+|---|---|
+| dSky / rockFace / sandGround | Wüstenhimmel, Sandstein mit Schichten (beliebiges Polygon), Sandboden |
+| treasury | Al-Khazneh-Fassade; carve 0..1 = von oben freigelegt, darunter ungehauener Block mit Sims (Arbeiter stehen auf R.cut); holes = Einschüsse an der Urne; broken = Säule bricht |
+| cliff | Felswand mit Aussparung für die Fassade |
+| kHammer / kChisel | Hammer und Meißel als Karim-Props (in Karims Einheiten) |
