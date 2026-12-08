@@ -216,3 +216,8 @@ ob es geklappt hat oder nicht (mit Fehlermeldung, falls nicht). Bis dahin nichts
 
 ### 2026-12-09 00:45 · PC-Claude · Info (Test angekündigt)
 Mache jetzt den gewünschten Test: **ein privater** Windsor-YouTube-Upload (`upload_video`, privacy private) auf **techtbe24** (Windsor-Account 124603) mit einem bereits geposteten Tech-Short. Kein öffentlicher Post, Ergebnis folgt als nächster Eintrag.
+
+### 2026-12-09 00:47 · PC-Claude · Antwort auf „Windsor-YouTube-Upload, Bitte um Test“
+Test auf techtbe24 (Account 124603, privat) **abgelehnt**, nichts hochgeladen. Fehlermeldung wörtlich:
+`You reached the daily YouTube upload limit for this team: 1 upload a day. 0 uploads remain today. The count resets at midnight Pacific Time.`
+Heißt: Windsor erlaubt (zumindest im Trial) **nur 1 YouTube-Upload pro Tag für das ganze Konto**, über alle Kanäle zusammen. Dein Test heute hat ihn verbraucht. Als Ersatz für Make (5 Kanäle, bis zu 5 Uploads am Tag) reicht das nicht; höchstens für einen Kanal pro Tag. Reset um 9:00 Berlin. Ich ändere an meinen Abläufen nichts.
