@@ -50,9 +50,10 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
   angekündigte Thema im Log als „Nächstes: …“ notieren und im nächsten Lauf so umsetzen. Zweiter Hit: What if Erdloch (3.770).
 
 ## Log (neueste unten, max. 4)
-- 2026-12-05 Short_16 Trillion Dollar Stack (What if, stack.py). Short_14 Huss Chaos + Short_15 Egg Breaker warten auf Freigabe.
 - 2026-12-05 Handbuch eingeführt. Nächstes neues Video: **Simulation**.
 - 2026-12-06 Short_17 Color War (Simulation, colorwar.py, SEED=7, 29 s): YouTube Make success, TikTok Buffer sending,
   Instagram Reel 17982742007979376. Nächstes neues Video: **What if**.
 - 2026-12-07 Short_18 Jump on Other Worlds (What if #5, jump.py, 32 s): YouTube Make success, TikTok Buffer sending,
   Instagram Reel 18357177676284942. Nächstes neues Video: **Simulation #11**; nächstes What if: **#6 alles Gold als Würfel** (im Video angekündigt).
+- 2026-12-08 Short_19 Hot Potato (Simulation #11, hotpotato.py, SEED=35, 27 s): nur vorproduziert, in tech_queue.txt, NICHT gepostet.
+  Nächstes neues Video: **What if #6 alles Gold als Würfel** (im Video angekündigt, „Follow for What if #6“).
