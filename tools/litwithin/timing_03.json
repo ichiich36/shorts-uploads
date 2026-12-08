@@ -1,0 +1,144 @@
+{
+ "offset": 0.2,
+ "segments": [
+  {
+   "key": "liar",
+   "text": "MOTIVATION IS A LIAR.",
+   "v0": 0.0,
+   "v1": 1.74,
+   "red": [
+    "LIAR."
+   ]
+  },
+  {
+   "key": "shows",
+   "text": "IT SHOWS UP WHEN IT WANTS,",
+   "v0": 2.18,
+   "v1": 3.52,
+   "red": [
+    "WANTS,"
+   ]
+  },
+  {
+   "key": "leaves",
+   "text": "AND LEAVES WHEN YOU NEED IT MOST.",
+   "v0": 3.58,
+   "v1": 5.05,
+   "red": [
+    "LEAVES"
+   ],
+   "style": "soft"
+  },
+  {
+   "key": "care",
+   "text": "DISCIPLINE DOESN'T CARE HOW YOU FEEL.",
+   "v0": 5.67,
+   "v1": 7.43,
+   "red": [
+    "DISCIPLINE"
+   ]
+  },
+  {
+   "key": "wakes",
+   "text": "IT WAKES YOU UP ANYWAY.",
+   "v0": 7.93,
+   "v1": 9.17,
+   "red": [
+    "ANYWAY."
+   ]
+  },
+  {
+   "key": "shoes",
+   "text": "IT LACES YOUR SHOES ANYWAY.",
+   "v0": 9.48,
+   "v1": 10.99,
+   "red": [
+    "ANYWAY."
+   ]
+  },
+  {
+   "key": "cold",
+   "text": "ON THE COLD MORNINGS.",
+   "v0": 11.46,
+   "v1": 12.57,
+   "red": [
+    "COLD"
+   ]
+  },
+  {
+   "key": "tired",
+   "text": "ON THE TIRED NIGHTS.",
+   "v0": 12.94,
+   "v1": 14.19,
+   "red": [
+    "TIRED"
+   ]
+  },
+  {
+   "key": "watching",
+   "text": "WHEN NOBODY IS WATCHING...",
+   "v0": 14.59,
+   "v1": 16.04,
+   "red": [
+    "NOBODY"
+   ],
+   "style": "soft"
+  },
+  {
+   "key": "still",
+   "text": "DISCIPLINE IS STILL THERE.",
+   "v0": 16.56,
+   "v1": 18.24,
+   "red": [
+    "STILL"
+   ]
+  },
+  {
+   "key": "started",
+   "text": "MOTIVATION GETS YOU STARTED.",
+   "v0": 18.95,
+   "v1": 20.3,
+   "red": [
+    "STARTED."
+   ]
+  },
+  {
+   "key": "going",
+   "text": "DISCIPLINE KEEPS YOU GOING.",
+   "v0": 20.79,
+   "v1": 22.36,
+   "red": [
+    "GOING."
+   ]
+  },
+  {
+   "key": "ready",
+   "text": "SO STOP WAITING TO FEEL READY.",
+   "v0": 22.82,
+   "v1": 24.29,
+   "red": [
+    "READY."
+   ]
+  },
+  {
+   "key": "anyway",
+   "text": "DO IT ANYWAY.",
+   "v0": 24.72,
+   "v1": 25.4,
+   "red": [
+    "ANYWAY."
+   ]
+  },
+  {
+   "key": "go",
+   "text": "GO!",
+   "v0": 25.84,
+   "v1": 26.22,
+   "red": [
+    "GO!"
+   ],
+   "style": "slam",
+   "size": 170
+  }
+ ]
+}
