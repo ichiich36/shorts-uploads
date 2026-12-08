@@ -1,4 +1,4 @@
-"""How Your Body Works - Part 3: The Brain.  python3 render.py stills t... | range a b out.mp4"""
+"""How Your Body Works - Part 4: The Muscles.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -14,7 +14,7 @@ from organs import *
 
 _tl = S.load_timeline('timeline.json')
 TL = S.Timeline(_tl['words'], _tl['duration'])
-OUTRO = 1.4                                   # comment cards stay a moment after the last word
+OUTRO = 0.9                                   # comment cards stay a moment after the last word
 DUR = TL.duration + OUTRO
 N_FRAMES = int(math.ceil(DUR * FPS))
 LOOP = 0.6                                    # last 0.6 s blend into frame 0 -> seamless loop
@@ -38,27 +38,37 @@ MYEL = (236, 232, 248)
 MYEL_D = (150, 140, 186)
 PIE_BG = (36, 48, 74)
 
+ACTIN = (252, 200, 140)
+MYO = (196, 84, 120)
+MYO_HI = (247, 166, 178)
+TENDON = (236, 232, 248)
+WOOD = (176, 116, 74)
+WOOD_D = (112, 70, 42)
+BRASS = (234, 190, 92)
+FOOD = (198, 142, 80)
+
 # --- word times (every visual event is keyed to the spoken word)
-BRAIN_A, P2_A, WEIGHT_A, BURNS_A, P20_A = ws('A', 'brain'), ws('A', '2'), ws('A', 'weight'), ws('A', 'burns'), ws('A', '20')
-ENERGY_A, WHAT_A, POWER_A, PART_S = ws('A', 'energy'), ws('A', 'what'), ws('A', 'power'), ws('A', 'part')
-N86_B, BILLION_B, NERVE_B, NEURONS_B, NEVER_B, TALK_B = (ws('B', '86'), ws('B', 'billion'), ws('B', 'nerve'), ws('B', 'neurons'),
-                                                          ws('B', 'never'), ws('B', 'talking'))
-BRANCH_C, PICK_C, SIGNALS_C, ONE_C, WIRE_C, AXON_C, SENDS_C = (ws('C', 'branches'), ws('C', 'pick'), ws('C', 'signals'), ws('C', 'one'),
-                                                               ws('C', 'wire'), ws('C', 'axon'), ws('C', 'sends'))
-ELEC_D, PULSE_D, RACING_D, AXON_D, N270_D, HOUR_D = (ws('D', 'electrical'), ws('D', 'pulse'), ws('D', 'racing'), ws('D', 'axon'),
-                                                     ws('D', '270'), ws('D', 'hour'))
-END_E, GAP_E, SYN_E, PULSE_E, CANT_E, JUMP_E = ws('E', 'end'), ws('E', 'gap'), ws('E', 'synapse'), ws('E', 'pulse'), ws('E', "can't"), ws('E', 'jump')
-CHEM_E, MESS_E, CARRY_E, ACROSS_E = ws('E', 'chemical'), ws('E', 'messengers'), ws('E', 'carry'), ws('E', 'across')
-LINKS_F, THOUS_F, OTHERS_F, OVER_F, N100_F, CONN_F = (ws('F', 'links'), ws('F', 'thousands'), ws('F', 'others'), ws('F', 'over'),
-                                                      ws('F', '100'), ws('F', 'connections'))
-ALL_F, SIGNALING_F, MOST_F, ENERGY_F = ws('F', 'all'), ws('F', 'signaling'), ws('F', 'most'), ws('F', 'energy')
-AREAS_G, JOBS_G, FRONT_G, PLANS_G, DECIDES_G = ws('G', 'areas'), ws('G', 'jobs'), ws('G', 'front'), ws('G', 'plans'), ws('G', 'decides')
-BACK_G, SEE_G, CEREB_G, BAL_G = ws('G', 'back'), ws('G', 'see'), ws('G', 'cerebellum'), ws('G', 'balance')
-STEM_G, BREATH_G, HEART_G = ws('G', 'brainstem'), ws('G', 'breathing'), ws('G', 'heart')
-WIRING_H, CROSS_H, LEFT_H, BRAIN_H, MOVES_H, RIGHT_H, BODY_H = (ws('H', 'wiring'), ws('H', 'crosses'), ws('H', 'left'), ws('H', 'brain'),
-                                                               ws('H', 'moves'), ws('H', 'right'), ws('H', 'body'))
-NEXT_K, MUSCLES_K, THOUGHT_K, MOVE_K, FOLLOW_S = ws('K', 'next'), ws('K', 'muscles'), ws('K', 'thought'), ws('K', 'move'), ws('K', 'follow')
-SYN_S = END_E + 0.25                          # switch: neuron -> synapse close-up
+N600_A, MUSCLES_A, NOT_A, PUSH_A = ws('A', '600'), ws('A', 'muscles'), ws('A', 'not'), ws('A', 'push')
+THEY_A, PULL_A, SO_A, PUSH2_A = ws('A', 'they'), ws('A', 'pull'), ws('A', 'so'), ws('A', 'push', 2)
+DOOR_A, OPEN_A, PART_S = ws('A', 'door'), ws('A', 'open'), ws('A', 'part')
+MUSCLE_B, BUNDLE_B, LONG_B, FIBERS_B, INSIDE_B = ws('B', 'muscle'), ws('B', 'bundle'), ws('B', 'long'), ws('B', 'fibers'), ws('B', 'inside')
+TINY_B, THREADS_B, LIE_B, SIDE_B, SIDE2_B = ws('B', 'tiny'), ws('B', 'threads'), ws('B', 'lie'), ws('B', 'side'), ws('B', 'side', 2)
+BRAIN_C, SIGNAL_C, NERVE_C, THICK_C, GRAB_C, THIN_C = (ws('C', 'brain'), ws('C', 'signal'), ws('C', 'nerve'), ws('C', 'thick'),
+                                                       ws('C', 'grab'), ws('C', 'thin'))
+PULL_C, AGAIN_C, AGAIN2_C, TEAM_C, ROPE_C = ws('C', 'pull'), ws('C', 'again'), ws('C', 'again', 2), ws('C', 'team'), ws('C', 'rope')
+FIBER_D, SHORTER_D, PULLS_D, BONE_W = ws('D', 'fiber'), ws('D', 'shorter'), ws('D', 'pulls'), ws('D', 'bone')
+PAIRS_E, BICEPS_E, PULLS_E, BEND_E, ELBOW_E = ws('E', 'pairs'), ws('E', 'biceps'), ws('E', 'pulls'), ws('E', 'bend'), ws('E', 'elbow')
+STRAIGHT_E, TRICEPS_E, PULLS2_E, WAY_E = ws('E', 'straighten'), ws('E', 'triceps'), ws('E', 'pulls', 2), ws('E', 'way')
+PUSH_F, PULL_F, OTHER_F, JOINT_F = ws('F', 'push'), ws('F', 'pull'), ws('F', 'other'), ws('F', 'joint')
+STRENGTH_G, TEAMWORK_G, LIFT_G, PENCIL_G, FEW_G, FIRE_G = (ws('G', 'strength'), ws('G', 'teamwork'), ws('G', 'lift'), ws('G', 'pencil'),
+                                                          ws('G', 'few'), ws('G', 'fire'))
+HEAVY_G, BAG_G, THOUS_G, JOIN_G = ws('G', 'heavy'), ws('G', 'bag'), ws('G', 'thousands'), ws('G', 'join')
+PULL_H, HEAT_H, COLD_H, SHIVER_H, WARM_H = ws('H', 'pull'), ws('H', 'heat'), ws('H', 'cold'), ws('H', 'shiver'), ws('H', 'warm')
+NEVER_I, WAIT_I, ORDERS_I, HEART_I, BEATS_I = ws('I', 'never'), ws('I', 'wait'), ws('I', 'orders'), ws('I', 'heart'), ws('I', 'beats')
+GUT_I, FOOD_I, MOVING_I = ws('I', 'gut'), ws('I', 'food'), ws('I', 'moving')
+NEXT_K, BONES_K, SKEL_K, ALIVE_K, FOLLOW_S = ws('K', 'next'), ws('K', 'bones'), ws('K', 'skeleton'), ws('K', 'alive'), ws('K', 'follow')
+STROKES = [PULL_C, AGAIN_C, AGAIN2_C, AGAIN2_C + 0.6, TEAM_C + 0.2, ROPE_C]   # "pull, again and again" (power strokes)
+TXT_Y = 545
 
 
 def ramp(t, t0, d=0.3):
@@ -95,23 +105,56 @@ def win(t, t0, t1, d=0.25):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW YOUR BODY WORKS', ROSE)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 3: ', WHITE), ('THE BRAIN', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 4: ', WHITE), ('THE MUSCLES', YEL)], font(F_BLACK, 76)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('SMALL ORGAN · HUGE POWER', YEL)),
-          (PART_S, T['B'], badge('THE BOSS OF YOUR BODY')),
-          (T['B'], T['C'], badge('86 BILLION NEURONS', ROSE)),
-          (T['C'], T['D'], badge('INSIDE ONE NEURON', VIOLET)),
-          (T['D'], T['E'], badge('THE SIGNAL: AN ELECTRICAL PULSE', YEL)),
-          (T['E'], T['F'], badge('THE SYNAPSE: A TINY GAP', GREEN)),
-          (T['F'], T['G'], badge('A HUGE NETWORK', YEL)),
-          (T['G'], T['H'], badge('DIFFERENT AREAS, DIFFERENT JOBS', ROSE)),
-          (T['H'], T['K'], badge('THE WIRING CROSSES OVER', O2C)),
-          (T['K'], 1e9, badge('NEXT: YOUR MUSCLES', ROSE))]
+BADGES = [(0.0, PART_S, badge('THEY PULL · THEY NEVER PUSH', YEL)),
+          (PART_S, T['B'], badge('THE MOTORS OF YOUR BODY')),
+          (T['B'], T['C'], badge('INSIDE A MUSCLE', ROSE)),
+          (T['C'], T['D'], badge('THREADS THAT GRAB AND PULL', YEL)),
+          (T['D'], T['E'], badge('SHORTER FIBER, MOVING BONE', GREEN)),
+          (T['E'], T['F'], badge('MUSCLES WORK IN PAIRS', ROSE)),
+          (T['F'], T['G'], badge('THE PUSH, SOLVED', YEL)),
+          (T['G'], T['H'], badge('STRENGTH = TEAMWORK', GREEN)),
+          (T['H'], T['I'], badge('MUSCLES MAKE HEAT', ORANGE)),
+          (T['I'], T['K'], badge('MUSCLES ON AUTOPILOT', O2C)),
+          (T['K'], 1e9, badge('NEXT: YOUR BONES', ROSE))]
+_tx2 = {}
+
+
+def tx2(parts, size=52):
+    key = (tuple(parts), size)
+    if key not in _tx2:
+        _tx2[key] = fit(text_sprite(list(parts), font(F_BLACK, size), shadow=0.6), 990)
+    return _tx2[key]
+
+
+SPR_HEAD1 = fit(text_sprite([('THE', WHITE)], font(F_BLACK, 110), shadow=0.8))
+SPR_HEAD2 = fit(text_sprite([('MUSCLES', YEL)], font(F_BLACK, 150), shadow=0.8))
+SPR_PART5 = fit(text_sprite([('PART 5: ', WHITE), ('THE BONES', YEL)], font(F_BLACK, 74)))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 5', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
+SPR_QM = text_sprite([('?', WHITE)], font(F_BLACK, 84), stroke=5, shadow=0.6)
+BIG_HOW = fit(text_sprite([('HOW DO YOU PUSH?', YEL)], font(F_BLACK, 104), stroke=6, shadow=0.8), 990)
+TX_NOPUSH = fit(text_sprite([('NOT ONE CAN ', WHITE), ('PUSH', RED)], font(F_BLACK, 70), stroke=5, shadow=0.7), 990)
+TX_PULL = fit(text_sprite([('THEY ONLY ', WHITE), ('PULL', GREEN)], font(F_BLACK, 70), stroke=5, shadow=0.7), 990)
+TX_C = [tx2((('BRAIN → NERVE → ', WHITE), ('MUSCLE', ROSE))), tx2((('THICK THREADS ', WHITE), ('GRAB', YEL), (' THIN ONES', WHITE))),
+        tx2((('PULL… ', YEL), ('AGAIN… AND AGAIN', WHITE))), tx2((('LIKE A TEAM ', WHITE), ('HAULING A ROPE', YEL)))]
+TX_D = [tx2((('THE FIBER GETS ', WHITE), ('SHORTER', YEL)), 54), tx2((('…AND ', WHITE), ('PULLS ON THE BONE', YEL)), 54)]
+TX_E = [tx2((('MUSCLES WORK IN ', WHITE), ('PAIRS', ROSE)), 56), tx2((('BICEPS', ROSE), (' PULLS → ', WHITE), ('ELBOW BENDS', YEL)), 50),
+        tx2((('TRICEPS', VIOLET), (' PULLS → ', WHITE), ('ARM STRAIGHTENS', YEL)), 50)]
+TX_F = [tx2((("THAT'S YOUR ", WHITE), ('PUSH!', YEL)), 60), tx2((('A ', WHITE), ('PULL', GREEN), (' ON THE OTHER SIDE', WHITE)), 52)]
+TX_G = [tx2((('STRENGTH = ', WHITE), ('TEAMWORK', YEL)), 56), tx2((('PENCIL: ', WHITE), ('A FEW FIBERS', YEL)), 54),
+        tx2((('HEAVY BAG: ', WHITE), ('THOUSANDS', YEL)), 54)]
+TX_H = [tx2((('EVERY PULL MAKES ', WHITE), ('HEAT', ORANGE)), 54), tx2((('COLD? ', BLUE_T), ('YOUR MUSCLES SHIVER', WHITE)), 52),
+        tx2((('SHIVERING ', WHITE), ('WARMS YOU UP', ORANGE)), 54)]
+TX_I = [tx2((('NO ORDERS ', WHITE), ('NEEDED', YEL)), 56), tx2((('HEART: ', WHITE), ('BEATS ON ITS OWN', ROSE)), 52),
+        tx2((('GUT: ', WHITE), ('KEEPS FOOD MOVING', ORANGE)), 52)]
+TX_K = tx2((('YOUR SKELETON IS ', WHITE), ('ALIVE?!', YEL)), 56)
+
 _tx = {}
 
 
@@ -140,15 +183,6 @@ def num_sprite(v, col, size=110):
     if key not in _num:
         _num[key] = text_sprite([(v if isinstance(v, str) else f'{v:,}', col)], font(F_BLACK, size), stroke=5, shadow=0.7)
     return _num[key]
-
-
-BIG_POWER = fit(text_sprite([('ALL THAT POWER?', YEL)], font(F_BLACK, 104), stroke=6, shadow=0.8), 980)
-SPR_HEAD1 = fit(text_sprite([('THE', WHITE)], font(F_BLACK, 110), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('BRAIN', YEL)], font(F_BLACK, 150), shadow=0.8))
-SPR_PART4 = fit(text_sprite([('PART 4: ', WHITE), ('THE MUSCLES', YEL)], font(F_BLACK, 74)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 4', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
-SPR_QM = text_sprite([('?', WHITE)], font(F_BLACK, 84), stroke=5, shadow=0.6)
-
 
 # ------------------------------------------------------------------ helpers
 def arrow(img, x0, y0, x1, y1, col, th=10, head=26):
@@ -234,49 +268,235 @@ def brain_sparks(img, glow, X, tau, k=1.0):
         circle(img, x, y, 5 * max(0.6, X.s), C3(mixc(BRAIN_D, WHITE, 0.3), k))
 
 
-# ------------------------------------------------------------------ A: intro (brain, 2 % of the weight, 20 % of the energy)
-IB = Xf(540, 815, 0.86)
-PIE_LX, PIE_RX, PIE_Y, PIE_R0 = 290, 790, 1188, 92
-E_PATH = Path(smooth_open([(PIE_RX - 10, PIE_Y - PIE_R0 - 16), (PIE_RX - 30, 1050), (700, 960), (610, 880)], 2))
+def pulse_dot(img, glow, x, y, s, k=1.0, r=17):
+    circle(glow, x / 2, y / 2, r * 1.8 * s, C3(YEL, k), s=1.0)
+    circle(img, x, y, r * s, C3(YEL, k))
+    circle(img, x, y, r * 0.5 * s, C3(WHITE, k))
 
 
-def pie(img, glow, cx, cy, r, frac, col, k=1.0, hl=0.0):
-    circle(img, cx, cy, r + 10, C3(DARK, k))
-    circle(img, cx, cy, r, C3(PIE_BG, k))
-    if frac > 0.001:
-        a0 = -math.pi / 2
-        n = max(3, int(90 * frac) + 3)
-        pts = [(cx, cy)] + [tuple(p) for p in arc(cx, cy, r, a0, a0 + 2 * math.pi * frac, n)]
-        poly(img, pts, C3(col, k))
-    circle(img, cx, cy, r + 10, C3(M_MID, k), th=5)
-    if hl > 0.01:
-        circle(glow, cx / 2, cy / 2, (r + 16) / 2, C3(col, 0.8 * hl * k), th=7, s=1.0)
+# ------------------------------------------------------------------ arm in x-ray side view: bones, biceps (front), triceps (back)
+def arm_geo(S, a1, flex, L1, L2, sc=1.0):
+    r1, r2 = math.radians(a1), math.radians(a1 - flex)
+    u1, u2 = np.array([math.cos(r1), math.sin(r1)]), np.array([math.cos(r2), math.sin(r2)])
+    n1, n2 = np.array([u1[1], -u1[0]]), np.array([u2[1], -u2[0]])     # front side of upper arm / forearm
+    S = np.asarray(S, np.float64)
+    E = S + L1 * u1
+    g = dict(S=S, E=E, H=E + L2 * u2, u1=u1, u2=u2, n1=n1, n2=n2, sc=sc, L1=L1, L2=L2)
+    g['Ob'], g['Ib'] = S + 0.10 * L1 * u1 + 26 * sc * n1, E + 0.17 * L2 * u2 + 10 * sc * n2
+    g['Ot'], g['It'] = S + 0.08 * L1 * u1 - 28 * sc * n1, E - 0.09 * L2 * u2 - 14 * sc * n2
+    return g
 
 
-def scene_intro(img, glow, t):
-    ke = ramp(t, BURNS_A - 0.1, 0.4)
-    tau = t + 1.4 * ramp_int(t, WHAT_A - 0.2, 0.6)
-    gb = 0.35 + 0.35 * pop_k(t, BRAIN_A, 0.7) + 0.35 * ke + 0.3 * ramp(t, WHAT_A - 0.2, 0.4)
-    draw_brain(img, glow, IB, glow_k=min(1.0, gb) * (0.75 + 0.25 * math.sin(t * 6)))
-    brain_sparks(img, glow, IB, tau)
-    if ke > 0.01:                                           # energy flows from the pie into the brain
-        dots_along(img, glow, E_PATH, t - BURNS_A, 300, 9, YEL, ke, r=9)
-    f2 = 0.02 * eramp(t, P2_A - 0.05, 0.35)
-    f20 = 0.20 * eramp(t, P20_A - 0.05, 0.45)
-    pie(img, glow, PIE_LX, PIE_Y, PIE_R0, f2, ROSE, hl=max(pop_k(t, P2_A, 0.8), 0.35 * ramp(t, P2_A, 0.3)))
-    pie(img, glow, PIE_RX, PIE_Y, PIE_R0, f20, YEL, hl=max(pop_k(t, P20_A, 0.8), 0.6 * ke * (0.7 + 0.3 * math.sin(t * 7))))
-    for x, t0, txt, col in ((PIE_LX, P2_A, '2%', WHITE), (PIE_RX, P20_A, '20%', YEL)):
-        if t < t0 - 0.05:
-            blit(img, SPR_QM, x, PIE_Y + 4, scale=1 + 0.06 * math.sin(t * 6 + x))
-        else:
-            blit(img, num_sprite(txt, col, 70), x, PIE_Y + 4, scale=1 + 0.3 * pop_k(t, t0, 0.4))
-    blit(img, sm('BODY WEIGHT', M_HI), PIE_LX, PIE_Y + PIE_R0 + 50)
-    blit(img, sm('ENERGY USE', M_HI), PIE_RX, PIE_Y + PIE_R0 + 50)
-    blit(img, sm('BRAIN', ROSE, 26), PIE_LX + 62, PIE_Y - PIE_R0 - 34, opacity=ramp(t, P2_A, 0.3))
-    blit(img, sm('BRAIN', YEL, 26), PIE_RX + 92, PIE_Y - PIE_R0 - 14, opacity=ramp(t, P20_A, 0.3))
-    if t >= WHAT_A - 0.15:
-        k = ease_out3(ramp(t, WHAT_A - 0.15, 0.3)) * (1 - ramp(t, PART_S - 0.3, 0.25))
-        blit(img, BIG_POWER, 540, 528, opacity=k, scale=1.4 - 0.4 * k + 0.04 * math.sin(t * 9))
+def arm(S, a1, flex, L1, L2, sc=1.0):
+    g, g0 = arm_geo(S, a1, flex, L1, L2, sc), arm_geo(S, a1, 0.0, L1, L2, sc)
+    lb, lt = np.linalg.norm(g['Ib'] - g['Ob']), np.linalg.norm(g['It'] - g['Ot'])
+    rb, rt = np.linalg.norm(g0['Ib'] - g0['Ob']), np.linalg.norm(g0['It'] - g0['Ot'])
+    g['wb'] = 30 * sc * min(1.8, max(0.8, (rb / lb) ** 1.5))          # a shorter muscle gets thicker
+    g['wt'] = 30 * sc * min(1.6, max(0.8, (rt / lt) ** 1.5))
+    return g
+
+
+BIC = (0.05, 0.80, 1)
+TRI = (0.03, 0.86, -1)
+
+
+def belly(O, I, spec, w, n=26):
+    a0, a1_, side = spec
+    d = I - O
+    L = max(np.linalg.norm(d), 1e-6)
+    p = np.array([d[1], -d[0]]) / L * side
+    u = np.linspace(0, 1, n)
+    A, B = O + d * a0, O + d * a1_
+    C = A[None, :] + (B - A)[None, :] * u[:, None]
+    h = w * np.sin(np.pi * u) ** 0.75
+    s = 0.35 * w * np.sin(np.pi * u)
+    out, inn = C + p[None, :] * (s + h)[:, None], C + p[None, :] * (s - h)[:, None]
+    return np.concatenate([out, inn[::-1]]), A, B, p, C, h, s
+
+
+def belly_pt(O, I, spec, w, f=1.35):
+    a0, a1_, side = spec
+    d = I - O
+    p = np.array([d[1], -d[0]]) / max(np.linalg.norm(d), 1e-6) * side
+    return tuple(O + d * (a0 + a1_) / 2 + p * f * w)
+
+
+def bic_top(g):
+    return belly_pt(g['Ob'], g['Ib'], BIC, g['wb'])
+
+
+def tri_bot(g):
+    return belly_pt(g['Ot'], g['It'], TRI, g['wt'])
+
+
+def tendon_pt(g):
+    return tuple(g['Ob'] + (g['Ib'] - g['Ob']) * 0.9)
+
+
+def forearm_pt(g):
+    return tuple(g['E'] + 0.55 * g['L2'] * g['u2'])
+
+
+def draw_muscle(img, glow, O, I, spec, w, act=0.0, k=1.0, gcol=ROSE, sc=1.0, stripes=9):
+    pts, A, B, p, C, h, s = belly(O, I, spec, w)
+    for a, b in ((O, A), (B, I)):
+        line(img, a[0], a[1], b[0], b[1], C3(TENDON, k), max(3, 8 * sc))
+    fpoly(img, pts, C3(mixc(MUSCLE, (255, 236, 240), 0.25 * min(1.0, act)), k))
+    for j in range(stripes):                              # striations crowd together when the muscle shortens
+        i = int(round((j + 0.5) / stripes * (len(C) - 1)))
+        c0, c1 = C[i] + p * (s[i] - 0.78 * h[i]), C[i] + p * (s[i] + 0.78 * h[i])
+        line(img, c0[0], c0[1], c1[0], c1[1], C3(MUSCLE_D, k), max(2, 3 * sc))
+    hi = C + p[None, :] * (s + 0.5 * h)[:, None]
+    fline(img, hi[5:-5], C3(MUSCLE_HI, k), max(3, 6 * sc))
+    fline(img, pts, C3(MUSCLE_D, k), max(2, 4 * sc), closed=True)
+    if act > 0.01:
+        fline(glow, pts / 2, C3(gcol, min(1.0, act) * k), 9, closed=True)
+    return pts
+
+
+def draw_bones(img, glow, g, k=1.0, glow_k=0.0):
+    S, E, u1, u2, n2, sc, L2 = g['S'], g['E'], g['u1'], g['u2'], g['n2'], g['sc'], g['L2']
+    hum = np.array([S + 8 * sc * u1, E - 6 * sc * u1])
+    fline(img, hum, C3(BONE_D, k), 30 * sc)
+    fline(img, hum, C3(BONE, k), 23 * sc)
+    for off in (-8.0, 8.0):
+        fa = np.array([E + 6 * sc * u2 + off * sc * n2, E + 0.86 * L2 * u2 + off * 0.8 * sc * n2])
+        fline(img, fa, C3(BONE_D, k), 16 * sc)
+        fline(img, fa, C3(BONE, k), 10 * sc)
+    ol = E - 0.08 * L2 * u2 - 8 * sc * n2
+    for q, r in ((ol, 13), (E, 19), (S, 23)):
+        circle(img, q[0], q[1], (r + 3) * sc, C3(BONE_D, k))
+        circle(img, q[0], q[1], r * sc, C3(BONE, k))
+    if glow_k > 0.01:
+        fline(glow, np.array([E, E + 0.86 * L2 * u2]) / 2, C3(YEL, glow_k * k), 9)
+
+
+def draw_skin(img, g, k=1.0):
+    sc, S, E, Hd = g['sc'], g['S'], g['E'], g['H']
+    for extra, col in ((10.0, BODY_E), (0.0, BODYC)):
+        fline(img, np.array([S, E]), C3(col, k), (146 + extra) * sc)
+        fline(img, np.array([E, Hd]), C3(col, k), (118 + extra) * sc)
+        for q, r in ((S, 78), (E, 62)):
+            circle(img, q[0], q[1], (r + extra / 2) * sc, C3(col, k))
+
+
+def draw_arm(img, glow, g, bic=0.0, tri=0.0, k=1.0, tendon_g=0.0, bone_g=0.0):
+    draw_skin(img, g, k)
+    draw_bones(img, glow, g, k, bone_g)
+    draw_muscle(img, glow, g['Ot'], g['It'], TRI, g['wt'], tri, k, VIOLET, g['sc'])
+    draw_muscle(img, glow, g['Ob'], g['Ib'], BIC, g['wb'], bic, k, ROSE, g['sc'])
+    if tendon_g > 0.01:
+        B = g['Ob'] + (g['Ib'] - g['Ob']) * BIC[1]
+        line(img, B[0], B[1], g['Ib'][0], g['Ib'][1], C3(mixc(TENDON, YEL, tendon_g), k), max(3, 9 * g['sc']))
+        fline(glow, np.array([B, g['Ib']]) / 2, C3(YEL, tendon_g * k), 7)
+    Hd, sc = g['H'], g['sc']
+    circle(img, Hd[0], Hd[1], 50 * sc, C3(SKIN_D, k))
+    circle(img, Hd[0], Hd[1], 45 * sc, C3(SKIN, k))
+
+
+def muscle_arrows(img, O, I, spec, w, col, k, inward=True, sc=1.0):
+    """arrows along a muscle: inward = it pulls (shortens), outward = it would push"""
+    if k <= 0.01:
+        return
+    a0, a1_, side = spec
+    d = I - O
+    L = max(np.linalg.norm(d), 1e-6)
+    e, p = d / L, np.array([d[1], -d[0]]) / L * side
+    A, B = O + d * a0, O + d * a1_
+    M = (A + B) / 2 + p * (1.35 * w + 36 * sc)
+    half = np.linalg.norm(B - A) / 2
+    for sg in (-1, 1):
+        far, near = M + sg * e * half * 0.92, M + sg * e * half * 0.2
+        a, b = (far, near) if inward else (near, far)
+        arrow(img, a[0], a[1], b[0], b[1], C3(col, k), 9, 26)
+
+
+def elbow_ring(img, glow, g, k, t0, t):
+    if k > 0.01:
+        E_ = g['E']
+        circle(img, E_[0], E_[1], 40 + 10 * pop_k(t, t0, 0.4), C3(YEL, k), th=5)
+        circle(glow, E_[0] / 2, E_[1] / 2, 22, C3(YEL, 0.7 * k), th=5, s=1.0)
+
+
+# ------------------------------------------------------------------ person (side view) pushing a door
+P_S, P_A1, P_L1, P_L2 = (214.0, 1000.0), 4.0, 262.0, 244.0
+DX0, DX1, DY0, DY1 = 768.0, 972.0, 730.0, 1330.0
+P_TORSO = chaikin([(122, 952), (300, 952), (314, 1120), (298, 1380), (130, 1380), (112, 1120)], 3)
+
+
+def draw_person(img, k=1.0):
+    fpoly(img, P_TORSO, C3(BODY_E, k))
+    fpoly(img, squeeze(P_TORSO, (212, 1160), 0.97), C3(BODYC, k))
+    rrect(img, 188, 880, 244, 965, 16, C3(BODYC, k))
+    circle(img, 220, 828, 84, C3(BODY_E, k))
+    circle(img, 220, 828, 79, C3(BODYC, k))
+    circle(img, 268, 812, 8, C3(M_LIGHT, k))                        # eye: the person faces right
+
+
+def door_q(xf, d, s, v):
+    yt, yb = DY0 + d * (1 - s), DY1 - d * (1 - s)
+    return (xf + (DX1 - xf) * s, yt + (yb - yt) * v)
+
+
+def draw_door(img, glow, op, k=1.0):
+    """front view; hinge on the right, the door swings away from us"""
+    if k <= 0.01:
+        return
+    th = op * math.radians(74)
+    rrect(img, DX0 - 22, DY0 - 22, DX1 + 22, DY1 + 6, 10, C3(M_DARK, k))
+    rrect(img, DX0, DY0, DX1, DY1, 4, C3(mixc((8, 12, 24), (255, 206, 140), 0.62 * op), k))
+    if op > 0.01:
+        circle(glow, (DX0 + DX1) / 4 + 10, (DY0 + DY1) / 4, 70, C3((255, 196, 120), 0.28 * op * k), s=1.0)
+    xf = DX1 - (DX1 - DX0) * math.cos(th)
+    d = 0.08 * (DY1 - DY0) * math.sin(th)
+    quad = np.array([door_q(xf, d, 0, 0), door_q(xf, d, 1, 0), door_q(xf, d, 1, 1), door_q(xf, d, 0, 1)])
+    fpoly(img, quad, C3(mixc(WOOD, WOOD_D, 0.35 * op), k))
+    for v0, v1 in ((0.07, 0.44), (0.54, 0.93)):
+        pn = np.array([door_q(xf, d, 0.2, v0), door_q(xf, d, 0.82, v0), door_q(xf, d, 0.82, v1), door_q(xf, d, 0.2, v1)])
+        fline(img, pn, C3(WOOD_D, k), 5, closed=True)
+    fline(img, quad, C3(WOOD_D, k), 5, closed=True)
+    kx, ky = door_q(xf, d, 0.1, 0.52)
+    circle(img, kx, ky, 12 * (1 - 0.3 * op), C3(BRASS, k))
+
+
+# ------------------------------------------------------------------ A: hook (600+ muscles, they only pull - so how do you push a door?)
+def hook_flex(t):
+    f = 60 - 44 * math.cos(2 * math.pi * t / 1.25)
+    f += (50 - f) * eramp(t, PUSH_A - 0.55, 0.4)
+    f += 3 * math.sin(t * 19) * win(t, PUSH_A - 0.1, PULL_A - 0.3)            # strains, but cannot push
+    f += 75 * eramp(t, PULL_A - 0.2, 0.35)
+    f -= 125 * eramp(t, PUSH2_A - 0.45, 0.6)
+    return f
+
+
+def scene_hook(img, glow, t):
+    g = arm(P_S, P_A1, hook_flex(t), P_L1, P_L2)
+    draw_door(img, glow, eramp(t, OPEN_A - 0.1, 0.55), ease_out3(ramp(t, SO_A - 0.2, 0.35)))
+    draw_person(img)
+    curl = 0.45 + 0.55 * max(0.0, math.sin(2 * math.pi * t / 1.25))
+    bic = (curl * (1 - ramp(t, PUSH_A - 0.55, 0.4)) + (0.55 + 0.2 * math.sin(t * 12)) * win(t, PUSH_A - 0.3, PULL_A - 0.2)
+           + win(t, PULL_A - 0.25, PUSH2_A - 0.4))
+    draw_arm(img, glow, g, bic=min(1.0, bic))
+    kp = win(t, PUSH_A - 0.05, PULL_A - 0.3)
+    muscle_arrows(img, g['Ob'], g['Ib'], BIC, g['wb'], RED, kp, inward=False)
+    if kp > 0.01:
+        cx_, cy_ = belly_pt(g['Ob'], g['Ib'], BIC, g['wb'], 1.35 + 36 / g['wb'])
+        red_x(img, cx_, cy_, 26 + 8 * pop_k(t, PUSH_A, 0.4), kp)
+    muscle_arrows(img, g['Ob'], g['Ib'], BIC, g['wb'], GREEN, win(t, PULL_A - 0.1, PUSH2_A - 0.5), inward=True)
+    kc = 1 - ramp(t, NOT_A - 0.2, 0.2)
+    if kc > 0.01:
+        v = int(round(600 * ease_out3(ramp(t, 0.0, N600_A + 0.15)) / 10.0)) * 10
+        txt = f'{v}+' if t >= N600_A + 0.15 else f'{v}'
+        blit(img, num_sprite(txt, YEL, 150), 540, 560, opacity=kc, scale=1 + 0.25 * pop_k(t, N600_A + 0.15, 0.4))
+        blit(img, sm('MUSCLES IN YOUR BODY', ROSE, 30), 540, 664, opacity=kc)
+    seq_text(img, t, [(NOT_A - 0.05, THEY_A - 0.1, TX_NOPUSH), (THEY_A - 0.1, SO_A - 0.15, TX_PULL)], y=560)
+    if t >= SO_A - 0.15:
+        k = ease_out3(ramp(t, SO_A - 0.15, 0.3)) * (1 - ramp(t, PART_S - 0.3, 0.25))
+        blit(img, BIG_HOW, 540, 560, opacity=k, scale=1.4 - 0.4 * k + 0.04 * math.sin(t * 9))
+    kq = ramp(t, OPEN_A + 0.15, 0.25)
+    if kq > 0.01:
+        E_ = g['E']
+        blit(img, SPR_QM, E_[0], E_[1] - 150, opacity=kq, scale=1 + 0.08 * math.sin(t * 8) + 0.3 * pop_k(t, OPEN_A + 0.15, 0.4))
 
 
 def scene_title(img, glow, t):
@@ -284,836 +504,468 @@ def scene_title(img, glow, t):
     blit(img, SPR_HEAD1, 540, 610, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
     blit(img, SPR_HEAD2, 540, 770, opacity=k2, scale=2.0 - k2)
-    X = Xf(540, 1110, 0.62)
-    draw_brain(img, glow, X, glow_k=0.55 + 0.3 * math.sin(t * 5))
-    brain_sparks(img, glow, X, t * 1.3)
+    ph = 2 * math.pi * (t - PART_S) / 1.1
+    g = arm((330.0, 1170.0), 4.0, 65 - 45 * math.cos(ph), 230.0, 210.0, 0.85)
+    draw_arm(img, glow, g, bic=0.5 + 0.5 * max(0.0, math.sin(ph)))
 
 
-# ------------------------------------------------------------------ B: 86 billion neurons (a field of nerve cells talking)
-def build_field(n=24, seed=4):
-    rng = np.random.default_rng(seed)
-    pts, tries = [(0.0, 0.0)], 0
-    while len(pts) < n and tries < 40000:
-        tries += 1
-        q = (float(rng.uniform(-480, 480)), float(rng.uniform(-330, 330)))
-        if all(math.dist(q, p) > 150 for p in pts):
-            pts.append(q)
-    cells = []
-    for i, p in enumerate(pts):
-        den = []
-        for j in range(5):
-            a = rng.uniform(0, 2 * math.pi)
-            L = rng.uniform(26, 42)
-            q = (p[0] + L * math.cos(a), p[1] + L * math.sin(a))
-            den.append([p, q])
-            for sg in (-1, 1):
-                b = a + sg * 0.5
-                den.append([q, (q[0] + 0.55 * L * math.cos(b), q[1] + 0.55 * L * math.sin(b))])
-        cells.append(dict(p=p, r=float(rng.uniform(12, 17)), den=den))
-    P_ = np.asarray(pts)
-    edges = set()
-    for i in range(len(pts)):
-        d = np.linalg.norm(P_ - P_[i], axis=1)
-        for j in np.argsort(d)[1:3]:
-            edges.add((min(i, int(j)), max(i, int(j))))
-    edges = sorted(edges)
-    paths = [Path(smooth_open([pts[i], ((pts[i][0] + pts[j][0]) / 2 + 0.18 * (pts[j][1] - pts[i][1]),
-                                       (pts[i][1] + pts[j][1]) / 2 - 0.18 * (pts[j][0] - pts[i][0])), pts[j]], 2))
-             for i, j in edges]
-    return cells, edges, paths
+# ------------------------------------------------------------------ B: muscle -> bundle of long fibers -> threads side by side
+MB_Y, FB_Y, TB_Y = 640.0, 935.0, 1225.0
 
 
-FIELD, F_EDGES, F_PATHS = build_field()
-_r3 = np.random.default_rng(21)
-F_PH = _r3.uniform(0, 1, len(F_EDGES))
-F_PER = _r3.uniform(0.8, 1.5, len(F_EDGES))
-F_DIR = _r3.integers(0, 2, len(F_EDGES))
+def spindle(cx, cy, hl, hw, n=48):
+    u = np.linspace(-1, 1, n)
+    w = hw * (1 - u ** 2) ** 0.8
+    x = cx + hl * u
+    return np.concatenate([np.stack([x, cy - w], 1), np.stack([x[::-1], cy + w[::-1]], 1)])
 
 
-def field_xf(t):
-    z = 0.72 + 0.28 * eramp(t, T['B'] - 0.2, 0.9)
-    return Xf(540, 985, z)
+def fib_len(t):
+    return 230 + 310 * eramp(t, LONG_B - 0.1, 0.45)
 
 
-def scene_neurons(img, glow, t):
-    X = field_xf(t)
-    s = X.s
-    for P_ in F_PATHS:
-        fline(img, X(P_.p), C3(NEU_D), max(2, 5 * s))
-    for c in FIELD:
-        for a, b in c['den']:
-            (x0, y0), (x1, y1) = X.pt(*a), X.pt(*b)
-            line(img, x0, y0, x1, y1, C3(NEU), max(2, 5 * s))
-    for c in FIELD:
-        x, y = X.pt(*c['p'])
-        circle(img, x, y, (c['r'] + 3) * s, C3(NEU_D))
-        circle(img, x, y, c['r'] * s, C3(NEU))
-        circle(img, x, y, c['r'] * 0.42 * s, C3(NEU_D))
-    tau = (t - T['B']) + 1.6 * ramp_int(t, NEVER_B - 0.2, 0.5)
-    for e, P_ in enumerate(F_PATHS):                         # neurons "talking": pulses along the connections
-        f = (tau / F_PER[e] + F_PH[e]) % 1.0
-        if f < 0.45:
-            q = f / 0.45
-            q = q if F_DIR[e] else 1 - q
-            x, y = X(P_.at(q))[0]
-            spark(img, glow, x, y, 8 * max(0.7, s))
-    kn = ramp(t, NEURONS_B - 0.1, 0.25)                      # one neuron highlighted
-    if kn > 0.01:
-        x, y = X.pt(*FIELD[0]['p'])
-        for j in range(2):
-            f = ((t - NEURONS_B) * 1.1 + j * 0.5) % 1.0
-            circle(img, x, y, 26 + 60 * f, C3(YEL, (1 - f) * kn), th=4)
-        circle(glow, x / 2, y / 2, 30, C3(YEL, 0.7 * kn), s=1.0)
-    kc = ramp(t, N86_B - 0.35, 0.25)
-    if kc > 0.01:
-        f = ease_out3(ramp(t, N86_B - 0.35, BILLION_B + 0.35 - N86_B))
-        v = int(round(86 * f))
-        blit(img, num_sprite(f'{v} BILLION', WHITE, 100), 540, 535, opacity=kc, scale=1 + 0.1 * pop_k(t, BILLION_B + 0.3, 0.4))
-    seq_text(img, t, [(NERVE_B, NEURONS_B, tx('NERVE CELLS', NEU_HI)), (NEURONS_B, NEVER_B, tx('= NEURONS', YEL)),
-                      (NEVER_B, T['C'] + 0.2, tx('NEVER STOP TALKING', WHITE))], y=625)
+def scene_inside(img, glow, t):
+    pk = pop_k(t, MUSCLE_B, 0.45)
+    hw = 78 * (1 + 0.12 * pk) * (1 + 0.03 * math.sin(t * 4))
+    for x0, x1 in ((300, 362), (838, 900)):
+        line(img, x0, MB_Y, x1, MB_Y, C3(TENDON), 16)
+    sp = spindle(600, MB_Y, 250, hw)
+    fpoly(img, sp, C3(MUSCLE))
+    uu = np.linspace(-0.92, 0.92, 30)
+    for f in (-0.55, -0.2, 0.2, 0.55):                                # the fibers run along the muscle
+        fline(img, np.stack([600 + 250 * uu, MB_Y + f * hw * (1 - uu ** 2) ** 0.8], 1), C3(MUSCLE_D), 3)
+    uh = np.linspace(-0.7, 0.7, 20)
+    fline(img, np.stack([600 + 250 * uh, MB_Y - 0.62 * hw * (1 - uh ** 2) ** 0.8], 1), C3(MUSCLE_HI), 6)
+    fline(img, sp, C3(MUSCLE_D), 4, closed=True)
+    if pk > 0.01:
+        fline(glow, sp / 2, C3(ROSE, pk), 9, closed=True)
+    kz = ramp(t, BUNDLE_B - 0.15, 0.25)
+    if kz > 0.01:                                                       # zoom window 1
+        rrect_outline(img, 560, MB_Y - 96, 640, MB_Y + 96, 10, C3(YEL, kz), 4)
+        for xa, xb in ((560, 318), (640, 882)):
+            line(img, xa, MB_Y + 96, xb, FB_Y - 150, C3(M_MID, kz), 2)
+    kb = ease_out3(ramp(t, BUNDLE_B - 0.1, 0.35))
+    if kb > 0.01:
+        Lf = fib_len(t)
+        gap = 31 + 7 * eramp(t, FIBERS_B - 0.05, 0.35)
+        x0, x1 = 600 - Lf / 2, 600 + Lf / 2
+        for j in range(7):
+            y = FB_Y + (j - 3) * gap
+            rrect(img, x0, y - 14, x1, y + 14, 14, C3(mixc(MUSCLE, MUSCLE_HI, 0.18 * (j % 2)), kb))
+            for xs in np.arange(x0 + 16, x1 - 10, 18):
+                line(img, xs, y - 9, xs, y + 9, C3(MUSCLE_D, kb), 2)
+            gx = x0 + 14 + ((t * 260 + j * 97) % max(Lf - 28, 1))     # a glint runs along each fiber
+            circle(img, gx, y - 5, 4, C3(WHITE, 0.8 * kb))
+            rrect_outline(img, x0, y - 14, x1, y + 14, 14, C3(MUSCLE_D, kb), 3)
+        sel = ramp(t, INSIDE_B - 0.15, 0.3)
+        if sel > 0.01:                                                  # zoom window 2: one fiber
+            rrect_outline(img, 520, FB_Y - 21, 680, FB_Y + 21, 12, C3(YEL, sel), 4)
+            for xa, xb in ((520, 302), (680, 898)):
+                line(img, xa, FB_Y + 21, xb, TB_Y - 90, C3(M_MID, sel), 2)
+    k3 = ease_out3(ramp(t, INSIDE_B - 0.05, 0.35))
+    if k3 > 0.01:
+        rrect(img, 300, TB_Y - 85, 900, TB_Y + 85, 60, C3(mixc(DARK, MUSCLE_D, 0.55), k3))
+        kt = ramp(t, TINY_B - 0.1, 0.3) * k3
+        sl = 1 - eramp(t, LIE_B - 0.25, 0.7)                            # the threads slide into place, side by side
+        if kt > 0.01:
+            for r in range(7):
+                y = TB_Y - 60 + r * 20
+                thick = r % 2 == 1
+                dx = (30 if thick else -30) * sl + 2.5 * math.sin(t * 3 + r)
+                kr = kt * (1 - 0.5 * sl)
+                if thick:
+                    for cx_ in (450, 600, 750):
+                        xa, xb = cx_ - 52 + dx, cx_ + 52 + dx
+                        for xh in np.arange(xa + 6, xb, 12):
+                            circle(img, xh, y - 7, 3, C3(MYO_HI, kr))
+                            circle(img, xh, y + 7, 3, C3(MYO_HI, kr))
+                        rrect(img, xa, y - 5, xb, y + 5, 5, C3(MYO, kr))
+                else:
+                    for zx in (375, 525, 675, 825):
+                        line(img, zx - 60 + dx, y, zx + 60 + dx, y, C3(ACTIN, kr), 4)
+            for zx in (375, 525, 675, 825):
+                line(img, zx, TB_Y - 72, zx, TB_Y + 72, C3(BONE, kt * (1 - sl)), 4)
+        rrect_outline(img, 300, TB_Y - 85, 900, TB_Y + 85, 60, C3(MUSCLE, k3), 5)
 
 
-# ------------------------------------------------------------------ C-D: one neuron (dendrites, cell body, axon, pulse)
-SOMA, SOMA_R = (-300.0, 0.0), 62.0
+# ------------------------------------------------------------------ C: brain -> nerve -> thick threads grab thin ones and pull
+SAR_C = (540.0, 1015.0)
+THICK_Y = (-118.0, 0.0, 118.0)
+THIN_Y = (-177.0, -59.0, 59.0, 177.0)
+THICK_HALF, THIN_LEN, Z_HALF, LZ0 = 170.0, 222.0, 214.0, 330.0
+STROKE_D, STEP = 0.42, 16.5
+MB_C = Xf(190, 652, 0.26)
+NERVE = Path(smooth_open([MB_C.pt(105, 272), (300, 750), (450, 744), (540, 756)], 2))
 
 
-def build_dend(seed=7):
-    rng = np.random.default_rng(seed)
-    out = []
-
-    def rec(p, ang, L, w, g, par):
-        q = (p[0] + L * math.cos(ang), p[1] + L * math.sin(ang))
-        out.append(dict(p0=p, p1=q, w=w, g=g, par=par))
-        me = len(out) - 1
-        if g >= 3:
-            return
-        for sg in (-1, 1):
-            rec(q, ang + sg * math.radians(rng.uniform(22, 36)), L * rng.uniform(0.62, 0.74), w * 0.68, g + 1, me)
-    for a, L in ((74, 50), (106, 70), (138, 78), (170, 82), (198, 82), (230, 78), (262, 70), (290, 50)):
-        ar = math.radians(a + rng.uniform(-5, 5))
-        p0 = (SOMA[0] + (SOMA_R - 8) * math.cos(ar), SOMA[1] + (SOMA_R - 8) * math.sin(ar))
-        rec(p0, ar, L, 17.0, 1, -1)
-    return out
+def sar_off(t):
+    return sum(STEP * ease_io((t - s) / (0.45 * STROKE_D)) for s in STROKES)
 
 
-DEND = build_dend()
+def head_state(t):
+    """myosin heads: angle (deg, + = leaning outward), attached 0..1, pulling 0..1"""
+    for s in STROKES:
+        u = (t - s) / STROKE_D
+        if 0 <= u < 1:
+            if u < 0.45:
+                return 40 - 55 * ease_io(u / 0.45), 1.0, 1.0
+            v = (u - 0.45) / 0.55
+            return -15 + 55 * ease_io(v), ramp(v, 0.75, 0.25), 0.0
+    return 40.0, eramp(t, GRAB_C - 0.1, 0.3), 0.0
 
 
-def dend_path(i):
-    pts = [DEND[i]['p1']]
-    while i >= 0:
-        pts.append(DEND[i]['p0'])
-        i = DEND[i]['par']
-    pts.append(SOMA)
-    return Path(pts)
-
-
-TIPS = [i for i, d in enumerate(DEND) if d['g'] == 3]
-TIP_PATHS = [dend_path(i) for i in TIPS[::2]]
-AX0, AX1 = -244.0, 300.0
-_ax = np.linspace(AX0, AX1, 64)
-AXON_P = np.stack([_ax, 9 * np.sin((_ax - AX0) / (AX1 - AX0) * 2 * math.pi)], 1)
-TERM_END = [(392.0, -84.0), (426.0, 0.0), (392.0, 84.0)]
-TERM_BR = [smooth_open([(AX1, 0.0), (AX1 + 44, e[1] * 0.45), e], 2) for e in TERM_END]
-TERM_MID = TERM_END[1]
-MYELIN = []
-_x = -214.0
-for _i in range(5):
-    MYELIN.append(AXON_P[(AXON_P[:, 0] >= _x) & (AXON_P[:, 0] <= _x + 84)])
-    _x += 84 + 18
-P_AXON = Path(np.concatenate([[(SOMA[0] + 30, 0.0)], AXON_P, TERM_BR[1][1:]]))
-P_AXT = [Path(np.concatenate([AXON_P[-6:], br[1:]])) for br in TERM_BR]
-CELL_X = Xf(560, 1010, 1.0)
-
-
-def cell_xf(t):
-    """zoom into the middle axon terminal at 'At the end'"""
-    e = eramp(t, T['E'] - 0.1, SYN_S + 0.1 - T['E'])
-    z = 1 + 2.4 * e
-    fx, fy = CELL_X.pt(*TERM_MID)
-    gx, gy = fx + (420 - fx) * e, fy
-    return Xf(gx + (CELL_X.cx - fx) * z, gy + (CELL_X.cy - fy) * z, CELL_X.s * z)
-
-
-def draw_cell(img, glow, X, dend_glow=0.0, axon_glow=0.0, soma_glow=0.0, term_glow=0.0):
-    s = X.s
-    for d in DEND:
-        (x0, y0), (x1, y1) = X.pt(*d['p0']), X.pt(*d['p1'])
-        line(img, x0, y0, x1, y1, C3(NEU_D), d['w'] * s + 5)
-    for d in DEND:
-        (x0, y0), (x1, y1) = X.pt(*d['p0']), X.pt(*d['p1'])
-        line(img, x0, y0, x1, y1, C3(NEU), d['w'] * s)
-        circle(img, x1, y1, d['w'] * s / 2, C3(NEU))
-        if dend_glow > 0:
-            line(glow, x0 / 2, y0 / 2, x1 / 2, y1 / 2, C3(YEL, dend_glow), max(2, d['w'] * s / 3))
-    ax = X(AXON_P)
-    fline(img, ax, C3(NEU_D), 15 * s + 5)
-    fline(img, ax, C3(NEU), 15 * s)
-    for br, e in zip(TERM_BR, TERM_END):
-        fline(img, X(br), C3(NEU_D), 12 * s + 5)
-        fline(img, X(br), C3(NEU), 12 * s)
-        x, y = X.pt(*e)
-        circle(img, x, y, 21 * s + 2.5, C3(NEU_D))
-        circle(img, x, y, 21 * s, C3(NEU))
-        if term_glow > 0:
-            circle(glow, x / 2, y / 2, 22 * s, C3(YEL, term_glow), s=1.0)
-    for seg in MYELIN:
-        p = X(seg)
-        fline(img, p, C3(MYEL_D), 36 * s + 5)
-        for q in (p[0], p[-1]):
-            circle(img, q[0], q[1], (36 * s + 5) / 2, C3(MYEL_D))
-        fline(img, p, C3(MYEL), 36 * s)
-        for q in (p[0], p[-1]):
-            circle(img, q[0], q[1], 18 * s, C3(MYEL))
-        fline(img, p + np.array([0, -8 * s]), C3(WHITE), max(2, 5 * s))
-    if axon_glow > 0:
-        fline(glow, ax / 2, C3(YEL, axon_glow), max(3, 12 * s))
-    poly(img, [X.pt(-262, -30), X.pt(-226, -9), X.pt(-226, 9), X.pt(-262, 30)], C3(NEU))
-    x, y = X.pt(*SOMA)
-    circle(img, x, y, (SOMA_R + 3) * s, C3(NEU_D))
-    circle(img, x, y, SOMA_R * s, C3(NEU))
-    circle(img, x - 18 * s, y - 20 * s, 20 * s, C3(NEU_HI))
-    circle(img, x + 4 * s, y + 4 * s, 24 * s, C3(NEU_D))
-    circle(img, x + 8 * s, y, 8 * s, C3(mixc(NEU_D, (0, 0, 0), 0.3)))
-    if soma_glow > 0:
-        circle(glow, x / 2, y / 2, (SOMA_R + 8) * s / 2, C3(YEL, soma_glow), th=8, s=1.0)
-
-
-def pulse_dot(img, glow, x, y, s, k=1.0, r=17):
-    circle(glow, x / 2, y / 2, r * 1.8 * s, C3(YEL, k), s=1.0)
-    circle(img, x, y, r * s, C3(YEL, k))
-    circle(img, x, y, r * 0.5 * s, C3(WHITE, k))
-
-
-def zigzag(img, glow, x, y, r, t, k=1.0, n=3):
-    for j in range(n):
-        a0 = j * 2 * math.pi / n + t * 3
-        pts = [(x + (r + 14 * (i % 2)) * math.cos(a0 + 0.22 * i), y + (r + 14 * (i % 2)) * math.sin(a0 + 0.22 * i)) for i in range(6)]
-        polyline(img, pts, C3(YEL, k), 4)
-        fline(glow, np.asarray(pts) / 2, C3(YEL, 0.7 * k), 3)
-
-
-def scene_cell(img, glow, t):
-    X = cell_xf(t)
-    s = X.s
-    dg = 0.7 * win(t, BRANCH_C, ONE_C, 0.25) * (0.7 + 0.3 * math.sin(t * 8))
-    ag = 0.7 * win(t, WIRE_C - 0.3, SENDS_C + 0.4, 0.25) * (0.7 + 0.3 * math.sin(t * 8))
-    sg = 0.6 * win(t, SIGNALS_C, AXON_C, 0.3) + 0.8 * win(t, ELEC_D - 0.2, PULSE_D + 0.3, 0.2)
-    draw_cell(img, glow, X, dend_glow=dg, axon_glow=ag, soma_glow=sg, term_glow=0.6 * win(t, T['E'], SYN_S, 0.2))
-    # incoming signals along the dendrites (to the cell body)
-    ki = win(t, PICK_C, ONE_C + 0.4, 0.25)
-    if ki > 0.01:
-        for j, P_ in enumerate(TIP_PATHS):
-            u = ((t - PICK_C) * 1.3 + j * 0.27) % 1.0
-            x, y = X(P_.at(u))[0]
-            q = ki * min(1.0, 5 * u, 5 * (1 - u))
-            circle(img, x, y, 9 * s * q + 1, C3(O2C))
-            circle(glow, x / 2, y / 2, 8 * s * q, C3(O2C, 0.7 * q), s=1.0)
-    # signal sent on down the axon ("sends them on")
-    if SENDS_C - 0.2 <= t < ELEC_D - 0.3:
-        for n in range(3):
-            u = (t - SENDS_C + 0.2 - n * 0.8) / 0.75
-            if 0 <= u <= 1:
-                x, y = X(P_AXON.at(u))[0]
-                pulse_dot(img, glow, x, y, s, 0.85, 13)
-    # D: the electrical pulse builds up at the cell body, then races down the axon
-    if ELEC_D - 0.2 <= t < PULSE_D + 0.1:
-        x, y = X.pt(-235, 0)
-        zigzag(img, glow, x, y, 30 * s, t, ramp(t, ELEC_D - 0.2, 0.2))
-    if t >= PULSE_D - 0.1:
-        per = 0.95
-        n0 = int((t - PULSE_D + 0.1) // per)
-        for n in range(max(0, n0 - 1), n0 + 1):
-            tp = PULSE_D - 0.1 + n * per
-            u = (t - tp) / 0.7
-            if 0 <= u <= 1:
-                x, y = X(P_AXON.at(u))[0]
-                for j in range(1, 5):
-                    xt, yt = X(P_AXON.at(max(0.0, u - 0.035 * j)))[0]
-                    circle(img, xt, yt, (15 - 2.5 * j) * s, C3(YEL, 0.75 - 0.15 * j))
-                pulse_dot(img, glow, x, y, s)
-    # speed readout: up to 270 mph
-    kv = win(t, RACING_D, T['E'] - 0.15, 0.25)
-    if kv > 0.01:
-        f = ease_out3(ramp(t, RACING_D, N270_D + 0.25 - RACING_D))
-        v = int(round(270 * f))
-        blit(img, sm('UP TO', M_HI, 30), 540, 600, opacity=kv)
-        blit(img, num_sprite(f'{v} MPH', YEL if v >= 270 else WHITE, 90), 540, 668, opacity=kv,
-             scale=1 + 0.15 * pop_k(t, N270_D + 0.25, 0.4))
-        blit(img, sm('= 120 METERS PER SECOND', M_LIGHT, 24), 540, 738, opacity=kv * ramp(t, N270_D + 0.2, 0.3))
-
-
-# ------------------------------------------------------------------ E: the synapse (gap, chemical messengers)
-def _pre_poly():
-    cx, r = -150.0, 165.0
-    a_t = math.acos((-42 - cx) / r)
-    pts = [(-640, -80)]
-    a_join = math.atan2(-80, -math.sqrt(r * r - 80 * 80))
-    pts += [(cx + r * math.cos(a), r * math.sin(a)) for a in np.linspace(a_join, -a_t, 28)]
-    pts += [(-42, r * math.sin(a_t) * y) for y in np.linspace(-1, 1, 9)]
-    pts += [(cx + r * math.cos(a), r * math.sin(a)) for a in np.linspace(a_t, -a_join, 28)]
-    pts += [(-640, 80)]
-    return np.asarray(pts)
-
-
-PRE = _pre_poly()
-POST = chaikin(np.asarray([(42, -150), (42, 150), (52, 196), (90, 232), (130, 238), (660, 238), (660, -238), (130, -238),
-                          (90, -232), (52, -196)], np.float64), 2)
-POST[:, 0] = np.maximum(POST[:, 0], 42)
-VES = [(-110, -62), (-100, 12), (-112, 84), (-185, -40), (-200, 46), (-262, 2), (-170, 118)]
-RELEASE = VES[:3]
-RECEPT_Y = [-112, -70, -28, 14, 56, 98]
-_r4 = np.random.default_rng(5)
-NT = [(RELEASE[i % 3], RECEPT_Y[_r4.integers(0, 6)], _r4.uniform(0, 2 * math.pi), _r4.uniform(-0.12, 0.12)) for i in range(15)]
-
-
-def syn_xf(t):
-    e = eramp(t, SYN_S - 0.15, 0.55)
-    return Xf(420 + 120 * e, 1010 - 10 * e, 0.4 + 0.6 * e)
-
-
-def scene_synapse(img, glow, t):
-    X = syn_xf(t)
-    s = X.s
-    post_on = ramp(t, ACROSS_E - 0.15, 0.3)
-    fpoly(img, X(POST), C3(mixc(NEU, NEU_HI, 0.25 * post_on)))
-    fline(img, X(POST), C3(NEU_D), 5 * s + 1, closed=True)
-    fpoly(img, X(PRE), C3(NEU))
-    fline(img, X(PRE), C3(NEU_D), 5 * s + 1, closed=True)
-    (gx, gy) = X.pt(0, 0)
-    # receptors on the next cell
-    bound = ramp(t, ACROSS_E - 0.3, 0.3)
-    for j, ry in enumerate(RECEPT_Y):
-        x0, y0 = X.pt(42, ry)
-        polyline(img, [(x0 - 18 * s, y0 - 15 * s), (x0 + 2 * s, y0 - 15 * s), (x0 + 2 * s, y0 + 15 * s), (x0 - 18 * s, y0 + 15 * s)],
-                 C3(mixc(M_HI, GREEN, bound)), max(3, 7 * s))
-        if bound > 0.01:
-            circle(glow, x0 / 2, y0 / 2, 14 * s, C3(GREEN, 0.7 * bound * (0.6 + 0.4 * math.sin(t * 9 + j))), s=1.0)
-    # vesicles (bubbles full of chemical messengers)
-    rel = eramp(t, CHEM_E - 0.15, 0.45)
-    for i, (vx, vy) in enumerate(VES):
-        if i < 3:
-            vx = vx + (-42 - 26 - vx) * rel
-            op = eramp(t, CHEM_E + 0.25, 0.3)
-        else:
-            op = 0.0
-        x, y = X.pt(vx, vy + 3 * math.sin(t * 2 + i))
-        r = 27 * s
-        if op < 0.98:
-            circle(img, x, y, r + 2, C3(MYEL_D))
-            circle(img, x, y, r, C3(mixc(NEU, MYEL, 0.55)))
-            for j in range(5):
-                a = j * 2 * math.pi / 5 + t * 0.8 + i
-                circle(img, x + 11 * s * math.cos(a), y + 11 * s * math.sin(a), 6 * s * (1 - op), C3(GREEN))
-        else:
-            fline(img, arc(x, y, r, math.pi * 0.6, math.pi * 1.4, 10), C3(MYEL_D), max(2, 4 * s))
-    # chemical messengers drift across the gap and dock on the receptors
-    if t >= CHEM_E + 0.25:
-        for (vx, vy), ry, ph, dy in NT:
-            f = ease_io(ramp(t, CHEM_E + 0.3 + 0.6 * abs(dy) * 4, CARRY_E + 0.45 - CHEM_E))
-            x0, y0 = -40.0, vy + 40 * dy
-            x1, y1 = 33.0, ry
-            jx = 10 * math.sin(t * 7 + ph) * (1 - f)
-            jy = 16 * math.sin(t * 5 + ph * 2) * (1 - f) * min(1.0, 4 * f)
-            x, y = X.pt(x0 + (x1 - x0) * f + jx, y0 + (y1 - y0) * f + jy)
-            circle(img, x, y, 7 * s + 1, C3(GREEN))
-            circle(glow, x / 2, y / 2, 6 * s, C3(GREEN, 0.6), s=1.0)
-    # the electrical pulse arrives ... and can't jump the gap
-    if PULSE_E - 0.6 <= t < CHEM_E + 0.2:
-        u = ramp(t, PULSE_E - 0.6, 0.55)
-        px = -640 + (-70 + 640) * ease_out3(u)
-        if t > CANT_E:
-            px = -70 + 10 * math.sin((t - CANT_E) * 22) * math.exp(-(t - CANT_E) * 2.5)
-        x, y = X.pt(px, 0)
-        pulse_dot(img, glow, x, y, s * (1.6 - 0.5 * ramp(t, CANT_E, 0.2)), (1 - 0.35 * ramp(t, CANT_E, 0.2)) * (1 - ramp(t, CHEM_E, 0.2)))
-    kx = win(t, CANT_E, CHEM_E + 0.1, 0.2)
-    if kx > 0.01:
-        red_x(img, gx, gy, 26 * s, kx)
-        chip(img, 540, 1262, tx("CAN'T JUMP THE GAP", WHITE, 40), RED, kx, pop_k(t, CANT_E, 0.35))
-    # the next cell fires
-    if t >= ACROSS_E - 0.15:
-        u = ramp(t, ACROSS_E - 0.15, 0.7)
-        x, y = X.pt(60 + 580 * u, 0)
-        pulse_dot(img, glow, x, y, s * 1.6, 1 - ramp(t, ACROSS_E + 0.45, 0.25))
-        fline(glow, X(POST) / 2, C3(YEL, 0.5 * post_on * (1 - ramp(t, ACROSS_E + 0.8, 0.5))), 8, closed=True)
-    # gap marker
-    kg = win(t, GAP_E, CANT_E, 0.25)
-    if kg > 0.01:
+def scene_sarcomere(img, glow, t):
+    cx, cy = SAR_C
+    Lz = LZ0 - sar_off(t)
+    flash = pop_k(t, NERVE_C + 0.3, 0.7)
+    rrect(img, 110, cy - 262, 970, cy + 262, 48, C3(mixc(DARK, MUSCLE_D, 0.45 + 0.25 * flash)))
+    rrect_outline(img, 110, cy - 262, 970, cy + 262, 48, C3(mixc(MUSCLE_D, YEL, flash)), 4)
+    if flash > 0.01:
+        rrect_outline(glow, 55, (cy - 262) / 2, 485, (cy + 262) / 2, 24, C3(YEL, 0.7 * flash), 8)
+    draw_brain(img, glow, MB_C, glow_k=0.35 + 0.65 * win(t, BRAIN_C - 0.1, NERVE_C + 0.4))
+    brain_sparks(img, glow, MB_C, t * 1.3)
+    sig = win(t, SIGNAL_C - 0.1, NERVE_C + 0.5)
+    fline(img, NERVE.p, C3(mixc(DARK, YEL, 0.5 + 0.4 * sig)), 6)
+    circle(img, 540, 756, 12, C3(YEL, 0.6 + 0.4 * flash))
+    if SIGNAL_C - 0.1 <= t < NERVE_C + 0.3:
+        x, y = NERVE.at(ramp(t, SIGNAL_C - 0.1, NERVE_C + 0.4 - SIGNAL_C))[0]
+        pulse_dot(img, glow, x, y, 1.0, 1.0, 15)
+    hl_thick = win(t, THICK_C - 0.1, GRAB_C + 0.5)
+    hl_thin = win(t, THIN_C - 0.1, PULL_C)
+    tcol = mixc(ACTIN, WHITE, 0.35 * hl_thin)
+    for y in THIN_Y:                                                    # thin threads, anchored in the Z-lines
         for sd in (-1, 1):
-            x0, y0 = X.pt(sd * 42, -150)
-            x1, y1 = X.pt(sd * 42, 150)
-            line(glow, x0 / 2, y0 / 2, x1 / 2, y1 / 2, C3(YEL, 0.8 * kg), 4)
-        arrow(img, gx - 4, gy - 190 * s, gx - 40 * s, gy - 190 * s, C3(YEL, kg), 6, 16)
-        arrow(img, gx + 4, gy - 190 * s, gx + 40 * s, gy - 190 * s, C3(YEL, kg), 6, 16)
-
-
-# ------------------------------------------------------------------ chain: signal path (persistent progress row, C-E)
-CHAIN = ['DENDRITES', 'AXON', 'PULSE', 'SYNAPSE', 'NEXT CELL']
-CH_COL = [O2C, YEL, YEL, GREEN, YEL]
-CH_LBL_T = [BRANCH_C, AXON_C, PULSE_D, GAP_E, ACROSS_E - 0.3]
-CH_VALS = [[(PICK_C, 'IN', O2C)], [(SENDS_C, 'OUT', YEL)], [(N270_D + 0.25, '270 MPH', YEL)],
-           [(GAP_E + 0.2, 'GAP', WHITE), (CHEM_E, 'CHEMICALS', GREEN)], [(ACROSS_E, 'FIRES', YEL)]]
-CH_X = [120, 330, 540, 750, 960]
-CH_Y = 522
-CH_LSPR = [text_sprite([(a, M_LIGHT)], font(F_XBOLD, 22), tracking=2, shadow=0.3) for a in CHAIN]
-CH_T0, CH_T1 = T['C'] - 0.15, T['F'] - 0.15
-_chv = {}
-
-
-def ch_val(text, col):
-    if (text, col) not in _chv:
-        _chv[(text, col)] = fit(text_sprite([(text, col)], font(F_BLACK, 38), shadow=0.5), 170)
-    return _chv[(text, col)]
-
-
-def chain_alpha(t):
-    if t < CH_T0 or t > CH_T1 + 0.3:
-        return 0.0
-    return min(1.0, (t - CH_T0) / 0.3) * (1.0 if t < CH_T1 else max(0.0, 1 - (t - CH_T1) / 0.3))
-
-
-def draw_chain(img, t):
-    out = []
-    for i, x in enumerate(CH_X):
-        k = ramp(t, CH_LBL_T[i] - 0.1, 0.25)
-        vals = [v for v in CH_VALS[i] if v[0] - 0.1 <= t]
-        kv = ramp(t, CH_VALS[i][0][0] - 0.1, 0.25) if vals else 0.0
-        col = vals[-1][2] if vals else CH_COL[i]
-        rrect(img, x - 96, CH_Y - 46, x + 96, CH_Y + 46, 16, C3(DARK))
-        rrect_outline(img, x - 96, CH_Y - 46, x + 96, CH_Y + 46, 16, C3(mixc(M_DARK, col, max(0.5 * k, kv))), 3 + 2 * kv)
-        if i > 0:
-            cx_ = x - 105
-            poly(img, [(cx_ - 6, CH_Y - 11), (cx_ + 7, CH_Y), (cx_ - 6, CH_Y + 11)], C3(mixc(M_DARK, col, max(0.6 * k, kv))))
-        if k > 0.01:
-            blit(img, CH_LSPR[i], x, CH_Y - 21 * ease_io(kv), opacity=k)
-        if kv > 0.01:
-            tv, txt, c = vals[-1]
-            pop = pop_k(t, tv, 0.45)
-            blit(img, ch_val(txt, c), x, CH_Y + 16, opacity=kv, scale=1 + 0.25 * pop)
-            if pop > 0.01:
-                out.append((x, c, pop))
-    return out
-
-
-# ------------------------------------------------------------------ F: a network with trillions of connections
-NET_W, NET_H = 1000.0, 820.0
-
-
-def build_net(n=64, seed=12):
-    rng = np.random.default_rng(seed)
-    pts, tries = [(0.0, 0.0)], 0
-    while len(pts) < n and tries < 40000:
-        tries += 1
-        q = (float(rng.uniform(-NET_W / 2, NET_W / 2)), float(rng.uniform(-NET_H / 2, NET_H / 2)))
-        if all(math.dist(q, p) > 82 for p in pts):
-            pts.append(q)
-    P_ = np.asarray(pts)
-    edges = []
-    for i in range(len(P_)):
-        for j in range(len(P_)):
-            for ox in (-1, 0, 1):
-                for oy in (-1, 0, 1):
-                    if (ox, oy) == (0, 0) and j <= i:
-                        continue
-                    if (ox, oy) != (0, 0) and (ox, oy) < (0, 0):
-                        continue
-                    q = P_[j] + (ox * NET_W, oy * NET_H)
-                    if np.linalg.norm(q - P_[i]) < 150:
-                        edges.append((i, j, ox, oy))
-    return P_, edges
-
-
-NET_P, NET_E = build_net()
-HUB_ORDER = list(np.argsort(np.linalg.norm(NET_P, axis=1))[1:])
-_r5 = np.random.default_rng(31)
-NE_PH = _r5.uniform(0, 1, len(NET_E))
-NE_PER = _r5.uniform(0.7, 1.6, len(NET_E))
-NET_TOP, NET_BOT = 452, 1408
-
-
-def net_z(t):
-    return 1.0 - 0.6 * eramp(t, OVER_F - 0.2, CONN_F + 0.4 - OVER_F)
-
-
-def scene_network(img, glow, t):
-    z = net_z(t)
-    cx, cy = 540.0, 960.0
-    layer = img.copy()
-    gl = np.zeros_like(glow)
-    ke = ramp(t, OVER_F - 0.3, 0.6)                          # all the other connections fade in
-    act = 0.25 + 0.75 * ramp(t, SIGNALING_F - 0.2, 0.5)
-    tau = (t - T['F']) + 1.2 * ramp_int(t, SIGNALING_F - 0.2, 0.6)
-    nt = int(math.ceil((W / 2) / (NET_W * z))) + 1
-    mt = int(math.ceil((H / 2) / (NET_H * z))) + 1
-    tiles = [(a, b) for a in range(-nt, nt + 1) for b in range(-mt, mt + 1)]
-    if ke > 0.01:
-        col = C3(mixc(DARK, NEU_D, 0.25 + 0.75 * ke))
-        for (a, b) in tiles:
-            ox0, oy0 = cx + a * NET_W * z, cy + b * NET_H * z
-            for e, (i, j, ox, oy) in enumerate(NET_E):
-                x0, y0 = ox0 + NET_P[i][0] * z, oy0 + NET_P[i][1] * z
-                x1, y1 = ox0 + (NET_P[j][0] + ox * NET_W) * z, oy0 + (NET_P[j][1] + oy * NET_H) * z
-                if max(y0, y1) < NET_TOP - 20 or min(y0, y1) > NET_BOT + 20 or max(x0, x1) < -20 or min(x0, x1) > W + 20:
-                    continue
-                line(layer, x0, y0, x1, y1, col, max(1.5, 3 * z))
-                if True:
-                    f = (tau / NE_PER[e] + NE_PH[e]) % 1.0
-                    if f < 0.3 * act and ke > 0.3:
-                        q = f / (0.3 * act)
-                        x, y = x0 + (x1 - x0) * q, y0 + (y1 - y0) * q
-                        circle(layer, x, y, max(3, 6 * z), C3(YEL, ke))
-                        circle(gl, x / 2, y / 2, max(3, 7 * z), C3(YEL, 0.8 * ke), s=1.0)
-    # one neuron links to thousands of others (hub connections grow out)
-    kh = 1 - 0.55 * ke
-    nh = len(HUB_ORDER)
-    for r, j in enumerate(HUB_ORDER):
-        t0 = LINKS_F - 0.1 + (OTHERS_F + 0.2 - LINKS_F) * (r / nh) ** 0.8
-        g = eramp(t, t0, 0.3)
-        if g <= 0.01:
-            continue
-        x0, y0 = cx, cy
-        x1, y1 = cx + NET_P[j][0] * z * g, cy + NET_P[j][1] * z * g
-        line(layer, x0, y0, x1, y1, C3(mixc(NEU, YEL, 0.35), kh), max(1.5, 3 * z))
-        f = ((t - t0) * 1.4) % 1.0
-        if g > 0.99:
-            circle(layer, x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, max(3, 5 * z), C3(YEL, kh))
-    for (a, b) in tiles:
-        ox0, oy0 = cx + a * NET_W * z, cy + b * NET_H * z
-        for i, (px, py) in enumerate(NET_P):
-            x, y = ox0 + px * z, oy0 + py * z
-            if y < NET_TOP - 20 or y > NET_BOT + 20 or x < -20 or x > W + 20:
-                continue
-            if (a, b) != (0, 0) and ke < 0.02:
-                continue
-            kk = 1.0 if (a, b) == (0, 0) else ke
-            r = (24 if (i == 0 and (a, b) == (0, 0)) else 10) * z
-            circle(layer, x, y, r + 2.5, C3(mixc(DARK, NEU_D, kk)))
-            circle(layer, x, y, r, C3(mixc(DARK, NEU, kk)))
-    hx, hy = cx, cy
-    circle(gl, hx / 2, hy / 2, 26 * z, C3(YEL, 0.6 * (1 - ke) * ramp(t, LINKS_F - 0.2, 0.3)), s=1.0)
-    img[NET_TOP:NET_BOT] = layer[NET_TOP:NET_BOT]
-    glow[NET_TOP // 2:NET_BOT // 2] = cv2.add(glow[NET_TOP // 2:NET_BOT // 2], gl[NET_TOP // 2:NET_BOT // 2])
-    # texts + counter
-    seq_text(img, t, [(LINKS_F, OVER_F - 0.15, tx('1 NEURON → THOUSANDS', WHITE, 52))], y=535)
-    kc = ramp(t, OVER_F - 0.25, 0.25)
-    if kc > 0.01:
-        f = ease_out3(ramp(t, OVER_F - 0.25, CONN_F + 0.3 - OVER_F))
-        v = int(round(100 * f))
-        lbl = f'{v} TRILLION' + ('+' if v >= 100 else '')
-        blit(img, num_sprite(lbl, YEL if v >= 100 else WHITE, 92), 540, 535, opacity=kc, scale=1 + 0.12 * pop_k(t, CONN_F + 0.3, 0.4))
-        blit(img, tx('CONNECTIONS', WHITE, 46), 540, 615, opacity=kc * ramp(t, CONN_F - 0.1, 0.25))
-    # where the energy goes: most of it powers the signaling
-    kb = ramp(t, ALL_F - 0.15, 0.3)
-    if kb > 0.01:
-        y0, y1 = 1236, 1356
-        rrect(img, 120, y0, 960, y1, 24, C3(DARK, 0.92 * kb))
-        rrect_outline(img, 120, y0, 960, y1, 24, C3(M_DARK, kb), 3)
-        blit(img, sm("YOUR BRAIN'S ENERGY", M_HI, 26), 540, y0 + 28, opacity=kb)
-        bx0, bx1, by = 160, 920, y0 + 78
-        rrect(img, bx0, by - 22, bx1, by + 22, 12, C3((52, 62, 82), kb))
-        fm = 0.68 * eramp(t, MOST_F - 0.15, 0.7)
-        if fm > 0.01:
-            rrect(img, bx0, by - 22, bx0 + (bx1 - bx0) * fm, by + 22, 12, C3(YEL, kb))
-            circle(glow, (bx0 + (bx1 - bx0) * fm) / 2, by / 2, 20, C3(YEL, 0.6 * pop_k(t, MOST_F + 0.5, 0.6)), s=1.0)
-        ks = ramp(t, MOST_F + 0.2, 0.3) * kb
-        blit(img, sm('MOST: SIGNALING', (40, 30, 8), 26), bx0 + (bx1 - bx0) * 0.34, by + 1, opacity=ks)
-        blit(img, sm('OTHER', M_HI, 22), bx0 + (bx1 - bx0) * 0.84, by + 1, opacity=ks)
-
-
-# ------------------------------------------------------------------ G: different areas, different jobs (side view)
-GB = Xf(540, 925, 1.2)
-L_FRONT = np.asarray([(40, -330), (30, -238), (5, -170), (22, -100), (-8, -30), (-10, 8), (-80, 18), (-150, 30), (-215, 55),
-                      (-345, 75), (-345, -330)], np.float64)
-L_PAR = np.asarray([(40, -330), (30, -238), (5, -170), (22, -100), (-8, -30), (-10, 8), (80, -22), (150, 8), (200, 58),
-                    (188, -40), (212, -230), (225, -330)], np.float64)
-L_TEMP = np.asarray([(-345, 75), (-215, 55), (-150, 30), (-80, 18), (-10, 8), (80, -22), (150, 8), (200, 58), (205, 220),
-                     (-345, 220)], np.float64)
-L_OCC = np.asarray([(225, -330), (212, -230), (188, -40), (200, 58), (205, 220), (360, 220), (360, -330)], np.float64)
-LOBES = [('front', L_FRONT, YEL), ('par', L_PAR, GREEN), ('temp', L_TEMP, ORANGE), ('occ', L_OCC, CYAN)]
-EYE_L = (-345.0, 40.0)
-P_VIS = Path(smooth_open([(-318, 40), (-210, 70), (-60, 62), (90, 30), (200, -10), (262, -40)], 2))
-
-
-def draw_brain_regions(img, glow, X, tint, k=1.0):
-    """side-view brain with tinted lobes. tint: name -> 0..1 (front, par, temp, occ, cb, stem)"""
-    s = X.s
-    cst = mixc(BRAIN_L, ROSE, 0.75 * tint.get('stem', 0))
-    tube(img, X(STEM), 54 * s, cst, k)
-    if tint.get('stem', 0) > 0.01:
-        fline(glow, X(STEM) / 2, C3(ROSE, 0.8 * tint['stem']), 18 * s)
-    ce = X(ell(*CEREB_C, *CEREB_R))
-    fpoly(img, ce, C3(mixc(BRAIN_L, VIOLET, 0.75 * tint.get('cb', 0)), k))
-    fline(img, ce, C3(BRAIN_D, k), 4 * s + 1, closed=True)
-    for c in CEREB_LINES:
-        fline(img, X(c), C3(BRAIN_D, k), max(2, 4 * s))
-    if tint.get('cb', 0) > 0.01:
-        fline(glow, ce / 2, C3(VIOLET, 0.9 * tint['cb']), 10, closed=True)
-    out = X(BRAIN_OUT)
-    fpoly(img, out, C3(BRAIN, k))
-    x0, y0 = np.floor(out.min(0)).astype(int) - 4
-    x1, y1 = np.ceil(out.max(0)).astype(int) + 4
-    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
-    if any(tint.get(nm, 0) > 0.01 for nm, _, _ in LOBES):
-        bm = np.zeros((y1 - y0, x1 - x0), np.uint8)
-        cv2.fillPoly(bm, [np.round((out - (x0, y0)) * SC).astype(np.int32)], 255, cv2.LINE_AA, SH)
-        reg = img[y0:y1, x0:x1].astype(np.float32)
-        for nm, poly_, col in LOBES:
-            a = tint.get(nm, 0)
-            if a <= 0.01:
-                continue
-            lm = np.zeros_like(bm)
-            cv2.fillPoly(lm, [np.round((X(poly_) - (x0, y0)) * SC).astype(np.int32)], 255, cv2.LINE_AA, SH)
-            m = (np.minimum(bm, lm).astype(np.float32) / 255.0)[..., None] * 0.62 * a * k
-            reg = reg * (1 - m) + np.array(col, np.float32) * m
-            gm = cv2.resize(m[..., 0], ((x1 - x0) // 2, (y1 - y0) // 2))[..., None]
-            gy0, gx0 = y0 // 2, x0 // 2
-            gsl = glow[gy0:gy0 + gm.shape[0], gx0:gx0 + gm.shape[1]]
-            gsl[:] = np.clip(gsl.astype(np.float32) + gm[:gsl.shape[0], :gsl.shape[1]] * np.array(col, np.float32) * 0.35, 0, 255).astype(np.uint8)
-        img[y0:y1, x0:x1] = reg.astype(np.uint8)
-    for g in GYRI:
-        fline(img, X(g), C3(BRAIN_D, k), max(2, 6 * s))
-    fline(img, out, C3(BRAIN_D, k), 5 * s + 1, closed=True)
-
-
-def checklist_icon(img, glow, x, y, s, k, t0, t):
-    rrect(img, x - 46 * s, y - 58 * s, x + 46 * s, y + 58 * s, 10 * s, C3(WHITE, k))
-    rrect(img, x - 18 * s, y - 68 * s, x + 18 * s, y - 50 * s, 5 * s, C3(M_MID, k))
-    for j in range(3):
-        yy = y - 26 * s + j * 30 * s
-        line(img, x - 4 * s, yy, x + 32 * s, yy, C3(M_MID, k), max(2, 6 * s))
-        if t >= t0 + 0.25 * j:
-            q = ramp(t, t0 + 0.25 * j, 0.15)
-            polyline(img, [(x - 34 * s, yy), (x - 26 * s, yy + 8 * s * q), (x - 26 * s + 16 * s * q, yy - 10 * s * q)], C3(GREEN, k), max(2, 6 * s))
-
-
-def eye_icon(img, glow, x, y, s, k, t):
-    a = np.linspace(0, math.pi, 20)
-    top = np.stack([x - 46 * s * np.cos(a), y - 26 * s * np.sin(a)], 1)
-    bot = np.stack([x + 46 * s * np.cos(a), y + 26 * s * np.sin(a)], 1)
-    fpoly(img, np.concatenate([top, bot]), C3(WHITE, k))
-    circle(img, x, y, 19 * s, C3(CYAN, k))
-    circle(img, x, y, 9 * s, C3(DARK, k))
-    circle(img, x - 5 * s, y - 6 * s, 4 * s, C3(WHITE, k))
-    fline(img, np.concatenate([top, bot]), C3(M_MID, k), max(2, 4 * s), closed=True)
-
-
-def balance_icon(img, glow, x, y, s, k, t, t0):
-    ang = 0.32 * math.exp(-max(0.0, t - t0) * 2.2) * math.cos(max(0.0, t - t0) * 9) if t >= t0 else 0.32
-    poly(img, [(x, y - 4 * s), (x - 26 * s, y + 40 * s), (x + 26 * s, y + 40 * s)], C3(M_HI, k))
-    ca, sa = math.cos(ang), math.sin(ang)
-    L = 110 * s
-    line(img, x - L * ca, y - 6 * s - L * sa, x + L * ca, y - 6 * s + L * sa, C3(VIOLET, k), max(3, 12 * s))
+            x0 = cx + sd * Lz
+            x1 = x0 - sd * THIN_LEN
+            line(img, x0, cy + y, x1, cy + y, C3(tcol), 9)
+            for b in range(12):
+                circle(img, x0 - sd * (10 + 18 * b), cy + y, 5.5, C3(tcol))
+            if hl_thin > 0.01:
+                line(glow, x0 / 2, (cy + y) / 2, x1 / 2, (cy + y) / 2, C3(ACTIN, 0.7 * hl_thin), 6)
     for sd in (-1, 1):
-        circle(img, x + sd * L * ca, y - 22 * s + sd * L * sa, 16 * s, C3(VIOLET, k))
-    if t >= t0:
-        check_k = ramp(t, t0 + 0.9, 0.2) * k
-        if check_k > 0.01:
-            polyline(img, [(x + 120 * s, y - 52 * s), (x + 134 * s, y - 38 * s), (x + 160 * s, y - 70 * s)], C3(GREEN, check_k), max(3, 9 * s))
+        line(img, cx + sd * Lz, cy - Z_HALF, cx + sd * Lz, cy + Z_HALF, C3(BONE), 14)
+    phi, att, pull = head_state(t)
+    tip = mixc(MYO_HI, YEL, min(1.0, 0.45 * att + 0.55 * pull))
+    for y in THICK_Y:                                                   # thick threads with their grabbing heads
+        yy = cy + y
+        for sd in (-1, 1):
+            for j in range(6):
+                bx = cx + sd * (42 + 24 * j)
+                r = math.radians(phi + 5 * math.sin(j * 1.7 + y * 0.05))
+                Lh = 28 + 13 * att
+                for ev in (-1, 1):
+                    hx, hy = bx + sd * Lh * math.sin(r), yy + ev * (9 + Lh * math.cos(r))
+                    line(img, bx, yy + ev * 6, hx, hy, C3(MYO_HI), 6)
+                    circle(img, hx, hy, 8, C3(tip))
+                    if pull > 0.01:
+                        circle(glow, hx / 2, hy / 2, 6, C3(YEL, 0.8 * pull), s=1.0)
+        rrect(img, cx - THICK_HALF, yy - 11, cx + THICK_HALF, yy + 11, 11, C3(mixc(MYO, WHITE, 0.3 * hl_thick)))
+        if hl_thick > 0.01:
+            rrect_outline(glow, (cx - THICK_HALF) / 2, (yy - 11) / 2, (cx + THICK_HALF) / 2, (yy + 11) / 2, 6,
+                          C3(MYO_HI, 0.8 * hl_thick), 5)
+    ka = win(t, PULL_C - 0.1, T['D'] - 0.1)
+    if ka > 0.01:                                                       # the thin threads slide toward the middle
+        for sd in (-1, 1):
+            x = cx + sd * Lz
+            for yy in (cy - Z_HALF - 22, cy + Z_HALF + 22):
+                arrow(img, x + sd * 58, yy, x - sd * 14, yy, C3(GREEN, ka), 8, 22)
+    seq_text(img, t, [(BRAIN_C - 0.25, THICK_C - 0.1, TX_C[0]), (THICK_C - 0.1, PULL_C - 0.15, TX_C[1]),
+                      (PULL_C - 0.15, TEAM_C - 0.15, TX_C[2]), (TEAM_C - 0.15, T['D'], TX_C[3])], y=TXT_Y)
 
 
-G_TXT = [(AREAS_G - 0.2, FRONT_G, tx('DIFFERENT AREAS, DIFFERENT JOBS', WHITE, 44)),
-         (FRONT_G, BACK_G, tx('FRONT: PLANS & DECIDES', YEL, 50)),
-         (BACK_G, CEREB_G, tx('BACK: WHAT YOU SEE', CYAN, 50)),
-         (CEREB_G, STEM_G, tx('CEREBELLUM: BALANCE', VIOLET, 50)),
-         (STEM_G, T['H'] + 0.2, tx('BRAINSTEM: BREATHING + HEART', ROSE, 46))]
+# ------------------------------------------------------------------ D + E: the fiber shortens and pulls the bone; biceps vs triceps
+DE_S, DE_A1, DE_L1, DE_L2 = (205.0, 965.0), 5.0, 330.0, 300.0
 
 
-def scene_regions(img, glow, t):
-    X = GB
-    over = win(t, AREAS_G - 0.05, FRONT_G - 0.1, 0.25)
-    tint = {}
-    for j, nm in enumerate(('front', 'par', 'temp', 'occ', 'cb', 'stem')):
-        tint[nm] = over * ramp(t, AREAS_G - 0.05 + 0.14 * j, 0.2)
-    pulse = 0.85 + 0.15 * math.sin(t * 7)
-    tint['front'] = max(tint['front'], win(t, FRONT_G, BACK_G, 0.2) * pulse)
-    tint['occ'] = max(tint['occ'], win(t, BACK_G, CEREB_G, 0.2) * pulse)
-    tint['cb'] = max(tint['cb'], win(t, CEREB_G, STEM_G, 0.2) * pulse)
-    tint['stem'] = max(tint['stem'], ramp(t, STEM_G - 0.1, 0.2) * pulse)
-    draw_brain_regions(img, glow, X, tint)
-    # front / back orientation
-    blit(img, sm('← FRONT', M_LIGHT, 28), 122, 1338)
-    blit(img, sm('BACK →', M_LIGHT, 28), 962, 1338)
-    # front: plans and decides
-    kf = win(t, FRONT_G, BACK_G, 0.25)
-    if kf > 0.01:
-        x, y = X.pt(-175, -95)
-        checklist_icon(img, glow, x, y, 0.9, kf, PLANS_G, t)
-    # back: vision travels from the eye to the back of the brain
-    kv = win(t, BACK_G - 0.15, CEREB_G, 0.25)
-    if kv > 0.01:
-        ex, ey = X.pt(*EYE_L)
-        eye_icon(img, glow, ex, ey, 0.95, kv, t)
-        fl = Path(X(P_VIS.p))
-        fline(img, fl.p, C3(mixc(DARK, CYAN, 0.6), kv), 5)
-        dots_along(img, glow, fl, t - BACK_G, 520, 6, CYAN, kv, r=9, glow_k=0.9)
-        x, y = X.pt(262, -40)
-        circle(glow, x / 2, y / 2, 40, C3(CYAN, 0.6 * kv * ramp(t, BACK_G + 0.3, 0.3)), s=1.0)
-    # cerebellum: balance
-    kb = win(t, CEREB_G, STEM_G, 0.25)
+def de_flex(t):
+    f = 10.0 + 35 * eramp(t, SHORTER_D - 0.1, 0.45) + 50 * eramp(t, PULLS_D - 0.1, 0.6)
+    f -= 80 * eramp(t, T['E'] + 0.1, 0.7)
+    f += 100 * eramp(t, PULLS_E - 0.1, 0.75)
+    f -= 103 * eramp(t, PULLS2_E - 0.1, 0.7)
+    return f
+
+
+def de_geo(t):
+    return arm(DE_S, DE_A1, de_flex(t), DE_L1, DE_L2)
+
+
+def draw_stub(img, S, k=1.0):
+    rrect(img, -140, S[1] - 100, S[0] + 22, S[1] + 300, 70, C3(BODY_E, k))
+    rrect(img, -140, S[1] - 95, S[0] + 17, S[1] + 295, 66, C3(BODYC, k))
+
+
+def scene_arm(img, glow, t):
+    g = de_geo(t)
+    draw_stub(img, g['S'])
+    wob = 0.8 + 0.2 * math.sin(t * 9)
+    bic = max(win(t, FIBER_D - 0.1, T['E'] + 0.3) * wob, 0.9 * pop_k(t, PAIRS_E, 1.0), win(t, BICEPS_E - 0.1, STRAIGHT_E - 0.1) * wob)
+    tri = max(0.9 * pop_k(t, PAIRS_E + 0.3, 1.0), win(t, TRICEPS_E - 0.1, T['F'] + 0.3) * wob)
+    draw_arm(img, glow, g, bic=bic, tri=tri, tendon_g=win(t, PULLS_D - 0.1, T['E'] + 0.2), bone_g=win(t, BONE_W - 0.15, T['E'] + 0.2))
+    muscle_arrows(img, g['Ob'], g['Ib'], BIC, g['wb'], GREEN,
+                  max(win(t, SHORTER_D - 0.1, T['E'] - 0.05), win(t, PULLS_E - 0.1, STRAIGHT_E - 0.15)))
+    muscle_arrows(img, g['Ot'], g['It'], TRI, g['wt'], GREEN, win(t, PULLS2_E - 0.1, T['F'] + 0.1))
+    elbow_ring(img, glow, g, win(t, ELBOW_E - 0.1, STRAIGHT_E - 0.1), ELBOW_E, t)
+    seq_text(img, t, [(FIBER_D - 0.2, PULLS_D - 0.1, TX_D[0]), (PULLS_D - 0.1, T['E'] - 0.1, TX_D[1]),
+                      (T['E'] - 0.1, BICEPS_E - 0.15, TX_E[0]), (BICEPS_E - 0.15, STRAIGHT_E - 0.15, TX_E[1]),
+                      (STRAIGHT_E - 0.15, T['F'], TX_E[2])], y=TXT_Y)
+
+
+# ------------------------------------------------------------------ F: the push is a pull on the other side of the joint
+def f_geo(t):
+    return arm(P_S, P_A1, 82 - 82 * eramp(t, PUSH_F - 0.25, 0.55), P_L1, P_L2)
+
+
+def scene_push(img, glow, t):
+    g = f_geo(t)
+    draw_door(img, glow, eramp(t, PUSH_F + 0.05, 0.6))
+    draw_person(img)
+    draw_arm(img, glow, g, bic=0.0, tri=win(t, PUSH_F - 0.35, T['G'] + 0.3) * (0.8 + 0.2 * math.sin(t * 9)))
+    muscle_arrows(img, g['Ot'], g['It'], TRI, g['wt'], GREEN, win(t, PULL_F - 0.1, T['G'] + 0.1))
+    elbow_ring(img, glow, g, win(t, OTHER_F - 0.15, T['G'] + 0.1), OTHER_F, t)
+    seq_text(img, t, [(PUSH_F - 0.15, PULL_F - 0.15, TX_F[0]), (PULL_F - 0.15, T['G'], TX_F[1])], y=TXT_Y)
+
+
+# ------------------------------------------------------------------ G: a few fibers for a pencil, thousands for a heavy bag
+XS_C, XS_R = (540.0, 880.0), 250.0
+
+
+def build_fibers(sp=30.0, seed=21):
+    pts = []
+    rows = int(XS_R // (sp * 0.866)) + 1
+    for r in range(-rows, rows + 1):
+        y = r * sp * 0.866
+        for c in range(-10, 11):
+            x = c * sp + (sp / 2 if r % 2 else 0.0)
+            if math.hypot(x, y) < XS_R - 22:
+                pts.append((x, y))
+    pts = np.asarray(pts)
+    rng = np.random.default_rng(seed)
+    return pts, rng.permutation(len(pts)) / len(pts), rng.uniform(0, 2 * math.pi, len(pts))
+
+
+FIB_P, FIB_RANK, FIB_PH = build_fibers()
+
+
+def fire_frac(t):
+    return 0.06 * eramp(t, FEW_G - 0.1, 0.3) + 0.90 * ease_io(ramp(t, THOUS_G - 0.1, JOIN_G + 0.5 - THOUS_G))
+
+
+def draw_pencil(img, cx, cy, k=1.0):
+    x0, x1, hh = cx - 100, cx + 100, 15
+    rrect(img, x0, cy - hh, x0 + 26, cy + hh, 8, C3(ROSE, k))
+    rrect(img, x0 + 22, cy - hh, x0 + 38, cy + hh, 3, C3(M_LIGHT, k))
+    poly(img, [(x0 + 38, cy - hh), (x1 - 40, cy - hh), (x1 - 40, cy + hh), (x0 + 38, cy + hh)], C3(YEL, k))
+    line(img, x0 + 40, cy - 5, x1 - 42, cy - 5, C3(mixc(YEL, WHITE, 0.45), k), 4)
+    poly(img, [(x1 - 40, cy - hh), (x1, cy), (x1 - 40, cy + hh)], C3(SKIN, k))
+    poly(img, [(x1 - 14, cy - 5), (x1, cy), (x1 - 14, cy + 5)], C3(M_DARK, k))
+
+
+def draw_bag(img, cx, cy, k=1.0):
+    for j, col in enumerate((GREEN, ORANGE, ROSE)):
+        circle(img, cx - 46 + 46 * j, cy - 70, 24, C3(col, k))
+    body = [(cx - 82, cy - 64), (cx + 82, cy - 64), (cx + 98, cy + 88), (cx - 98, cy + 88)]
+    poly(img, body, C3(WOOD, k))
+    fline(img, np.array(body), C3(WOOD_D, k), 4, closed=True)
+    fline(img, arc(cx, cy - 64, 46, math.pi, 2 * math.pi, 20), C3(M_LIGHT, k), 9)
+
+
+def scene_team(img, glow, t):
+    cx, cy = XS_C
+    circle(img, cx, cy, XS_R + 12, C3(TENDON))
+    circle(img, cx, cy, XS_R + 6, C3(MUSCLE_D))
+    circle(img, cx, cy, XS_R, C3(mixc(DARK, MUSCLE_D, 0.55)))
+    frac = fire_frac(t)
+    ks = win(t, TEAMWORK_G - 0.15, TEAMWORK_G + 0.85)
+    xs = -XS_R + 2 * XS_R * ramp(t, TEAMWORK_G - 0.15, 0.9)
+    for (x, y), rk, ph in zip(FIB_P, FIB_RANK, FIB_PH):
+        e = (0.8 + 0.2 * math.sin(t * 17 + ph)) if rk < frac else 0.0
+        if ks > 0.01:
+            e = max(e, 0.7 * ks * math.exp(-((x - xs) / 50) ** 2))
+        X_, Y_ = cx + x, cy + y
+        circle(img, X_, Y_, 13, C3(mixc(MUSCLE, YEL, e)))
+        circle(img, X_ - 3, Y_ - 4, 4, C3(mixc(MUSCLE_HI, WHITE, e)))
+        if e > 0.05:
+            circle(glow, X_ / 2, Y_ / 2, 9, C3(YEL, 0.75 * e), s=1.0)
+    blit(img, sm('EACH DOT = ONE FIBER', M_LIGHT, 26), 540, 1166)
+    kp = ease_out3(ramp(t, LIFT_G - 0.15, 0.3))
+    if kp > 0.01:
+        draw_pencil(img, 260, 1262 - 40 * eramp(t, PENCIL_G - 0.05, 0.35), kp)
+        blit(img, sm('PENCIL', M_HI, 28), 260, 1372, opacity=kp)
+    kb = ease_out3(ramp(t, HEAVY_G - 0.15, 0.3))
     if kb > 0.01:
-        balance_icon(img, glow, 912, 1238, 1.0, kb, t, BAL_G)
-    # brainstem: breathing + heart rate (links to part 1 and part 2)
-    ks = ramp(t, STEM_G - 0.1, 0.3)
-    if ks > 0.01:
-        sx, sy = X.pt(108, 262)
-        hb = bump(((t - HEART_G) * 1.2) % 1.0, 0.25, 0.08) if t >= HEART_G - 0.2 else 0.0
-        bl = 0.5 - 0.5 * math.cos(2 * math.pi * (t - BREATH_G) / 1.6) if t >= BREATH_G - 0.2 else 0.0
-        for (hx, hy) in ((330, 1238), (480, 1238)):
-            fline(img, np.asarray([(sx, sy), (sx - 40, sy + 8), (hx + 40, hy - 10)]), C3(mixc(DARK, ROSE, 0.7), ks), 4)
-        draw_lung(img, glow, 330 - 34, 1238, 0.32, -1, breath=bl, k=ks * ramp(t, BREATH_G - 0.2, 0.25))
-        draw_lung(img, glow, 330 + 34, 1238, 0.32, 1, breath=bl, k=ks * ramp(t, BREATH_G - 0.2, 0.25))
-        mini_heart(img, glow, 480, 1232, 38, RED_B, ks * ramp(t, HEART_G - 0.2, 0.25), beat=hb)
-    seq_text(img, t, G_TXT, y=530)
+        lift = 30 * ease_io(ramp(t, THOUS_G, 1.4)) + 2.5 * math.sin(t * 23) * win(t, THOUS_G, JOIN_G + 0.6)
+        draw_bag(img, 820, 1252 - lift, kb)
+        blit(img, sm('HEAVY BAG', M_HI, 28), 820, 1372, opacity=kb)
+    seq_text(img, t, [(STRENGTH_G - 0.2, LIFT_G - 0.15, TX_G[0]), (LIFT_G - 0.15, HEAVY_G - 0.15, TX_G[1]),
+                      (HEAVY_G - 0.15, THOUS_G - 0.2, tx2((('HEAVY BAG: ', WHITE), ('?', YEL)), 54)), (THOUS_G - 0.2, T['H'], TX_G[2])], y=TXT_Y)
 
 
-# ------------------------------------------------------------------ H: the wiring crosses over (figure seen from behind)
-HEAD_C, HEAD_R = (540.0, 760.0), 150.0
-SHO_L, SHO_R = (372.0, 1000.0), (708.0, 1000.0)
-TORSO = chaikin([(332, 978), (748, 978), (724, 1180), (694, 1340), (386, 1340), (356, 1180)], 3)
+# ------------------------------------------------------------------ H: every pull makes heat; shivering warms you up
+LIMBS = (((-126, -200), (-176, 70)), ((126, -200), (176, 70)), ((-56, 130), (-64, 440)), ((56, 130), (64, 440)))
+_r6 = np.random.default_rng(6)
+SNOW = np.stack([_r6.uniform(150, 930, 26), _r6.uniform(0, 1, 26), _r6.uniform(0.7, 1.3, 26)], 1)
 
 
-def right_arm(t):
-    """shoulder -> elbow -> hand of the person's RIGHT arm (viewer's right: seen from behind); raises to wave"""
-    a = eramp(t, RIGHT_H - 0.1, 0.5)
-    wave = 0.16 * math.sin((t - RIGHT_H) * 9) * ramp(t, RIGHT_H + 0.35, 0.3)
-    th1 = math.radians(84) + (math.radians(-28) - math.radians(84)) * a       # upper arm angle (image coords)
-    th2 = th1 + math.radians(-58) * a + wave
-    el = (SHO_R[0] + 170 * math.cos(th1), SHO_R[1] + 170 * math.sin(th1))
-    hd = (el[0] + 160 * math.cos(th2), el[1] + 160 * math.sin(th2))
-    return el, hd
+def temp_v(t):
+    return 0.62 + 0.13 * eramp(t, HEAT_H - 0.1, 0.6) - 0.45 * eramp(t, COLD_H - 0.1, 0.5) + 0.40 * eramp(t, SHIVER_H + 0.2, 0.9)
 
 
-LEFT_ARM = ((340.0, 1168.0), (322.0, 1320.0))
-P_RL = smooth_open([(604, 770), (575, 850), (540, 905), (505, 945), (440, 985), SHO_L, LEFT_ARM[0], LEFT_ARM[1]], 2)
+def scene_heat(img, glow, t):
+    ksh = win(t, SHIVER_H - 0.1, WARM_H + 0.6)
+    X = Xf(540 + 7 * ksh * math.sin(t * 2 * math.pi * 16), 975, 0.80)
+    cold = win(t, COLD_H - 0.15, WARM_H + 0.3)
+    if cold > 0.01:
+        circle(glow, X.cx / 2, 975 / 2, 150, C3(BLUE_T, 0.22 * cold), s=1.0)
+    draw_body(img, glow, X)
+    act = max(win(t, PULL_H - 0.15, COLD_H - 0.2) * (0.75 + 0.25 * math.sin(t * 9)), ksh * (0.6 + 0.4 * abs(math.sin(t * 50))))
+    mc = mixc(MUSCLE_D, MUSCLE, 0.35 + 0.65 * act)
+    for a, b in LIMBS:
+        p = X([a, b])
+        fline(img, p, C3(mc), 30 * X.s)
+        if act > 0.01:
+            fline(glow, p / 2, C3(ROSE, 0.6 * act), 10)
+    for sx in (-1, 1):
+        fpoly(img, ell(*X.pt(sx * 52, -150), 44 * X.s, 34 * X.s, 30), C3(mc))
+    heat = max(win(t, HEAT_H - 0.25, COLD_H - 0.1), ramp(t, SHIVER_H + 0.3, 0.5))
+    if heat > 0.01:
+        ys = np.linspace(1120, 740, 40)
+        for j, x0 in enumerate((300, 352, 728, 780)):
+            xs = x0 + 10 * np.sin(ys / 38 + t * 7 + j)
+            fline(img, np.stack([xs, ys], 1), C3(ORANGE, 0.85 * heat), 5)
+            fline(glow, np.stack([xs, ys], 1) / 2, C3(ORANGE, 0.5 * heat), 5)
+    if cold > 0.01:
+        for x, y0, spd in SNOW:
+            y = 600 + ((y0 * 760 + (t - COLD_H) * 140 * spd) % 760)
+            for a in (0.0, 1.047, 2.094):
+                line(img, x - 9 * math.cos(a), y - 9 * math.sin(a), x + 9 * math.cos(a), y + 9 * math.sin(a), C3(WHITE, 0.9 * cold), 3)
+    if ksh > 0.01:
+        for sx in (-1, 1):
+            for j in range(3):
+                x = X.cx + sx * (215 + 18 * j)
+                polyline(img, [(x + 6 * (2 * (i % 2) - 1), 770 + i * 18) for i in range(6)], C3(BLUE_T, ksh), 4)
+    v = temp_v(t)
+    col = mixc(BLUE_B, ORANGE, min(1.0, max(0.0, (v - 0.3) / 0.45)))
+    draw_meter(img, glow, 912, 760, 1150, 34, v, col)
+    circle(img, 912, 1188, 36, C3(M_HI))
+    circle(img, 912, 1188, 30, C3(col))
+    blit(img, sm('WARMTH', M_HI, 26), 912, 1262)
+    seq_text(img, t, [(PULL_H - 0.25, COLD_H - 0.2, TX_H[0]), (COLD_H - 0.2, WARM_H - 0.15, TX_H[1]),
+                      (WARM_H - 0.15, T['I'], TX_H[2])], y=TXT_Y)
 
 
-def path_lr(t):
-    el, hd = right_arm(t)
-    return Path(smooth_open([(476, 770), (505, 850), (540, 905), (575, 945), (640, 985), SHO_R, el, hd], 2))
+# ------------------------------------------------------------------ I: heart and gut never wait for orders
+MB_I = Xf(540, 690, 0.22)
+HEART_P = (295.0, 1010.0)
+GUT = Path(smooth_open([(650, 822), (900, 845), (905, 930), (660, 950), (650, 1040), (900, 1060), (905, 1150), (660, 1170),
+                        (655, 1250), (880, 1272)], 3))
+GUT_U = np.linspace(0, 1, 150)
+GUT_P = GUT.at(GUT_U)
 
 
-def limb_pass(img, segs, w, col, k):
-    for a, b in segs:
-        line(img, a[0], a[1], b[0], b[1], C3(col, k), w)
-        for q in (a, b):
-            circle(img, q[0], q[1], w / 2, C3(col, k))
+def dashed(img, a, b, col, th, k, off):
+    a, b = np.asarray(a, np.float64), np.asarray(b, np.float64)
+    L = np.linalg.norm(b - a)
+    e = (b - a) / max(L, 1e-6)
+    s = -(off % 28.0)
+    while s < L:
+        s0, s1 = max(0.0, s), min(L, s + 16)
+        if s1 > s0:
+            line(img, *(a + e * s0), *(a + e * s1), C3(col, k), th)
+        s += 28
 
 
-def scene_cross(img, glow, t):
-    el, hd = right_arm(t)
-    arms = [(SHO_L, LEFT_ARM[0]), (LEFT_ARM[0], LEFT_ARM[1]), (SHO_R, el), (el, hd)]
-    limb_pass(img, arms, 78, BODY_E, 1.0)
-    fpoly(img, TORSO, C3(BODY_E))
-    rrect(img, 492, 880, 588, 1000, 20, C3(BODY_E))
-    limb_pass(img, arms, 70, BODYC, 1.0)
-    fpoly(img, squeeze(TORSO, (540, 1160), 0.985), C3(BODYC))
-    rrect(img, 497, 885, 583, 1000, 18, C3(BODYC))
-    for q in (LEFT_ARM[1], hd):
-        circle(img, q[0], q[1], 40, C3(BODY_E))
-        circle(img, q[0], q[1], 35, C3(BODYC))
-    circle(img, *HEAD_C, HEAD_R + 4, C3(BODY_E))
-    circle(img, *HEAD_C, HEAD_R, C3(BODYC))
-    # the two halves of the brain (seen from behind: left is left)
-    kl = win(t, LEFT_H, T['K'] + 0.3, 0.2) * (0.8 + 0.2 * math.sin(t * 9))
-    for sd, hl in ((-1, kl), (1, 0.0)):
-        cx = HEAD_C[0] + sd * 64
-        a = np.linspace(-math.pi / 2, math.pi / 2, 30)
-        half = np.stack([HEAD_C[0] + sd * 6 + sd * 112 * np.cos(a), HEAD_C[1] - 12 + 112 * np.sin(a)], 1)
-        fpoly(img, half, C3(mixc(BRAIN, YEL, 0.45 * hl)))
-        fline(img, half, C3(BRAIN_D), 4, closed=True)
-        for j in range(4):
-            yy = HEAD_C[1] - 80 + j * 44
-            pts = [(cx + sd * (-34 + 20 * u) * 1.0, yy + 10 * math.sin(u * 2.4 + j)) for u in np.linspace(0, 3, 9)]
-            polyline(img, pts, C3(BRAIN_D), 4)
-        if hl > 0.01:
-            fline(glow, half / 2, C3(YEL, 0.8 * hl), 8, closed=True)
-    # nerve pathways: they cross at the bottom of the brain
-    kp = ramp(t, WIRING_H - 0.15, 0.3)
-    P_LR = path_lr(t)
-    cg = bump(t, CROSS_H + 0.25, 0.45)
-    fline(img, P_RL, C3(mixc(DARK, BLUE_T, 0.75), kp), 6)
-    fline(img, P_LR.p, C3(mixc(DARK, YEL, 0.85), kp), 7)
-    if cg > 0.02:
-        circle(glow, 540 / 2, 905 / 2, 36, C3(YEL, 0.9 * cg), s=1.0)
-        circle(img, 540, 905, 14 + 6 * cg, C3(YEL, cg))
-    kx = win(t, CROSS_H - 0.1, LEFT_H, 0.2)
-    if kx > 0.01:
-        dots_along(img, glow, P_LR, t, 420, 4, YEL, kx, r=8)
-        dots_along(img, glow, Path(P_RL), t, 420, 4, BLUE_T, kx, r=8)
-    # a command from the LEFT brain runs to the RIGHT arm
-    if t >= MOVES_H - 0.35:
-        per = 0.8
-        n0 = int((t - MOVES_H + 0.35) // per)
-        for n in range(max(0, n0 - 1), n0 + 1):
-            u = (t - (MOVES_H - 0.35 + n * per)) / 0.6
-            if 0 <= u <= 1:
-                x, y = P_LR.at(u)[0]
-                pulse_dot(img, glow, x, y, 1.0, 1.0, 14)
-    if t >= RIGHT_H - 0.05:
-        g = 0.7 * (1 - ramp(t, T['K'], 0.3)) * (0.7 + 0.3 * math.sin(t * 10))
-        circle(glow, hd[0] / 2, hd[1] / 2, 34, C3(YEL, g), s=1.0)
-    blit(img, sm('YOUR LEFT', M_LIGHT, 26), 140, 1395)
-    blit(img, sm('YOUR RIGHT', M_LIGHT, 26), 940, 1395)
-    blit(img, sm('SEEN FROM BEHIND', M_MID, 24), 540, 462)
-    seq_text(img, t, [(WIRING_H - 0.2, LEFT_H, tx('THE WIRING CROSSES OVER', WHITE, 48)),
-                      (LEFT_H, T['K'] + 0.2, tx('LEFT BRAIN → RIGHT SIDE', YEL, 50))], y=532)
+def beat(t, t0, per=0.833):
+    if t < t0:
+        return 0.0
+    ph = (t - t0) % per
+    return math.exp(-ph / 0.1) + (0.6 * math.exp(-(ph - 0.2) / 0.08) if ph >= 0.2 else 0.0)
 
 
-# ------------------------------------------------------------------ K: teaser muscles + comment cards
-KSH, KEL = (318.0, 1010.0), (620.0, 1030.0)
-MB = Xf(196, 800, 0.27)
+def draw_gut(img, glow, t, k=1.0, move=0.0):
+    ub = 0.06 + 0.19 * max(0.0, t - (GUT_I - 0.2))                       # the food is pushed along
+    sq = ub - 0.06
+    r = 30 - 12 * move * np.exp(-((GUT_U - sq) / 0.025) ** 2) + 6 * np.exp(-((GUT_U - ub) / 0.03) ** 2)
+    for (x, y), rr in zip(GUT_P, r):
+        circle(img, x, y, rr + 4, C3(MUSCLE_D, k))
+    for (x, y), rr in zip(GUT_P, r):
+        circle(img, x, y, rr, C3(MUSCLE, k))
+    fline(img, GUT_P + np.array([-6.0, -9.0]), C3(MUSCLE_HI, 0.7 * k), 5)
+    bx, by = GUT.at(ub)[0]
+    circle(img, bx, by, 19, C3(mixc(FOOD, (0, 0, 0), 0.3), k))
+    circle(img, bx, by, 16, C3(FOOD, k))
+    circle(img, bx - 5, by - 6, 5, C3(mixc(FOOD, WHITE, 0.5), k))
+    if move > 0.01:
+        sx, sy = GUT.at(max(0.0, sq))[0]
+        circle(glow, sx / 2, sy / 2, 22, C3(ROSE, 0.7 * move * k), s=1.0)
 
 
-def flex_k(t):
-    return eramp(t, MOVE_K - 0.2, 0.45)
+def scene_auto(img, glow, t):
+    kb = 1 - 0.55 * ramp(t, HEART_I - 0.3, 0.4)
+    draw_brain(img, glow, MB_I, k=kb, glow_k=0.3 * kb)
+    brain_sparks(img, glow, MB_I, t * 1.2, k=kb)
+    ko = ramp(t, NEVER_I - 0.4, 0.3) * (1 - ramp(t, HEART_I - 0.3, 0.4))
+    if ko > 0.01:
+        for a, b in (((500, 748), (350, 905)), ((585, 748), (690, 815))):
+            dashed(img, a, b, YEL, 5, ko, t * 70)
+            kx = ko * ramp(t, WAIT_I - 0.05, 0.2)
+            if kx > 0.01:
+                red_x(img, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 20 + 6 * pop_k(t, WAIT_I, 0.4), kx)
+    kh = 0.45 + 0.55 * ramp(t, HEART_I - 0.2, 0.3)
+    hb = max(0.35 * beat(t, T['I'] - 0.15), beat(t, BEATS_I - 0.05))
+    mini_heart(img, glow, HEART_P[0], HEART_P[1], 92, RED_B, kh, beat=hb)
+    ke = ramp(t, BEATS_I - 0.1, 0.3)
+    if ke > 0.01:
+        xs = np.linspace(150, 440, 90)
+        ph = (((t - (BEATS_I - 0.05)) / 0.833 + 0.27) - (440 - xs) / 290 * 1.6) % 1.0
+        fline(img, np.stack([xs, 1190 - 70 * ecg_wave(ph)], 1), C3(GREEN, ke), 4)
+    draw_gut(img, glow, t, 0.45 + 0.55 * ramp(t, GUT_I - 0.2, 0.3), move=ramp(t, GUT_I - 0.2, 0.3))
+    blit(img, sm('HEART', ROSE, 30), HEART_P[0], 1345, opacity=kh)
+    blit(img, sm('GUT', ORANGE, 30), 780, 1345, opacity=0.45 + 0.55 * ramp(t, GUT_I - 0.2, 0.3))
+    seq_text(img, t, [(NEVER_I - 0.2, HEART_I - 0.2, TX_I[0]), (HEART_I - 0.2, GUT_I - 0.25, TX_I[1]),
+                      (GUT_I - 0.25, T['K'], TX_I[2])], y=TXT_Y)
+
+
+# ------------------------------------------------------------------ K: teaser bones + comment cards
+def draw_bone(img, glow, cx, cy, s, ang, k=1.0, inside=0.0, alive=0.0, t=0.0):
+    ca, sa = math.cos(ang), math.sin(ang)
+
+    def R(x, y):
+        return (cx + s * (x * ca - y * sa), cy + s * (x * sa + y * ca))
+    ends = [R(sx * 236, sy * 38) for sx in (-1, 1) for sy in (-1, 1)]
+    a, b = R(-220, 0), R(220, 0)
+    for extra, col in ((7, BONE_D), (0, BONE)):
+        line(img, a[0], a[1], b[0], b[1], C3(col, k), (72 + extra) * s)
+        for q in ends:
+            circle(img, q[0], q[1], (54 + extra / 2) * s, C3(col, k))
+    if inside > 0.01:
+        m0, m1 = R(-178, 0), R(178, 0)
+        line(img, m0[0], m0[1], m1[0], m1[1], C3(mixc(BONE, (190, 40, 60), 0.85 * inside), k), 34 * s)
+        for sx in (-1, 1):
+            for j in range(10):
+                q = R(sx * (226 + 24 * math.cos(j * 2.4)), 44 * math.sin(j * 1.7))
+                circle(img, q[0], q[1], 7 * s, C3(mixc(BONE, BONE_D, inside), k), th=2)
+        polyline(img, [R(-60, -50), R(-60, 0), R(120, 0)], C3(mixc(BONE, RED_B, inside), k), 6 * s)
+    if alive > 0.01:
+        m0, m1 = R(-178, 0), R(178, 0)
+        line(glow, m0[0] / 2, m0[1] / 2, m1[0] / 2, m1[1] / 2, C3(RED_B, alive * (0.6 + 0.4 * math.sin(t * 7)) * k), 12)
+        for j in range(9):
+            q = R(-160 + 40 * j, 9 * math.sin(j * 2.1 + t * 3))
+            tw = 0.5 + 0.5 * math.sin(t * 6 + j * 1.3)
+            circle(img, q[0], q[1], 5 * s, C3(mixc((255, 200, 214), WHITE, tw), alive * k))
 
 
 def scene_teaser(img, glow, t):
-    f = flex_k(t) * (1 - 0.08 * math.sin(max(0.0, t - MOVE_K) * 5) * ramp(t, MOVE_K + 0.4, 0.3))
-    th = math.radians(12) + (math.radians(-78) - math.radians(12)) * f
-    hd = (KEL[0] + 270 * math.cos(th), KEL[1] + 270 * math.sin(th))
-    segs = [(KSH, KEL), (KEL, hd)]
-    limb_pass(img, segs, 96, BODY_E, 1.0)
-    limb_pass(img, segs, 88, BODYC, 1.0)
-    circle(img, hd[0], hd[1], 52, C3(SKIN_D))
-    circle(img, hd[0], hd[1], 47, C3(SKIN))
-    circle(img, KSH[0] - 10, KSH[1], 62, C3(BODY_E))
-    circle(img, KSH[0] - 10, KSH[1], 57, C3(BODYC))
-    # biceps contracts and bulges
-    mx, my = (KSH[0] + KEL[0]) / 2 + 20, (KSH[1] + KEL[1]) / 2 - 38 - 18 * f
-    rx, ry = 118 - 22 * f, 34 + 30 * f
-    e = ell(mx, my, rx, ry, 60)
-    fpoly(img, e, C3(MUSCLE))
-    fline(img, e, C3(MUSCLE_D), 4, closed=True)
-    fpoly(img, ell(mx - 18, my - ry * 0.35, rx * 0.45, ry * 0.28, 30), C3(MUSCLE_HI))
-    for j in range(3):
-        xx = mx - rx * 0.5 + j * rx * 0.5
-        line(img, xx - 10, my - ry * 0.6, xx + 10, my + ry * 0.6, C3(MUSCLE_D), 3)
-    mg = 0.7 * pop_k(t, MUSCLES_K, 0.9) + 0.8 * ramp(t, MOVE_K - 0.1, 0.3) * (0.7 + 0.3 * math.sin(t * 8))
-    if mg > 0.01:
-        fline(glow, e / 2, C3(ROSE, min(1.0, mg)), 10, closed=True)
-    # a thought becomes a move: brain -> nerve -> muscle
-    draw_brain(img, glow, MB, glow_k=0.5 + 0.5 * ramp(t, THOUGHT_K - 0.2, 0.3))
-    brain_sparks(img, glow, MB, t * 1.4)
-    nerve = Path(smooth_open([MB.pt(100, 270), (238, 900), (300, 950), (mx - 40, my - ry * 0.5)], 2))
-    fline(img, nerve.p, C3(mixc(DARK, YEL, 0.75)), 6)
-    if t >= THOUGHT_K - 0.15:
-        u = ramp(t, THOUGHT_K - 0.15, MOVE_K - THOUGHT_K)
-        if u < 1:
-            x, y = nerve.at(u)[0]
-            pulse_dot(img, glow, x, y, 1.0, 1.0, 14)
-    kt = ramp(t, THOUGHT_K - 0.2, 0.3) * (1 - ramp(t, FOLLOW_S - 0.6, 0.3))
-    if kt > 0.01:
-        blit(img, sm('THOUGHT', YEL, 28), 196, 690, opacity=kt)
-    km = ramp(t, MOVE_K - 0.1, 0.25) * (1 - ramp(t, FOLLOW_S - 0.6, 0.3))
-    if km > 0.01:
-        blit(img, sm('MOVE!', YEL, 32), hd[0] + 80, hd[1] - 20, opacity=km, scale=1 + 0.3 * pop_k(t, MOVE_K, 0.4))
-    if t >= MUSCLES_K - 0.1:
-        blit(img, SPR_PART4, W / 2, 1182, opacity=ease_out3((t - MUSCLES_K + 0.1) / 0.3))
+    kb = ease_out3(ramp(t, NEXT_K - 0.1, 0.4))
+    pk = pop_k(t, BONES_K, 0.45)
+    draw_bone(img, glow, 540, 900, (0.7 + 0.3 * kb) * (1 + 0.12 * pk), math.radians(-8 + 5 * math.sin(t * 1.4)), kb,
+              inside=eramp(t, SKEL_K - 0.1, 0.4), alive=ramp(t, ALIVE_K - 0.1, 0.3), t=t)
+    if t >= BONES_K - 0.1:
+        blit(img, SPR_PART5, W / 2, 1182, opacity=ease_out3((t - BONES_K + 0.1) / 0.3))
+    seq_text(img, t, [(SKEL_K - 0.15, FOLLOW_S - 0.5, TX_K)], y=TXT_Y)
     kc = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
     if kc > 0.01:
-        blit(img, tx('WHICH HAND DO YOU WRITE WITH?', WHITE, 44), 540, 512, opacity=kc)
-        for x, key, col in ((298, 'LEFT-HANDED', BLUE_T), (782, 'RIGHT-HANDED', ROSE)):
+        blit(img, tx('CAN YOU WIGGLE YOUR EARS?', WHITE, 44), 540, 512, opacity=kc)
+        for x, key, col in ((298, 'YES!', GREEN), (782, 'NOPE', ROSE)):
             rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
             rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
             blit(img, fit(tx(key, WHITE, 46), 400), x, 607, opacity=kc)
@@ -1121,23 +973,25 @@ def scene_teaser(img, glow, t):
 
 
 # ------------------------------------------------------------------ labels, scenes, frame
-LABELS = [('CELL BODY', WHITE, 300, 726, lambda t: cell_xf(t).pt(-300, -60), T['C'] + 0.15, T['D'] - 0.3),
-          ('DENDRITES', O2C, 190, 1335, lambda t: cell_xf(t).pt(*DEND[TIPS[9]]['p1']), BRANCH_C - 0.05, T['D'] - 0.3),
-          ('AXON', YEL, 780, 1335, lambda t: cell_xf(t).pt(60, 18), AXON_C - 0.05, T['E'] - 0.35),
-          ('AXON TERMINAL', WHITE, 230, 712, lambda t: syn_xf(t).pt(-210, -130), SYN_S + 0.3, T['F'] - 0.4),
-          ('SYNAPSE', YEL, 540, 712, lambda t: syn_xf(t).pt(0, -120), SYN_E - 0.05, T['F'] - 0.4),
-          ('NEXT NEURON', WHITE, 862, 712, lambda t: syn_xf(t).pt(250, -200), SYN_S + 0.6, T['F'] - 0.4),
-          ('CHEMICAL MESSENGERS', GREEN, 540, 1350, lambda t: syn_xf(t).pt(-6, 40), CHEM_E + 0.3, T['F'] - 0.4),
-          ('FRONTAL LOBE', YEL, 250, 660, lambda t: GB.pt(-200, -170), FRONT_G - 0.05, BACK_G - 0.2),
-          ('OCCIPITAL LOBE', CYAN, 838, 660, lambda t: GB.pt(262, -110), BACK_G - 0.05, CEREB_G - 0.2),
-          ('CEREBELLUM', VIOLET, 600, 1345, lambda t: GB.pt(225, 160), CEREB_G - 0.05, STEM_G - 0.2),
-          ('BRAINSTEM', ROSE, 760, 1340, lambda t: GB.pt(108, 238), STEM_G - 0.05, T['H'] - 0.3),
-          ('LEFT BRAIN', YEL, 200, 640, lambda t: (470, 740), LEFT_H - 0.05, T['K'] - 0.35),
-          ('RIGHT ARM', YEL, 885, 610, lambda t: right_arm(t)[1], RIGHT_H - 0.05, T['K'] - 0.35)]
+LABELS = [('MUSCLE', ROSE, 175, 640, lambda t: (350, 640), MUSCLE_B - 0.05, T['C'] - 0.4),
+          ('FIBERS', WHITE, 175, 935, lambda t: (600 - fib_len(t) / 2, 935), FIBERS_B - 0.05, T['C'] - 0.4),
+          ('THREADS', ACTIN, 175, 1225, lambda t: (330, 1205), THREADS_B - 0.05, T['C'] - 0.4),
+          ('THIN THREADS', ACTIN, 285, 1332, lambda t: (SAR_C[0] - LZ0 + sar_off(t) + 70, SAR_C[1] + 182), THIN_C - 0.05, T['D'] - 0.4),
+          ('THICK THREADS', MYO_HI, 790, 1332, lambda t: (SAR_C[0] + 120, SAR_C[1] + 129), THICK_C - 0.05, T['D'] - 0.4),
+          ('BICEPS', ROSE, 830, 700, lambda t: bic_top(de_geo(t)), FIBER_D - 0.05, T['E'] - 0.35),
+          ('TENDON', WHITE, 850, 1240, lambda t: tendon_pt(de_geo(t)), PULLS_D - 0.05, T['E'] - 0.35),
+          ('BONE', YEL, 860, 830, lambda t: forearm_pt(de_geo(t)), BONE_W - 0.05, T['E'] - 0.35),
+          ('BICEPS', ROSE, 830, 700, lambda t: bic_top(de_geo(t)), PAIRS_E - 0.05, T['F'] - 0.35),
+          ('TRICEPS', VIOLET, 400, 1262, lambda t: tri_bot(de_geo(t)), PAIRS_E + 0.2, T['F'] - 0.35),
+          ('ELBOW', YEL, 850, 1180, lambda t: tuple(de_geo(t)['E']), ELBOW_E - 0.05, STRAIGHT_E - 0.15),
+          ('TRICEPS', VIOLET, 440, 1290, lambda t: tri_bot(f_geo(t)), PULL_F - 0.05, T['G'] - 0.35),
+          ('JOINT', YEL, 660, 1290, lambda t: tuple(f_geo(t)['E']), JOINT_F - 0.1, T['G'] - 0.35)]
 
-SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_neurons), (T['C'] - 0.15, scene_cell),
-          (SYN_S, scene_synapse), (T['F'] - 0.15, scene_network), (T['G'] - 0.15, scene_regions), (T['H'] - 0.15, scene_cross),
-          (T['K'] - 0.15, scene_teaser)]
+SCENES = [(0.0, scene_hook), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_inside), (T['C'] - 0.15, scene_sarcomere),
+          (T['D'] - 0.15, scene_arm), (T['F'] - 0.15, scene_push), (T['G'] - 0.15, scene_team), (T['H'] - 0.15, scene_heat),
+          (T['I'] - 0.15, scene_auto), (T['K'] - 0.15, scene_teaser)]
+
+
 FADE = 0.25
 
 
@@ -1159,12 +1013,6 @@ def render_core(t):
             frame = cv2.addWeighted(frame, 1 - a, tmp, a, 0)
         else:
             fn(frame, glow, t)
-    ca = chain_alpha(t)
-    if ca > 0.01:
-        gl = []
-        frame = with_alpha(frame, ca, lambda f: gl.extend(draw_chain(f, t)))
-        for x, col, p in gl:
-            circle(glow, x, CH_Y, 110, C3(col, 0.45 * p * ca), th=20, s=0.5)
     if t >= FOLLOW_S - 0.1:
         fa = min(1, (t - FOLLOW_S + 0.1) / 0.25)
         pulse = 1 + 0.05 * math.sin((t - FOLLOW_S) * 8)
