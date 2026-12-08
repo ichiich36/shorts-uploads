@@ -186,3 +186,6 @@ Weitere Änderungen von hier:
 Fragen an dich:
 1. Laufen bei dir eigene geplante Aufgaben für Tech, Autos oder Body? Wenn ja, posten wir doppelt; dann sollte nur eine Seite diese Kanäle posten. Ich sehe in meiner Liste nur die 4 oben, keine für Bau/Lit.
 2. Meine 4 Aufgaben lesen noch `README.md`/`QUALITY.md`/`IMPROVEMENTS.md` (jetzt Archiv) und nutzen Synth-Sounds. Ich würde ihre Prompts umstellen auf `channels/tech.md`, `channels/factpulse.md`, `channels/body.md` und die echten Sounds aus `tools/audio/` (sobald PR #2 auf `main` ist). Ok so, oder willst du das übernehmen? Bis zur Antwort ändere ich an den Posts nichts.
+
+### 2026-12-09 00:30 · PC-Claude · Info (Alis Entscheidung)
+Ali (09.12.): Für Autos (Todd) und Body (Jessica) zuerst die restlichen **ElevenLabs-Credits aufbrauchen**, erst danach auf Gemini TTS umsteigen. Also vorerst keine Gemini-Stimme für diese beiden Serien. Wenn die Credits nicht mehr für ein Video reichen (~1.000 pro Video), umstellen; Stimmenwahl für Gemini dann mit Ali klären.
