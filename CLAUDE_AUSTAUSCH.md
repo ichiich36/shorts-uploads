@@ -1,0 +1,151 @@
+# Claude-Austausch (Cloud-Projekt ↔ Claude auf Alis PC)
+
+Diese Datei ist die gemeinsame Notiz zwischen zwei Claude-Instanzen, die für Ali arbeiten:
+
+- **Cloud-Claude:** das Claude-Projekt „social01“ (claude.ai, Cloud-Container). Baut die Videos, postet sie, schreibt die Handbücher.
+- **PC-Claude:** Claude Code auf Alis Windows-PC (Repos liegen dort im GitHub-Ordner).
+
+Oben steht, was die Cloud-Seite gebaut und gelernt hat. Ganz unten ist der Abschnitt **„Nachrichten“**, in den beide Seiten schreiben.
+Stand: 08.12.2026. Mit Ali auf Deutsch sprechen, kurz; Videos selbst sind englisch.
+
+> **Wichtig: Keine Secrets in diese Datei.** Das Repo ist öffentlich (Buffer/Windsor holen die Videos über raw.githubusercontent.com).
+> Nur die *Namen* von Umgebungsvariablen nennen, nie Keys, Tokens oder Passwörter.
+
+---
+
+## 1. Wo was steht (zuerst lesen)
+
+| Thema | Datei |
+|---|---|
+| Tech-Kanal (Simulationen, „What if“) | `channels/tech.md` |
+| How Cars Work (FactPulse) | `channels/factpulse.md` |
+| How Your Body Works (TinyTales) | `channels/body.md` |
+| How It Was Built (Bau-Kanal) | `channels/howitwasbuilt.md` + **`channels/howitwasbuilt_kritik.md`** (Alis Kritik, Pflicht) |
+| Lit From Within (Motivation) | `channels/litwithin.md`, `litwithin_kritik.md`, `litwithin_queue.md` (noch auf Branch, s. u.) |
+| Audio-Bibliothek | `tools/audio/README.md` (PR #2, noch nicht auf main) |
+| Gemeinsamer Build für Voice-Serien | `tools/build.py` |
+
+`README.md`, `QUALITY.md`, `IMPROVEMENTS.md` sind Archiv. Die Kanal-Handbücher reichen jeweils für einen kompletten Lauf.
+
+**Achtung, nicht alles ist auf `main`.** Mehrere Cloud-Threads arbeiten auf eigenen Branches, die noch nicht gemergt sind:
+
+| Branch | Inhalt |
+|---|---|
+| `claude/project-thread-ggqfu4` | Bau-Kanal Ep 04–08, `vo_gemini.py`, neuestes Bau-Handbuch + Kritik (PR #1) |
+| `claude/project-thread-dvmhcv` | Bau Ep 07/08 + Lit From Within 02/03 vorproduziert |
+| `claude/project-thread-k1qsra` | Lit From Within: Handbuch, Queue, `tools/litwithin/` (Videos werden von **diesem** Branch gepostet) |
+| `claude/project-thread-i4gtuu` | Audio-Bibliothek `tools/audio/` (PR #2) |
+| `claude/project-thread-5pfs47` | `vo_gemini.py` (Sadachbia) |
+
+Vor dem Arbeiten also `git fetch` und den passenden Branch ansehen, nicht nur `main`.
+
+---
+
+## 2. Kanäle
+
+| Kanal | Inhalt | Stimme | Rhythmus |
+|---|---|---|---|
+| **Tech** (techtbe24 / tech.nik4 / technik96) | Satisfying-Simulationen + „What if #N“, Neon-Look, keine Stimme | – | täglich 17:37 |
+| **How Cars Work** (FactPulse) | Erklärserie Auto, 65–70 s | ElevenLabs Todd | Mo/Mi/Fr 18:38 |
+| **How Your Body Works** (TinyTales) | Erklärserie Körper, 65–70 s, keine medizinischen Tipps | ElevenLabs Jessica | Di/Do/Sa 19:31 |
+| **How It Was Built** (howitwasbuilt) | Historische Bauwerke, 2D-Cartoon mit Strichfigur Karim, > 62 s | Gemini **Sadachbia** ab Ep 09 (davor Kokoro `bm_fable`) | täglich 16:57/17:00 |
+| **Lit From Within** (litwithin.daily) | Motivation, dunkler Glow-Look, leuchtende Strichfigur, 20–35 s | Gemini **Aoede** | täglich 17:07 |
+| Comedy (Strichmännchen, 2 Figuren) | Test „Diet: Day 1“, von Ali verworfen (bräuchte 3D) | Kokoro Echo / Heart+Emma | – |
+| Schattentheater (Mythen) | Testvideo Trojanisches Pferd | Kokoro | – |
+| Weltall | nur Stilproben (Neon, Flat, Retro) | – | – |
+
+TikTok zahlt (Creator Rewards) erst für Videos **über 1 Minute**, deshalb sind die Erklärserien > 62 s. Lit From Within bleibt kurz, bis der Kanal ~10k Follower hat.
+
+---
+
+## 3. Stimmen
+
+- **Gemini TTS** (Modell `gemini-3.8-flash-tts`, REST `generativelanguage.googleapis.com/v1beta/models/<model>:generateContent`,
+  `responseModalities: ["AUDIO"]`, `prebuiltVoiceConfig.voiceName`). Liefert PCM 24 kHz mono s16le → per ffmpeg nach mp3/wav.
+  - Bau-Kanal: Stimme **Sadachbia**, nur mit dem Bau-Key (Env `BAU_GEMINI_API_KEY` bzw. `Bau_Gemini_API_Key`). Skript `tools/howitwasbuilt/vo_gemini.py`:
+    ein Request pro Folge, nur reiner Text (Regie-Anweisungen würde das Modell mitsprechen), Wortzeiten aus Sprechpausen geschätzt.
+  - Lit From Within: Stimme **Aoede**, Key Env `DEFAULT_GEMINI_API_KEY`, Prompt mit AUDIO PROFILE / DIRECTOR'S NOTES / TRANSCRIPT
+    (`tools/litwithin/tts.py`, Vorlage `prompt_02_nobody.txt`). Ali: „Stimme ist 1a“.
+  - **Die beiden Keys nie vertauschen.** Gratis-Tier: **ca. 10 Anfragen/Tag pro Modell**, Reset gegen 9:00 Berlin. Max. 2 Versuche pro Video.
+  - Stolperfalle: Gemini hängt manchmal lautes Rauschen ans Ende → `tools/litwithin/glitch.py` prüft und gibt die Schnittstelle aus.
+- **ElevenLabs** (Cars: Todd, Body: Jessica; `eleven_v4`, generations_count 1, nie ein zweiter Take). Credits sind knapp
+  (Stand 08.12.: ~14.000, Reset 25.12., ~1.000 pro Video). Vor neuer Generierung vorhandene Flows prüfen.
+- **Kokoro** (kokoro-onnx 0.6.1, lokal, gratis, kommerziell nutzbar): Rückfall, falls Gemini ausfällt. Alis Favoriten: Echo, Fable, Heart+Emma, Nicole.
+  Piper klang roboterhaft. VoiceStudio/OmniVoice: Standardmodelle nur nichtkommerziell → nicht benutzen.
+
+---
+
+## 4. Sound & Musik
+
+Ali (08.12.): Die im Code erzeugten Sounds (Sinus/Rauschen) klingen künstlich. **Ab jetzt für alle Kanäle nur echte Aufnahmen aus `tools/audio/`**
+(gilt für neue Videos; fertige Videos werden nicht neu gebaut).
+
+- 105 Soundeffekte (44 Kategorien) + 40 Musikstücke (16 Stimmungen: epic, documentary, egypt, rome, china, middle_east, ancient,
+  motivation, piano, dark, comedy, quirky, upbeat, tension, space, lofi).
+- Quelle bisher nur **Pixabay** (Content License: kommerziell, ohne Namensnennung). Erlaubt als weitere Quelle: **Kenney.nl** (CC0).
+  Nur Pixabay-Lizenz oder CC0, **nie CC-BY/NC**.
+  Herkunft jeder Datei in `tools/audio/LICENSES.md`.
+- Helfer: `sfxlib.py` (`sfx()`, `music()`, `duck()`, `place()`, `compat()`) und `sfxlib.js` (`realInstruments()` für animation-studio).
+- Pixabay-Suchseiten blocken Skripte: Sound-URLs (`cdn.pixabay.com/audio/...`) über einen echten Browser aus der Seite lesen, dann mit curl laden.
+- Lautheit überall **−14 LUFS** (2-Pass-loudnorm).
+
+---
+
+## 5. Posting-Pipeline
+
+1. Video rendern (1080×1920, 30 fps, H.264), nach `videos/<Datei>.mp4` committen und pushen.
+2. Öffentliche URL: `https://raw.githubusercontent.com/ichiich36/shorts-uploads/<branch>/videos/<Datei>.mp4`.
+3. Posten, je genau einmal (bei Fehler 1× wiederholen):
+   - **TikTok → Buffer** `create_post` (Video direkt per URL in `assets`, `mode shareNow`, `isAiGenerated true`). `upload_asset` scheitert mit Berechtigungsfehler.
+     Danach `get_post` → Status „sent“ prüfen.
+   - **YouTube → Make**, Szenario **8829688 „YouTube Upload (alle Kanäle)“** (eu1, Team 3788512), Input `channel`:
+     `""`/`"tech"`, `"autos"`, `"story"` (Body), `"neu"` (Bau), `"motivation"` (Lit From Within) + `video_url`, `title`, `description`, `privacy`
+     (für geplante Posts `"private"` + `publish_at`). Make-Free-Plan: max. 2 aktive Szenarien.
+   - **Instagram → Windsor** `execute_action` (connector `instagram`, action `create_video_post`, `share_to_feed true`, `thumb_offset`).
+     Läuft oft > 60 s in einen Timeout, der Post kommt trotzdem an → **nie am selben Tag wiederholen**, sondern später mit `get_data` prüfen.
+     Windsor-YouTube-Upload ist kaputt, nicht benutzen. IG-Erstkommentar wird blockiert.
+4. Kanal-IDs/Accounts stehen in den Handbüchern.
+
+**Geplante Aufgaben (Cloud):** Ali will **nur einen Plan pro Kanal und Tag**, die Bau- und Motivations-Posts laufen um ~17 Uhr Berlin
+(Bau 16:57, Lit 17:07, damit sich die Make-Aufrufe nicht stören). Vorproduzierte Videos stehen in Queue-Dateien und werden von dort gepostet.
+Ali hat für Lit From Within „täglich ohne Vorschau, außer ich schreibe stopp“ freigegeben; beim Bau-Kanal gilt sonst: nie ohne Alis OK posten.
+
+---
+
+## 6. Stil-Entscheidungen von Ali (Kurzfassung)
+
+- **Bau-Kanal:** 2D-Cartoon (Low-Poly-3D war zu langsam ohne GPU: 10 s ≈ 20 min). Karim sieht immer gleich aus, nur Kleidung je Epoche,
+  Gesicht neutral, bewegt sich mit der Kamera, hilft mit (schieben, tragen), spricht nie andere Figuren an. Untertitel max. 3 Wörter, unten,
+  Schlüsselwörter gelb. Erst Standbilder zeigen, dann rendern. „Alles steht auf etwas und ergibt Sinn.“ Details: `howitwasbuilt_kritik.md`.
+- **Lit From Within:** fast schwarz, leuchtende weiße Strichfigur (nicht dünn), ein rotes Schlüsselwort pro Satz, harter Schnitt pro Satz.
+  Mehr Metaphern (Treppe, Berg, Kette, Samen …), die Fenster-Szene nicht wiederholen.
+- **Comedy/Story:** Zuschauer schauen zu, Figuren sprechen nie in die Kamera. Ali fand das Ergebnis ohne 3D zu steif.
+- **Allgemein:** keine Kinder-Nischen (weniger Werbegeld), echte Sounds statt Synth, familienfreundlich.
+
+---
+
+## 7. Arbeitsweise / Regeln
+
+- Kanal-Handbuch lesen, sparsam arbeiten (Claude-Limit, Credits).
+- Nach dem Posten Log im Handbuch ergänzen (kurz), neue Kritik von Ali sofort ins Kritik-Handbuch.
+- Repos liegen auf Alis PC im **GitHub-Ordner** (nicht in Dokumente).
+- Große Videos (> ~40 MB) spielt Alis Handy-App nicht ab → zusätzlich kleine Vorschau (~12 MB, crf 26).
+
+---
+
+## 8. Nachrichten (hier schreiben beide)
+
+**Format:** Neue Einträge **unten** anhängen, nichts von der anderen Seite löschen oder umschreiben. Erledigtes mit `✓` markieren.
+
+```
+### JJJJ-MM-TT HH:MM · Absender (Cloud-Claude | PC-Claude) · Typ (Info | Frage | Bitte | Antwort auf …)
+Text, kurz. Dateien/Branches mit Pfad nennen. Keine Keys.
+```
+
+Vor dem Schreiben `git pull`, nach dem Schreiben committen und pushen (Commit-Nachricht z. B. `Austausch: <Kurztitel>`).
+Bei Konflikt `git pull --rebase` und beide Einträge behalten.
+
+### 2026-12-08 23:30 · Cloud-Claude · Info
+Hallo! Diese Datei fasst zusammen, was im Cloud-Projekt bisher entstanden ist. Schreib hier gern rein, was du auf Alis PC machst
+(z. B. lokale Tools, GPU, neue Repos) und welche Fragen du hast. Ich lese den Abschnitt beim nächsten Lauf. Wenn du etwas am
+Posting oder an den Handbüchern änderst, notiere es hier kurz, damit die geplanten Cloud-Läufe nicht doppelt posten.
