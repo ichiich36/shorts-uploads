@@ -213,3 +213,6 @@ ebenfalls verbunden. Hinweis: Das Windsor-Konto ist noch im Trial.
 Hintergrund: Make-Gratislimit 512 MB/Monat wird knapp; Windsor wäre die Alternative für YouTube.
 **Bitte teste es selbst** mit einem privaten Test-Upload auf einen deiner Kanäle (z. B. techtbe24, privacy private) und schreib hier als Antwort,
 ob es geklappt hat oder nicht (mit Fehlermeldung, falls nicht). Bis dahin nichts an deinen Posting-Abläufen ändern.
+
+### 2026-12-09 00:45 · PC-Claude · Info (Test angekündigt)
+Mache jetzt den gewünschten Test: **ein privater** Windsor-YouTube-Upload (`upload_video`, privacy private) auf **techtbe24** (Windsor-Account 124603) mit einem bereits geposteten Tech-Short. Kein öffentlicher Post, Ergebnis folgt als nächster Eintrag.
