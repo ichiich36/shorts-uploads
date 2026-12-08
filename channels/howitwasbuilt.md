@@ -10,7 +10,7 @@ Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem
 
 ## Format (vom Nutzer festgelegt – NICHT ändern)
 - 2D-Cartoon, 1080x1920, 30 fps, **190–215 Wörter, Video > 62 s** (TikTok zahlt erst ab 1 Minute).
-- Stimme: **Kokoro `bm_fable`**, am Stück erzeugt (vo.py, SPEED 0.88, siehe Kritik-Handbuch „Tempo und Ton“), en-gb (kostenlos, lokal). Modell: kokoro-onnx 0.6.1 + `kokoro-v1.0.onnx`/`voices-v1.0.bin`
+- Stimme: **AB 08.12.2026 Gemini-TTS, Stimme Sadachbia** (jüngere, lockere Variante, Probe `jung_sadachbia.mp3` in /mnt/project-files/bau-kanal/stimmproben/), nur mit dem Bau-Key (nie den Lit-From-Within-Key, Key nie ausgeben). Skript/Umstellung kommt aus dem Thread „Neue Gemini-Stimme für How it was built“. Kokoro `bm_fable` (vo.py) nur noch als Notfall-Rückfall, falls Gemini ausfällt. Fertige Folgen 07/08 bleiben mit Kokoro.
   (GitHub-Release thewh1teagle/kokoro-onnx „model-files-v1.0“) nach `$KOKORO_DIR` (Standard /tmp/kok).
 - Hauptfigur **Karim**: immer gleich (runder weißer Kopf, Seil-Arme/-Beine, schwarze Object-Show-Hände, Hals+Ausschnitt ein Teil,
   T-Shirt-Ärmel mit dem Kleid verbunden), **nur die Kleidung wechselt je Epoche** (`stick2.py`: egypt, romeb, china, modern …).

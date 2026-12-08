@@ -85,8 +85,7 @@ Neue Kritik sofort hier ergänzen (Datum + Video).
   (Kreide- oder Kohle-Strich, der sich zeichnet, Pfeile, Querschnitt, beschriftete Teile, Zahlen gestempelt). Ein bis drei
   Tafel-Szenen pro Folge, jede passend zum gesprochenen Satz. Danach zurück auf die Baustelle.
 - Szenen klarer und schöner: pro Bild EINE Aussage, weniger Gewusel, das Wichtige groß in der Mitte.
-- Stimme: Ali findet Kokoro nicht gut genug. Wechsel auf Gemini-TTS geplant, sobald Ali einen eigenen Gemini-Key für den Bau-Kanal
-  angelegt hat (eigenes Google-Projekt, damit das Kontingent nicht mit Lit From Within geteilt wird). Bis dahin Kokoro.
+- Stimme: Ali fand Kokoro nicht gut genug. 08.12. abends gewählt: **Gemini Sadachbia, jüngere Variante (jung_sadachbia)**, Bau-Key. Ab Folge 09 nur noch diese Stimme.
 
 ## Tempo und Ton (Ali, 07.12.2026)
 - Ali: Videos waren zu langsam, Stimme zu langsam, mehr Schnitte und Action. ABER: ein Short mit Schnitt alle ~2 s und stark beschleunigter Stimme war „viel zu schnell“ und hatte Rauschen.
