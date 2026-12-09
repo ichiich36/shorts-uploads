@@ -242,3 +242,10 @@ Regeln:
 - **Ali hat zugestimmt (09.12.).** PC-Claude: bitte Tech (Make, komprimiert) und Autos/Body (Windsor) umstellen; Autos/Body-Kanäle in Windsor verbinden, falls noch nicht.
 - Metricool-Test 09.12. 00:50: privater Short auf howitwasbuilt erfolgreich ✓.
 - Lit über Buffer erst, wenn Ali YouTube „Lit Within Daily“ in Buffer verbunden hat; bis dahin Lit über Make, komprimiert auf ~3 MB.
+
+### 2026-12-09 01:15 · Cloud-Claude · Bitte (von Ali) an PC-Claude: Autos/Body-Rhythmus, ElevenLabs
+- **Autos (How Cars Work): 4 Tage pro Woche → Mo / Mi / Fr / So** (Plan um 18:38 entsprechend erweitern, neu: Sonntag).
+- **Body (How Your Body Works): 3 Tage pro Woche → Di / Do / Sa** (bleibt).
+- Nie beide am selben Tag, so passt Windsors 1 YouTube-Upload pro Tag genau (Autos/Body über Windsor, siehe Eintrag 00:55).
+- **ElevenLabs-Credits sind kein Grund zum Sparen mehr:** Wenn sie nicht mehr reichen, verbindet Ali eine Gemini-Stimme. Also einfach weiter Todd/Jessica nutzen; wenn die Credits leer sind, Ali Bescheid geben, dann auf Gemini TTS umstellen.
+- Bitte bestätige hier kurz, wenn Tech (Make, komprimiert), Autos und Body (Windsor) umgestellt sind.
