@@ -1,17 +1,18 @@
-"""Narration script for 'How Your Body Works - Part 3: The Brain' and timing helpers."""
+"""Narration script for 'How Your Body Works - Part 5: The Bones' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Your brain is only 2% of your body weight, but it burns 20% of your energy. What is it doing with all that power? Part 3 of How Your Body Works."),
-    ("B", "It's packed with about 86 billion nerve cells called neurons, and they never stop talking."),
-    ("C", "Each has short branches that pick up signals, and one long wire, the axon, that sends them on."),
-    ("D", "A signal is a tiny electrical pulse, racing down the axon at up to 270 miles per hour."),
-    ("E", "At the end is a gap called a synapse. The pulse can't jump it, so chemical messengers carry the signal across."),
-    ("F", "Each neuron links to thousands of others, over 100 trillion connections. All that signaling uses most of that energy."),
-    ("G", "Different areas have different jobs. The front plans and decides. The back handles what you see. The cerebellum keeps your balance, and the brainstem controls breathing and heart rate."),
-    ("H", "And the wiring crosses over: the left side of your brain moves the right side of your body."),
-    ("K", "Next: your muscles, and how a thought becomes a move. Follow for part 4!"),
+    ("A", "Your skeleton feels like dead stone. But it's alive, and about every 10 years you get an almost new one. Part 5 of How Your Body Works."),
+    ("B", "You're born with around 300 bones. As you grow, many of them fuse, and adults end up with 206."),
+    ("C", "A bone isn't solid. A hard outer shell wraps a light honeycomb inside: strong, but much lighter."),
+    ("D", "It's built from tough collagen fibers packed with calcium crystals. Collagen lets it bend a little, calcium stops it from crushing."),
+    ("E", "And bone is full of living cells. Some dissolve old bone, others build fresh bone in its place, every day."),
+    ("F", "Deep inside, the soft marrow is a factory. It makes millions of new red blood cells every second."),
+    ("G", "Break a bone, and the repair starts: a blood clot, then a soft bridge of cartilage, then new hard bone."),
+    ("H", "Your bones also store calcium. When your blood needs some, they release it."),
+    ("I", "Your smallest bone, the stirrup in your ear, is about the size of a grain of rice. Your thigh bone is about a quarter of your height."),
+    ("K", "Next: your stomach, and why it doesn't digest itself. Follow for part 6!"),
 ]
 
 
@@ -23,9 +24,9 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "atria": 3, "sinoatrial": 5, "aorta": 3, "dioxide": 3,
                 "pacemaker": 3, "valves": 1, "called": 1, "makes": 1, "ones": 1, "moves": 1, "times": 1, "comes": 1,
                 "diaphragm": 3, "alveoli": 4, "shaped": 1, "wrapped": 1, "lungs": 1,
-                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2}
+                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2, "bones": 1, "collagen": 3, "marrow": 2, "cartilage": 3, "stirrup": 2, "skeleton": 3, "honeycomb": 3}
 # numerals: spoken syllables keyed by the raw token without punctuation
-NUM_SYL = {"2": 3, "20": 4, "86": 3, "270": 6, "100": 3}
+NUM_SYL = {"10": 1, "5": 1, "300": 3, "206": 4, "6": 1}
 
 
 def syllables(word):

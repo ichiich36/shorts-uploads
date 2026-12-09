@@ -1,17 +1,18 @@
-"""Narration script for 'How Cars Work - Part 7: Suspension' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 10: EV battery' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Why doesn't your car keep bouncing after every bump? Part 7 of our car series."),
-    ("B", "The suspension has two jobs: keep the tires pressed onto the road for grip, and keep the body calm."),
-    ("C", "First, the spring. Hit a bump, and the wheel jumps up. The coil spring squeezes and stores that energy, so the body barely moves."),
-    ("D", "But a spring gives its energy back. With springs alone, the body would keep bouncing, about once per second, again and again."),
-    ("E", "So every wheel also gets a shock absorber, really a damper. Inside, a piston pushes oil through tiny holes."),
-    ("F", "That resistance turns the bouncing into heat, so dampers get warm. One gentle rebound, and the body settles."),
-    ("G", "Quick check: push down hard on one corner of a parked car. If it bounces more than once or twice, the dampers may be worn."),
-    ("H", "Up front, many cars combine both: the spring wraps around the damper, forming a MacPherson strut, named after its inventor."),
-    ("K", "Next: the turbocharger, spun by exhaust gas over 100,000 times a minute. Follow for part 8!"),
+    ("A", "How does an electric car carry enough energy for 300 miles? Part 10 of our car series."),
+    ("B", "Under the floor sits the battery pack: thousands of small lithium-ion cells, wired together."),
+    ("C", "Every cell has 2 sides. The negative anode is made of graphite, the positive cathode of metal oxide."),
+    ("D", "When you charge, lithium ions swim through the liquid electrolyte and park inside the graphite."),
+    ("E", "When you drive, they swim back. Their electrons can't follow inside the cell, so they take the long way: through the motor."),
+    ("F", "One cell gives about 4 volts. Around 100 cells in a row add up to 400 volts."),
+    ("G", "A battery management system watches every cell, balances them, and liquid cooling keeps them from getting too hot."),
+    ("H", "That's also why fast charging slows down after 80 percent: nearly full cells need a gentler current."),
+    ("I", "The whole pack weighs over 1,000 pounds. Flat under the floor, it keeps the car low and stable in corners."),
+    ("K", "Next: ABS, the brakes that refuse to lock. Follow for part 11!"),
 ]
 
 
@@ -22,7 +23,7 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"7": 2, "8": 1, "100000": 5}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"300": 3, "10": 1, "2": 1, "4": 1, "100": 3, "400": 3, "80": 2, "1000": 3, "11": 3}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):

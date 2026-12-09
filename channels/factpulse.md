@@ -5,18 +5,18 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenl
 
 ## Kanal
 - Konto dmax04105@gmail.com. Englisch, professionell, keine Gags. Serie, jede Folge alleine verständlich.
-- Rhythmus: Mo/Mi/Fr 18:38 Berlin (geplante Aufgabe „Autos“). Pro Tag höchstens 1 Teil.
+- Rhythmus: Mo/Mi/Fr/So 18:38 Berlin (geplante Aufgabe „Autos“). Pro Tag höchstens 1 Teil.
 - Stimme Todd `g14YnDYCsy3k7XLlcKlO`, `eleven_v4`, generations_count 1, Flow `xot9linTH2GumUUt2pV3`. Nie ein zweiter Take.
 - Datei: `videos/HowCarsWork_PartN_<Topic>.mp4`, 1080x1920, 30 fps, 65–70 s (TikTok zahlt nur > 1 min).
 
 ## Serienplan
 1 Engine ✓ · 2 Manual gearbox ✓ · 3 Automatic ✓ · 4 Differential ✓ · 5 Brakes ✓ · 6 Steering ✓ · 7 Suspension ✓ ·
-8 Turbocharger · 9 Electric motor · 10 EV battery · 11 ABS · 12 Airbags · 13 Cooling system · 14 Fuel injection · 15 Hybrid
+8 Turbocharger ✓ · 9 Electric motor ✓ · 10 EV battery ✓ · 11 ABS · 12 Airbags · 13 Cooling system · 14 Fuel injection · 15 Hybrid
 Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf
-0. Buffer `list_posts` (Kanal 6b0812458541f09ecbadfdb0, status sent, ab heute 00:00 Berlin): heute schon gepostet → nichts tun, melden.
-1. Credits: ElevenLabs `account_get_usage`. Übrig < (Voice-Videos bis Reset × 1.000) → auslassen und melden.
+0. Log unten: heute schon gepostet → nichts tun, kurz melden.
+1. Credits: ElevenLabs `account_get_usage`. Nicht mehr sparen (Ali 09.12.): nur wenn < 1.000 übrig → nicht bauen, Ali melden (dann Gemini-Stimme).
 2. `tools/cars/script.py`: nur SEGMENTS ersetzen (+ NUM_SYL für Zahlen, SYL_OVERRIDE für Abkürzungen).
    A Hook-Frage + „Part N of our car series.“ … K Teaser Teil N+1 + „Follow for part N+1!“.
    **~1.000 Zeichen** (≈ 165–180 Wörter). Zahlen als Ziffern. `python3 script.py x` zeigt Zeichen + Text. Fakten kurz prüfen.
@@ -29,14 +29,12 @@ Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier
 5. `cd tools/cars && python3 align.py voice.mp3 && python3 render.py stills <6–8 Zeitpunkte>` → Standbilder prüfen (Checkliste).
 6. `python3 tools/build.py tools/cars videos/HowCarsWork_PartN_<Topic>.mp4` (rendert parallel, Ton, -14 LUFS, prüft > 62 s;
    zu kurz → OUTRO in render.py erhöhen, nicht mehr Text). Committen, pushen (Konflikt: `git pull --rebase`).
-7. Posten mit `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<Datei>` – je genau 1×, bei Fehler 1× wiederholen:
-   - **TikTok factpulse084:** Buffer `create_post`, channelId 6b0812458541f09ecbadfdb0, schedulingType automatic, mode shareNow,
-     metadata.tiktok {title, isAiGenerated true}. Caption: Hook-Frage · „Part N of How Cars Work 🚗“ · Erlebnis-Frage · ~9 Hashtags inkl. #howcarswork #cars #fyp.
-   - **YouTube FactPulse90:** Make `scenarios_run` 8829633, responsive true, data {video_url, title (Hook + Emoji + #shorts, ≤ 60 Zeichen, ohne < >),
-     description (Part N, Teaser, Frage, Hashtags, ohne < >), privacy "public"}. Fallback: 8829688 mit channel "autos".
-   - **Instagram fact.pulse90:** Windsor `execute_action`, connector instagram, account 17841438794736046, action create_video_post,
-     share_to_feed true, thumb_offset ≈ 14000–15500 (stärkstes Bild). Caption mit Hook, „Part N of How Cars Work 🚗“, „Follow for part N+1!“, #reels.
-     Danach Zeile „N <Datum>“ an `posted_instagram_cars.txt`.
+7. Posten (Ali 09.12.: **alles über Buffer**, ein Buffer-Konto pro Nische, Key aus Env `BUFFER_KEY_FACTPULSE`; kein Make, kein Windsor mehr):
+   `post.json` in /tmp schreiben: {"niche": "cars", "file": "<Datei>", "thumb": <ms stärkstes Bild>, "tiktok": "<Caption>",
+   "yt_title": "<Hook + Emoji + #shorts, ≤ 60 Zeichen, ohne < >>", "yt_desc": "<Text + Hashtags, ohne < >>", "ig": "<Caption + #reels>"}
+   → `python3 tools/buffer_post.py /tmp/post.json` (postet TikTok + YouTube + Instagram je genau 1× öffentlich, zeigt danach Status + Links).
+   Bei Fehler nicht blind wiederholen, erst Status prüfen. Nie ein schon gepostetes Video erneut posten (auch nicht als Test).
+   Captions: Hook-Frage · „Part N of How Cars Work 🚗“ · Erlebnis-Frage · ~9 Hashtags inkl. #howcarswork #cars #fyp; IG mit „Follow for part N+1!“ + #reels.
 8. Hier: ✓ im Serienplan + 1 Eintrag unter „Log“ (max. 3 Zeilen), nur die letzten 3 Einträge behalten. Committen, pushen.
 9. Meldung an den Nutzer (Deutsch, kurz): Thema, Dauer, Status pro Kanal, Credits.
 
@@ -55,6 +53,11 @@ Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier
 - IG-Erstkommentar wird blockiert → nicht versuchen, Frage steht im Video.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-03 Teil 6 Lenkung, 67,7 s, 1.084 Credits: Kommentar-Karten im Video eingeführt, Ackermann-Winkel live.
-- 2026-12-04 Teil 7 Federung, 66,3 s, 990 Credits: Fortschrittszeile mit wechselnden Werten, Zeitlupe an der Schwelle. Danach 17.154 Credits übrig.
-- 2026-12-05 Handbuch + tools/build.py eingeführt (ein Befehl statt Einzelschritte).
+- 2026-12-07 Teil 8 Turbolader, 68,5 s, 1.005 Credits: wachsendes System-Schaubild (Turbo, Ladeluftkühler, Wastegate),
+  Lag-Graph, Auflösung 1,0 L + Turbo = 1,6 L. Cover 16,5 s (Turbo + Label). Danach 15.144 Credits übrig.
+- 2026-12-09 Teil 9 Elektromotor, 66,9 s, 986 Credits: Hook EV vs. Benziner (MPH), Elektromagnet mit Nägeln, Drehfeld
+  (N/S wandern, Rotor jagt, RPM bis 20.000), Drehmoment-Graph (voll ab 0 RPM), Rekuperation (Pfeile drehen sich um).
+  Cover 23,3 s (Stator/Rotor). Danach ~13.185 Credits übrig.
+- 2026-12-09 23:13 Teil 10 EV-Batterie, 65,0 s, 963 Credits, über Buffer: Hook Reichweitenzähler 300 Meilen, Pack unterm Boden
+  (Tausende Zellen), Zelle Anode/Kathode mit Ionen (Laden/Fahren, Elektronen über den Motor), 4 V × 100 = 400 V, BMS + Kühlung,
+  Ladekurve 80 %, 1.000+ lb tiefer Schwerpunkt. YouTube ELJHtgw__hk, TikTok + IG DgvoWbghBHS sent. ~11.170 Credits übrig.
