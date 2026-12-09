@@ -173,23 +173,54 @@
     if (pose === 'paddle') { hl = [70, -260]; hr = [130, -300]; }
     if (pose === 'spear') { hl = [-70, -190]; hr = [70, -260]; }
     if (perch) { hl = [-56, (o.knee || 26) - 186 - 10]; hr = [56, (o.knee || 26) - 186 - 10]; } // hands resting on the knees
+    if (o.point) hl = o.point; // left hand pointing at something (with pointHand: 'l')
     if (o.hands) { const hh = o.hands(t); hl = hh[0]; hr = hh[1]; }
     if (o.behind) o.behind(ctx, hl, hr);
     // body
     ctx.beginPath(); ctx.moveTo(-30, -344); ctx.quadraticCurveTo(-50, -342, -50, -318); ctx.quadraticCurveTo(-50, -250, -66, -176); ctx.quadraticCurveTo(0, -164, 66, -176);
-    ctx.quadraticCurveTo(50, -250, 50, -318); ctx.quadraticCurveTo(50, -342, 30, -344); ctx.closePath(); ctx.fillStyle = globalThis.ST ? globalThis.ST.litGrad(ctx, -66, -344, 132, 180, col, { k1: 0.3, k2: 0.4 }) : col; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = OL; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.quadraticCurveTo(50, -250, 50, -318); ctx.quadraticCurveTo(50, -342, 30, -344); ctx.closePath(); ctx.fillStyle = globalThis.ST ? globalThis.ST.litGrad(ctx, -66, -344, 132, 180, col, { k1: 0.3, k2: 0.4 }) : col; ctx.fill();
+    const tunic = (k) => { k.moveTo(-30, -344); k.quadraticCurveTo(-50, -342, -50, -318); k.quadraticCurveTo(-50, -250, -66, -176); k.quadraticCurveTo(0, -164, 66, -176); k.quadraticCurveTo(50, -250, 50, -318); k.quadraticCurveTo(50, -342, 30, -344); k.closePath(); };
+    if (globalThis.ST) globalThis.ST.backLit(ctx, tunic, -344, -170, { a: 0.3, w: 5 });
+    ctx.beginPath(); tunic(ctx); ctx.lineWidth = 6; ctx.strokeStyle = OL; ctx.lineJoin = 'round'; ctx.stroke();
     ctx.save(); ctx.globalAlpha = 0.25; ln(ctx, [[-20, -200], [-26, -174]], 4); ln(ctx, [[22, -200], [28, -174]], 4); ctx.restore();
     ln(ctx, [[-54, -208], [54, -208]], 8, '#3A2A1E');
-    for (const [hx, hy] of [hl, hr]) { const sx = hx < 0 ? -1 : 1; ln(ctx, [[sx * 40, -322], [(sx * 40 + hx) / 2 + sx * 12, (-322 + hy) / 2 + 8], [hx, hy]], 10); ell(ctx, hx, hy, 12, 12, OL); }
-    // head (white, like Karim), neutral face
+    for (const [hx, hy] of [hl, hr]) { const sx = hx < 0 ? -1 : 1; ln(ctx, [[sx * 40, -322], [(sx * 40 + hx) / 2 + sx * 12, (-322 + hy) / 2 + 8], [hx, hy]], 10); wHand2(ctx, hx, hy, Math.atan2(hy - (-322 + hy) / 2 - 8, hx - (sx * 40 + hx) / 2 - sx * 12), o.pointHand === (hx < 0 ? 'l' : 'r') ? 'point' : 'fist'); }
+    // head (white, like Karim), shaded to the light; the face REACTS (o.face: neutral | smile | wow | laugh), o.nod: nodding 0..1, o.look: eyes x shift
     ln(ctx, [[0, -340], [0, -365]], 10);
-    ell(ctx, 0, -410, 56, 56, '#F4F5F8', 6);
-    for (const sx of [-1, 1]) { ell(ctx, sx * 19 + 8, -414, 6.5, 10, OL); }
-    ln(ctx, [[-6, -386], [22, -386]], 4.5);
+    const nod = (o.nod || 0) * Math.max(0, Math.sin(t * 7)) * 9;
+    ctx.save(); ctx.translate(0, nod);
+    ell(ctx, 0, -410, 56, 56, '#F4F5F8', 0); if (globalThis.ST) globalThis.ST.headShade(ctx, 0, -410, 56); ell(ctx, 0, -410, 56, 56, null, 6);
+    workerFace(ctx, o.face || 'neutral', o.look || 0, nod);
+    ctx.restore();
     if (o.band) { ctx.save(); ctx.beginPath(); ctx.arc(0, -410, 59, 0, Math.PI * 2); ctx.clip(); ctx.beginPath(); ctx.moveTo(-70, -452); ctx.quadraticCurveTo(0, -430, 70, -452); ctx.lineWidth = 16; ctx.strokeStyle = OL; ctx.stroke(); ctx.lineWidth = 9; ctx.strokeStyle = o.band; ctx.stroke(); ctx.restore(); ell(ctx, 0, -410, 56, 56, null, 6); }
     if (o.hat === true) { poly(ctx, [[-92, -440], [0, -506], [92, -440]], o.hatCol || '#D9B76A', 5); }
     if (o.front) o.front(ctx, hl, hr);
     ctx.restore();
+  }
+  // simple worker hand: round palm, thumb, optional pointing finger along the arm direction (no black dots)
+  function wHand2(ctx, x, y, ang, kind = 'fist') {
+    const SK = '#F4F5F8', r = 12;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+    for (const pass of [0, 1]) {
+      ctx.fillStyle = pass ? SK : OL; ctx.strokeStyle = pass ? SK : OL; ctx.lineCap = 'round';
+      if (kind === 'point') { ctx.beginPath(); ctx.moveTo(6, -3); ctx.lineTo(30, -5); ctx.lineWidth = pass ? 7 : 13; ctx.stroke(); }
+      ctx.beginPath(); ctx.ellipse(2, 0, r + (pass ? 0 : 3.5), r * 0.88 + (pass ? 0 : 3.5), 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-2, -9); ctx.lineTo(8, -14); ctx.lineWidth = pass ? 7 : 13; ctx.stroke();
+    }
+    ctx.globalAlpha = 0.3; ctx.fillStyle = '#3B2D52'; ctx.beginPath(); ctx.ellipse(5, 4, r * 0.7, r * 0.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(40,30,50,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(10, -6); ctx.lineTo(13, 2); ctx.stroke();
+    ctx.restore();
+  }
+  function workerFace(ctx, face, look = 0) {
+    const ex = (sx) => sx * 19 + 8 + look * 6, ey = -414;
+    if (face === 'laugh') { for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(ex(sx), ey + 4, 8, Math.PI * 1.1, Math.PI * 1.9); ctx.lineWidth = 4.5; ctx.strokeStyle = OL; ctx.lineCap = 'round'; ctx.stroke(); } }
+    else { const big = face === 'wow'; for (const sx of [-1, 1]) { ell(ctx, ex(sx), ey, big ? 8 : 6.5, big ? 12 : 10, OL); ell(ctx, ex(sx) + 2.5, ey - 4, 2.2, 2.2, '#fff'); } }
+    if (face === 'wow') for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(ex(sx), ey - 10, 12, Math.PI * 1.2, Math.PI * 1.8); ctx.lineWidth = 4; ctx.strokeStyle = OL; ctx.stroke(); }
+    const mx = 8 + look * 4, my = -384;
+    if (face === 'smile') { ctx.beginPath(); ctx.moveTo(mx - 15, my - 4); ctx.quadraticCurveTo(mx, my + 10, mx + 15, my - 4); ctx.lineWidth = 4.5; ctx.strokeStyle = OL; ctx.lineCap = 'round'; ctx.stroke(); }
+    else if (face === 'wow') { ell(ctx, mx, my, 7, 9.5, '#5A2A26', 4); }
+    else if (face === 'laugh') { ctx.beginPath(); ctx.moveTo(mx - 17, my - 7); ctx.quadraticCurveTo(mx, my - 9, mx + 17, my - 7); ctx.quadraticCurveTo(mx + 12, my + 14, mx, my + 14); ctx.quadraticCurveTo(mx - 12, my + 14, mx - 17, my - 7); ctx.closePath(); ctx.fillStyle = '#5A2A26'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = OL; ctx.stroke(); }
+    else ln(ctx, [[mx - 14, my - 2], [mx + 14, my - 2]], 4.5);
   }
   // RULE: anything held with two hands is drawn THROUGH both hand points (never guessed separately)
   function held(ctx, a, b, back, fwd, w, col) {
@@ -837,12 +868,12 @@
       ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.moveTo(rx + 3, ry + 4); ctx.lineTo(rx + rw * 0.3, ry + rh * 0.9); T2.stroke(ctx, 3, T2.hi(rock, 0.6)); ctx.globalAlpha = 1;
     }
     // bushes, denser lower down, each lit from the left
-    for (let i = 0; i < 60; i++) {
-      const u = U.hash(seed, i, 5), v = Math.pow(U.hash(seed, i, 6), 0.7);
-      const bx = x - w * 0.45 + u * w * 0.9, by = base - h * (1 - v) * 0.95 + 20;
-      const shd = bx > x + w * 0.06 ? 0.25 : 0;
-      T2.bush(ctx, bx, by, 18 + 22 * U.hash(seed, i, 7), seed * 7 + i, T2.lo('#4E7A36', shd), depth);
-    }
+    // vegetation: clumps of very different sizes, denser and bigger lower down, some growing together into bands
+    const CL = [];
+    for (let i = 0; i < 34; i++) { const v = Math.pow(U.hash(seed, i, 6), 0.6), sz = (16 + 60 * Math.pow(U.hash(seed, i, 7), 1.6)) * (0.6 + 0.6 * v); CL.push([x - w * 0.42 + U.hash(seed, i, 5) * w * 0.84, base - h * (1 - v) * 0.92 + 20, sz, i]); }
+    for (let b = 0; b < 3; b++) { const yb = base - h * (0.25 + 0.2 * b); for (let q = 0; q < 6; q++) CL.push([x - w * 0.3 + q * w * 0.11 + (U.hash(seed, b, q) - 0.5) * 30, yb + Math.sin(q + b) * 14, 30 + 22 * U.hash(seed, b, q, 2), 100 + b * 10 + q]); }
+    CL.sort((a, b) => a[1] - b[1]);
+    for (const [bx, by, sz, i] of CL) { const shd = bx > x + w * 0.06 ? 0.25 : 0; T2.clump(ctx, bx, by, sz, seed * 7 + i, T2.lo('#4E7A36', shd), depth); }
     ctx.restore();
     ctx.beginPath(); T2.smooth(ctx, pts, false, false); T2.stroke(ctx, 4.5, T2.ink(col, depth));
   }
@@ -852,7 +883,7 @@
     const j = (i, a) => (U.hash(seed, i) - 0.5) * a;
     const gh = h * (0.95 + j(1, 0.3)), ov = 12 * s, dx = w * (0.36 + j(2, 0.08)), dy = -w * 0.15;
     const A = [x - w / 2, yb], B = [x + w / 2, yb], Bt = [x + w / 2, yb - h], At = [x - w / 2, yb - h], P = [x + j(3, w * 0.06), yb - h - gh];
-    T2.cast(ctx, x + w * 0.35, yb + 2, w * 1.1, w * 0.7, 0.32);
+    if (T2.LIGHT.back) T2.longShadow(ctx, x, yb + 2, w * 0.95, 34 * s, 0.4); else T2.cast(ctx, x + w * 0.35, yb + 2, w * 1.1, w * 0.7, 0.32);
     // side wall (away from the sun)
     const side = [B, [B[0] + dx, B[1] + dy], [Bt[0] + dx, Bt[1] + dy], Bt];
     T2.roundPoly(ctx, side, 4 * s, seed + 1); ctx.fillStyle = T2.lo(GR2, 0.42); ctx.fill();
@@ -889,6 +920,7 @@
     ctx.save(); ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.moveTo(x - dw * 0.72 + 3 * s, yb - dh + 4 * s); ctx.lineTo(x - dw + 3 * s, yb - 2); T2.stroke(ctx, 3 * s, T2.lo('#3E3127', 0.2)); ctx.restore();
     T2.stone(ctx, x - dw * 0.95, yb - dh - 9 * s, dw * 1.9, 10 * s, { col: '#D8CFBB', seed: seed + 6, lw: 2.5 * s, cracks: false });
     if (win) { const wx = x + w * 0.3, wy = yb - h * 0.62; T2.roundPoly(ctx, [[wx - 8 * s, wy + 18 * s], [wx + 8 * s, wy + 18 * s], [wx + 6 * s, wy - 8 * s], [wx - 6 * s, wy - 8 * s]], 2 * s, seed + 7); ctx.fillStyle = '#2A211C'; ctx.fill(); T2.stroke(ctx, 2.5 * s, T2.ink(GR2)); }
+    T2.backLit(ctx, (k) => T2.roundPoly(k, front, 5 * s, seed + 3, false), P[1], yb, { a: 0.3, w: 4 * s });
     T2.roundPoly(ctx, front, 5 * s, seed + 3); T2.stroke(ctx, 4 * s, T2.ink(GR2));
     // thick thatch edge along the gable, lit left half, shaded right half
     const L0 = [At[0] - ov, At[1] + ov * 0.5], th = 13 * s;
@@ -900,6 +932,51 @@
       ctx.save(); ctx.clip(); for (let i = 0; i < 18; i++) { const u = i / 17, px = a[0] + (b[0] - a[0]) * u, py = a[1] + (b[1] - a[1]) * u; ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.moveTo(px, py - th * 0.6); ctx.lineTo(px + (lit ? -4 : 4) * s, py + th * 0.5); T2.stroke(ctx, 1.8 * s, T2.lo(thatch, 0.55)); } ctx.restore();
       T2.smooth(ctx, T2.wobble(band, 2.5 * s, seed + (lit ? 8 : 9), 10 * s)); T2.stroke(ctx, 3.5 * s, T2.ink(thatch)); void q;
     }
+  }
+
+
+  // a llama in style v2: four legs (far pair darker), fluffy wool outline, fur strokes, shaded body, rim light, banana ears.
+  // feet at (x,y), h = height to the ear tips in px, faces left (flip: faces right). t: small idle motion (chewing, ear flick, tail)
+  function llama2(ctx, x, y, h, t, { flip = false, seed = 7, wool = '#EADBC0', face = '#F3E9D6' } = {}) {
+    const s = h / 420, P = T2;
+    ctx.save(); ctx.translate(x, y); ctx.scale(flip ? -s : s, s);
+    const fluff = (cx, cy, rx, ry, n, amp, sd) => { const pts = []; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = 1 + (i % 2 ? amp : -amp * 0.4) * (0.6 + 0.8 * U.hash(sd, i)); pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); } return pts; };
+    const leg = (x0, kneeDx, col, ph) => { const sw = Math.sin(t * 1.3 + ph) * 2; ctx.beginPath(); ctx.moveTo(x0 - 11, -150); ctx.quadraticCurveTo(x0 - 13 + kneeDx, -80, x0 - 8 + sw, -10); ctx.lineTo(x0 + 9 + sw, -10); ctx.quadraticCurveTo(x0 + 13 + kneeDx, -80, x0 + 12, -150); ctx.closePath();
+      ctx.fillStyle = P.litGrad(ctx, x0 - 12, -150, 24, 140, col, { k1: 0.2, k2: 0.4 }); ctx.fill(); P.stroke(ctx, 5, P.ink(col));
+      ctx.beginPath(); ctx.ellipse(x0 + sw, -6, 14, 8, 0, 0, Math.PI * 2); ctx.fillStyle = '#3A2E28'; ctx.fill(); P.stroke(ctx, 4, OL); };
+    // far legs (in shadow), then body, then near legs
+    leg(-62, 4, P.lo(wool, 0.35), 1); leg(78, -4, P.lo(wool, 0.35), 2);
+    // tail
+    const tail = P.wobble(fluff(150, -222 + Math.sin(t * 2) * 3, 26, 20, 10, 0.25, seed + 3), 2, seed, 8);
+    P.smooth(ctx, tail); ctx.fillStyle = P.litGrad(ctx, 124, -244, 52, 40, wool); ctx.fill(); P.stroke(ctx, 5, P.ink(wool));
+    // body: fluffy oval, wool lumps along the outline
+    const bodyPts = fluff(30, -205, 138, 66, 26, 0.09, seed);
+    const body = (k) => P.smooth(k, bodyPts, true, false);
+    ctx.beginPath(); body(ctx); ctx.fillStyle = P.litGrad(ctx, -108, -271, 276, 132, wool, { k1: 0.3, k2: 0.35 }); ctx.fill();
+    ctx.save(); ctx.beginPath(); body(ctx); ctx.clip();
+    ctx.globalAlpha = 0.4; const ub = ctx.createLinearGradient(0, -200, 0, -140); ub.addColorStop(0, 'rgba(0,0,0,0)'); ub.addColorStop(1, P.LIGHT.cool); ctx.fillStyle = ub; ctx.fillRect(-120, -210, 300, 80);
+    for (let i = 0; i < 46; i++) { const fx = -95 + U.hash(seed, i, 1) * 245, fy = -260 + U.hash(seed, i, 2) * 105; ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.arc(fx, fy, 7 + 5 * U.hash(seed, i, 3), Math.PI * 0.15, Math.PI * 0.95); P.stroke(ctx, 3, i % 3 ? P.lo(wool, 0.45) : P.hi(wool, 0.6)); }
+    ctx.restore(); P.backLit(ctx, body, -271, -140, { a: 0.28, w: 7 });
+    ctx.beginPath(); body(ctx); P.stroke(ctx, 6, P.ink(wool));
+    leg(-92, 6, wool, 3); leg(104, -6, wool, 4);
+    // neck: a thick woolly column rising at the front
+    const neckPts = P.wobble([[-70, -240], [-118, -250], [-150, -370], [-112, -380]], 6, seed + 5, 18);
+    const neck = (k) => P.smooth(k, neckPts, true, false);
+    ctx.beginPath(); neck(ctx); ctx.fillStyle = P.litGrad(ctx, -150, -380, 80, 140, wool); ctx.fill();
+    ctx.save(); ctx.beginPath(); neck(ctx); ctx.clip(); for (let i = 0; i < 12; i++) { ctx.globalAlpha = 0.4; ctx.beginPath(); ctx.arc(-128 + U.hash(seed, i, 6) * 40, -360 + i * 10, 7, Math.PI * 0.2, Math.PI); P.stroke(ctx, 2.6, P.lo(wool, 0.45)); } ctx.restore();
+    P.backLit(ctx, neck, -380, -240, { a: 0.25, w: 6 }); ctx.beginPath(); neck(ctx); P.stroke(ctx, 6, P.ink(wool));
+    // head: long face, snout to the left, ears up
+    const chew = Math.sin(t * 5) * 1.5;
+    for (const [ex, rot, sh] of [[-118, 0.18, 0.3], [-138, -0.12, 0]]) { ctx.save(); ctx.translate(ex, -410); ctx.rotate(rot + Math.sin(t * 0.9 + ex) * 0.04); const ear = [[-7, 0], [-10, -30], [-2, -52], [6, -34], [7, 0]];
+      P.smooth(ctx, ear); ctx.fillStyle = P.lo(face, sh); ctx.fill(); P.stroke(ctx, 5, P.ink(face)); ctx.beginPath(); ctx.moveTo(-1, -6); ctx.quadraticCurveTo(-4, -28, -1, -42); P.stroke(ctx, 3.5, '#C9A08A'); ctx.restore(); }
+    const headPts = P.wobble([[-112, -418], [-160, -416], [-196, -392 + chew * 0.3], [-198, -372 + chew], [-160, -366], [-110, -376]], 3, seed + 9, 14);
+    const head = (k) => P.smooth(k, headPts, true, false);
+    ctx.beginPath(); head(ctx); ctx.fillStyle = P.litGrad(ctx, -200, -420, 90, 56, face); ctx.fill(); P.backLit(ctx, head, -420, -366, { a: 0.22, w: 5 }); ctx.beginPath(); head(ctx); P.stroke(ctx, 6, P.ink(face));
+    ell(ctx, -140, -400, 7, 8, OL); ell(ctx, -142, -403, 2.4, 2.4, '#fff');
+    ctx.beginPath(); ctx.moveTo(-150, -411); ctx.quadraticCurveTo(-140, -416, -130, -410); P.stroke(ctx, 3, OL);
+    ctx.beginPath(); ctx.ellipse(-190, -386, 4, 3, 0.5, 0, Math.PI * 2); ctx.fillStyle = '#3A2E28'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-197, -375 + chew); ctx.quadraticCurveTo(-185, -371 + chew, -174, -374); P.stroke(ctx, 3, P.lo(face, 0.6));
+    ctx.restore();
   }
 
   // the ridge city in the new style: an organic hill, terraces of individual worn stones, grass tufts, varied houses
@@ -939,7 +1016,8 @@
 
   SH.outro = (ctx, t, lt, d) => {
     const c = { x: 540, y: lerp(1010, 980, eio(lt / d)), z: lerp(1.04, 1.0, eio(lt / d)) };
-    T2.setLight({ warm: '#FFE2A8', cool: '#4A3460', haze: '#F2C6A8', dir: [-0.8, -0.6] });
+    // the sun sets BEHIND the scene (300,820): back light -> fronts in shade, glowing rims, long shadows towards the viewer
+    T2.setLight({ warm: '#FFE2A8', cool: '#4A3460', haze: '#F2C6A8', dir: [-0.33, -0.94], sun: [300, 820], back: true, rim: '#FFD592' });
     // sky: deep at the top, glowing at the horizon, a big soft sun
     ctx.fillStyle = T2.vGrad(ctx, 0, H, [[0, '#9C6C8E'], [0.28, '#E2866E'], [0.5, '#F6B27C'], [0.62, '#FCD9A6'], [1, '#FCE6C0']]); ctx.fillRect(0, 0, W, H);
     { const g = ctx.createRadialGradient(300, 820, 40, 300, 820, 620); g.addColorStop(0, 'rgba(255,244,210,0.95)'); g.addColorStop(0.18, 'rgba(255,226,160,0.55)'); g.addColorStop(1, 'rgba(255,200,140,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -954,13 +1032,16 @@
     cam(ctx, c, () => {
       peak2(ctx, 820, 1180, 470, 660, 3, 0.22);
       ridgeCity2(ctx, 540, 1040, 0.95);
+      // a llama grazing on the lowest terrace: far away, so small (perspective), standing ON the terrace grass, its shadow towards us
+      T2.longShadow(ctx, 975, 1258, 80, 40, 0.35);
+      llama2(ctx, 975, 1257, 190, t, { flip: false });
       // ground: soft wavy edge, hazy and light far away, rich and dark near the camera
       const gtop = (x) => 1500 + (U.noise1(x * 0.006, 41) - 0.5) * 26;
       const gp = []; for (let x = -1200; x <= 2400; x += 40) gp.push([x, gtop(x)]); gp.push([2400, 3200], [-1200, 3200]);
-      T2.smooth(ctx, gp); ctx.fillStyle = T2.vGrad(ctx, 1480, 2000, [[0, '#C3B07A'], [0.35, '#A8955C'], [1, '#7A6A3E']]); ctx.fill();
+      T2.smooth(ctx, gp); ctx.fillStyle = T2.vGrad(ctx, 1480, 2000, [[0, '#D4BC82'], [0.3, '#A48F58'], [1, '#5E5032']]); ctx.fill();
       ctx.save(); ctx.clip();
       // sunlight pooling on the left, shade to the right
-      const gl = ctx.createLinearGradient(0, 0, W, 0); gl.addColorStop(0, 'rgba(255,226,168,0.25)'); gl.addColorStop(1, T2.css(T2.rgbOf('#4A3460'), 0.18)); ctx.fillStyle = gl; ctx.fillRect(-1200, 1450, 3600, 1800);
+      const gl = ctx.createLinearGradient(0, 0, W, 0); gl.addColorStop(0, 'rgba(255,226,168,0.12)'); gl.addColorStop(1, T2.css(T2.rgbOf('#4A3460'), 0.18)); ctx.fillStyle = gl; ctx.fillRect(-1200, 1450, 3600, 1800);
       // soil patches
       for (let i = 0; i < 26; i++) { const px = -100 + U.hash(91, i) * 1300, py = 1530 + U.hash(92, i) * 420, r = 30 + 70 * U.hash(93, i); ctx.globalAlpha = 0.18; ctx.fillStyle = i % 2 ? '#7A6438' : '#D8C690';
         T2.smooth(ctx, T2.wobble([[px - r, py], [px, py - r * 0.25], [px + r, py], [px, py + r * 0.25]], r * 0.2, i, r * 0.3)); ctx.fill(); }
@@ -971,18 +1052,23 @@
       for (let i = 0; i < 18; i++) T2.pebble(ctx, U.hash(81, i) * 1100, 1540 + U.hash(82, i) * 380, 6 + 12 * U.hash(83, i) * (1 + U.hash(82, i)), 800 + i);
       // the bench stone: worn, cracked, with its shadow to the right
       T2.cast(ctx, 760, 1610, 440, 260, 0.35);
-      // the bench as a real block: a sunlit top face you can sit on, a front face the legs hang down
-      T2.stone(ctx, 520, 1520, 440, 90, { col: '#CFC5B0', seed: 44, lw: 6, moss: 0.5 });
-      { const top = [[524, 1524], [956, 1524], [972, 1478], [542, 1478]]; T2.roundPoly(ctx, top, 14, 45); ctx.fillStyle = T2.litGrad(ctx, 524, 1478, 448, 46, '#E6DDC8', { k1: 0.45, k2: 0.2 }); ctx.fill();
-        ctx.save(); ctx.clip(); for (let i = 0; i < 14; i++) { ctx.globalAlpha = 0.25; ctx.fillStyle = T2.lo('#E6DDC8', 0.5); ctx.beginPath(); ctx.ellipse(550 + U.hash(46, i) * 400, 1484 + U.hash(47, i) * 34, 3 + U.hash(48, i) * 5, 2 + U.hash(49, i) * 2, 0, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
+      // the bench as a real block: a top face catching the low sun (you can sit on it), a front face in shade, the legs hang down it
+      const BX0 = 470, BX1 = 790;
+      T2.longShadow(ctx, (BX0 + BX1) / 2, 1710, BX1 - BX0, 300, 0.42);
+      T2.stone(ctx, BX0, 1620, BX1 - BX0, 90, { col: '#CFC5B0', seed: 44, lw: 6, moss: 0.5 });
+      { const top = [[BX0 + 4, 1624], [BX1 - 4, 1624], [BX1 + 12, 1578], [BX0 + 22, 1578]]; T2.roundPoly(ctx, top, 14, 45); ctx.fillStyle = T2.vGrad(ctx, 1578, 1624, [[0, '#FBEBC8'], [1, '#D9CDB2']]); ctx.fill();
+        ctx.save(); ctx.clip(); for (let i = 0; i < 14; i++) { ctx.globalAlpha = 0.25; ctx.fillStyle = T2.lo('#E6DDC8', 0.5); ctx.beginPath(); ctx.ellipse(BX0 + 30 + U.hash(46, i) * (BX1 - BX0 - 60), 1584 + U.hash(47, i) * 34, 3 + U.hash(48, i) * 5, 2 + U.hash(49, i) * 2, 0, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
         T2.roundPoly(ctx, top, 14, 45); T2.stroke(ctx, 6, T2.ink('#CFC5B0')); }
-      for (const [wx, wt, wi, wc] of [[620, t, 1, '#8F3E2E'], [850, t + 0.6, 4, '#5E6E8C']]) { T2.cast(ctx, wx + 30, 1612, 110, 110, 0.32); worker(ctx, wx, 1500, 0.9, { t: wt, pose: 'perch', knee: 34, drop: 112 / 0.9, i: wi, col: wc }); }
-      T2.cast(ctx, 1030, 1722, 170, 200, 0.3);
-      llama(ctx, 1010, 1720, 0.62, t, { sit: true, load: false, flip: true });
-      T2.cast(ctx, 330, 1708, 200, 300, 0.33);
-      K(ctx, { x: 290, y: 1700, t, pose: 'down', pose2: 'lift', k: clamp(Math.sin(Math.PI * clamp((lt - 1.0) / 3.0)) * 1.4) });
-      // a few tufts in front of the feet so the figures stand IN the grass
-      T2.grassBand(ctx, 160, 460, () => 1712, 34, 77, '#748C40', 0, 0.35);
+      // the two workers REACT: the blue one points at the city in awe, the red one smiles and nods, both laugh at "waterproofed"
+      const tW = S.wt(12, 'waterproofed'), tP = S.shot('outro').t0 + 1.0;
+      const W1f = t >= tW ? 'laugh' : t >= tP + 0.8 ? 'smile' : 'neutral', W2f = t >= tW ? 'smile' : t >= tP ? 'wow' : 'neutral';
+      for (const [wx, wt, wi, wc, o2] of [[550, t, 1, '#8F3E2E', { face: W1f, nod: t >= tP + 0.8 ? 1 : 0, look: -0.6 }], [710, t + 0.6, 4, '#5E6E8C', Object.assign({ face: W2f, look: -1, nod: t >= tW ? 1 : 0 }, t >= tP && t < tW ? { point: [-85, -490], pointHand: 'l' } : {})]]) {
+        T2.longShadow(ctx, wx, 1712, 95, 260, 0.38);
+        worker(ctx, wx, 1600, 0.9, Object.assign({ t: wt, pose: 'perch', knee: 34, drop: 112 / 0.9, i: wi, col: wc }, o2));
+      }
+      T2.longShadow(ctx, 290, 1517, 150, 420, 0.42);
+      K(ctx, { x: 290, y: 1515, t, pose: 'down', pose2: 'lift', k: clamp(Math.sin(Math.PI * clamp((lt - 1.0) / 3.0)) * 1.4) });
+      T2.grassBand(ctx, 170, 420, () => 1527, 26, 77, '#748C40', 0, 0.35);
     });
     const e = t - S.endCard;
     if (e > 0) {
@@ -1000,11 +1086,12 @@
     ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = '#000'; ctx.strokeText(S.TITLE, 540, 140); ctx.fillStyle = '#fff'; ctx.fillText(S.TITLE, 540, 140);
     ctx.restore();
   }
+  const SUB_Y = 1260; // Ali 09.12.: subtitles at ~2/3 of the height, never in the bottom fifth (TikTok/Shorts buttons + description)
   function subs(ctx, t) {
     const c = S.subtitles.find((s) => t >= s.t && t < s.end); if (!c) return;
     const a = (t - c.t) * 1000;
     const k = a < 80 ? lerp(0.7, 1.08, a / 80) : a < 150 ? lerp(1.08, 1, (a - 80) / 70) : 1;
-    ctx.save(); ctx.translate(540, 1745); ctx.scale(k, k);
+    ctx.save(); ctx.translate(540, SUB_Y); ctx.scale(k, k);
     ctx.font = '800 96px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     let size = 96; while (ctx.measureText(c.text).width > 1000 && size > 60) { size -= 4; ctx.font = `800 ${size}px Inter`; }
     ctx.lineJoin = 'round';
@@ -1029,7 +1116,7 @@
     layers: [[S.drain.t0, 1.4, 694, 1300]],
     below: [[S.wt(10, 'foundations'), 1.3, 440, 1250]],
     terraces: [[S.wt(11, 'layers'), 1.4, 520, 1230]],
-    outro: [[S.wt(12, 'basically'), 1.4, 420, 1400], W1(S.endCard - 0.3)],
+    outro: [[S.wt(12, 'basically'), 1.4, 480, 1400], W1(S.endCard - 0.3)],
   };
   Studio.film({
     draw(ctx, t) {

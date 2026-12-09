@@ -60,3 +60,7 @@ Karim-Outfits neu: `byz` (Tunika mit Clavi-Streifen), `nabat` (Wüstengewand mit
 | treasury | Al-Khazneh-Fassade; carve 0..1 = von oben freigelegt, darunter ungehauener Block mit Sims (Arbeiter stehen auf R.cut); holes = Einschüsse an der Urne; broken = Säule bricht |
 | cliff | Felswand mit Aussparung für die Fassade |
 | kHammer / kChisel | Hammer und Meißel als Karim-Props (in Karims Einheiten) |
+
+## stil-v2/ (Mindeststandard ab Folge 09, Ali 09./10.12.2026)
+Stil-Kit `style.js` (`globalThis.ST`) + Beispielszene. Funktionsliste: `tools/howitwasbuilt/stil-v2/README.md`, Regeln: `channels/howitwasbuilt_stil.md`.
+Neue Bausteine in stil-v2/film.js: worker (perch, face, nod, point), wHand2, llama2, hut2, peak2, ridgeCity2, SUB_Y. karim.js: hand2, headShade.

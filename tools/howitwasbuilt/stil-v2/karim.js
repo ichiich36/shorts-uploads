@@ -45,6 +45,7 @@
     if (kind === 'thumb') ang *= 0.25;
     s *= 1.75;
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(x > 0 ? -s : s, s);
+    if (globalThis.ST) { hand2(ctx, kind); ctx.restore(); return; }
     ctx.fillStyle = OL;
     const hw = (LW + 2) / 2 / s;
     ctx.beginPath(); ctx.moveTo(-hw, 10); ctx.lineTo(-hw, 0); ctx.bezierCurveTo(-hw, -10, -14, -14, -14, -22); ctx.bezierCurveTo(-14, -29, -8, -31, 0, -31);
@@ -55,6 +56,31 @@
     else if (kind === 'thumb') { for (const bx of [-5, 4, 12]) T([bx, -24], [bx + 4, -38], [bx + 7, -28], 10, 8); T([-9, -16], [-20, -36], [-14, -54], 11, 8); }
     else { for (const bx of [-9, 0, 9]) T([bx, -24], [bx + 4, -38], [bx + 6, -28], 10, 8); T([-9, -8], [-20, -20], [-9, -24], 10, 8); }
     ctx.restore();
+  }
+  // simple cartoon hands (Ali 09.12.: no more black "forks"): palm + fingers + thumb, skin = head white, one outer outline,
+  // shaded like the head. Local frame: wrist at (0,0), fingers point to -y. kind: fist | open | point | thumb
+  function hand2(ctx, kind) {
+    const SK = '#F4F5F8', lw = 6.5, FW = 11;
+    const parts = []; // [type, data]
+    const cap = (a, b, w = FW) => parts.push(['c', a, b, w]);
+    if (kind === 'open') { cap([-11, -26], [-15, -50]); cap([-4, -28], [-5, -57]); cap([4, -28], [5, -56]); cap([11, -26], [15, -48], 10); cap([-12, -10], [-27, -27], 12); }
+    if (kind === 'point') { cap([-7, -26], [-9, -64]); }
+    if (kind === 'thumb') { cap([-12, -14], [-17, -50], 12); }
+    const palm = (k) => { k.moveTo(-15, -6); k.bezierCurveTo(-17, -20, -15, -33, -3, -34); k.bezierCurveTo(10, -35, 17, -26, 16, -12); k.bezierCurveTo(15, -2, 8, 4, 0, 4); k.bezierCurveTo(-9, 4, -14, 1, -15, -6); k.closePath(); };
+    const thumbFist = kind === 'fist' || kind === 'point';
+    // pass 1: outline of everything, pass 2: skin on top -> one clean silhouette
+    for (const pass of [0, 1]) {
+      ctx.strokeStyle = pass ? SK : OL; ctx.fillStyle = pass ? SK : OL; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (const [, a, b, w] of parts) { ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.lineWidth = w + (pass ? 0 : 2 * lw); ctx.stroke(); }
+      ctx.beginPath(); palm(ctx); if (!pass) { ctx.lineWidth = 2 * lw; ctx.stroke(); } ctx.fill();
+    }
+    // shading (cool side away from the light, like the head)
+    ctx.save(); ctx.beginPath(); palm(ctx); ctx.clip(); const g = ctx.createLinearGradient(-16, -34, 16, 4); g.addColorStop(0, 'rgba(255,240,210,0.0)'); g.addColorStop(1, 'rgba(60,45,90,0.35)'); ctx.fillStyle = g; ctx.fillRect(-20, -40, 40, 48); ctx.restore();
+    ctx.strokeStyle = 'rgba(40,30,50,0.55)'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+    if (kind === 'fist' || kind === 'point' || kind === 'thumb') { for (const x of (kind === 'point' ? [1, 9] : [-8, 1, 9])) { ctx.beginPath(); ctx.moveTo(x - 3, -33); ctx.lineTo(x - 2, -24); ctx.stroke(); } }
+    if (thumbFist) { // thumb folded across the front
+      ctx.beginPath(); ctx.moveTo(-15, -10); ctx.bezierCurveTo(-10, -20, 0, -22, 6, -18); ctx.lineWidth = 9 + 2 * 3; ctx.strokeStyle = OL; ctx.stroke(); ctx.lineWidth = 9; ctx.strokeStyle = SK; ctx.stroke();
+    }
   }
   function chain(p0, p1, bend, n = 9) {
     const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2, dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1;
@@ -153,6 +179,7 @@
     for (const pf of parts) { ctx.beginPath(); pf(ctx); ctx.strokeStyle = OL; ctx.lineWidth = 2 * LW; ctx.lineJoin = 'round'; ctx.stroke(); }
     const g = ctx.createLinearGradient(-110, -700, 120, ROBE ? -230 : -380); g.addColorStop(0, rgb(hx(c.to).map((x) => Math.min(255, x * 1.16 + 12)))); g.addColorStop(0.5, c.to); g.addColorStop(1, rgb(dk(c.to, 0.62)));
     for (const pf of parts) { ctx.beginPath(); pf(ctx); ctx.fillStyle = g; ctx.fill(); }
+    if (globalThis.ST) for (const pf of parts) globalThis.ST.backLit(ctx, pf, -702, -230, { a: 0.35, w: 14 });
     const nt = HY + HR - 40;
     const skin = (k) => { k.moveTo(-30, nt); k.lineTo(-30, -716); k.bezierCurveTo(-30, -704, -40, -702, -50, -702); k.bezierCurveTo(-40, -660, 40, -660, 50, -702); k.bezierCurveTo(40, -702, 30, -704, 30, -716); k.lineTo(30, nt); };
     ctx.beginPath(); skin(ctx); ctx.closePath(); const sg = ctx.createLinearGradient(-30, 0, 40, 0); sg.addColorStop(0, '#fff'); sg.addColorStop(1, '#D3D8E2'); ctx.fillStyle = sg; ctx.fill();
@@ -228,7 +255,9 @@
     ctx.beginPath(); ctx.arc(0, HY, HR, 0, Math.PI * 2);
     const g = ctx.createRadialGradient(-70, HY - 80, 10, 10, HY + 10, HR * 1.12);
     g.addColorStop(0, '#fff'); g.addColorStop(0.45, rgb([0.97, 0.975, 0.985])); g.addColorStop(0.8, rgb([0.86, 0.88, 0.92])); g.addColorStop(1, rgb([0.74, 0.77, 0.83]));
-    ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = OL; ctx.lineWidth = LW + 2; ctx.stroke();
+    ctx.fillStyle = g; ctx.fill();
+    if (globalThis.ST) globalThis.ST.headShade(ctx, 0, HY, HR);
+    ctx.beginPath(); ctx.arc(0, HY, HR, 0, Math.PI * 2); ctx.strokeStyle = OL; ctx.lineWidth = LW + 2; ctx.stroke();
     for (const s of [-1, 1]) { const rg = ctx.createRadialGradient(s * 120, HY + 70, 2, s * 120, HY + 70, 55); rg.addColorStop(0, 'rgba(255,140,140,0.35)'); rg.addColorStop(1, 'rgba(255,140,140,0)'); ctx.beginPath(); ctx.arc(s * 120, HY + 70, 55, 0, Math.PI * 2); ctx.fillStyle = rg; ctx.fill(); }
   }
   // neutral face only (Ali's rule). blink: eyes become short lines.

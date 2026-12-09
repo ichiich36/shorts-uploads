@@ -4,32 +4,16 @@ Alles, was Ali bisher kritisiert oder gelobt hat, als feste Regel. **Vor jedem V
 an den Standbildern prüfen** (jede Szene, jede Aktion, Ausschnitte in voller Größe). Ziel: Ali muss nichts zweimal sagen.
 Neue Kritik sofort hier ergänzen (Datum + Video).
 
-## STIL v2 = MINDESTSTANDARD (Ali 09.12.2026, gilt für ALLE Videos ab Folge 09)
-Ali: „genau so habe ich mir das vorgestellt“. Nie wieder zurück in den alten, flachen Stil. Referenz: `tools/howitwasbuilt/stil-v2/`
-(`style.js` = Stil-Kit, Beispiel `SH.outro` in film.js), Bilder: Projektordner `bau-kanal/animation-feedback/vorher_nachher_*.jpg`.
-- **Eine Lichtquelle pro Szene** (z. B. Sonne links oben, `ST.setLight`). Jede Fläche hat eine helle Seite zum Licht und eine dunkle
-  abgewandte Seite (`ST.litGrad`). Schatten kühl (lila/blau), nie reines Schwarz.
-- **Verläufe überall:** Himmel, Boden, Dächer, Gras, Kleidung, Steine. Keine einfarbige Fläche.
-- **Zeichnen statt Grundformen:** organische, leicht unregelmäßige Linien (`ST.wobble`, `ST.smooth`), keine nackten Rechtecke,
-  Kreise, Ellipsen oder geraden Strichketten. Berge und Boden geschwungen.
-- **Abgerundete, abgenutzte Kanten:** Steine mit unregelmäßigen Ecken, Abplatzern, Rissen (`ST.stone`, `ST.roundPoly`).
-- **Texturen:** Risse und Kanten im Stein, Maserung im Holz, Halme im Stroh, Grasbüschel statt glatter grüner Fläche (`ST.grassBand`), Kiesel.
-- **Wolken bauschig** aus mehreren Wölbungen, oben hell, unten dunkler, jede anders (`ST.cloud`).
-- **Keine 1:1-Kopien:** Ziegel/Steine in verschiedenen Breiten und versetzt, Häuser in verschiedenen Größen, Fenster/Säulen leicht variiert.
-- **Tiefe:** Je weiter hinten, desto heller, blasser, leicht bläulich/lila, dünnere Konturen (`ST.range` mit depth, `ST.haze`).
-- **Schlagschatten:** Alles, was auf dem Boden steht, wirft einen Schatten weg vom Licht (`ST.cast`). Nichts „schwebt“ ohne Schatten.
-- **Figuren (offen, Punkt 7):** mehr Ausdruck, natürlichere Posen, Hände, die wirklich greifen. Karims Grundgesicht bleibt neutral.
-
-## LOGIK- UND PHYSIK-CHECK vor jedem Rendern (Ali 09.12.2026, Pflicht für JEDE Szene)
-1. **Worauf steht oder liegt jedes Objekt?** Nichts schwebt, außer es fliegt. Auch Dinge ganz hinten (ferne Mauer, Häuser) stehen sichtbar auf Gelände.
-2. **Berühren Figuren, worauf sie stehen, sitzen, sich lehnen?** Sitzen = Hintern auf der Sitzfläche, Beine hängen davon herunter
-   oder stehen auf dem Boden (Arbeiter-Pose `perch` in stil-v2/film.js: Knie an der Vorderkante, Füße am Boden, Hände auf den Knien).
-   Sitzflächen als Block mit sichtbarer Oberseite zeichnen.
-3. **Was ist vorne, was hinten?** Werkzeug in der Hand, Löffel IM Topf (Stiel vor dem hinteren Rand, unteres Ende im Inhalt verschwunden),
-   Seile um Gegenstände herum: richtige Ebene.
-4. **Passt die Größe zur Entfernung?** Weiter weg = kleiner, steht aber trotzdem auf dem Boden.
-5. **Hat jedes Objekt am Boden einen Schatten direkt darunter?**
-Beispiele, die falsch waren: schwebende ferne Mauer (Ep03), Figuren sitzen in der Luft über dem Steinblock (Ep06 Szene 12), Löffel hinter dem Kessel.
+## STIL v2 + LOGIK = MINDESTSTANDARD (Ali 09./10.12.2026, alle Videos ab Folge 09)
+**Vor jedem Video `channels/howitwasbuilt_stil.md` komplett lesen.** Dort stehen alle Stil-, Licht-, Logik-, Figuren- und
+Untertitel-Regeln aus dem Stil-Chat vom 09.12. Kurzfassung:
+- Stil v2 ist Pflicht: eine Sonne pro Szene, Verläufe und Schattierung auf jeder Fläche, organische statt Grundformen,
+  abgenutzte Kanten, Texturen (Stein, Holz, Stroh, Grasbüschel), bauschige Wolken, keine 1:1-Kopien, Luftperspektive.
+- Licht passt immer zur Sonne. Bei Gegenlicht: lange Schatten zum Betrachter, dunklere Vorderseiten, Lichtrand.
+- Logik-Check pro Szene: Worauf steht es? Berührt die Figur Sitz und Boden? Was ist vorne oder hinten? Passt die Größe zur Entfernung? Gibt es einen Schatten darunter?
+- Köpfe schattiert, einfache Hände (keine schwarzen Gabeln), Nebenfiguren reagieren (staunen, nicken, zeigen, lachen).
+- Büsche und Bäume in verschiedenen Größen und Formen, zusammenwachsend. Tiere im Stil v2 mit Beinen und Fell.
+- Untertitel bei y 1260 (ca. 2/3 der Höhe), nie im unteren Fünftel. Keine Gesichter auf Untertitelhöhe. Nichts am Bildrand abschneiden.
 
 ## Arbeitsweise
 - **Erst Standbilder, dann Video** („mach erstmal fotos“). Video erst rendern, wenn die Bilder passen.
@@ -91,7 +75,7 @@ Beispiele, die falsch waren: schwebende ferne Mauer (Ep03), Figuren sitzen in de
 - Szenen nicht zu klein im Verhältnis zu Karim. Das Bauwerk soll groß und beeindruckend wirken. (Ep 02, offener Punkt)
 
 ## Text und Ton
-- Untertitel **ganz unten, eine Zeile, ohne schwarzen Kasten.** Der Titel oben ist ebenfalls ohne Kasten und passt in die Breite. (Ep 01)
+- Untertitel **eine Zeile, ohne schwarzen Kasten, auf ca. 2/3 der Bildhöhe (y 1260)**, NICHT mehr ganz unten: TikTok/Shorts verdecken das untere Fünftel (Ali 09.12., ersetzt die alte Regel „ganz unten“ aus Ep 01). Der Titel oben ist ohne Kasten und passt in die Breite.
 - Text exakt synchron zum Bild. Schatten an. (Ep 01)
 - Stimme: Kokoro **bm_fable**. Ali hat am_puck probiert und gesagt: „lass doch die Stimme am Anfang“. (Ep 01)
 - 190–215 Wörter, Video länger als 62 s. (Ep 01)

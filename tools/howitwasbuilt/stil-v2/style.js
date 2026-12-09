@@ -10,7 +10,7 @@
   const css = (c, a = 1) => `rgba(${c.map((v) => Math.round(clamp(v, 0, 255))).join(',')},${a})`;
   const mix = (a, b, k) => { const A = rgbOf(a), B = rgbOf(b); return css(A.map((v, i) => v + (B[i] - v) * k)); };
   // light is warm, shadow is cool (never plain black): that alone makes flat colours look painted
-  let LIGHT = { warm: '#FFE9B8', cool: '#3B2D52', haze: '#E8C4B0', dir: [-0.75, -0.66] }; // sun upper left
+  let LIGHT = { warm: '#FFE9B8', cool: '#3B2D52', haze: '#E8C4B0', dir: [-0.75, -0.66], sun: null, back: false, rim: '#FFE7B0' }; // sun upper left
   const setLight = (o) => { LIGHT = Object.assign({}, LIGHT, o); };
   const hi = (c, k = 0.3) => mix(c, LIGHT.warm, k);
   const lo = (c, k = 0.3) => mix(c, LIGHT.cool, k);
@@ -22,6 +22,9 @@
   function litGrad(ctx, x, y, w, h, base, { k1 = 0.32, k2 = 0.38, mid = true } = {}) {
     const [dx, dy] = LIGHT.dir, cx = x + w / 2, cy = y + h / 2, r = (Math.abs(dx) * w + Math.abs(dy) * h) / 2;
     const g = ctx.createLinearGradient(cx + dx * r, cy + dy * r, cx - dx * r, cy - dy * r);
+    if (LIGHT.back) { // sun BEHIND the scene: faces towards the camera are in shade, only the edge towards the sun glows
+      g.addColorStop(0, hi(base, k1 * 0.8)); g.addColorStop(0.14, lo(base, 0.12)); g.addColorStop(1, lo(base, k2 + 0.15)); return g;
+    }
     g.addColorStop(0, hi(base, k1)); if (mid) g.addColorStop(0.45, base); g.addColorStop(1, lo(base, k2));
     return g;
   }
@@ -79,6 +82,42 @@
     ctx.fillStyle = css(rgbOf(c), a * 1.2); ctx.beginPath(); ctx.ellipse(x + w * 0.05, y + 2, w * 0.55, Math.max(4, w * 0.07), 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
+  // a shadow that points AWAY from the sun (LIGHT.sun = sun position on screen). Sun low behind the scene -> long shadows
+  // falling towards the viewer. x,y = foot point, w = width of the object at the ground, len = length of the shadow
+  function longShadow(ctx, x, y, w, len, a = 0.4) {
+    const [sx, sy] = LIGHT.sun || [x, y - 500]; let dx = x - sx, dy = y - sy; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+    const px = -dy, py = dx, ex = x + dx * len, ey = y + dy * len, c = rgbOf(LIGHT.cool);
+    ctx.save(); ctx.filter = 'blur(3px)';
+    const g = ctx.createLinearGradient(x, y, ex, ey); g.addColorStop(0, css(c, a)); g.addColorStop(0.7, css(c, a * 0.45)); g.addColorStop(1, css(c, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x + px * w / 2, y + py * w / 2); ctx.quadraticCurveTo(ex + px * w * 0.9, ey + py * w * 0.9, ex, ey); ctx.quadraticCurveTo(ex - px * w * 0.9, ey - py * w * 0.9, x - px * w / 2, y - py * w / 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = css(c, a * 1.2); ctx.beginPath(); ctx.ellipse(x, y + 1, w * 0.55, Math.max(4, w * 0.09), 0, 0, Math.PI * 2); ctx.fill(); // contact shadow right under it
+    ctx.restore();
+  }
+  // a bright rim along the edges that face the sun: the shape minus a copy of it shifted away from the light
+  function rim(ctx, pathFn, w = 6, col = null, a = 0.9) {
+    const [dx, dy] = LIGHT.dir, ox = -dx * w, oy = -dy * w;
+    ctx.save(); ctx.beginPath(); pathFn(ctx); ctx.clip();
+    ctx.beginPath(); ctx.rect(-5000, -5000, 10000, 10000); ctx.save(); ctx.translate(ox, oy); pathFn(ctx); ctx.restore();
+    ctx.globalAlpha = a; ctx.fillStyle = col || LIGHT.rim || '#FFE7B0'; ctx.fill('evenodd'); ctx.restore();
+  }
+  // darken a shape for back light (front side away from the sun) + rim. pathFn draws the shape (no beginPath needed)
+  function backLit(ctx, pathFn, y0, y1, { a = 0.32, w = 6 } = {}) {
+    if (!LIGHT.back) return;
+    ctx.save(); ctx.beginPath(); pathFn(ctx); ctx.clip();
+    const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, css(rgbOf(LIGHT.cool), a * 0.4)); g.addColorStop(1, css(rgbOf(LIGHT.cool), a));
+    ctx.fillStyle = g; ctx.fillRect(-5000, y0 - 10, 10000, y1 - y0 + 20); ctx.restore();
+    rim(ctx, pathFn, w);
+  }
+  // a cartoon head (circle) that is shaded like everything else: shade side away from the light, rim towards it
+  function headShade(ctx, x, y, r, lw = 0) {
+    const p = (k) => { k.moveTo(x + r, y); k.arc(x, y, r, 0, Math.PI * 2); };
+    const [dx, dy] = LIGHT.dir, c = rgbOf(LIGHT.cool);
+    ctx.save(); ctx.beginPath(); p(ctx); ctx.clip();
+    const g = ctx.createRadialGradient(x + dx * r * 0.5, y + dy * r * 0.5, r * 0.1, x + dx * r * 0.2, y + dy * r * 0.2, r * 1.5);
+    g.addColorStop(0, css(c, LIGHT.back ? 0.1 : 0)); g.addColorStop(0.55, css(c, LIGHT.back ? 0.22 : 0.08)); g.addColorStop(1, css(c, LIGHT.back ? 0.5 : 0.32));
+    ctx.fillStyle = g; ctx.fillRect(x - r * 2, y - r * 2, r * 4, r * 4); ctx.restore();
+    rim(ctx, p, Math.max(2, r * 0.09), null, LIGHT.back ? 0.85 : 0.5);
+  }
   // inside a clipped shape: dark band along the bottom/right edge (ambient occlusion / core shadow)
   function innerShade(ctx, x, y, w, h, a = 0.35) {
     ctx.save(); ctx.globalAlpha = a;
@@ -125,6 +164,7 @@
       const cx = hash(seed, 50, c) > 0.5 ? x + w : x, cy = c ? y + h : y, r = m * (0.06 + 0.06 * hash(seed, 51, c));
       ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = lo(base, 0.5); ctx.beginPath(); ctx.moveTo(cx - r * Math.sign(cx - x - w / 2 || 1) * 1.4, cy); ctx.lineTo(cx - r * 0.3 * Math.sign(cx - x - w / 2 || 1), cy + (c ? -r : r)); ctx.lineTo(cx, cy + (c ? -r * 1.6 : r * 1.6)); ctx.closePath(); ctx.fill(); ctx.restore();
     }
+    if (LIGHT.back) rim(ctx, (k) => roundPoly(k, pts, m * 0.22, seed, false), Math.max(1.5, m * 0.05), null, 0.75);
     roundPoly(ctx, pts, m * 0.22, seed); stroke(ctx, lw * (1 - depth * 0.5), ink(base, depth));
   }
 
@@ -197,13 +237,26 @@
   }
 
   // a bushy tree / shrub clump on a slope: overlapping blobs, lit upper left
+  // a shrub: 3-9 lumps of different sizes, squashed and leaning, shaded away from the sun, rim towards it, leafy edge
   function bush(ctx, x, y, s, seed, col = '#4F7A3A', depth = 0) {
-    const c = haze(col, depth), n = 3 + Math.floor(hash(seed, 1) * 3);
-    const B = []; for (let i = 0; i < n; i++) B.push([x + (hash(seed, i, 2) - 0.5) * s * 1.2, y - s * (0.3 + 0.5 * hash(seed, i, 3)), s * (0.35 + 0.3 * hash(seed, i, 4))]);
-    ctx.beginPath(); for (const [bx, by, r] of B) { ctx.moveTo(bx + r, by); ctx.arc(bx, by, r, 0, Math.PI * 2); }
-    ctx.fillStyle = litGrad(ctx, x - s, y - s * 1.1, s * 2, s * 1.1, c, { k1: 0.25, k2: 0.45 }); ctx.fill();
-    ctx.save(); ctx.clip(); for (const [bx, by, r] of B) { ctx.globalAlpha = 0.5; ctx.fillStyle = hi(c, 0.45); ctx.beginPath(); ctx.arc(bx - r * 0.3, by - r * 0.35, r * 0.45, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
+    const c = haze(col, depth), n = 3 + Math.floor(hash(seed, 1) * 7), wide = 0.8 + hash(seed, 9) * 1.4;
+    const B = []; for (let i = 0; i < n; i++) { const u = n > 1 ? i / (n - 1) - 0.5 : 0; const r = s * (0.25 + 0.4 * hash(seed, i, 4)) * (1 - Math.abs(u) * 0.6); B.push([x + u * s * wide + (hash(seed, i, 2) - 0.5) * s * 0.4, y - r * 0.8 - s * 0.45 * hash(seed, i, 3) * (1 - Math.abs(u)), r, 0.75 + 0.35 * hash(seed, i, 5)]); }
+    const P = (k) => { for (const [bx, by, r, q] of B) { k.moveTo(bx + r, by); k.ellipse(bx, by, r, r * q, 0, 0, Math.PI * 2); } };
+    const bb = [x - s * wide, y - s * 1.3, s * 2 * wide, s * 1.3];
+    ctx.beginPath(); P(ctx); ctx.fillStyle = litGrad(ctx, ...bb, c, { k1: 0.3, k2: 0.55 }); ctx.fill();
+    ctx.save(); ctx.beginPath(); P(ctx); ctx.clip();
+    for (const [bx, by, r] of B) { ctx.globalAlpha = 0.35; ctx.fillStyle = lo(c, 0.5); ctx.beginPath(); ctx.ellipse(bx + r * 0.35, by + r * 0.4, r * 0.7, r * 0.45, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 0.5; for (let i = 0; i < n * 3; i++) { const [bx, by, r] = B[i % n]; const a = hash(seed, i, 7) * Math.PI * 2; ctx.fillStyle = i % 2 ? hi(c, 0.35) : lo(c, 0.35); ctx.beginPath(); ctx.ellipse(bx + Math.cos(a) * r * 0.55, by + Math.sin(a) * r * 0.5, r * 0.16, r * 0.1, a, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+    // rim per lump (a single path of overlapping lumps would XOR into rings)
+    for (const [bx, by, r, q] of B) rim(ctx, (k) => { k.moveTo(bx + r, by); k.ellipse(bx, by, r, r * q, 0, 0, Math.PI * 2); }, Math.max(1.2, r * 0.12), null, 0.4 * (1 - depth * 0.5));
+  }
+  // a clump: several shrubs of very different sizes growing into each other
+  function clump(ctx, x, y, s, seed, col, depth = 0) {
+    const n = 1 + Math.floor(hash(seed, 11) * 4);
+    const L = []; for (let i = 0; i < n; i++) L.push([x + (hash(seed, i, 12) - 0.5) * s * 2.2, y + (hash(seed, i, 13) - 0.5) * s * 0.5, s * (0.45 + 0.8 * hash(seed, i, 14))]);
+    L.sort((a, b) => a[1] - b[1]); for (let i = 0; i < n; i++) bush(ctx, L[i][0], L[i][1], L[i][2], seed * 17 + i, mix(col, i % 2 ? '#6B8A3A' : '#3E6A34', 0.3 * hash(seed, i, 15)), depth);
   }
 
-  globalThis.ST = { OL, mix, hi, lo, haze, ink, css, rgbOf, litGrad, vGrad, smooth, wobble, roundPoly, stroke, cast, innerShade, stone, tuft, grassBand, pebble, cloud, range, bush, setLight, get LIGHT() { return LIGHT; } };
+  globalThis.ST = { OL, mix, hi, lo, haze, ink, css, rgbOf, litGrad, vGrad, smooth, wobble, roundPoly, stroke, cast, longShadow, rim, backLit, headShade, clump, innerShade, stone, tuft, grassBand, pebble, cloud, range, bush, setLight, get LIGHT() { return LIGHT; } };
 })();

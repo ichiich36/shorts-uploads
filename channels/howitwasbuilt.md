@@ -13,20 +13,24 @@ Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem
 - 2D-Cartoon, 1080x1920, 30 fps, **190–215 Wörter, Video > 62 s** (TikTok zahlt erst ab 1 Minute).
 - Stimme: **AB 08.12.2026 Gemini-TTS, Stimme Sadachbia** (jüngere, lockere Variante, Probe `jung_sadachbia.mp3` in /mnt/project-files/bau-kanal/stimmproben/), nur mit dem Bau-Key (nie den Lit-From-Within-Key, Key nie ausgeben). Aufruf: `cd tools/howitwasbuilt/epNN && python3 ../vo_gemini.py vo/script.json vo` → vo/vo.wav + vo/timing.json (gleiches Format wie vo.py). Key-Env: `Bau_Gemini_API_Key`. Vorher `pip install soundfile` (fehlt im frischen Container). Getestet 09.12.: ~73 s Audio bei ~194 Wörtern, ca. 1 s Pause zwischen Sätzen. Nur reinen Text schicken, keine Regie. Free Tier: 10 Requests/Tag, Reset ~9 Uhr Berlin, eine Folge = 1 Request. Wortzeiten sind aus Pausen geschätzt: vor dem Rendern Standbilder/Lip-Sync prüfen. Danach wie gewohnt vo_clean + timing.js. Kokoro `bm_fable` (vo.py) nur noch als Notfall-Rückfall, falls Gemini ausfällt. Fertige Folgen 07/08 bleiben mit Kokoro.
   (GitHub-Release thewh1teagle/kokoro-onnx „model-files-v1.0“) nach `$KOKORO_DIR` (Standard /tmp/kok).
-- Hauptfigur **Karim**: immer gleich (runder weißer Kopf, Seil-Arme/-Beine, schwarze Object-Show-Hände, Hals+Ausschnitt ein Teil,
+- Hauptfigur **Karim**: immer gleich (runder weißer Kopf, Seil-Arme/-Beine, einfache Cartoon-Hände in Kopffarbe (seit 09.12., `hand2` in stil-v2/karim.js; keine schwarzen Gabel-Hände mehr), Kopf schattiert, Hals+Ausschnitt ein Teil,
   T-Shirt-Ärmel mit dem Kleid verbunden), **nur die Kleidung wechselt je Epoche** (`stick2.py`: egypt, romeb, china, modern …).
 - **Gesicht neutral** (EXPR "neutral"), Mund bewegt sich beim Sprechen. Ausdruck nur wechseln, wenn die Geschichte es wirklich braucht.
 - **Karim bewegt sich natürlich:** Er ist ein Objekt der Welt (engine.hero_world): Zoomt/schwenkt die Kamera, geht er mit
   (nie starr stehen bleiben, während der Hintergrund sich bewegt). Nach Cuts woanders stehen (links/rechts/Mitte), zur Szene zeigen.
   Er darf mitlaufen (`walk`), mithelfen (`inscene`: in die Szene treten, skaliert, z. B. Block schieben, Rad drehen), Stein hochwerfen,
   Block tragen (`lift`). Spricht nie mit anderen Figuren.
-- Hintergrund-Arbeiter: alle verschieden (workers.py VARS: Kleidung, Gesicht, Kopfbedeckung).
+- Hintergrund-Arbeiter: alle verschieden (Kleidung, Kopfbedeckung) und **reagieren** auf das Geschehen (staunen, nicken, zeigen, lachen; `face`/`nod`/`point` in stil-v2/film.js).
 - Schatten an. Text und Bild exakt synchron (Ereignisse auf Wort-Zeiten `wt()`).
-- Untertitel: max. 3 Wörter, **eine Zeile, ganz unten** (y 1745), weiß mit Kontur, Schlüsselwörter gelb; Titel oben **ohne schwarzen Kasten**.
+- Untertitel: max. 3 Wörter, **eine Zeile auf ca. 2/3 der Höhe (y 1260, seit 09.12.; vorher 1745)**, weiß mit Kontur, Schlüsselwörter gelb; Titel oben **ohne schwarzen Kasten**. Keine Gesichter auf Untertitelhöhe, nichts Wichtiges im unteren Fünftel.
 - Lautheit −14 LUFS. Erst **Standbilder** prüfen (8–24), dann rendern.
 
-## Stil v2 + Logik-Check (seit 09.12., Mindeststandard)
-Ab Folge 09 jede Szene im Stil v2 (`tools/howitwasbuilt/stil-v2/style.js` laden, siehe Kritik-Datei oben) und vor dem Rendern den 5-Punkte-Logik-Check machen.
+## Stil v2 + Logik-Check (seit 09.12.2026, Mindeststandard)
+**Pflichtlektüre vor jedem Video: `channels/howitwasbuilt_stil.md`** (Licht, Verläufe, Formen, Texturen, Tiefe, Figuren, Logik-Check, Untertitel).
+Neue Folge so aufsetzen: Ordner `tools/howitwasbuilt/epNN/` anlegen und `style.js`, `karim.js` und `index.html` aus `tools/howitwasbuilt/stil-v2/`
+kopieren (index.html lädt style.js vor karim.js). `engine/` aus dem Animation-Studio-Skill dazu. Bausteine (Helfer, `worker` mit
+`perch`/`face`/`nod`/`point`, `wHand2`, `llama2`, `hut2`, `peak2`, `ridgeCity2`, `SUB_Y`, `subs`) aus `stil-v2/film.js` übernehmen.
+Pro Szene zuerst `ST.setLight(...)`, dann zeichnen. Vor dem Rendern Standbilder (Totale + Nahaufnahmen) gegen Abschnitt 8–10 der Stil-Datei prüfen.
 
 ## Alis Kritik – Pflichtlektüre
 **Vor jedem Video `channels/howitwasbuilt_kritik.md` komplett lesen** und vor dem Rendern jeden Punkt an den Standbildern prüfen.
