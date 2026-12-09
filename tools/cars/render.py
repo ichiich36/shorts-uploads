@@ -1,4 +1,4 @@
-"""How Cars Work - Part 9: Electric motor.  python3 render.py stills t... | range a b out.mp4"""
+"""How Cars Work - Part 10: EV battery.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -34,69 +34,68 @@ OILC = (222, 160, 64)
 COPPER = (214, 128, 60)
 
 
+
 # --- word times (every visual event is keyed to the spoken word)
-LAUNCH_S = ws('A', 'launch')
-HARD_S = ws('A', 'hard')
-STAND_S = ws('A', 'standstill')
+ENERGY_S = ws('A', 'energy')
+N300_S = ws('A', '300')
+MILES_S = ws('A', 'miles')
 PART_S = ws('A', 'part')
-MAGNETS_B = ws('B', 'magnets')
-OPP_S = ws('B', 'opposite')
-ATTRACT_S = ws('B', 'attract')
-LIKE_S = ws('B', 'like')
-PUSH_S = ws('B', 'push')
-CURRENT_C = ws('C', 'current')
-COIL_C = ws('C', 'coil')
-BECOMES_S = ws('C', 'becomes')
-MAGNET_C = ws('C', 'magnet')
-SWITCH_S = ws('C', 'switch')
-OFF_S = ws('C', 'off')
-GONE_S = ws('C', 'gone')
-ELEC_D = ws('D', 'electric')
-RING_S = ws('D', 'ring')
-STATOR_S = ws('D', 'stator')
-INSIDE_S = ws('D', 'inside')
-SPINS_D = ws('D', 'spins')
-ROTOR_D = ws('D', 'rotor')
-STRONG_S = ws('D', 'strong')
-MAGNETS_D = ws('D', 'magnets')
-BATT_E = ws('E', 'battery')
-DELIV_S = ws('E', 'delivers')
-DIRECT_S = ws('E', 'direct')
-INV_E = ws('E', 'inverter')
-N3_S = ws('E', '3')
-ALT_S = ws('E', 'alternating')
-SWITCHING_S = ws('E', 'switching')
-THOUS_S = ws('E', 'thousands')
-FED_S = ws('F', 'fed')
+FLOOR_B = ws('B', 'floor')
+BATT_B = ws('B', 'battery')
+PACK_B = ws('B', 'pack')
+THOUS_B = ws('B', 'thousands')
+LITH_B = ws('B', 'lithium-ion')
+CELLS_B = ws('B', 'cells')
+WIRED_B = ws('B', 'wired')
+CELL_C = ws('C', 'cell')
+SIDES_C = ws('C', 'sides')
+NEG_C = ws('C', 'negative')
+ANODE_C = ws('C', 'anode')
+GRAPH_C = ws('C', 'graphite')
+POS_C = ws('C', 'positive')
+CATH_C = ws('C', 'cathode')
+METAL_C = ws('C', 'metal')
+CHARGE_D = ws('D', 'charge')
+IONS_D = ws('D', 'ions')
+SWIM_D = ws('D', 'swim')
+ELYTE_D = ws('D', 'electrolyte')
+PARK_D = ws('D', 'park')
+GRAPH_D = ws('D', 'graphite')
+DRIVE_E = ws('E', 'drive')
+SWIM_E = ws('E', 'swim')
+BACK_E = ws('E', 'back')
+ELEC_E = ws('E', 'electrons')
+CANT_E = ws('E', "can't")
+LONG_E = ws('E', 'long')
+MOTOR_E = ws('E', 'motor')
 ONE_F = ws('F', 'one')
-COILS_F = ws('F', 'coils')
-ROT_F = ws('F', 'rotating')
-FIELD_F = ws('F', 'field')
-ROTORS_F = ws('F', "rotor's")
-CHASE_S = ws('F', 'chase')
-WHEELS_F = ws('F', 'wheels')
-TURN_S = ws('F', 'turn')
-SPEED_G = ws('G', 'speed')
-FASTER_S = ws('G', 'faster')
-N20K_S = ws('G', '20000')
-TRICK_S = ws('H', 'trick')
-GAS_S = ws('H', 'gas')
-REVS_S = ws('H', 'revs')
-TORQUE_H = ws('H', 'torque')
-ELEC_H = ws('H', 'electric')
-FULL_S = ws('H', 'full')
-ZERO_S = ws('H', '0')
-SLOW_S = ws('I', 'slow')
-DRIVE_S = ws('I', 'drive')
-GEN_S = ws('I', 'generator')
-RECH_S = ws('I', 'recharges')
-BATT_I = ws('I', 'battery')
+N4_F = ws('F', '4')
+VOLTS_F = ws('F', 'volts')
+N100_F = ws('F', '100')
+ROW_F = ws('F', 'row')
+N400_F = ws('F', '400')
+BMS_G = ws('G', 'battery')
+WATCH_G = ws('G', 'watches')
+BAL_G = ws('G', 'balances')
+LIQ_G = ws('G', 'liquid')
+COOL_G = ws('G', 'cooling')
+HOT_G = ws('G', 'hot')
+FAST_H = ws('H', 'fast')
+SLOWS_H = ws('H', 'slows')
+N80_H = ws('H', '80')
+FULL_H = ws('H', 'full')
+GENTLE_H = ws('H', 'gentler')
+WHOLE_I = ws('I', 'whole')
+WEIGHS_I = ws('I', 'weighs')
+N1000_I = ws('I', '1000')
+FLAT_I = ws('I', 'flat')
+LOW_I = ws('I', 'low')
+STABLE_I = ws('I', 'stable')
+CORNERS_I = ws('I', 'corners')
 NEXT_S = ws('K', 'next')
-BATT_K = ws('K', 'battery')
-GIANT_S = ws('K', 'giant')
-LITH_S = ws('K', 'lithium')
-CELLS_S = ws('K', 'cells')
-FLOOR_S = ws('K', 'floor')
+ABS_K = ws('K', 'abs')
+BRAKES_K = ws('K', 'brakes')
+LOCK_K = ws('K', 'lock')
 FOLLOW_S = ws('K', 'follow')
 
 
@@ -118,32 +117,33 @@ def pop_k(t, t0, d=0.35):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW CARS WORK', CYAN)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 9: ', WHITE), ('ELECTRIC MOTOR', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 10: ', WHITE), ('EV BATTERY', YEL)], font(F_BLACK, 76)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('WHY DO EVs LAUNCH SO HARD?', YEL)),
-          (PART_S, T['B'], badge('INSIDE THE ELECTRIC MOTOR')),
-          (T['B'], T['C'], badge('STEP 1: MAGNETS', CYAN)),
-          (T['C'], T['D'], badge('STEP 2: THE ELECTROMAGNET', ORANGE)),
-          (T['D'], T['E'], badge('STEP 3: STATOR + ROTOR', YEL)),
-          (T['E'], T['F'], badge('STEP 4: THE INVERTER', CYAN)),
-          (T['F'], T['G'], badge('STEP 5: A ROTATING FIELD', GREEN)),
-          (T['G'], T['H'], badge('MORE SPEED = FASTER FIELD', ORANGE)),
-          (T['H'], T['I'], badge('THE ANSWER: TORQUE', GREEN)),
-          (T['I'], T['K'], badge('BONUS: ENERGY COMES BACK', BLUE)),
-          (T['K'], 1e9, badge('NEXT: THE EV BATTERY', CYAN))]
-BIG = {k: fit(text_sprite([(k, c)], font(F_BLACK, 130), stroke=6, shadow=0.8), 980) for k, c in
-       [('WHY?', YEL)]}
+BADGES = [(0.0, PART_S, badge('HOW DO EVs GO 300 MILES?', YEL)),
+          (PART_S, T['B'], badge('INSIDE THE EV BATTERY')),
+          (T['B'], T['C'], badge('STEP 1: THE PACK', GREEN)),
+          (T['C'], T['D'], badge('STEP 2: ONE CELL', CYAN)),
+          (T['D'], T['E'], badge('STEP 3: CHARGING', GREEN)),
+          (T['E'], T['F'], badge('STEP 4: DRIVING', ORANGE)),
+          (T['F'], T['G'], badge('STEP 5: VOLTAGE', YEL)),
+          (T['G'], T['H'], badge('STEP 6: THE BRAIN + COOLING', BLUE)),
+          (T['H'], T['I'], badge('WHY CHARGING SLOWS AT 80%', ORANGE)),
+          (T['I'], T['K'], badge('BONUS: WEIGHT = GRIP', GREEN)),
+          (T['K'], 1e9, badge('NEXT: ABS', CYAN))]
+BIG = {k: fit(text_sprite([(k, c)], font(F_BLACK, 120), stroke=6, shadow=0.8), 980) for k, c in
+       [('300 MILES?', YEL)]}
 SPR_HEAD1 = fit(text_sprite([('THE', WHITE)], font(F_BLACK, 110), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('ELECTRIC MOTOR', YEL)], font(F_BLACK, 112), shadow=0.8))
-SPR_PART10 = fit(text_sprite([('PART 10: ', WHITE), ('EV BATTERY', YEL)], font(F_BLACK, 74)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 10', (10, 14, 24))], font(F_BLACK, 54), shadow=0), 560)
+SPR_HEAD2 = fit(text_sprite([('EV BATTERY', YEL)], font(F_BLACK, 112), shadow=0.8))
+SPR_PART11 = fit(text_sprite([('PART 11: ', WHITE), ('ABS', YEL)], font(F_BLACK, 74)))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 11', (10, 14, 24))], font(F_BLACK, 54), shadow=0), 560)
 LET = {p: text_sprite([(p, WHITE)], font(F_BLACK, 46), shadow=0.4) for p in 'NS'}
 LET_S = {p: text_sprite([(p, WHITE)], font(F_BLACK, 30), shadow=0.3) for p in 'NS'}
+
 
 
 _tx = {}
@@ -619,41 +619,61 @@ def lane(img, gy, k=1.0, off=0.0):
         rrect(img, x0 - o, gy + 28, x0 - o + 80, gy + 36, 4, C3(M_LIGHT, k))
 
 
-# ------------------------------------------------------------------ 1 hook: EV vs gas car from a standstill (live MPH)
-GY1, GY2, CSC = 860, 1200, 0.62
-A_EV, A_GAS, PRE = 9.0, 4.0, 0.25          # m/s^2 (0-60 mph in ~3 s vs ~6.7 s); PRE: already rolling at frame 0
+# ------------------------------------------------------------------ battery parts
+def floor_pack(img, glow, cx, gy, s, t, k=1.0, lit0=None, lit1=None, hl=0.0, cols=12):
+    """battery pack under the car floor (side view), cells light up one by one between lit0 and lit1"""
+    if k <= 0.01:
+        return
+    wy = gy - 62 * s
+    hw, y0, y1 = 94 * s, wy - 46 * s, wy - 12 * s
+    rrect(img, cx - hw - 8, y0 - 8, cx + hw + 8, y1 + 8, 10, C3(DARK, k))
+    rrect_outline(img, cx - hw - 8, y0 - 8, cx + hw + 8, y1 + 8, 10, C3(mixc(GREEN, WHITE, 0.5 * hl), k), 4)
+    rows = 2
+    cw, ch = 2 * hw / cols, (y1 - y0) / rows
+    for r in range(rows):
+        for i in range(cols):
+            lit = 1.0 if lit0 is None else ramp(t, lit0 + (i + r * cols) * (lit1 - lit0) / (cols * rows), 0.12)
+            x, y = cx - hw + i * cw, y0 + r * ch
+            rrect(img, x + 3, y + 3, x + cw - 3, y + ch - 3, 4, C3(mixc(M_DARK, GREEN, lit), k))
+    circle(glow, cx, (y0 + y1) / 2, 125 * s / 1.5, C3(GREEN, k * (0.22 + 0.45 * hl)), s=0.5)
 
 
-def race_x(t, a):
-    u = t + PRE
-    return 200 + 0.5 * a * u * u * 8.0      # 8 px per metre
+def cyl_cell(img, glow, x, y, w, h, k=1.0, col=GREEN, hl=0.0, lv=1.0):
+    """upright cylindrical cell (side view), + cap on top"""
+    if k <= 0.01:
+        return
+    rrect(img, x - w * 0.18, y - h / 2 - 12, x + w * 0.18, y - h / 2 + 4, 4, C3(M_LIGHT, k))
+    rrect(img, x - w / 2, y - h / 2, x + w / 2, y + h / 2, w * 0.18, C3(DARK, k))
+    fy = y + h / 2 - 6 - (h - 12) * lv
+    rrect(img, x - w / 2 + 6, fy, x + w / 2 - 6, y + h / 2 - 6, w * 0.12, C3(mixc(col, DARK, 0.2), k))
+    rrect_outline(img, x - w / 2, y - h / 2, x + w / 2, y + h / 2, w * 0.18, C3(mixc(M_LIGHT, col, 0.5 + 0.5 * hl), k), 4)
+    if hl > 0.01:
+        circle(glow, x, y, max(w, h) * 0.6, C3(col, 0.5 * hl * k), s=0.5)
 
 
+def cg_mark(img, x, y, r, k=1.0):
+    """centre-of-gravity symbol"""
+    circle(img, x, y, r, C3(WHITE, k))
+    for q in (0, 2):
+        a0 = q * math.pi / 2
+        poly(img, [(x, y)] + [(x + r * math.cos(a0 + math.pi / 2 * i / 8), y + r * math.sin(a0 + math.pi / 2 * i / 8)) for i in range(9)],
+             C3(DARK, k))
+    circle(img, x, y, r, C3(DARK, k), th=3)
+
+
+# ------------------------------------------------------------------ 1 hook: car driving, range counter to 300 miles
 def scene_intro(img, glow, t):
-    lane(img, GY1)
-    lane(img, GY2)
-    for gy, a, body, col, name, cy_, tp in ((GY1, A_EV, CYAN, GREEN, 'EV', 630, LAUNCH_S),
-                                             (GY2, A_GAS, mixc(ORANGE, M_MID, 0.45), ORANGE, 'GAS', 975, HARD_S)):
-        x = race_x(t, a)
-        v = a * (t + PRE)
-        Rw = 62 * CSC
-        L = min(240.0, v * 9)
-        for j, dy in enumerate((38, 80, 122)):
-            xt = x - 266 * CSC - 16 - 24 * j
-            line(img, xt - L, gy - dy, xt, gy - dy, C3(M_LIGHT, 0.45), 4)
-        if name == 'GAS':
-            for j in range(4):
-                age = (t * 2.4 + j / 4) % 1.0
-                circle(img, x - 266 * CSC - 18 - 80 * age, gy - 26 - 26 * age, 9 + 22 * age, C3(GREY, 0.75 * (1 - age)))
-        car_side(img, glow, x, gy, CSC, wang=(x - 200) / Rw, pitch=-0.035 * a / 9.0, body=body)
-        if name == 'EV':
-            bolt(img, x - 4, gy - Rw - 62 * CSC, 20, YEL)
-            circle(glow, x - 4, gy - Rw - 62 * CSC, 34, C3(YEL, 0.5), s=0.5)
-        counter(img, 900, cy_, v * 2.237, col, 'MPH', 1.0, pop=pop_k(t, tp, 0.4))
-        chip(img, 115, gy - 200, txf(name, col, 40), col, 1.0, pop_k(t, tp, 0.4))
-    if t >= STAND_S - 0.1:
-        k = ease_out3((t - STAND_S + 0.1) / 0.3)
-        blit(img, BIG['WHY?'], 540, 1335, opacity=k, scale=1.5 - 0.5 * k)
+    off = 620 * (t + 0.5)
+    lane(img, 1040, 1.0, off)
+    car_side(img, glow, 540, 1040, 1.2, wang=off / (62 * 1.2), body=CYAN)
+    floor_pack(img, glow, 540, 1040, 1.2, t, 1.0, hl=0.6 + 0.4 * math.sin(t * 5))
+    u = ease_io(min(1.0, (t + 0.4) / (N300_S + 0.4)))
+    miles = 300 * u
+    counter(img, 400, 640, miles, YEL, 'MILES', 1.0, pop=pop_k(t, N300_S, 0.45))
+    battery_icon(img, glow, 640, 600, 760, 700, 1 - 0.85 * u, 1.0, GREEN if u < 0.6 else ORANGE, hl=pop_k(t, ENERGY_S, 0.6))
+    if t >= MILES_S - 0.1:
+        k = ease_out3((t - MILES_S + 0.1) / 0.3)
+        blit(img, BIG['300 MILES?'], 540, 1270, opacity=k, scale=1.5 - 0.5 * k)
 
 
 # ------------------------------------------------------------------ 2 title
@@ -662,388 +682,325 @@ def scene_title(img, glow, t):
     blit(img, SPR_HEAD1, 540, 640, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
     blit(img, SPR_HEAD2, 540, 790, opacity=k2, scale=2.0 - k2)
-    ra = 2.2 * t
-    motor(img, glow, 540, 1095, 165, ra, coil_en(ra + math.pi / 4), letters=1.0)
+    lv = 0.15 + 0.85 * ((t - PART_S) * 0.6 % 1.0)
+    battery_icon(img, glow, 450, 960, 630, 1300, lv, 1.0, GREEN, hl=0.7)
 
 
-# ------------------------------------------------------------------ 3 magnets: opposite poles attract, like poles push apart
-def scene_magnets(img, glow, t):
-    k = ease_out3(ramp(t, T['B'] - 0.1, 0.35))
-    sc = 1 + 0.08 * pop_k(t, MAGNETS_B, 0.4)
-    bob = 5 * math.sin(t * 2.6)
-    u = ramp(t, ATTRACT_S - 0.32, 0.32)
-    gap = 190 * (1 - u * u)
-    y1 = 735 + bob
-    ho = ramp(t, OPP_S - 0.1, 0.3)
-    bar_magnet(img, glow, 540 - 130 * sc - gap / 2, y1, 'N', k, hl_r=ho, w=130 * sc)
-    bar_magnet(img, glow, 540 + 130 * sc + gap / 2, y1, 'N', k, hl_l=ho, w=130 * sc)
-    ka = ease_out3(ho) * (1 - ramp(t, ATTRACT_S - 0.1, 0.12))
-    if ka > 0.01:
-        arrow(img, 540 - 170, y1 - 88, 540 - 45, y1 - 88, C3(GREEN, ka), 9, 24)
-        arrow(img, 540 + 170, y1 - 88, 540 + 45, y1 - 88, C3(GREEN, ka), 9, 24)
-    if t >= ATTRACT_S:
-        circle(glow, 540, y1, 120, C3(GREEN, 0.7 * pop_k(t, ATTRACT_S, 0.6)), th=26, s=0.5)
-    chip(img, 540, 845, txf('OPPOSITE POLES ATTRACT', GREEN, 34), GREEN, ease_out3(ramp(t, ATTRACT_S - 0.05, 0.3)),
-         pop_k(t, ATTRACT_S, 0.4))
-    v = ease_out3(ramp(t, PUSH_S - 0.1, 0.45))
-    gap2 = 34 + 230 * v
-    y2 = 1060 - bob
-    hl = ramp(t, LIKE_S - 0.1, 0.3)
-    bar_magnet(img, glow, 540 - 130 * sc - gap2 / 2, y2, 'N', k, hl_r=hl, w=130 * sc)
-    bar_magnet(img, glow, 540 + 130 * sc + gap2 / 2, y2, 'S', k, hl_l=hl, w=130 * sc)
-    kr = ease_out3(hl)
-    if kr > 0.01:
-        d = 40 + 110 * v
-        arrow(img, 540 - d, y2 - 88, 540 - d - 125, y2 - 88, C3(RED, kr), 9, 24)
-        arrow(img, 540 + d, y2 - 88, 540 + d + 125, y2 - 88, C3(RED, kr), 9, 24)
-    chip(img, 540, 1170, txf('LIKE POLES PUSH APART', RED, 34), RED, ease_out3(ramp(t, PUSH_S - 0.05, 0.3)),
-         pop_k(t, PUSH_S, 0.4))
+# ------------------------------------------------------------------ 3 the pack: under the floor, thousands of cells, wired
+PGY = 900
 
 
-# ------------------------------------------------------------------ 4 electromagnet: current through a coil -> magnet; off -> gone
-CX0, CX1, CYC = 330, 750, 830
-LOOPS = [372 + i * 42 for i in range(9)]
-WIRE = [(708, 896), (790, 896), (790, 1130), (290, 1130), (290, 896), (372, 896)]
-WIRE_A = [(708, 896), (790, 896), (790, 1130), (722, 1130)]
-WIRE_B = [(640, 1130), (290, 1130), (290, 896), (372, 896)]
-NAILS = [470, 540, 610]
-
-
-def cur_on(t):
-    return ramp(t, CURRENT_C - 0.03, 0.1) * (1 - ramp(t, OFF_S + 0.02, 0.08))
-
-
-def mag_c(t):
-    return eramp(t, BECOMES_S - 0.1, 0.45) * (1 - eramp(t, OFF_S, 0.25))
-
-
-def nail_y(t, i):
-    up0 = MAGNET_C - 0.25 + 0.06 * i
-    dn0 = OFF_S + 0.04 + 0.04 * i
-    rest, stuck = 1000, 932
-    if t < up0:
-        return rest
-    if t < dn0:
-        u = min(1.0, (t - up0) / 0.18)
-        return rest + (stuck - rest) * u * u
-    u = (t - dn0) / 0.24
-    if u < 1:
-        return stuck + (rest - stuck) * u * u
-    return rest - 14 * max(0.0, math.sin(min(1.0, (u - 1) * 0.24 / 0.16) * math.pi))
-
-
-def scene_coil(img, glow, t):
-    k = ease_out3(ramp(t, T['C'] - 0.15, 0.35))
-    e = cur_on(t)
-    mg = mag_c(t)
-    if mg > 0.01:                                    # field lines leave N, loop around, enter S
-        for j, (rx, ry) in enumerate(((300, 135), (355, 175), (410, 215))):
-            pts = [(540 + rx * math.cos(a), CYC + ry * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 64)]
-            polyline(img, pts, C3(CYAN, 0.55 * mg * k), 3, closed=True)
-            for q in range(4):
-                a = math.pi + (t * 0.9 + q / 4 + j * 0.13) % 1.0 * 2 * math.pi
-                for sgn in (1, -1):
-                    circle(img, 540 + rx * math.cos(a), CYC + sgn * ry * math.sin(a), 7, C3(CYAN, mg * k))
-    line(img, 430, 1026, 650, 1026, C3(M_MID, k), 4)
-    for i, x in enumerate(NAILS):
-        y = nail_y(t, i)
-        rrect(img, x - 7, y - 24, x + 7, y + 26, 4, C3(M_LIGHT, k))
-        rrect(img, x - 15, y - 30, x + 15, y - 21, 3, C3(M_HI, k))
-    polyline(img, WIRE_A, C3(M_LIGHT, k), 7)
-    polyline(img, WIRE_B, C3(M_LIGHT, k), 7)
-    flow(img, glow, WIRE, t, 16 * e, 300, YEL, r=6, k=k * e, seed=2, spread=0.0, gk=0.6)
-    ang = -0.7 * (1 - ramp(t, CURRENT_C - 0.15, 0.12)) - 0.7 * ramp(t, OFF_S - 0.08, 0.12)
-    circle(img, 640, 1130, 11, C3(M_HI, k))
-    circle(img, 722, 1130, 11, C3(M_HI, k))
-    line(img, 640, 1130, 640 + 84 * math.cos(ang), 1130 + 84 * math.sin(ang), C3(WHITE, k), 9)
-    battery_icon(img, glow, 448, 1078, 520, 1182, 0.8, k)
-    rrect(img, CX0, CYC - 34, CX1, CYC + 34, 10, C3(M_MID, k))
-    rrect_outline(img, CX0, CYC - 34, CX1, CYC + 34, 10, C3(M_HI, k), 3)
-    ccol = mixc(COPPER, YEL, 0.8 * e)
-    for x in LOOPS:
-        pts = [(x + 20 * math.cos(a), CYC + 64 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 28)]
-        polyline(img, pts, C3(ccol, k), 12, closed=True)
-    if e > 0.02:
-        for x in LOOPS[::2]:
-            circle(glow, x, CYC, 70, C3(YEL, 0.35 * e * k), s=0.5)
-    if mg > 0.01:
-        for p, col, x in (('N', RED, CX0 - 40), ('S', BLUE, CX1 + 40)):
-            circle(img, x, CYC, 36, C3(col, mg * k))
-            circle(glow, x, CYC, 60, C3(col, 0.7 * mg * k), s=0.5)
-            blit(img, LET[p], x, CYC + 2, opacity=mg * k)
-    on = CURRENT_C - 0.05 <= t < OFF_S
-    rc = GREEN if on else (RED if t >= OFF_S else GREY)
-    readout(img, 540, 598, 'ON' if on else 'OFF', rc, 'CURRENT', k, pop_k(t, CURRENT_C, 0.45) + pop_k(t, OFF_S, 0.45))
-    if t >= GONE_S - 0.1:
-        chip(img, 540, 1250, txf('NO CURRENT = NO MAGNET', RED, 34), RED, ease_out3(ramp(t, GONE_S - 0.1, 0.3)), pop_k(t, GONE_S, 0.4))
-    else:
-        chip(img, 540, 1250, txf('CURRENT = MAGNET', YEL, 34), YEL, ease_out3(ramp(t, MAGNET_C - 0.1, 0.3)) * (1 - ramp(t, OFF_S, 0.2)),
-             pop_k(t, MAGNET_C, 0.4))
-
-
-# ------------------------------------------------------------------ 5 motor: ring of coils = stator, magnet rotor inside
-MDX, MDY, MDR = 540, 900, 230
-
-
-def d_rot(t):
-    u = max(0.0, t - SPINS_D + 0.1)
-    return 1.8 * (u - 0.4 * (1 - math.exp(-u / 0.4)))
-
-
-def scene_motor(img, glow, t):
-    kr = ease_out3(ramp(t, ELEC_D - 0.15, 0.35))
-    ck = [ease_out3(ramp(t, RING_S - 0.05 + 0.13 * j, 0.2)) for j in range(6)]
-    rk = ease_out3(ramp(t, INSIDE_S - 0.1, 0.4))
-    ra = d_rot(t)
-    en = coil_en(ra + math.pi / 4, 0.75 * ramp(t, SPINS_D - 0.1, 0.4))
-    for j in range(6):
-        en[j] += pop_k(t, RING_S - 0.05 + 0.13 * j + 0.1, 0.4)
-    motor(img, glow, MDX, MDY, MDR, ra, en, k=kr, coil_k=ck, rotor_k=rk, mag_hl=pop_k(t, STRONG_S, 1.0),
-          ring_hl=pop_k(t, STATOR_S, 0.9), letters=ramp(t, MAGNETS_D - 0.15, 0.3))
-
-
-# ------------------------------------------------------------------ 6 inverter: battery DC -> 3 alternating currents
-BX0, BY0, BX1, BY1 = 75, 690, 225, 930
-IVX, IVY = 485, 810
-EMX, EMY, EMR = 862, 810, 122
-PH_COL = [CYAN, GREEN, ORANGE]
-PH_Y = [IVY - 44, IVY, IVY + 44]
-
-
-def sw_count(t):
-    return max(0.0, t - SWITCHING_S) * 10000
-
-
-def scene_system(img, glow, t):
-    kb = ease_out3(ramp(t, BATT_E - 0.1, 0.3))
-    ki = ease_out3(ramp(t, INV_E - 0.1, 0.3))
-    km = ease_out3(ramp(t, T['E'] - 0.1, 0.4))
-    fd = eramp(t, DELIV_S - 0.1, 0.5)
-    act = ramp(t, SWITCHING_S - 0.1, 0.2)
-    if fd > 0.01:
-        x1 = BX1 + (IVX - 105 - BX1) * fd
-        line(img, BX1, IVY, x1, IVY, C3(M_LIGHT), 9)
-        flow(img, glow, [(BX1, IVY), (IVX - 105, IVY)], t, 4 * fd, 140, YEL, r=7, k=1.0, seed=1, spread=0.0, gk=0.5)
-    for i in range(3):
-        f = eramp(t, N3_S - 0.1 + 0.12 * i, 0.35)
-        if f > 0.01:
-            br = 0.55 + 0.45 * math.sin(7.0 * t - 2 * math.pi * i / 3)
-            x0, x1 = IVX + 105, EMX - EMR - 26
-            line(img, x0, PH_Y[i], x0 + (x1 - x0) * f, PH_Y[i], C3(mixc(M_MID, PH_COL[i], br)), 8)
-            if br > 0.6:
-                circle(glow, (x0 + x1) / 2, PH_Y[i], 40, C3(PH_COL[i], 0.5 * (br - 0.6) / 0.4 * f), s=0.5)
-    battery_icon(img, glow, BX0, BY0, BX1, BY1, 0.85, kb, GREEN, hl=pop_k(t, BATT_E, 0.8), pop=pop_k(t, BATT_E, 0.4))
-    inverter_box(img, glow, IVX, IVY, t, ki, act, pop_k(t, INV_E, 0.4))
-    chip(img, IVX, 935, txf('INVERTER', CYAN, 32), CYAN, ki, pop_k(t, INV_E, 0.4))
-    kac = ramp(t, N3_S - 0.1, 0.4)
-    en = [kac * (0.5 + 0.5 * math.sin(7.0 * t - 2 * math.pi * (j % 3) / 3)) for j in range(6)]
-    motor(img, glow, EMX, EMY, EMR, 0.0, en, k=km, letters=0.0)
-    # wave panel: flat DC in, three shifted AC waves out
-    kp = ease_out3(ramp(t, DIRECT_S - 0.2, 0.3))
-    if kp > 0.01:
-        rrect(img, 75, 995, 405, 1190, 18, C3(DARK, kp))
-        rrect_outline(img, 75, 995, 405, 1190, 18, C3(YEL, kp), 3)
-        blit(img, txf('DC', YEL, 40), 240, 1036, opacity=kp, scale=1 + 0.3 * pop_k(t, DIRECT_S, 0.45))
-        line(img, 105, 1150, 375, 1150, C3(M_MID, kp), 2)
-        fl = eramp(t, DIRECT_S - 0.1, 0.5)
-        line(img, 105, 1100, 105 + 270 * fl, 1100, C3(YEL, kp), 7)
-    ka = ease_out3(ramp(t, N3_S - 0.2, 0.3))
-    if ka > 0.01:
-        arrow(img, 415, 1092, 462, 1092, C3(M_LIGHT, ka), 6, 18)
-        rrect(img, 472, 995, 1005, 1190, 18, C3(DARK, ka))
-        rrect_outline(img, 472, 995, 1005, 1190, 18, C3(CYAN, ka), 3)
-        blit(img, txf('3 × AC', CYAN, 40), 738, 1036, opacity=ka, scale=1 + 0.3 * pop_k(t, ALT_S, 0.45))
-        for i in range(3):
-            fr = eramp(t, N3_S - 0.1 + 0.12 * i, 0.5)
-            wave(img, 500, 980, 1118, 42, 2.0, -6.0 * t + 2 * math.pi * i / 3, PH_COL[i], ka, fr, 5)
-    ks = ease_out3(ramp(t, SWITCHING_S - 0.15, 0.3))
-    readout(img, 540, 1290, f'{int(sw_count(t)):,}', YEL, 'SWITCHES', ks, pop_k(t, THOUS_S, 0.45), hw=150)
-
-
-# ------------------------------------------------------------------ 7+8 rotating field: coils fire one after another, the rotor chases it
-SPX, SPY, SPR = 420, 880, 205
-WHX, WHYC, WHR = 862, 880, 122
-_TT = np.arange(0.0, DUR + 1.0, 0.01)
-
-
-def fa_disc(t):
-    return int(max(0.0, t - ONE_F) / 0.4) * math.pi / 3
-
-
-def w_field(x):
-    if x < ROT_F:
-        return 0.0
-    return 2.62 + 10.4 * ease_io((x - FASTER_S + 0.2) / 1.9)
-
-
-_FA = np.concatenate([[0.0], np.cumsum([w_field(x) * 0.01 for x in _TT[:-1]])])
-FA_ROT = fa_disc(ROT_F)
-
-
-def field_ang(t):
-    if t < ROT_F:
-        return fa_disc(t)
-    return FA_ROT + float(np.interp(t, _TT, _FA))
-
-
-D0 = (field_ang(CHASE_S) - math.pi / 4) % math.pi
-
-
-def rotor_spin(t):
-    if t < CHASE_S:
-        return 0.0
-    return field_ang(t) - math.pi / 4 - field_ang(CHASE_S) + math.pi / 4 + D0 * (1 - math.exp(-(t - CHASE_S) / 0.5))
-
-
-def rpm_val(t):
-    if t < CHASE_S:
-        return 0.0
-    v = 3000 * ease_io((t - CHASE_S) / (TURN_S + 0.3 - CHASE_S))
-    return v + 17000 * ease_io((t - FASTER_S + 0.2) / (N20K_S - FASTER_S + 0.2))
-
-
-def scene_spin(img, glow, t):
-    kw = ease_out3(ramp(t, FED_S - 0.1, 0.4))
-    fk = ramp(t, ONE_F - 0.08, 0.12)
-    fa = field_ang(t)
-    ra = rotor_spin(t)
-    w = w_field(t)
-    blur = min(1.0, max(0.0, (w - 6.0) / 6.0))
-    line(img, SPX, SPY, WHX, WHYC, C3(M_MID, kw), 30)
-    line(img, SPX, SPY - 8, WHX, WHYC - 8, C3(M_HI, kw * 0.6), 4)
-    wheel_icon(img, WHX, WHYC, WHR, ra / 2.4, M_HI if t < TURN_S - 0.1 else GREEN)
-    if t >= TURN_S - 0.1:
-        circle(glow, WHX, WHYC, WHR + 10, C3(GREEN, 0.6 * pop_k(t, TURN_S, 0.8)), th=20, s=0.5)
-    motor(img, glow, SPX, SPY, SPR, ra, coil_en(fa, fk), mag_hl=pop_k(t, CHASE_S, 0.8), blur=blur, letters=1.0,
-          fpole=(fa, fk * ease_out3(ramp(t, ROT_F - 0.15, 0.3)), pop_k(t, FIELD_F, 0.5)))
-    kr = ease_out3(ramp(t, CHASE_S - 0.2, 0.3))
-    rpm = rpm_val(t)
-    readout(img, WHX, 690, f'{int(rpm / 10) * 10:,}', YEL if rpm >= 19990 else WHITE, 'RPM', kr, pop_k(t, N20K_S, 0.5), hw=130)
-    if t >= N20K_S - 0.05:
-        circle(glow, WHX, 690, 150, C3(YEL, 0.5 * pop_k(t, N20K_S, 0.9)), th=24, s=0.5)
-
-
-# ------------------------------------------------------------------ 9 the answer: torque vs rpm (gas needs revs, electric full at 0)
-GX0, GY0, GX1, GY1 = 170, 1150, 960, 640
-_GAS = PchipInterpolator([0.08, 0.25, 0.5, 0.7, 0.88], [0.28, 0.52, 0.70, 0.66, 0.52])
-
-
-def gpt(x, y):
-    return (GX0 + (GX1 - GX0) * x, GY0 - (GY0 - GY1) * y)
-
-
-def ev_tq(x):
-    return 0.92 if x <= 0.45 else 0.92 * (0.45 / x) ** 0.6      # schematic: flat from 0 rpm, then tapers (stays above the gas curve)
-
-
-def scene_torque(img, glow, t):
-    ka = ease_out3(ramp(t, T['H'] - 0.1, 0.35))
-    arrow(img, GX0, GY0 + 3, GX0, GY1 - 50, C3(M_LIGHT, ka), 6, 22)
-    arrow(img, GX0 - 3, GY0, GX1 + 50, GY0, C3(M_LIGHT, ka), 6, 22)
-    blit(img, txf('TORQUE', M_LIGHT, 32), GX0 + 92, GY1 - 52, opacity=ka)
-    blit(img, txf('RPM', M_LIGHT, 32), GX1 - 4, GY0 + 40, opacity=ka)
-    blit(img, txf('0', M_LIGHT, 32), GX0, GY0 + 40, opacity=ka, scale=1 + 0.5 * pop_k(t, ZERO_S, 0.5))
-    fg = ease_io(ramp(t, REVS_S - 0.15, TORQUE_H + 0.4 - REVS_S))
-    if fg > 0.01:
-        xs = np.linspace(0.08, 0.08 + 0.8 * fg, 40)
-        pts = [gpt(x, float(_GAS(x))) for x in xs]
-        polyline(img, pts, C3(ORANGE), 9)
-        circle(img, pts[-1][0], pts[-1][1], 14, C3(ORANGE))
-        circle(glow, pts[-1][0], pts[-1][1], 34, C3(ORANGE, 0.6), s=0.5)
-        x0, y0 = pts[0]
-        circle(img, x0, y0, 10, C3(ORANGE))
-    chip(img, 745, 1045, txf('GAS ENGINE', ORANGE, 34), ORANGE, ease_out3(ramp(t, GAS_S - 0.1, 0.3)), pop_k(t, GAS_S, 0.4))
-    fe = ease_out3(ramp(t, FULL_S - 0.12, 0.45))
-    if fe > 0.01:
-        xs = np.linspace(0.0, fe, 50)
-        pts = [gpt(x, ev_tq(x)) for x in xs]
-        polyline(img, pts, C3(GREEN), 10)
-        circle(glow, (pts[0][0] + pts[-1][0]) / 2, pts[0][1], 80, C3(GREEN, 0.35 * pop_k(t, FULL_S, 0.8)), s=0.5)
-    chip(img, 560, 598, txf('ELECTRIC MOTOR', GREEN, 34), GREEN, ease_out3(ramp(t, ELEC_H - 0.1, 0.3)), pop_k(t, ELEC_H, 0.4))
-    kz = ease_out3(ramp(t, ZERO_S - 0.1, 0.3))
+def scene_pack(img, glow, t):
+    off = 200 * (t - T['B'])
+    lane(img, PGY, 1.0, off)
+    car_side(img, glow, 540, PGY, 1.5, wang=off / 93, body=CYAN)
+    kp = ease_out3(ramp(t, BATT_B - 0.15, 0.35))
+    floor_pack(img, glow, 540, PGY, 1.5, t, kp, THOUS_B - 0.1, CELLS_B + 0.3, hl=pop_k(t, PACK_B, 1.0) + pop_k(t, FLOOR_B, 0.8))
+    kz = ease_out3(ramp(t, THOUS_B - 0.2, 0.35))
     if kz > 0.01:
-        px, py = gpt(0.0, 0.92)
-        pz = pop_k(t, ZERO_S, 0.6)
-        circle(img, px, py, 16 * (1 + 0.6 * pz), C3(GREEN, kz))
-        circle(glow, px, py, 70, C3(GREEN, 0.8 * kz * (0.4 + pz)), th=18, s=0.5)
-        dashed(img, px, py, px, GY0, C3(GREEN, kz), 4)
-        chip(img, 540, 1250, txf('FULL TORQUE AT 0 RPM', GREEN, 36), GREEN, kz, pz)
-
-
-# ------------------------------------------------------------------ 10 regen: wheels drive the motor -> generator -> battery
-RBX0, RBY0, RBX1, RBY1 = 60, 740, 200, 990
-RMX, RMY, RMR = 470, 860, 150
-RWX, RWY, RWR = 870, 860, 118
-FLOW_Y = 1130
-_WI = np.concatenate([[0.0], np.cumsum([(60 - 35 * ease_io((x - SLOW_S + 0.2) / 4.2)) * 0.01 * 0.11 for x in _TT[:-1]])])
-
-
-def mph_i(t):
-    return 60 - 35 * ease_io((t - SLOW_S + 0.2) / 4.2)
-
-
-def scene_regen(img, glow, t):
-    k = ease_out3(ramp(t, T['I'] - 0.15, 0.35))
-    wa = float(np.interp(t, _TT, _WI))
-    ra = wa * 2.4
-    kd = ease_out3(ramp(t, DRIVE_S - 0.1, 0.3))
-    kg = ease_out3(ramp(t, GEN_S - 0.1, 0.3))
-    kc = ease_out3(ramp(t, RECH_S - 0.1, 0.3))
-    for x, y in ((130, RBY1), (RMX, RMY + RMR + 30), (RWX, RWY + RWR)):
-        line(img, x, y, x, FLOW_Y, C3(M_MID, k), 6)
-    line(img, 130, FLOW_Y, RWX, FLOW_Y, C3(M_MID, k), 6)
-    kf = 1 - ramp(t, SLOW_S - 0.1, 0.3)
-    flow(img, glow, [(130, FLOW_Y), (RWX, FLOW_Y)], t, 9 * kf, 260, YEL, r=8, k=k * kf, seed=3, spread=0.0, gk=0.5)
-    flow(img, glow, [(RWX, FLOW_Y), (RMX, FLOW_Y)], t, 6 * kd, 260, BLUE, r=8, k=k * kd, seed=4, spread=0.0, gk=0.6)
-    flow(img, glow, [(RMX, FLOW_Y), (130, FLOW_Y)], t, 6 * kc, 260, GREEN, r=8, k=k * kc, seed=5, spread=0.0, gk=0.6)
-    line(img, RMX, RMY, RWX, RWY, C3(M_MID, k), 26)
-    wheel_icon(img, RWX, RWY, RWR, wa, BLUE if t >= DRIVE_S - 0.1 else M_HI)
-    if kd > 0.01:
-        circle(glow, RWX, RWY, RWR + 10, C3(BLUE, 0.6 * pop_k(t, DRIVE_S, 0.9)), th=20, s=0.5)
-    motor(img, glow, RMX, RMY, RMR, ra, coil_en(ra + math.pi / 4, 0.4 + 0.6 * kg), k=k, ecol=mixc(YEL, GREEN, kg),
-          mag_hl=pop_k(t, GEN_S, 0.8), letters=1.0)
-    lvl = 0.62 + 0.08 * eramp(t, RECH_S, 1.4)
-    battery_icon(img, glow, RBX0, RBY0, RBX1, RBY1, lvl, k, GREEN, hl=kc * (0.5 + 0.5 * math.sin(t * 8)), pop=pop_k(t, BATT_I, 0.4))
-    blit(img, txf(f'{int(round(lvl * 100))}%', GREEN if kc > 0.5 else WHITE, 40), 130, 688, opacity=k,
-         scale=1 + 0.3 * pop_k(t, BATT_I, 0.45))
-    if t < GEN_S - 0.1:
-        chip(img, RMX, 638, txf('MOTOR', YEL, 34), YEL, k)
-    else:
-        chip(img, RMX, 638, txf('GENERATOR', GREEN, 34), GREEN, k, pop_k(t, GEN_S, 0.45))
-    readout(img, RWX, 680, f'{int(mph_i(t))}', WHITE, 'MPH', k, pop_k(t, SLOW_S, 0.45))
-
-
-# ------------------------------------------------------------------ 11 teaser: next part, the battery pack under the floor
-TCX, TGY, TCS = 540, 1050, 1.5
-
-
-def scene_teaser(img, glow, t):
-    off = 140 * (t - T['K'])
-    lane(img, TGY, 1.0, off)
-    car_side(img, glow, TCX, TGY, TCS, wang=off / (62 * TCS), body=CYAN)
-    kp = ease_out3(ramp(t, BATT_K - 0.15, 0.35))
-    if kp > 0.01:
-        wy = TGY - 62 * TCS
-        sc = 1 + 0.06 * pop_k(t, GIANT_S, 0.5)
-        hw, y0, y1 = 94 * TCS * sc, wy - 46 * TCS, wy - 12 * TCS
-        rrect(img, TCX - hw - 8, y0 - 8, TCX + hw + 8, y1 + 8, 10, C3(DARK, kp))
-        hl = pop_k(t, FLOOR_S, 1.0)
-        rrect_outline(img, TCX - hw - 8, y0 - 8, TCX + hw + 8, y1 + 8, 10, C3(mixc(GREEN, WHITE, 0.5 * hl), kp), 4)
-        cols, rows = 12, 2
-        cw, ch = 2 * hw / cols, (y1 - y0) / rows
+        wy = PGY - 93
+        dashed(img, 540 - 141, wy - 18, 150, 1000, C3(M_LIGHT, kz), 3)
+        dashed(img, 540 + 141, wy - 18, 930, 1000, C3(M_LIGHT, kz), 3)
+        rrect(img, 140, 1000, 940, 1370, 22, C3(DARK, kz))
+        rrect_outline(img, 140, 1000, 940, 1370, 22, C3(GREEN, kz), 4)
+        cols, rows = 13, 5
         for r in range(rows):
             for i in range(cols):
-                tl = LITH_S - 0.1 + (i + r * cols) * (CELLS_S + 0.35 - LITH_S) / (cols * rows)
-                lit = ramp(t, tl, 0.12)
-                x = TCX - hw + i * cw
-                y = y0 + r * ch
-                rrect(img, x + 3, y + 3, x + cw - 3, y + ch - 3, 4, C3(mixc(M_DARK, GREEN, lit), kp))
-        circle(glow, TCX, (y0 + y1) / 2, 125, C3(GREEN, kp * (0.22 + 0.45 * hl)), s=0.5)
+                x, y = 200 + i * 56.7, 1068 + r * 58
+                lit = ramp(t, THOUS_B + (i + r) * 0.06, 0.2)
+                circle(img, x, y, 24, C3(mixc(M_DARK, GREEN, lit), kz))
+                circle(img, x, y, 10, C3(mixc(M_MID, WHITE, 0.6 * lit), kz))
+        kw = ease_out3(ramp(t, WIRED_B - 0.1, 0.3))
+        if kw > 0.01:
+            for i in range(cols):
+                x = 200 + i * 56.7
+                line(img, x, 1044, x, 1300, C3(YEL, kw), 5)
+            line(img, 200, 1044, 200 + 12 * 56.7, 1044, C3(YEL, kw), 5)
+            circle(glow, 540, 1180, 380, C3(YEL, 0.25 * kw * (0.5 + pop_k(t, WIRED_B, 1.0))), s=0.5)
+        chip(img, 540, 1000, txf('THOUSANDS OF CELLS', GREEN, 38), GREEN, kz, pop_k(t, CELLS_B, 0.4))
+
+
+# ------------------------------------------------------------------ 4-5 one cell: anode (graphite) | electrolyte | cathode (metal oxide)
+CX0, CY0, CX1, CY1 = 150, 670, 930, 1070
+NI = 12
+
+
+def ion_cath(i):
+    return 735 + 68 * (i % 3), 722 + 98 * (i // 3)
+
+
+def ion_an(i):
+    return 205 + 82 * (i % 3), 758 + 98 * (i // 3)
+
+
+def ion_pos(i, p, t):
+    (ax, ay), (bx, by) = ion_cath(i), ion_an(i)
+    u = ease_io(p)
+    x = ax + (bx - ax) * u
+    y = ay + (by - ay) * u - 70 * math.sin(math.pi * u) * (1 if i % 2 else -0.6)
+    return x + 3 * math.sin(t * 7 + i), y + 3 * math.cos(t * 6 + 2 * i)
+
+
+def ion(img, glow, x, y, k=1.0, hl=0.0):
+    circle(img, x, y, 17, C3(YEL, k))
+    line(img, x - 8, y, x + 8, y, C3(DARK, k), 4)
+    line(img, x, y - 8, x, y + 8, C3(DARK, k), 4)
+    circle(glow, x, y, 28, C3(YEL, (0.35 + 0.5 * hl) * k), s=0.5)
+
+
+def cell_body(img, glow, t, k=1.0, an_hl=0.0, ca_hl=0.0, el_hl=0.0, labels=1.0, pops=None):
+    pops = pops or {}
+    rrect(img, CX0, CY0, CX1, CY1, 26, C3(DARK, k))
+    blend_rect(img, 410, CY0 + 10, 670, CY1 - 10, BLUE, 0.10 + 0.12 * el_hl)
+    for y in np.arange(CY0 + 30, CY1 - 10, 46):             # liquid electrolyte ripples
+        ph = t * 2 + y * 0.05
+        polyline(img, [(x, y + 5 * math.sin(ph + x * 0.03)) for x in range(420, 662, 12)], C3(mixc(DARK, BLUE, 0.35 + 0.4 * el_hl), k), 2)
+    dashed(img, 540, CY0 + 14, 540, CY1 - 14, C3(M_LIGHT, k), 3)
+    for r in range(5):                                       # graphite sheets
+        y = 705 + 98 * r
+        rrect(img, 172, y - 11, 398, y + 11, 6, C3(mixc((70, 74, 84), WHITE, 0.25 * an_hl), k))
+    for r in range(4):                                       # metal oxide lattice
+        for c in range(4):
+            x, y = 700 + 68 * c, 758 + 98 * r
+            circle(img, x, y, 13, C3(mixc((90, 110, 170), WHITE, 0.3 * ca_hl), k))
+    rrect_outline(img, CX0, CY0, CX1, CY1, 26, C3(M_LIGHT, k), 4)
+    if an_hl > 0.01:
+        circle(glow, 285, 870, 170, C3(WHITE, 0.25 * an_hl * k), s=0.5)
+    if ca_hl > 0.01:
+        circle(glow, 805, 870, 170, C3(BLUE, 0.4 * ca_hl * k), s=0.5)
+    kl = labels * k
+    if kl > 0.01:
+        chip(img, 285, 1120, txf('GRAPHITE', M_HI, 34), M_LIGHT, kl * pops.get('g', 1.0), pops.get('gp', 0.0))
+        chip(img, 805, 1120, txf('METAL OXIDE', BLUE, 34), BLUE, kl * pops.get('m', 1.0), pops.get('mp', 0.0))
+
+
+def pole(img, x, y, sign, col, k=1.0, pop=0.0):
+    if k <= 0.01:
+        return
+    s = 1 + 0.3 * pop
+    circle(img, x, y, 30 * s, C3(col, k))
+    line(img, x - 14 * s, y, x + 14 * s, y, C3(DARK, k), 6)
+    if sign > 0:
+        line(img, x, y - 14 * s, x, y + 14 * s, C3(DARK, k), 6)
+
+
+def scene_cell(img, glow, t):
+    kc = ease_out3(ramp(t, CELL_C - 0.2, 0.35))
+    if kc <= 0.01:
+        return
+    an = pop_k(t, ANODE_C, 1.2) + pop_k(t, GRAPH_C, 1.0)
+    ca = pop_k(t, CATH_C, 1.2) + pop_k(t, METAL_C, 1.0)
+    cell_body(img, glow, t, kc, min(1, an), min(1, ca), 0.0, 1.0,
+              dict(g=ramp(t, GRAPH_C - 0.1, 0.25), gp=pop_k(t, GRAPH_C), m=ramp(t, METAL_C - 0.1, 0.25), mp=pop_k(t, METAL_C)))
+    ks = ramp(t, SIDES_C - 0.1, 0.25)
+    pole(img, 285, 600, -1, WHITE, ks, pop_k(t, NEG_C))
+    pole(img, 805, 600, 1, ORANGE, ks, pop_k(t, POS_C))
+    kn = ramp(t, ANODE_C - 0.1, 0.25)
+    if kn > 0.01:
+        blit(img, txf('ANODE', WHITE, 40), 285, 535, opacity=kn, scale=1 + 0.25 * pop_k(t, ANODE_C))
+    kp = ramp(t, CATH_C - 0.1, 0.25)
+    if kp > 0.01:
+        blit(img, txf('CATHODE', ORANGE, 40), 805, 535, opacity=kp, scale=1 + 0.25 * pop_k(t, CATH_C))
+    ki = ramp(t, METAL_C + 0.3, 0.4)
+    for i in range(NI):
+        x, y = ion_pos(i, 0.0, t)
+        if ki > 0.01:
+            ion(img, glow, x, y, ki)
+
+
+WIRE = [(285, 630), (285, 560), (540, 560), (805, 560), (805, 630)]
+
+
+def ion_p_charge(i, t):
+    t0 = SWIM_D - 0.25 + i * (PARK_D + 0.3 - SWIM_D) / NI
+    return ramp(t, t0, 0.9)
+
+
+def ion_p_drive(i, t):
+    t0 = SWIM_E - 0.25 + i * (BACK_E + 1.6 - SWIM_E) / NI
+    return 1 - ramp(t, t0, 0.9)
+
+
+def scene_charge(img, glow, t):
+    cell_body(img, glow, t, 1.0, pop_k(t, PARK_D, 1.0) + pop_k(t, GRAPH_D, 1.0), 0.0, pop_k(t, ELYTE_D, 1.2) + 0.4 * ramp(t, SWIM_D, 0.3))
+    pole(img, 285, 600, -1, WHITE)
+    pole(img, 805, 600, 1, ORANGE)
+    on = ramp(t, CHARGE_D - 0.1, 0.3)
+    polyline(img, WIRE, C3(mixc(M_MID, GREEN, on)), 8)
+    rrect(img, 450, 505, 630, 615, 20, C3(DARK))
+    rrect_outline(img, 450, 505, 630, 615, 20, C3(GREEN), 4)
+    bolt(img, 540, 560, 36, YEL)
+    if on > 0.01:
+        circle(glow, 540, 560, 90, C3(GREEN, 0.5 * on * (0.6 + 0.4 * math.sin(t * 8))), s=0.5)
+        flow(img, glow, WIRE[::-1], t, 9 * on, 260, CYAN, 7, on, seed=2, spread=3, gk=0.5)
+    for i in range(NI):
+        x, y = ion_pos(i, ion_p_charge(i, t), t)
+        ion(img, glow, x, y, 1.0, pop_k(t, PARK_D, 0.6))
+    lv = 5 + 95 * ease_io(ramp(t, SWIM_D - 0.2, PARK_D + 1.0 - SWIM_D))
+    readout(img, 540, 1200, f'{int(lv)}%', GREEN, 'CHARGED', 1.0, pop_k(t, PARK_D, 0.4))
+
+
+def scene_drive(img, glow, t):
+    cell_body(img, glow, t, 1.0, 0.0, 0.0, 0.4 * ramp(t, SWIM_E, 0.3))
+    pole(img, 285, 600, -1, WHITE)
+    pole(img, 805, 600, 1, ORANGE)
+    on = ramp(t, LONG_E - 0.2, 0.3)
+    polyline(img, WIRE, C3(mixc(M_MID, CYAN, on)), 8)
+    ra = 9.0 * max(0.0, t - LONG_E)
+    motor(img, glow, 540, 560, 58, ra, coil_en(ra + math.pi / 4, on), ring_hl=pop_k(t, MOTOR_E, 1.0))
+    if on > 0.01:
+        flow(img, glow, WIRE, t, 9 * on, 300, CYAN, 7, on, seed=4, spread=3, gk=0.6)
+    for i in range(NI):
+        x, y = ion_pos(i, ion_p_drive(i, t), t)
+        ion(img, glow, x, y)
+    kb = ramp(t, ELEC_E - 0.1, 0.25) * (1 - ramp(t, LONG_E, 0.3))
+    if kb > 0.01:                                            # an electron tries the short way and is blocked
+        ex = 470 + min(60.0, 120 * max(0.0, t - ELEC_E))
+        circle(img, ex, 930, 11, C3(CYAN, kb))
+        circle(glow, ex, 930, 22, C3(CYAN, 0.7 * kb), s=0.5)
+        if t >= CANT_E - 0.05:
+            red_x(img, 540, 930, 44, kb * ramp(t, CANT_E - 0.05, 0.15))
+    chip(img, 540, 1300, txf('ELECTRONS: THE LONG WAY', CYAN, 34), CYAN, ramp(t, LONG_E - 0.1, 0.25), pop_k(t, LONG_E))
+    lv = 100 - 15 * ease_io(ramp(t, SWIM_E, T['F'] - SWIM_E))
+    readout(img, 540, 1200, f'{int(round(lv))}%', ORANGE, 'CHARGED', 1.0)
+
+
+# ------------------------------------------------------------------ 6 voltage: 1 cell = 4 V, 100 in a row = 400 V
+def scene_volts(img, glow, t):
+    cyl_cell(img, glow, 230, 800, 120, 250, 1.0, GREEN, pop_k(t, N4_F, 0.8))
+    readout(img, 230, 1030, '4 V', YEL, 'ONE CELL', ramp(t, N4_F - 0.1, 0.25), pop_k(t, N4_F, 0.4))
+    n = 9
+    for j in range(n):
+        kj = ease_out3(ramp(t, N100_F - 0.1 + j * 0.07, 0.25))
+        x = 430 + j * 62
+        cyl_cell(img, glow, x, 800 + 30 * (1 - kj), 48, 170, kj, GREEN, pop_k(t, ROW_F + j * 0.05, 0.5))
+        if j < n - 1 and kj > 0.5:
+            line(img, x + 20, 715, x + 42, 715, C3(YEL, kj), 5)
+    kx = ramp(t, N100_F - 0.1, 0.25)
+    chip(img, 680, 610, txf('× 100 IN A ROW', GREEN, 36), GREEN, kx, pop_k(t, ROW_F))
+    if kx > 0.01:
+        u = ease_io(ramp(t, N100_F, N400_F - N100_F))
+        v = 4 + 396 * u
+        readout(img, 680, 1030, f'{int(round(v))} V', YEL, 'WHOLE PACK', kx, pop_k(t, N400_F, 0.5), hw=150)
+        if t >= N400_F - 0.1:
+            circle(glow, 680, 1030, 220, C3(YEL, 0.5 * pop_k(t, N400_F, 1.2)), s=0.5)
+            bolt(img, 680, 1240, 60 * (1 + 0.3 * pop_k(t, N400_F, 0.5)), YEL, ramp(t, N400_F - 0.1, 0.2))
+
+
+# ------------------------------------------------------------------ 7 BMS + cooling
+GR_X = [215 + j * 130 for j in range(6)]
+GR_Y = [760, 905, 1050]
+LV0 = [0.62, 0.9, 0.74, 0.55, 0.85, 0.68, 0.8, 0.58, 0.93, 0.7, 0.64, 0.88, 0.75, 0.6, 0.82, 0.92, 0.57, 0.71]
+
+
+def heat_at(t):
+    return 1.0 - ease_io(ramp(t, COOL_G, HOT_G + 0.6 - COOL_G))
+
+
+def scene_bms(img, glow, t):
+    kb = ease_out3(ramp(t, BMS_G - 0.2, 0.3))
+    rrect(img, 420, 500, 660, 600, 18, C3(DARK, kb))
+    rrect_outline(img, 420, 500, 660, 600, 18, C3(CYAN, kb), 4 + 2 * pop_k(t, WATCH_G, 0.6))
+    blit(img, txf('BMS', CYAN, 52), 540, 552, opacity=kb)
+    for x in GR_X:
+        line(img, 540, 600, x, 680, C3(mixc(M_DARK, CYAN, 0.6), kb), 2)
+    kc = ramp(t, COOL_G - 0.2, 0.3)
+    if kc > 0.01:                                             # coolant loop snaking between the rows
+        path = [(130, 832), (950, 832), (950, 977), (130, 977), (130, 1122), (950, 1122)]
+        polyline(img, path, C3(mixc(DARK, BLUE, 0.8), kc), 18)
+        flow(img, glow, path, t, 22 * kc, 420, (150, 210, 255), 6, kc, seed=7, spread=2, gk=0.5)
+    bal = ease_io(ramp(t, BAL_G - 0.1, 1.2))
+    h = heat_at(t) * ramp(t, WATCH_G, 0.6)
+    scan = int((t - WATCH_G) * 9) % 18 if WATCH_G <= t < BAL_G + 0.3 else -1
+    for r, y in enumerate(GR_Y):
+        for j, x in enumerate(GR_X):
+            q = r * 6 + j
+            lv = LV0[q] + (0.8 - LV0[q]) * bal
+            hc = h * (0.4 + 0.6 * ((q * 7) % 5) / 4)
+            col = mixc(GREEN, RED, hc)
+            cyl_cell(img, glow, x, y, 70, 110, 1.0, col, 1.0 if q == scan else 0.0, lv)
+    temp = 140 - 55 * (1 - heat_at(t))
+    readout(img, 540, 1250, f'{int(round(temp))}°F', mixc(GREEN, RED, heat_at(t)), 'CELL TEMP', ramp(t, LIQ_G - 0.2, 0.3), pop_k(t, HOT_G, 0.4))
+    chip(img, 540, 650, txf('BALANCED', GREEN, 32), GREEN, ramp(t, BAL_G + 0.3, 0.3) * (1 - ramp(t, COOL_G - 0.4, 0.2)), pop_k(t, BAL_G + 0.3))
+
+
+# ------------------------------------------------------------------ 8 fast charging curve
+GX0, GY0, GX1, GY1 = 190, 1180, 910, 690
+
+
+def pw(x):
+    return 235 - 0.45 * x if x <= 80 else 199 - (x - 80) * 7.9
+
+
+def gpt2(x, p):
+    return GX0 + (GX1 - GX0) * x / 100, GY0 - (GY0 - GY1) * p / 250
+
+
+def soc(t):
+    return float(np.interp(t, [FAST_H - 0.2, N80_H, GENTLE_H + 0.6], [10, 80, 100]))
+
+
+def scene_curve(img, glow, t):
+    line(img, GX0, GY0, GX1 + 20, GY0, C3(M_LIGHT), 4)
+    line(img, GX0, GY0, GX0, GY1 - 30, C3(M_LIGHT), 4)
+    blit(img, UNIT['CHARGE %'], (GX0 + GX1) / 2, GY0 + 34)
+    blit(img, UNIT['POWER'], GX0 + 60, GY1 - 50)
+    x = soc(t)
+    pts = [gpt2(v, pw(v)) for v in np.arange(10, x + 0.01, 1.0)] or [gpt2(10, pw(10))]
+    if len(pts) > 1:
+        polyline(img, pts, C3(mixc(GREEN, ORANGE, ramp(t, N80_H, 0.4))), 10)
+    k8 = ramp(t, N80_H - 0.15, 0.25)
+    if k8 > 0.01:
+        ax, _ = gpt2(80, 0)
+        dashed(img, ax, GY0, ax, GY1, C3(ORANGE, k8), 4)
+        chip(img, ax, GY1 - 20, txf('80%', ORANGE, 40), ORANGE, k8, pop_k(t, N80_H))
+    px, py = pts[-1]
+    circle(img, px, py, 18, C3(WHITE))
+    circle(glow, px, py, 40, C3(YEL, 0.7), s=0.5)
+    readout(img, 330, 560, f'{int(x)}%', GREEN, 'CHARGED', 1.0)
+    readout(img, 750, 560, f'{int(pw(x))}', ORANGE if x > 80 else YEL, 'KW', 1.0, pop_k(t, SLOWS_H, 0.4))
+    chip(img, 560, 1290, txf('NEARLY FULL = GENTLER', ORANGE, 36), ORANGE, ramp(t, FULL_H - 0.2, 0.3), pop_k(t, GENTLE_H))
+
+
+# ------------------------------------------------------------------ 9 weight: 1,000+ lb low in the floor
+def scene_weight(img, glow, t):
+    off = 260 * (t - T['I'])
+    lane(img, 1000, 1.0, off)
+    tilt = 0.035 * math.sin(2.2 * (t - CORNERS_I)) * ramp(t, CORNERS_I - 0.2, 0.4)
+    car_side(img, glow, 540, 1000, 1.5, wang=off / 93, pitch=tilt, body=CYAN)
+    floor_pack(img, glow, 540, 1000, 1.5, t, 1.0, hl=pop_k(t, WHOLE_I, 1.0) + pop_k(t, FLAT_I, 1.0))
+    kw = ramp(t, WEIGHS_I - 0.1, 0.25)
+    readout(img, 540, 600, '1,000+', YEL, 'POUNDS', kw, pop_k(t, N1000_I, 0.5), hw=150)
+    if kw > 0.01:
+        for j, x in enumerate((420, 540, 660)):
+            yy = 690 + 14 * ((t * 2 + j * 0.3) % 1.0)
+            arrow(img, x, yy, x, yy + 70, C3(YEL, kw), 8, 22)
+    kl = ease_out3(ramp(t, LOW_I - 0.15, 0.3))
+    if kl > 0.01:
+        cy = 1000 - 93 - 30
+        cg_mark(img, 540, cy - 60 * (1 - kl), 26, kl)
+        circle(glow, 540, cy, 60, C3(WHITE, 0.4 * kl), s=0.5)
+        chip(img, 540, 1140, txf('LOW CENTER OF GRAVITY', WHITE, 34), GREEN, kl, pop_k(t, LOW_I))
+    ks = ramp(t, STABLE_I - 0.1, 0.25)
+    if ks > 0.01:
+        chip(img, 540, 1250, txf('STABLE IN CORNERS', GREEN, 36), GREEN, ks, pop_k(t, CORNERS_I))
+
+
+# ------------------------------------------------------------------ 10 teaser: ABS
+def scene_teaser(img, glow, t):
+    ang = 7.0 * (t - T['K']) * (1 - 0.6 * ramp(t, BRAKES_K, 0.4))
+    pul = 0.5 + 0.5 * math.copysign(1.0, math.sin(t * 28)) if t >= BRAKES_K else 0.0
+    brake_disc(img, glow, 540, 900, 160, ang, heat=0.3 * ramp(t, BRAKES_K, 0.5), clamp=pul)
+    ka = ramp(t, ABS_K - 0.1, 0.25)
+    chip(img, 540, 1080, txf('ABS', YEL, 48), YEL, ka, pop_k(t, ABS_K))
+    kl = ramp(t, LOCK_K - 0.1, 0.25)
+    if kl > 0.01:
+        chip(img, 860, 760, txf('NO LOCK', GREEN, 32), GREEN, kl, pop_k(t, LOCK_K))
     if t >= NEXT_S - 0.1:
-        blit(img, SPR_PART10, W / 2, 1185, opacity=ease_out3((t - NEXT_S + 0.1) / 0.3))
+        blit(img, SPR_PART11, W / 2, 1185, opacity=ease_out3((t - NEXT_S + 0.1) / 0.3))
     kc = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
     if kc > 0.01:
-        blit(img, txf('HAVE YOU DRIVEN AN EV?', WHITE, 46, 980), 540, 512, opacity=kc)
+        blit(img, txf('WOULD YOU BUY AN EV?', WHITE, 46, 980), 540, 512, opacity=kc)
         for x, key, col in ((298, 'YES', GREEN), (782, 'NOT YET', ORANGE)):
             rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
             rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
@@ -1057,72 +1014,23 @@ def scene_teaser(img, glow, t):
         blit(img, txf('COMMENT BELOW', M_LIGHT, 36), 540, 690, opacity=kc)
 
 
-SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_magnets),
-          (T['C'] - 0.15, scene_coil), (T['D'] - 0.15, scene_motor), (T['E'] - 0.15, scene_system),
-          (T['F'] - 0.15, scene_spin), (T['H'] - 0.15, scene_torque), (T['I'] - 0.15, scene_regen),
-          (T['K'] - 0.15, scene_teaser)]
+SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_pack),
+          (T['C'] - 0.15, scene_cell), (T['D'] - 0.15, scene_charge), (T['E'] - 0.15, scene_drive),
+          (T['F'] - 0.15, scene_volts), (T['G'] - 0.15, scene_bms), (T['H'] - 0.15, scene_curve),
+          (T['I'] - 0.15, scene_weight), (T['K'] - 0.15, scene_teaser)]
 FADE = 0.25
-
-
-LABELS = [('STATOR', ORANGE, 205, 612, lambda t: (MDX + (MDR - 25) * math.cos(4 * math.pi / 3), MDY + (MDR - 25) * math.sin(4 * math.pi / 3)),
-           STATOR_S, T['E'] - 0.45),
-          ('ROTOR', RED, 875, 1235, lambda t: (MDX + MDR * 0.42, MDY + MDR * 0.42), ROTOR_D, T['E'] - 0.45)]
-
-
-# ------------------------------------------------------------------ progress line: battery -> inverter -> stator -> rotor -> wheels
-CHAIN = ['BATTERY', 'INVERTER', 'STATOR', 'ROTOR', 'WHEELS']
-CH_COL = [GREEN, CYAN, ORANGE, RED, WHITE]
-CH_LBL_T = [BATT_E, INV_E, COILS_F, ROTORS_F, WHEELS_F]
-CH_VALS = [[(DIRECT_S, 'DC', YEL), (RECH_S, 'CHARGING', GREEN)],
-           [(ALT_S, '3× AC', CYAN), (FASTER_S, 'FASTER', ORANGE), (GEN_S + 0.3, 'AC TO DC', GREEN)],
-           [(ROT_F, 'ROTATING', CYAN)],
-           [(CHASE_S, 'CHASES', YEL), (N20K_S, '20K RPM', YEL), (SLOW_S, 'SLOWING', BLUE), (GEN_S, 'GENERATOR', GREEN)],
-           [(TURN_S, 'TURN', GREEN), (DRIVE_S, 'DRIVE', BLUE)]]
-CH_X = [120, 330, 540, 750, 960]
+LABELS = []
+CH_WIN = []
 CH_Y = 522
-CH_LSPR = [text_sprite([(a, M_LIGHT)], font(F_XBOLD, 22), tracking=2, shadow=0.3) for a in CHAIN]
-CH_WIN = [(T['E'] - 0.15, T['H'] - 0.15), (T['I'] - 0.15, T['K'] - 0.15)]
-_chv = {}
-
-
-def ch_val(text, col):
-    if (text, col) not in _chv:
-        _chv[(text, col)] = fit(text_sprite([(text, col)], font(F_BLACK, 38), shadow=0.5), 170)
-    return _chv[(text, col)]
 
 
 def chain_alpha(t):
-    a = 0.0
-    for t0, t1 in CH_WIN:
-        if t0 <= t <= t1 + 0.3:
-            a = max(a, min(1.0, (t - t0) / 0.3) * (1.0 if t < t1 else max(0.0, 1 - (t - t1) / 0.3)))
-    return a
+    return 0.0
 
 
 def draw_chain(img, t):
-    glow_list = []
-    back = ramp(t, DRIVE_S - 0.1, 0.3)                 # energy flows backwards while braking
-    for i, x in enumerate(CH_X):
-        k = ramp(t, CH_LBL_T[i] - 0.1, 0.25)
-        vals = [v for v in CH_VALS[i] if v[0] - 0.1 <= t]
-        kv = ramp(t, CH_VALS[i][0][0] - 0.1, 0.25) if vals else 0.0
-        col = vals[-1][2] if vals else CH_COL[i]
-        rrect(img, x - 96, CH_Y - 46, x + 96, CH_Y + 46, 16, C3(DARK))
-        rrect_outline(img, x - 96, CH_Y - 46, x + 96, CH_Y + 46, 16, C3(mixc(M_DARK, col, max(0.5 * k, kv))), 3 + 2 * kv)
-        if i > 0:
-            cx_ = x - 105
-            ac = mixc(mixc(M_DARK, col, max(0.6 * k, kv)), BLUE, back)
-            d = 1 - 2 * back
-            poly(img, [(cx_ - 6 * d, CH_Y - 11), (cx_ + 7 * d, CH_Y), (cx_ - 6 * d, CH_Y + 11)], C3(ac))
-        if k > 0.01:
-            blit(img, CH_LSPR[i], x, CH_Y - 21 * ease_io(kv), opacity=k)
-        if kv > 0.01:
-            tv, txt, c = vals[-1]
-            pop = pop_k(t, tv, 0.45)
-            blit(img, ch_val(txt, c), x, CH_Y + 16, opacity=kv, scale=1 + 0.25 * pop)
-            if pop > 0.01:
-                glow_list.append((x, c, pop))
-    return glow_list
+    return []
+
 
 
 def render_core(t):

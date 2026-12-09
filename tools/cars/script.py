@@ -1,18 +1,18 @@
-"""Narration script for 'How Cars Work - Part 9: Electric motor' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 10: EV battery' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Why do electric cars launch so hard from a standstill? Part 9 of our car series."),
-    ("B", "It starts with magnets: opposite poles attract, like poles push apart."),
-    ("C", "Run current through a copper coil, and it becomes a magnet. Switch it off, and the magnet is gone."),
-    ("D", "An electric motor has a ring of these coils, the stator. Inside spins the rotor, usually fitted with strong magnets."),
-    ("E", "The battery delivers direct current. An inverter turns it into 3 alternating currents, switching thousands of times a second."),
-    ("F", "Fed one after another, the coils create a rotating magnetic field. The rotor's magnets chase it, and the wheels turn."),
-    ("G", "For more speed, the inverter spins the field faster. Some motors reach 20,000 RPM."),
-    ("H", "Here's the trick: a gas engine needs revs to make torque. An electric motor has full torque at 0 RPM."),
-    ("I", "When you slow down, the wheels drive the motor. It turns into a generator and recharges the battery."),
-    ("K", "Next: the EV battery, a giant pack of lithium cells under the floor. Follow for part 10!"),
+    ("A", "How does an electric car carry enough energy for 300 miles? Part 10 of our car series."),
+    ("B", "Under the floor sits the battery pack: thousands of small lithium-ion cells, wired together."),
+    ("C", "Every cell has 2 sides. The negative anode is made of graphite, the positive cathode of metal oxide."),
+    ("D", "When you charge, lithium ions swim through the liquid electrolyte and park inside the graphite."),
+    ("E", "When you drive, they swim back. Their electrons can't follow inside the cell, so they take the long way: through the motor."),
+    ("F", "One cell gives about 4 volts. Around 100 cells in a row add up to 400 volts."),
+    ("G", "A battery management system watches every cell, balances them, and liquid cooling keeps them from getting too hot."),
+    ("H", "That's also why fast charging slows down after 80 percent: nearly full cells need a gentler current."),
+    ("I", "The whole pack weighs over 1,000 pounds. Flat under the floor, it keeps the car low and stable in corners."),
+    ("K", "Next: ABS, the brakes that refuse to lock. Follow for part 11!"),
 ]
 
 
@@ -23,7 +23,7 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"9": 1, "3": 1, "20000": 4, "0": 2, "10": 1}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"300": 3, "10": 1, "2": 1, "4": 1, "100": 3, "400": 3, "80": 2, "1000": 3, "11": 3}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):
