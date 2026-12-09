@@ -58,19 +58,19 @@ def shot_clock(T):
     z = lerp(1.05, 1.22, eout(T/.95))
     return camera(img, z, 540, 1180, rot=.6*sh/9)
 
-def hand(img, wrist, ang, lit, spread=1.0):
+def hand(img, wrist, ang, lit, spread=1.0, k=1.0):
     ca, sa = math.cos(ang), math.sin(ang); px, py = -sa, ca
     def f(d, s):
-        back = (wrist[0]-ca*700, wrist[1]-sa*700)
-        cap(d, s, back, wrist, 46)                                   # Unterarm
-        pc = (wrist[0]+ca*80, wrist[1]+sa*80)
-        d.polygon(sc_pts(ell(pc[0], pc[1], 88, 70, ang), s), fill=255)  # Handflaeche
+        back = (wrist[0]-ca*900, wrist[1]-sa*900)
+        cap(d, s, back, wrist, 46*k)                                   # Unterarm
+        pc = (wrist[0]+ca*80*k, wrist[1]+sa*80*k)
+        d.polygon(sc_pts(ell(pc[0], pc[1], 88*k, 70*k, ang), s), fill=255)  # Handflaeche
         for i, o in enumerate((-1.5, -.5, .5, 1.5)):
-            L = (78, 92, 88, 70)[i]
-            a = (pc[0]+ca*70+px*o*30*spread, pc[1]+sa*70+py*o*30*spread)
-            b = (a[0]+ca*L+px*o*8, a[1]+sa*L+py*o*8)
-            cap(d, s, a, b, 18)
-        a = (pc[0]-ca*10-px*70, pc[1]-sa*10-py*70); cap(d, s, a, (a[0]+ca*60-px*40, a[1]+sa*60-py*40), 20)
+            L = (78, 92, 88, 70)[i]*k
+            a = (pc[0]+ca*70*k+px*o*30*spread*k, pc[1]+sa*70*k+py*o*30*spread*k)
+            b = (a[0]+ca*L+px*o*8*k, a[1]+sa*L+py*o*8*k)
+            cap(d, s, a, b, 18*k)
+        a = (pc[0]-ca*10*k-px*70*k, pc[1]-sa*10*k-py*70*k); cap(d, s, a, (a[0]+ca*60*k-px*40*k, a[1]+sa*60*k-py*40*k), 20*k)
     solid(img, mask(f), FIG, lit, light=(.7, -1), base=.06)
 
 def shot_slam(T):
@@ -83,11 +83,11 @@ def shot_slam(T):
     blink = (.55 + .45*math.cos(T*2*math.pi*4)) if ringing else .7
     sh = 6*math.sin(T*95) if ringing else 0
     squash = 0 if ringing else 14*math.exp(-(t-hit)*18)
-    clock(img, 600, 1350 + squash, .75, txt, blink, sh, 1.0)
-    if ringing: ring_arcs(img, 600, 1350, .7, T)
+    clock(img, 640, 1400 + squash, .62, txt, blink, sh, 1.0)
+    if ringing: ring_arcs(img, 640, 1400, .58, T)
     p = ein(t/hit)
-    wrist = (lerp(80, 330, p), lerp(650, 1140, p) + (squash*.8 if not ringing else 0))
-    hand(img, wrist, math.radians(lerp(55, 32, p)), .38)
+    wrist = (lerp(-60, 300, p), lerp(560, 1060, p) + (squash*.8 if not ringing else 0))
+    hand(img, wrist, math.radians(lerp(55, 32, p)), .65, k=1.75)
     if not ringing:
         e = math.exp(-(t-hit)*10)
         img += e * .18 * COLD
@@ -121,9 +121,9 @@ def shot_bed(T):
     # Bett: Kopfteil, Beine, Rahmen, Matratze, Kissen – alles gefuellt, von hinten nach vorne
     BED = lerp(COLD, WHITE, .2)
     solid(img, mask(lambda d, s: d.rounded_rectangle([20*s, (930+DY)*s, 110*s, FL*s], int(22*s), fill=255)), BED, .35, light=(.8, -1), base=.04)
-    solid(img, mask(lambda d, s: [d.rectangle([x*s, (1460+DY)*s, (x+34)*s, FL*s], fill=255) for x in (120, 1000)]), BED, .3, light=(.8, -1), base=.04)
-    solid(img, mask(lambda d, s: d.rounded_rectangle([100*s, (1420+DY)*s, 1070*s, (1470+DY)*s], int(12*s), fill=255)), BED, .35, light=(.8, -1), base=.04)
-    solid(img, mask(lambda d, s: d.rounded_rectangle([105*s, (1330+DY)*s, 1060*s, (1430+DY)*s], int(30*s), fill=255)), WHITE, .3, light=(.8, -1), base=.04)
+    solid(img, mask(lambda d, s: [d.rectangle([x*s, (1460+DY)*s, (x+34)*s, FL*s], fill=255) for x in (120,)]), BED, .3, light=(.8, -1), base=.04)
+    solid(img, mask(lambda d, s: d.rounded_rectangle([100*s, (1420+DY)*s, 1400*s, (1470+DY)*s], int(12*s), fill=255)), BED, .35, light=(.8, -1), base=.04)
+    solid(img, mask(lambda d, s: d.rounded_rectangle([105*s, (1330+DY)*s, 1400*s, (1430+DY)*s], int(30*s), fill=255)), WHITE, .3, light=(.8, -1), base=.04)
     solid(img, mask(lambda d, s: d.polygon(sc_pts(ell(230, 1300+DY, 105, 46, -.08), s), fill=255)), WHITE, .35, light=(.8, -1), base=.05)
     # Figur richtet sich auf
     p = ease(t/.65); br = .012*math.sin(t*7) * (t > .65)
@@ -141,7 +141,7 @@ def shot_bed(T):
         cap(d, s, sh, el, 30); cap(d, s, el, hand_t, 26)
     solid(img, mask(body), FIG, .22, light=(1, -.3), base=.04)
     def blanket(d, s):
-        pts = [(350, 1340+DY)] + [(350 + i*14, 1340+DY - 115*math.sin(min(i/24, 1)*math.pi/2) + 70*max(0, (i-30)/20)**1.2 - (35*math.exp(-((i-38)/7)**2))) for i in range(0, 51)] + [(1060, 1340+DY), (1060, 1440+DY), (350, 1440+DY)]
+        pts = [(350, 1340+DY)] + [(350 + i*14, 1340+DY - 115*math.sin(min(i/24, 1)*math.pi/2) + 70*max(0, (i-30)/20)**1.2 - (35*math.exp(-((i-38)/7)**2))) for i in range(0, 51)] + [(1400, 1300+DY), (1400, 1440+DY), (350, 1440+DY)]
         d.polygon(sc_pts(pts, s), fill=255)
     solid(img, mask(blanket), COLD, .35, light=(.8, -1), base=.05)
     z = lerp(1.0, 1.06, ease(t/1.1))

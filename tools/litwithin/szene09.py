@@ -10,8 +10,9 @@ def ell(cx, cy, rx, ry, a, n=40):
 def qbez(a, c, b, n=24):
     return [((1-t)**2*a[0]+2*(1-t)*t*c[0]+t*t*b[0], (1-t)**2*a[1]+2*(1-t)*t*c[1]+t*t*b[1]) for t in np.linspace(0, 1, n)]
 
-FLOOR = 1600
-EYE = [(lerp(520, 800, i/4), lerp(1205, 1345, i/4)) for i in range(5)]
+PX = 21.0                                   # Pixel pro Zentimeter (Massstab fuer ALLES im Bild)
+FLOOR = 1500
+EYE = [(lerp(455, 660, i/4), lerp(1318, 1392, i/4)) for i in range(5)]
 def background(img, T):
     img += .012
     # warmes Licht unter der Haustuer hinten
@@ -25,53 +26,51 @@ def background(img, T):
         d.line([(0, 1040*s), (W*s, 1040*s)], fill=255, width=int(3*s))
     # Lichtpfuetze der Tuer auf dem Boden
     img += (np.exp(-(((xx-560)/520)**2 + ((yy-1150)/260)**2)) * .07 * (yy > 1040))[..., None] * GOLD
-    img += (np.exp(-(((xx-560)/300)**2 + ((yy-1620)/60)**2)) * .10)[..., None] * MID   # Schuhschatten-Halo
+    img += (np.exp(-(((xx-530)/330)**2 + ((yy-1510)/45)**2)) * .10)[..., None] * MID   # Schuhschatten-Halo
     img[1040:] += .012
 def shoe(img, lit):
+    # Laufschuh 28 cm lang (230..830), Ferse 9 cm hoch, Sohle 3 cm
     def up(d, s):
-        pts = [(150, 1520), (140, 1330), (175, 1180), (250, 1130), (420, 1150), (470, 1170)] + [EYE[i] for i in range(5)] + [(900, 1380), (985, 1440), (1010, 1520)]
+        pts = [(240, 1440), (226, 1360), (245, 1300), (300, 1288), (430, 1298)] + EYE + [(720, 1405), (800, 1428), (838, 1462), (835, 1445)]
         d.polygon(sc_pts(pts, s), fill=255)
     um = mask(up)
     solid(img, um, MID, lit*.8, light=(.5, -1), base=.03)
-    # Sohle (hell, dick)
-    sm = mask(lambda d, s: d.rounded_rectangle([130*s, 1505*s, 1030*s, 1585*s], int(36*s), fill=255))
+    tm = mask(lambda d, s: d.polygon(sc_pts([(432, 1300), (445, 1252), (505, 1248), (520, 1316)], s), fill=255))
+    solid(img, tm, MID, lit*.7, light=(.5, -1), base=.03)
+    sm = mask(lambda d, s: d.rounded_rectangle([220*s, 1436*s, 848*s, 1500*s], int(30*s), fill=255))
     solid(img, sm, WHITE, lit, light=(.3, -1), base=.08)
-    # Nahtlinien + Zehenkappe + Swoosh-freie Streifen
-    line(img, lambda d, s: (d.arc([700*s, 1330*s, 1060*s, 1640*s], 200, 290, fill=255, width=int(5*s)),
-                            d.line(sc_pts([(170, 1450), (430, 1420), (700, 1470)], s), fill=255, width=int(5*s)),
-                            d.line(sc_pts([(175, 1200), (330, 1390), (360, 1500)], s), fill=255, width=int(4*s))), MID, .4*lit+.1)
-    # Zunge
-    tm = mask(lambda d, s: d.polygon(sc_pts([(440, 1170), (470, 1060), (560, 1050), (600, 1180)], s), fill=255))
-    solid(img, tm*(1-um), MID, lit*.7, light=(.5, -1), base=.03)
-    # Oesen
-    line(img, lambda d, s: [d.ellipse([(x-11)*s, (y-11)*s, (x+11)*s, (y+11)*s], outline=255, width=int(4*s)) for x, y in EYE], WHITE, .6)
-KNEE = (340, 780)
+    line(img, lambda d, s: (d.arc([640*s, 1370*s, 880*s, 1540*s], 200, 290, fill=255, width=int(4*s)),
+                            d.line(sc_pts([(250, 1405), (420, 1390), (600, 1420)], s), fill=255, width=int(4*s)),
+                            d.line(sc_pts([(250, 1315), (340, 1400), (350, 1436)], s), fill=255, width=int(3*s))), MID, .4*lit+.1)
+    line(img, lambda d, s: [d.ellipse([(x-7)*s, (y-7)*s, (x+7)*s, (y+7)*s], outline=255, width=int(3*s)) for x, y in EYE], WHITE, .6)
+KNEE = (315, 560)
 def leg(img, lit):
+    # Knoechel 8 cm breit (r 85), Wade 11 cm (r 118), Knie ~10 cm; Unterschenkel ~ 37 cm bis Kniemitte
     def f(d, s):
-        cap(d, s, (330, 1130), KNEE, 120)                    # Schienbein (Hose)
-        cap(d, s, KNEE, (-260, 700), 140)                    # Oberschenkel nach hinten
-        d.rounded_rectangle([190*s, 1070*s, 480*s, 1190*s], int(55*s), fill=255)   # Bund am Knoechel
+        taper(d, s, (365, 1290), (340, 950), 88, 120)
+        taper(d, s, (340, 950), KNEE, 120, 110)
+        taper(d, s, KNEE, (-330, 470), 112, 140)                 # Oberschenkel nach hinten
+        d.rounded_rectangle([272*s, 1262*s, 458*s, 1318*s], int(26*s), fill=255)   # Bund am Knoechel
     m = mask(f)
     solid(img, m, lerp(COLD, MID, .5).astype(np.float32), .35 + lit*.4, light=(.9, -.8), base=.04)
-    # Hosenfalten + Saum als Details auf der Flaeche
-    line(img, lambda d, s: (d.arc([200*s, 1040*s, 480*s, 1110*s], 10, 170, fill=255, width=int(4*s)),
-                            d.arc([250*s, 840*s, 430*s, 900*s], 20, 160, fill=255, width=int(3*s))), MID, .25)
+    line(img, lambda d, s: (d.arc([280*s, 1240*s, 450*s, 1290*s], 10, 170, fill=255, width=int(3*s)),
+                            d.arc([250*s, 760*s, 420*s, 820*s], 20, 160, fill=255, width=int(3*s))), MID, .25)
     return m
 def laces(img, tight, hl, hr, loop):
     def f(d, s):
         # Kreuzschnuerung
         for i in range(4):
             a, b = EYE[i+1], EYE[i]
-            d.line([((a[0]-14)*s, (a[1]+18)*s), ((b[0]+16)*s, (b[1]-16)*s)], fill=255, width=int(7*s))
-            d.line([((a[0]+14)*s, (a[1]-12)*s), ((b[0]-14)*s, (b[1]+20)*s)], fill=255, width=int(7*s))
+            d.line([((a[0]-14)*s, (a[1]+18)*s), ((b[0]+16)*s, (b[1]-16)*s)], fill=255, width=int(9*s))
+            d.line([((a[0]+8)*s, (a[1]-7)*s), ((b[0]-8)*s, (b[1]+11)*s)], fill=255, width=int(8*s))
         top = EYE[0]
         for hnd, side in ((hl, -1), (hr, 1)):
-            sag = (1-tight) * 50
+            sag = (1-tight) * 30
             c = ((top[0]+hnd[0])/2 + side*20, (top[1]+hnd[1])/2 + sag)
-            d.line(sc_pts(qbez(top, c, hnd), s), fill=255, width=int(8*s), joint="curve")
+            d.line(sc_pts(qbez(top, c, hnd), s), fill=255, width=int(9*s), joint="curve")
         if loop > 0:
             for side in (-1, 1):
-                rx, ry = 70*loop, 46*loop
+                rx, ry = 42*loop, 26*loop
                 d.ellipse([(top[0]+side*(rx+5)-rx)*s, (top[1]-30-ry)*s, (top[0]+side*(rx+5)+rx)*s, (top[1]-30+ry)*s], outline=255, width=int(8*s))
     return mask(f)
 def taper(d, s, a, b, ra, rb):
@@ -79,20 +78,24 @@ def taper(d, s, a, b, ra, rb):
     d.polygon(sc_pts([(a[0]+px*ra, a[1]+py*ra), (b[0]+px*rb, b[1]+py*rb), (b[0]-px*rb, b[1]-py*rb), (a[0]-px*ra, a[1]-py*ra)], s), fill=255)
     for p, r in ((a, ra), (b, rb)): d.ellipse([(p[0]-r)*s, (p[1]-r)*s, (p[0]+r)*s, (p[1]+r)*s], fill=255)
 def arm(p, elbow, shoulder, side):
+    """p = Greifpunkt (Schnuersenkel zwischen Daumen und Zeigefinger)"""
+    ang = math.atan2(p[1]-elbow[1], p[0]-elbow[0]); ca, sa = math.cos(ang), math.sin(ang)
+    px, py = -sa*side, ca*side
+    c = (p[0]-ca*75, p[1]-sa*75)                      # Faustmitte
+    wr = (c[0]-ca*95, c[1]-sa*95)                     # Handgelenk
     def f(d, s):
-        taper(d, s, shoulder, elbow, 78, 58)                 # Oberarm
-        taper(d, s, elbow, p, 56, 44)                        # Unterarm
-        ang = math.atan2(p[1]-elbow[1], p[0]-elbow[0]); ca, sa = math.cos(ang), math.sin(ang)
-        d.polygon(sc_pts(ell(p[0]+ca*45, p[1]+sa*45, 72, 58, ang), s), fill=255)        # Faust
-        px, py = -sa*side, ca*side
+        taper(d, s, shoulder, elbow, 100, 88)                     # Oberarm
+        taper(d, s, elbow, wr, 84, 64)                            # Unterarm 26 cm
+        d.polygon(sc_pts(ell(c[0], c[1], 108, 92, ang), s), fill=255)     # Faust ~10x9 cm
         for i in range(4):
-            o = (i-1.5)*26
-            q = (p[0]+ca*95 - sa*o, p[1]+sa*95 + ca*o)
-            cap(d, s, q, (q[0]+px*14, q[1]+py*14), 17)      # Fingerknoechel
-        cap(d, s, (p[0]+ca*30-px*50, p[1]+sa*30-py*50), (p[0]+ca*90-px*30, p[1]+sa*90-py*30), 17)   # Daumen
+            o = (i-1.5)*40
+            q = (c[0]+ca*85 + px*o*.15 - sa*o*.0, c[1]+sa*85 + py*o*.15)
+            q = (c[0]+ca*80 + (-sa)*o, c[1]+sa*80 + ca*o)
+            d.ellipse([(q[0]-26)*s, (q[1]-26)*s, (q[0]+26)*s, (q[1]+26)*s], fill=255)   # Fingerknoechel
+        cap(d, s, (c[0]-px*70, c[1]-py*70), (p[0]-px*25, p[1]-py*25), 24)               # Daumen drueckt auf den Senkel
     return mask(f)
 def sleeve(elbow, shoulder):
-    return mask(lambda d, s: taper(d, s, shoulder, ((shoulder[0]*2+elbow[0])/3, (shoulder[1]*2+elbow[1])/3), 86, 80))
+    return mask(lambda d, s: taper(d, s, shoulder, ((shoulder[0]*2+elbow[0])/3, (shoulder[1]*2+elbow[1])/3), 112, 106))
 
 def render(fi):
     T = fi / FPS
@@ -102,12 +105,12 @@ def render(fi):
     # Bewegung: Phase 1 festziehen (0-1.15), Phase 2 Schleife (1.2-2.3)
     p1 = eout(T/1.05); top = EYE[0]
     if T < 1.2:
-        hl = (lerp(470, 360, p1), lerp(1110, 1010, p1)); hr = (lerp(560, 690, p1), lerp(1100, 1020, p1))
+        hl = (lerp(420, 330, p1), lerp(1255, 1150, p1)); hr = (lerp(500, 610, p1), lerp(1250, 1150, p1))
         tight = ease((T-.55)/.45); loop = 0
     else:
         p2 = ease((T-1.25)/.45); p3 = eout((T-1.75)/.3)
-        hl = (lerp(lerp(360, 450, p2), 340, p3), lerp(lerp(1010, 1080, p2), 1030, p3))
-        hr = (lerp(lerp(690, 600, p2), 720, p3), lerp(lerp(1020, 1080, p2), 1040, p3))
+        hl = (lerp(lerp(330, 400, p2), 310, p3), lerp(lerp(1150, 1220, p2), 1170, p3))
+        hr = (lerp(lerp(610, 520, p2), 630, p3), lerp(lerp(1150, 1220, p2), 1170, p3))
         tight = lerp(.4, 1.0, p3); loop = lerp(.3, 1.0, ease((T-1.3)/.4)) * lerp(1, .8, p3)
     snap = max(math.exp(-max(T-1.0, 0)*12) * (T > 1.0), math.exp(-max(T-2.05, 0)*12) * (T > 2.05))
     leg(img, lit)
@@ -116,16 +119,16 @@ def render(fi):
     img += glow(lm, (0, 3, 12, 40), (1, .6, .35, .2))[..., None] * WHITE * (.55 + 1.2*snap)
     # hinterer Arm (rechte Hand), dann vorderer Arm (linke Hand)
     SKIN = lerp(MID, GOLD, .35).astype(np.float32)
-    for hand_p, el, shd, side, k in ((hr, (300+.3*(hr[0]-690), 930+.3*(hr[1]-1020)), (-60, 560), 1, .85), (hl, (110+.3*(hl[0]-360), 1000+.3*(hl[1]-1010)), (-220, 640), -1, 1.0)):
+    for hand_p, el, shd, side, k in ((hr, (180+.3*(hr[0]-610), 800+.3*(hr[1]-1150)), (-250, 520), 1, .85), (hl, (-20+.3*(hl[0]-330), 860+.3*(hl[1]-1150)), (-420, 560), -1, 1.0)):
         am = arm(hand_p, el, shd, side)
         solid(img, am, SKIN, (.55 + .4*lit)*k, light=(.6, -1), base=.07)
         sl = sleeve(el, shd)
         solid(img, sl, lerp(COLD, MID, .5).astype(np.float32), (.3 + lit*.4)*k, light=(.6, -1), base=.04)
     img += snap * .12 * GOLD
-    z = lerp(1.0, 1.08, ease(T/DUR)) + .015*snap
+    z = lerp(1.25, 1.35, ease(T/DUR)) + .015*snap
     dx = 6*math.sin(T*1.7) + 8*snap*math.sin(T*70)
-    img = camera(img, z, 560 + dx, 1080, rot=.8*math.sin(T*1.1))
-    img = caption(img, T, "IT LACES YOUR SHOES ANYWAY.", .38, 1.74, {"ANYWAY."}, size=100, lines=[3, 2])
+    img = camera(img, z, 530 + dx, 1170, rot=.8*math.sin(T*1.1))
+    img = caption(img, T, "IT LACES YOUR SHOES ANYWAY.", .38, 1.74, {"ANYWAY."}, size=100, lines=[3, 2], top=1580)
     return out_frame(img, rng)
 if __name__ == "__main__":
     import subprocess
