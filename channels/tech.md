@@ -9,7 +9,7 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
 - Datei: `videos/Short_NN_<Name>.mp4` (NN = höchste Nummer + 1), 1080x1920, 30 fps, 25–40 s, -14 LUFS, Look beibehalten.
 
 ## Ablauf
-0. Buffer `list_posts` (Kanal 6b080aac8541f09ecbadb10f, status sent, ab heute 00:00 Berlin): heute schon gepostet → nichts tun, kurz melden.
+0. Log unten: heute schon gepostet → nichts tun, kurz melden.
    `git pull`, Abschnitt „Nachrichten“ in `CLAUDE_AUSTAUSCH.md` lesen (zweite Claude im selben Repo).
 1. `tech_queue.txt`: erste Zeile = fertiges Video → posten (Schritt 4), Zeile löschen.
    Steht dort „NOCH NICHT POSTEN (Nutzer gibt frei)“ → überspringen, nicht posten.
@@ -25,19 +25,12 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
    (paralleles Rendern + Ton + 2-Pass-Loudnorm).
 3. 3–4 Standbilder prüfen (Checkliste), dann `python3 tools/tech/<name>.py build videos/Short_NN_<Name>.mp4`.
    Committen, pushen (Konflikt: `git pull --rebase`).
-4. Posten mit `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<Datei>` – je genau 1×, bei Fehler 1× wiederholen:
-   **YouTube-Datei bis 26.12. auf ~3 MB komprimieren** (danach ~8 MB), nur für Make; TikTok/Instagram bekommen das Original:
-   `ffmpeg -i videos/<Datei> -c:v libx264 -preset slow -b:v <kbps>k -maxrate <kbps>k -bufsize <2×kbps>k -c:a aac -b:a 96k videos/yt/<Datei>`
-   (kbps = MB × 8000 / Sekunden − 96), committen, pushen, Raw-URL von `videos/yt/<Datei>` an Make geben.
-   Scheitert Make wegen Datenvolumen/Limit (Free-Plan 512 MB/Monat, Reset am 26.): nicht wiederholen, nur melden.
-   Instagram nach Timeout nicht am selben Tag wiederholen (Post kommt meist trotzdem an).
-   - **YouTube techtbe24:** Make `scenarios_run` 8829688, responsive true, data {channel "tech", video_url, title (englisch,
-     Neugier + Emoji + #shorts, ≤ 60 Zeichen, ohne < >), description (Frage, Hashtags, ohne < >), privacy "public"}.
-   - **TikTok tech.nik4:** Buffer `create_post`, channelId 6b080aac8541f09ecbadb10f, schedulingType automatic, mode shareNow,
-     englische Caption: Hook · Mitmach-Frage · 5 Hashtags inkl. #fyp. Video direkt per URL: assets [{video: {url, metadata:
-     {thumbnailOffset ms}}}] (`upload_asset` scheitert mit Berechtigungsfehler, nicht benutzen).
-   - **Instagram technik96:** Windsor `execute_action`, connector instagram, account 17841466978824968, action create_video_post,
-     params {video_url, caption (Frage + Hashtags inkl. #reels), share_to_feed true, thumb_offset ms = Cover}.
+4. Posten (Ali 09.12.: **alles über Buffer**, ein Buffer-Konto pro Nische, Key aus Env `BUFFER_KEY_TECH`; kein Make, kein Windsor mehr):
+   `post.json` in /tmp schreiben: {"niche": "tech", "file": "<Datei>", "thumb": <ms stärkstes Bild>, "tiktok": "<Caption>",
+   "yt_title": "<Hook + Emoji + #shorts, ≤ 60 Zeichen, ohne < >>", "yt_desc": "<Text + Hashtags, ohne < >>", "ig": "<Caption + #reels>"}
+   → `python3 tools/buffer_post.py /tmp/post.json` (postet TikTok + YouTube + Instagram je genau 1× öffentlich, zeigt danach Status + Links).
+   Bei Fehler nicht blind wiederholen, erst Status prüfen. Nie ein schon gepostetes Video erneut posten (auch nicht als Test).
+   Captions: TikTok Hook · Mitmach-Frage · 5 Hashtags inkl. #fyp; IG Frage + Hashtags inkl. #reels.
 5. Hier 1 Eintrag unter „Log“ (max. 2 Zeilen, Typ What if/Simulation angeben), nur die letzten 4 behalten. Committen, pushen.
 6. Meldung an den Nutzer (Deutsch, kurz): welches Video, Status pro Kanal.
 
@@ -59,10 +52,10 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
   angekündigte Thema im Log als „Nächstes: …“ notieren und im nächsten Lauf so umsetzen. Zweiter Hit: What if Erdloch (3.770).
 
 ## Log (neueste unten, max. 4)
-- 2026-12-07 Short_18 Jump on Other Worlds (What if #5, jump.py, 32 s): YouTube Make success, TikTok Buffer sending,
-  Instagram Reel 18357177676284942. Nächstes neues Video: **Simulation #11**; nächstes What if: **#6 alles Gold als Würfel** (im Video angekündigt).
 - 2026-12-08 Short_19 Hot Potato (Simulation #11, hotpotato.py, 27 s) gepostet: YouTube MxG4ULUx2gM (Make success), TikTok Buffer
   sending, Instagram Reel 18086781068397473. Nächstes neues Video: **What if #6 alles Gold als Würfel** (im Video angekündigt).
 - 2026-12-09 Geplante Aufgabe „Tech“ liest jetzt nur noch dieses Handbuch (statt README/QUALITY/IMPROVEMENTS). Nächstes neues Video unverändert: **What if #6 Gold-Würfel**.
 - 2026-12-09 Short_20 Gold Cube (What if #6, goldcube.py, 32,5 s) gepostet: YouTube yJih6MMq_X4 (Make success, Datei 2,8 MB), TikTok Buffer
   sending, Instagram Reel 17964817386275087. Nächstes neues Video: **Simulation #12**; nächstes What if: **#7 alles Wasser der Erde als eine Kugel** (im Video angekündigt).
+- 2026-12-09 22:59 Short_21 Don't Touch Red (Simulation #12, spikes.py, 26,9 s) über Buffer gepostet (Ali: alles über Buffer):
+  YouTube GfAX6a17DCQ, TikTok + IG Reel Dgvm03_oXqS sent. Nächstes neues Video: **What if #7 alles Wasser der Erde als eine Kugel** (im Video angekündigt).
