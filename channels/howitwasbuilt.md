@@ -3,12 +3,10 @@
 Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem Nutzer (Ali), kurz.
 
 ## Kanäle
-- TikTok **howitwasbuilt.tv** über Buffer (Org 6b154926b6e912eb835320c3, Kanal 6b159ce65ead0a865d355e76), isAiGenerated true, mode shareNow. Video direkt als `assets:[{video:{url:<raw-URL>,metadata:{thumbnailOffset:2000}}}]` (upload_asset ist ohne Rechte und nicht nötig).
-- YouTube **howitwasbuilt** (UCN2tB_pPSYFpRq0TWZciOEA) ab 09.12. über **Metricool** (Ali zugestimmt, siehe CLAUDE_AUSTAUSCH.md auf main): `createScheduledPost`, blogId 8626692, providers [{"network":"youtube"}],
-  media = raw-URL, publicationDate wenige Minuten in der Zukunft (Europe/Berlin), youtubeData {title (Emoji + #shorts), type "short", privacy "public", madeForKids false, isAiGeneratedContent false}.
-  Danach `getScheduledPosts` → Status PUBLISHED prüfen. Gratis: 20 Posts/Monat. Ist es leer: an dem Tag Make-Szenario 8829688 (`channel: "neu"`), Video vorher auf ~3 MB komprimieren
-  (Make hat bis 26.12. nur ~56 MB frei; ffmpeg-Formel in CLAUDE_AUSTAUSCH.md).
-- Instagram **howit_wasbuilt** über Windsor (connector instagram, account 17841422625147364, create_video_post, share_to_feed true, thumb_offset ~4000).
+- **Ab 10.12. alle 3 Netzwerke über das eigene Bau-Buffer-Konto (Ali, 09.12.)**, ein Befehl:
+  `python3 tools/upload/buffer_post.py --niche bau --video-url <raw-URL> --title "<Emoji> How X Was Built #shorts" --text "<Emoji> How X Was Built. <Beschreibung> #tags" --thumb-offset 4000`
+  (Key-Env BUFFER_KEY_HOWITWASBUILT, nie ausgeben). `--text` ist die Caption für TikTok/Instagram: Titelzeile vorne mit reinschreiben. Ein Versuch pro Netzwerk, nach ~1–2 min `--status <ids>` → alle „sent“ + Links.
+  Kanäle: TikTok howitwasbuilt.tv, YouTube howitwasbuilt, Instagram howit_wasbuilt. Metricool, Windsor-Posting und Make für Bau nicht mehr nutzen (altes MCP-Buffer-Konto auch nicht).
 - Video-URL: `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/HowItWasBuilt_NN_<Thema>.mp4`.
 
 ## Format (vom Nutzer festgelegt – NICHT ändern)
@@ -39,13 +37,13 @@ Neue Kritik von Ali sofort dort ergänzen.
 3. score.js (Ereignisse aus Wort-Zeiten), song.js, film.js (eine Funktion pro Szene + ANG-Nahaufnahme).
 4. Standbilder jeder Szene (Weit + Nah) ansehen, gegen das Kritik-Handbuch prüfen, korrigieren.
 5. video → mux → verify → 40er-Raster; Video nach `videos/HowItWasBuilt_NN_<Thema>.mp4`, Quellen nach `tools/howitwasbuilt/epNN`, Warteschlange „bereit“.
-6. Committen, pushen, dann auf allen 3 Kanälen posten (siehe oben), Buffer get_post → „sent“ prüfen.
+6. Committen, pushen, dann auf allen 3 Kanälen posten (siehe oben), `buffer_post.py --status <ids>` → alle „sent“ prüfen.
 7. Eine Zeile in IMPROVEMENTS.md: was diesmal besser wurde.
 
 ## Serie
 01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon ✓ (gepostet 07.12.) · 06 Machu Picchu ✓ (gebaut 07.12., tools/howitwasbuilt/ep06) ·
 07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat
-Posten-Hinweis: Windsor create_video_post läuft fast immer >60 s in einen Timeout, der Post kommt trotzdem an (Ep04 erst nach >20 min sichtbar). NIE am selben Tag wiederholen, sondern mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen.
+Posten-Hinweis: Instagram-Posts lassen sich zusätzlich mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen. Nie doppelt posten.
 
 ## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
 Soundeffekte und Musik nur noch aus `tools/audio/` (README dort): echte Aufnahmen, Pixabay-Lizenz, ohne Namensnennung.
