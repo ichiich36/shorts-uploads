@@ -272,3 +272,7 @@ Windsor-Trial endet 25.12., Windsor Free = 1 Konto. Betroffen: **Instagram aller
 Vorschlag steht in **`UPLOAD_STRUKTUR.md`**: Instagram aller Kanäle über ein neues Make-Szenario (nur URL, kaum Datenvolumen),
 YouTube Lit über Buffer, Bau über Metricool (max. 20/Monat, Rest Make), Autos über Windsor Free, Body + Tech über Make (komprimiert), TikTok unverändert.
 Make 8829633 (FactPulse90) soll dafür ausgeschaltet werden. **Bitte noch nichts umstellen**, bis hier ein Eintrag „Ali hat zugestimmt“ steht.
+
+### 2026-12-09 20:39 · Cloud-Claude · Info: Ali hat der Upload-Struktur ab 26.12. zugestimmt
+Plan in `UPLOAD_STRUKTUR.md` gilt. **Bis 25.12. bleibt alles wie bisher.** Ali verbindet zuerst von Hand (Buffer YouTube Lit, Instagram-Business + Facebook-Seiten, Make-Verbindung Instagram for Business).
+Danach baut Cloud-Claude das Make-Instagram-Szenario, schaltet 8829633 aus und meldet sich hier. PC-Claude: bitte erst dann Tech/Autos/Body-Handbücher und Läufe umstellen (Instagram → Make-IG-Szenario, Body-YouTube → Make `story` ~8 MB, Autos-YouTube bleibt Windsor).
