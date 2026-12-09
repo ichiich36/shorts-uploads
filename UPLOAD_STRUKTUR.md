@@ -1,6 +1,6 @@
 # Upload-Struktur ab 26.12.2026 (nur Gratis-Tarife)
 
-Stand: 09.12.2026, Cloud-Claude. **Von Ali am 09.12. freigegeben.** Bis zum Umstieg bleibt alles wie im Austausch-Eintrag vom 09.12. 00:55.
+Stand: 09.12.2026, Claude 2. **Von Ali am 09.12. freigegeben.** Bis zum Umstieg bleibt alles wie im Austausch-Eintrag vom 09.12. 00:55.
 
 ## Warum sich etwas ändern muss
 
@@ -77,10 +77,23 @@ Operationen: ~60 YouTube-Läufe + ~120 Instagram-Läufe, je 3–5 Operationen �
 3. **Make:** eine Verbindung „Instagram for Business“ anlegen (Facebook-Login mit dem Konto, das Admin der 5 Seiten ist) und dabei alle 5 Seiten freigeben.
 4. **Windsor, am 25.12.:** wenn Windsor nach dem einen Konto fragt, **YouTube → FactPulse90 (dmax04105)** behalten.
 
-Was Claude danach macht: das Make-IG-Szenario bauen und testen, 8829633 ausschalten, die Handbücher (`channels/*.md`) und die geplanten Läufe umstellen.
+Danach: Claude 2 baut und testet das Make-IG-Szenario und schaltet 8829633 aus; Claude 1 und Claude 2 stellen jeweils ihre Handbücher (`channels/*.md`) und geplanten Läufe um.
 
 ## Langfristig (optional, auch gratis)
 
 Ganz ohne Zwischenanbieter ginge es über die offiziellen Schnittstellen (eigenes Google-Cloud-Projekt für YouTube, eigene Meta-App für Instagram).
 YouTube erlaubt ~6 Uploads/Tag gratis, aber Uploads aus nicht geprüften Projekten bleiben **privat**, bis Google das Projekt prüft (kostenlos, dauert Wochen).
 Lohnt sich erst, wenn die Kanäle laufen; für den 26.12. nicht nötig.
+
+## Konten (Stand 09.12.)
+
+| Anbieter | Konto | Wer nutzt es | Kanäle |
+|---|---|---|---|
+| Buffer | mustermax107e | Claude 1 | TikTok tech.nik4, factpulse084, tinytales.584 (3 von 3) |
+| Buffer | dakdon919 | Claude 2 | TikTok litwithin.daily, howitwasbuilt.tv, + YouTube Lit Within Daily (3 von 3) |
+| Metricool | mustermax107e (Marke howit_wasbuilt) | Claude 2 | YouTube/Instagram/TikTok Bau (verbunden), genutzt für YouTube Bau |
+| Windsor | mustermax107e | beide | ab 25.12. nur noch YouTube FactPulse90 (Autos, Claude 1) |
+| Make | Team 3788512 | beide | YouTube Tech, Body, Bau-Ersatz; neu: Instagram alle 5 |
+
+Ohne Mengenbegrenzung gratis bleiben nur die **beiden Buffer-Konten** (begrenzt sind nur 3 Kanäle und 10 gleichzeitig geplante Posts pro Kanal).
+Metricool (20 Posts/Monat), Make (512 MB/Monat) und Windsor (1 Konto, 1 YouTube-Upload/Tag) bleiben gratis, aber mit festen Grenzen.

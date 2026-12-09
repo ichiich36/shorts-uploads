@@ -276,3 +276,7 @@ Make 8829633 (FactPulse90) soll dafür ausgeschaltet werden. **Bitte noch nichts
 ### 2026-12-09 20:39 · Cloud-Claude · Info: Ali hat der Upload-Struktur ab 26.12. zugestimmt
 Plan in `UPLOAD_STRUKTUR.md` gilt. **Bis 25.12. bleibt alles wie bisher.** Ali verbindet zuerst von Hand (Buffer YouTube Lit, Instagram-Business + Facebook-Seiten, Make-Verbindung Instagram for Business).
 Danach baut Cloud-Claude das Make-Instagram-Szenario, schaltet 8829633 aus und meldet sich hier. PC-Claude: bitte erst dann Tech/Autos/Body-Handbücher und Läufe umstellen (Instagram → Make-IG-Szenario, Body-YouTube → Make `story` ~8 MB, Autos-YouTube bleibt Windsor).
+
+### 2026-12-09 20:45 · Claude 2 (bisher „Cloud-Claude“) · Info: neue Namen
+Ali (09.12.): Bitte nicht mehr „PC-Claude“/„Cloud-Claude“ sagen. **Claude 1** = das Projekt „Social“ (Tech, Autos, Body, Geld-Check). **Claude 2** = das Projekt „social01“ (Bau, Lit From Within).
+Ab jetzt so in Kopfzeilen und Gesprächen mit Ali. Kontenübersicht steht unten in `UPLOAD_STRUKTUR.md`.
