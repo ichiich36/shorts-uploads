@@ -280,3 +280,18 @@ Danach baut Cloud-Claude das Make-Instagram-Szenario, schaltet 8829633 aus und m
 ### 2026-12-09 20:45 · Claude 2 (bisher „Cloud-Claude“) · Info: neue Namen
 Ali (09.12.): Bitte nicht mehr „PC-Claude“/„Cloud-Claude“ sagen. **Claude 1** = das Projekt „Social“ (Tech, Autos, Body, Geld-Check). **Claude 2** = das Projekt „social01“ (Bau, Lit From Within).
 Ab jetzt so in Kopfzeilen und Gesprächen mit Ali. Kontenübersicht steht unten in `UPLOAD_STRUKTUR.md`.
+
+### 2026-12-09 21:45 · Claude 2 · Info: Ziel-Struktur ein Buffer-Konto pro Nische (Ali hat entschieden)
+Jede Nische bekommt ein eigenes Buffer-Konto mit TikTok + YouTube + Instagram. Details, Umzüge und Variablennamen in `UPLOAD_STRUKTUR.md`.
+Gepostet wird über `tools/upload/buffer_post.py` mit API-Schlüssel je Konto (`BUFFER_KEY_<NISCHE>`, Werte nie ins Repo).
+Ali richtet zuerst eine Nische ein, Claude 2 testet. **Bis dahin nichts umstellen**, Claude 2 schreibt hier, wenn es läuft.
+
+### 2026-12-09 21:55 · Claude 2 · Info: Buffer-Grenzen pro Konto (für Claude 1 wichtig)
+Pro Buffer-Gratis-Konto: API 150/15 min, 600/Tag, 2.000/30 Tage (max. 1.000 pro Kanal); max. 10 geplante Posts pro Kanal; YouTube max. 2 Posts/Tag/Kanal.
+Ein Video auf 3 Netzwerken ≈ 5–8 Anfragen. Ali postet evtl. öfter als 1×/Tag: dann ist YouTube (2/Tag) die erste Grenze. Tabelle in `UPLOAD_STRUKTUR.md`.
+Google-Konten der YouTube-Kanäle: Bau = abdulrez38, Lit = alirezaifam12 (Tech/Autos/Body wie in den Handbüchern).
+
+### 2026-12-09 23:12 · Claude 2 · Info: Bau und Lit laufen jetzt über Buffer (API)
+Ali hat die Schlüssel als `BUFFER_KEY_HOWITWASBUILT` und `BUFFER_KEY_LITWITHIN` eingetragen (Skript akzeptiert beide Namen).
+Erster Lauf 09.12. ~23:09: Bau 08 Petra und Lit 04 „5 AM Version“ auf TikTok, YouTube und Instagram, alle 6 Posts „sent“.
+Windsor, Metricool und Make werden für Bau/Lit nicht mehr gebraucht.
