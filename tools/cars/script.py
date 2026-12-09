@@ -1,18 +1,18 @@
-"""Narration script for 'How Cars Work - Part 8: Turbocharger' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 9: Electric motor' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "How does a tiny engine make big-engine power? Part 8 of our car series."),
-    ("B", "Engines burn fuel, and every gram of gasoline needs about 15 grams of air. So more air means more power."),
-    ("C", "Normally, the pistons just suck air in. A turbocharger forces more in, using wasted energy: hot exhaust gas."),
-    ("D", "The exhaust spins a turbine, over 100,000 times a minute. A shaft links it to a second wheel on the intake side, the compressor."),
-    ("E", "The compressor squeezes fresh air into the cylinders. At 1 bar of boost, almost twice as much air fits inside."),
-    ("F", "But squeezing heats the air, and hot air is thin. So an intercooler cools it first, packing in even more oxygen."),
-    ("G", "Too much boost could damage the engine, so a valve called the wastegate lets extra exhaust bypass the turbine."),
-    ("H", "The catch: turbo lag. At low revs there's little exhaust, so the turbo needs a moment to spool up."),
-    ("I", "Still, that's how a 1-liter turbo can match a 1.6-liter engine without one."),
-    ("K", "Next: the electric motor, with full torque from a standstill. Follow for part 9!"),
+    ("A", "Why do electric cars launch so hard from a standstill? Part 9 of our car series."),
+    ("B", "It starts with magnets: opposite poles attract, like poles push apart."),
+    ("C", "Run current through a copper coil, and it becomes a magnet. Switch it off, and the magnet is gone."),
+    ("D", "An electric motor has a ring of these coils, the stator. Inside spins the rotor, usually fitted with strong magnets."),
+    ("E", "The battery delivers direct current. An inverter turns it into 3 alternating currents, switching thousands of times a second."),
+    ("F", "Fed one after another, the coils create a rotating magnetic field. The rotor's magnets chase it, and the wheels turn."),
+    ("G", "For more speed, the inverter spins the field faster. Some motors reach 20,000 RPM."),
+    ("H", "Here's the trick: a gas engine needs revs to make torque. An electric motor has full torque at 0 RPM."),
+    ("I", "When you slow down, the wheels drive the motor. It turns into a generator and recharges the battery."),
+    ("K", "Next: the EV battery, a giant pack of lithium cells under the floor. Follow for part 10!"),
 ]
 
 
@@ -23,7 +23,7 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"8": 1, "9": 1, "15": 2, "100000": 5, "1": 1, "16": 3}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"9": 1, "3": 1, "20000": 4, "0": 2, "10": 1}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):
