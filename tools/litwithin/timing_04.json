@@ -1,0 +1,14 @@
+{"offset": 0.2, "segments": [
+ {"key": "version", "text": "THERE'S A VERSION OF YOU THAT WAKES UP AT 5.", "v0": 0.0, "v1": 2.31, "red": ["5."], "sfx": [{"cat": "clock", "dt": 0.3, "gain": 0.35}]},
+ {"key": "world", "text": "WHILE THE WORLD SLEEPS, THEY'RE ALREADY MOVING.", "v0": 2.64, "v1": 4.87, "red": ["MOVING."], "sfx": [{"cat": "footsteps", "dt": 0.1, "gain": 0.4}]},
+ {"key": "alarm", "text": "NO ALARM NEEDED.", "v0": 5.17, "v1": 6.01, "red": ["NO"]},
+ {"key": "excuses", "text": "NO EXCUSES.", "v0": 6.44, "v1": 7.75, "red": ["EXCUSES."], "size": 130, "sfx": [{"cat": "impact", "dt": 0.45, "gain": 0.6}]},
+ {"key": "step", "text": "EVERY MORNING, ONE MORE STEP UP.", "v0": 8.10, "v1": 10.02, "red": ["STEP"], "sfx": [{"cat": "footsteps", "dt": 0.0, "gain": 0.35}]},
+ {"key": "bed", "text": "THE BED IS WARM. COMFORT IS EASY.", "v0": 10.48, "v1": 12.66, "red": ["EASY."], "style": "soft"},
+ {"key": "built", "text": "BUT COMFORT NEVER BUILT ANYTHING.", "v0": 13.12, "v1": 15.21, "red": ["NEVER"], "sfx": [{"cat": "subdrop", "dt": 0.0, "gain": 0.5}]},
+ {"key": "mirror", "text": "THAT VERSION OF YOU ISN'T SOMEONE ELSE.", "v0": 15.94, "v1": 17.72, "red": ["YOU"], "style": "soft"},
+ {"key": "become", "text": "IT'S WHO YOU BECOME...", "v0": 18.13, "v1": 19.27, "red": ["BECOME..."], "sfx": [{"cat": "heartbeat", "dt": 0.0, "gain": 0.5}]},
+ {"key": "getup", "text": "THE MOMENT YOU GET UP.", "v0": 19.59, "v1": 20.73, "red": ["UP."], "sfx": [{"cat": "impact", "dt": 0.35, "gain": 0.7}]},
+ {"key": "set", "text": "SO SET THE ALARM.", "v0": 21.19, "v1": 22.35, "red": ["ALARM."], "sfx": [{"cat": "alarm", "dt": 0.5, "gain": 0.3}]},
+ {"key": "meet", "text": "AND GO MEET THEM!", "v0": 22.71, "v1": 23.83, "red": ["THEM!"], "style": "slam", "size": 130}
+]}

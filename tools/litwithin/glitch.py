@@ -12,6 +12,9 @@ while i < len(speech):
         while j < len(speech) and (speech[j] or (j + 12 < len(speech) and speech[j:j + 12].any())): j += 1
         segs.append((i * .01, j * .01, clip[i:j].mean())); i = j
     else: i += 1
-for s, e, c in segs: print(f"{s:6.2f} - {e:6.2f}  zcr={c:.2f}" + ("  <-- STOERGERAEUSCH" if c > .3 else ""))
-good = [s for s in segs if s[2] <= .3]
-print("VCUT", round(good[-1][1] + .08, 2) if good else len(a) / 24000)
+# Stoergeraeusch = sehr laut (RMS > 0.35) oder am Ende kurz + hohe Nulldurchgangsrate. Ein „s“-Laut mitten im Satz hat auch zcr > .3, ist aber leise.
+lvl = [float(np.sqrt((a[int(s * 24000):int(e * 24000)] ** 2).mean())) for s, e, _ in segs]
+bad = [l > .35 or (j == len(segs) - 1 and c > .3 and e - s < .3) for j, ((s, e, c), l) in enumerate(zip(segs, lvl))]
+for (s, e, c), l, b in zip(segs, lvl, bad): print(f"{s:6.2f} - {e:6.2f}  zcr={c:.2f} rms={l:.2f}" + ("  <-- STOERGERAEUSCH" if b else ""))
+good = [s for s, b in zip(segs, bad) if not b]
+print("VCUT", round(min(good[-1][1] + .08, next((s[0] for s, b in zip(segs, bad) if b and s[0] > good[-1][1]), 1e9) - .01), 2) if good else len(a) / 24000)
