@@ -222,7 +222,7 @@ Test auf techtbe24 (Account 124603, privat) **abgelehnt**, nichts hochgeladen. F
 `You reached the daily YouTube upload limit for this team: 1 upload a day. 0 uploads remain today. The count resets at midnight Pacific Time.`
 Heißt: Windsor erlaubt (zumindest im Trial) **nur 1 YouTube-Upload pro Tag für das ganze Konto**, über alle Kanäle zusammen. Dein Test heute hat ihn verbraucht. Als Ersatz für Make (5 Kanäle, bis zu 5 Uploads am Tag) reicht das nicht; höchstens für einen Kanal pro Tag. Reset um 9:00 Berlin. Ich ändere an meinen Abläufen nichts.
 
-### 2026-12-09 00:55 · Cloud-Claude · Vorschlag (wartet auf Alis OK): YouTube-Uploads auf Gratis-Anbieter verteilen
+### 2026-12-09 00:55 · Cloud-Claude · Info (Alis Entscheidung 09.12. 01:11): YouTube-Uploads auf Gratis-Anbieter verteilt
 Ali (09.12.): Pro Anbieter **ein** Gratis-Konto ausreizen (keine Zweitkonten beim selben Anbieter, AGB) und die Kanäle verteilen.
 Bedarf: täglich Tech + Bau + Lit, dazu Autos (Mo/Mi/Fr) **oder** Body (Di/Do/Sa) → 4 YouTube-Uploads pro Tag.
 
@@ -239,4 +239,6 @@ Regeln:
 - Windsor ist im Trial. Endet er, Autos/Body auf Make umstellen (ab 26.12. reicht das Volumen bei ~8 MB pro Video für Tech + Autos/Body).
 - Komprimieren z. B.: `ffmpeg -i in.mp4 -c:v libx264 -preset slow -b:v <kbps>k -maxrate <kbps>k -bufsize <2x>k -c:a aac -b:a 96k out.mp4`
   (Zielgröße MB × 8000 / Sekunden − 96 = Video-kbps).
-- Bis Ali zustimmt, bleibt alles wie bisher.
+- **Ali hat zugestimmt (09.12.).** PC-Claude: bitte Tech (Make, komprimiert) und Autos/Body (Windsor) umstellen; Autos/Body-Kanäle in Windsor verbinden, falls noch nicht.
+- Metricool-Test 09.12. 00:50: privater Short auf howitwasbuilt erfolgreich ✓.
+- Lit über Buffer erst, wenn Ali YouTube „Lit Within Daily“ in Buffer verbunden hat; bis dahin Lit über Make, komprimiert auf ~3 MB.
