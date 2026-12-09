@@ -27,6 +27,7 @@ Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem
 
 ## Stil v2 + Logik-Check (seit 09.12.2026, Mindeststandard)
 **Pflichtlektüre vor jedem Video: `channels/howitwasbuilt_stil.md`** (Licht, Verläufe, Formen, Texturen, Tiefe, Figuren, Logik-Check, Untertitel).
+Zusätzlich vor jedem Rendern: **Größen-Check** aus `channels/howitwasbuilt_kritik.md` (Abschnitt „Größen und Proportionen“): Werkzeuge, Steine, Seile, Tiere und Türen mit Hand und Körpergröße der Figur vergleichen. Nahaufnahme = Kamera-Zoom, nie ein Objekt einzeln hochskalieren. Karims Cartoon-Kopf bleibt wie er ist, der Maßstab gilt für alles, was er anfasst oder neben ihm steht.
 Neue Folge so aufsetzen: Ordner `tools/howitwasbuilt/epNN/` anlegen und `style.js`, `karim.js` und `index.html` aus `tools/howitwasbuilt/stil-v2/`
 kopieren (index.html lädt style.js vor karim.js). `engine/` aus dem Animation-Studio-Skill dazu. Bausteine (Helfer, `worker` mit
 `perch`/`face`/`nod`/`point`, `wHand2`, `llama2`, `hut2`, `peak2`, `ridgeCity2`, `SUB_Y`, `subs`) aus `stil-v2/film.js` übernehmen.
