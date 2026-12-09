@@ -9,6 +9,8 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
 - Datei: `videos/Short_NN_<Name>.mp4` (NN = höchste Nummer + 1), 1080x1920, 30 fps, 25–40 s, -14 LUFS, Look beibehalten.
 
 ## Ablauf
+0. Buffer `list_posts` (Kanal 6b080aac8541f09ecbadb10f, status sent, ab heute 00:00 Berlin): heute schon gepostet → nichts tun, kurz melden.
+   `git pull`, Abschnitt „Nachrichten“ in `CLAUDE_AUSTAUSCH.md` lesen (zweite Claude im selben Repo).
 1. `tech_queue.txt`: erste Zeile = fertiges Video → posten (Schritt 4), Zeile löschen.
    Steht dort „NOCH NICHT POSTEN (Nutzer gibt frei)“ → überspringen, nicht posten.
 2. Sonst NEUES Video, abwechselnd (Typ des letzten Videos steht unten im Log):
@@ -24,6 +26,11 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
 3. 3–4 Standbilder prüfen (Checkliste), dann `python3 tools/tech/<name>.py build videos/Short_NN_<Name>.mp4`.
    Committen, pushen (Konflikt: `git pull --rebase`).
 4. Posten mit `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<Datei>` – je genau 1×, bei Fehler 1× wiederholen:
+   **YouTube-Datei bis 26.12. auf ~3 MB komprimieren** (danach ~8 MB), nur für Make; TikTok/Instagram bekommen das Original:
+   `ffmpeg -i videos/<Datei> -c:v libx264 -preset slow -b:v <kbps>k -maxrate <kbps>k -bufsize <2×kbps>k -c:a aac -b:a 96k videos/yt/<Datei>`
+   (kbps = MB × 8000 / Sekunden − 96), committen, pushen, Raw-URL von `videos/yt/<Datei>` an Make geben.
+   Scheitert Make wegen Datenvolumen/Limit (Free-Plan 512 MB/Monat, Reset am 26.): nicht wiederholen, nur melden.
+   Instagram nach Timeout nicht am selben Tag wiederholen (Post kommt meist trotzdem an).
    - **YouTube techtbe24:** Make `scenarios_run` 8829688, responsive true, data {channel "tech", video_url, title (englisch,
      Neugier + Emoji + #shorts, ≤ 60 Zeichen, ohne < >), description (Frage, Hashtags, ohne < >), privacy "public"}.
    - **TikTok tech.nik4:** Buffer `create_post`, channelId 6b080aac8541f09ecbadb10f, schedulingType automatic, mode shareNow,
@@ -43,6 +50,7 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
 ## Was funktioniert
 - Bestes Video mit Abstand: „Escape the Rings“ (Short_05, 3.688 TikTok-Aufrufe) → Ring-Mechaniken bevorzugen.
 - Jeder Treffer = eigener Ton (Pentatonik oder gemeinfreie Melodie, z. B. Grieg) → Musik entsteht aus der Simulation.
+  Ali (08.12.): Synth-Sounds klingen künstlich → für NEUE Videos echte Aufnahmen aus `tools/audio/` (`sfxlib.py`), sobald der Ordner auf `main` liegt; bis dahin wie bisher.
 - „Wachsende Lücke mit Reset“ statt fester Lücke → gleichmäßiges Tempo statt langer Pausen.
 - Mindest-Abprallwinkel 25° verhindert „Wand-Reiten“. Regel in den ersten 2 s mit Popups erklären („+2“, „−1“).
 - Stimme nur als kurzes Wort-Meme (z. B. „Egg.“ 1× generieren, Rest lokal pitchen) – nur auf Wunsch des Nutzers.
@@ -51,10 +59,10 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
   angekündigte Thema im Log als „Nächstes: …“ notieren und im nächsten Lauf so umsetzen. Zweiter Hit: What if Erdloch (3.770).
 
 ## Log (neueste unten, max. 4)
-- 2026-12-05 Handbuch eingeführt. Nächstes neues Video: **Simulation**.
 - 2026-12-06 Short_17 Color War (Simulation, colorwar.py, SEED=7, 29 s): YouTube Make success, TikTok Buffer sending,
   Instagram Reel 17982742007979376. Nächstes neues Video: **What if**.
 - 2026-12-07 Short_18 Jump on Other Worlds (What if #5, jump.py, 32 s): YouTube Make success, TikTok Buffer sending,
   Instagram Reel 18357177676284942. Nächstes neues Video: **Simulation #11**; nächstes What if: **#6 alles Gold als Würfel** (im Video angekündigt).
 - 2026-12-08 Short_19 Hot Potato (Simulation #11, hotpotato.py, 27 s) gepostet: YouTube MxG4ULUx2gM (Make success), TikTok Buffer
   sending, Instagram Reel 18086781068397473. Nächstes neues Video: **What if #6 alles Gold als Würfel** (im Video angekündigt).
+- 2026-12-09 Geplante Aufgabe „Tech“ liest jetzt nur noch dieses Handbuch (statt README/QUALITY/IMPROVEMENTS). Nächstes neues Video unverändert: **What if #6 Gold-Würfel**.

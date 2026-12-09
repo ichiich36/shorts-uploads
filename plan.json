@@ -1,7 +1,6 @@
 [
- {"niche": "tech", "when": "laufend", "what": "Neues Video, sobald das letzte auf TikTok nicht mehr wächst (Wächter prüft alle 2 h um :37, 8–22 Uhr)", "channels": "TikTok · YouTube · Instagram"},
- {"niche": "tech", "when": "Di 01.12. 14:07", "what": "What if: 1 Reiskorn auf dem Schachbrett (gepostet)", "channels": "TikTok · YouTube · Instagram"},
- {"niche": "tech", "when": "als Nächstes", "what": "Neue Simulation (Wechsel Simulation ↔ What if)", "channels": "TikTok · YouTube · Instagram"},
+ {"niche": "tech", "when": "täglich 17:37", "what": "1 Video: zuerst tech_queue.txt (außer „NOCH NICHT POSTEN“), sonst neu nach channels/tech.md (Wechsel What if ↔ Simulation)", "channels": "TikTok · YouTube · Instagram"},
+ {"niche": "tech", "when": "als Nächstes", "what": "What if #6 – alles jemals geförderte Gold als ein Würfel (im Video angekündigt), danach Simulation #12", "channels": "TikTok · YouTube · Instagram"},
  {"niche": "autos", "when": "Mo/Mi/Sa 18:30", "what": "Neuer Teil „How Cars Work“", "channels": "TikTok · YouTube (Instagram 18:33)"},
  {"niche": "autos", "when": "Fr 27.11. 18:30", "what": "Teil 3 – Automatik", "channels": "TikTok · YouTube"},
  {"niche": "autos", "when": "Fr 27.11. 18:33", "what": "Teil 2 – Getriebe (Aufholen)", "channels": "Instagram"},
