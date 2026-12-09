@@ -76,5 +76,6 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
 ## Log (neueste unten, max. 4)
 - 2026-12-09 Short_20 Gold Cube (What if #6) gepostet. Letztes What if.
 - 2026-12-09 22:59 Short_21 Don't Touch Red (Simulation #12, spikes.py) über Buffer: YouTube GfAX6a17DCQ, TikTok + IG Reel Dgvm03_oXqS.
-- 2026-12-10 Ali: Kurswechsel zu COLOR BATTLE. Nächstes: **#13 Don't Touch Red 2.0** (wird im Projekt-Thread gebaut und kommt
-  in tech_queue.txt), danach **#14 Paint War**. Solange die Besetzung (tech_season.json) nicht bestätigt ist: kein neues Video bauen, kurz melden.
+- 2026-12-10 Ali: Kurswechsel zu COLOR BATTLE, Besetzung bestätigt. #13 Don't Touch Red 2.0 gebaut (tools/tech/cb_red.py, SEED=20,
+  26,8 s, Gewinner GRAPE), Short_22 in tech_queue.txt, wartet auf Alis Freigabe. Solange es dort wartet: KEIN neues Video bauen, kurz melden.
+  Danach: **#14 Paint War** (Muster cb_red.py).
