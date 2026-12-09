@@ -27,12 +27,12 @@ Englische Motivations-Shorts, 9:16. Handle überall **litwithin.daily**. Ali hat
 7. Eintrag in `channels/litwithin_queue.md` mit Status „bereit“, Titel, Beschreibung und Hashtags.
 Benötigt: `pip install opencv-python-headless`.
 
-## Posten (täglich 17:00, ohne Vorschau, außer Ali schreibt „stopp“)
-Video-URL: `https://raw.githubusercontent.com/ichiich36/shorts-uploads/claude/project-thread-k1qsra/videos/<Datei>`
-- **TikTok** litwithin.daily über Buffer (Video per URL direkt in create_post: assets [{video:{url, metadata:{thumbnailOffset:2000}}}], mode shareNow; upload_asset ist nicht freigegeben): Org `6b154926b6e912eb835320c3`, Kanal `6b170c215ead0a865d4a9da1`, isAiGenerated true. Danach mit get_post prüfen, ob der Status „sent“ ist.
-- **Instagram** litwithin.daily über Windsor: connector `instagram`, account `17841451477223342`, create_video_post, share_to_feed true.
-- **YouTube (Ali, 09.12.):** Sobald Buffer `list_channels` einen YouTube-Kanal „Lit Within Daily“ zeigt, YouTube **über Buffer** posten: create_post mit Video per URL, metadata.youtube {type "short", title (Emoji + #shorts), categoryId "22", privacy "public", isAiGenerated true}, mode shareNow (Buffer Free: max. 2 YouTube-Posts/Tag) – dann Make für Lit **nicht mehr** nutzen. **Bis dahin** über Make-Szenario 8829688, Route „motivation“ (channel="motivation", video_url, title, privacy "public", description; Ausgabe video_id; landet bei „lit within daily“, geprüft 08.12.), aber das Video **vorher auf ~3 MB komprimieren** (Make hat bis 26.12. nur ~56 MB frei): `ffmpeg -i X.mp4 -c:v libx264 -b:v <3*8000/Sekunden-96>k -maxrate <dasselbe>k -bufsize <2x>k -preset slow -c:a aac -b:a 96k -movflags +faststart videos/<Name>_yt.mp4`, committen, pushen und diese Datei-URL an Make geben. TikTok/Instagram bekommen die volle Datei.
-- Der Bau-Kanal postet um 16:57 über dasselbe Make-Szenario. Dieser Lauf startet erst um 17:07, damit sich die beiden nicht in die Quere kommen.
+## Posten (täglich 17:07, ohne Vorschau, außer Ali schreibt „stopp“)
+**Ab 09.12. alle drei Netzwerke über Buffer (eigenes Lit-Konto, API), Make und Windsor für Lit NICHT mehr nutzen** (Ali, 09.12.):
+`python3 tools/upload/buffer_post.py --niche lit --video-url https://raw.githubusercontent.com/ichiich36/shorts-uploads/claude/project-thread-k1qsra/videos/<Datei> --title "<Titel mit Emoji> #shorts" --text "<Caption #hashtags>" --thumb-offset 2000`
+- Schlüssel: Env `BUFFER_KEY_LITWITHIN` (nie ausgeben). Kanäle prüfen: `--niche lit --list` (youtube „lit within daily“, tiktok + instagram „litwithin.daily“).
+- Original-Datei verwenden, keine _yt-Kopie mehr nötig. Ohne `--due-at` = sofort. Pro Netzwerk genau ein Versuch; nach ~1–2 min mit `--status <ids>` prüfen und IDs/Links in die Queue schreiben.
+- Nie doppelt: vorher Queue und `--status`/Buffer prüfen, ob heute schon gepostet wurde (04 wurde am 09.12. abends vorgezogen).
 
 ## Titel und Hashtags
 - Titel: kurzer Hook aus dem Skript + Emoji, auf YouTube mit #shorts.
