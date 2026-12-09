@@ -5,7 +5,7 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenl
 
 ## Kanal
 - Konto dmax04105@gmail.com. Englisch, professionell, keine Gags. Serie, jede Folge alleine verständlich.
-- Rhythmus: Mo/Mi/Fr 18:38 Berlin (geplante Aufgabe „Autos“). Pro Tag höchstens 1 Teil.
+- Rhythmus: Mo/Mi/Fr/So 18:38 Berlin (geplante Aufgabe „Autos“). Pro Tag höchstens 1 Teil.
 - Stimme Todd `g14YnDYCsy3k7XLlcKlO`, `eleven_v4`, generations_count 1, Flow `xot9linTH2GumUUt2pV3`. Nie ein zweiter Take.
 - Datei: `videos/HowCarsWork_PartN_<Topic>.mp4`, 1080x1920, 30 fps, 65–70 s (TikTok zahlt nur > 1 min).
 
@@ -16,7 +16,7 @@ Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier
 
 ## Ablauf
 0. Buffer `list_posts` (Kanal 6b0812458541f09ecbadfdb0, status sent, ab heute 00:00 Berlin): heute schon gepostet → nichts tun, melden.
-1. Credits: ElevenLabs `account_get_usage`. Übrig < (Voice-Videos bis Reset × 1.000) → auslassen und melden.
+1. Credits: ElevenLabs `account_get_usage`. Nicht mehr sparen (Ali 09.12.): nur wenn < 1.000 übrig → nicht bauen, Ali melden (dann Gemini-Stimme).
 2. `tools/cars/script.py`: nur SEGMENTS ersetzen (+ NUM_SYL für Zahlen, SYL_OVERRIDE für Abkürzungen).
    A Hook-Frage + „Part N of our car series.“ … K Teaser Teil N+1 + „Follow for part N+1!“.
    **~1.000 Zeichen** (≈ 165–180 Wörter). Zahlen als Ziffern. `python3 script.py x` zeigt Zeichen + Text. Fakten kurz prüfen.
@@ -32,8 +32,10 @@ Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier
 7. Posten mit `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<Datei>` – je genau 1×, bei Fehler 1× wiederholen:
    - **TikTok factpulse084:** Buffer `create_post`, channelId 6b0812458541f09ecbadfdb0, schedulingType automatic, mode shareNow,
      metadata.tiktok {title, isAiGenerated true}. Caption: Hook-Frage · „Part N of How Cars Work 🚗“ · Erlebnis-Frage · ~9 Hashtags inkl. #howcarswork #cars #fyp.
-   - **YouTube FactPulse90:** Make `scenarios_run` 8829633, responsive true, data {video_url, title (Hook + Emoji + #shorts, ≤ 60 Zeichen, ohne < >),
-     description (Part N, Teaser, Frage, Hashtags, ohne < >), privacy "public"}. Fallback: 8829688 mit channel "autos".
+   - **YouTube FactPulse90:** Windsor `execute_action`, connector youtube, account 126485 (dmax04105, FactPulse90), action upload_video, params {video_url, title (Hook + Emoji + #shorts,
+     ≤ 60 Zeichen, ohne < >), description (Part N, Teaser, Frage, Hashtags, ohne < >), made_for_kids false, privacy_status "public", category_id "27"}.
+     Windsor erlaubt nur 1 YouTube-Upload pro Tag fürs ganze Konto (Reset 9:00 Berlin), deshalb nie Autos und Body am selben Tag und nie für Tests.
+     Scheitert es am Tageslimit: nicht wiederholen, nicht auf Make ausweichen, nur melden. (Make ist bis 26.12. fast voll; Make bleibt Tech.)
    - **Instagram fact.pulse90:** Windsor `execute_action`, connector instagram, account 17841438794736046, action create_video_post,
      share_to_feed true, thumb_offset ≈ 14000–15500 (stärkstes Bild). Caption mit Hook, „Part N of How Cars Work 🚗“, „Follow for part N+1!“, #reels.
      Danach Zeile „N <Datum>“ an `posted_instagram_cars.txt`.

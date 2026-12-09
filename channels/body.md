@@ -19,7 +19,7 @@ Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hie
 
 ## Ablauf
 0. Buffer `list_posts` (Kanal 6b0866ce8541f09ecbb2852a, status sent, ab heute 00:00 Berlin): heute schon gepostet → nichts tun, melden.
-1. Credits: ElevenLabs `account_get_usage`. Übrig < (Voice-Videos bis Reset × 1.000) → auslassen und melden.
+1. Credits: ElevenLabs `account_get_usage`. Nicht mehr sparen (Ali 09.12.): nur wenn < 1.000 übrig → nicht bauen, Ali melden (dann Gemini-Stimme).
 2. `tools/body/script.py`: nur SEGMENTS ersetzen (+ NUM_SYL). A Hook-Frage + „Part N of How Your Body Works.“ …
    K Teaser Teil N+1 + „Follow for part N+1!“. **~1.000 Zeichen**, Zahlen als Ziffern. `python3 script.py x` prüft. Fakten kurz prüfen.
 3. ElevenLabs: erst `creative_list_flows` prüfen – gibt es schon einen Flow „…Part N…“ (abgebrochener Lauf), dessen Stimme nehmen
@@ -38,8 +38,10 @@ Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hie
    - **TikTok tinytales.584:** Buffer `create_post`, channelId 6b0866ce8541f09ecbb2852a, schedulingType automatic, mode shareNow,
      metadata.tiktok {title, isAiGenerated true}. Caption: Hook-Frage · „Part N of How Your Body Works 🫀“ · Erlebnis-Frage ·
      ~8 Hashtags inkl. #humanbody #science #learnontiktok #fyp.
-   - **YouTube „Tiny Tales“:** Make `scenarios_run` 8829688, responsive true, data {channel "story", video_url, title (Hook + Emoji + #shorts,
-     ≤ 60 Zeichen, ohne < >), description (Part N, Teaser, Frage, Hashtags, ohne < >), privacy "public"}.
+   - **YouTube „Tiny Tales“:** Windsor `execute_action`, connector youtube, account 129806 (ichiichii631, Tiny Tales), action upload_video, params {video_url, title (Hook + Emoji + #shorts,
+     ≤ 60 Zeichen, ohne < >), description (Part N, Teaser, Frage, Hashtags, ohne < >), made_for_kids false, privacy_status "public", category_id "27"}.
+     Windsor erlaubt nur 1 YouTube-Upload pro Tag fürs ganze Konto (Reset 9:00 Berlin), deshalb nie Autos und Body am selben Tag und nie für Tests.
+     Scheitert es am Tageslimit: nicht wiederholen, nicht auf Make ausweichen, nur melden. (Make ist bis 26.12. fast voll; Make bleibt Tech.)
    - **Instagram tinytales.584:** Windsor `execute_action`, connector instagram, account 17841445178149404, action create_video_post,
      share_to_feed true, thumb_offset ≈ 14000, Caption mit Hook, „Part N of How Your Body Works 🫀“, „Follow for part N+1!“, #reels.
 8. Hier: ✓ im Serienplan + 1 Eintrag unter „Log“ (max. 3 Zeilen), nur die letzten 3 Einträge behalten. Committen, pushen.
