@@ -97,3 +97,16 @@ Lohnt sich erst, wenn die Kanäle laufen; für den 26.12. nicht nötig.
 
 Ohne Mengenbegrenzung gratis bleiben nur die **beiden Buffer-Konten** (begrenzt sind nur 3 Kanäle und 10 gleichzeitig geplante Posts pro Kanal).
 Metricool (20 Posts/Monat), Make (512 MB/Monat) und Windsor (1 Konto, 1 YouTube-Upload/Tag) bleiben gratis, aber mit festen Grenzen.
+
+## Nächster Schritt: eigene Schnittstellen (Ali 09.12. freigegeben)
+
+Ziel: Instagram und YouTube direkt über die offiziellen APIs posten, kostenlos und ohne Zwischenanbieter. TikTok bleibt bei Buffer.
+Anleitung für Ali: Claude-Dokument „Eigene Schnittstellen für Instagram und YouTube“ (im Projekt). Skripte: `tools/upload/`.
+
+| Plattform | Skript | Zugänge (Umgebungsvariablen, nie ins Repo) | Grenze | Status |
+|---|---|---|---|---|
+| Instagram | `tools/upload/ig_post.py` | `IG_TOKEN_TECH/AUTOS/BODY/BAU/LIT` | 100 Posts/Tag/Konto | wartet auf Alis Meta-App + Tokens |
+| YouTube | `tools/upload/yt_upload.py` | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TECH/AUTOS/BODY/BAU/LIT` | ~6 Uploads/Tag fürs Projekt | wartet auf Google-Projekt; bis zur Google-Prüfung nur privat |
+
+Sobald Instagram über die eigene App läuft, ersetzt es das geplante Make-Instagram-Szenario (keine Facebook-Seiten nötig).
+YouTube wird erst nach Googles Freigabe umgestellt; bis dahin gilt die Zuordnung oben.
