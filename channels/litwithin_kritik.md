@@ -1,0 +1,42 @@
+# Lit From Within – Animations-Standard und Alis Kritik
+
+Gilt für alle Videos von **Lit From Within** (litwithin.daily). Vor jedem Video komplett lesen und jeden Punkt an den
+Standbildern prüfen. Neue Kritik von Ali sofort hier ergänzen.
+
+Referenz (von Ali am 10.12.2026 als neuer Standard abgenommen): `tools/litwithin/` (`lib.py`, `szene09.py`, `szene13.py`),
+Test-Renderings im Projektordner `motivation-kanal/animation-feedback/test-v2/`.
+
+## Grundlook – bleibt
+- Leuchtende Figuren und Objekte im Dunkeln, Untertitel weiß (Inter Display Black) mit **roten Schlüsselwörtern**, Wort-für-Wort-Pop.
+- **Nicht** den Stil der Bau-Videos (How It Was Built) übernehmen.
+
+## Regeln
+1. **Figur groß, Bild voll.** Figur oder Hauptobjekt füllt einen großen Teil des Bildes. Keine fast schwarzen Bilder mit winziger Figur
+   (alte Szenen 3, 7, 10, 16 sind Negativbeispiele). Muss auf dem Handy beim Scrollen sofort lesbar sein.
+2. **Wechselnde Kameraeinstellungen.** Nicht jede Szene als Totale. Nahaufnahmen (Hand am Wecker, Füße auf der Treppe, Hände beim
+   Schuhebinden, Gesicht im Profil), Halbtotalen, Untersicht, Aufsicht. Pro Satz gern 2–3 Schnitte. Leichte Kamerafahrt (Push-in) statt Stillstand.
+3. **Figur mit Volumen und Emotion.** Keine Strichmännchen aus dünnen Linien. Gefüllte Silhouette mit Rundung, Randlicht von der Lichtseite
+   und Glow (`solid()` in `lib.py`). Haltung erzählt: müde und hängend am Anfang, angespannt beim Kämpfen, aufrecht und stark am Ende.
+4. **Bild zeigt genau den Text.** „Laces your shoes“ → Schuhe und Schnürsenkel. „No alarm needed“ → Wecker. Wer schläft, liegt in einem Bett.
+5. **Abwechslung bei Orten.** Nicht immer Fenster + Couch + Gitterboden. Verschiedene Orte im selben Leucht-Stil: Schlafzimmer mit Bett,
+   Straße beim Joggen, Gym, Regen, Treppe, Berg, Flur/Haustür. **Kein Gitterboden.**
+6. **„Lit From Within“ als Entwicklung.** Figur am Anfang dunkel/grau (lit ≈ 0.15–0.3), mit jeder Entscheidung für Disziplin heller,
+   am Ende voll strahlend. Farben: Anfang kaltes Blau (`COLD`), Ende warmes Gold wie Sonnenaufgang (`GOLD`), Mitte gemischt.
+7. **Starker Einstieg.** In der ersten Sekunde passiert etwas: z. B. bildfüllender Wecker springt auf 5:00 und klingelt, oder Figur
+   leuchtet plötzlich aus dem Dunkeln auf. Kein ruhiges erstes Bild.
+8. **Physik.** Figuren liegen in einem Bett, stehen wirklich auf Boden/Treppe/Gipfel (Füße berühren die Fläche), nichts schwebt.
+9. **Einheitlicher Objektstil.** **Alle** Objekte (Wecker, Bett, Fenster, Möbel, Schuhe, Boden) als gefüllte, schattierte Flächen
+   plus leuchtende Kanten, wie der Schuh. Keine reinen Drahtgitter-Linien, keine Neon-Umrisse ohne Füllung. Linien nur als Details
+   auf einer Fläche (Nähte, Falten). Leuchten darf nur, was selbst leuchtet (Wecker-Display, Fensterlicht, Sonne).
+10. **Objekte sind deckend.** Nichts ist durchsichtig: Was vorne ist, verdeckt was dahinter liegt (z. B. keine Bettkanten durch die
+    Matratze). Von hinten nach vorne zeichnen; `solid()` deckt automatisch ab.
+11. **Text nie über dem Wichtigsten.** Untertitel immer in einen freien Bereich, nie über Figuren, Gesichter oder die Hauptaktion.
+    Szene so bauen bzw. Kamera so setzen, dass der Textbereich (oben, ca. y 230–600) frei bleibt, sonst Text nach unten setzen.
+    An den Standbildern prüfen.
+12. **Körperteile klar erkennbar.** Arme mit Ober- und Unterarm, Ellbogen, Ärmel; Beine mit Knie und Hose. Keine langen dünnen Linien,
+    die wie Marionettenfäden wirken. Schnürsenkel/Seile kurz und am Objekt.
+13. **Hände und Haut hell genug.** Hände nie dunkelgrau auf Schwarz: mehr Licht, warmer Ton und leuchtender Rand, deutlich heller als Kleidung.
+
+## Ablauf
+- Erst Standbilder (pro Szene 2–3 Frames) prüfen, dann rendern. Jede Regel oben an den Standbildern abhaken.
+- Sound passend zum Bild (Weckerpiepen, Schlag, Schnürsenkel-Zug), Stimme bleibt wie gehabt.
