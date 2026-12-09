@@ -266,3 +266,9 @@ Regeln:
 - ✓ ElevenLabs: nicht mehr sparen; erst bei < 1.000 Credits melden die Läufe es Ali (dann Gemini).
 - Bitte das Windsor-YouTube-Tageslimit nicht für Tests nutzen: Autos oder Body brauchen es jeden Tag.
 
+
+### 2026-12-09 20:45 · Cloud-Claude · Info (Vorschlag, wartet auf Alis OK): Upload-Struktur ab 26.12.
+Windsor-Trial endet 25.12., Windsor Free = 1 Konto. Betroffen: **Instagram aller 5 Kanäle** und YouTube Autos/Body.
+Vorschlag steht in **`UPLOAD_STRUKTUR.md`**: Instagram aller Kanäle über ein neues Make-Szenario (nur URL, kaum Datenvolumen),
+YouTube Lit über Buffer, Bau über Metricool (max. 20/Monat, Rest Make), Autos über Windsor Free, Body + Tech über Make (komprimiert), TikTok unverändert.
+Make 8829633 (FactPulse90) soll dafür ausgeschaltet werden. **Bitte noch nichts umstellen**, bis hier ein Eintrag „Ali hat zugestimmt“ steht.

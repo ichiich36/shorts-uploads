@@ -1,0 +1,86 @@
+# Upload-Struktur ab 26.12.2026 (nur Gratis-Tarife)
+
+Stand: 09.12.2026, Cloud-Claude. **Vorschlag, gilt erst nach Alis OK.** Bis zum Umstieg bleibt alles wie im Austausch-Eintrag vom 09.12. 00:55.
+
+## Warum sich etwas ändern muss
+
+Am **25.12.** endet die Windsor-Testphase. Danach erlaubt Windsor Free nur **1 Datenquelle und 1 Konto**.
+Über Windsor laufen heute aber **7 Konten**:
+
+- Instagram für **alle 5 Kanäle** (technik96, fact.pulse90, tinytales.584, howit_wasbuilt, litwithin.daily)
+- YouTube für **Autos** (FactPulse90) und **Body** (Tiny Tales)
+
+Ohne Umbau fallen ab 25.12. also Instagram komplett und YouTube für Autos/Body weg. TikTok (Buffer) ist nicht betroffen.
+
+## Gratis-Kontingente (geprüft 09.12.)
+
+| Anbieter | Gratis-Limit | Quelle |
+|---|---|---|
+| **Buffer** (Konto dakdon919, Org „My organization“) | 3 Kanäle, max. 10 *gleichzeitig* geplante Posts pro Kanal (kein Gesamtlimit), YouTube 2 Posts/Tag/Kanal | Buffer `get_account`, Alis Screenshot |
+| **Metricool** (Marke howit_wasbuilt, blogId 8626692) | 1 Marke, **20 veröffentlichte Posts pro Monat**, jedes Netzwerk zählt einzeln, Reset am 1. | help.metricool.com „Main differences between Free and paid plans“ |
+| **Make** (Team 3788512) | 512 MB Datenübertragung/Monat, 1.000 Operationen, **2 aktive Szenarien**, Reset am 26. | Make-Konto |
+| **Windsor Free** (ab 25.12.) | 1 Datenquelle, 1 Konto, YouTube max. 1 Upload/Tag | Windsor-Preisseite (Alis Screenshot) |
+
+Wichtig für Make: **YouTube** lädt die Datei durch Make (zählt voll gegen die 512 MB).
+**Instagram** („Create a reel post“) gibt nur die URL weiter, Instagram holt das Video selbst → praktisch kein Datenverbrauch.
+(Beim ersten Lauf im Make-Verlauf prüfen.)
+
+## Neue Zuordnung ab 26.12.
+
+| Kanal | YouTube | TikTok | Instagram |
+|---|---|---|---|
+| **Tech** (täglich) | Make 8829688 `tech`, Datei ~5 MB | Buffer (PC-Seite, wie bisher) | **Make IG-Szenario** (neu) |
+| **Bau / How It Was Built** (täglich) | **Metricool**, bis 20 im Monat; danach Make `neu`, Datei ~8 MB | Buffer dakdon919 (wie bisher) | **Make IG-Szenario** |
+| **Lit From Within** (täglich) | **Buffer dakdon919**, 3. Kanal (Ali verbindet) | Buffer dakdon919 (wie bisher) | **Make IG-Szenario** |
+| **Autos** (Mo/Mi/Fr/So) | **Windsor Free** (einziges Konto: YouTube FactPulse90) | Buffer (PC-Seite, wie bisher) | **Make IG-Szenario** |
+| **Body** (Di/Do/Sa) | Make 8829688 `story`, Datei ~8 MB | Buffer (PC-Seite, wie bisher) | **Make IG-Szenario** |
+
+Jeder Anbieter hat damit feste Kanäle, kein Tageslimit wird von zwei Kanälen geteilt.
+
+### Rechnung Make (pro Monat, Reset 26.)
+
+| Posten | Menge | Volumen |
+|---|---|---|
+| Tech YouTube | 30 × ~5 MB | ~150 MB |
+| Body YouTube | ~13 × ~8 MB | ~105 MB |
+| Bau YouTube (nur wenn Metricool leer) | ~10 × ~8 MB | ~80 MB |
+| Instagram, alle 5 Kanäle | ~120 Posts, nur URL | < 5 MB |
+| **Summe** | | **~340 MB von 512 MB** |
+
+Reserve ~170 MB. Fällt Windsor Free für Autos aus (z. B. weil Free keine Schreibaktionen erlaubt), kommt Autos dazu:
+~17 × 8 MB = ~135 MB → ~475 MB, knapp, aber passt. Dann Tech auf ~4 MB senken.
+
+Operationen: ~60 YouTube-Läufe + ~120 Instagram-Läufe, je 3–5 Operationen → ~700 von 1.000.
+
+### Make: 2 aktive Szenarien
+
+1. **8829688 „YouTube Upload (alle Kanäle)“** bleibt (Tech, Body, Bau-Ersatz; Zweig `motivation` wird nicht mehr gebraucht).
+2. **Neu: „Instagram Reel (alle Kanäle)“**, gleiche Bauart (on-demand, Router nach `channel`), Modul „Create a reel post“, Eingabe `channel`, `video_url`, `caption`.
+3. **8829633 „YouTube Upload FactPulse90“ ausschalten** (Autos nutzt Make seit 09.12. nicht mehr), damit Platz für Nr. 2 ist.
+
+## Regeln für die geplanten Läufe (ab 26.12.)
+
+- **Bau:** vor dem YouTube-Post Metricool `getScheduledPosts` für den laufenden Monat zählen. Unter 20 veröffentlichte → Metricool. Sonst Make `neu` mit ~8-MB-Datei unter `videos/yt/`.
+- **Lit:** YouTube über Buffer `create_post` (YouTube-Kanal-ID nach dem Verbinden eintragen), wie TikTok mit Raw-URL.
+- **Autos:** YouTube über Windsor (Account 126485). Scheitert es: nicht wiederholen, an dem Tag über Make `autos` mit ~8 MB.
+- **Body:** YouTube über Make `story` mit ~8 MB. Windsor nie benutzen (Free hat nur das eine Autos-Konto).
+- **Instagram (alle):** Make-IG-Szenario statt Windsor. Nach einem Fehler nicht am selben Tag wiederholen, erst nachsehen, ob der Post doch angekommen ist.
+- **Windsor** ab 25.12. nur noch für YouTube FactPulse90, nie für Tests.
+- Komprimieren wie gehabt: `ffmpeg -i in.mp4 -c:v libx264 -preset slow -b:v <kbps>k -maxrate <kbps>k -bufsize <2x>k -c:a aac -b:a 96k out.mp4`
+  mit kbps = MB × 8000 / Sekunden − 96. TikTok und Instagram bekommen immer das Original.
+
+## Was Ali von Hand machen muss
+
+1. **Buffer** (Konto dakdon919): YouTube „Lit Within Daily“ als 3. Kanal verbinden. Damit ist Buffer voll (2× TikTok + 1× YouTube).
+2. **Instagram auf Business umstellen und mit einer Facebook-Seite verknüpfen**, für alle 5 Konten (Make unterstützt nur Business-Konten mit verknüpfter Seite, keine Creator-Konten).
+   In der Instagram-App: Einstellungen → Kontotyp → Business; dann Facebook-Seite verknüpfen (je Konto eine eigene Seite).
+3. **Make:** eine Verbindung „Instagram for Business“ anlegen (Facebook-Login mit dem Konto, das Admin der 5 Seiten ist) und dabei alle 5 Seiten freigeben.
+4. **Windsor, am 25.12.:** wenn Windsor nach dem einen Konto fragt, **YouTube → FactPulse90 (dmax04105)** behalten.
+
+Was Claude danach macht: das Make-IG-Szenario bauen und testen, 8829633 ausschalten, die Handbücher (`channels/*.md`) und die geplanten Läufe umstellen.
+
+## Langfristig (optional, auch gratis)
+
+Ganz ohne Zwischenanbieter ginge es über die offiziellen Schnittstellen (eigenes Google-Cloud-Projekt für YouTube, eigene Meta-App für Instagram).
+YouTube erlaubt ~6 Uploads/Tag gratis, aber Uploads aus nicht geprüften Projekten bleiben **privat**, bis Google das Projekt prüft (kostenlos, dauert Wochen).
+Lohnt sich erst, wenn die Kanäle laufen; für den 26.12. nicht nötig.
