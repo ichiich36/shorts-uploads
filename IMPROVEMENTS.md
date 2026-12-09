@@ -118,3 +118,4 @@
 ## 2026-12-08 – How It Was Built: Ep 07 Hagia Sophia (65,0 s) + Ep 08 Petra (63,3 s), vorproduziert
 - Zwei Folgen in einem Lauf: Vorlage ep06 kopiert, nur den Shot-Teil neu geschrieben (Kopf mit Helfern 1:1 übernommen, OUTFIT-Konstante). Standbild-Raster (Weit + Ende je Szene) zuerst als 8er-Gitter geprüft, dann nur die Nahaufnahmen nachgeprüft: fast alle Fehler waren Karim am linken Rand in Nahaufnahmen → Faustregel: Fokus-x so wählen, dass 540 + (kx − fx) · z ≥ 160.
 - Stimme mit SPEED 0.84 (207 Wörter → 63–65 s, ca. 3,2 Wörter/s).
+- 09.12.: Ep07 gepostet ohne Bau. TikTok-Video direkt per URL in assets (upload_asset ohne Rechte). YouTube erstmals über Metricool; bleibt nach dem Termin einige Minuten auf PUBLISHING, später erneut prüfen.

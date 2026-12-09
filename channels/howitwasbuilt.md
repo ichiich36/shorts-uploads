@@ -3,7 +3,7 @@
 Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem Nutzer (Ali), kurz.
 
 ## Kanäle
-- TikTok **howitwasbuilt.tv** über Buffer (Org 6b154926b6e912eb835320c3, Kanal 6b159ce65ead0a865d355e76), isAiGenerated true.
+- TikTok **howitwasbuilt.tv** über Buffer (Org 6b154926b6e912eb835320c3, Kanal 6b159ce65ead0a865d355e76), isAiGenerated true, mode shareNow. Video direkt als `assets:[{video:{url:<raw-URL>,metadata:{thumbnailOffset:2000}}}]` (upload_asset ist ohne Rechte und nicht nötig).
 - YouTube **howitwasbuilt** (UCN2tB_pPSYFpRq0TWZciOEA) ab 09.12. über **Metricool** (Ali zugestimmt, siehe CLAUDE_AUSTAUSCH.md auf main): `createScheduledPost`, blogId 8626692, providers [{"network":"youtube"}],
   media = raw-URL, publicationDate wenige Minuten in der Zukunft (Europe/Berlin), youtubeData {title (Emoji + #shorts), type "short", privacy "public", madeForKids false, isAiGeneratedContent false}.
   Danach `getScheduledPosts` → Status PUBLISHED prüfen. Gratis: 20 Posts/Monat. Ist es leer: an dem Tag Make-Szenario 8829688 (`channel: "neu"`), Video vorher auf ~3 MB komprimieren
