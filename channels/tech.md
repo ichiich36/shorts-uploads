@@ -14,7 +14,7 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
 1. `tech_queue.txt`: erste Zeile = fertiges Video → posten (Schritt 4), Zeile löschen.
    Steht dort „NOCH NICHT POSTEN (Nutzer gibt frei)“ → überspringen, nicht posten.
 2. Sonst NEUES Video, abwechselnd (Typ des letzten Videos steht unten im Log):
-   - **What if:** Frage, die noch nicht in `whatif_done.md` steht. Muster `tools/tech/jump.py` (neuestes) bzw. `stack.py`, `sunball.py`.
+   - **What if:** Frage, die noch nicht in `whatif_done.md` steht. Muster `tools/tech/goldcube.py` (neuestes) bzw. `jump.py`, `stack.py`.
      Zahlen per Python nachrechnen (`info`-Befehl im Generator), Schätzungen kennzeichnen. Vergleiche immer **bildlich** als
      Neon-Illustration, ~2,4 s Pause pro Vergleich zum Lesen. Danach Eintrag in whatif_done.md.
    - **Simulation:** Muster `tools/tech/colorwar.py` (neuestes) bzw. `lastball.py`, `breaker.py`.
@@ -55,14 +55,14 @@ tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet
 - Mindest-Abprallwinkel 25° verhindert „Wand-Reiten“. Regel in den ersten 2 s mit Popups erklären („+2“, „−1“).
 - Stimme nur als kurzes Wort-Meme (z. B. „Egg.“ 1× generieren, Rest lokal pitchen) – nur auf Wunsch des Nutzers.
 - **Ab 07.12. (Geld-Check):** viele Aufrufe, kaum Follower (0,04 %; Autos-Serie 0,63 %) → Folgen-Format: „What if #N“ bzw.
-  „Simulation #N“ in Titel + Bild 0 (nächste: What if #6 = Gold-Würfel, Simulation #12), Ende mit Teaser + „Follow for #N+1“. Das
+  „Simulation #N“ in Titel + Bild 0 (nächste: Simulation #12, What if #7 = Wasser-Kugel), Ende mit Teaser + „Follow for #N+1“. Das
   angekündigte Thema im Log als „Nächstes: …“ notieren und im nächsten Lauf so umsetzen. Zweiter Hit: What if Erdloch (3.770).
 
 ## Log (neueste unten, max. 4)
-- 2026-12-06 Short_17 Color War (Simulation, colorwar.py, SEED=7, 29 s): YouTube Make success, TikTok Buffer sending,
-  Instagram Reel 17982742007979376. Nächstes neues Video: **What if**.
 - 2026-12-07 Short_18 Jump on Other Worlds (What if #5, jump.py, 32 s): YouTube Make success, TikTok Buffer sending,
   Instagram Reel 18357177676284942. Nächstes neues Video: **Simulation #11**; nächstes What if: **#6 alles Gold als Würfel** (im Video angekündigt).
 - 2026-12-08 Short_19 Hot Potato (Simulation #11, hotpotato.py, 27 s) gepostet: YouTube MxG4ULUx2gM (Make success), TikTok Buffer
   sending, Instagram Reel 18086781068397473. Nächstes neues Video: **What if #6 alles Gold als Würfel** (im Video angekündigt).
 - 2026-12-09 Geplante Aufgabe „Tech“ liest jetzt nur noch dieses Handbuch (statt README/QUALITY/IMPROVEMENTS). Nächstes neues Video unverändert: **What if #6 Gold-Würfel**.
+- 2026-12-09 Short_20 Gold Cube (What if #6, goldcube.py, 32,5 s) gepostet: YouTube yJih6MMq_X4 (Make success, Datei 2,8 MB), TikTok Buffer
+  sending, Instagram Reel 17964817386275087. Nächstes neues Video: **Simulation #12**; nächstes What if: **#7 alles Wasser der Erde als eine Kugel** (im Video angekündigt).
