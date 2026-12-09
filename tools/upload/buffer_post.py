@@ -9,7 +9,8 @@ Beispiele:
   python3 tools/upload/buffer_post.py --niche lit --list
   python3 tools/upload/buffer_post.py --niche lit --video-url <raw-url> --text "Caption #tags" \
       --title "Titel #shorts" [--networks tiktok,youtube,instagram] [--due-at 2026-12-27T17:07:00+01:00]
-Ohne --due-at wird sofort gepostet (shareNow). Pro Netzwerk genau ein Versuch; danach mit --list/--status prüfen.
+Ohne --due-at wird sofort gepostet (shareNow). Pro Netzwerk genau ein Versuch; nach ~1 min mit --status <ids> prüfen (TikTok braucht manchmal länger).
+Getestet 09.12.2026: Bau 08 Petra + Lit 04 auf allen 3 Netzwerken erfolgreich.
 """
 import argparse
 import json
@@ -47,6 +48,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--niche", required=True, choices=NICHES)
     ap.add_argument("--list", action="store_true", help="Kanäle des Kontos anzeigen")
+    ap.add_argument("--status", help="Post-IDs (kommagetrennt) prüfen: sent/sending/error + Link")
     ap.add_argument("--video-url")
     ap.add_argument("--text", default="", help="Caption (TikTok/Instagram) bzw. Beschreibung (YouTube)")
     ap.add_argument("--title", default="", help="YouTube-Titel (Pflicht für YouTube) und TikTok-Titel")
@@ -57,9 +59,18 @@ def main():
     a = ap.parse_args()
 
     var = f"BUFFER_KEY_{a.niche.upper()}"
-    key = os.environ.get(var)
+    alias = {"bau": "BUFFER_KEY_HOWITWASBUILT", "lit": "BUFFER_KEY_LITWITHIN"}.get(a.niche)
+    key = os.environ.get(var) or (alias and os.environ.get(alias))
     if not key:
         raise SystemExit(f"Umgebungsvariable {var} fehlt (Ali legt sie in den Projekt-Einstellungen an).")
+
+    if a.status:
+        q = "query($id: PostId!) { post(input: {id: $id}) { id status channelService externalLink error { message } } }"
+        for pid in a.status.split(","):
+            p = gql(key, q, {"id": pid.strip()})["post"]
+            err = (p.get("error") or {}).get("message") or ""
+            print(f"{p['channelService']:<10} {p['id']} {p['status']} {p.get('externalLink') or ''} {err}")
+        return
 
     chans = channels(key)
     if a.list:

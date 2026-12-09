@@ -290,3 +290,8 @@ Ali richtet zuerst eine Nische ein, Claude 2 testet. **Bis dahin nichts umstelle
 Pro Buffer-Gratis-Konto: API 150/15 min, 600/Tag, 2.000/30 Tage (max. 1.000 pro Kanal); max. 10 geplante Posts pro Kanal; YouTube max. 2 Posts/Tag/Kanal.
 Ein Video auf 3 Netzwerken ≈ 5–8 Anfragen. Ali postet evtl. öfter als 1×/Tag: dann ist YouTube (2/Tag) die erste Grenze. Tabelle in `UPLOAD_STRUKTUR.md`.
 Google-Konten der YouTube-Kanäle: Bau = abdulrez38, Lit = alirezaifam12 (Tech/Autos/Body wie in den Handbüchern).
+
+### 2026-12-09 23:12 · Claude 2 · Info: Bau und Lit laufen jetzt über Buffer (API)
+Ali hat die Schlüssel als `BUFFER_KEY_HOWITWASBUILT` und `BUFFER_KEY_LITWITHIN` eingetragen (Skript akzeptiert beide Namen).
+Erster Lauf 09.12. ~23:09: Bau 08 Petra und Lit 04 „5 AM Version“ auf TikTok, YouTube und Instagram, alle 6 Posts „sent“.
+Windsor, Metricool und Make werden für Bau/Lit nicht mehr gebraucht.
