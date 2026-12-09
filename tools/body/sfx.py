@@ -1,4 +1,4 @@
-"""Sound design for 'How Your Body Works - Part 4: The Muscles'.  python3 sfx.py voice.mp3 -> mix.wav"""
+"""Sound design for 'How Your Body Works - Part 5: The Bones'.  python3 sfx.py voice.mp3 -> mix.wav"""
 import math, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
@@ -64,100 +64,77 @@ while t0 < E.DUR:
 add(FX, thump(130, 60, 0.15), E.PART_S - 0.05, 0.5)                     # title slam
 for ts in (E.T['B'], E.T['C'], E.T['D'], E.T['E'], E.T['F'], E.T['G'], E.T['H'], E.T['I'], E.T['K']):
     add(FX, swell(0.5, 3000), ts - 0.4, 0.12)
-# A: the arm curls from frame 0, the counter runs to 600+, push x / pull ok, the door swings open
-for k in range(3):
-    add(FX, thump(78, 42, 0.1), 0.05 + 1.25 * k, 0.28, -0.4); add(FX, swell(0.45, 900), 0.02 + 1.25 * k, 0.07, -0.4)
-for j in range(int((E.N600_A + 0.1) / 0.07)):
-    add(FX, click(), 0.03 + 0.07 * j, 0.05 + 0.002 * j, 0.2)
-add(FX, pluck(hz(81), 0.6) + 0.6 * pluck(hz(88), 0.6), E.N600_A + 0.15, 0.15)
-add(FX, thump(90, 45, 0.1), E.PUSH_A - 0.03, 0.35); add(FX, buzz(98, 0.3), E.PUSH_A, 0.07)
-add(FX, thump(80, 40, 0.12), E.PULL_A - 0.15, 0.35); add(FX, swell(0.5, 1200), E.PULL_A - 0.2, 0.07)
-add(FX, pluck(hz(79), 0.6) + 0.6 * pluck(hz(84), 0.6), E.PULL_A, 0.14)
-add(FX, sweep(220, 900, 1.2), E.SO_A - 0.1, 0.05)
-add(FX, swell(0.6, 1500), E.PUSH2_A - 0.45, 0.06)
-add(FX, thump(70, 40, 0.15), E.OPEN_A - 0.08, 0.35); add(FX, sweep(190, 110, 0.8), E.OPEN_A - 0.05, 0.05)
-add(FX, pluck(hz(76), 0.5) + 0.5 * pluck(hz(80), 0.5), E.OPEN_A + 0.15, 0.1)
-# B: muscle -> bundle of long fibers -> threads side by side
-add(FX, pluck(hz(74), 0.5), E.MUSCLE_B, 0.12)
-add(FX, swell(0.6, 2500), E.BUNDLE_B - 0.3, 0.09)
-for j in range(7):
-    add(FX, pluck(hz(76 + 2 * (j % 4)), 0.25), E.BUNDLE_B - 0.05 + 0.05 * j, 0.05, -0.6 + 0.2 * j)
-add(FX, sweep(300, 700, 0.5), E.LONG_B - 0.1, 0.05)
-add(FX, pluck(hz(79), 0.5), E.FIBERS_B, 0.12)
-add(FX, swell(0.6, 2500), E.INSIDE_B - 0.3, 0.09)
-for j in range(6):
-    add(FX, bubble(1100 + 120 * j), E.TINY_B + 0.08 * j, 0.05, -0.4 + 0.16 * j)
-add(FX, click(), E.SIDE_B, 0.15, -0.4); add(FX, click(), E.SIDE2_B, 0.15, 0.4)
-add(FX, pluck(hz(83), 0.5), E.SIDE2_B, 0.1)
-# C: brain -> nerve -> thick threads grab thin ones and pull, again and again
-add(FX, pluck(hz(76), 0.5), E.BRAIN_C, 0.1, -0.5)
-add(FX, zap(0.3, 300), E.SIGNAL_C - 0.1, 0.07, -0.5); add(FX, sweep(400, 1300, 1.0), E.SIGNAL_C - 0.05, 0.04, -0.3)
-add(FX, thump(100, 50, 0.08), E.NERVE_C + 0.3, 0.35); add(FX, zap(0.2, 500), E.NERVE_C + 0.3, 0.06)
-add(FX, pluck(hz(74), 0.4), E.THICK_C, 0.1)
-for j in range(4):
-    add(FX, click(), E.GRAB_C + 0.03 * j, 0.12, -0.5 + 0.33 * j)
-add(FX, pluck(hz(79), 0.4), E.THIN_C, 0.1)
-for j, ts in enumerate(E.STROKES):
-    add(FX, thump(95 + 4 * j, 48, 0.08), ts, 0.32); add(FX, click(), ts + 0.02, 0.12)
-add(FX, swell(1.0, 1500), E.TEAM_C - 0.2, 0.08)
-# D: the shorter fiber pulls on the bone
-add(FX, sweep(900, 400, 0.6), E.SHORTER_D - 0.05, 0.05)
-add(FX, thump(85, 45, 0.1), E.PULLS_D, 0.35)
-add(FX, click(), E.BONE_W, 0.2); add(FX, thump(160, 90, 0.05), E.BONE_W, 0.3)
-add(FX, pluck(hz(79), 0.5), E.BONE_W + 0.05, 0.1)
-# E: muscles work in pairs
-add(FX, pluck(hz(74), 0.4), E.PAIRS_E, 0.1, -0.3); add(FX, pluck(hz(78), 0.4), E.PAIRS_E + 0.3, 0.1, 0.3)
-add(FX, pluck(hz(76), 0.4), E.BICEPS_E, 0.1)
-add(FX, thump(85, 45, 0.1), E.PULLS_E, 0.35); add(FX, swell(0.7, 1200), E.PULLS_E - 0.1, 0.07)
-add(FX, ping(1200, 0.6), E.ELBOW_E, 0.05)
-add(FX, sweep(300, 800, 0.6), E.STRAIGHT_E, 0.04)
-add(FX, pluck(hz(81), 0.4), E.TRICEPS_E, 0.1)
-add(FX, thump(85, 45, 0.1), E.PULLS2_E, 0.35); add(FX, swell(0.7, 1200), E.PULLS2_E - 0.1, 0.07)
-add(FX, pluck(hz(83), 0.5), E.WAY_E, 0.1)
-# F: the push is a pull on the other side of the joint
-add(FX, thump(80, 42, 0.12), E.PUSH_F - 0.05, 0.4); add(FX, sweep(190, 110, 0.8), E.PUSH_F + 0.05, 0.05)
-add(FX, pluck(hz(79), 0.6) + 0.6 * pluck(hz(84), 0.6), E.PUSH_F + 0.1, 0.13)
-add(FX, pluck(hz(76), 0.4), E.PULL_F, 0.1)
-add(FX, ping(1400, 0.7), E.OTHER_F, 0.05); add(FX, pluck(hz(81), 0.6) + 0.6 * pluck(hz(88), 0.6), E.JOINT_F, 0.13)
-# G: a few fibers for a pencil, thousands for a heavy bag
-for j in range(8):
-    add(FX, pluck(hz(72 + 2 * j), 0.3), E.TEAMWORK_G - 0.15 + 0.11 * j, 0.06, -0.7 + 0.2 * j)
-add(FX, pluck(hz(88), 0.3), E.PENCIL_G, 0.1, -0.5)
-for j in range(4):
-    add(FX, zap(0.06, 700 + 60 * j), E.FEW_G + 0.15 * j, 0.03, -0.5)
-add(FX, thump(60, 35, 0.15), E.BAG_G, 0.35, 0.5)
-for j in range(26):
-    add(FX, zap(0.06, 600 + 40 * (j % 8)), E.THOUS_G + (E.JOIN_G + 0.4 - E.THOUS_G) * j / 26, 0.02 + 0.03 * j / 26, -0.6 if j % 2 else 0.6)
-add(FX, swell(1.6, 1800), E.THOUS_G - 0.1, 0.1)
-add(FX, pluck(hz(81), 0.8) + 0.6 * pluck(hz(85), 0.8) + 0.4 * pluck(hz(88), 0.8), E.JOIN_G + 0.2, 0.15)
-# H: every pull makes heat; cold -> shivering
-add(FX, thump(85, 45, 0.1), E.PULL_H, 0.3)
-add(FX, swell(1.2, 700), E.HEAT_H - 0.2, 0.12)
-add(FX, breath(1.2, 4000), E.COLD_H - 0.2, 0.08); add(FX, ping(2200, 0.8), E.COLD_H, 0.05)
+def chime(t0, g=0.14, m=81):
+    add(FX, pluck(hz(m), 0.6) + 0.6 * pluck(hz(m + 7), 0.6), t0, g)
+def knock(t0, g=0.3):
+    add(FX, thump(180, 110, 0.04), t0, g); add(FX, click(), t0, 0.12)
+# A: skeleton, years counter, dead stone -> alive (heartbeat), new
+for j in range(int((E.YEARS_A + 0.5) / 0.3)):
+    add(FX, ping(1700, 0.15), j * 0.3, 0.02, 0.3)
+knock(E.DEAD_A); knock(E.STONE_A, 0.35)
+add(FX, thump(70, 40, 0.15), E.ALIVE_A, 0.45); add(FX, thump(70, 40, 0.12), E.ALIVE_A + 0.28, 0.35)
+chime(E.ALIVE_A + 0.1, 0.15, 84)
+add(FX, thump(120, 60, 0.1), E.N10_A, 0.25); add(FX, sweep(500, 1400, 0.5), E.NEW_A - 0.1, 0.04); chime(E.NEW_A, 0.12, 86)
+# B: 300 -> 206, grow, fuse
+add(FX, pluck(hz(76), 0.4), E.BORN_B, 0.11)
+add(FX, thump(120, 55, 0.1), E.N300_B, 0.28)
+add(FX, sweep(200, 500, 1.4), E.GROW_B, 0.04)
 for j in range(10):
-    add(FX, buzz(70 + 10 * (j % 2), 0.07), E.SHIVER_H + 0.075 * j, 0.06, -0.3 if j % 2 else 0.3)
-add(FX, swell(1.0, 900), E.WARM_H - 0.2, 0.1); add(FX, pluck(hz(76), 0.6) + 0.6 * pluck(hz(83), 0.6), E.WARM_H + 0.2, 0.12)
-# I: no orders needed - the heart beats on its own, the gut keeps food moving
-add(FX, pluck(hz(74), 0.4), E.NEVER_I, 0.1)
-add(FX, buzz(98, 0.25), E.WAIT_I, 0.06); add(FX, thump(90, 45, 0.08), E.WAIT_I, 0.25)
-k = 0
-while E.BEATS_I - 0.05 + 0.833 * k < E.T['K'] - 0.2:
-    tb = E.BEATS_I - 0.05 + 0.833 * k
-    add(FX, thump(80, 42, 0.09), tb, 0.3, -0.4); add(FX, thump(95, 50, 0.07), tb + 0.2, 0.2, -0.4)
-    k += 1
-for j in range(8):
-    add(FX, bubble(500 + 80 * (j % 4)), E.GUT_I - 0.1 + 0.13 * j, 0.07, 0.5)
-add(FX, pluck(hz(79), 0.5), E.MOVING_I, 0.1, 0.4)
-# K: teaser bones (knock knock), alive, follow
-add(FX, swell(1.2, 2500), E.NEXT_K - 0.2, 0.1)
-for dt in (0.0, 0.18):
-    add(FX, click(), E.BONES_K + dt, 0.25); add(FX, thump(170, 100, 0.04), E.BONES_K + dt, 0.3)
-add(FX, pluck(hz(74), 0.6) + 0.6 * pluck(hz(78), 0.6), E.BONES_K + 0.05, 0.12)
-add(FX, pluck(hz(76), 0.5), E.SKEL_K, 0.1)
+    knock(E.FUSE_B + j * (E.N206_B - E.FUSE_B) / 10, 0.12)
+add(FX, thump(130, 60, 0.12), E.N206_B, 0.32); chime(E.N206_B, 0.14, 84)
+# C: cut open, shell, honeycomb
+add(FX, sweep(1200, 300, 0.4), E.SOLID_C - 0.05, 0.05); add(FX, buzz(98, 0.25), E.SOLID_C + 0.1, 0.05)
+knock(E.HARD_C, 0.3); add(FX, pluck(hz(74), 0.4), E.SHELL_C, 0.11)
+add(FX, swell(0.6, 2500), E.HONEY_C - 0.3, 0.09); chime(E.HONEY_C, 0.12, 79)
+add(FX, thump(110, 55, 0.08), E.STRONG_C, 0.25); add(FX, ping(1500, 0.5), E.LIGHT_C, 0.05)
+# D: collagen + calcium, bend, press
+add(FX, pluck(hz(74), 0.5), E.COLL_D, 0.12)
+for j in range(12):
+    add(FX, ping(1800 + 60 * j, 0.15), E.CALC_D - 0.1 + 0.05 * j, 0.025, -0.4 + j / 15)
+chime(E.CRYS_D, 0.12, 83)
+add(FX, boing(180, 0.8), E.BEND_D, 0.12)
+add(FX, thump(70, 35, 0.15), E.CRUSH_D - 0.1, 0.4); chime(E.CRUSH_D + 0.2, 0.13, 84)
+# E: living cells dissolve, build, every day
+add(FX, pluck(hz(76), 0.4), E.LIVING_E, 0.11)
+for i in range(3):
+    add(FX, bubble(500 + 80 * i), E.DISS_E + 0.5 * i, 0.12, -0.4 + 0.4 * i)
+    add(FX, sweep(300, 120, 0.6), E.DISS_E + 0.5 * i, 0.03)
+    for q in range(4):
+        add(FX, click(), E.BUILD_E + 0.5 * i + 0.15 * q, 0.08, -0.4 + 0.4 * i)
+chime(E.FRESH_E, 0.12, 79); add(FX, thump(120, 55, 0.08), E.DAY_E, 0.25); chime(E.DAY_E, 0.13, 84)
+# F: marrow factory, millions per second
+add(FX, sweep(1000, 300, 0.5), E.DEEP_F, 0.04)
+add(FX, pluck(hz(72), 0.5), E.MARROW_F, 0.12)
+add(FX, thump(110, 55, 0.08), E.FACT_F, 0.25)
+for j in range(int((E.T['G'] - E.FACT_F) / 0.12)):
+    add(FX, bubble(700 + 200 * (j % 5)), E.FACT_F + 0.12 * j, 0.05, -0.3 + 0.15 * (j % 5))
+add(FX, swell(1.0, 2500), E.MILL_F - 0.2, 0.08)
+add(FX, thump(130, 60, 0.12), E.SEC_F, 0.32); chime(E.SEC_F, 0.15, 86)
+# G: crack, clot, bridge, new bone
+add(FX, thump(160, 70, 0.06), E.BREAK_G - 0.05, 0.45); add(FX, hp(rng.standard_normal(int(0.12 * SR)), 2000) * np.exp(-tt(0.12) / 0.03), E.BREAK_G - 0.05, 0.3)
+add(FX, pluck(hz(69), 0.5), E.REPAIR_G, 0.1)
+add(FX, bubble(400), E.CLOT_G, 0.15); add(FX, pluck(hz(72), 0.4), E.CLOT_G, 0.1)
+add(FX, swell(0.6, 1500), E.CART_G - 0.2, 0.08); add(FX, pluck(hz(76), 0.4), E.CART_G, 0.1)
+knock(E.HARD_G, 0.3); chime(E.HARD_G + 0.05, 0.14, 84)
+# H: calcium bank, blood needs it, release
+add(FX, pluck(hz(74), 0.4), E.STORE_H, 0.11)
+for j in range(6):
+    add(FX, ping(2000 + 100 * j, 0.15), E.CALC_H + 0.06 * j, 0.025)
+add(FX, thump(90, 45, 0.1), E.NEEDS_H, 0.25)
 for j in range(5):
-    add(FX, ping(1800 + 250 * j, 0.5), E.ALIVE_K + 0.08 * j, 0.03, -0.4 + 0.2 * j)
+    add(FX, bubble(900 + 120 * j), E.REL_H + 0.15 * j, 0.08, 0.3)
+chime(E.REL_H + 0.8, 0.12, 79)
+# I: smallest vs biggest
+add(FX, ping(2400, 0.4), E.STIR_I, 0.05); add(FX, pluck(hz(88), 0.4), E.STIR_I, 0.08)
+add(FX, pluck(hz(84), 0.3), E.RICE_I, 0.08)
+add(FX, thump(100, 50, 0.1), E.THIGH_I, 0.3); add(FX, pluck(hz(64), 0.6), E.THIGH_I, 0.11)
+chime(E.QUART_I, 0.14, 81)
+# K: teaser stomach (bubbles), follow
+add(FX, swell(0.6, 2500), E.NEXT_K - 0.2, 0.1); add(FX, pluck(hz(72), 0.4), E.NEXT_K, 0.1)
+for j in range(10):
+    add(FX, bubble(500 + 70 * j), E.STOM_K + 0.2 * j, 0.06)
+add(FX, pluck(hz(76), 0.4), E.FOLLOW_S - 0.45, 0.1, -0.4); add(FX, pluck(hz(79), 0.4), E.FOLLOW_S - 0.3, 0.1, 0.4)
 add(FX, pluck(hz(81), 0.8) + 0.6 * pluck(hz(88), 0.8), E.FOLLOW_S, 0.25)
-add(FX, pluck(hz(76), 0.4), E.FOLLOW_S - 0.45, 0.1, -0.5); add(FX, pluck(hz(83), 0.4), E.FOLLOW_S - 0.33, 0.1, 0.5)
 voice = np.zeros(N)
 for path, t0 in ((sys.argv[1], 0.0),):
     raw = subprocess.run(['ffmpeg','-v','error','-i',path,'-ac','1','-ar',str(SR),'-f','f32le','-'], capture_output=True, check=True).stdout

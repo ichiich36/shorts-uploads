@@ -1,18 +1,18 @@
-"""Narration script for 'How Your Body Works - Part 4: The Muscles' and timing helpers."""
+"""Narration script for 'How Your Body Works - Part 5: The Bones' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "You have over 600 muscles, and not one of them can push. They can only pull. So how do you push a door open? Part 4 of How Your Body Works."),
-    ("B", "A muscle is a bundle of long fibers. Inside each fiber, tiny threads lie side by side."),
-    ("C", "When your brain sends a signal down a nerve, thick threads grab thin ones and pull, again and again, like a team hauling a rope."),
-    ("D", "The fiber gets shorter and pulls on the bone."),
-    ("E", "That's why muscles work in pairs. Your biceps pulls to bend your elbow. To straighten it, the triceps on the back pulls the other way."),
-    ("F", "That's your push: a pull on the other side of the joint."),
-    ("G", "Strength is teamwork too. To lift a pencil, only a few fibers fire. For a heavy bag, thousands of fibers join in."),
-    ("H", "Every pull also makes heat. When you're cold, your muscles shiver to warm you up."),
-    ("I", "And some muscles never wait for orders. Your heart beats on its own, and the muscles in your gut keep food moving."),
-    ("K", "Next: your bones, and why your skeleton is alive. Follow for part 5!"),
+    ("A", "Your skeleton feels like dead stone. But it's alive, and about every 10 years you get an almost new one. Part 5 of How Your Body Works."),
+    ("B", "You're born with around 300 bones. As you grow, many of them fuse, and adults end up with 206."),
+    ("C", "A bone isn't solid. A hard outer shell wraps a light honeycomb inside: strong, but much lighter."),
+    ("D", "It's built from tough collagen fibers packed with calcium crystals. Collagen lets it bend a little, calcium stops it from crushing."),
+    ("E", "And bone is full of living cells. Some dissolve old bone, others build fresh bone in its place, every day."),
+    ("F", "Deep inside, the soft marrow is a factory. It makes millions of new red blood cells every second."),
+    ("G", "Break a bone, and the repair starts: a blood clot, then a soft bridge of cartilage, then new hard bone."),
+    ("H", "Your bones also store calcium. When your blood needs some, they release it."),
+    ("I", "Your smallest bone, the stirrup in your ear, is about the size of a grain of rice. Your thigh bone is about a quarter of your height."),
+    ("K", "Next: your stomach, and why it doesn't digest itself. Follow for part 6!"),
 ]
 
 
@@ -24,9 +24,9 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "atria": 3, "sinoatrial": 5, "aorta": 3, "dioxide": 3,
                 "pacemaker": 3, "valves": 1, "called": 1, "makes": 1, "ones": 1, "moves": 1, "times": 1, "comes": 1,
                 "diaphragm": 3, "alveoli": 4, "shaped": 1, "wrapped": 1, "lungs": 1,
-                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2, "bones": 1}
+                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2, "bones": 1, "collagen": 3, "marrow": 2, "cartilage": 3, "stirrup": 2, "skeleton": 3, "honeycomb": 3}
 # numerals: spoken syllables keyed by the raw token without punctuation
-NUM_SYL = {"600": 3, "4": 1, "5": 1}
+NUM_SYL = {"10": 1, "5": 1, "300": 3, "206": 4, "6": 1}
 
 
 def syllables(word):
