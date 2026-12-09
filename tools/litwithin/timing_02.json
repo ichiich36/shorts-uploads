@@ -1,0 +1,172 @@
+{
+ "offset": 0.2,
+ "segments": [
+  {
+   "key": "nobody1",
+   "text": "NOBODY IS COMING TO SAVE YOU.",
+   "v0": 0.0,
+   "v1": 1.82,
+   "red": [
+    "NOBODY"
+   ]
+  },
+  {
+   "key": "nobody2",
+   "text": "NOBODY!",
+   "v0": 2.15,
+   "v1": 2.72,
+   "red": [
+    "NOBODY!"
+   ],
+   "style": "slam",
+   "size": 150
+  },
+  {
+   "key": "friends",
+   "text": "NOT YOUR FRIENDS.",
+   "v0": 3.14,
+   "v1": 3.94,
+   "red": [
+    "NOT"
+   ]
+  },
+  {
+   "key": "luck",
+   "text": "NOT LUCK.",
+   "v0": 4.2,
+   "v1": 4.78,
+   "red": [
+    "NOT"
+   ]
+  },
+  {
+   "key": "tomorrow",
+   "text": "NOT TOMORROW.",
+   "v0": 5.08,
+   "v1": 5.79,
+   "red": [
+    "NOT"
+   ]
+  },
+  {
+   "key": "waiting",
+   "text": "YOU'VE BEEN WAITING FOR THE PERFECT MOMENT.",
+   "v0": 6.26,
+   "v1": 8.01,
+   "red": [
+    "MOMENT."
+   ]
+  },
+  {
+   "key": "motivation",
+   "text": "FOR MOTIVATION TO SHOW UP.",
+   "v0": 8.55,
+   "v1": 9.58,
+   "red": [
+    "MOTIVATION"
+   ]
+  },
+  {
+   "key": "believe",
+   "text": "FOR SOMEONE TO FINALLY BELIEVE IN YOU.",
+   "v0": 10.08,
+   "v1": 12.14,
+   "red": [
+    "BELIEVE"
+   ]
+  },
+  {
+   "key": "truth",
+   "text": "BUT HERE'S THE TRUTH:",
+   "v0": 12.75,
+   "v1": 13.43,
+   "red": [
+    "TRUTH:"
+   ],
+   "style": "soft"
+  },
+  {
+   "key": "never",
+   "text": "THE MOMENT NEVER COMES.",
+   "v0": 13.94,
+   "v1": 15.38,
+   "red": [
+    "NEVER"
+   ]
+  },
+  {
+   "key": "create",
+   "text": "YOU CREATE IT.",
+   "v0": 15.82,
+   "v1": 16.71,
+   "red": [
+    "YOU"
+   ]
+  },
+  {
+   "key": "morning",
+   "text": "EVERY EARLY MORNING.",
+   "v0": 17.25,
+   "v1": 18.27,
+   "red": [
+    "EARLY"
+   ]
+  },
+  {
+   "key": "rep",
+   "text": "EVERY \"ONE MORE REP.\"",
+   "v0": 18.59,
+   "v1": 19.88,
+   "red": [
+    "REP.\""
+   ]
+  },
+  {
+   "key": "discipline",
+   "text": "EVERY TIME YOU CHOOSE DISCIPLINE OVER COMFORT.",
+   "v0": 20.36,
+   "v1": 22.62,
+   "red": [
+    "DISCIPLINE"
+   ]
+  },
+  {
+   "key": "nobody3",
+   "text": "NOBODY IS COMING...",
+   "v0": 23.41,
+   "v1": 24.42,
+   "red": [],
+   "style": "soft"
+  },
+  {
+   "key": "always",
+   "text": "BECAUSE IT WAS ALWAYS YOU.",
+   "v0": 24.87,
+   "v1": 26.46,
+   "red": [
+    "YOU."
+   ],
+   "style": "soft"
+  },
+  {
+   "key": "getup",
+   "text": "SO GET UP.",
+   "v0": 27.06,
+   "v1": 27.78,
+   "red": [
+    "UP."
+   ]
+  },
+  {
+   "key": "go",
+   "text": "AND GO!",
+   "v0": 28.01,
+   "v1": 28.54,
+   "red": [
+    "GO!"
+   ],
+   "style": "slam",
+   "size": 150
+  }
+ ]
+}

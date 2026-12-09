@@ -1,16 +1,27 @@
-# Lit From Within – Animations-Standard und Alis Kritik
+# Lit From Within – Alis Kritik
 
-Gilt für alle Videos von **Lit From Within** (litwithin.daily). Vor jedem Video komplett lesen und jeden Punkt an den
-Standbildern prüfen. Neue Kritik von Ali sofort hier ergänzen.
+Vor jedem Video lesen. Neue Kritik mit Datum ergänzen.
+
+## 08.12.2026 (zu Video 02/03)
+- **Stimme ist 1a.** Gemini Aoede so beibehalten.
+- **Mehr Kreativität: Metaphern und Symbole.** Jede Szene soll den Satz als Bild erzählen, nicht nur die Figur zeigen.
+  Beispiele von Ali: eine Treppe, die die Figur Stufe für Stufe hochsteigt; Berge (Gipfel erklimmen); Tiefs und Hochs als
+  Wellen- oder Berglinie, auf der die Figur läuft. Weitere passende Bilder: Kette, die reißt; Samen, der zum Baum wächst;
+  Mauer, die die Figur Stein für Stein baut; Weg mit Abzweigung; Gewicht, das leichter wird; Licht im Dunkeln, das wächst.
+- **Die Fenster-Szene wurde zu oft benutzt.** Eine Szene darf nur dann mehrmals vorkommen, wenn die Geschichte es braucht
+  (z. B. Anfang und Ende als Klammer). Sonst jede Szene neu.
+- Vor dem Rendern im Raster prüfen: Ist jede Szene ein anderes Bild? Trägt jede Szene eine Metapher?
+
+## 10.12.2026 – neuer Animations-Standard (gilt ab Video 05)
 
 Referenz (von Ali am 10.12.2026 als neuer Standard abgenommen): `tools/litwithin/` (`lib.py`, `szene09.py`, `szene13.py`),
 Test-Renderings im Projektordner `motivation-kanal/animation-feedback/test-v2/`.
 
-## Grundlook – bleibt
+### Grundlook – bleibt
 - Leuchtende Figuren und Objekte im Dunkeln, Untertitel weiß (Inter Display Black) mit **roten Schlüsselwörtern**, Wort-für-Wort-Pop.
 - **Nicht** den Stil der Bau-Videos (How It Was Built) übernehmen.
 
-## Regeln
+### Regeln
 1. **Figur groß, Bild voll.** Figur oder Hauptobjekt füllt einen großen Teil des Bildes. Keine fast schwarzen Bilder mit winziger Figur
    (alte Szenen 3, 7, 10, 16 sind Negativbeispiele). Muss auf dem Handy beim Scrollen sofort lesbar sein.
 2. **Wechselnde Kameraeinstellungen.** Nicht jede Szene als Totale. Nahaufnahmen (Hand am Wecker, Füße auf der Treppe, Hände beim
@@ -37,6 +48,6 @@ Test-Renderings im Projektordner `motivation-kanal/animation-feedback/test-v2/`.
     die wie Marionettenfäden wirken. Schnürsenkel/Seile kurz und am Objekt.
 13. **Hände und Haut hell genug.** Hände nie dunkelgrau auf Schwarz: mehr Licht, warmer Ton und leuchtender Rand, deutlich heller als Kleidung.
 
-## Ablauf
+### Ablauf
 - Erst Standbilder (pro Szene 2–3 Frames) prüfen, dann rendern. Jede Regel oben an den Standbildern abhaken.
 - Sound passend zum Bild (Weckerpiepen, Schlag, Schnürsenkel-Zug), Stimme bleibt wie gehabt.
