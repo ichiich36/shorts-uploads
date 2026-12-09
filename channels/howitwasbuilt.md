@@ -4,7 +4,10 @@ Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem
 
 ## Kanäle
 - TikTok **howitwasbuilt.tv** über Buffer (Org 6b154926b6e912eb835320c3, Kanal 6b159ce65ead0a865d355e76), isAiGenerated true.
-- YouTube **howitwasbuilt** (UCN2tB_pPSYFpRq0TWZciOEA) über Make-Szenario 8829688, Input `channel: "neu"`, privacy public, Titel mit Emoji + #shorts.
+- YouTube **howitwasbuilt** (UCN2tB_pPSYFpRq0TWZciOEA) ab 09.12. über **Metricool** (Ali zugestimmt, siehe CLAUDE_AUSTAUSCH.md auf main): `createScheduledPost`, blogId 8626692, providers [{"network":"youtube"}],
+  media = raw-URL, publicationDate wenige Minuten in der Zukunft (Europe/Berlin), youtubeData {title (Emoji + #shorts), type "short", privacy "public", madeForKids false, isAiGeneratedContent false}.
+  Danach `getScheduledPosts` → Status PUBLISHED prüfen. Gratis: 20 Posts/Monat. Ist es leer: an dem Tag Make-Szenario 8829688 (`channel: "neu"`), Video vorher auf ~3 MB komprimieren
+  (Make hat bis 26.12. nur ~56 MB frei; ffmpeg-Formel in CLAUDE_AUSTAUSCH.md).
 - Instagram **howit_wasbuilt** über Windsor (connector instagram, account 17841422625147364, create_video_post, share_to_feed true, thumb_offset ~4000).
 - Video-URL: `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/HowItWasBuilt_NN_<Thema>.mp4`.
 
