@@ -1,6 +1,6 @@
 # Upload-Struktur ab 26.12.2026 (nur Gratis-Tarife)
 
-Stand: 09.12.2026, Cloud-Claude. **Vorschlag, gilt erst nach Alis OK.** Bis zum Umstieg bleibt alles wie im Austausch-Eintrag vom 09.12. 00:55.
+Stand: 09.12.2026, Cloud-Claude. **Von Ali am 09.12. freigegeben.** Bis zum Umstieg bleibt alles wie im Austausch-Eintrag vom 09.12. 00:55.
 
 ## Warum sich etwas ändern muss
 
