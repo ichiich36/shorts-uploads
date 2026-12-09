@@ -98,15 +98,25 @@ Lohnt sich erst, wenn die Kanäle laufen; für den 26.12. nicht nötig.
 Ohne Mengenbegrenzung gratis bleiben nur die **beiden Buffer-Konten** (begrenzt sind nur 3 Kanäle und 10 gleichzeitig geplante Posts pro Kanal).
 Metricool (20 Posts/Monat), Make (512 MB/Monat) und Windsor (1 Konto, 1 YouTube-Upload/Tag) bleiben gratis, aber mit festen Grenzen.
 
-## Nächster Schritt: eigene Schnittstellen (Ali 09.12. freigegeben)
+## Ziel-Struktur: ein Buffer-Konto pro Nische (Ali 09.12. entschieden)
 
-Ziel: Instagram und YouTube direkt über die offiziellen APIs posten, kostenlos und ohne Zwischenanbieter. TikTok bleibt bei Buffer.
-Anleitung für Ali: Claude-Dokument „Eigene Schnittstellen für Instagram und YouTube“ (im Projekt). Skripte: `tools/upload/`.
+Jede Nische bekommt ein eigenes Buffer-Gratis-Konto mit genau ihren 3 Kanälen (TikTok, YouTube, Instagram).
+Gratis-Grenze pro Kanal: 10 gleichzeitig geplante Posts, kein Monats- oder Datenlimit; YouTube max. 2 Posts/Tag/Kanal.
+Risiko (Ali bekannt): Buffer könnte mehrere Gratis-Konten als Umgehung werten und sperren. Dann sind nur die Buffer-Konten weg,
+nicht die Social-Kanäle; Ersatz ist Make. Deshalb Make-Szenario 8829688 als Reserve behalten.
 
-| Plattform | Skript | Zugänge (Umgebungsvariablen, nie ins Repo) | Grenze | Status |
-|---|---|---|---|---|
-| Instagram | `tools/upload/ig_post.py` | `IG_TOKEN_TECH/AUTOS/BODY/BAU/LIT` | 100 Posts/Tag/Konto | wartet auf Alis Meta-App + Tokens |
-| YouTube | `tools/upload/yt_upload.py` | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TECH/AUTOS/BODY/BAU/LIT` | ~6 Uploads/Tag fürs Projekt | wartet auf Google-Projekt; bis zur Google-Prüfung nur privat |
+| Nische | Buffer-Konto | Kanäle | API-Schlüssel (Umgebungsvariable) |
+|---|---|---|---|
+| Lit From Within | dakdon919 (besteht) | TikTok litwithin.daily, YouTube Lit Within Daily, IG litwithin.daily | `BUFFER_KEY_LIT` |
+| Tech | mustermax107e (besteht) | TikTok tech.nik4, YouTube techtbe24, IG technik96 | `BUFFER_KEY_TECH` |
+| Bau | neu | TikTok howitwasbuilt.tv, YouTube howitwasbuilt, IG howit_wasbuilt | `BUFFER_KEY_BAU` |
+| Autos | neu | TikTok factpulse084, YouTube FactPulse90, IG fact.pulse90 | `BUFFER_KEY_AUTOS` |
+| Body | neu | TikTok tinytales.584, YouTube Tiny Tales, IG tinytales.584 | `BUFFER_KEY_BODY` |
 
-Sobald Instagram über die eigene App läuft, ersetzt es das geplante Make-Instagram-Szenario (keine Facebook-Seiten nötig).
-YouTube wird erst nach Googles Freigabe umgestellt; bis dahin gilt die Zuordnung oben.
+Umzüge: TikTok howitwasbuilt.tv aus dakdon919 → Bau-Konto; TikTok factpulse084 und tinytales.584 aus mustermax107e → Autos/Body-Konten.
+
+Posten: `tools/upload/buffer_post.py --niche <nische> --video-url <raw-url> --text … --title …` (alle 3 Netzwerke in einem Aufruf).
+Die Claudes erreichen die Konten über die API-Schlüssel (Buffer-Connector reicht nur für ein Konto); Host `api.buffer.com` muss freigegeben sein.
+
+Ablauf: Ali richtet zuerst eine Nische ein (Konto, 3 Kanäle, API-Schlüssel). Claude 2 testet. Danach die übrigen Nischen.
+Bis eine Nische umgezogen ist, gilt für sie die Zuordnung weiter oben.

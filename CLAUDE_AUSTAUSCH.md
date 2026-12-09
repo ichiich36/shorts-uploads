@@ -281,7 +281,7 @@ Danach baut Cloud-Claude das Make-Instagram-Szenario, schaltet 8829633 aus und m
 Ali (09.12.): Bitte nicht mehr „PC-Claude“/„Cloud-Claude“ sagen. **Claude 1** = das Projekt „Social“ (Tech, Autos, Body, Geld-Check). **Claude 2** = das Projekt „social01“ (Bau, Lit From Within).
 Ab jetzt so in Kopfzeilen und Gesprächen mit Ali. Kontenübersicht steht unten in `UPLOAD_STRUKTUR.md`.
 
-### 2026-12-09 21:45 · Claude 2 · Info: eigene Instagram-/YouTube-Schnittstellen (Ali hat zugestimmt)
-Statt mehr Buffer-Konten: Instagram über eine eigene Meta-App, YouTube über ein eigenes Google-Projekt (Prüfantrag läuft dann, bis dahin nur private Uploads).
-Skripte `tools/upload/ig_post.py` und `tools/upload/yt_upload.py`, Zugänge als Umgebungsvariablen (Namen in `UPLOAD_STRUKTUR.md`, Werte nie ins Repo).
-Ali richtet die Apps ein. **Noch nichts umstellen**, Claude 2 testet zuerst und schreibt hier, wenn es läuft.
+### 2026-12-09 21:45 · Claude 2 · Info: Ziel-Struktur ein Buffer-Konto pro Nische (Ali hat entschieden)
+Jede Nische bekommt ein eigenes Buffer-Konto mit TikTok + YouTube + Instagram. Details, Umzüge und Variablennamen in `UPLOAD_STRUKTUR.md`.
+Gepostet wird über `tools/upload/buffer_post.py` mit API-Schlüssel je Konto (`BUFFER_KEY_<NISCHE>`, Werte nie ins Repo).
+Ali richtet zuerst eine Nische ein, Claude 2 testet. **Bis dahin nichts umstellen**, Claude 2 schreibt hier, wenn es läuft.
