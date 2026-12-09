@@ -1,0 +1,14 @@
+{
+  "season": 1,
+  "confirmed": false,
+  "note": "Feste Besetzung COLOR BATTLE. confirmed=false: Vorschlag, wartet auf Alis OK. Kein roter Ball (Rot = Gefahr).",
+  "cast": [
+    {"name": "SUNNY", "color": [255, 222, 40], "wins": 0},
+    {"name": "PINKY", "color": [255, 95, 200], "wins": 0},
+    {"name": "MINTY", "color": [70, 235, 140], "wins": 0},
+    {"name": "SKY", "color": [70, 150, 255], "wins": 0},
+    {"name": "GRAPE", "color": [170, 90, 255], "wins": 0},
+    {"name": "TANGY", "color": [255, 150, 30], "wins": 0}
+  ],
+  "episodes": []
+}
