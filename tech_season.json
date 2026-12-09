@@ -37,7 +37,7 @@
         150,
         255
       ],
-      "wins": 0
+      "wins": 1
     },
     {
       "name": "GRAPE",
@@ -65,6 +65,13 @@
       "file": "Short_22_Color_Battle_13_Dont_Touch_Red.mp4",
       "generator": "tools/tech/cb_red.py SEED=20",
       "winner": "GRAPE"
+    },
+    {
+      "episode": 14,
+      "game": "Paint War",
+      "file": "Short_23_Color_Battle_14_Paint_War.mp4",
+      "generator": "tools/tech/cb_paint.py SEED=9",
+      "winner": "SKY"
     }
   ]
 }

@@ -78,4 +78,5 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
 - 2026-12-09 22:59 Short_21 Don't Touch Red (Simulation #12, spikes.py) über Buffer: YouTube GfAX6a17DCQ, TikTok + IG Reel Dgvm03_oXqS.
 - 2026-12-10 Ali: Kurswechsel zu COLOR BATTLE, Besetzung bestätigt. #13 Don't Touch Red 2.0 gebaut (tools/tech/cb_red.py, SEED=20,
   26,8 s, Gewinner GRAPE), Short_22 in tech_queue.txt, wartet auf Alis Freigabe. Solange es dort wartet: KEIN neues Video bauen, kurz melden.
-  Danach: **#14 Paint War** (Muster cb_red.py).
+  #14 Paint War gebaut (tools/tech/cb_paint.py, SEED=9, 26,1 s, Gewinner SKY in der letzten Zehntelsekunde), Short_23, wartet ebenfalls.
+  Nächstes neues Video danach: **#15** aus den Spielideen (z. B. Ring Escape oder Grow & Eat).
