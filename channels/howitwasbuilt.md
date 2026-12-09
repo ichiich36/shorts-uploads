@@ -25,6 +25,9 @@ Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem
 - Untertitel: max. 3 Wörter, **eine Zeile, ganz unten** (y 1745), weiß mit Kontur, Schlüsselwörter gelb; Titel oben **ohne schwarzen Kasten**.
 - Lautheit −14 LUFS. Erst **Standbilder** prüfen (8–24), dann rendern.
 
+## Stil v2 + Logik-Check (seit 09.12., Mindeststandard)
+Ab Folge 09 jede Szene im Stil v2 (`tools/howitwasbuilt/stil-v2/style.js` laden, siehe Kritik-Datei oben) und vor dem Rendern den 5-Punkte-Logik-Check machen.
+
 ## Alis Kritik – Pflichtlektüre
 **Vor jedem Video `channels/howitwasbuilt_kritik.md` komplett lesen** und vor dem Rendern jeden Punkt an den Standbildern prüfen.
 Neue Kritik von Ali sofort dort ergänzen.

@@ -4,6 +4,33 @@ Alles, was Ali bisher kritisiert oder gelobt hat, als feste Regel. **Vor jedem V
 an den Standbildern prüfen** (jede Szene, jede Aktion, Ausschnitte in voller Größe). Ziel: Ali muss nichts zweimal sagen.
 Neue Kritik sofort hier ergänzen (Datum + Video).
 
+## STIL v2 = MINDESTSTANDARD (Ali 09.12.2026, gilt für ALLE Videos ab Folge 09)
+Ali: „genau so habe ich mir das vorgestellt“. Nie wieder zurück in den alten, flachen Stil. Referenz: `tools/howitwasbuilt/stil-v2/`
+(`style.js` = Stil-Kit, Beispiel `SH.outro` in film.js), Bilder: Projektordner `bau-kanal/animation-feedback/vorher_nachher_*.jpg`.
+- **Eine Lichtquelle pro Szene** (z. B. Sonne links oben, `ST.setLight`). Jede Fläche hat eine helle Seite zum Licht und eine dunkle
+  abgewandte Seite (`ST.litGrad`). Schatten kühl (lila/blau), nie reines Schwarz.
+- **Verläufe überall:** Himmel, Boden, Dächer, Gras, Kleidung, Steine. Keine einfarbige Fläche.
+- **Zeichnen statt Grundformen:** organische, leicht unregelmäßige Linien (`ST.wobble`, `ST.smooth`), keine nackten Rechtecke,
+  Kreise, Ellipsen oder geraden Strichketten. Berge und Boden geschwungen.
+- **Abgerundete, abgenutzte Kanten:** Steine mit unregelmäßigen Ecken, Abplatzern, Rissen (`ST.stone`, `ST.roundPoly`).
+- **Texturen:** Risse und Kanten im Stein, Maserung im Holz, Halme im Stroh, Grasbüschel statt glatter grüner Fläche (`ST.grassBand`), Kiesel.
+- **Wolken bauschig** aus mehreren Wölbungen, oben hell, unten dunkler, jede anders (`ST.cloud`).
+- **Keine 1:1-Kopien:** Ziegel/Steine in verschiedenen Breiten und versetzt, Häuser in verschiedenen Größen, Fenster/Säulen leicht variiert.
+- **Tiefe:** Je weiter hinten, desto heller, blasser, leicht bläulich/lila, dünnere Konturen (`ST.range` mit depth, `ST.haze`).
+- **Schlagschatten:** Alles, was auf dem Boden steht, wirft einen Schatten weg vom Licht (`ST.cast`). Nichts „schwebt“ ohne Schatten.
+- **Figuren (offen, Punkt 7):** mehr Ausdruck, natürlichere Posen, Hände, die wirklich greifen. Karims Grundgesicht bleibt neutral.
+
+## LOGIK- UND PHYSIK-CHECK vor jedem Rendern (Ali 09.12.2026, Pflicht für JEDE Szene)
+1. **Worauf steht oder liegt jedes Objekt?** Nichts schwebt, außer es fliegt. Auch Dinge ganz hinten (ferne Mauer, Häuser) stehen sichtbar auf Gelände.
+2. **Berühren Figuren, worauf sie stehen, sitzen, sich lehnen?** Sitzen = Hintern auf der Sitzfläche, Beine hängen davon herunter
+   oder stehen auf dem Boden (Arbeiter-Pose `perch` in stil-v2/film.js: Knie an der Vorderkante, Füße am Boden, Hände auf den Knien).
+   Sitzflächen als Block mit sichtbarer Oberseite zeichnen.
+3. **Was ist vorne, was hinten?** Werkzeug in der Hand, Löffel IM Topf (Stiel vor dem hinteren Rand, unteres Ende im Inhalt verschwunden),
+   Seile um Gegenstände herum: richtige Ebene.
+4. **Passt die Größe zur Entfernung?** Weiter weg = kleiner, steht aber trotzdem auf dem Boden.
+5. **Hat jedes Objekt am Boden einen Schatten direkt darunter?**
+Beispiele, die falsch waren: schwebende ferne Mauer (Ep03), Figuren sitzen in der Luft über dem Steinblock (Ep06 Szene 12), Löffel hinter dem Kessel.
+
 ## Arbeitsweise
 - **Erst Standbilder, dann Video** („mach erstmal fotos“). Video erst rendern, wenn die Bilder passen.
 - Nie posten oder hochladen ohne Alis OK.

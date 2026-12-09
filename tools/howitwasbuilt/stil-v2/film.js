@@ -146,17 +146,20 @@
   function worker(ctx, x, y, s, o = {}) {
     const t = o.t || 0, col = o.col || TUNICS[(o.i || 0) % TUNICS.length], pose = o.pose || 'stand';
     ctx.save(); ctx.translate(x, y); ctx.scale((o.flip ? -1 : 1) * s, s);
-    shadow(ctx, 0, 4, 90, 0.22);
+    // perch: sitting ON a seat whose top is at y (origin); legs hang down its front to the ground o.drop (local units) below
+    const perch = pose === 'perch', drop = o.drop || 110;
+    if (!perch) shadow(ctx, 0, 4, 90, 0.22); else { shadow(ctx, 0, drop + 4, 70, 0.25); ctx.save(); ctx.globalAlpha = 0.3; ell(ctx, 0, 6, 70, 12, '#2A1E30'); ctx.restore(); }
     const walk = o.step ? Math.sin(t * 2 * Math.PI * 1.5 + (o.i || 0)) : 0;
     const bob = o.step ? -Math.abs(walk) * 8 : 0;
     const sit = pose === 'sit' || pose === 'eat';
     // legs
-    if (sit) { for (const sx of [-1, 1]) { ln(ctx, [[sx * 18, -110], [60 + sx * 10, -100], [70 + sx * 10, -10]], 11); ell(ctx, 86 + sx * 10, -6, 24, 11, OL); } }
+    if (perch) { for (const sx of [-1, 1]) { const kx = sx * 58, ky = o.knee || 26; ln(ctx, [[sx * 14, -4], [kx, ky]], 16); ln(ctx, [[kx, ky], [sx * 40, drop - 12]], 11); ell(ctx, kx, ky, 15, 14, OL); ell(ctx, sx * 46, drop - 6, 22, 12, OL); } }
+    else if (sit) { for (const sx of [-1, 1]) { ln(ctx, [[sx * 18, -110], [60 + sx * 10, -100], [70 + sx * 10, -10]], 11); ell(ctx, 86 + sx * 10, -6, 24, 11, OL); } }
     else for (const sx of [-1, 1]) {
       const sw = walk * sx * 34, lift = o.step ? Math.max(0, walk * sx) * 26 : 0;
       ln(ctx, [[sx * 18, -200 + bob], [sx * 22 + sw * 0.5 + 10, -100 - lift + bob], [sx * 26 + sw, -12 - lift]], 11); ell(ctx, sx * 26 + sw + 14, -8 - lift, 24, 11, OL);
     }
-    ctx.translate(0, (sit ? 90 : 0) + bob);
+    ctx.translate(0, (perch ? 186 : sit ? 90 : 0) + bob);
     // hands per pose
     const ph = t * 2 * Math.PI * 0.9;
     let hl = [-70, -190], hr = [70, -190];
@@ -169,6 +172,7 @@
     if (pose === 'eat') { const k = 0.5 + 0.5 * Math.sin(t * 2.4 + (o.i || 0)); hl = [50, -250]; hr = [30 + 10 * k, -280 - 90 * k]; }
     if (pose === 'paddle') { hl = [70, -260]; hr = [130, -300]; }
     if (pose === 'spear') { hl = [-70, -190]; hr = [70, -260]; }
+    if (perch) { hl = [-56, (o.knee || 26) - 186 - 10]; hr = [56, (o.knee || 26) - 186 - 10]; } // hands resting on the knees
     if (o.hands) { const hh = o.hands(t); hl = hh[0]; hr = hh[1]; }
     if (o.behind) o.behind(ctx, hl, hr);
     // body
@@ -465,7 +469,8 @@
     shadow(ctx, 0, 2, 120, 0.2);
     const W0 = '#F3EDE2';
     if (!sit) for (const [lx, ph] of [[-70, 0], [-45, Math.PI], [55, Math.PI], [80, 0]]) { const sw = step ? Math.sin(t * 2 * Math.PI * 1.5 + ph) * 16 : 0; ln(ctx, [[lx, -150], [lx + sw, 0]], 15); ell(ctx, lx + sw + 4, -4, 12, 7, OL); }
-    const by = sit ? -90 : -180;
+    const by = sit ? -56 : -180;
+    if (sit) for (const lx of [-60, 40]) { ell(ctx, lx, -10, 34, 12, '#E4DBCB', 5); } // folded legs tucked under the body, on the ground
     ell(ctx, 0, by, 115, 58, W0, 6);
     ctx.save(); ctx.globalAlpha = 0.3; for (let i = 0; i < 5; i++) ln(ctx, [[-80 + i * 38, by - 30], [-74 + i * 38, by - 10]], 4, '#B9AE9C'); ctx.restore();
     ln(ctx, [[85, by - 15], [118, by - 160]], 50, OL); ln(ctx, [[85, by - 15], [118, by - 160]], 36, W0);
@@ -965,11 +970,15 @@
       for (let r = 0; r < 7; r++) { const y = 1520 + r * 64 + r * r * 4; T2.grassBand(ctx, -150 + (r % 2) * 40, 1250, () => y + (U.noise1(r * 3.1, 5) - 0.5) * 30, 18 + r * 7, 300 + r, '#7E9446', 0, 0.22 + r * 0.03); }
       for (let i = 0; i < 18; i++) T2.pebble(ctx, U.hash(81, i) * 1100, 1540 + U.hash(82, i) * 380, 6 + 12 * U.hash(83, i) * (1 + U.hash(82, i)), 800 + i);
       // the bench stone: worn, cracked, with its shadow to the right
-      T2.cast(ctx, 760, 1602, 440, 260, 0.35);
-      T2.stone(ctx, 520, 1500, 440, 100, { col: '#D6CDBA', seed: 44, lw: 6, moss: 0.5 });
-      for (const [wx, wt, wi, wc] of [[620, t, 1, '#8F3E2E'], [850, t + 0.6, 4, '#5E6E8C']]) { T2.cast(ctx, wx + 40, 1506, 150, 140, 0.25); worker(ctx, wx, 1500, 0.9, { t: wt, pose: 'sit', i: wi, col: wc }); }
-      T2.cast(ctx, 980, 1704, 170, 220, 0.3);
-      llama(ctx, 950, 1700, 0.62, t, { sit: true, load: false, flip: true });
+      T2.cast(ctx, 760, 1610, 440, 260, 0.35);
+      // the bench as a real block: a sunlit top face you can sit on, a front face the legs hang down
+      T2.stone(ctx, 520, 1520, 440, 90, { col: '#CFC5B0', seed: 44, lw: 6, moss: 0.5 });
+      { const top = [[524, 1524], [956, 1524], [972, 1478], [542, 1478]]; T2.roundPoly(ctx, top, 14, 45); ctx.fillStyle = T2.litGrad(ctx, 524, 1478, 448, 46, '#E6DDC8', { k1: 0.45, k2: 0.2 }); ctx.fill();
+        ctx.save(); ctx.clip(); for (let i = 0; i < 14; i++) { ctx.globalAlpha = 0.25; ctx.fillStyle = T2.lo('#E6DDC8', 0.5); ctx.beginPath(); ctx.ellipse(550 + U.hash(46, i) * 400, 1484 + U.hash(47, i) * 34, 3 + U.hash(48, i) * 5, 2 + U.hash(49, i) * 2, 0, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
+        T2.roundPoly(ctx, top, 14, 45); T2.stroke(ctx, 6, T2.ink('#CFC5B0')); }
+      for (const [wx, wt, wi, wc] of [[620, t, 1, '#8F3E2E'], [850, t + 0.6, 4, '#5E6E8C']]) { T2.cast(ctx, wx + 30, 1612, 110, 110, 0.32); worker(ctx, wx, 1500, 0.9, { t: wt, pose: 'perch', knee: 34, drop: 112 / 0.9, i: wi, col: wc }); }
+      T2.cast(ctx, 1030, 1722, 170, 200, 0.3);
+      llama(ctx, 1010, 1720, 0.62, t, { sit: true, load: false, flip: true });
       T2.cast(ctx, 330, 1708, 200, 300, 0.33);
       K(ctx, { x: 290, y: 1700, t, pose: 'down', pose2: 'lift', k: clamp(Math.sin(Math.PI * clamp((lt - 1.0) / 3.0)) * 1.4) });
       // a few tufts in front of the feet so the figures stand IN the grass
