@@ -11,7 +11,7 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenl
 
 ## Serienplan
 1 Engine ✓ · 2 Manual gearbox ✓ · 3 Automatic ✓ · 4 Differential ✓ · 5 Brakes ✓ · 6 Steering ✓ · 7 Suspension ✓ ·
-8 Turbocharger ✓ · 9 Electric motor · 10 EV battery · 11 ABS · 12 Airbags · 13 Cooling system · 14 Fuel injection · 15 Hybrid
+8 Turbocharger ✓ · 9 Electric motor ✓ · 10 EV battery · 11 ABS · 12 Airbags · 13 Cooling system · 14 Fuel injection · 15 Hybrid
 Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf
@@ -31,7 +31,7 @@ Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier
    zu kurz → OUTRO in render.py erhöhen, nicht mehr Text). Committen, pushen (Konflikt: `git pull --rebase`).
 7. Posten mit `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<Datei>` – je genau 1×, bei Fehler 1× wiederholen:
    - **TikTok factpulse084:** Buffer `create_post`, channelId 6b0812458541f09ecbadfdb0, schedulingType automatic, mode shareNow,
-     metadata.tiktok {title, isAiGenerated true}. Caption: Hook-Frage · „Part N of How Cars Work 🚗“ · Erlebnis-Frage · ~9 Hashtags inkl. #howcarswork #cars #fyp.
+     metadata.tiktok {title, isAiGenerated true}, assets [{video: {url: Raw-URL, metadata: {thumbnailOffset}}}] (upload_asset hat keine Rechte). Caption: Hook-Frage · „Part N of How Cars Work 🚗“ · Erlebnis-Frage · ~9 Hashtags inkl. #howcarswork #cars #fyp.
    - **YouTube FactPulse90:** Windsor `execute_action`, connector youtube, account 126485 (dmax04105, FactPulse90), action upload_video, params {video_url, title (Hook + Emoji + #shorts,
      ≤ 60 Zeichen, ohne < >), description (Part N, Teaser, Frage, Hashtags, ohne < >), made_for_kids false, privacy_status "public", category_id "27"}.
      Windsor erlaubt nur 1 YouTube-Upload pro Tag fürs ganze Konto (Reset 9:00 Berlin), deshalb nie Autos und Body am selben Tag und nie für Tests.
@@ -57,7 +57,9 @@ Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier
 - IG-Erstkommentar wird blockiert → nicht versuchen, Frage steht im Video.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-04 Teil 7 Federung, 66,3 s, 990 Credits: Fortschrittszeile mit wechselnden Werten, Zeitlupe an der Schwelle. Danach 17.154 Credits übrig.
 - 2026-12-05 Handbuch + tools/build.py eingeführt (ein Befehl statt Einzelschritte).
 - 2026-12-07 Teil 8 Turbolader, 68,5 s, 1.005 Credits: wachsendes System-Schaubild (Turbo, Ladeluftkühler, Wastegate),
   Lag-Graph, Auflösung 1,0 L + Turbo = 1,6 L. Cover 16,5 s (Turbo + Label). Danach 15.144 Credits übrig.
+- 2026-12-09 Teil 9 Elektromotor, 66,9 s, 986 Credits: Hook EV vs. Benziner (MPH), Elektromagnet mit Nägeln, Drehfeld
+  (N/S wandern, Rotor jagt, RPM bis 20.000), Drehmoment-Graph (voll ab 0 RPM), Rekuperation (Pfeile drehen sich um).
+  Cover 23,3 s (Stator/Rotor). Danach ~13.185 Credits übrig.
