@@ -73,5 +73,10 @@
       "generator": "tools/tech/cb_paint.py SEED=9",
       "winner": "SKY"
     }
-  ]
+  ],
+  "lore": {
+    "note": "Eigenheiten, Running Gags, Rivalitäten der Figuren – pro Folge ergänzen",
+    "rivalries": [],
+    "gags": []
+  }
 }

@@ -16,9 +16,10 @@ Nur noch eine Serie: **COLOR BATTLE #N** (durchgehende Nummer, #13 ist die erste
    `git pull`, Abschnitt „Nachrichten“ in `CLAUDE_AUSTAUSCH.md` lesen (zweite Claude im selben Repo).
 1. `tech_queue.txt`: erste Zeile = fertiges Video → posten (Schritt 4), Zeile löschen.
    Steht dort „NOCH NICHT POSTEN (Nutzer gibt frei)“ → überspringen, nicht posten.
-2. Sonst NEUES Video **COLOR BATTLE #N** (N = letzte Nummer im Log + 1). Spiel aus „Spielideen“, das noch nicht im Log
-   steht; kreativ sein, nicht nur „Ball berührt X = raus“. Muster: neuester COLOR-BATTLE-Generator in `tools/tech/`
-   (Log nennt ihn). Generator kopieren und umbauen, NICHT von Grund auf neu schreiben. Nur Kopf und geänderte Teile lesen.
+2. Sonst NEUES Video **COLOR BATTLE #N** (N = letzte Nummer im Log + 1), Spiel nach „Ideen finden“ unten (eigene Idee,
+   NICHT die Ideenliste abarbeiten). Muster: neuester COLOR-BATTLE-Generator in `tools/tech/` (`cb_red.py` = Stil-Vorlage,
+   `cb_paint.py` = Flächen-Spiel). Generator kopieren und umbauen, NICHT von Grund auf neu schreiben, Look-Helfer aus
+   `cb_red.py` importieren. Nur Kopf und geänderte Teile lesen.
    Generatoren haben `scan SEED…`, `info`, `stills t…` und `build out.mp4` (paralleles Rendern + Ton + 2-Pass-Loudnorm).
    **Vor dem Rendern** kurzer Plan im Docstring: Hook, Steigerungen (alle 4–6 s), Finale, Gewinner.
    Seeds per `scan`: Ereignisse gleichmäßig, Ausgang nicht vorhersehbar (mal fliegt der Favorit früh raus, mal Comeback),
@@ -34,6 +35,16 @@ Nur noch eine Serie: **COLOR BATTLE #N** (durchgehende Nummer, #13 ist die erste
    5 Hashtags inkl. #fyp; IG dieselbe Frage + Hashtags inkl. #reels.
 5. Hier 1 Eintrag unter „Log“ (max. 2 Zeilen: #N, Spiel, Generator, Gewinner), nur die letzten 4 behalten. Committen, pushen.
 6. Meldung an den Nutzer (Deutsch, kurz): welches Video, Gewinner, Status pro Kanal.
+
+## Stil (fest, Vorlage = Short_22 / COLOR BATTLE #13, Ali 10.12.)
+Pro Folge darf sich ändern: Spielregel, Form der Arena, Hindernisse, Effekte. Immer gleich: Look, Besetzung, Aufbau.
+- Dunkler, fast schwarzer Hintergrund mit leichter Vignette (`cb_red.BG`).
+- Alles leuchtet (Neon-Glow): weißer Ring/Arena, knallrote Gefahr, farbige Bälle mit Leuchtschweif, Funken beim Abprallen.
+- Flaches 2D: keine Texturen, kein 3D, keine Fotos.
+- Feste Besetzung Sunny, Pinky, Minty, Sky, Grape, Tangy: runde Gesichter mit Punktaugen, die reagieren
+  (Augen groß bei Gefahr, Jubel beim Sieg, X-Augen wenn raus) – `cb_red.draw_face`.
+- Schrift: dicke, fette Großbuchstaben in Weiß (Inter Display Black), oben kleine gelbe Kopfzeile „COLOR BATTLE #N“.
+- Unten die Leiste mit allen 6 Gesichtern und Namen in ihrer Farbe.
 
 ## Regeln für jedes Video (Ali 10.12.)
 **Besetzung:** immer dieselben 6 Bälle mit Namen und kleinen Gesichtern (Augen werden bei Gefahr groß, Jubel beim Sieg),
@@ -58,14 +69,26 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
 - Liegt Text über der Action? Mehr als ~5 Wörter gleichzeitig?
 - Gewinner klar zu sehen, mit Namen? Ring ≈ 90 % breit? Unten 15–20 % frei? Loop sauber?
 
-## Spielideen (Ali 10.12., gleicher Neon-Look)
-- Paint War: jeder Ball färbt die Fläche, über die er fliegt, übermalt andere; Live-Prozentbalken; am Ende Mosaik, größte Fläche gewinnt.
-- Multiply: jeder Wandtreffer erzeugt einen neuen Ball derselben Farbe; nach 20 s ist der Ring voll; wer hat die meisten?
-- Grow & Eat: Wandtreffer macht größer; treffen sich zwei, frisst der größere den kleineren.
-- Ring Escape: 4–5 Ringe ineinander mit rotierender Lücke; Ring zerspringt beim Durchfliegen in Splitter; wer zuerst draußen ist.
-- Trail Battle: Leuchtspuren bleiben stehen; wer eine fremde Spur berührt, ist raus; am Ende ein schönes Muster.
-- Fire vs Water vs Plant: 3 Teams à 20 Icons, Schere-Stein-Papier, Berührung wandelt um, ein Team bleibt.
-- Don't Touch Red 2.0: Short_21 mit allen Fixes.
+## Ideen finden (Ali 10.12., bei JEDER neuen Folge)
+1. Mindestens 8 eigene Spielideen ausdenken (Denkanstöße: Kinder-/Pausenhofspiele, Sport, Brett- und Partyspiele auf Bälle
+   übertragen; Prinzipien kombinieren: ausscheiden, sammeln, Fläche erobern, Wettrennen, wachsen, verwandeln, Teams,
+   Kettenreaktionen; Arena ändern: Formen, mehrere Ringe, Lücken, drehende Teile, schrumpfend/wachsend; Twists: Power-ups,
+   Schild, Schwerkraft dreht sich, Farbtausch, Regel ändert sich mitten im Spiel; Figuren: Rivalitäten, Teams, Außenseiter, Revanche).
+2. Jede kurz bewerten: Regel in 2 s ohne Text verständlich und in ≤ 6 Wörtern beschreibbar? Farbe wählen + mitfiebern?
+   Beinahe-Momente, Steigerung, Wendungen? Schön (Muster, Farben, Leuchten, Partikel) und gut hörbar? Klarer Gewinner?
+   Deutlich anders als die letzten 3 Folgen (nicht schon wieder „berührt X = raus“)?
+3. Die beste nehmen, die übrigen guten unten in die Ideenliste schreiben.
+4. Bei der Meldung an Ali in 1 Satz sagen, welche Idee und warum.
+
+## Abwechslung
+- Nie zweimal hintereinander dieselbe Grundmechanik (Grundmechanik steht im Log).
+- Gut gelaufene Spiele dürfen später als „2.0“ zurückkommen, aber mit neuem Twist.
+- Wenn Zahlen erreichbar sind (Buffer-Analytics): schauen, welche Folgen am längsten angeschaut wurden, daraus lernen.
+- Figuren weiterentwickeln: kleine Eigenheiten, Running Gags, Rivalitäten (in `tech_season.json` unter "lore" notieren).
+
+## Ideenliste (Vorrat, kein Fahrplan)
+- Alis Beispiele 10.12.: Multiply, Grow & Eat, Ring Escape, Trail Battle, Fire vs Water vs Plant.
+- Bisherige Grundmechaniken: #13 Ausscheiden (rote Zonen), #14 Fläche erobern (Paint War).
 
 ## Was funktioniert
 - Ring-Mechaniken („Escape the Rings“, Short_05, 3.688 TikTok-Aufrufe). Jeder Treffer = eigener Ton.
@@ -79,7 +102,7 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
 - 2026-12-10 Ali: Kurswechsel zu COLOR BATTLE, Besetzung bestätigt. #13 Don't Touch Red 2.0 gebaut (tools/tech/cb_red.py, SEED=20,
   26,8 s, Gewinner GRAPE), Short_22 in tech_queue.txt, von Ali am 10.12. freigegeben (postet die Aufgabe 10.12. 17:37).
   #14 Paint War gebaut (tools/tech/cb_paint.py, SEED=9, 26,1 s, Gewinner SKY in der letzten Zehntelsekunde), Short_23, wartet auf Alis Freigabe. Solange ein COLOR-BATTLE-Video in der Queue wartet: KEIN neues Video bauen, kurz melden.
-  Nächstes neues Video danach: **#15** aus den Spielideen (z. B. Ring Escape oder Grow & Eat).
+  Nächstes neues Video: **#15** = eigene Idee nach „Ideen finden“ (nicht Ausscheiden, nicht Fläche erobern).
 
 ## Größen und Proportionen – gilt für ALLE Kanäle (Ali, 10.12.2026)
 Alles muss physikalisch und realistisch bleiben, auch bei den Größen.
