@@ -14,6 +14,7 @@ Untertitel-Regeln aus dem Stil-Chat vom 09.12. Kurzfassung:
 - Köpfe schattiert, einfache Hände (keine schwarzen Gabeln), Nebenfiguren reagieren (staunen, nicken, zeigen, lachen).
 - Büsche und Bäume in verschiedenen Größen und Formen, zusammenwachsend. Tiere im Stil v2 mit Beinen und Fell.
 - Untertitel bei y 1260 (ca. 2/3 der Höhe), nie im unteren Fünftel. Keine Gesichter auf Untertitelhöhe. Nichts am Bildrand abschneiden.
+- Bewegung (10.12.): echter Laufzyklus (4 Posen, Auf und Ab, Arme gegengleich, Füße rutschen nie, 0,5 s pro Schritt), Ease-in/out, Ausholen, Nachschwingen, Bögen, nie eingefroren; eine feste 4-Finger-Hand mit 6 Posen, Greifen umschließt den Griff, Skelett mit festen Knochen + IK. Details: Abschnitt 11 der Stil-Datei.
 
 ## Arbeitsweise
 - **Erst Standbilder, dann Video** („mach erstmal fotos“). Video erst rendern, wenn die Bilder passen.

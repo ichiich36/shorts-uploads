@@ -101,3 +101,47 @@ keine nackten Grundformen und keine schwebenden Dinge. Alis Urteil zu v2: „gen
 2. Standbilder der Szene rendern (Totale und jede Nahaufnahme), in voller Größe ansehen.
 3. Abschnitte 1–9 Punkt für Punkt prüfen, besonders den Logik-Check (Abschnitt 8) und die Untertitel-Kollision (Abschnitt 9).
 4. Erst dann das Video rendern. Ali bekommt bei Stiländerungen zuerst ein Vorher/Nachher-Bild.
+
+## 11. Bewegung (Ali 10.12.2026, Pflicht für jedes Video)
+Code: `tools/howitwasbuilt/stil-v2/bewegung/` (`rig.js` = Skelett, IK, Laufzyklus, Hände, Easing; `clips.js` = Muster). Testclips und
+Kontaktbögen: Projektordner `bau-kanal/bewegung-test/`.
+
+**Laufen**
+1. Echter Laufzyklus mit 4 Hauptposen pro Schritt: **Kontakt** (Ferse setzt auf, Zehen hoch), **Tiefpunkt** (Knie gebeugt, Gewicht drauf,
+   Körper am tiefsten), **Durchgang** (das freie Bein schwingt vorbei), **Hochpunkt** (Körper am höchsten, hinterer Fuß rollt über die Zehen ab).
+2. Der Körper geht bei jedem Schritt leicht auf und ab (`RIG.walk`: ca. ±7 px, am tiefsten kurz nach dem Kontakt).
+3. Arme schwingen gegengleich: rechtes Bein vorn = linker Arm vorn. Unterarm etwas mehr gebeugt beim Vorschwingen, leicht verzögert.
+4. **Keine rutschenden Füße:** Solange ein Fuß den Boden berührt, bleibt er exakt an derselben Stelle (Ferse beim Aufsetzen,
+   Zehen beim Abrollen als Drehpunkt). Die Figur bewegt sich genau so weit, wie die Schritte lang sind (Tempo = Schrittlänge ÷ Schrittdauer).
+   Prüfen: Fußposition über die Standphase darf sich um 0 px ändern (siehe Prüfskript unten).
+5. Ein Schritt dauert etwa **0,5 s** (Doppelschritt 1 s), außer die Figur rennt oder schleicht. Standphase 60 %, Schwungphase 40 %.
+
+**Bewegung allgemein**
+6. Nichts bewegt sich linear: jede Bewegung beschleunigt langsam und bremst langsam ab (`E.inOut`). Schläge beschleunigen bis zum
+   Treffer (`E.in`), Rückprall und Ausklingen bremsen ab (`E.out`).
+7. **Ausholen** vor großen Bewegungen: vor einem Hammerschlag geht der Arm erst zurück und hoch (Körper lehnt nach hinten), vor einem Sprung
+   geht die Figur erst in die Knie, vor dem Aufheben beugt sie die Knie.
+8. **Nachschwingen:** Kleidung (Saum), Kopf, Haare und Werkzeuge folgen leicht verzögert (Saum = Differenz aus Neigung jetzt und vor 0,1 s).
+9. Bewegungen laufen in **Bögen**: Handwege als Winkel + Radius um die Schulter interpolieren (nicht x/y linear). Winkel so wählen, dass der
+   Weg über die richtige Seite geht (Unterschied < 180°, sonst läuft der Arm hinten herum).
+10. Stehende und sitzende Figuren sind nie eingefroren: Atmen (Brustkorb ±1 %), alle ~3 s blinzeln, langsame Gewichtsverlagerung (`RIG.idle`).
+
+**Hände und Arme**
+11. EINE feste Handform für alle Figuren: Cartoon-Hand mit 3 Fingern + Daumen (4 Finger), weiß wie der Kopf, eine Außenkontur, in jedem
+    Frame gleich groß (`RIG.hand`).
+12. Fester Satz Handposen: `relaxed` (locker), `fist` (Faust), `point` (zeigen), `grip` (greifen), `open` (offene Hand), `wave` (winken).
+    Keine Zwischenformen. Gewechselt wird nur zwischen diesen Posen.
+13. **Greifen heißt greifen:** Die Finger schließen sich um den Griff (Handfläche hinter, Finger vor dem Griff). Der Gegenstand hängt
+    fest im Hand-Rahmen (`held` + `GRIP` + fester Winkel `BETA`) und bewegt sich exakt mit. Vor dem Greifen liegt er sichtbar auf etwas
+    (z. B. Hammer lehnt am Stein), und die Hand fährt genau zu seinem Griffpunkt. Hand und Gegenstand lösen sich nie und gehen nie
+    durcheinander hindurch. Der Gegenstand wird an die TATSÄCHLICHE Handposition aus der IK gehängt, nicht an das Ziel.
+14. Arme und Beine haben immer dieselbe Länge (feste Knochen `RIG.B`), werden nie gestreckt oder gestaucht. Ellbogen knicken nur nach hinten,
+    Knie nur nach vorn.
+15. Figuren bestehen aus einem einfachen **Skelett mit festen Knochenlängen**. Hände und Füße werden an ihr Ziel gesetzt (Griff, Boden),
+    Ellbogen und Knie folgen automatisch per 2-Knochen-IK (`RIG.ik`). Ziel außer Reichweite → Pose anpassen, bis die IK es erreicht.
+
+**Prüfen vor dem Rendern (Bewegung)**
+- Für jede Bewegung einen **Kontaktbogen** anschauen: jedes 2. Frame nebeneinander, mit Frame-Nummer und Zeit (bei Laufszenen rote
+  Hilfslinien am Boden, um rutschende Füße zu sehen).
+- Treffer (Hammer auf Stein) liegen genau auf einem Frame, und in diesem Frame berührt das Werkzeug die Oberfläche sichtbar.
+- Rechnerisch prüfen: Fußrutschen = 0 px, IK-Fehlstand = 0 px (Beispiel in `bewegung/README.md`).
