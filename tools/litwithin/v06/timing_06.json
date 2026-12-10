@@ -1,0 +1,11 @@
+{"offset": 0.2, "segments": [
+ {"key": "one", "text": "ONE PERCENT.", "v0": 0.0, "v1": 1.12, "red": ["PERCENT."], "sfx": [{"cat": "impact", "dt": 0.12, "gain": 0.7}]},
+ {"key": "takes", "text": "THAT'S ALL IT TAKES.", "v0": 1.52, "v1": 2.62, "red": ["TAKES."]},
+ {"key": "nobody", "text": "NOBODY NOTICES ONE PERCENT.", "v0": 2.97, "v1": 4.77, "red": ["NOBODY"], "style": "soft"},
+ {"key": "every", "text": "BUT DO IT EVERY DAY.", "v0": 4.77, "v1": 6.61, "red": ["EVERY"], "sfx": [{"cat": "impact", "dt": 0.15, "gain": 0.35}, {"cat": "impact", "dt": 0.6, "gain": 0.35}, {"cat": "impact", "dt": 1.05, "gain": 0.35}]},
+ {"key": "days", "text": "DAY 1. DAY 30. DAY 100.", "v0": 6.75, "v1": 10.18, "red": ["100."], "sfx": [{"cat": "impact", "dt": 0.37, "gain": 0.4}, {"cat": "impact", "dt": 1.36, "gain": 0.5}, {"cat": "boom", "dt": 2.16, "gain": 0.5}]},
+ {"key": "small", "text": "SMALL STEPS FEEL LIKE NOTHING.", "v0": 10.55, "v1": 12.69, "red": ["NOTHING."], "style": "soft", "sfx": [{"cat": "footsteps", "dt": 0.1, "gain": 0.45}]},
+ {"key": "until", "text": "UNTIL YOU LOOK BACK...", "v0": 12.75, "v1": 15.13, "red": ["BACK..."], "style": "soft", "sfx": [{"cat": "heartbeat", "dt": 0.9, "gain": 0.5}]},
+ {"key": "far", "text": "AND SEE HOW FAR YOU'VE COME.", "v0": 15.35, "v1": 17.78, "red": ["FAR"], "sfx": [{"cat": "whoosh", "dt": 0.0, "gain": 0.4}]},
+ {"key": "last", "text": "1% BETTER. EVERY SINGLE DAY!", "v0": 18.2, "v1": 21.39, "red": ["DAY!"], "style": "slam"}
+]}

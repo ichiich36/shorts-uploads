@@ -48,3 +48,12 @@ Benötigt: `pip install opencv-python-headless`.
 - Ablauf 04: Skript + Prompt 5 min, Stimme 1 Versuch, Szenen schreiben ~15 min, Stills an je einem Zeitpunkt pro Szene prüfen (`stills t1 t2 …`), Render 2:10 min (4 Kerne), Ton `ton_real.py` 3 s.
 - Stolperfallen: Gipfel/hohe Requisiten nicht über y≈600 (sonst unter den Untertiteln); Sonne nicht hinter die Figur legen (überstrahlt); Wörter-Wand rechts von der Figur starten, sonst überlappen sie vor dem Aufprall.
 - `glitch.py` (neu): markiert nur laute Bursts (RMS > 0,35) oder einen kurzen, rauschigen letzten Abschnitt; „s“-Laute mitten im Satz sind kein Fehler. Bei 04 kam wieder ein Burst am Ende (23,86 s), VCUT 23,84.
+
+## Bausteine neuer Standard (Stand 10.12., Video 06)
+- `tools/litwithin/fig.py`: Ganzkörper-Figur mit Volumen in echten Maßen (1,79 m), Maßstab `U` = px/cm. Posen `STAND`, `ARMS_UP`, `SIT`, `SLUMP`, `KNEEL` (Winkel in Grad, 0 = unten, 90 = vorne, 180 = oben), `face` ±1, `hface` = Blick zurück. `feet_y()` für Bodenkontakt, `leg_ik(hip, knöchel, U)` stellt Füße exakt auf Stufen/Boden.
+- `tools/litwithin/v06/film_06.py`: Ziegel 21 × 6,5 cm (`brick3d`, `brick_rects`, `draw_bricks` = eine Mauer in einem `solid()`-Aufruf), Hand von oben auf dem Ziegel (`hand_top`), Staub (`dust`), Ziegeltreppe 28/15 cm (`stairs_rects`) mit Gehen per IK (`step_pose`), Sonne mit Scheibe.
+- `lib.camera()` klemmt jetzt den Ausschnitt an den Bildrand (vorher Spiegelungen unten im Bild, wenn der Mittelpunkt tief lag).
+- `lib.caption(..., wt=[...])`: echte Wort-Startzeiten statt gleichmäßiger Verteilung.
+- `tools/litwithin/align.py stimme.mp3 "transcript"`: Wortzeiten offline (pip install pocketsphinx), zeigt auch, was NACH dem Transkript noch gesprochen wird. **Achtung:** Am 10.12. hat Gemini die Regieanweisung „Joyful explosion: full power, cheering, triumphant“ am Ende mit vorgelesen; glitch.py merkt das nicht. Immer align.py laufen lassen und VCUT hinter das letzte Transkript-Wort setzen. In den DIRECTOR'S NOTES keine Doppelpunkt-Sätze am Ende, die wie Text klingen.
+- Gemini-Textmodelle (für Transkription) waren am 10.12. abends alle 503; align.py braucht kein Netz.
+- Renderzeit: ~3 s pro Frame und Kern, 23 s Video ≈ 10 min mit Pool(4).

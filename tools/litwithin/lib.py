@@ -38,7 +38,9 @@ def solid(img, m, col, lit, light=(1, -0.4), base=0.08):
     img += v[..., None] * col
     img += glow(m, (8, 30, 90), (.25, .15, .1))[..., None] * col * (.1 + .6 * lit) * .4
 def tonemap(x): return (1 - np.exp(-np.clip(x, 0, None) * 1.6)) / (1 - math.exp(-1.6))
-def camera(img, zoom, cx, cy, rot=0.0):
+def camera(img, zoom, cx, cy, rot=0.0, clamp=True):
+    if clamp and zoom >= 1:   # nie ueber den Bildrand hinaus schauen (sonst Spiegelungen am Rand)
+        cx = min(max(cx, W / 2 / zoom), W - W / 2 / zoom); cy = min(max(cy, H / 2 / zoom), H - H / 2 / zoom)
     M = cv2.getRotationMatrix2D((cx, cy), rot, zoom)
     M[0, 2] += W / 2 - cx; M[1, 2] += H / 2 - cy
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -59,9 +61,10 @@ def word_img(w, size, red):
         g = sum(cv2.GaussianBlur(a, (0, 0), r) * gn if r else a * gn for r, gn in zip((0, 3, 12, 40), ((1, .7, .45, .3) if red else (.95, .6, .35, .2))))
         _wc[k] = (g[..., None] * (RED if red else WHITE), f.getlength(w))
     return _wc[k]
-def caption(img, T, text, t0, t1, red, size=96, lines=None, top=260):
+def caption(img, T, text, t0, t1, red, size=96, lines=None, top=260, wt=None):
+    """wt = optionale Startzeit pro Wort (z. B. aus align.py), sonst gleichmaessig nach Buchstaben verteilt"""
     ws = text.split(); n = sum(len(w)+2 for w in ws); c = 0; tw = []
-    for w in ws: tw.append((w, t0 + (t1-t0)*c/n)); c += len(w)+2
+    for i, w in enumerate(ws): tw.append((w, wt[i] if wt else t0 + (t1-t0)*c/n)); c += len(w)+2
     lines = lines or [len(tw)]; L = []; i = 0
     for k in lines: L.append(tw[i:i+k]); i += k
     f = ImageFont.truetype(FONT, size); sp = f.getlength(" ") + size*.12; y = top
