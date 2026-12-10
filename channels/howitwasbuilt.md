@@ -30,7 +30,7 @@ Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem
 Neue Folge so aufsetzen: Ordner `tools/howitwasbuilt/epNN/` anlegen und `style.js`, `karim.js` und `index.html` aus `tools/howitwasbuilt/stil-v2/`
 kopieren (index.html lädt style.js vor karim.js). `engine/` aus dem Animation-Studio-Skill dazu. Bausteine (Helfer, `worker` mit
 `perch`/`face`/`nod`/`point`, `wHand2`, `llama2`, `hut2`, `peak2`, `ridgeCity2`, `SUB_Y`, `subs`) aus `stil-v2/film.js` übernehmen.
-Pro Szene zuerst `ST.setLight(...)`, dann zeichnen. Vor dem Rendern Standbilder (Totale + Nahaufnahmen) gegen Abschnitt 8–10 der Stil-Datei prüfen.
+Pro Szene zuerst `ST.setLight(...)`, dann zeichnen. **Bewegung (seit 10.12.):** Figuren mit dem Skelett-Rig `stil-v2/bewegung/rig.js` animieren (feste Knochen, IK, Laufzyklus mit festen Füßen, Easing, Ausholen, Nachschwingen, feste Handposen), Regeln in Abschnitt 11 der Stil-Datei; vor dem Rendern Kontaktbogen jeder Bewegung prüfen. Vor dem Rendern Standbilder (Totale + Nahaufnahmen) gegen Abschnitt 8–10 der Stil-Datei prüfen.
 
 ## Alis Kritik – Pflichtlektüre
 **Vor jedem Video `channels/howitwasbuilt_kritik.md` komplett lesen** und vor dem Rendern jeden Punkt an den Standbildern prüfen.
