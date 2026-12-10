@@ -1,18 +1,18 @@
-"""Narration script for 'How Your Body Works - Part 5: The Bones' and timing helpers."""
+"""Narration script for 'How Your Body Works - Part 6: The Stomach' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Your skeleton feels like dead stone. But it's alive, and about every 10 years you get an almost new one. Part 5 of How Your Body Works."),
-    ("B", "You're born with around 300 bones. As you grow, many of them fuse, and adults end up with 206."),
-    ("C", "A bone isn't solid. A hard outer shell wraps a light honeycomb inside: strong, but much lighter."),
-    ("D", "It's built from tough collagen fibers packed with calcium crystals. Collagen lets it bend a little, calcium stops it from crushing."),
-    ("E", "And bone is full of living cells. Some dissolve old bone, others build fresh bone in its place, every day."),
-    ("F", "Deep inside, the soft marrow is a factory. It makes millions of new red blood cells every second."),
-    ("G", "Break a bone, and the repair starts: a blood clot, then a soft bridge of cartilage, then new hard bone."),
-    ("H", "Your bones also store calcium. When your blood needs some, they release it."),
-    ("I", "Your smallest bone, the stirrup in your ear, is about the size of a grain of rice. Your thigh bone is about a quarter of your height."),
-    ("K", "Next: your stomach, and why it doesn't digest itself. Follow for part 6!"),
+    ("A", "Your stomach digests meat. But it's made of meat. So why doesn't it digest itself? Part 6 of How Your Body Works."),
+    ("B", "It's a stretchy bag of muscle. Empty, it holds less than a cup. After a big meal, about 1 liter."),
+    ("C", "Its wall squeezes in waves, about 3 a minute, churning food like a washing machine."),
+    ("D", "Its lining makes about 1.5 liters of gastric juice a day, with hydrochloric acid around pH 2 that kills many germs."),
+    ("E", "Plus pepsin, an enzyme that cuts proteins apart. Your meal becomes a thick soup called chyme."),
+    ("F", "So why is it safe? First, pepsin is made switched off. It only turns on in the acid, away from the cells that made it."),
+    ("G", "Second, thick mucus coats the wall. Cells pump bicarbonate into it, neutralizing acid at the surface."),
+    ("H", "Third, the lining keeps renewing. Its surface cells are replaced every few days."),
+    ("I", "Then a ring of muscle at the exit opens a little at a time, squirting chyme into your small intestine."),
+    ("K", "Next: your eyes, and why the image inside them is upside down. Follow for part 7!"),
 ]
 
 
@@ -24,9 +24,9 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "atria": 3, "sinoatrial": 5, "aorta": 3, "dioxide": 3,
                 "pacemaker": 3, "valves": 1, "called": 1, "makes": 1, "ones": 1, "moves": 1, "times": 1, "comes": 1,
                 "diaphragm": 3, "alveoli": 4, "shaped": 1, "wrapped": 1, "lungs": 1,
-                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2, "bones": 1, "collagen": 3, "marrow": 2, "cartilage": 3, "stirrup": 2, "skeleton": 3, "honeycomb": 3}
+                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2, "bones": 1, "collagen": 3, "marrow": 2, "cartilage": 3, "stirrup": 2, "skeleton": 3, "honeycomb": 3, "switched": 1, "replaced": 2, "doesn't": 2, "doesnt": 2, "ph": 2}
 # numerals: spoken syllables keyed by the raw token without punctuation
-NUM_SYL = {"10": 1, "5": 1, "300": 3, "206": 4, "6": 1}
+NUM_SYL = {"6": 1, "1": 1, "3": 1, "15": 4, "2": 1, "7": 2}
 
 
 def syllables(word):
