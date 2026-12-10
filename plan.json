@@ -5,5 +5,6 @@
  {"niche": "body", "when": "Di/Do/Sa 19:31", "what": "Neuer Teil „How Your Body Works“ (früherer Story-Kanal)", "channels": "TikTok · YouTube (Windsor) · Instagram"},
  {"niche": "body", "when": "Di 01.12. 19:54", "what": "Teil 1 – The Heart (gepostet)", "channels": "TikTok · YouTube · Instagram"},
  {"niche": "body", "when": "Do 03.12. 19:58", "what": "Teil 2 – The Lungs (gepostet)", "channels": "TikTok · YouTube · Instagram"},
- {"niche": "alle", "when": "So 19:12", "what": "Wöchentlicher Geld-Check (Monetarisierung)", "channels": "Push-Meldung"}
+ {"niche": "alle", "when": "So 19:12", "what": "Wöchentlicher Geld-Check (Monetarisierung)", "channels": "Push-Meldung"},
+ {"niche": "fly", "when": "täglich 18:17", "what": "Neuer Teil „How Planes Work“ (AeroPulse), Handbuch im Repo ichiich36/fly (HANDBUCH.md)", "channels": "TikTok letmepoststh · YouTube flightlogic · Instagram aeropulse.tv (Buffer, BUFFER_KEY_FLY)"}
 ]
