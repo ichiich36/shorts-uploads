@@ -120,3 +120,5 @@
 - Stimme mit SPEED 0.84 (207 Wörter → 63–65 s, ca. 3,2 Wörter/s).
 - 09.12.: Ep07 gepostet ohne Bau. TikTok-Video direkt per URL in assets (upload_asset ohne Rechte). YouTube erstmals über Metricool; bleibt nach dem Termin 5–25 Min. auf PUBLISHING, dann PUBLISHED.
 - 09.12.: Posten auf ein Skript umgestellt (tools/upload/buffer_post.py --niche bau, eigenes Bau-Buffer-Konto, alle 3 Netzwerke in einem Aufruf), keine Windsor-Timeouts mehr.
+- 10.12.: Ep09 Notre-Dame (Fassung ep09b, Tageslauf; gepostet wurde die Fassung aus einem anderen Thread) komplett in Stil v2 und mit echtem Ton (nur tools/audio, kein Synth). Neue Vorlage ep09b mit Fassade, Tretrad, Kahn, Tafel-Erklärszenen. Vor dem Rendern 5-Punkte-Logik- und Größen-Check; Untertitel y 1260, Nahaufnahmen auf hohe Ziele mit z ≥ 2, damit keine Figuren unten angeschnitten werden.
+- 10.12.: Lehre: zwei Threads haben dieselbe Folge gebaut. Vor dem Bauen immer `git fetch` und alle Branches nach `HowItWasBuilt_NN` durchsuchen (`for b in $(git branch -r); do git ls-tree -r --name-only $b | grep HowItWasBuilt_; done`).

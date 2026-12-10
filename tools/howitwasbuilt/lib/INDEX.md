@@ -64,3 +64,21 @@ Karim-Outfits neu: `byz` (Tunika mit Clavi-Streifen), `nabat` (Wüstengewand mit
 ## stil-v2/ (Mindeststandard ab Folge 09, Ali 09./10.12.2026)
 Stil-Kit `style.js` (`globalThis.ST`) + Beispielszene. Funktionsliste: `tools/howitwasbuilt/stil-v2/README.md`, Regeln: `channels/howitwasbuilt_stil.md`.
 Neue Bausteine in stil-v2/film.js: worker (perch, face, nod, point), wHand2, llama2, hut2, peak2, ridgeCity2, SUB_Y. karim.js: hand2, headShade.
+
+## ep09b/film.js (Notre-Dame, zweite Fassung vom Tageslauf 10.12., Stil v2 + echter Ton, neueste Vorlage)
+Kopf (Zeilen 1–300) = stil-v2-Helfer (worker, wHand2, workerFace, held, cam, mouthAt, K, label/PUNCH, chips, rope, poundY, kHand, redX, title, subs SUB_Y 1260).
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| kL(kx,ky,wx,wy) | 303 | Weltpunkt → Karims Arm-Ziel (Reichweite ca. 250 Einheiten ab Schulter 110,−668) |
+| setDay(o) | 304 | Tageslicht für T2.setLight (Sonne links oben); für Gegenlicht `{back:true, sun:[…]}` |
+| daySky / groundV2 | 305 / 311 | Stil-v2-Himmel mit Wolken, Wiese mit Grasbüscheln und Steinchen |
+| house / town | 324 / 338 | Fachwerkhaus, Häuserzeile mit Tiefe (Paris 1163) |
+| block | 340 | Kalksteinquader (LIME) |
+| lancet / facade | 342 / 344 | Spitzbogen; Notre-Dame-Westfassade, stage 0..1 = Bauhöhe, scaff = Gerüst, glow = Feuerlicht |
+| river / barge / pole | 391 / 397 / 409 | Seine mit Wellen, Lastkahn mit Quadern, Stake des Bootsmanns |
+| treadwheel | 411 | Tretrad mit Speichen und Trommel, ang dreht (Arbeiter im Rad läuft) |
+| board / chalk / arrow / section | 424 / 435 / 441 / 443 | Holztafel, Kreidelinie p 0..1, Kreidepfeil, Mauerquerschnitt (tall/lean/butt/cracks) für Erklärszenen |
+| truss / axe / skull | 460 / 469 / 480 | Dachstuhl-Gebinde in Perspektive, Breitbeil (Griff in Hand), Katakomben-Schädel (freundlich) |
+| MARK / masonMark | 482 / 483 | Steinmetzzeichen, ein Strich pro Schlag (n = Anzahl fertiger Striche) |
+Karim-Outfit neu: `medieval` (Kittel mit Falten, Leinenkragen, Ledergürtel, Tasche, Winkeleisen, Filzkappe).
+song.js: komplett aus tools/audio (Musik documentary, Ambience-Fenster Feuer/Menge/Wasser/Baustelle, Effekte chisel/impact/rope/boom). Start mit `SFXLIB=<repo>/tools/audio/sfxlib`.

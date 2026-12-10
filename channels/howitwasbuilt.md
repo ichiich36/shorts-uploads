@@ -40,17 +40,17 @@ Neue Kritik von Ali sofort dort ergänzen.
 ## Ablauf
 1. Repo pullen, `channels/howitwasbuilt_kritik.md` lesen. Thema wählen (nicht wiederholen, siehe „Serie“ unten). Skript in `tools/howitwasbuilt/epNN/script.json`
    (`title`, `lines` = 12 Sätze ≈ 12 Szenen, `keys` = gelbe Wörter). Fakten kurz prüfen.
-2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep06` kopieren. **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
+2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep09b` kopieren (Stil v2 mit echtem Ton, alle Checks bestanden; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
    (Helfer mit Zeilennummern + Ablauf in Kurzform), nicht die ganze film.js. Stimme: `vo/script.json` → vo_gemini.py (Sadachbia) → vo_clean → timing.js.
 3. score.js (Ereignisse aus Wort-Zeiten), song.js, film.js (eine Funktion pro Szene + ANG-Nahaufnahme).
-4. Standbilder jeder Szene (Weit + Nah) ansehen, gegen das Kritik-Handbuch prüfen, korrigieren.
+4. Standbilder jeder Szene (Weit + Nah) ansehen. ANG-Nahaufnahme: fy wird auf ≥ 1000/z begrenzt, wer weit oben fokussiert (Fenster, Turm) und keine abgeschnittenen Figuren unten will, braucht z ≥ 2 und fy ≈ 500. Karim steht auf G0 = 1560 (Kopf über den Untertiteln), Arbeiter s 1.0 auf derselben Linie. Dann gegen das Kritik-Handbuch prüfen, korrigieren.
 5. video → mux → verify → 40er-Raster; Video nach `videos/HowItWasBuilt_NN_<Thema>.mp4`, Quellen nach `tools/howitwasbuilt/epNN`, Warteschlange „bereit“.
 6. Committen, pushen, dann auf allen 3 Kanälen posten (siehe oben), `buffer_post.py --status <ids>` → alle „sent“ prüfen.
 7. Eine Zeile in IMPROVEMENTS.md: was diesmal besser wurde.
 
 ## Serie
 01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon ✓ (gepostet 07.12.) · 06 Machu Picchu ✓ (gebaut 07.12., tools/howitwasbuilt/ep06) ·
-07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat
+07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame ✓ (gepostet 10.12. aus dem Thread „Je 2 Videos pro Kanal“, tools/howitwasbuilt/ep09; zweite Fassung ep09b vom Tageslauf = Vorlage, nicht posten) · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat
 Posten-Hinweis: Instagram-Posts lassen sich zusätzlich mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen. Nie doppelt posten.
 
 ## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
@@ -59,3 +59,6 @@ Keine Sinus/Rauschen-Effekte und kein selbst gebautes Musikbett mehr. Node/anima
 `const A = require('../../audio/sfxlib'); const IR = A.realInstruments(I);` Effekte über `IR.*` oder `A.sfx('chisel'|'impact/stone'|'rocks'|'rope'|'boom'|'whoosh'…)`,
 Musik `A.music('egypt'|'rome'|'china'|'middle_east'|'ancient'|'documentary'|'epic', DURATION)` in einen Bus, dann wie bisher `MIX.duck`.
 Beispiel: `tools/audio/beispiel_song_real_petra.js`. Ab Folge 09; fertige Videos (bis 08) bleiben wie sie sind.
+Fertiges Beispiel ganz ohne Synth: `tools/howitwasbuilt/ep09b/song.js` (Busse bed/amb/fx/verb, Ambience-Fenster mit Fade je Szene, z. B. Feuer + Menge, Wasser).
+Sync mit echten Aufnahmen: viele Dateien sind lange Mitschnitte mit vielen Schlägen (chisel 0 = 30 s!) oder haben Vorlauf-Stille. Nie `A.sfx()` ungekürzt auf einen Schlag legen, sondern einen Einzelschlag ausschneiden (`one(cat, k, len)` in ep09b/song.js: erster starker Transient, kurz, ausgeblendet) und so platzieren, dass der Transient auf t liegt (`at()` mit onset). verify misst im Mix die steilste Pegelkante: liegt ein Schlag mitten in einem gesprochenen Wort, gewinnt die Stimme. Für `sync: 'av'` Schläge in einer Sprechpause wählen, Bild-Marker nicht direkt neben einen Schnitt oder Kamerawechsel legen.
+Pfad zur Bibliothek beim Bauen außerhalb des Repos: `SFXLIB=<repo>/tools/audio/sfxlib LUFS=-14 node song.js`. Gute Pegel: Musik ca. 11 dB unter der Stimme (bed rms −29, voice −18,5).
