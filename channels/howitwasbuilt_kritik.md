@@ -118,6 +118,7 @@ Untertitel-Regeln aus dem Stil-Chat vom 09.12. Kurzfassung:
 - In Nahaufnahmen Objekte, die nur in der Totalen Sinn ergeben (Symbol-Reihe oben), mit `if (PUNCH.on)` ausblenden, sonst rutschen sie unter den Titel.
 
 ## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
+- **Ali 10.12.2026: lautes Rauschen am Ende jeder Gemini-Stimme stört sehr.** Wird in vo_gemini.py abgeschnitten (cut_noise_tail), vor dem Posten die letzten Sekunden anhören bzw. messen.
 - **Ali 10.12.2026: Geräusche allgemein deutlich leiser, Stimme passt.** Effekte mind. 13 dB (rms) unter der Stimme, Musik ca. 11 dB darunter, Zahlen und GAIN im Handbuch unter „Ton“.
 Soundeffekte und Musik nur noch aus `tools/audio/` (README dort): echte Aufnahmen, Pixabay-Lizenz, ohne Namensnennung.
 Keine Sinus/Rauschen-Effekte und kein selbst gebautes Musikbett mehr. Node/animation-studio (song.js im epNN-Ordner):

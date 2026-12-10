@@ -123,3 +123,4 @@
 - 10.12.: Ep09 Notre-Dame (Fassung ep09b, Tageslauf; gepostet wurde die Fassung aus einem anderen Thread) komplett in Stil v2 und mit echtem Ton (nur tools/audio, kein Synth). Neue Vorlage ep09b mit Fassade, Tretrad, Kahn, Tafel-Erklärszenen. Vor dem Rendern 5-Punkte-Logik- und Größen-Check; Untertitel y 1260, Nahaufnahmen auf hohe Ziele mit z ≥ 2, damit keine Figuren unten angeschnitten werden.
 - 10.12.: Lehre: zwei Threads haben dieselbe Folge gebaut. Vor dem Bauen immer `git fetch` und alle Branches nach `HowItWasBuilt_NN` durchsuchen (`for b in $(git branch -r); do git ls-tree -r --name-only $b | grep HowItWasBuilt_; done`).
 - 10.12. abends: Bau-Ton auf Alis Wunsch leiser: Effekte von 6 auf 13 dB unter der Stimme (fx-GAIN 0.8 → 0.35, Ambience 2.5 → 1.0, Hall 1 → 0.4), Zielwerte im Handbuch.
+- 10.12. abends: Rauschstoß am Ende der Gemini-Stimme wird jetzt automatisch in vo_gemini.py entfernt (Ali: „lautes Rauschen“). Vorlage ep09b damit neu gemischt.
