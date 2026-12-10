@@ -1,14 +1,82 @@
 {
   "season": 1,
-  "confirmed": false,
-  "note": "Feste Besetzung COLOR BATTLE. confirmed=false: Vorschlag, wartet auf Alis OK. Kein roter Ball (Rot = Gefahr).",
+  "confirmed": true,
+  "note": "Feste Besetzung COLOR BATTLE. Von Ali am 10.12. bestätigt. Kein roter Ball (Rot = Gefahr).",
   "cast": [
-    {"name": "SUNNY", "color": [255, 222, 40], "wins": 0},
-    {"name": "PINKY", "color": [255, 95, 200], "wins": 0},
-    {"name": "MINTY", "color": [70, 235, 140], "wins": 0},
-    {"name": "SKY", "color": [70, 150, 255], "wins": 0},
-    {"name": "GRAPE", "color": [170, 90, 255], "wins": 0},
-    {"name": "TANGY", "color": [255, 150, 30], "wins": 0}
+    {
+      "name": "SUNNY",
+      "color": [
+        255,
+        222,
+        40
+      ],
+      "wins": 0
+    },
+    {
+      "name": "PINKY",
+      "color": [
+        255,
+        95,
+        200
+      ],
+      "wins": 0
+    },
+    {
+      "name": "MINTY",
+      "color": [
+        70,
+        235,
+        140
+      ],
+      "wins": 0
+    },
+    {
+      "name": "SKY",
+      "color": [
+        70,
+        150,
+        255
+      ],
+      "wins": 1
+    },
+    {
+      "name": "GRAPE",
+      "color": [
+        170,
+        90,
+        255
+      ],
+      "wins": 1
+    },
+    {
+      "name": "TANGY",
+      "color": [
+        255,
+        150,
+        30
+      ],
+      "wins": 0
+    }
   ],
-  "episodes": []
+  "episodes": [
+    {
+      "episode": 13,
+      "game": "Don't Touch Red 2.0",
+      "file": "Short_22_Color_Battle_13_Dont_Touch_Red.mp4",
+      "generator": "tools/tech/cb_red.py SEED=20",
+      "winner": "GRAPE"
+    },
+    {
+      "episode": 14,
+      "game": "Paint War",
+      "file": "Short_23_Color_Battle_14_Paint_War.mp4",
+      "generator": "tools/tech/cb_paint.py SEED=9",
+      "winner": "SKY"
+    }
+  ],
+  "lore": {
+    "note": "Eigenheiten, Running Gags, Rivalitäten der Figuren – pro Folge ergänzen",
+    "rivalries": [],
+    "gags": []
+  }
 }
