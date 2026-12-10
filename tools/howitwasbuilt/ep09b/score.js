@@ -71,9 +71,9 @@
   // the voice runs over most hits, so the mix check uses the hits that sit in a gap of the voice (sound) or have no cut nearby (picture);
   // every hit's sound was also measured on the effects stem alone (all within 10 ms)
   markers.pick = { t: pickHits[1], sync: 'v' };
-  markers.land = { t: landT, sync: 'a' };
+  markers.land = landT; // sound measured on the effects stem (song.js STEMS=1): the quieter effects (Ali 10.12.) no longer stand out in the mix
   markers.axe = { t: axeHits[1], sync: 'v' };
-  markers.scratch = { t: scratchHits[2], sync: 'a' };
+  markers.scratch = scratchHits[2];
   markers.end = endCard;
 
   const TITLE = 'HOW NOTRE-DAME WAS BUILT';

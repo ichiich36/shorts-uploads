@@ -66,7 +66,8 @@ at(fx, A.sfx('gong', { k: 0 }), sc.endCard, 0.25);
 const voice = MIX.loadAudio(path.join(__dirname, 'vo', 'vo_clean.wav'), { at: 0, length: DURATION });
 MIX.duck([bed, amb], voice, { depth: 0.55 });
 const stems = { bed, amb, fx, voice, verb: reverb(verb, { room: 0.8, damp: 0.35 }) };
-const GAIN = { bed: 1.1, amb: 2.5, fx: 0.8, voice: 1.8, verb: 1 };
+// Ali 10.12.: Geräusche deutlich leiser (Effekte ca. 13 dB, Musik ca. 11 dB unter der Stimme), Stimme bleibt
+ const GAIN = { bed: 1.1, amb: 1.0, fx: 0.35, voice: 1.8, verb: 0.4 };
 const out = path.join(__dirname, 'out');
 require('fs').mkdirSync(out, { recursive: true });
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? out : null });
