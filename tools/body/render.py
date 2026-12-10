@@ -1,4 +1,4 @@
-"""How Your Body Works - Part 4: The Muscles.  python3 render.py stills t... | range a b out.mp4"""
+"""How Your Body Works - Part 6: The Stomach.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -14,7 +14,7 @@ from organs import *
 
 _tl = S.load_timeline('timeline.json')
 TL = S.Timeline(_tl['words'], _tl['duration'])
-OUTRO = 0.9                                   # comment cards stay a moment after the last word
+OUTRO = 0.4                                   # comment cards stay a moment after the last word
 DUR = TL.duration + OUTRO
 N_FRAMES = int(math.ceil(DUR * FPS))
 LOOP = 0.6                                    # last 0.6 s blend into frame 0 -> seamless loop
@@ -47,29 +47,44 @@ WOOD_D = (112, 70, 42)
 BRASS = (234, 190, 92)
 FOOD = (198, 142, 80)
 
-# --- word times (every visual event is keyed to the spoken word)
-N600_A, MUSCLES_A, NOT_A, PUSH_A = ws('A', '600'), ws('A', 'muscles'), ws('A', 'not'), ws('A', 'push')
-THEY_A, PULL_A, SO_A, PUSH2_A = ws('A', 'they'), ws('A', 'pull'), ws('A', 'so'), ws('A', 'push', 2)
-DOOR_A, OPEN_A, PART_S = ws('A', 'door'), ws('A', 'open'), ws('A', 'part')
-MUSCLE_B, BUNDLE_B, LONG_B, FIBERS_B, INSIDE_B = ws('B', 'muscle'), ws('B', 'bundle'), ws('B', 'long'), ws('B', 'fibers'), ws('B', 'inside')
-TINY_B, THREADS_B, LIE_B, SIDE_B, SIDE2_B = ws('B', 'tiny'), ws('B', 'threads'), ws('B', 'lie'), ws('B', 'side'), ws('B', 'side', 2)
-BRAIN_C, SIGNAL_C, NERVE_C, THICK_C, GRAB_C, THIN_C = (ws('C', 'brain'), ws('C', 'signal'), ws('C', 'nerve'), ws('C', 'thick'),
-                                                       ws('C', 'grab'), ws('C', 'thin'))
-PULL_C, AGAIN_C, AGAIN2_C, TEAM_C, ROPE_C = ws('C', 'pull'), ws('C', 'again'), ws('C', 'again', 2), ws('C', 'team'), ws('C', 'rope')
-FIBER_D, SHORTER_D, PULLS_D, BONE_W = ws('D', 'fiber'), ws('D', 'shorter'), ws('D', 'pulls'), ws('D', 'bone')
-PAIRS_E, BICEPS_E, PULLS_E, BEND_E, ELBOW_E = ws('E', 'pairs'), ws('E', 'biceps'), ws('E', 'pulls'), ws('E', 'bend'), ws('E', 'elbow')
-STRAIGHT_E, TRICEPS_E, PULLS2_E, WAY_E = ws('E', 'straighten'), ws('E', 'triceps'), ws('E', 'pulls', 2), ws('E', 'way')
-PUSH_F, PULL_F, OTHER_F, JOINT_F = ws('F', 'push'), ws('F', 'pull'), ws('F', 'other'), ws('F', 'joint')
-STRENGTH_G, TEAMWORK_G, LIFT_G, PENCIL_G, FEW_G, FIRE_G = (ws('G', 'strength'), ws('G', 'teamwork'), ws('G', 'lift'), ws('G', 'pencil'),
-                                                          ws('G', 'few'), ws('G', 'fire'))
-HEAVY_G, BAG_G, THOUS_G, JOIN_G = ws('G', 'heavy'), ws('G', 'bag'), ws('G', 'thousands'), ws('G', 'join')
-PULL_H, HEAT_H, COLD_H, SHIVER_H, WARM_H = ws('H', 'pull'), ws('H', 'heat'), ws('H', 'cold'), ws('H', 'shiver'), ws('H', 'warm')
-NEVER_I, WAIT_I, ORDERS_I, HEART_I, BEATS_I = ws('I', 'never'), ws('I', 'wait'), ws('I', 'orders'), ws('I', 'heart'), ws('I', 'beats')
-GUT_I, FOOD_I, MOVING_I = ws('I', 'gut'), ws('I', 'food'), ws('I', 'moving')
-NEXT_K, BONES_K, SKEL_K, ALIVE_K, FOLLOW_S = ws('K', 'next'), ws('K', 'bones'), ws('K', 'skeleton'), ws('K', 'alive'), ws('K', 'follow')
-STROKES = [PULL_C, AGAIN_C, AGAIN2_C, AGAIN2_C + 0.6, TEAM_C + 0.2, ROPE_C]   # "pull, again and again" (power strokes)
-TXT_Y = 545
+BONE = (236, 228, 208)
+BONE_D = (178, 166, 142)
+BONE_O = (150, 140, 120)
+MARROW = (204, 58, 78)
+CART = (130, 196, 230)
 
+
+# --- word times (every visual event is keyed to the spoken word)
+STOM_A, DIG_A, MEAT_A, MADE_A, MEAT2_A, WHY_A, ITSELF_A, PART_S = (ws('A', 'stomach'), ws('A', 'digests'), ws('A', 'meat'),
+                                                                   ws('A', 'made'), ws('A', 'meat', 2), ws('A', 'why'),
+                                                                   ws('A', 'itself'), ws('A', 'part'))
+STRETCH_B, BAG_B, MUSC_B, EMPTY_B, CUP_B, AFTER_B, MEAL_B, N1_B, LITER_B = (ws('B', 'stretchy'), ws('B', 'bag'), ws('B', 'muscle'),
+                                                                            ws('B', 'empty'), ws('B', 'cup'), ws('B', 'after'),
+                                                                            ws('B', 'meal'), ws('B', '1'), ws('B', 'liter'))
+WALL_C, SQZ_C, WAVES_C, N3_C, MIN_C, CHURN_C, FOOD_C, WASH_C = (ws('C', 'wall'), ws('C', 'squeezes'), ws('C', 'waves'), ws('C', '3'),
+                                                                ws('C', 'minute'), ws('C', 'churning'), ws('C', 'food'),
+                                                                ws('C', 'washing'))
+LINING_D, MAKES_D, N15_D, LITERS_D, GASTRIC_D, DAY_D, HCL_D, ACIDW_D, PH_D, N2_D, KILLS_D, GERMS_D = (
+    ws('D', 'lining'), ws('D', 'makes'), ws('D', '15'), ws('D', 'liters'), ws('D', 'gastric'), ws('D', 'day'),
+    ws('D', 'hydrochloric'), ws('D', 'acid'), ws('D', 'ph'), ws('D', '2'), ws('D', 'kills'), ws('D', 'germs'))
+PEPSIN_E, ENZYME_E, CUTS_E, PROT_E, APART_E, MEAL_E, BECOMES_E, THICK_E, SOUP_E, CHYME_E = (
+    ws('E', 'pepsin'), ws('E', 'enzyme'), ws('E', 'cuts'), ws('E', 'proteins'), ws('E', 'apart'), ws('E', 'meal'),
+    ws('E', 'becomes'), ws('E', 'thick'), ws('E', 'soup'), ws('E', 'chyme'))
+SAFE_F, FIRST_F, PEPSIN_F, MADE_F, SWITCH_F, OFF_F, TURNS_F, ON_F, ACIDW_F, AWAY_F, CELLS_F = (
+    ws('F', 'safe'), ws('F', 'first'), ws('F', 'pepsin'), ws('F', 'made'), ws('F', 'switched'), ws('F', 'off'), ws('F', 'turns'),
+    ws('F', 'on'), ws('F', 'acid'), ws('F', 'away'), ws('F', 'cells'))
+SECOND_G, THICK_G, MUCUS_G, COATS_G, WALL_G, CELLS_G, PUMP_G, BICARB_G, NEUT_G, ACIDW_G, SURF_G = (
+    ws('G', 'second'), ws('G', 'thick'), ws('G', 'mucus'), ws('G', 'coats'), ws('G', 'wall'), ws('G', 'cells'), ws('G', 'pump'),
+    ws('G', 'bicarbonate'), ws('G', 'neutralizing'), ws('G', 'acid'), ws('G', 'surface'))
+THIRD_H, LINING_H, RENEW_H, SURF_H, CELLS_H, REPL_H, FEW_H, DAYS_H = (ws('H', 'third'), ws('H', 'lining'), ws('H', 'renewing'),
+                                                                      ws('H', 'surface'), ws('H', 'cells'), ws('H', 'replaced'),
+                                                                      ws('H', 'few'), ws('H', 'days'))
+RING_I, MUSC_I, EXIT_I, OPENS_I, LITTLE_I, TIME_I, SQUIRT_I, CHYME_I, SMALL_I, INTEST_I = (
+    ws('I', 'ring'), ws('I', 'muscle'), ws('I', 'exit'), ws('I', 'opens'), ws('I', 'little'), ws('I', 'time'), ws('I', 'squirting'),
+    ws('I', 'chyme'), ws('I', 'small'), ws('I', 'intestine'))
+NEXT_K, EYES_K, IMAGE_K, UPSIDE_K, DOWN_K, FOLLOW_S = (ws('K', 'next'), ws('K', 'eyes'), ws('K', 'image'), ws('K', 'upside'),
+                                                       ws('K', 'down'), ws('K', 'follow'))
+OPENS = [OPENS_I, LITTLE_I + 0.15, TIME_I + 0.05, SQUIRT_I + 0.25, CHYME_I + 0.45, INTEST_I + 0.35]
 
 def ramp(t, t0, d=0.3):
     return min(1.0, max(0.0, (t - t0) / d))
@@ -105,24 +120,25 @@ def win(t, t0, t1, d=0.25):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW YOUR BODY WORKS', ROSE)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 4: ', WHITE), ('THE MUSCLES', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 6: ', WHITE), ('THE STOMACH', YEL)], font(F_BLACK, 76)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('THEY PULL · THEY NEVER PUSH', YEL)),
-          (PART_S, T['B'], badge('THE MOTORS OF YOUR BODY')),
-          (T['B'], T['C'], badge('INSIDE A MUSCLE', ROSE)),
-          (T['C'], T['D'], badge('THREADS THAT GRAB AND PULL', YEL)),
-          (T['D'], T['E'], badge('SHORTER FIBER, MOVING BONE', GREEN)),
-          (T['E'], T['F'], badge('MUSCLES WORK IN PAIRS', ROSE)),
-          (T['F'], T['G'], badge('THE PUSH, SOLVED', YEL)),
-          (T['G'], T['H'], badge('STRENGTH = TEAMWORK', GREEN)),
-          (T['H'], T['I'], badge('MUSCLES MAKE HEAT', ORANGE)),
-          (T['I'], T['K'], badge('MUSCLES ON AUTOPILOT', O2C)),
-          (T['K'], 1e9, badge('NEXT: YOUR BONES', ROSE))]
+BADGES = [(0.0, PART_S, badge("WHY DOESN'T IT DIGEST ITSELF?", YEL)),
+          (PART_S, T['B'], badge('YOUR ACID TANK', ACID)),
+          (T['B'], T['C'], badge('A STRETCHY MUSCLE BAG', ROSE)),
+          (T['C'], T['D'], badge('IT CHURNS YOUR FOOD', YEL)),
+          (T['D'], T['E'], badge('GASTRIC JUICE', ACID)),
+          (T['E'], T['F'], badge('PEPSIN CUTS PROTEIN', YEL)),
+          (T['F'], T['G'], badge('DEFENSE #1: SWITCHED OFF', GREEN)),
+          (T['G'], T['H'], badge('DEFENSE #2: MUCUS SHIELD', BLUE_T)),
+          (T['H'], T['I'], badge('DEFENSE #3: NEW LINING', ROSE)),
+          (T['I'], T['K'], badge('THE EXIT VALVE', YEL)),
+          (T['K'], 1e9, badge('NEXT: YOUR EYES', ROSE))]
+
 _tx2 = {}
 
 
@@ -133,27 +149,13 @@ def tx2(parts, size=52):
     return _tx2[key]
 
 
-SPR_HEAD1 = fit(text_sprite([('THE', WHITE)], font(F_BLACK, 110), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('MUSCLES', YEL)], font(F_BLACK, 150), shadow=0.8))
-SPR_PART5 = fit(text_sprite([('PART 5: ', WHITE), ('THE BONES', YEL)], font(F_BLACK, 74)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 5', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
-SPR_QM = text_sprite([('?', WHITE)], font(F_BLACK, 84), stroke=5, shadow=0.6)
-BIG_HOW = fit(text_sprite([('HOW DO YOU PUSH?', YEL)], font(F_BLACK, 104), stroke=6, shadow=0.8), 990)
-TX_NOPUSH = fit(text_sprite([('NOT ONE CAN ', WHITE), ('PUSH', RED)], font(F_BLACK, 70), stroke=5, shadow=0.7), 990)
-TX_PULL = fit(text_sprite([('THEY ONLY ', WHITE), ('PULL', GREEN)], font(F_BLACK, 70), stroke=5, shadow=0.7), 990)
-TX_C = [tx2((('BRAIN → NERVE → ', WHITE), ('MUSCLE', ROSE))), tx2((('THICK THREADS ', WHITE), ('GRAB', YEL), (' THIN ONES', WHITE))),
-        tx2((('PULL… ', YEL), ('AGAIN… AND AGAIN', WHITE))), tx2((('LIKE A TEAM ', WHITE), ('HAULING A ROPE', YEL)))]
-TX_D = [tx2((('THE FIBER GETS ', WHITE), ('SHORTER', YEL)), 54), tx2((('…AND ', WHITE), ('PULLS ON THE BONE', YEL)), 54)]
-TX_E = [tx2((('MUSCLES WORK IN ', WHITE), ('PAIRS', ROSE)), 56), tx2((('BICEPS', ROSE), (' PULLS → ', WHITE), ('ELBOW BENDS', YEL)), 50),
-        tx2((('TRICEPS', VIOLET), (' PULLS → ', WHITE), ('ARM STRAIGHTENS', YEL)), 50)]
-TX_F = [tx2((("THAT'S YOUR ", WHITE), ('PUSH!', YEL)), 60), tx2((('A ', WHITE), ('PULL', GREEN), (' ON THE OTHER SIDE', WHITE)), 52)]
-TX_G = [tx2((('STRENGTH = ', WHITE), ('TEAMWORK', YEL)), 56), tx2((('PENCIL: ', WHITE), ('A FEW FIBERS', YEL)), 54),
-        tx2((('HEAVY BAG: ', WHITE), ('THOUSANDS', YEL)), 54)]
-TX_H = [tx2((('EVERY PULL MAKES ', WHITE), ('HEAT', ORANGE)), 54), tx2((('COLD? ', BLUE_T), ('YOUR MUSCLES SHIVER', WHITE)), 52),
-        tx2((('SHIVERING ', WHITE), ('WARMS YOU UP', ORANGE)), 54)]
-TX_I = [tx2((('NO ORDERS ', WHITE), ('NEEDED', YEL)), 56), tx2((('HEART: ', WHITE), ('BEATS ON ITS OWN', ROSE)), 52),
-        tx2((('GUT: ', WHITE), ('KEEPS FOOD MOVING', ORANGE)), 52)]
-TX_K = tx2((('YOUR SKELETON IS ', WHITE), ('ALIVE?!', YEL)), 56)
+SPR_HEAD1 = fit(text_sprite([('YOUR', WHITE)], font(F_BLACK, 110), shadow=0.8))
+SPR_HEAD2 = fit(text_sprite([('STOMACH', YEL)], font(F_BLACK, 150), shadow=0.8))
+SPR_PART7 = fit(text_sprite([('PART 7: ', WHITE), ('THE EYES', YEL)], font(F_BLACK, 74)))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 7', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
+TX_DIG = fit(text_sprite([('IT DIGESTS ', WHITE), ('MEAT', ROSE)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
+TX_MADE = fit(text_sprite([("IT'S MADE OF ", WHITE), ('MEAT!', ROSE)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
+BIG_WHY = fit(text_sprite([('WHY?', YEL)], font(F_BLACK, 130), stroke=6, shadow=0.8), 990)
 
 _tx = {}
 
@@ -247,750 +249,628 @@ def dots_along(img, glow, P_, t, speed, n, col, k=1.0, r=9, phase=0.0, glow_k=0.
             circle(glow, x / 2, y / 2, r * 0.8 * q, C3(col, glow_k * q), s=1.0)
 
 
-_r2 = np.random.default_rng(9)
-SYN_PH = _r2.uniform(0, 1, len(SYN))
-SYN_PER = _r2.uniform(0.9, 1.6, len(SYN))
-
-
-def brain_sparks(img, glow, X, tau, k=1.0):
-    """neurons firing inside the side-view brain (tau = phase time, speeds up smoothly)"""
-    for e, (i, j) in enumerate(SYN):
-        f = (tau / SYN_PER[e] + SYN_PH[e]) % 1.0
-        if f < 0.22:
-            q = f / 0.22
-            a, b = np.asarray(X.pt(*NEURONS[i])), np.asarray(X.pt(*NEURONS[j]))
-            p = a + (b - a) * q
-            tail = a + (b - a) * max(0.0, q - 0.3)
-            line(img, tail[0], tail[1], p[0], p[1], C3(YEL, k), max(2, 4 * X.s))
-            circle(img, p[0], p[1], 6 * max(0.6, X.s), C3(WHITE, k))
-            circle(glow, p[0] / 2, p[1] / 2, 9 * max(0.6, X.s), C3(YEL, 0.9 * k), s=1.0)
-    for x, y in X(NEURONS):
-        circle(img, x, y, 5 * max(0.6, X.s), C3(mixc(BRAIN_D, WHITE, 0.3), k))
-
-
-def pulse_dot(img, glow, x, y, s, k=1.0, r=17):
-    circle(glow, x / 2, y / 2, r * 1.8 * s, C3(YEL, k), s=1.0)
-    circle(img, x, y, r * s, C3(YEL, k))
-    circle(img, x, y, r * 0.5 * s, C3(WHITE, k))
-
-
-# ------------------------------------------------------------------ arm in x-ray side view: bones, biceps (front), triceps (back)
-def arm_geo(S, a1, flex, L1, L2, sc=1.0):
-    r1, r2 = math.radians(a1), math.radians(a1 - flex)
-    u1, u2 = np.array([math.cos(r1), math.sin(r1)]), np.array([math.cos(r2), math.sin(r2)])
-    n1, n2 = np.array([u1[1], -u1[0]]), np.array([u2[1], -u2[0]])     # front side of upper arm / forearm
-    S = np.asarray(S, np.float64)
-    E = S + L1 * u1
-    g = dict(S=S, E=E, H=E + L2 * u2, u1=u1, u2=u2, n1=n1, n2=n2, sc=sc, L1=L1, L2=L2)
-    g['Ob'], g['Ib'] = S + 0.10 * L1 * u1 + 26 * sc * n1, E + 0.17 * L2 * u2 + 10 * sc * n2
-    g['Ot'], g['It'] = S + 0.08 * L1 * u1 - 28 * sc * n1, E - 0.09 * L2 * u2 - 14 * sc * n2
-    return g
-
-
-def arm(S, a1, flex, L1, L2, sc=1.0):
-    g, g0 = arm_geo(S, a1, flex, L1, L2, sc), arm_geo(S, a1, 0.0, L1, L2, sc)
-    lb, lt = np.linalg.norm(g['Ib'] - g['Ob']), np.linalg.norm(g['It'] - g['Ot'])
-    rb, rt = np.linalg.norm(g0['Ib'] - g0['Ob']), np.linalg.norm(g0['It'] - g0['Ot'])
-    g['wb'] = 30 * sc * min(1.8, max(0.8, (rb / lb) ** 1.5))          # a shorter muscle gets thicker
-    g['wt'] = 30 * sc * min(1.6, max(0.8, (rt / lt) ** 1.5))
-    return g
-
-
-BIC = (0.05, 0.80, 1)
-TRI = (0.03, 0.86, -1)
-
-
-def belly(O, I, spec, w, n=26):
-    a0, a1_, side = spec
-    d = I - O
-    L = max(np.linalg.norm(d), 1e-6)
-    p = np.array([d[1], -d[0]]) / L * side
-    u = np.linspace(0, 1, n)
-    A, B = O + d * a0, O + d * a1_
-    C = A[None, :] + (B - A)[None, :] * u[:, None]
-    h = w * np.sin(np.pi * u) ** 0.75
-    s = 0.35 * w * np.sin(np.pi * u)
-    out, inn = C + p[None, :] * (s + h)[:, None], C + p[None, :] * (s - h)[:, None]
-    return np.concatenate([out, inn[::-1]]), A, B, p, C, h, s
-
-
-def belly_pt(O, I, spec, w, f=1.35):
-    a0, a1_, side = spec
-    d = I - O
-    p = np.array([d[1], -d[0]]) / max(np.linalg.norm(d), 1e-6) * side
-    return tuple(O + d * (a0 + a1_) / 2 + p * f * w)
-
-
-def bic_top(g):
-    return belly_pt(g['Ob'], g['Ib'], BIC, g['wb'])
-
-
-def tri_bot(g):
-    return belly_pt(g['Ot'], g['It'], TRI, g['wt'])
-
-
-def tendon_pt(g):
-    return tuple(g['Ob'] + (g['Ib'] - g['Ob']) * 0.9)
-
-
-def forearm_pt(g):
-    return tuple(g['E'] + 0.55 * g['L2'] * g['u2'])
-
-
-def draw_muscle(img, glow, O, I, spec, w, act=0.0, k=1.0, gcol=ROSE, sc=1.0, stripes=9):
-    pts, A, B, p, C, h, s = belly(O, I, spec, w)
-    for a, b in ((O, A), (B, I)):
-        line(img, a[0], a[1], b[0], b[1], C3(TENDON, k), max(3, 8 * sc))
-    fpoly(img, pts, C3(mixc(MUSCLE, (255, 236, 240), 0.25 * min(1.0, act)), k))
-    for j in range(stripes):                              # striations crowd together when the muscle shortens
-        i = int(round((j + 0.5) / stripes * (len(C) - 1)))
-        c0, c1 = C[i] + p * (s[i] - 0.78 * h[i]), C[i] + p * (s[i] + 0.78 * h[i])
-        line(img, c0[0], c0[1], c1[0], c1[1], C3(MUSCLE_D, k), max(2, 3 * sc))
-    hi = C + p[None, :] * (s + 0.5 * h)[:, None]
-    fline(img, hi[5:-5], C3(MUSCLE_HI, k), max(3, 6 * sc))
-    fline(img, pts, C3(MUSCLE_D, k), max(2, 4 * sc), closed=True)
-    if act > 0.01:
-        fline(glow, pts / 2, C3(gcol, min(1.0, act) * k), 9, closed=True)
-    return pts
-
-
-def draw_bones(img, glow, g, k=1.0, glow_k=0.0):
-    S, E, u1, u2, n2, sc, L2 = g['S'], g['E'], g['u1'], g['u2'], g['n2'], g['sc'], g['L2']
-    hum = np.array([S + 8 * sc * u1, E - 6 * sc * u1])
-    fline(img, hum, C3(BONE_D, k), 30 * sc)
-    fline(img, hum, C3(BONE, k), 23 * sc)
-    for off in (-8.0, 8.0):
-        fa = np.array([E + 6 * sc * u2 + off * sc * n2, E + 0.86 * L2 * u2 + off * 0.8 * sc * n2])
-        fline(img, fa, C3(BONE_D, k), 16 * sc)
-        fline(img, fa, C3(BONE, k), 10 * sc)
-    ol = E - 0.08 * L2 * u2 - 8 * sc * n2
-    for q, r in ((ol, 13), (E, 19), (S, 23)):
-        circle(img, q[0], q[1], (r + 3) * sc, C3(BONE_D, k))
-        circle(img, q[0], q[1], r * sc, C3(BONE, k))
-    if glow_k > 0.01:
-        fline(glow, np.array([E, E + 0.86 * L2 * u2]) / 2, C3(YEL, glow_k * k), 9)
-
-
-def draw_skin(img, g, k=1.0):
-    sc, S, E, Hd = g['sc'], g['S'], g['E'], g['H']
-    for extra, col in ((10.0, BODY_E), (0.0, BODYC)):
-        fline(img, np.array([S, E]), C3(col, k), (146 + extra) * sc)
-        fline(img, np.array([E, Hd]), C3(col, k), (118 + extra) * sc)
-        for q, r in ((S, 78), (E, 62)):
-            circle(img, q[0], q[1], (r + extra / 2) * sc, C3(col, k))
-
-
-def draw_arm(img, glow, g, bic=0.0, tri=0.0, k=1.0, tendon_g=0.0, bone_g=0.0):
-    draw_skin(img, g, k)
-    draw_bones(img, glow, g, k, bone_g)
-    draw_muscle(img, glow, g['Ot'], g['It'], TRI, g['wt'], tri, k, VIOLET, g['sc'])
-    draw_muscle(img, glow, g['Ob'], g['Ib'], BIC, g['wb'], bic, k, ROSE, g['sc'])
-    if tendon_g > 0.01:
-        B = g['Ob'] + (g['Ib'] - g['Ob']) * BIC[1]
-        line(img, B[0], B[1], g['Ib'][0], g['Ib'][1], C3(mixc(TENDON, YEL, tendon_g), k), max(3, 9 * g['sc']))
-        fline(glow, np.array([B, g['Ib']]) / 2, C3(YEL, tendon_g * k), 7)
-    Hd, sc = g['H'], g['sc']
-    circle(img, Hd[0], Hd[1], 50 * sc, C3(SKIN_D, k))
-    circle(img, Hd[0], Hd[1], 45 * sc, C3(SKIN, k))
-
-
-def muscle_arrows(img, O, I, spec, w, col, k, inward=True, sc=1.0):
-    """arrows along a muscle: inward = it pulls (shortens), outward = it would push"""
+def counter_box(img, x, y, txt, col, unit, k=1.0, pop=0.0, hw=150):
     if k <= 0.01:
         return
-    a0, a1_, side = spec
-    d = I - O
-    L = max(np.linalg.norm(d), 1e-6)
-    e, p = d / L, np.array([d[1], -d[0]]) / L * side
-    A, B = O + d * a0, O + d * a1_
-    M = (A + B) / 2 + p * (1.35 * w + 36 * sc)
-    half = np.linalg.norm(B - A) / 2
-    for sg in (-1, 1):
-        far, near = M + sg * e * half * 0.92, M + sg * e * half * 0.2
-        a, b = (far, near) if inward else (near, far)
-        arrow(img, a[0], a[1], b[0], b[1], C3(col, k), 9, 26)
+    rrect(img, x - hw, y - 62, x + hw, y + 62, 20, C3(DARK, k))
+    rrect_outline(img, x - hw, y - 62, x + hw, y + 62, 20, C3(col, k), 4)
+    blit(img, fit(num_sprite(txt, col, 72), 2 * hw - 30), x, y - 12, opacity=k, scale=1 + 0.3 * pop)
+    blit(img, sm(unit, M_HI, 24), x, y + 38, opacity=k)
 
 
-def elbow_ring(img, glow, g, k, t0, t):
-    if k > 0.01:
-        E_ = g['E']
-        circle(img, E_[0], E_[1], 40 + 10 * pop_k(t, t0, 0.4), C3(YEL, k), th=5)
-        circle(glow, E_[0] / 2, E_[1] / 2, 22, C3(YEL, 0.7 * k), th=5, s=1.0)
 
 
-# ------------------------------------------------------------------ person (side view) pushing a door
-P_S, P_A1, P_L1, P_L2 = (214.0, 1000.0), 4.0, 262.0, 244.0
-DX0, DX1, DY0, DY1 = 768.0, 972.0, 730.0, 1330.0
-P_TORSO = chaikin([(122, 952), (300, 952), (314, 1120), (298, 1380), (130, 1380), (112, 1120)], 3)
+def blend_draw(img, a, fn):
+    if a <= 0.01:
+        return
+    if a >= 0.999:
+        fn(img)
+        return
+    tmp = img.copy()
+    fn(tmp)
+    img[:] = cv2.addWeighted(img, 1 - a, tmp, a, 0)
 
 
-def draw_person(img, k=1.0):
-    fpoly(img, P_TORSO, C3(BODY_E, k))
-    fpoly(img, squeeze(P_TORSO, (212, 1160), 0.97), C3(BODYC, k))
-    rrect(img, 188, 880, 244, 965, 16, C3(BODYC, k))
-    circle(img, 220, 828, 84, C3(BODY_E, k))
-    circle(img, 220, 828, 79, C3(BODYC, k))
-    circle(img, 268, 812, 8, C3(M_LIGHT, k))                        # eye: the person faces right
+def liq_y(Cv, level):
+    y0, y1 = Cv[:, 1].min(), Cv[:, 1].max()
+    return y1 - (y1 - y0) * level
 
 
-def door_q(xf, d, s, v):
-    yt, yb = DY0 + d * (1 - s), DY1 - d * (1 - s)
-    return (xf + (DX1 - xf) * s, yt + (yb - yt) * v)
+_rb = np.random.default_rng(21)
+BUB = _rb.uniform(0, 1, (18, 3))
 
 
-def draw_door(img, glow, op, k=1.0):
-    """front view; hinge on the right, the door swings away from us"""
+def bubbles(img, Cv, t, col, k=1.0, rate=1.0, top=None):
+    """little bubbles rising through the liquid inside the cavity Cv (frame coords)"""
     if k <= 0.01:
         return
-    th = op * math.radians(74)
-    rrect(img, DX0 - 22, DY0 - 22, DX1 + 22, DY1 + 6, 10, C3(M_DARK, k))
-    rrect(img, DX0, DY0, DX1, DY1, 4, C3(mixc((8, 12, 24), (255, 206, 140), 0.62 * op), k))
-    if op > 0.01:
-        circle(glow, (DX0 + DX1) / 4 + 10, (DY0 + DY1) / 4, 70, C3((255, 196, 120), 0.28 * op * k), s=1.0)
-    xf = DX1 - (DX1 - DX0) * math.cos(th)
-    d = 0.08 * (DY1 - DY0) * math.sin(th)
-    quad = np.array([door_q(xf, d, 0, 0), door_q(xf, d, 1, 0), door_q(xf, d, 1, 1), door_q(xf, d, 0, 1)])
-    fpoly(img, quad, C3(mixc(WOOD, WOOD_D, 0.35 * op), k))
-    for v0, v1 in ((0.07, 0.44), (0.54, 0.93)):
-        pn = np.array([door_q(xf, d, 0.2, v0), door_q(xf, d, 0.82, v0), door_q(xf, d, 0.82, v1), door_q(xf, d, 0.2, v1)])
-        fline(img, pn, C3(WOOD_D, k), 5, closed=True)
-    fline(img, quad, C3(WOOD_D, k), 5, closed=True)
-    kx, ky = door_q(xf, d, 0.1, 0.52)
-    circle(img, kx, ky, 12 * (1 - 0.3 * op), C3(BRASS, k))
+    x0, x1, y0, y1 = Cv[:, 0].min(), Cv[:, 0].max(), Cv[:, 1].min(), Cv[:, 1].max()
+    cvf = Cv.astype(np.float32)
+    for fx, ph, sz in BUB:
+        age = (t * 0.55 * rate + ph) % 1.0
+        x = x0 + (x1 - x0) * (0.1 + 0.8 * fx) + 6 * math.sin(t * 3 + ph * 9)
+        y = y1 - (y1 - y0) * age * 0.95
+        if (top is not None and y < top + 6) or cv2.pointPolygonTest(cvf, (float(x), float(y)), True) < 10:
+            continue
+        circle(img, x, y, 4 + 6 * sz, C3(mixc(col, WHITE, 0.6), k), th=2)
 
 
-# ------------------------------------------------------------------ A: hook (600+ muscles, they only pull - so how do you push a door?)
-def hook_flex(t):
-    f = 60 - 44 * math.cos(2 * math.pi * t / 1.25)
-    f += (50 - f) * eramp(t, PUSH_A - 0.55, 0.4)
-    f += 3 * math.sin(t * 19) * win(t, PUSH_A - 0.1, PULL_A - 0.3)            # strains, but cannot push
-    f += 75 * eramp(t, PULL_A - 0.2, 0.35)
-    f -= 125 * eramp(t, PUSH2_A - 0.45, 0.6)
-    return f
+def ion(img, x, y, col, sign, k=1.0, r=17):
+    if k < 0.12:
+        return
+    r = r * min(1.0, k)
+    k = 1.0
+    circle(img, x, y, r, C3(col, k))
+    line(img, x - r * 0.5, y, x + r * 0.5, y, C3(DARK, k), 4)
+    if sign > 0:
+        line(img, x, y - r * 0.5, x, y + r * 0.5, C3(DARK, k), 4)
+
+
+def num_badge(img, glow, x, y, n, col, k=1.0, pop=0.0):
+    if k <= 0.01:
+        return
+    r = 46 * (1 + 0.15 * pop)
+    circle(img, x, y, r, C3(DARK, k))
+    circle(img, x, y, r, C3(col, k), th=6)
+    circle(glow, x / 2, y / 2, r * 0.6, C3(col, 0.5 * k * (0.4 + pop)), s=1.0)
+    blit(img, num_sprite(str(n), col, 64), x, y - 4, opacity=k)
+
+
+def beaker(img, glow, cx, cy, vol, k=1.0, col=ACID, vmax=1.5, h=300, w=180):
+    if k <= 0.01:
+        return
+    x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
+    rrect(img, x0 - 8, y0 - 8, x1 + 8, y1 + 8, 26, C3((22, 32, 54), k))
+    if vol > 0.004:
+        ly = y1 - (h - 24) * min(vol, vmax) / vmax
+        rrect(img, x0 + 6, ly, x1 - 6, y1 - 6, 18, C3(col, k))
+        poly(img, [(x0 + 8, ly), (x1 - 8, ly), (x1 - 8, ly + 12), (x0 + 8, ly + 12)], C3(mixc(col, WHITE, 0.3), k))
+        circle(glow, cx / 2, (ly + y1) / 4, 50, C3(col, 0.2 * k), s=1.0)
+    rrect_outline(img, x0, y0, x1, y1, 24, C3(M_HI, k), 6)
+    for v in (0.5, 1.0, 1.5):
+        yy = y1 - (h - 24) * v / vmax
+        line(img, x0 + 12, yy, x0 + 44, yy, C3(WHITE, k), 4)
+        blit(img, sm(f'{v:g} L', M_HI, 24), x0 + 92, yy, opacity=k)
+
+
+# ------------------------------------------------------------------ A: hook - acid churns a steak; the stomach is meat too
+MEAT_C = (176, 60, 64)
+FAT_C = (246, 226, 214)
+STEAK = chaikin([(-62, -28), (-14, -46), (46, -38), (68, -6), (54, 30), (2, 44), (-48, 36), (-70, 6)], 3)
+FAT1 = smooth_open([(-44, -8), (-10, 2), (30, -10), (50, 6)], 2)
+FAT2 = smooth_open([(-30, 22), (0, 14), (26, 24)], 2)
+
+
+def steak(img, x, y, s, ang, k=1.0, bite=0.0):
+    ca, sa = math.cos(ang), math.sin(ang)
+    sc = s * (1 - 0.4 * bite)
+
+    def R(arr):
+        a = np.asarray(arr, np.float64)
+        return np.stack([x + (a[:, 0] * ca - a[:, 1] * sa) * sc, y + (a[:, 0] * sa + a[:, 1] * ca) * sc], 1)
+    st = STEAK * (1 + 0.08 * bite * np.sin(np.arange(len(STEAK)) * 2.3 + bite * 9))[:, None]
+    fpoly(img, R(st * 1.08), C3(mixc(MEAT_C, (0, 0, 0), 0.4), k))
+    fpoly(img, R(st), C3(MEAT_C, k))
+    fline(img, R(FAT1), C3(FAT_C, k), max(2, 6 * sc))
+    fline(img, R(FAT2), C3(FAT_C, 0.8 * k), max(2, 4 * sc))
 
 
 def scene_hook(img, glow, t):
-    g = arm(P_S, P_A1, hook_flex(t), P_L1, P_L2)
-    draw_door(img, glow, eramp(t, OPEN_A - 0.1, 0.55), ease_out3(ramp(t, SO_A - 0.2, 0.35)))
-    draw_person(img)
-    curl = 0.45 + 0.55 * max(0.0, math.sin(2 * math.pi * t / 1.25))
-    bic = (curl * (1 - ramp(t, PUSH_A - 0.55, 0.4)) + (0.55 + 0.2 * math.sin(t * 12)) * win(t, PUSH_A - 0.3, PULL_A - 0.2)
-           + win(t, PULL_A - 0.25, PUSH2_A - 0.4))
-    draw_arm(img, glow, g, bic=min(1.0, bic))
-    kp = win(t, PUSH_A - 0.05, PULL_A - 0.3)
-    muscle_arrows(img, g['Ob'], g['Ib'], BIC, g['wb'], RED, kp, inward=False)
-    if kp > 0.01:
-        cx_, cy_ = belly_pt(g['Ob'], g['Ib'], BIC, g['wb'], 1.35 + 36 / g['wb'])
-        red_x(img, cx_, cy_, 26 + 8 * pop_k(t, PUSH_A, 0.4), kp)
-    muscle_arrows(img, g['Ob'], g['Ib'], BIC, g['wb'], GREEN, win(t, PULL_A - 0.1, PUSH2_A - 0.5), inward=True)
-    kc = 1 - ramp(t, NOT_A - 0.2, 0.2)
-    if kc > 0.01:
-        v = int(round(600 * ease_out3(ramp(t, 0.0, N600_A + 0.15)) / 10.0)) * 10
-        txt = f'{v}+' if t >= N600_A + 0.15 else f'{v}'
-        blit(img, num_sprite(txt, YEL, 150), 540, 560, opacity=kc, scale=1 + 0.25 * pop_k(t, N600_A + 0.15, 0.4))
-        blit(img, sm('MUSCLES IN YOUR BODY', ROSE, 30), 540, 664, opacity=kc)
-    seq_text(img, t, [(NOT_A - 0.05, THEY_A - 0.1, TX_NOPUSH), (THEY_A - 0.1, SO_A - 0.15, TX_PULL)], y=560)
-    if t >= SO_A - 0.15:
-        k = ease_out3(ramp(t, SO_A - 0.15, 0.3)) * (1 - ramp(t, PART_S - 0.3, 0.25))
-        blit(img, BIG_HOW, 540, 560, opacity=k, scale=1.4 - 0.4 * k + 0.04 * math.sin(t * 9))
-    kq = ramp(t, OPEN_A + 0.15, 0.25)
-    if kq > 0.01:
-        E_ = g['E']
-        blit(img, SPR_QM, E_[0], E_[1] - 150, opacity=kq, scale=1 + 0.08 * math.sin(t * 8) + 0.3 * pop_k(t, OPEN_A + 0.15, 0.4))
+    X = Xf(500 + 5 * math.sin(t * 1.3), 900, 1.15)
+    bite = ease_io(min(1.0, t / 6.5))
+
+    kw = pop_k(t, MADE_A, 1.2) + 0.5 * ramp(t, MADE_A, 0.3) * (1 - ramp(t, WHY_A, 0.4))
+    O, Cv = draw_stomach(img, glow, X, t, 1.0, 0.8, 0.0, 1.0, kw, ACID, 0.55, 0.6, 0.78)
+    bubbles(img, Cv, t, ACID, 1.0, 1.0, liq_y(Cv, 0.55))
+    cx, cy = X.pt(75 + 12 * math.sin(t * 1.3), 20 + 8 * math.sin(t * 2.1))
+    for j in range(9):
+        age = (t * 0.7 + j / 9) % 1.0
+        a = j * 0.7 + 0.4
+        rr = (55 + 70 * age) * X.s
+        circle(img, cx + rr * math.cos(a), cy + rr * math.sin(a) * 0.7, (8 - 5 * age) * X.s, C3(MEAT_C, 1 - age))
+    steak(img, cx, cy, X.s * 1.5, 0.3 * math.sin(t * 1.1), 1.0, bite)
+    circle(glow, cx / 2, cy / 2, 50, C3(ACID, 0.35), s=1.0)
+    ph = 7.0 - 5.0 * ease_io(min(1.0, t / 1.8))
+    counter_box(img, 220, 600, f'{ph:.1f}', ACID, 'ACID  pH', 1.0, pop_k(t, 1.8, 0.4), hw=120)
+    seq_text(img, t, [(-1.0, MADE_A, TX_DIG), (MADE_A, WHY_A, TX_MADE), (WHY_A, 99.0, BIG_WHY)], 540, 1300)
 
 
 def scene_title(img, glow, t):
     k = ease_out3((t - PART_S + 0.1) / 0.3)
-    blit(img, SPR_HEAD1, 540, 610, opacity=k, scale=2.0 - k)
+    blit(img, SPR_HEAD1, 540, 600, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
-    blit(img, SPR_HEAD2, 540, 770, opacity=k2, scale=2.0 - k2)
-    ph = 2 * math.pi * (t - PART_S) / 1.1
-    g = arm((330.0, 1170.0), 4.0, 65 - 45 * math.cos(ph), 230.0, 210.0, 0.85)
-    draw_arm(img, glow, g, bic=0.5 + 0.5 * max(0.0, math.sin(ph)))
+    blit(img, SPR_HEAD2, 540, 760, opacity=k2, scale=2.0 - k2)
+    X = Xf(560, 1090, 0.55 + 0.03 * math.sin(t * 3))
+    O, Cv = draw_stomach(img, glow, X, t, 1.0, 0.9, 0.0, 1.0, 0.3, ACID, 0.5, 0.7, 0.8, eso_top=-330)
+    bubbles(img, Cv, t, ACID, 1.0, 1.4, liq_y(Cv, 0.5))
 
 
-# ------------------------------------------------------------------ B: muscle -> bundle of long fibers -> threads side by side
-MB_Y, FB_Y, TB_Y = 640.0, 935.0, 1225.0
+# ------------------------------------------------------------------ B: stretchy muscle bag, empty (< 1 cup) -> full (1 litre)
+DROPS_B = [(-20, 0.0, FOOD), (30, 0.18, (120, 190, 90)), (-5, 0.36, (230, 120, 70)), (25, 0.54, FOOD)]
 
 
-def spindle(cx, cy, hl, hw, n=48):
-    u = np.linspace(-1, 1, n)
-    w = hw * (1 - u ** 2) ** 0.8
-    x = cx + hl * u
-    return np.concatenate([np.stack([x, cy - w], 1), np.stack([x[::-1], cy + w[::-1]], 1)])
+def food_ball(img, x, y, r, col, k=1.0):
+    circle(img, x, y, r + 3, C3(mixc(col, (0, 0, 0), 0.4), k))
+    circle(img, x, y, r, C3(col, k))
+    circle(img, x - r * 0.3, y - r * 0.3, r * 0.3, C3(mixc(col, WHITE, 0.4), k))
 
 
-def fib_len(t):
-    return 230 + 310 * eramp(t, LONG_B - 0.1, 0.45)
+def scene_bag(img, glow, t):
+    e = eramp(t, STRETCH_B - 0.05, 0.3) * (1 - eramp(t, BAG_B + 0.15, 0.4))
+    grow = eramp(t, AFTER_B + 0.2, LITER_B - AFTER_B)
+    fill = 1.0 - eramp(t, EMPTY_B - 0.1, 0.6) + grow
+    folds = eramp(t, EMPTY_B, 0.5) * (1 - grow)
+    X = Xf(470, 910, 1.0 + 0.12 * e)
+    lvl = 0.45 * (1 - eramp(t, EMPTY_B - 0.1, 0.5)) + 0.6 * grow
+
+    def inside(im, gl, Cv):
+        for j, (dx, d0, col) in enumerate(DROPS_B):
+            t0 = AFTER_B + d0
+            if t < t0:
+                continue
+            f = min(1.0, (t - t0) / 0.7)
+            x = 84 + (40 + dx - 84) * f
+            y = -360 + (20 + 30 * j + 360) * f * f + (3 * math.sin(t * 3 + j) if f >= 1 else 0)
+            px, py = X.pt(x, y)
+            food_ball(im, px, py, 26 * X.s, col)
+    kw = pop_k(t, MUSC_B, 1.0) + 0.4 * win(t, BAG_B, EMPTY_B)
+    O, Cv = draw_stomach(img, glow, X, t, fill, 0.0, folds, 1.0, kw, mixc(ACID, CHYME, 0.5 * grow), lvl, 0.3, 0.8, inside=inside)
+    if e > 0.01:
+        for (ax, ay, bx, by) in ((-305, 40, -350, 40), (240, -40, 310, -40), (20, 225, 20, 295), (150, -285, 180, -345)):
+            p, q = X.pt(ax, ay), X.pt(bx, by)
+            arrow(img, p[0], p[1], q[0], q[1], C3(YEL, e), 9, 26)
+    kb = ramp(t, EMPTY_B - 0.2, 0.3)
+    vol = 0.06 + 0.94 * eramp(t, MEAL_B, LITER_B - MEAL_B + 0.1)
+    beaker(img, glow, 850, 900, vol * kb, kb, mixc(ACID, CHYME, 0.5))
+    chip(img, 850, 1130, tx('< 1 CUP', ROSE, 40), ROSE, ramp(t, CUP_B - 0.1, 0.25) * (1 - ramp(t, N1_B - 0.15, 0.2)), pop_k(t, CUP_B))
+    chip(img, 850, 1130, tx('ABOUT 1 LITER', YEL, 40), YEL, ramp(t, N1_B - 0.1, 0.25), pop_k(t, N1_B))
 
 
-def scene_inside(img, glow, t):
-    pk = pop_k(t, MUSCLE_B, 0.45)
-    hw = 78 * (1 + 0.12 * pk) * (1 + 0.03 * math.sin(t * 4))
-    for x0, x1 in ((300, 362), (838, 900)):
-        line(img, x0, MB_Y, x1, MB_Y, C3(TENDON), 16)
-    sp = spindle(600, MB_Y, 250, hw)
-    fpoly(img, sp, C3(MUSCLE))
-    uu = np.linspace(-0.92, 0.92, 30)
-    for f in (-0.55, -0.2, 0.2, 0.55):                                # the fibers run along the muscle
-        fline(img, np.stack([600 + 250 * uu, MB_Y + f * hw * (1 - uu ** 2) ** 0.8], 1), C3(MUSCLE_D), 3)
-    uh = np.linspace(-0.7, 0.7, 20)
-    fline(img, np.stack([600 + 250 * uh, MB_Y - 0.62 * hw * (1 - uh ** 2) ** 0.8], 1), C3(MUSCLE_HI), 6)
-    fline(img, sp, C3(MUSCLE_D), 4, closed=True)
-    if pk > 0.01:
-        fline(glow, sp / 2, C3(ROSE, pk), 9, closed=True)
-    kz = ramp(t, BUNDLE_B - 0.15, 0.25)
-    if kz > 0.01:                                                       # zoom window 1
-        rrect_outline(img, 560, MB_Y - 96, 640, MB_Y + 96, 10, C3(YEL, kz), 4)
-        for xa, xb in ((560, 318), (640, 882)):
-            line(img, xa, MB_Y + 96, xb, FB_Y - 150, C3(M_MID, kz), 2)
-    kb = ease_out3(ramp(t, BUNDLE_B - 0.1, 0.35))
-    if kb > 0.01:
-        Lf = fib_len(t)
-        gap = 31 + 7 * eramp(t, FIBERS_B - 0.05, 0.35)
-        x0, x1 = 600 - Lf / 2, 600 + Lf / 2
-        for j in range(7):
-            y = FB_Y + (j - 3) * gap
-            rrect(img, x0, y - 14, x1, y + 14, 14, C3(mixc(MUSCLE, MUSCLE_HI, 0.18 * (j % 2)), kb))
-            for xs in np.arange(x0 + 16, x1 - 10, 18):
-                line(img, xs, y - 9, xs, y + 9, C3(MUSCLE_D, kb), 2)
-            gx = x0 + 14 + ((t * 260 + j * 97) % max(Lf - 28, 1))     # a glint runs along each fiber
-            circle(img, gx, y - 5, 4, C3(WHITE, 0.8 * kb))
-            rrect_outline(img, x0, y - 14, x1, y + 14, 14, C3(MUSCLE_D, kb), 3)
-        sel = ramp(t, INSIDE_B - 0.15, 0.3)
-        if sel > 0.01:                                                  # zoom window 2: one fiber
-            rrect_outline(img, 520, FB_Y - 21, 680, FB_Y + 21, 12, C3(YEL, sel), 4)
-            for xa, xb in ((520, 302), (680, 898)):
-                line(img, xa, FB_Y + 21, xb, TB_Y - 90, C3(M_MID, sel), 2)
-    k3 = ease_out3(ramp(t, INSIDE_B - 0.05, 0.35))
+# ------------------------------------------------------------------ C: peristaltic waves churn the food
+FOODS_C = [(26, FOOD, 0.0), (22, (120, 190, 90), 1.05), (24, (230, 120, 70), 2.1), (20, FOOD, 3.15), (22, (230, 200, 120), 4.2),
+           (18, (120, 190, 90), 5.25)]
+
+
+def washer(img, glow, cx, cy, s, ang, k=1.0, pop=0.0):
+    if k <= 0.01:
+        return
+    s = s * (1 + 0.12 * pop)
+    rrect(img, cx - 82 * s, cy - 98 * s, cx + 82 * s, cy + 98 * s, 18 * s, C3(M_HI, k))
+    rrect(img, cx - 82 * s, cy - 98 * s, cx + 82 * s, cy - 62 * s, 18 * s, C3(M_LIGHT, k))
+    circle(img, cx + 52 * s, cy - 80 * s, 8 * s, C3(DARK, k))
+    circle(img, cx, cy + 14 * s, 60 * s, C3(DARK, k))
+    circle(img, cx, cy + 14 * s, 60 * s, C3(M_MID, k), th=9 * s)
+    for j in range(6):
+        a = ang + j * math.pi / 3
+        circle(img, cx + 32 * s * math.cos(a), cy + 14 * s + 32 * s * math.sin(a), 11 * s, C3(CHYME if j % 2 else ACID, k))
+
+
+def scene_churn(img, glow, t):
+    X = Xf(520, 900, 1.15)
+    wv = 0.5 + 0.9 * eramp(t, SQZ_C - 0.1, 0.5)
+    ph_ = t * 1.1 + 2.0 * ramp_int(t, CHURN_C - 0.1, 0.4)
+
+    def inside(im, gl, Cv):
+        cvf = Cv.astype(np.float32)
+        for (r, col, p) in FOODS_C:
+            a = ph_ + p
+            px, py = X.pt(112 + 50 * math.cos(a), 25 + 62 * math.sin(a))
+            if cv2.pointPolygonTest(cvf, (float(px), float(py)), True) > r * X.s:
+                food_ball(im, px, py, r * X.s, col)
+    O, Cv = draw_stomach(img, glow, X, t, 1.0, wv, 0.0, 1.0, pop_k(t, WALL_C, 1.0), mixc(ACID, CHYME, 0.45), 0.62, 0.9, 0.8,
+                         inside=inside)
+    a_ = float(st_wave(np.array([0.8]), t, wv)[0]) / 0.35
+    ka = min(1.0, a_) * ramp(t, SQZ_C - 0.2, 0.3)
+    if ka > 0.05:
+        for (ax, ay, bx, by) in ((-185, 240, -180, 175), (-200, -80, -196, -22)):
+            p, q = X.pt(ax, ay), X.pt(bx, by)
+            arrow(img, p[0], p[1], q[0], q[1], C3(ROSE, ka), 9, 26)
+    kc = ramp(t, CHURN_C - 0.15, 0.3)
+    if kc > 0.01:
+        pts = np.array([X.pt(112 + 95 * math.cos(ph_ * 1.4 + a), 25 + 105 * math.sin(ph_ * 1.4 + a)) for a in np.linspace(0, 4.2, 28)])
+        fline(img, pts, C3(WHITE, 0.7 * kc), 6)
+        arrow(img, pts[-3][0], pts[-3][1], pts[-1][0], pts[-1][1], C3(WHITE, 0.7 * kc), 6, 24)
+    k3 = ramp(t, N3_C - 0.1, 0.25)
+    chip(img, 300, 560, tx('3 WAVES A MINUTE', YEL, 38), YEL, k3, pop_k(t, N3_C))
     if k3 > 0.01:
-        rrect(img, 300, TB_Y - 85, 900, TB_Y + 85, 60, C3(mixc(DARK, MUSCLE_D, 0.55), k3))
-        kt = ramp(t, TINY_B - 0.1, 0.3) * k3
-        sl = 1 - eramp(t, LIE_B - 0.25, 0.7)                            # the threads slide into place, side by side
-        if kt > 0.01:
-            for r in range(7):
-                y = TB_Y - 60 + r * 20
-                thick = r % 2 == 1
-                dx = (30 if thick else -30) * sl + 2.5 * math.sin(t * 3 + r)
-                kr = kt * (1 - 0.5 * sl)
-                if thick:
-                    for cx_ in (450, 600, 750):
-                        xa, xb = cx_ - 52 + dx, cx_ + 52 + dx
-                        for xh in np.arange(xa + 6, xb, 12):
-                            circle(img, xh, y - 7, 3, C3(MYO_HI, kr))
-                            circle(img, xh, y + 7, 3, C3(MYO_HI, kr))
-                        rrect(img, xa, y - 5, xb, y + 5, 5, C3(MYO, kr))
-                else:
-                    for zx in (375, 525, 675, 825):
-                        line(img, zx - 60 + dx, y, zx + 60 + dx, y, C3(ACTIN, kr), 4)
-            for zx in (375, 525, 675, 825):
-                line(img, zx, TB_Y - 72, zx, TB_Y + 72, C3(BONE, kt * (1 - sl)), 4)
-        rrect_outline(img, 300, TB_Y - 85, 900, TB_Y + 85, 60, C3(MUSCLE, k3), 5)
+        blit(img, sm('(SHOWN SPED UP)', M_LIGHT, 24), 300, 622, opacity=k3)
+    washer(img, glow, 900, 650, 1.0, ph_ * 3, ramp(t, WASH_C - 0.15, 0.25), pop_k(t, WASH_C))
 
 
-# ------------------------------------------------------------------ C: brain -> nerve -> thick threads grab thin ones and pull
-SAR_C = (540.0, 1015.0)
-THICK_Y = (-118.0, 0.0, 118.0)
-THIN_Y = (-177.0, -59.0, 59.0, 177.0)
-THICK_HALF, THIN_LEN, Z_HALF, LZ0 = 170.0, 222.0, 214.0, 330.0
-STROKE_D, STEP = 0.42, 16.5
-MB_C = Xf(190, 652, 0.26)
-NERVE = Path(smooth_open([MB_C.pt(105, 272), (300, 750), (450, 744), (540, 756)], 2))
+# ------------------------------------------------------------------ D: the lining makes 1.5 L of gastric juice a day (acid, pH 2, kills germs)
+PITS = [160, 345, 540, 735, 920]
+SURF_D = 1080
+_rg = np.random.default_rng(5)
+DROPS_D = _rg.uniform(0, 1, (40, 3))
+GERMS = [(510, 0.0), (600, 0.25), (690, 0.5)]
 
 
-def sar_off(t):
-    return sum(STEP * ease_io((t - s) / (0.45 * STROKE_D)) for s in STROKES)
+def lining_strip(img, glow, t, k=1.0, act=0.0):
+    rrect(img, 40, SURF_D, 1040, 1255, 30, C3(mixc(MUCOSA, MUSCLE, 0.55), k))
+    for x in range(40, 1040, 42):
+        rrect(img, x + 3, SURF_D, x + 39, SURF_D + 52, 10, C3(MUCOSA, k))
+        circle(img, x + 21, SURF_D + 36, 7, C3(mixc(MUSCLE_D, VIOLET, 0.4), k))
+    for px in PITS:
+        pit = smooth_open([(px - 34, SURF_D - 2), (px - 30, SURF_D + 90), (px - 18, SURF_D + 145), (px, SURF_D + 155),
+                           (px + 18, SURF_D + 145), (px + 30, SURF_D + 90), (px + 34, SURF_D - 2)], 2)
+        fpoly(img, pit, C3((30, 44, 26), k))
+        for j, u in enumerate(np.linspace(0.12, 0.88, 7)):
+            i = int(u * (len(pit) - 1))
+            q = act * (0.5 + 0.5 * math.sin(t * 8 + j + px))
+            circle(img, pit[i][0], pit[i][1], 12, C3(mixc(MUCOSA, ACID, 0.6 * q), k))
+        fline(img, pit, C3(MUCOSA, k), 4)
 
 
-def head_state(t):
-    """myosin heads: angle (deg, + = leaning outward), attached 0..1, pulling 0..1"""
-    for s in STROKES:
-        u = (t - s) / STROKE_D
-        if 0 <= u < 1:
-            if u < 0.45:
-                return 40 - 55 * ease_io(u / 0.45), 1.0, 1.0
-            v = (u - 0.45) / 0.55
-            return -15 + 55 * ease_io(v), ramp(v, 0.75, 0.25), 0.0
-    return 40.0, eramp(t, GRAB_C - 0.1, 0.3), 0.0
+def scene_juice(img, glow, t):
+    act = eramp(t, MAKES_D - 0.2, 0.4)
+    lvl = SURF_D - 300 * eramp(t, MAKES_D, LITERS_D + 1.2 - MAKES_D)
+    poly_ = np.array([(40, 470), (1040, 470), (1040, SURF_D + 4), (40, SURF_D + 4)], np.float64)
+    fill_below(img, poly_, ACID, lambda x: lvl + 7 * np.sin(x * 0.02 + t * 3), 0.3)
+    lining_strip(img, glow, t, 1.0, act)
+    if act > 0.01:
+        for fx, ph, sz in DROPS_D:
+            age = (t * 0.8 + ph) % 1.0
+            px = PITS[int(fx * 5) % 5] + 50 * (fx * 5 % 1 - 0.5) * age
+            y = SURF_D - 10 - 250 * age
+            q = act * (1 - age)
+            circle(img, px, y, (7 + 8 * sz) * (1 - 0.4 * age), C3(mixc(ACID, WHITE, 0.25), q))
+            circle(glow, px / 2, y / 2, 6 + 4 * sz, C3(ACID, 0.5 * q), s=1.0)
+    kz = 1 - ramp(t, PH_D - 0.4, 0.3)
+    Xs = Xf(170, 605, 0.26)
+    rx, ry = Xs.pt(80, 200)
 
-
-def scene_sarcomere(img, glow, t):
-    cx, cy = SAR_C
-    Lz = LZ0 - sar_off(t)
-    flash = pop_k(t, NERVE_C + 0.3, 0.7)
-    rrect(img, 110, cy - 262, 970, cy + 262, 48, C3(mixc(DARK, MUSCLE_D, 0.45 + 0.25 * flash)))
-    rrect_outline(img, 110, cy - 262, 970, cy + 262, 48, C3(mixc(MUSCLE_D, YEL, flash)), 4)
-    if flash > 0.01:
-        rrect_outline(glow, 55, (cy - 262) / 2, 485, (cy + 262) / 2, 24, C3(YEL, 0.7 * flash), 8)
-    draw_brain(img, glow, MB_C, glow_k=0.35 + 0.65 * win(t, BRAIN_C - 0.1, NERVE_C + 0.4))
-    brain_sparks(img, glow, MB_C, t * 1.3)
-    sig = win(t, SIGNAL_C - 0.1, NERVE_C + 0.5)
-    fline(img, NERVE.p, C3(mixc(DARK, YEL, 0.5 + 0.4 * sig)), 6)
-    circle(img, 540, 756, 12, C3(YEL, 0.6 + 0.4 * flash))
-    if SIGNAL_C - 0.1 <= t < NERVE_C + 0.3:
-        x, y = NERVE.at(ramp(t, SIGNAL_C - 0.1, NERVE_C + 0.4 - SIGNAL_C))[0]
-        pulse_dot(img, glow, x, y, 1.0, 1.0, 15)
-    hl_thick = win(t, THICK_C - 0.1, GRAB_C + 0.5)
-    hl_thin = win(t, THIN_C - 0.1, PULL_C)
-    tcol = mixc(ACTIN, WHITE, 0.35 * hl_thin)
-    for y in THIN_Y:                                                    # thin threads, anchored in the Z-lines
-        for sd in (-1, 1):
-            x0 = cx + sd * Lz
-            x1 = x0 - sd * THIN_LEN
-            line(img, x0, cy + y, x1, cy + y, C3(tcol), 9)
-            for b in range(12):
-                circle(img, x0 - sd * (10 + 18 * b), cy + y, 5.5, C3(tcol))
-            if hl_thin > 0.01:
-                line(glow, x0 / 2, (cy + y) / 2, x1 / 2, (cy + y) / 2, C3(ACTIN, 0.7 * hl_thin), 6)
-    for sd in (-1, 1):
-        line(img, cx + sd * Lz, cy - Z_HALF, cx + sd * Lz, cy + Z_HALF, C3(BONE), 14)
-    phi, att, pull = head_state(t)
-    tip = mixc(MYO_HI, YEL, min(1.0, 0.45 * att + 0.55 * pull))
-    for y in THICK_Y:                                                   # thick threads with their grabbing heads
-        yy = cy + y
-        for sd in (-1, 1):
+    def icon(im):
+        draw_stomach(im, glow, Xs, t, 1.0, 0.6, 0.0, 1.0, 0.0, ACID, 0.5, 0.4, 0.8, eso_top=-340)
+        circle(im, rx, ry, 22, C3(YEL), th=5)
+    blend_draw(img, kz, icon)
+    blit(img, sm('STOMACH LINING, ZOOMED IN', M_LIGHT, 26), 540, 1295, opacity=ramp(t, LINING_D - 0.1, 0.3))
+    kb = ramp(t, N15_D - 0.15, 0.25) * (1 - ramp(t, HCL_D - 0.1, 0.3))
+    beaker(img, glow, 860, 615, 1.5 * eramp(t, N15_D - 0.1, LITERS_D - N15_D + 0.4) * (kb > 0), kb, ACID, h=280, w=170)
+    chip(img, 860, 815, tx('PER DAY', YEL, 36), YEL, ramp(t, DAY_D - 0.1, 0.25) * (1 - ramp(t, HCL_D - 0.1, 0.3)), pop_k(t, DAY_D))
+    kp = ramp(t, PH_D - 0.15, 0.25)
+    counter_box(img, 860, 615, '2', ACID, 'ACID  pH', kp, pop_k(t, N2_D, 0.45), hw=130)
+    for gx, d0 in GERMS:
+        t0 = N2_D - 0.6
+        if t < t0:
+            continue
+        f = min(1.0, (t - t0) / (KILLS_D + 0.1 + d0 - t0))
+        gy = 560 + (lvl + 40 - 560) * ease_io(f)
+        tk = KILLS_D + d0
+        kg = ramp(t, t0, 0.3)
+        if t < tk:
+            circle(img, gx, gy, 30, C3(VIOLET, kg))
+            for j in range(8):
+                a = j * math.pi / 4 + t
+                line(img, gx + 30 * math.cos(a), gy + 30 * math.sin(a), gx + 44 * math.cos(a), gy + 44 * math.sin(a), C3(VIOLET, kg), 6)
+            circle(img, gx - 9, gy - 6, 5, C3(DARK, kg))
+            circle(img, gx + 9, gy - 6, 5, C3(DARK, kg))
+        else:
+            q = min(1.0, (t - tk) / 0.45)
+            circle(img, gx, gy, 30 + 50 * q, C3(ACID, 1 - q), th=6)
             for j in range(6):
-                bx = cx + sd * (42 + 24 * j)
-                r = math.radians(phi + 5 * math.sin(j * 1.7 + y * 0.05))
-                Lh = 28 + 13 * att
-                for ev in (-1, 1):
-                    hx, hy = bx + sd * Lh * math.sin(r), yy + ev * (9 + Lh * math.cos(r))
-                    line(img, bx, yy + ev * 6, hx, hy, C3(MYO_HI), 6)
-                    circle(img, hx, hy, 8, C3(tip))
-                    if pull > 0.01:
-                        circle(glow, hx / 2, hy / 2, 6, C3(YEL, 0.8 * pull), s=1.0)
-        rrect(img, cx - THICK_HALF, yy - 11, cx + THICK_HALF, yy + 11, 11, C3(mixc(MYO, WHITE, 0.3 * hl_thick)))
-        if hl_thick > 0.01:
-            rrect_outline(glow, (cx - THICK_HALF) / 2, (yy - 11) / 2, (cx + THICK_HALF) / 2, (yy + 11) / 2, 6,
-                          C3(MYO_HI, 0.8 * hl_thick), 5)
-    ka = win(t, PULL_C - 0.1, T['D'] - 0.1)
-    if ka > 0.01:                                                       # the thin threads slide toward the middle
-        for sd in (-1, 1):
-            x = cx + sd * Lz
-            for yy in (cy - Z_HALF - 22, cy + Z_HALF + 22):
-                arrow(img, x + sd * 58, yy, x - sd * 14, yy, C3(GREEN, ka), 8, 22)
-    seq_text(img, t, [(BRAIN_C - 0.25, THICK_C - 0.1, TX_C[0]), (THICK_C - 0.1, PULL_C - 0.15, TX_C[1]),
-                      (PULL_C - 0.15, TEAM_C - 0.15, TX_C[2]), (TEAM_C - 0.15, T['D'], TX_C[3])], y=TXT_Y)
+                a = j * math.pi / 3 + 0.4
+                circle(img, gx + 60 * q * math.cos(a), gy + 60 * q * math.sin(a), 8 * (1 - q), C3(VIOLET, 1 - q))
+            if q < 1:
+                spark(img, glow, gx, gy, 14 * (1 - q), YEL, 1 - q)
 
 
-# ------------------------------------------------------------------ D + E: the fiber shortens and pulls the bone; biceps vs triceps
-DE_S, DE_A1, DE_L1, DE_L2 = (205.0, 965.0), 5.0, 330.0, 300.0
+# ------------------------------------------------------------------ E: pepsin cuts proteins; the meal becomes chyme
+BEADS = [(110 + 57.3 * i, 845 + 32 * math.sin(i * 0.95)) for i in range(16)]
+BEAD_C = [ROSE, ORANGE, BLUE_T, GREEN, YEL, VIOLET]
+CUTS = [4, 9, 13]                     # bond i -> i+1 is cut
 
 
-def de_flex(t):
-    f = 10.0 + 35 * eramp(t, SHORTER_D - 0.1, 0.45) + 50 * eramp(t, PULLS_D - 0.1, 0.6)
-    f -= 80 * eramp(t, T['E'] + 0.1, 0.7)
-    f += 100 * eramp(t, PULLS_E - 0.1, 0.75)
-    f -= 103 * eramp(t, PULLS2_E - 0.1, 0.7)
-    return f
+def pepsin_shape(img, glow, x, y, r, mouth, col, k=1.0, face=math.pi / 2):
+    m = max(0.02, mouth)
+    a = np.linspace(face + m, face + 2 * math.pi - m, 30)
+    pts = [(x, y)] + [(x + r * math.cos(v), y + r * math.sin(v)) for v in a]
+    poly(img, pts, C3(mixc(col, (0, 0, 0), 0.35), k))
+    poly(img, [(x, y)] + [(x + (r - 4) * math.cos(v), y + (r - 4) * math.sin(v)) for v in a], C3(col, k))
+    ex, ey = x + r * 0.45 * math.cos(face - 1.6), y + r * 0.45 * math.sin(face - 1.6)
+    circle(img, ex, ey, r * 0.13, C3(DARK, k))
 
 
-def de_geo(t):
-    return arm(DE_S, DE_A1, de_flex(t), DE_L1, DE_L2)
+def chain_pos(i, t):
+    g = sum(1 for c in CUTS if i > c)            # which piece the bead belongs to
+    sp = eramp(t, APART_E - 0.25, 0.6)
+    return BEADS[i][0] + (g - 1.5) * 34 * sp, BEADS[i][1] + (22 if g % 2 else -22) * sp
 
 
-def draw_stub(img, S, k=1.0):
-    rrect(img, -140, S[1] - 100, S[0] + 22, S[1] + 300, 70, C3(BODY_E, k))
-    rrect(img, -140, S[1] - 95, S[0] + 17, S[1] + 295, 66, C3(BODYC, k))
+def phase_chain(img, glow, t):
+    kc = ramp(t, T['E'] - 0.1, 0.3)
+    for i in range(15):
+        cut_t = CUTS_E + 0.12 * CUTS.index(i) if i in CUTS else None
+        if cut_t is not None and t >= cut_t:
+            continue
+        a, b = chain_pos(i, t), chain_pos(i + 1, t)
+        line(img, a[0], a[1], b[0], b[1], C3(M_HI, kc), 7)
+    for i in range(16):
+        x, y = chain_pos(i, t)
+        circle(img, x, y, 24, C3(mixc(BEAD_C[i % 6], (0, 0, 0), 0.35), kc))
+        circle(img, x, y, 20, C3(BEAD_C[i % 6], kc))
+    for j, c in enumerate(CUTS):
+        t0 = PEPSIN_E - 0.1 + 0.15 * j
+        if t < t0:
+            continue
+        cx = (BEADS[c][0] + BEADS[c + 1][0]) / 2
+        cy = (BEADS[c][1] + BEADS[c + 1][1]) / 2
+        f = eramp(t, t0, CUTS_E - t0 - 0.05)
+        y = 620 + (cy - 52 - 620) * f
+        tc = CUTS_E + 0.12 * j
+        chomp = abs(math.sin((t - tc) * 14)) if tc - 0.3 < t < tc + 0.3 else 0.35
+        y -= 50 * eramp(t, tc + 0.2, 0.4)
+        pepsin_shape(img, glow, cx, y, 40, 0.15 + 0.5 * chomp, YEL, ramp(t, t0, 0.25))
+        if tc <= t < tc + 0.4:
+            spark(img, glow, cx, cy, 16 * (1 - (t - tc) / 0.4), WHITE, 1 - (t - tc) / 0.4)
+    chip(img, 540, 520, tx('PEPSIN', YEL, 40), YEL, ramp(t, PEPSIN_E - 0.1, 0.25), pop_k(t, PEPSIN_E))
+    blit(img, sm('AN ENZYME', M_LIGHT, 26), 540, 572, opacity=ramp(t, ENZYME_E - 0.1, 0.25))
+    chip(img, 540, 1010, tx('PROTEIN', ROSE, 40), ROSE, ramp(t, PROT_E - 0.1, 0.25), pop_k(t, PROT_E))
 
 
-def scene_arm(img, glow, t):
-    g = de_geo(t)
-    draw_stub(img, g['S'])
-    wob = 0.8 + 0.2 * math.sin(t * 9)
-    bic = max(win(t, FIBER_D - 0.1, T['E'] + 0.3) * wob, 0.9 * pop_k(t, PAIRS_E, 1.0), win(t, BICEPS_E - 0.1, STRAIGHT_E - 0.1) * wob)
-    tri = max(0.9 * pop_k(t, PAIRS_E + 0.3, 1.0), win(t, TRICEPS_E - 0.1, T['F'] + 0.3) * wob)
-    draw_arm(img, glow, g, bic=bic, tri=tri, tendon_g=win(t, PULLS_D - 0.1, T['E'] + 0.2), bone_g=win(t, BONE_W - 0.15, T['E'] + 0.2))
-    muscle_arrows(img, g['Ob'], g['Ib'], BIC, g['wb'], GREEN,
-                  max(win(t, SHORTER_D - 0.1, T['E'] - 0.05), win(t, PULLS_E - 0.1, STRAIGHT_E - 0.15)))
-    muscle_arrows(img, g['Ot'], g['It'], TRI, g['wt'], GREEN, win(t, PULLS2_E - 0.1, T['F'] + 0.1))
-    elbow_ring(img, glow, g, win(t, ELBOW_E - 0.1, STRAIGHT_E - 0.1), ELBOW_E, t)
-    seq_text(img, t, [(FIBER_D - 0.2, PULLS_D - 0.1, TX_D[0]), (PULLS_D - 0.1, T['E'] - 0.1, TX_D[1]),
-                      (T['E'] - 0.1, BICEPS_E - 0.15, TX_E[0]), (BICEPS_E - 0.15, STRAIGHT_E - 0.15, TX_E[1]),
-                      (STRAIGHT_E - 0.15, T['F'], TX_E[2])], y=TXT_Y)
+def phase_chyme(img, glow, t):
+    X = Xf(530, 900, 1.12)
+    d = eramp(t, BECOMES_E - 0.1, 1.2)
+
+    def inside(im, gl, Cv):
+        for (r, col, p) in FOODS_C:
+            a = t * 1.2 + p
+            px, py = X.pt(112 + 50 * math.cos(a), 25 + 62 * math.sin(a))
+            if r * (1 - d) > 2:
+                food_ball(im, px, py, r * (1 - d) * X.s, col)
+    O, Cv = draw_stomach(img, glow, X, t, 1.0, 0.7, 0.0, 1.0, 0.0, mixc(mixc(ACID, CHYME, 0.45), CHYME, d), 0.62 + 0.1 * d,
+                         0.5 + 0.4 * pop_k(t, THICK_E, 1.0), 0.8 + 0.15 * d, inside=inside)
+    bubbles(img, Cv, t, CHYME, 0.6 * d, 0.6, liq_y(Cv, 0.62 + 0.1 * d))
 
 
-# ------------------------------------------------------------------ F: the push is a pull on the other side of the joint
-def f_geo(t):
-    return arm(P_S, P_A1, 82 - 82 * eramp(t, PUSH_F - 0.25, 0.55), P_L1, P_L2)
+def scene_pepsin(img, glow, t):
+    k2 = ramp(t, MEAL_E - 0.35, 0.3)
+    blend_draw(img, 1 - k2, lambda im: phase_chain(im, glow, t))
+    blend_draw(img, k2, lambda im: phase_chyme(im, glow, t))
 
 
-def scene_push(img, glow, t):
-    g = f_geo(t)
-    draw_door(img, glow, eramp(t, PUSH_F + 0.05, 0.6))
-    draw_person(img)
-    draw_arm(img, glow, g, bic=0.0, tri=win(t, PUSH_F - 0.35, T['G'] + 0.3) * (0.8 + 0.2 * math.sin(t * 9)))
-    muscle_arrows(img, g['Ot'], g['It'], TRI, g['wt'], GREEN, win(t, PULL_F - 0.1, T['G'] + 0.1))
-    elbow_ring(img, glow, g, win(t, OTHER_F - 0.15, T['G'] + 0.1), OTHER_F, t)
-    seq_text(img, t, [(PUSH_F - 0.15, PULL_F - 0.15, TX_F[0]), (PULL_F - 0.15, T['G'], TX_F[1])], y=TXT_Y)
+# ------------------------------------------------------------------ F: defense 1 - pepsin is made switched off, turns on only in the acid
+def shield(img, glow, cx, cy, s, k=1.0):
+    pts = [(cx, cy - 120 * s), (cx + 100 * s, cy - 80 * s), (cx + 90 * s, cy + 30 * s), (cx, cy + 125 * s), (cx - 90 * s, cy + 30 * s),
+           (cx - 100 * s, cy - 80 * s)]
+    sp = chaikin(pts, 2)
+    fpoly(img, sp, C3(mixc(GREEN, DARK, 0.65), k))
+    fline(img, sp, C3(GREEN, k), 10 * s, closed=True)
+    fline(img, [(cx - 45 * s, cy), (cx - 10 * s, cy + 38 * s), (cx + 50 * s, cy - 40 * s)], C3(GREEN, k), 16 * s)
+    circle(glow, cx / 2, cy / 2, 70 * s, C3(GREEN, 0.5 * k), s=1.0)
 
 
-# ------------------------------------------------------------------ G: a few fibers for a pencil, thousands for a heavy bag
-XS_C, XS_R = (540.0, 880.0), 250.0
+PEP_F = [(-120, -20), (-50, 15), (20, -25), (90, 10), (150, -15)]
 
 
-def build_fibers(sp=30.0, seed=21):
-    pts = []
-    rows = int(XS_R // (sp * 0.866)) + 1
-    for r in range(-rows, rows + 1):
-        y = r * sp * 0.866
-        for c in range(-10, 11):
-            x = c * sp + (sp / 2 if r % 2 else 0.0)
-            if math.hypot(x, y) < XS_R - 22:
-                pts.append((x, y))
-    pts = np.asarray(pts)
-    rng = np.random.default_rng(seed)
-    return pts, rng.permutation(len(pts)) / len(pts), rng.uniform(0, 2 * math.pi, len(pts))
+def power_icon(img, x, y, r, col, k=1.0):
+    fline(img, arc(x, y, r, -math.pi / 2 + 0.7, 1.5 * math.pi - 0.7, 16), C3(col, k), 4)
+    line(img, x, y - r - 2, x, y - 2, C3(col, k), 4)
 
 
-FIB_P, FIB_RANK, FIB_PH = build_fibers()
+def phase_safe(img, glow, t):
+    X = Xf(540, 860, 0.95)
+    draw_stomach(img, glow, X, t, 1.0, 0.6, 0.0, 1.0, 0.0, mixc(ACID, CHYME, 0.6), 0.6, 0.5, 0.8)
+    ks = ramp(t, SAFE_F - 0.15, 0.3)
+    if ks > 0.01:
+        shield(img, glow, 600, 900, 1.0 + 0.15 * pop_k(t, SAFE_F, 0.5), ks)
+    for j in range(3):
+        num_badge(img, glow, 380 + 160 * j, 1260, j + 1, GREEN if j == 0 and t > FIRST_F - 0.1 else M_LIGHT,
+                  ramp(t, SAFE_F + 0.1 + 0.12 * j, 0.25), pop_k(t, SAFE_F + 0.1 + 0.12 * j))
 
 
-def fire_frac(t):
-    return 0.06 * eramp(t, FEW_G - 0.1, 0.3) + 0.90 * ease_io(ramp(t, THOUS_G - 0.1, JOIN_G + 0.5 - THOUS_G))
+def phase_cell(img, glow, t):
+    fill_below(img, np.array([(40, 470), (1040, 470), (1040, 880), (40, 880)], np.float64), ACID, lambda x: 470 + 0 * x, 0.28)
+    blit(img, sm('ACID', ACID, 30), 330, 520, opacity=1.0)
+    rrect(img, 40, 880, 1040, 950, 20, C3(mixc(MUCOSA, MUSCLE, 0.55)))
+    rrect(img, 470, 860, 610, 960, 30, C3((30, 44, 26)))
+    cg = pop_k(t, CELLS_F, 1.0) + 0.6 * ramp(t, CELLS_F - 0.1, 0.3)
+    cell = ell(540, 1090, 240, 140)
+    fpoly(img, cell, C3(MUCOSA))
+    fline(img, cell, C3(mixc(MUSCLE_D, GREEN, min(1.0, cg))), 8, closed=True)
+    if cg > 0.01:
+        fline(glow, cell / 2, C3(GREEN, 0.6 * min(1.0, cg)), 8, closed=True)
+    fpoly(img, ell(540, 1150, 60, 40), C3(mixc(VIOLET, MUSCLE_D, 0.4)))
+    blit(img, sm('CELL', MUSCLE_D, 26), 540, 1210, opacity=1.0)
+    for j, (dx, dy) in enumerate(PEP_F):
+        t0 = MADE_F - 0.1 + 0.1 * j
+        if t < t0:
+            continue
+        tr = TURNS_F - 0.1 + 0.16 * j
+        f = eramp(t, tr, 0.9)
+        x = 540 + dx * (1 - 0.6 * f) + 260 * f * (j - 2) * 0.55
+        y = 1070 + dy - (1070 + dy - 700 - 25 * (j % 2)) * f
+        on = ramp(t, tr + 0.55, 0.2)
+        kk = ramp(t, t0, 0.25)
+        if on < 0.5:
+            pepsin_shape(img, glow, x, y, 30, 0.02, M_LIGHT, kk)
+            if t > SWITCH_F - 0.1:
+                power_icon(img, x - 2, y + 4, 11, DARK, kk * ramp(t, SWITCH_F - 0.1, 0.2))
+        else:
+            pepsin_shape(img, glow, x, y, 32, 0.15 + 0.4 * abs(math.sin(t * 9 + j)), YEL, 1.0, face=math.pi / 2 + 0.3 * math.sin(t * 2 + j))
+        if tr + 0.55 <= t < tr + 0.9:
+            spark(img, glow, x, y, 18 * (1 - (t - tr - 0.55) / 0.35), YEL, 1 - (t - tr - 0.55) / 0.35)
+    chip(img, 860, 1010, tx('OFF', M_LIGHT, 40), M_LIGHT, ramp(t, OFF_F - 0.15, 0.25) * (1 - ramp(t, ON_F + 0.6, 0.3)), pop_k(t, OFF_F))
+    chip(img, 860, 600, tx('ON', YEL, 40), YEL, ramp(t, ON_F - 0.05, 0.25), pop_k(t, ON_F + 0.1))
+    ka = ramp(t, AWAY_F - 0.1, 0.25)
+    if ka > 0.01:
+        arrow(img, 150, 820, 150, 715, C3(GREEN, ka), 8, 24)
+        arrow(img, 150, 840, 150, 1000, C3(GREEN, ka), 8, 24)
+        blit(img, sm('FAR FROM', GREEN, 24), 150, 1040, opacity=ka)
+        blit(img, sm('THE CELLS', GREEN, 24), 150, 1072, opacity=ka)
+    num_badge(img, glow, 120, 560, 1, GREEN, ramp(t, FIRST_F - 0.1, 0.25) * (1 - ramp(t, AWAY_F - 0.4, 0.3)), pop_k(t, FIRST_F))
 
 
-def draw_pencil(img, cx, cy, k=1.0):
-    x0, x1, hh = cx - 100, cx + 100, 15
-    rrect(img, x0, cy - hh, x0 + 26, cy + hh, 8, C3(ROSE, k))
-    rrect(img, x0 + 22, cy - hh, x0 + 38, cy + hh, 3, C3(M_LIGHT, k))
-    poly(img, [(x0 + 38, cy - hh), (x1 - 40, cy - hh), (x1 - 40, cy + hh), (x0 + 38, cy + hh)], C3(YEL, k))
-    line(img, x0 + 40, cy - 5, x1 - 42, cy - 5, C3(mixc(YEL, WHITE, 0.45), k), 4)
-    poly(img, [(x1 - 40, cy - hh), (x1, cy), (x1 - 40, cy + hh)], C3(SKIN, k))
-    poly(img, [(x1 - 14, cy - 5), (x1, cy), (x1 - 14, cy + 5)], C3(M_DARK, k))
+def scene_off(img, glow, t):
+    k2 = ramp(t, FIRST_F + 0.25, 0.3)
+    blend_draw(img, 1 - k2, lambda im: phase_safe(im, glow, t))
+    blend_draw(img, k2, lambda im: phase_cell(im, glow, t))
 
 
-def draw_bag(img, cx, cy, k=1.0):
-    for j, col in enumerate((GREEN, ORANGE, ROSE)):
-        circle(img, cx - 46 + 46 * j, cy - 70, 24, C3(col, k))
-    body = [(cx - 82, cy - 64), (cx + 82, cy - 64), (cx + 98, cy + 88), (cx - 98, cy + 88)]
-    poly(img, body, C3(WOOD, k))
-    fline(img, np.array(body), C3(WOOD_D, k), 4, closed=True)
-    fline(img, arc(cx, cy - 64, 46, math.pi, 2 * math.pi, 20), C3(M_LIGHT, k), 9)
+# ------------------------------------------------------------------ G: defense 2 - mucus + bicarbonate neutralize the acid at the wall
+CELL_Y = 1120
 
 
-def scene_team(img, glow, t):
-    cx, cy = XS_C
-    circle(img, cx, cy, XS_R + 12, C3(TENDON))
-    circle(img, cx, cy, XS_R + 6, C3(MUSCLE_D))
-    circle(img, cx, cy, XS_R, C3(mixc(DARK, MUSCLE_D, 0.55)))
-    frac = fire_frac(t)
-    ks = win(t, TEAMWORK_G - 0.15, TEAMWORK_G + 0.85)
-    xs = -XS_R + 2 * XS_R * ramp(t, TEAMWORK_G - 0.15, 0.9)
-    for (x, y), rk, ph in zip(FIB_P, FIB_RANK, FIB_PH):
-        e = (0.8 + 0.2 * math.sin(t * 17 + ph)) if rk < frac else 0.0
-        if ks > 0.01:
-            e = max(e, 0.7 * ks * math.exp(-((x - xs) / 50) ** 2))
-        X_, Y_ = cx + x, cy + y
-        circle(img, X_, Y_, 13, C3(mixc(MUSCLE, YEL, e)))
-        circle(img, X_ - 3, Y_ - 4, 4, C3(mixc(MUSCLE_HI, WHITE, e)))
-        if e > 0.05:
-            circle(glow, X_ / 2, Y_ / 2, 9, C3(YEL, 0.75 * e), s=1.0)
-    blit(img, sm('EACH DOT = ONE FIBER', M_LIGHT, 26), 540, 1166)
-    kp = ease_out3(ramp(t, LIFT_G - 0.15, 0.3))
-    if kp > 0.01:
-        draw_pencil(img, 260, 1262 - 40 * eramp(t, PENCIL_G - 0.05, 0.35), kp)
-        blit(img, sm('PENCIL', M_HI, 28), 260, 1372, opacity=kp)
-    kb = ease_out3(ramp(t, HEAVY_G - 0.15, 0.3))
-    if kb > 0.01:
-        lift = 30 * ease_io(ramp(t, THOUS_G, 1.4)) + 2.5 * math.sin(t * 23) * win(t, THOUS_G, JOIN_G + 0.6)
-        draw_bag(img, 820, 1252 - lift, kb)
-        blit(img, sm('HEAVY BAG', M_HI, 28), 820, 1372, opacity=kb)
-    seq_text(img, t, [(STRENGTH_G - 0.2, LIFT_G - 0.15, TX_G[0]), (LIFT_G - 0.15, HEAVY_G - 0.15, TX_G[1]),
-                      (HEAVY_G - 0.15, THOUS_G - 0.2, tx2((('HEAVY BAG: ', WHITE), ('?', YEL)), 54)), (THOUS_G - 0.2, T['H'], TX_G[2])], y=TXT_Y)
+def cell_row(img, t, k=1.0, shift=0.0, new_k=0.0):
+    for i in range(10):
+        p = (i * 112 + shift) % 1120
+        x = p - 72
+        age = p / 1120
+        lift = min(1.0, max(0.0, (x - 860) / 75)) * new_k
+        if lift > 0.01:
+            def old_cell(im, x=x, lift=lift, col=col):
+                y0 = CELL_Y - 70 * lift
+                rrect(im, x + 4, y0, x + 108, y0 + 130, 18, C3(col))
+                rrect_outline(im, x + 4, y0, x + 108, y0 + 130, 18, C3(MUSCLE_D), 3)
+                circle(im, x + 56, y0 + 88, 17, C3(mixc(VIOLET, MUSCLE_D, 0.4)))
+            blend_draw(img, k * (1 - lift), old_cell)
+            continue
+        col = mixc(mixc(MUCOSA, WHITE, 0.3), mixc(MUCOSA, M_MID, 0.55), age * new_k)
+        kk = k * (1 - lift) * min(1.0, max(0.0, (x - 40) / 50 + 1) if new_k > 0 else (1.0 if 40 <= x <= 940 else 0.0))
+        if kk <= 0.01:
+            continue
+        y0 = CELL_Y - 70 * lift
+        rrect(img, x + 4, y0, x + 108, y0 + 130, 18, C3(col, kk))
+        rrect_outline(img, x + 4, y0, x + 108, y0 + 130, 18, C3(MUSCLE_D, kk), 3)
+        circle(img, x + 56, y0 + 88, 17, C3(mixc(VIOLET, MUSCLE_D, 0.4), kk))
 
 
-# ------------------------------------------------------------------ H: every pull makes heat; shivering warms you up
-LIMBS = (((-126, -200), (-176, 70)), ((126, -200), (176, 70)), ((-56, 130), (-64, 440)), ((56, 130), (64, 440)))
-_r6 = np.random.default_rng(6)
-SNOW = np.stack([_r6.uniform(150, 930, 26), _r6.uniform(0, 1, 26), _r6.uniform(0.7, 1.3, 26)], 1)
+ACID_IONS = _rg.uniform(0, 1, (14, 2))
 
 
-def temp_v(t):
-    return 0.62 + 0.13 * eramp(t, HEAT_H - 0.1, 0.6) - 0.45 * eramp(t, COLD_H - 0.1, 0.5) + 0.40 * eramp(t, SHIVER_H + 0.2, 0.9)
+def acid_zone(img, glow, t, ytop_mucus, neut, bic):
+    fill_below(img, np.array([(40, 470), (1040, 470), (1040, CELL_Y), (40, CELL_Y)], np.float64), ACID, lambda x: 470 + 0 * x, 0.22)
+    fill_below(img, np.array([(40, 600), (1040, 600), (1040, CELL_Y + 6), (40, CELL_Y + 6)], np.float64), MUCUS,
+               lambda x: ytop_mucus + 10 * np.sin(x * 0.015 + t * 1.5), 0.6)
+    for fx, ph in ACID_IONS:
+        per = 2.2
+        age = ((t + ph * per) % per) / per
+        x = 80 + 920 * fx
+        y_meet = ytop_mucus + 40 + 30 * fx
+        y = 500 + (y_meet - 500) * age
+        q = 1.0 if y < ytop_mucus else max(0.0, 1 - (y - ytop_mucus) / 40)
+        if neut < 0.5:
+            ion(img, x, y, (248, 110, 90), +1, q)
+        else:
+            if age < 0.97:
+                ion(img, x, y, (248, 110, 90), +1, 1.0)
+            if bic > 0.01:
+                yb = CELL_Y - 10 - (CELL_Y - 10 - y_meet) * age
+                if age < 0.97:
+                    ion(img, x + 8, yb, (110, 170, 255), -1, bic)
+            if age > 0.93:
+                spark(img, glow, x, y_meet, 9, WHITE, 1.0)
+    if bic > 0.01 and neut < 0.5:
+        for fx, ph in ACID_IONS[:9]:
+            age = ((t * 0.7 + ph) % 1.0)
+            x = 100 + 880 * ph
+            yb = CELL_Y - 10 - (CELL_Y - 10 - ytop_mucus - 60) * age
+            ion(img, x, yb, (110, 170, 255), -1, bic * (1 - 0.6 * age))
 
 
-def scene_heat(img, glow, t):
-    ksh = win(t, SHIVER_H - 0.1, WARM_H + 0.6)
-    X = Xf(540 + 7 * ksh * math.sin(t * 2 * math.pi * 16), 975, 0.80)
-    cold = win(t, COLD_H - 0.15, WARM_H + 0.3)
-    if cold > 0.01:
-        circle(glow, X.cx / 2, 975 / 2, 150, C3(BLUE_T, 0.22 * cold), s=1.0)
-    draw_body(img, glow, X)
-    act = max(win(t, PULL_H - 0.15, COLD_H - 0.2) * (0.75 + 0.25 * math.sin(t * 9)), ksh * (0.6 + 0.4 * abs(math.sin(t * 50))))
-    mc = mixc(MUSCLE_D, MUSCLE, 0.35 + 0.65 * act)
-    for a, b in LIMBS:
-        p = X([a, b])
-        fline(img, p, C3(mc), 30 * X.s)
-        if act > 0.01:
-            fline(glow, p / 2, C3(ROSE, 0.6 * act), 10)
-    for sx in (-1, 1):
-        fpoly(img, ell(*X.pt(sx * 52, -150), 44 * X.s, 34 * X.s, 30), C3(mc))
-    heat = max(win(t, HEAT_H - 0.25, COLD_H - 0.1), ramp(t, SHIVER_H + 0.3, 0.5))
-    if heat > 0.01:
-        ys = np.linspace(1120, 740, 40)
-        for j, x0 in enumerate((300, 352, 728, 780)):
-            xs = x0 + 10 * np.sin(ys / 38 + t * 7 + j)
-            fline(img, np.stack([xs, ys], 1), C3(ORANGE, 0.85 * heat), 5)
-            fline(glow, np.stack([xs, ys], 1) / 2, C3(ORANGE, 0.5 * heat), 5)
-    if cold > 0.01:
-        for x, y0, spd in SNOW:
-            y = 600 + ((y0 * 760 + (t - COLD_H) * 140 * spd) % 760)
-            for a in (0.0, 1.047, 2.094):
-                line(img, x - 9 * math.cos(a), y - 9 * math.sin(a), x + 9 * math.cos(a), y + 9 * math.sin(a), C3(WHITE, 0.9 * cold), 3)
-    if ksh > 0.01:
-        for sx in (-1, 1):
-            for j in range(3):
-                x = X.cx + sx * (215 + 18 * j)
-                polyline(img, [(x + 6 * (2 * (i % 2) - 1), 770 + i * 18) for i in range(6)], C3(BLUE_T, ksh), 4)
-    v = temp_v(t)
-    col = mixc(BLUE_B, ORANGE, min(1.0, max(0.0, (v - 0.3) / 0.45)))
-    draw_meter(img, glow, 912, 760, 1150, 34, v, col)
-    circle(img, 912, 1188, 36, C3(M_HI))
-    circle(img, 912, 1188, 30, C3(col))
-    blit(img, sm('WARMTH', M_HI, 26), 912, 1262)
-    seq_text(img, t, [(PULL_H - 0.25, COLD_H - 0.2, TX_H[0]), (COLD_H - 0.2, WARM_H - 0.15, TX_H[1]),
-                      (WARM_H - 0.15, T['I'], TX_H[2])], y=TXT_Y)
+def scene_mucus(img, glow, t):
+    ym = CELL_Y - 230 * eramp(t, THICK_G - 0.1, COATS_G - THICK_G + 0.5) - 4
+    neut = ramp(t, NEUT_G - 0.1, 0.2)
+    bic = ramp(t, PUMP_G - 0.1, 0.3)
+    acid_zone(img, glow, t, ym, neut, bic)
+    cell_row(img, t, 1.0, 0.0, 0.0)
+    num_badge(img, glow, 120, 560, 2, BLUE_T, ramp(t, T['G'] - 0.1, 0.25), pop_k(t, SECOND_G))
+    chip(img, 200, 1010, tx('MUCUS', MUCUS, 38), MUCUS, ramp(t, MUCUS_G - 0.1, 0.25), pop_k(t, MUCUS_G))
+    chip(img, 540, 1310, tx('BICARBONATE', BLUE_T, 40), BLUE_T, ramp(t, BICARB_G - 0.1, 0.25), pop_k(t, BICARB_G))
+    chip(img, 880, 600, tx('pH 2', ACID, 40), ACID, ramp(t, ACIDW_G - 0.6, 0.25), pop_k(t, ACIDW_G - 0.5))
+    chip(img, 860, 1010, tx('NEUTRAL', BLUE_T, 38), BLUE_T, ramp(t, SURF_G - 0.15, 0.25), pop_k(t, SURF_G))
 
 
-# ------------------------------------------------------------------ I: heart and gut never wait for orders
-MB_I = Xf(540, 690, 0.22)
-HEART_P = (295.0, 1010.0)
-GUT = Path(smooth_open([(650, 822), (900, 845), (905, 930), (660, 950), (650, 1040), (900, 1060), (905, 1150), (660, 1170),
-                        (655, 1250), (880, 1272)], 3))
-GUT_U = np.linspace(0, 1, 150)
-GUT_P = GUT.at(GUT_U)
+# ------------------------------------------------------------------ H: defense 3 - the lining renews itself every few days
+def scene_renew(img, glow, t):
+    acid_zone(img, glow, t, CELL_Y - 230, 0.0, 0.0)
+    v = 95 * eramp(t, T['H'] - 0.3, 0.6)
+    shift = ramp_int(t, T['H'] - 0.3, 0.6) * 95 * 1.0
+    cell_row(img, t, 1.0, shift, ramp(t, RENEW_H - 0.3, 0.3))
+    num_badge(img, glow, 120, 560, 3, ROSE, ramp(t, T['H'] - 0.1, 0.25), pop_k(t, THIRD_H))
+    day = 1 + int(2.999 * ramp(t, REPL_H - 0.2, DAYS_H - REPL_H + 0.1))
+    kd = ramp(t, CELLS_H - 0.2, 0.3)
+    counter_box(img, 540, 640, str(day), ROSE, 'DAYS', kd, pop_k(t, REPL_H) + pop_k(t, FEW_H) + pop_k(t, DAYS_H), hw=110)
+    chip(img, 540, 800, tx('ALL NEW!', GREEN, 40), GREEN, ramp(t, DAYS_H - 0.05, 0.25), pop_k(t, DAYS_H + 0.1))
 
 
-def dashed(img, a, b, col, th, k, off):
-    a, b = np.asarray(a, np.float64), np.asarray(b, np.float64)
-    L = np.linalg.norm(b - a)
-    e = (b - a) / max(L, 1e-6)
-    s = -(off % 28.0)
-    while s < L:
-        s0, s1 = max(0.0, s), min(L, s + 16)
-        if s1 > s0:
-            line(img, *(a + e * s0), *(a + e * s1), C3(col, k), th)
-        s += 28
+# ------------------------------------------------------------------ I: the pylorus squirts chyme into the small intestine
+XI = Xf(620, 790, 1.0)
 
 
-def beat(t, t0, per=0.833):
-    if t < t0:
-        return 0.0
-    ph = (t - t0) % per
-    return math.exp(-ph / 0.1) + (0.6 * math.exp(-(ph - 0.2) / 0.08) if ph >= 0.2 else 0.0)
-
-
-def draw_gut(img, glow, t, k=1.0, move=0.0):
-    ub = 0.06 + 0.19 * max(0.0, t - (GUT_I - 0.2))                       # the food is pushed along
-    sq = ub - 0.06
-    r = 30 - 12 * move * np.exp(-((GUT_U - sq) / 0.025) ** 2) + 6 * np.exp(-((GUT_U - ub) / 0.03) ** 2)
-    for (x, y), rr in zip(GUT_P, r):
-        circle(img, x, y, rr + 4, C3(MUSCLE_D, k))
-    for (x, y), rr in zip(GUT_P, r):
-        circle(img, x, y, rr, C3(MUSCLE, k))
-    fline(img, GUT_P + np.array([-6.0, -9.0]), C3(MUSCLE_HI, 0.7 * k), 5)
-    bx, by = GUT.at(ub)[0]
-    circle(img, bx, by, 19, C3(mixc(FOOD, (0, 0, 0), 0.3), k))
-    circle(img, bx, by, 16, C3(FOOD, k))
-    circle(img, bx - 5, by - 6, 5, C3(mixc(FOOD, WHITE, 0.5), k))
-    if move > 0.01:
-        sx, sy = GUT.at(max(0.0, sq))[0]
-        circle(glow, sx / 2, sy / 2, 22, C3(ROSE, 0.7 * move * k), s=1.0)
-
-
-def scene_auto(img, glow, t):
-    kb = 1 - 0.55 * ramp(t, HEART_I - 0.3, 0.4)
-    draw_brain(img, glow, MB_I, k=kb, glow_k=0.3 * kb)
-    brain_sparks(img, glow, MB_I, t * 1.2, k=kb)
-    ko = ramp(t, NEVER_I - 0.4, 0.3) * (1 - ramp(t, HEART_I - 0.3, 0.4))
-    if ko > 0.01:
-        for a, b in (((500, 748), (350, 905)), ((585, 748), (690, 815))):
-            dashed(img, a, b, YEL, 5, ko, t * 70)
-            kx = ko * ramp(t, WAIT_I - 0.05, 0.2)
-            if kx > 0.01:
-                red_x(img, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 20 + 6 * pop_k(t, WAIT_I, 0.4), kx)
-    kh = 0.45 + 0.55 * ramp(t, HEART_I - 0.2, 0.3)
-    hb = max(0.35 * beat(t, T['I'] - 0.15), beat(t, BEATS_I - 0.05))
-    mini_heart(img, glow, HEART_P[0], HEART_P[1], 92, RED_B, kh, beat=hb)
-    ke = ramp(t, BEATS_I - 0.1, 0.3)
+def scene_exit(img, glow, t):
+    po = sum(math.exp(-((t - (o + 0.18)) / 0.17) ** 2) for o in OPENS)
+    kg = ramp(t, RING_I - 0.1, 0.25)
+    draw_stomach(img, glow, XI, t, 1.0, 0.8, 0.0, 1.0, 0.0, CHYME, 0.62, 0.5, 0.85, pyl_open=min(1.0, po),
+                 pyl_glow=kg * (0.6 + 0.4 * math.sin(t * 6)), intestine=True)
+    for o in OPENS:
+        u = (t - o - 0.1) / 2.6
+        if 0 <= u <= 1:
+            for d in (0.0, 0.015, 0.03):
+                x, y = XI(SI_PATH.at(max(0.0, u - d)))[0]
+                circle(img, x, y, 15 - 3 * d / 0.015, C3(CHYME, 1.0))
+    ke = win(t, EXIT_I, OPENS_I + 0.6)
     if ke > 0.01:
-        xs = np.linspace(150, 440, 90)
-        ph = (((t - (BEATS_I - 0.05)) / 0.833 + 0.27) - (440 - xs) / 290 * 1.6) % 1.0
-        fline(img, np.stack([xs, 1190 - 70 * ecg_wave(ph)], 1), C3(GREEN, ke), 4)
-    draw_gut(img, glow, t, 0.45 + 0.55 * ramp(t, GUT_I - 0.2, 0.3), move=ramp(t, GUT_I - 0.2, 0.3))
-    blit(img, sm('HEART', ROSE, 30), HEART_P[0], 1345, opacity=kh)
-    blit(img, sm('GUT', ORANGE, 30), 780, 1345, opacity=0.45 + 0.55 * ramp(t, GUT_I - 0.2, 0.3))
-    seq_text(img, t, [(NEVER_I - 0.2, HEART_I - 0.2, TX_I[0]), (HEART_I - 0.2, GUT_I - 0.25, TX_I[1]),
-                      (GUT_I - 0.25, T['K'], TX_I[2])], y=TXT_Y)
+        p, q = XI.pt(-140, 40), XI.pt(-255, 28)
+        arrow(img, p[0], p[1], q[0], q[1], C3(WHITE, ke), 9, 26)
 
 
-# ------------------------------------------------------------------ K: teaser bones + comment cards
-def draw_bone(img, glow, cx, cy, s, ang, k=1.0, inside=0.0, alive=0.0, t=0.0):
-    ca, sa = math.cos(ang), math.sin(ang)
+# ------------------------------------------------------------------ K: teaser eyes + comment cards
+EYE_C, EYE_R = (630, 860), 140
+LENS = (EYE_C[0] - EYE_R + 48, EYE_C[1])
 
-    def R(x, y):
-        return (cx + s * (x * ca - y * sa), cy + s * (x * sa + y * ca))
-    ends = [R(sx * 236, sy * 38) for sx in (-1, 1) for sy in (-1, 1)]
-    a, b = R(-220, 0), R(220, 0)
-    for extra, col in ((7, BONE_D), (0, BONE)):
-        line(img, a[0], a[1], b[0], b[1], C3(col, k), (72 + extra) * s)
-        for q in ends:
-            circle(img, q[0], q[1], (54 + extra / 2) * s, C3(col, k))
-    if inside > 0.01:
-        m0, m1 = R(-178, 0), R(178, 0)
-        line(img, m0[0], m0[1], m1[0], m1[1], C3(mixc(BONE, (190, 40, 60), 0.85 * inside), k), 34 * s)
-        for sx in (-1, 1):
-            for j in range(10):
-                q = R(sx * (226 + 24 * math.cos(j * 2.4)), 44 * math.sin(j * 1.7))
-                circle(img, q[0], q[1], 7 * s, C3(mixc(BONE, BONE_D, inside), k), th=2)
-        polyline(img, [R(-60, -50), R(-60, 0), R(120, 0)], C3(mixc(BONE, RED_B, inside), k), 6 * s)
-    if alive > 0.01:
-        m0, m1 = R(-178, 0), R(178, 0)
-        line(glow, m0[0] / 2, m0[1] / 2, m1[0] / 2, m1[1] / 2, C3(RED_B, alive * (0.6 + 0.4 * math.sin(t * 7)) * k), 12)
-        for j in range(9):
-            q = R(-160 + 40 * j, 9 * math.sin(j * 2.1 + t * 3))
-            tw = 0.5 + 0.5 * math.sin(t * 6 + j * 1.3)
-            circle(img, q[0], q[1], 5 * s, C3(mixc((255, 200, 214), WHITE, tw), alive * k))
+
+def draw_eye(img, glow, k=1.0):
+    cx, cy, R = EYE_C[0], EYE_C[1], EYE_R
+    tube(img, [(cx + R - 20, cy + 10), (cx + R + 40, cy + 34), (cx + R + 95, cy + 26)], 30, (240, 200, 120), k)
+    circle(img, cx, cy, R + 6, C3((150, 160, 178), k))
+    circle(img, cx, cy, R, C3((236, 240, 246), k))
+    fline(img, arc(cx, cy, R - 12, -1.15, 1.15, 30), C3(ROSE, k), 10)
+    cv2.ellipse(img, P(cx - R + 8, cy), (int(36 * SC), int(74 * SC)), 0, 90, 270, C3((190, 226, 250), k), 6, cv2.LINE_AA, SH)
+    line(img, cx - R + 30, cy - 66, cx - R + 30, cy - 22, C3((80, 130, 200), k), 14)
+    line(img, cx - R + 30, cy + 22, cx - R + 30, cy + 66, C3((80, 130, 200), k), 14)
+    cv2.ellipse(img, P(*LENS), (int(20 * SC), int(48 * SC)), 0, 0, 360, C3((170, 210, 240), k), -1, cv2.LINE_AA, SH)
 
 
 def scene_teaser(img, glow, t):
-    kb = ease_out3(ramp(t, NEXT_K - 0.1, 0.4))
-    pk = pop_k(t, BONES_K, 0.45)
-    draw_bone(img, glow, 540, 900, (0.7 + 0.3 * kb) * (1 + 0.12 * pk), math.radians(-8 + 5 * math.sin(t * 1.4)), kb,
-              inside=eramp(t, SKEL_K - 0.1, 0.4), alive=ramp(t, ALIVE_K - 0.1, 0.3), t=t)
-    if t >= BONES_K - 0.1:
-        blit(img, SPR_PART5, W / 2, 1182, opacity=ease_out3((t - BONES_K + 0.1) / 0.3))
-    seq_text(img, t, [(SKEL_K - 0.15, FOLLOW_S - 0.5, TX_K)], y=TXT_Y)
+    ke = ease_out3(ramp(t, NEXT_K - 0.1, 0.35))
+    if ke > 0.01:
+        draw_eye(img, glow, ke)
+        draw_tree_icon(img, 200, EYE_C[1], 1.0, 0.0, ke)
+        kr = ramp(t, IMAGE_K - 0.1, 0.3)
+        if kr > 0.01:
+            for (sx, sy) in ((200, EYE_C[1] - 82), (200, EYE_C[1] + 78)):
+                lam = (EYE_C[0] + EYE_R - 22 - sx) / (LENS[0] - sx)
+                ex, ey = sx + (LENS[0] - sx) * lam, sy + (LENS[1] - sy) * lam
+                line(img, sx, sy, sx + (ex - sx) * kr, sy + (ey - sy) * kr, C3(YEL, 0.8 * ke), 4)
+            draw_tree_icon(img, EYE_C[0] + EYE_R - 52, EYE_C[1], 0.42, math.pi, kr)
+            if t > UPSIDE_K - 0.1:
+                circle(glow, (EYE_C[0] + EYE_R - 52) / 2, EYE_C[1] / 2, 40, C3(YEL, 0.6 * pop_k(t, UPSIDE_K, 1.0)), s=1.0)
+        chip(img, EYE_C[0] - 60, EYE_C[1] + EYE_R + 70, tx('UPSIDE DOWN!', YEL, 40), YEL, ramp(t, UPSIDE_K - 0.1, 0.25) * ke,
+             pop_k(t, UPSIDE_K))
+    if t >= NEXT_K - 0.1:
+        blit(img, SPR_PART7, W / 2, 1180, opacity=ease_out3((t - NEXT_K + 0.1) / 0.3))
     kc = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
     if kc > 0.01:
-        blit(img, tx('CAN YOU WIGGLE YOUR EARS?', WHITE, 44), 540, 512, opacity=kc)
-        for x, key, col in ((298, 'YES!', GREEN), (782, 'NOPE', ROSE)):
+        blit(img, tx('IS YOUR STOMACH GROWLING NOW?', WHITE, 44), 540, 512, opacity=kc)
+        for x, key, col in ((298, 'YES', ROSE), (782, 'NOT YET', GREEN)):
             rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
             rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
-            blit(img, fit(tx(key, WHITE, 46), 400), x, 607, opacity=kc)
-        blit(img, tx('COMMENT BELOW', M_LIGHT, 36), 540, 690, opacity=kc)
+            blit(img, tx(key, WHITE, 46), x, 607, opacity=kc)
+        blit(img, sm('COMMENT BELOW', M_LIGHT, 32), 540, 690, opacity=kc)
 
 
-# ------------------------------------------------------------------ labels, scenes, frame
-LABELS = [('MUSCLE', ROSE, 175, 640, lambda t: (350, 640), MUSCLE_B - 0.05, T['C'] - 0.4),
-          ('FIBERS', WHITE, 175, 935, lambda t: (600 - fib_len(t) / 2, 935), FIBERS_B - 0.05, T['C'] - 0.4),
-          ('THREADS', ACTIN, 175, 1225, lambda t: (330, 1205), THREADS_B - 0.05, T['C'] - 0.4),
-          ('THIN THREADS', ACTIN, 285, 1332, lambda t: (SAR_C[0] - LZ0 + sar_off(t) + 70, SAR_C[1] + 182), THIN_C - 0.05, T['D'] - 0.4),
-          ('THICK THREADS', MYO_HI, 790, 1332, lambda t: (SAR_C[0] + 120, SAR_C[1] + 129), THICK_C - 0.05, T['D'] - 0.4),
-          ('BICEPS', ROSE, 830, 700, lambda t: bic_top(de_geo(t)), FIBER_D - 0.05, T['E'] - 0.35),
-          ('TENDON', WHITE, 850, 1240, lambda t: tendon_pt(de_geo(t)), PULLS_D - 0.05, T['E'] - 0.35),
-          ('BONE', YEL, 860, 830, lambda t: forearm_pt(de_geo(t)), BONE_W - 0.05, T['E'] - 0.35),
-          ('BICEPS', ROSE, 830, 700, lambda t: bic_top(de_geo(t)), PAIRS_E - 0.05, T['F'] - 0.35),
-          ('TRICEPS', VIOLET, 400, 1262, lambda t: tri_bot(de_geo(t)), PAIRS_E + 0.2, T['F'] - 0.35),
-          ('ELBOW', YEL, 850, 1180, lambda t: tuple(de_geo(t)['E']), ELBOW_E - 0.05, STRAIGHT_E - 0.15),
-          ('TRICEPS', VIOLET, 440, 1290, lambda t: tri_bot(f_geo(t)), PULL_F - 0.05, T['G'] - 0.35),
-          ('JOINT', YEL, 660, 1290, lambda t: tuple(f_geo(t)['E']), JOINT_F - 0.1, T['G'] - 0.35)]
+LABELS = [('MUSCLE WALL', ROSE, 850, 1165, lambda t: (690, 1072), MADE_A - 0.05, PART_S - 0.3),
+          ('MUSCLE', ROSE, 230, 1225, lambda t: (460, 1118), MUSC_B - 0.05, EMPTY_B - 0.1),
+          ('HYDROCHLORIC ACID', ACID, 300, 700, lambda t: (330, 960), HCL_D - 0.05, T['E'] - 0.3),
+          ('CHYME', CHYME, 860, 1160, lambda t: (640, 990), CHYME_E - 0.1, T['F'] - 0.3),
+          ('NEW CELLS', GREEN, 190, 990, lambda t: (90, 1150), RENEW_H - 0.1, T['I'] - 0.3),
+          ('OLD CELLS', M_LIGHT, 870, 990, lambda t: (990, 1110), SURF_H - 0.1, T['I'] - 0.3),
+          ('PYLORUS', YEL, 260, 640, lambda t: XI.pt(-300, 24), RING_I - 0.05, T['K'] - 0.3),
+          ('SMALL INTESTINE', SI_COL, 800, 1290, lambda t: XI.pt(20, 385), SMALL_I - 0.05, T['K'] - 0.2)]
 
-SCENES = [(0.0, scene_hook), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_inside), (T['C'] - 0.15, scene_sarcomere),
-          (T['D'] - 0.15, scene_arm), (T['F'] - 0.15, scene_push), (T['G'] - 0.15, scene_team), (T['H'] - 0.15, scene_heat),
-          (T['I'] - 0.15, scene_auto), (T['K'] - 0.15, scene_teaser)]
-
+SCENES = [(0.0, scene_hook), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_bag), (T['C'] - 0.15, scene_churn),
+          (T['D'] - 0.15, scene_juice), (T['E'] - 0.15, scene_pepsin), (T['F'] - 0.15, scene_off), (T['G'] - 0.15, scene_mucus),
+          (T['H'] - 0.15, scene_renew), (T['I'] - 0.15, scene_exit), (T['K'] - 0.15, scene_teaser)]
 
 FADE = 0.25
 
@@ -1074,3 +954,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

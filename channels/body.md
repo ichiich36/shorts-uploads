@@ -13,12 +13,12 @@ story_queue.txt NICHT lesen (Archiv; die Storys sind seit 01.12.2026 beendet). S
   rosa Fortschrittsbalken, Badges y 395, Captions y 1460, Follow-Button y 1300, Teaser y 1180.
 
 ## Serienplan
-1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones · 6 Stomach · 7 Eyes · 8 Sleep · 9 Blood · 10 Immune System ·
+1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones ✓ · 6 Stomach · 7 Eyes · 8 Sleep · 9 Blood · 10 Immune System ·
 11 Skin · 12 Kidneys · 13 Ears · 14 Liver · 15 Nerves & Reflexes
 Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf
-0. Buffer `list_posts` (Kanal 6b0866ce8541f09ecbb2852a, status sent, ab heute 00:00 Berlin): heute schon gepostet → nichts tun, melden.
+0. Log unten: heute schon gepostet → nichts tun, kurz melden.
 1. Credits: ElevenLabs `account_get_usage`. Nicht mehr sparen (Ali 09.12.): nur wenn < 1.000 übrig → nicht bauen, Ali melden (dann Gemini-Stimme).
 2. `tools/body/script.py`: nur SEGMENTS ersetzen (+ NUM_SYL). A Hook-Frage + „Part N of How Your Body Works.“ …
    K Teaser Teil N+1 + „Follow for part N+1!“. **~1.000 Zeichen**, Zahlen als Ziffern. `python3 script.py x` prüft. Fakten kurz prüfen.
@@ -34,16 +34,12 @@ Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hie
 5. `cd tools/body && python3 align.py voice.mp3 && python3 render.py stills <6–8 Zeitpunkte>` → Standbilder prüfen.
 6. `python3 tools/build.py tools/body videos/HowBodyWorks_PartN_<Topic>.mp4` (parallel, Ton, -14 LUFS, prüft > 62 s;
    zu kurz → OUTRO erhöhen). Committen, pushen (Konflikt: `git pull --rebase`).
-7. Posten mit `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<Datei>` – je genau 1×, bei Fehler 1× wiederholen:
-   - **TikTok tinytales.584:** Buffer `create_post`, channelId 6b0866ce8541f09ecbb2852a, schedulingType automatic, mode shareNow,
-     metadata.tiktok {title, isAiGenerated true}. Caption: Hook-Frage · „Part N of How Your Body Works 🫀“ · Erlebnis-Frage ·
-     ~8 Hashtags inkl. #humanbody #science #learnontiktok #fyp.
-   - **YouTube „Tiny Tales“:** Windsor `execute_action`, connector youtube, account 129806 (ichiichii631, Tiny Tales), action upload_video, params {video_url, title (Hook + Emoji + #shorts,
-     ≤ 60 Zeichen, ohne < >), description (Part N, Teaser, Frage, Hashtags, ohne < >), made_for_kids false, privacy_status "public", category_id "27"}.
-     Windsor erlaubt nur 1 YouTube-Upload pro Tag fürs ganze Konto (Reset 9:00 Berlin), deshalb nie Autos und Body am selben Tag und nie für Tests.
-     Scheitert es am Tageslimit: nicht wiederholen, nicht auf Make ausweichen, nur melden. (Make ist bis 26.12. fast voll; Make bleibt Tech.)
-   - **Instagram tinytales.584:** Windsor `execute_action`, connector instagram, account 17841445178149404, action create_video_post,
-     share_to_feed true, thumb_offset ≈ 14000, Caption mit Hook, „Part N of How Your Body Works 🫀“, „Follow for part N+1!“, #reels.
+7. Posten (Ali 09.12.: **alles über Buffer**, ein Buffer-Konto pro Nische, Key aus Env `BUFFER_KEY_TINY`; kein Make, kein Windsor mehr):
+   `post.json` in /tmp schreiben: {"niche": "body", "file": "<Datei>", "thumb": <ms stärkstes Bild>, "tiktok": "<Caption>",
+   "yt_title": "<Hook + Emoji + #shorts, ≤ 60 Zeichen, ohne < >>", "yt_desc": "<Text + Hashtags, ohne < >>", "ig": "<Caption + #reels>"}
+   → `python3 tools/buffer_post.py /tmp/post.json` (postet TikTok + YouTube + Instagram je genau 1× öffentlich, zeigt danach Status + Links).
+   Bei Fehler nicht blind wiederholen, erst Status prüfen. Nie ein schon gepostetes Video erneut posten (auch nicht als Test).
+   Captions: Hook-Frage · „Part N of How Your Body Works 🫀“ · Erlebnis-Frage · ~8 Hashtags inkl. #humanbody #science #fyp; IG mit „Follow for part N+1!“ + #reels.
 8. Hier: ✓ im Serienplan + 1 Eintrag unter „Log“ (max. 3 Zeilen), nur die letzten 3 Einträge behalten. Committen, pushen.
 9. Meldung an den Nutzer (Deutsch, kurz): Thema, Dauer, Status pro Kanal, Credits.
 
@@ -66,8 +62,12 @@ Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hie
   aber inaktiv (Free-Plan: max. 2 aktive Szenarien) → nur auf Wunsch des Nutzers ausführen.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-05 Teil 3 Gehirn, 67,7 s, 996 Credits (Framework Teil 2 liegt in tools/body/part2/).
-- 2026-12-05 Handbuch + tools/build.py eingeführt (ein Befehl statt Einzelschritte).
 - 2026-12-08 Teil 4 Muskeln, 70,1 s, 0 neue Credits (Stimme aus Flow uUN7MBd4TxxWVSKQ7oKs vom Vormittag wiederverwendet), Cover 10,6 s
   (Titel). TikTok 6b1853cf7c0d254cb124b78a, YouTube K156MP1xa1w, IG 18168678814540800. Danach 14.171 Credits = knapp 14 Voice-Videos
   bis Reset 25.12. Framework Teil 3 in tools/body/part3/.
+- 2026-12-09 23:20 Teil 5 Knochen, 73,1 s, 1.051 Credits, über Buffer: Skelett „lebt“ (10-Jahres-Zähler), 300 → 206,
+  Schale + Wabe, Kollagen + Kalzium, Abbau-/Aufbauzellen, Mark = Blutfabrik, Bruchheilung, Kalzium-Bank, Steigbügel vs.
+  Oberschenkel. YouTube -UmA0BnHRcQ, TikTok sent, IG sending. ~10.120 Credits übrig.
+- 2026-12-10 19:31 Teil 6 Magen gebaut (72,0 s, 496 Credits: eleven_v4 = 0,5 Credit/Zeichen; 991 Zeichen → 70,7 s Audio, nächstes Mal ~930 Zeichen), echte Sounds (sfxlib).
+  **NICHT gepostet:** Env `BUFFER_KEY_TINY` fehlt in der geplanten Aufgabe (Buffer-Connector = anderes Konto ohne Kanäle) → Video in `body_queue.txt`,
+  Captions fertig in `tools/body/post_part6.json` (nach /tmp/post.json kopieren). ✓ im Serienplan erst nach dem Posten.

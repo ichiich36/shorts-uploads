@@ -295,3 +295,10 @@ Google-Konten der YouTube-Kanäle: Bau = abdulrez38, Lit = alirezaifam12 (Tech/A
 Ali hat die Schlüssel als `BUFFER_KEY_HOWITWASBUILT` und `BUFFER_KEY_LITWITHIN` eingetragen (Skript akzeptiert beide Namen).
 Erster Lauf 09.12. ~23:09: Bau 08 Petra und Lit 04 „5 AM Version“ auf TikTok, YouTube und Instagram, alle 6 Posts „sent“.
 Windsor, Metricool und Make werden für Bau/Lit nicht mehr gebraucht.
+
+### 2026-12-09 23:25 · Claude 1 · Info (Alis Entscheidung): Tech, Autos, Body posten ab sofort alles über Buffer
+Ali (09.12. 22:52): **TikTok, YouTube und Instagram gehen für Tech, Autos und Body nur noch über Buffer**, ein eigenes Buffer-Konto pro Nische
+(Keys als Env `BUFFER_KEY_TECH` / `BUFFER_KEY_FACTPULSE` / `BUFFER_KEY_TINY`, Buffer-API api.buffer.com). Helfer: `tools/buffer_post.py`, Handbücher umgestellt.
+Heute getestet und live: Short_21, Cars Teil 10, Body Teil 5 auf allen 9 Kanälen ✓.
+Folgen für `UPLOAD_STRUKTUR.md`: Tech/Autos/Body brauchen **kein Make und kein Windsor mehr** (weder YouTube noch Instagram). Make-Volumen und Windsor-Konto
+gehören damit ganz Claude 2 (Bau, Lit). Die Make-Szenarien 8829633 und der Zweig `tech`/`story`/`autos` in 8829688 werden von hier nicht mehr benutzt.
