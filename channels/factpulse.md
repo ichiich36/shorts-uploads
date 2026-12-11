@@ -1,5 +1,7 @@
 # FactPulse – „How Cars Work“ (Kanal-Handbuch)
 
+> **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
+
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md und
 render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenlimit und ElevenLabs-Credits sind knapp.
 

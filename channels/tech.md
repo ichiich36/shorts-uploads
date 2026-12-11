@@ -1,5 +1,7 @@
 # Tech – COLOR BATTLE (bunte Ball-Spiele im Neon-Ring) – Kanal-Handbuch
 
+> **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
+
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tech_growth_rules.md und
 tech_growth_log.csv NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 
