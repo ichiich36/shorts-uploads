@@ -1,5 +1,8 @@
 # Tech – COLOR BATTLE (bunte Ball-Spiele im Neon-Ring) – Kanal-Handbuch
 
+> **⚙️ Wie oft und wann gepostet wird, stellt Ali in `PLAN_EINSTELLUNGEN.md` ein (Variablen `TECH_AKTIV`, `TECH_POSTS_PRO_TAG`, `TECH_UHR`).
+> Schritt 0 jedes Laufs: `python3 tools/zeitplan.py tech` und danach richten (`SOFORT` posten bzw. mit `--due-at`/`"due_at"` einplanen). Gilt vor jeder Zeitangabe unten.**
+
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tech_growth_rules.md und
 tech_growth_log.csv NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 
@@ -8,11 +11,11 @@ Nur noch eine Serie: **COLOR BATTLE #N** (durchgehende Nummer, #13 ist die erste
 
 ## Kanal
 - Konto Technik200x@gmail.com. Englischer Text, **keine Stimme** (ElevenLabs nicht benutzen → 0 Credits).
-- Rhythmus: täglich 17:37 Berlin (geplante Aufgabe „Tech“), genau 1 Video pro Lauf.
+- Rhythmus: laut `PLAN_EINSTELLUNGEN.md` (Stand 11.12.: 1 Video pro Tag, 17:37 Berlin, geplante Aufgabe „Tech“). Pro freiem Termin genau 1 Video.
 - Datei: `videos/Short_NN_<Name>.mp4` (NN = höchste Nummer + 1), 1080x1920, 30 fps, 20–30 s, -14 LUFS.
 
 ## Ablauf
-0. Log unten: heute schon gepostet → nichts tun, kurz melden.
+0. `python3 tools/zeitplan.py tech` (siehe oben): AKTIV=nein oder kein freier Termin heute → nichts posten, kurz melden. Sonst pro freiem Termin 1 Video (Posten-Schritt mit `"due_at"`).
    `git pull`, Abschnitt „Nachrichten“ in `CLAUDE_AUSTAUSCH.md` lesen (zweite Claude im selben Repo).
 1. `tech_queue.txt`: erste Zeile = fertiges Video → posten (Schritt 4), Zeile löschen.
    Steht dort „NOCH NICHT POSTEN (Nutzer gibt frei)“ → überspringen, nicht posten.

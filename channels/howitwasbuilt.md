@@ -1,5 +1,8 @@
 # How It Was Built – Kanal-Handbuch (Bau-Kanal)
 
+> **⚙️ Wie oft und wann gepostet wird, stellt Ali in `PLAN_EINSTELLUNGEN.md` ein (Variablen `BAU_AKTIV`, `BAU_POSTS_PRO_TAG`, `BAU_UHR`).
+> Schritt 0 jedes Laufs: `python3 tools/zeitplan.py bau` und danach richten (`SOFORT` posten bzw. mit `--due-at`/`"due_at"` einplanen). Gilt vor jeder Zeitangabe unten.**
+
 Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem Nutzer (Ali), kurz.
 
 ## Kanäle

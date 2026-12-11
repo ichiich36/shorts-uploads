@@ -3,7 +3,8 @@
     python3 tools/buffer_post.py post.json      # post to all 3 channels, then wait and print status + links
 
 post.json: {"niche": "tech"|"cars"|"body", "file": "<name in videos/>", "thumb": ms,
-            "tiktok": caption, "yt_title": "... #shorts" (<= 60 chars), "yt_desc": text, "ig": caption}
+            "tiktok": caption, "yt_title": "... #shorts" (<= 60 chars), "yt_desc": text, "ig": caption,
+            "due_at": "2026-12-12T17:37:00+01:00"}   # optional: zu dieser Zeit einplanen (aus tools/zeitplan.py), sonst sofort
 API key from env BUFFER_KEY_TECH / BUFFER_KEY_FACTPULSE / BUFFER_KEY_TINY (never write keys into the repo).
 Each post is sent exactly once; do not re-run after an error without checking Buffer first.
 """
@@ -34,6 +35,8 @@ def main():
     key, ch, cat = NICHES[c['niche']]
     base = dict(schedulingType='automatic', mode='shareNow', needsApproval=False,
                 assets=[{'video': {'url': RAW + c['file'], 'metadata': {'thumbnailOffset': int(c.get('thumb', 1000))}}}])
+    if c.get('due_at'):  # PLAN_EINSTELLUNGEN.md: Buffer postet dann pünktlich zur eingestellten Uhrzeit
+        base.update(mode='customScheduled', dueAt=c['due_at'])
     posts = [('tiktok', dict(channelId=ch[0], text=c['tiktok'], metadata={'tiktok': {'isAiGenerated': True}})),
              ('youtube', dict(channelId=ch[1], text=c['yt_desc'], metadata={'youtube': {
                  'title': c['yt_title'], 'privacy': 'public', 'categoryId': cat, 'madeForKids': False,
