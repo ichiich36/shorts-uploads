@@ -1,5 +1,7 @@
 # TinyTales – „How Your Body Works“ (Kanal-Handbuch)
 
+> **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
+
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tools/story*/ und
 story_queue.txt NICHT lesen (Archiv; die Storys sind seit 01.12.2026 beendet). Sparsam arbeiten (Claude-Limit + Credits).
 
