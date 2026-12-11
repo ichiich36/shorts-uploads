@@ -1,0 +1,11 @@
+{"offset": 0.2, "segments": [
+ {"key": "down", "text": "LIFE WILL KNOCK YOU DOWN.", "v0": 0.0, "v1": 1.69, "red": ["DOWN."], "sfx": [{"cat": "impact", "dt": 1.2, "gain": 0.6}, {"cat": "ambience", "dt": 0.0, "gain": 0.25}]},
+ {"key": "hard", "text": "HARD.", "v0": 2.05, "v1": 2.67, "red": ["HARD."], "style": "slam", "sfx": [{"cat": "punch", "dt": 0.2, "gain": 0.7}]},
+ {"key": "ready", "text": "AND IT DOESN'T CARE IF YOU'RE READY.", "v0": 3.15, "v1": 4.97, "red": ["READY."], "style": "soft", "sfx": [{"cat": "ambience", "dt": 0.0, "gain": 0.3}]},
+ {"key": "fall", "text": "YOU WILL FALL. AGAIN AND AGAIN.", "v0": 5.5, "v1": 8.64, "red": ["AGAIN."], "sfx": [{"cat": "impact", "dt": 0.51, "gain": 0.5}, {"cat": "impact", "dt": 1.64, "gain": 0.5}, {"cat": "impact", "dt": 2.75, "gain": 0.5}]},
+ {"key": "seven", "text": "FALL SEVEN TIMES.", "v0": 9.45, "v1": 10.87, "red": ["SEVEN"], "sfx": [{"cat": "punch", "dt": 0.0, "gain": 0.3}, {"cat": "punch", "dt": 0.4, "gain": 0.3}, {"cat": "punch", "dt": 0.8, "gain": 0.3}, {"cat": "punch", "dt": 1.2, "gain": 0.3}]},
+ {"key": "eight", "text": "STAND UP EIGHT.", "v0": 11.25, "v1": 12.69, "red": ["EIGHT."], "sfx": [{"cat": "thunder", "dt": 1.0, "gain": 0.5}, {"cat": "riser", "dt": 0.0, "gain": 0.3}]},
+ {"key": "nobody", "text": "NOBODY REMEMBERS HOW OFTEN YOU FELL.", "v0": 13.45, "v1": 15.32, "red": ["FELL."], "style": "soft", "sfx": [{"cat": "footsteps", "dt": 0.1, "gain": 0.45}]},
+ {"key": "they", "text": "THEY REMEMBER THAT YOU GOT BACK UP.", "v0": 15.75, "v1": 17.8, "red": ["UP."], "sfx": [{"cat": "footsteps", "dt": 0.0, "gain": 0.35}]},
+ {"key": "last", "text": "SO GET UP. ONE MORE TIME!", "v0": 18.4, "v1": 20.75, "red": ["TIME!"], "style": "slam"}
+]}

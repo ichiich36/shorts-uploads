@@ -108,3 +108,45 @@ def figure(img, hip, U, pose, col, lit, face=1, light=(1, -.6), skin=None, hface
     solid(img, arm_m("N"), cloth, lit, light=lt, base=.05)
     solid(img, hand_m("N"), skin, lit * .8 + .2, light=lt, base=.08)
     return J
+
+
+def ik2(p, target, l1, l2, bend=1):
+    """Zwei-Glied-IK in Bildschirm-Winkeln (0 = unten, 90 = rechts). bend=+1 Gelenk zeigt nach rechts/vorne, -1 nach hinten."""
+    dx, dy = target[0] - p[0], target[1] - p[1]
+    D = min(math.hypot(dx, dy), (l1 + l2) * .999)
+    base = math.degrees(math.atan2(dx, dy))
+    k = math.degrees(math.acos(max(-1, min(1, (l1 * l1 + D * D - l2 * l2) / (2 * l1 * D)))))
+    a1 = base + k * bend
+    m = (p[0] + math.sin(math.radians(a1)) * l1, p[1] + math.cos(math.radians(a1)) * l1)
+    return a1, math.degrees(math.atan2(target[0] - m[0], target[1] - m[1]))
+
+
+def arm_to(hip, U, P, target, s="N", face=1, bend=-1):
+    """Arm so beugen, dass das Handgelenk auf target liegt (z. B. Hände am Boden). Ändert P und gibt es zurück."""
+    J = joints(hip, U, P, face)
+    a1, a2 = ik2(J["arm0"], target, L_UA * U, L_FA * U, bend * face)
+    P["ua" + s] = a1 * face; P["fa" + s] = a2 * face
+    return P
+
+
+# Vierfüßlerstand (Knie und Hände am Boden) und Kniestand; hip-Höhe über Boden = HIP_ALL4 * U
+ALL4 = dict(STAND, torso=97, head=125, thN=2, shN=-88, ftN=-95, thF=-2, shF=-92, ftF=-95, haN=95, haF=95)
+HIP_ALL4 = 50.5
+KNEE_UP = dict(STAND, torso=176, head=172, thN=90, shN=0, ftN=90, thF=0, shF=-90, ftF=-95)
+
+
+def walk_pose(dist, U, x0, ground_y, stride=70.0, rise=0.0, tread=None, face=1):
+    """Gehen (rise=0) oder Treppensteigen: dist = zurückgelegte Strecke in cm. Liefert hip und pose; Füße per IK exakt am Boden."""
+    half = stride / 2
+    k = math.floor(dist / half); fr = dist / half - k
+    def foot(i):
+        return (x0 + face * (i * half + 12) * U, ground_y - (i * rise + L_ANK - .5) * U)
+    a = foot(k); b0, b1 = foot(k - 1), foot(k + 1); pb = ease(fr)
+    b = (lerp(b0[0], b1[0], pb), lerp(b0[1], b1[1], pb) - math.sin(pb * math.pi) * (10 + rise * .9) * U)
+    hip = (lerp(a[0], b1[0], fr * .5) - face * 4 * U, min(a[1], b[1]) - 86 * U + 2.5 * U * math.sin(fr * math.pi) + (0 if rise == 0 else 2 * U))
+    thA, shA = leg_ik(hip, a, U, face); thB, shB = leg_ik(hip, b, U, face)
+    near, far = ((thB, shB), (thA, shA)) if k % 2 == 0 else ((thA, shA), (thB, shB))
+    sw = math.cos(dist / stride * 2 * math.pi)
+    P = dict(STAND, torso=176, head=174, thN=near[0], shN=near[1], thF=far[0], shF=far[1],
+             uaN=-22 * sw, faN=-22 * sw + 18, uaF=22 * sw, faF=22 * sw + 18)
+    return hip, P

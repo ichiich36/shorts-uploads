@@ -57,3 +57,10 @@ Benötigt: `pip install opencv-python-headless`.
 - `tools/litwithin/align.py stimme.mp3 "transcript"`: Wortzeiten offline (pip install pocketsphinx), zeigt auch, was NACH dem Transkript noch gesprochen wird. **Achtung:** Am 10.12. hat Gemini die Regieanweisung „Joyful explosion: full power, cheering, triumphant“ am Ende mit vorgelesen; glitch.py merkt das nicht. Immer align.py laufen lassen und VCUT hinter das letzte Transkript-Wort setzen. In den DIRECTOR'S NOTES keine Doppelpunkt-Sätze am Ende, die wie Text klingen.
 - Gemini-Textmodelle (für Transkription) waren am 10.12. abends alle 503; align.py braucht kein Netz.
 - Renderzeit: ~3 s pro Frame und Kern, 23 s Video ≈ 10 min mit Pool(4).
+
+## Bausteine (Stand 11.12., Video 07)
+- `fig.py` neu: `ik2()` (Zwei-Glied-IK), `arm_to()` (Hände exakt auf Boden/Objekt), Posen `ALL4` (Vierfüßler, Hüfte `HIP_ALL4` cm über Boden) und `KNEE_UP` (Kniestand), `walk_pose(dist, U, x0, boden)` für Gehen und Treppen.
+- `v07/film_07.py`: Sturm-Bausteine `rain()`, `bolt()` (Blitz), `wet_ground()` (nasser Boden mit Spiegelung), `splash()`, Sturz/Aufstehen als Ablauf `fall_state(t)` / `rise_state(t)`, Faust (`shot_hard`), Handabdrücke in Aufsicht (`handprint`).
+- **Gehen:** Bei `camera()` mit Zoom 1 kann die Kamera nicht seitlich folgen (Klemme am Bildrand). Deshalb die Welt verschieben (`x0 = 380 - dist * U`), die Figur bleibt im Bild.
+- **Stimme zu kurz:** Gemini spricht kurze Skripte sehr schnell (07 v1: 14 s statt 22 s). In den Notes „take your time, speak slower, one-second pauses“ und lieber 1–2 Sätze mehr. Am Ende der Notes „Read ONLY the transcript“, dann wurde keine Regieanweisung mehr vorgelesen.
+
