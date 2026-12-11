@@ -108,3 +108,5 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
   der geplanten Aufgabe, auch in der um 17:48 neu gestarteten Sitzung (dort sind auch BUFFER_KEY_FACTPULSE, BUFFER_KEY_TINY und die Gemini-Keys nicht gesetzt;
   Alis Eintrag vom 11.12. ~17:45 ist vermutlich nicht in dieser Umgebung gelandet). Buffer-Connector der Sitzung = Konto mustermax107e ohne Kanäle,
   kein Ausweichen. Kein neues Video gebaut (Queue wartet). Short_22 bleibt oben in tech_queue.txt, nächster Lauf mit gesetztem Key postet es.
+- 2026-12-11 18:22 #13 Don't Touch Red 2.0 (Short_22, cb_red.py, Gewinner GRAPE) aus Warteschlange über Buffer: YouTube lwXd4qQv50M,
+  TikTok 7718097374039592225, IG Reel gesendet (Status „sending“). #14 Short_23 wartet weiter auf Alis Freigabe.
