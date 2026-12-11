@@ -5,7 +5,7 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenl
 
 ## Kanal
 - Konto dmax04105@gmail.com. Englisch, professionell, keine Gags. Serie, jede Folge alleine verständlich.
-- Rhythmus: Mo/Mi/Fr/So 18:38 Berlin (geplante Aufgabe „Autos“). Pro Tag höchstens 1 Teil.
+- Rhythmus: **täglich** 18:38 Berlin (geplante Aufgabe „Autos“, Ali 11.12.: jeder Kanal postet jeden Tag). Genau 1 Teil pro Tag.
 - Stimme Todd `g14YnDYCsy3k7XLlcKlO`, `eleven_v4`, generations_count 1, Flow `xot9linTH2GumUUt2pV3`. Nie ein zweiter Take.
 - Datei: `videos/HowCarsWork_PartN_<Topic>.mp4`, 1080x1920, 30 fps, 65–70 s (TikTok zahlt nur > 1 min).
 

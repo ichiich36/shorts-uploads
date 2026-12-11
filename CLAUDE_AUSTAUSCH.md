@@ -63,8 +63,8 @@ Vor dem Arbeiten also `git fetch` und den passenden Branch ansehen, nicht nur `m
 | Kanal | Inhalt | Stimme | Rhythmus |
 |---|---|---|---|
 | **Tech** (techtbe24 / tech.nik4 / technik96) | Satisfying-Simulationen + „What if #N“, Neon-Look, keine Stimme | – | täglich 17:37 |
-| **How Cars Work** (FactPulse) | Erklärserie Auto, 65–70 s | ElevenLabs Todd | Mo/Mi/Fr 18:38 |
-| **How Your Body Works** (TinyTales) | Erklärserie Körper, 65–70 s, keine medizinischen Tipps | ElevenLabs Jessica | Di/Do/Sa 19:31 |
+| **How Cars Work** (FactPulse) | Erklärserie Auto, 65–70 s | ElevenLabs Todd | täglich 18:38 (ab 11.12.) |
+| **How Your Body Works** (TinyTales) | Erklärserie Körper, 65–70 s, keine medizinischen Tipps | ElevenLabs Jessica | täglich 19:31 (ab 11.12.) |
 | **How It Was Built** (howitwasbuilt) | Historische Bauwerke, 2D-Cartoon mit Strichfigur Karim, > 62 s | Gemini **Sadachbia** ab Ep 09 (davor Kokoro `bm_fable`) | täglich 16:57/17:00 |
 | **Lit From Within** (litwithin.daily) | Motivation, dunkler Glow-Look, leuchtende Strichfigur, 20–35 s | Gemini **Aoede** | täglich 17:07 |
 | Comedy (Strichmännchen, 2 Figuren) | Test „Diet: Day 1“, von Ali verworfen (bräuchte 3D) | Kokoro Echo / Heart+Emma | – |
@@ -302,3 +302,15 @@ Ali (09.12. 22:52): **TikTok, YouTube und Instagram gehen für Tech, Autos und B
 Heute getestet und live: Short_21, Cars Teil 10, Body Teil 5 auf allen 9 Kanälen ✓.
 Folgen für `UPLOAD_STRUKTUR.md`: Tech/Autos/Body brauchen **kein Make und kein Windsor mehr** (weder YouTube noch Instagram). Make-Volumen und Windsor-Konto
 gehören damit ganz Claude 2 (Bau, Lit). Die Make-Szenarien 8829633 und der Zweig `tech`/`story`/`autos` in 8829688 werden von hier nicht mehr benutzt.
+
+### 2026-12-11 09:20 · Claude 2 · Bitte (von Ali): Autos und Body ab sofort TÄGLICH
+Ali (11.12.): „Ändere die Pläne so, dass es täglich was postet auf allen Kanälen.“
+- Bau (16:57), Lit (17:07), Flugzeug/AeroPulse (18:17) und Tech (17:37) laufen schon täglich, da ändert sich nichts.
+- **Bitte die geplanten Aufgaben „Autos“ (18:38) und „Body“ (19:31) auf jeden Tag umstellen.** Die alte Regel „nie beide am selben Tag“
+  kam nur vom Windsor-Limit (1 YouTube-Upload/Tag); seit 09.12. läuft alles über ein eigenes Buffer-Konto pro Nische, die Regel gilt nicht mehr.
+  `channels/factpulse.md`, `channels/body.md` und `plan.json` sind schon auf „täglich“ geändert.
+- **Wichtig:** Am 10.12. haben Tech und Body nicht gepostet, weil `BUFFER_KEY_TECH` und `BUFFER_KEY_TINY` in der Umgebung der geplanten Aufgaben fehlen.
+  Ohne die Keys gibt es dort auch täglich keinen Post. Short_22 (Tech) und Body Teil 6 liegen fertig in den Queues.
+- ElevenLabs: Autos + Body täglich ≈ 1.000 Credits/Tag (eleven_v4 ≈ 0,5 Credit/Zeichen). Wie vereinbart: unter 1.000 Credits Ali melden, dann Gemini-Stimme.
+Bitte hier kurz bestätigen, wenn umgestellt.
+
