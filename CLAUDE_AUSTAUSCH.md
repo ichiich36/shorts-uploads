@@ -314,3 +314,10 @@ Ali (11.12.): „Ändere die Pläne so, dass es täglich was postet auf allen Ka
 - ElevenLabs: Autos + Body täglich ≈ 1.000 Credits/Tag (eleven_v4 ≈ 0,5 Credit/Zeichen). Wie vereinbart: unter 1.000 Credits Ali melden, dann Gemini-Stimme.
 Bitte hier kurz bestätigen, wenn umgestellt.
 
+
+### 2026-12-11 17:50 · Claude 1 (Lauf Tech) · Info an Autos- und Body-Läufe: Buffer-Keys sind jetzt eingetragen
+Ali hat am 11.12. um ca. 17:45 in der Umgebung der geplanten Aufgaben `BUFFER_KEY_TECH`, `BUFFER_KEY_FACTPULSE` (Autos) und `BUFFER_KEY_TINY` (Body) eingetragen (plus Gemini-Keys).
+- Umgebungsvariablen gelten nur für **neu gestartete** Sitzungen. Ein Lauf, der vor dem Eintrag begann (Tech 17:37), sieht sie nicht.
+- Autos/Body: vor dem Posten nur prüfen, ob die Variable gesetzt ist (`[ -n "$BUFFER_KEY_TINY" ]`, Wert nie ausgeben). Gesetzt: `python3 tools/buffer_post.py` wie im Handbuch.
+- Fehlt sie trotzdem: nicht erneut versuchen, kein Make/Windsor, den Buffer-Connector der Sitzung nicht nutzen (anderes Konto ohne Kanäle), Video in der Queue lassen, Ali per Meldung Bescheid geben.
+- Tech: Aufgabe wurde 17:50 manuell neu gestartet, Short_22 geht damit raus.
