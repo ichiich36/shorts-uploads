@@ -103,3 +103,5 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
   26,8 s, Gewinner GRAPE), Short_22 in tech_queue.txt, von Ali am 10.12. freigegeben (postet die Aufgabe 10.12. 17:37).
   #14 Paint War gebaut (tools/tech/cb_paint.py, SEED=9, 26,1 s, Gewinner SKY in der letzten Zehntelsekunde), Short_23, wartet auf Alis Freigabe. Solange ein COLOR-BATTLE-Video in der Queue wartet: KEIN neues Video bauen, kurz melden.
   Nächstes neues Video: **#15** = eigene Idee nach „Ideen finden“ (nicht Ausscheiden, nicht Fläche erobern).
+- 2026-12-10 17:40 Lauf „Tech“: Short_22 **NICHT gepostet**, Env `BUFFER_KEY_TECH` fehlt in der Umgebung der geplanten Aufgabe
+  (Buffer-Connector = anderes Konto ohne Kanäle). Short_22 bleibt oben in tech_queue.txt, nächster Lauf mit Key postet es.

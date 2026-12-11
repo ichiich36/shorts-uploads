@@ -6,7 +6,8 @@ story_queue.txt NICHT lesen (Archiv; die Storys sind seit 01.12.2026 beendet). S
 ## Kanal
 - Konto ichiichii631@gmail.com (früherer Story-Kanal). Englisch, sachlich, **nur erklären, wie der Körper funktioniert –
   keine medizinischen Ratschläge, keine Gesundheitstipps.**
-- Rhythmus: Di/Do/Sa 19:31 Berlin (geplante Aufgabe „Body“). Pro Tag höchstens 1 Teil.
+- Rhythmus: **täglich** 19:31 Berlin (geplante Aufgabe „Body“, Ali 11.12.: jeder Kanal postet jeden Tag). Genau 1 Teil pro Tag.
+  Liegt in `body_queue.txt` ein fertiges Video, zuerst das posten.
 - Stimme Jessica `cgSgspJ2msm6clMCkdW9`, `eleven_v4`, generations_count 1, vorher `creative_create_flow`. Nie ein zweiter Take.
 - Datei: `videos/HowBodyWorks_PartN_<Topic>.mp4`, 1080x1920, 30 fps, 65–70 s.
 - Design = Auto-Serie, Akzent Rosa ROSE (251,113,133): Header „HOW YOUR BODY WORKS“ + „PART N: THE …“ (gelb),
@@ -62,10 +63,12 @@ Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hie
   aber inaktiv (Free-Plan: max. 2 aktive Szenarien) → nur auf Wunsch des Nutzers ausführen.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-05 Handbuch + tools/build.py eingeführt (ein Befehl statt Einzelschritte).
 - 2026-12-08 Teil 4 Muskeln, 70,1 s, 0 neue Credits (Stimme aus Flow uUN7MBd4TxxWVSKQ7oKs vom Vormittag wiederverwendet), Cover 10,6 s
   (Titel). TikTok 6b1853cf7c0d254cb124b78a, YouTube K156MP1xa1w, IG 18168678814540800. Danach 14.171 Credits = knapp 14 Voice-Videos
   bis Reset 25.12. Framework Teil 3 in tools/body/part3/.
 - 2026-12-09 23:20 Teil 5 Knochen, 73,1 s, 1.051 Credits, über Buffer: Skelett „lebt“ (10-Jahres-Zähler), 300 → 206,
   Schale + Wabe, Kollagen + Kalzium, Abbau-/Aufbauzellen, Mark = Blutfabrik, Bruchheilung, Kalzium-Bank, Steigbügel vs.
   Oberschenkel. YouTube -UmA0BnHRcQ, TikTok sent, IG sending. ~10.120 Credits übrig.
+- 2026-12-10 19:31 Teil 6 Magen gebaut (72,0 s, 496 Credits: eleven_v4 = 0,5 Credit/Zeichen; 991 Zeichen → 70,7 s Audio, nächstes Mal ~930 Zeichen), echte Sounds (sfxlib).
+  **NICHT gepostet:** Env `BUFFER_KEY_TINY` fehlt in der geplanten Aufgabe (Buffer-Connector = anderes Konto ohne Kanäle) → Video in `body_queue.txt`,
+  Captions fertig in `tools/body/post_part6.json` (nach /tmp/post.json kopieren). ✓ im Serienplan erst nach dem Posten.
