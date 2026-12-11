@@ -82,3 +82,19 @@ Kopf (Zeilen 1–300) = stil-v2-Helfer (worker, wHand2, workerFace, held, cam, m
 | MARK / masonMark | 482 / 483 | Steinmetzzeichen, ein Strich pro Schlag (n = Anzahl fertiger Striche) |
 Karim-Outfit neu: `medieval` (Kittel mit Falten, Leinenkragen, Ledergürtel, Tasche, Winkeleisen, Filzkappe).
 song.js: komplett aus tools/audio (Musik documentary, Ambience-Fenster Feuer/Menge/Wasser/Baustelle, Effekte chisel/impact/rope/boom). Start mit `SFXLIB=<repo>/tools/audio/sfxlib`.
+
+## ep10/film.js (Eiffelturm, 11.12.2026, neueste Vorlage: Eisen, Paris 1880er, Werkstatt)
+Kopf Zeilen 1–358 = ep09b-Kopf (Helfer, setDay, daySky, groundV2, house/town, block, board/chalk/arrow). Karim-Outfit neu: `belle` (blaues Arbeitshemd, Weste, rotes Halstuch, Schiebermütze).
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| TWf / TIf | 364 / 365 | Eiffelturm-Profil: halbe Außenbreite und Bein-Innenkante je Höhe u (0 Boden … 1 Spitze), in Anteilen von h |
+| eiffel(ctx,cx,yb,h,o) | 366 | Turm in Frontansicht, Gitterwerk durchsichtig; build 0..1 (Bauhöhe), plat 0/1/2, rails (Aufzugschienen), col; gibt {Y,Xo,Xi} zurück |
+| woodTower | 409 | Holz-Stützturm (Fachwerk), steht auf dem Boden |
+| creeper | 419 | kleiner Kletterkran mit Ausleger, Seil, Haken |
+| girder | 430 | Gitterträger (Gurte, Zickzack, Nieten) in beliebigem Winkel |
+| hauss / city / cobbles | 441 / 460 / 462 | Pariser Mietshaus mit Mansarddach, Häuserzeile, Kopfsteinpflaster |
+| horse2 / wagon | 469 / 494 | Zugpferd im Stil v2 (Schritt-Animation), Pritschenwagen mit Speichenrädern und Träger |
+| __CAP | 505 | Schiebermütze für alle worker() (cap:false = ohne) |
+| step01 / sparks / champ | 511 / 513 / 517 | Zähler „wie viele Treffer schon“, Funken (heißes Eisen), Marsfeld = Stadt + Wiese |
+| uAtInner | 691 | Höhe u, in der eine senkrechte Stütze bei x die Bein-Innenkante trifft |
+Szenen-Muster: Zeichenbüro (Blatt zeichnet sich selbst), Werkstatt mit Säulenbohrmaschine (Hebel + Bohrer auf Treffer), Schnitt-Baugrube, Hydraulikheber + Sandkasten, Nietkolonne (Schmiede, Fangtrichter, Gegenhalter, Zuschläger), Maler am Bootsmannsstuhl, Funkwellen.

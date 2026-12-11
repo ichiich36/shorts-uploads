@@ -124,3 +124,4 @@
 - 10.12.: Lehre: zwei Threads haben dieselbe Folge gebaut. Vor dem Bauen immer `git fetch` und alle Branches nach `HowItWasBuilt_NN` durchsuchen (`for b in $(git branch -r); do git ls-tree -r --name-only $b | grep HowItWasBuilt_; done`).
 - 10.12. abends: Bau-Ton auf Alis Wunsch leiser: Effekte von 6 auf 13 dB unter der Stimme (fx-GAIN 0.8 → 0.35, Ambience 2.5 → 1.0, Hall 1 → 0.4), Zielwerte im Handbuch.
 - 10.12. abends: Rauschstoß am Ende der Gemini-Stimme wird jetzt automatisch in vo_gemini.py entfernt (Ali: „lautes Rauschen“). Vorlage ep09b damit neu gemischt.
+- 11.12.: Ep10 Eiffelturm an einem Lauf gebaut und gepostet (kein „bereit“ übrig). Neue Eisen-/Paris-Bausteine (eiffel, girder, hauss, horse2, wagon, creeper) + Outfit belle. Fehler vor dem Rendern gefunden: Bohrtisch 1,8 m hoch, Figuren an Nahaufnahme-Kanten, Pferd lief aus dem Bild; Regeln dazu im Handbuch.

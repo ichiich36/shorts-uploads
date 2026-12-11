@@ -33,6 +33,13 @@ kopieren (index.html lädt style.js vor karim.js). `engine/` aus dem Animation-S
 `perch`/`face`/`nod`/`point`, `wHand2`, `llama2`, `hut2`, `peak2`, `ridgeCity2`, `SUB_Y`, `subs`) aus `stil-v2/film.js` übernehmen.
 Pro Szene zuerst `ST.setLight(...)`, dann zeichnen. Vor dem Rendern Standbilder (Totale + Nahaufnahmen) gegen Abschnitt 8–10 der Stil-Datei prüfen.
 
+## Stolperfallen aus Ep10 (Eiffelturm, 11.12.2026)
+- Proportionen: Bühne/Tisch/Werkbank für Karim auf G0 höchstens 0,9 m = 280 px über dem Boden (312 px/m bei KS 0.42). Die erste Bohrmaschine stand 1,8 m hoch, Karim kam nicht ran.
+- Karims Arm reicht ca. 250 Einheiten = 105 px ab Schulter (x+46, G0−330): Werkzeugpunkte dicht an ihn legen, sonst wird der Seil-Arm zur langen Linie.
+- Nahaufnahmen: vorher ausrechnen, welcher x-Bereich sichtbar ist (fx ± 540/z). Liegt eine Figur auf der Kante, fx verschieben oder z erhöhen, bis sie ganz drin oder ganz draußen ist. Figuren über dem Ziel: z ≥ 2 und fy klein (Turmspitze, Kräne).
+- Pferd/Wagen: mit Karim im Vordergrund Gespann auf y 1420 mit s 0.9–0.95, langsam (≤ 30 px/s) fahren lassen, damit das Pferd nie aus dem Bild läuft.
+- Arbeiter mit Kappe: `worker()` zeichnet für Folgen ab 1850 eine Schirmmütze (`globalThis.__CAP`), `cap:false` schaltet sie aus.
+
 ## Alis Kritik – Pflichtlektüre
 **Vor jedem Video `channels/howitwasbuilt_kritik.md` komplett lesen** und vor dem Rendern jeden Punkt an den Standbildern prüfen.
 Neue Kritik von Ali sofort dort ergänzen.
@@ -40,7 +47,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 ## Ablauf
 1. Repo pullen, `channels/howitwasbuilt_kritik.md` lesen. Thema wählen (nicht wiederholen, siehe „Serie“ unten). Skript in `tools/howitwasbuilt/epNN/script.json`
    (`title`, `lines` = 12 Sätze ≈ 12 Szenen, `keys` = gelbe Wörter). Fakten kurz prüfen.
-2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep09b` kopieren (Stil v2 mit echtem Ton, alle Checks bestanden; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
+2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep10` kopieren (Stil v2, echter Ton, leise Effekte; Bauteile Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
    (Helfer mit Zeilennummern + Ablauf in Kurzform), nicht die ganze film.js. Stimme: `vo/script.json` → vo_gemini.py (Sadachbia) → vo_clean → timing.js.
 3. score.js (Ereignisse aus Wort-Zeiten), song.js, film.js (eine Funktion pro Szene + ANG-Nahaufnahme).
 4. Standbilder jeder Szene (Weit + Nah) ansehen. ANG-Nahaufnahme: fy wird auf ≥ 1000/z begrenzt, wer weit oben fokussiert (Fenster, Turm) und keine abgeschnittenen Figuren unten will, braucht z ≥ 2 und fy ≈ 500. Karim steht auf G0 = 1560 (Kopf über den Untertiteln), Arbeiter s 1.0 auf derselben Linie. Dann gegen das Kritik-Handbuch prüfen, korrigieren.
@@ -50,7 +57,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 
 ## Serie
 01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon ✓ (gepostet 07.12.) · 06 Machu Picchu ✓ (gebaut 07.12., tools/howitwasbuilt/ep06) ·
-07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame ✓ (gepostet 10.12. aus dem Thread „Je 2 Videos pro Kanal“, tools/howitwasbuilt/ep09; zweite Fassung ep09b vom Tageslauf = Vorlage, nicht posten) · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat
+07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 10 Eiffel Tower ✓ (gebaut + gepostet 11.12., tools/howitwasbuilt/ep10) · 09 Notre-Dame ✓ (gepostet 10.12. aus dem Thread „Je 2 Videos pro Kanal“, tools/howitwasbuilt/ep09; zweite Fassung ep09b vom Tageslauf = Vorlage, nicht posten) · 10 Eiffel Tower ✓ (gebaut + gepostet 11.12., tools/howitwasbuilt/ep10) · 11 Roman Aqueducts · 12 Angkor Wat
 Posten-Hinweis: Instagram-Posts lassen sich zusätzlich mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen. Nie doppelt posten.
 
 ## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
