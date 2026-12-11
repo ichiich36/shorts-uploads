@@ -1,18 +1,18 @@
-"""Narration script for 'How Cars Work - Part 10: EV battery' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 11: ABS' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "How does an electric car carry enough energy for 300 miles? Part 10 of our car series."),
-    ("B", "Under the floor sits the battery pack: thousands of small lithium-ion cells, wired together."),
-    ("C", "Every cell has 2 sides. The negative anode is made of graphite, the positive cathode of metal oxide."),
-    ("D", "When you charge, lithium ions swim through the liquid electrolyte and park inside the graphite."),
-    ("E", "When you drive, they swim back. Their electrons can't follow inside the cell, so they take the long way: through the motor."),
-    ("F", "One cell gives about 4 volts. Around 100 cells in a row add up to 400 volts."),
-    ("G", "A battery management system watches every cell, balances them, and liquid cooling keeps them from getting too hot."),
-    ("H", "That's also why fast charging slows down after 80 percent: nearly full cells need a gentler current."),
-    ("I", "The whole pack weighs over 1,000 pounds. Flat under the floor, it keeps the car low and stable in corners."),
-    ("K", "Next: ABS, the brakes that refuse to lock. Follow for part 11!"),
+    ("A", "Why can you still steer when you slam on the brakes? Part 11 of our car series."),
+    ("B", "Brake too hard on a wet or icy road, and the wheels lock. A locked tire slides, and a sliding tire can't steer."),
+    ("C", "ABS stops that. Every wheel has a speed sensor: a toothed ring spins past a magnet, and each tooth sends a pulse."),
+    ("D", "A small computer compares all 4 wheels, hundreds of times per second."),
+    ("E", "If one wheel suddenly slows down much faster than the car, it's about to lock."),
+    ("F", "So valves release the brake pressure on that wheel, let it spin up again, then squeeze once more."),
+    ("G", "Release, hold, squeeze: up to 15 times per second. That's the buzzing you feel in the pedal."),
+    ("H", "Why it works: a rolling tire grips the road better than a sliding one. So the car stops straight, and you can still steer."),
+    ("I", "So in an emergency with ABS: stamp on the pedal as hard as you can, keep pushing, and steer around the danger."),
+    ("K", "Next: airbags, from crash to cushion faster than a blink. Follow for part 12!"),
 ]
 
 
@@ -23,7 +23,7 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"300": 3, "10": 1, "2": 1, "4": 1, "100": 3, "400": 3, "80": 2, "1000": 3, "11": 3}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"11": 3, "4": 1, "15": 2, "12": 1}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):

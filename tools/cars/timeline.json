@@ -1,116 +1,116 @@
 {
- "duration": 63.0,
- "audio_len": 62.16,
+ "duration": 62.9,
+ "audio_len": 62.08,
  "words": [
   {
    "seg": "A",
-   "text": "How",
-   "key": "how",
+   "text": "Why",
+   "key": "why",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 0.01,
-   "end": 0.234
+   "start": 0.0,
+   "end": 0.22
   },
   {
    "seg": "A",
-   "text": "does",
-   "key": "does",
+   "text": "can",
+   "key": "can",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 0.234,
-   "end": 0.459
+   "start": 0.22,
+   "end": 0.44
   },
   {
    "seg": "A",
-   "text": "an",
-   "key": "an",
+   "text": "you",
+   "key": "you",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 0.459,
-   "end": 0.683
+   "start": 0.44,
+   "end": 0.661
   },
   {
    "seg": "A",
-   "text": "electric",
-   "key": "electric",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 0.683,
-   "end": 1.188
-  },
-  {
-   "seg": "A",
-   "text": "car",
-   "key": "car",
+   "text": "still",
+   "key": "still",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 1.188,
-   "end": 1.412
+   "start": 0.661,
+   "end": 0.881
   },
   {
    "seg": "A",
-   "text": "carry",
-   "key": "carry",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 1.412,
-   "end": 1.777
-  },
-  {
-   "seg": "A",
-   "text": "enough",
-   "key": "enough",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 1.777,
-   "end": 2.141
-  },
-  {
-   "seg": "A",
-   "text": "energy",
-   "key": "energy",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 2.141,
-   "end": 2.646
-  },
-  {
-   "seg": "A",
-   "text": "for",
-   "key": "for",
+   "text": "steer",
+   "key": "steer",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 2.646,
-   "end": 2.871
+   "start": 0.881,
+   "end": 1.101
   },
   {
    "seg": "A",
-   "text": "300",
-   "key": "300",
-   "syl": 3,
+   "text": "when",
+   "key": "when",
+   "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 2.871,
-   "end": 3.375
+   "start": 1.101,
+   "end": 1.321
   },
   {
    "seg": "A",
-   "text": "miles?",
-   "key": "miles",
+   "text": "you",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.321,
+   "end": 1.542
+  },
+  {
+   "seg": "A",
+   "text": "slam",
+   "key": "slam",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.542,
+   "end": 1.762
+  },
+  {
+   "seg": "A",
+   "text": "on",
+   "key": "on",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.762,
+   "end": 1.982
+  },
+  {
+   "seg": "A",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.982,
+   "end": 2.202
+  },
+  {
+   "seg": "A",
+   "text": "brakes?",
+   "key": "brakes",
    "syl": 2,
    "brk": 1.0,
    "last": false,
-   "start": 3.375,
-   "end": 3.74
+   "start": 2.202,
+   "end": 2.56
   },
   {
    "seg": "A",
@@ -119,18 +119,18 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 4.15,
-   "end": 4.408
+   "start": 2.94,
+   "end": 3.166
   },
   {
    "seg": "A",
-   "text": "10",
-   "key": "10",
-   "syl": 1,
+   "text": "11",
+   "key": "11",
+   "syl": 3,
    "brk": 0.0,
    "last": false,
-   "start": 4.408,
-   "end": 4.666
+   "start": 3.166,
+   "end": 3.675
   },
   {
    "seg": "A",
@@ -139,8 +139,8 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 4.666,
-   "end": 4.924
+   "start": 3.675,
+   "end": 3.901
   },
   {
    "seg": "A",
@@ -149,8 +149,8 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 4.924,
-   "end": 5.182
+   "start": 3.901,
+   "end": 4.127
   },
   {
    "seg": "A",
@@ -159,8 +159,8 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 5.182,
-   "end": 5.441
+   "start": 4.127,
+   "end": 4.353
   },
   {
    "seg": "A",
@@ -169,148 +169,268 @@
    "syl": 2,
    "brk": 1.0,
    "last": true,
+   "start": 4.353,
+   "end": 4.72
+  },
+  {
+   "seg": "B",
+   "text": "Brake",
+   "key": "brake",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.2,
+   "end": 5.441
+  },
+  {
+   "seg": "B",
+   "text": "too",
+   "key": "too",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
    "start": 5.441,
-   "end": 5.86
+   "end": 5.683
   },
   {
    "seg": "B",
-   "text": "Under",
-   "key": "under",
+   "text": "hard",
+   "key": "hard",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.683,
+   "end": 5.924
+  },
+  {
+   "seg": "B",
+   "text": "on",
+   "key": "on",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.924,
+   "end": 6.166
+  },
+  {
+   "seg": "B",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 6.166,
+   "end": 6.407
+  },
+  {
+   "seg": "B",
+   "text": "wet",
+   "key": "wet",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 6.407,
+   "end": 6.649
+  },
+  {
+   "seg": "B",
+   "text": "or",
+   "key": "or",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 6.649,
+   "end": 6.89
+  },
+  {
+   "seg": "B",
+   "text": "icy",
+   "key": "icy",
    "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 6.36,
-   "end": 6.717
+   "start": 6.89,
+   "end": 7.283
   },
   {
    "seg": "B",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 6.717,
-   "end": 6.937
-  },
-  {
-   "seg": "B",
-   "text": "floor",
-   "key": "floor",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 6.937,
-   "end": 7.156
-  },
-  {
-   "seg": "B",
-   "text": "sits",
-   "key": "sits",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 7.156,
-   "end": 7.376
-  },
-  {
-   "seg": "B",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 7.376,
-   "end": 7.596
-  },
-  {
-   "seg": "B",
-   "text": "battery",
-   "key": "battery",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 7.596,
-   "end": 8.09
-  },
-  {
-   "seg": "B",
-   "text": "pack:",
-   "key": "pack",
-   "syl": 1,
-   "brk": 0.7,
-   "last": false,
-   "start": 8.09,
-   "end": 8.31
-  },
-  {
-   "seg": "B",
-   "text": "thousands",
-   "key": "thousands",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 8.62,
-   "end": 9.126
-  },
-  {
-   "seg": "B",
-   "text": "of",
-   "key": "of",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 9.126,
-   "end": 9.438
-  },
-  {
-   "seg": "B",
-   "text": "small",
-   "key": "small",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 9.438,
-   "end": 9.75
-  },
-  {
-   "seg": "B",
-   "text": "lithium-ion",
-   "key": "lithium-ion",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 9.75,
-   "end": 10.451
-  },
-  {
-   "seg": "B",
-   "text": "cells,",
-   "key": "cells",
+   "text": "road,",
+   "key": "road",
    "syl": 1,
    "brk": 0.45,
    "last": false,
-   "start": 10.451,
-   "end": 10.762
+   "start": 7.283,
+   "end": 7.524
   },
   {
    "seg": "B",
-   "text": "wired",
-   "key": "wired",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 7.524,
+   "end": 7.766
+  },
+  {
+   "seg": "B",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 7.766,
+   "end": 8.007
+  },
+  {
+   "seg": "B",
+   "text": "wheels",
+   "key": "wheels",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.007,
+   "end": 8.249
+  },
+  {
+   "seg": "B",
+   "text": "lock.",
+   "key": "lock",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 8.249,
+   "end": 8.49
+  },
+  {
+   "seg": "B",
+   "text": "A",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.85,
+   "end": 9.128
+  },
+  {
+   "seg": "B",
+   "text": "locked",
+   "key": "locked",
    "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 10.762,
-   "end": 11.269
+   "start": 9.128,
+   "end": 9.58
   },
   {
    "seg": "B",
-   "text": "together.",
-   "key": "together",
-   "syl": 3,
+   "text": "tire",
+   "key": "tire",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 9.58,
+   "end": 9.858
+  },
+  {
+   "seg": "B",
+   "text": "slides,",
+   "key": "slides",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 9.858,
+   "end": 10.31
+  },
+  {
+   "seg": "B",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.43,
+   "end": 10.703
+  },
+  {
+   "seg": "B",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.703,
+   "end": 10.976
+  },
+  {
+   "seg": "B",
+   "text": "sliding",
+   "key": "sliding",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.976,
+   "end": 11.42
+  },
+  {
+   "seg": "B",
+   "text": "tire",
+   "key": "tire",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.42,
+   "end": 11.694
+  },
+  {
+   "seg": "B",
+   "text": "can't",
+   "key": "can't",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.694,
+   "end": 11.967
+  },
+  {
+   "seg": "B",
+   "text": "steer.",
+   "key": "steer",
+   "syl": 1,
    "brk": 1.0,
    "last": true,
-   "start": 11.269,
-   "end": 11.97
+   "start": 11.967,
+   "end": 12.24
+  },
+  {
+   "seg": "C",
+   "text": "ABS",
+   "key": "abs",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 12.7,
+   "end": 13.388
+  },
+  {
+   "seg": "C",
+   "text": "stops",
+   "key": "stops",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 13.388,
+   "end": 13.694
+  },
+  {
+   "seg": "C",
+   "text": "that.",
+   "key": "that",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 13.694,
+   "end": 14.0
   },
   {
    "seg": "C",
@@ -319,18 +439,18 @@
    "syl": 3,
    "brk": 0.0,
    "last": false,
-   "start": 12.42,
-   "end": 12.944
+   "start": 14.54,
+   "end": 15.023
   },
   {
    "seg": "C",
-   "text": "cell",
-   "key": "cell",
+   "text": "wheel",
+   "key": "wheel",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 12.944,
-   "end": 13.176
+   "start": 15.023,
+   "end": 15.237
   },
   {
    "seg": "C",
@@ -339,658 +459,558 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 13.176,
-   "end": 13.409
+   "start": 15.237,
+   "end": 15.452
   },
   {
    "seg": "C",
-   "text": "2",
-   "key": "2",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 13.409,
-   "end": 13.642
-  },
-  {
-   "seg": "C",
-   "text": "sides.",
-   "key": "sides",
-   "syl": 2,
-   "brk": 1.0,
-   "last": false,
-   "start": 13.642,
-   "end": 14.02
-  },
-  {
-   "seg": "C",
-   "text": "The",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 14.36,
-   "end": 14.566
-  },
-  {
-   "seg": "C",
-   "text": "negative",
-   "key": "negative",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 14.566,
-   "end": 15.031
-  },
-  {
-   "seg": "C",
-   "text": "anode",
-   "key": "anode",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 15.031,
-   "end": 15.366
-  },
-  {
-   "seg": "C",
-   "text": "is",
-   "key": "is",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 15.366,
-   "end": 15.572
-  },
-  {
-   "seg": "C",
-   "text": "made",
-   "key": "made",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 15.572,
-   "end": 15.778
-  },
-  {
-   "seg": "C",
-   "text": "of",
-   "key": "of",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 15.778,
-   "end": 15.985
-  },
-  {
-   "seg": "C",
-   "text": "graphite,",
-   "key": "graphite",
-   "syl": 2,
-   "brk": 0.45,
-   "last": false,
-   "start": 15.985,
-   "end": 16.32
-  },
-  {
-   "seg": "C",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 16.61,
-   "end": 16.849
-  },
-  {
-   "seg": "C",
-   "text": "positive",
-   "key": "positive",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 16.849,
-   "end": 17.386
-  },
-  {
-   "seg": "C",
-   "text": "cathode",
-   "key": "cathode",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 17.386,
-   "end": 17.775
-  },
-  {
-   "seg": "C",
-   "text": "of",
-   "key": "of",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 17.775,
-   "end": 18.014
-  },
-  {
-   "seg": "C",
-   "text": "metal",
-   "key": "metal",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 18.014,
-   "end": 18.402
-  },
-  {
-   "seg": "C",
-   "text": "oxide.",
-   "key": "oxide",
-   "syl": 2,
-   "brk": 1.0,
-   "last": true,
-   "start": 18.402,
-   "end": 18.79
-  },
-  {
-   "seg": "D",
-   "text": "When",
-   "key": "when",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 19.18,
-   "end": 19.443
-  },
-  {
-   "seg": "D",
-   "text": "you",
-   "key": "you",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 19.443,
-   "end": 19.707
-  },
-  {
-   "seg": "D",
-   "text": "charge,",
-   "key": "charge",
-   "syl": 1,
-   "brk": 0.45,
-   "last": false,
-   "start": 19.707,
-   "end": 19.97
-  },
-  {
-   "seg": "D",
-   "text": "lithium",
-   "key": "lithium",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 20.1,
-   "end": 20.507
-  },
-  {
-   "seg": "D",
-   "text": "ions",
-   "key": "ions",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 20.507,
-   "end": 20.757
-  },
-  {
-   "seg": "D",
-   "text": "swim",
-   "key": "swim",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 20.757,
-   "end": 21.008
-  },
-  {
-   "seg": "D",
-   "text": "through",
-   "key": "through",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 21.008,
-   "end": 21.258
-  },
-  {
-   "seg": "D",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 21.258,
-   "end": 21.508
-  },
-  {
-   "seg": "D",
-   "text": "liquid",
-   "key": "liquid",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 21.508,
-   "end": 21.915
-  },
-  {
-   "seg": "D",
-   "text": "electrolyte",
-   "key": "electrolyte",
-   "syl": 4,
-   "brk": 0.0,
-   "last": false,
-   "start": 21.915,
-   "end": 22.635
-  },
-  {
-   "seg": "D",
-   "text": "and",
-   "key": "and",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 22.635,
-   "end": 22.885
-  },
-  {
-   "seg": "D",
-   "text": "park",
-   "key": "park",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 22.885,
-   "end": 23.136
-  },
-  {
-   "seg": "D",
-   "text": "inside",
-   "key": "inside",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 23.136,
-   "end": 23.543
-  },
-  {
-   "seg": "D",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 23.543,
-   "end": 23.793
-  },
-  {
-   "seg": "D",
-   "text": "graphite.",
-   "key": "graphite",
-   "syl": 2,
-   "brk": 1.0,
-   "last": true,
-   "start": 23.793,
-   "end": 24.2
-  },
-  {
-   "seg": "E",
-   "text": "When",
-   "key": "when",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 24.6,
-   "end": 24.847
-  },
-  {
-   "seg": "E",
-   "text": "you",
-   "key": "you",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 24.847,
-   "end": 25.093
-  },
-  {
-   "seg": "E",
-   "text": "drive,",
-   "key": "drive",
-   "syl": 1,
-   "brk": 0.45,
-   "last": false,
-   "start": 25.093,
-   "end": 25.34
-  },
-  {
-   "seg": "E",
-   "text": "they",
-   "key": "they",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 25.47,
-   "end": 25.713
-  },
-  {
-   "seg": "E",
-   "text": "swim",
-   "key": "swim",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 25.713,
-   "end": 25.957
-  },
-  {
-   "seg": "E",
-   "text": "back.",
-   "key": "back",
-   "syl": 1,
-   "brk": 1.0,
-   "last": false,
-   "start": 25.957,
-   "end": 26.2
-  },
-  {
-   "seg": "E",
-   "text": "Their",
-   "key": "their",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 26.59,
-   "end": 26.819
-  },
-  {
-   "seg": "E",
-   "text": "electrons",
-   "key": "electrons",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 26.819,
-   "end": 27.334
-  },
-  {
-   "seg": "E",
-   "text": "can't",
-   "key": "can't",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 27.334,
-   "end": 27.563
-  },
-  {
-   "seg": "E",
-   "text": "follow",
-   "key": "follow",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 27.563,
-   "end": 27.936
-  },
-  {
-   "seg": "E",
-   "text": "inside",
-   "key": "inside",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 27.936,
-   "end": 28.308
-  },
-  {
-   "seg": "E",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 28.308,
-   "end": 28.537
-  },
-  {
-   "seg": "E",
-   "text": "cell,",
-   "key": "cell",
-   "syl": 1,
-   "brk": 0.45,
-   "last": false,
-   "start": 28.537,
-   "end": 28.766
-  },
-  {
-   "seg": "E",
-   "text": "so",
-   "key": "so",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 28.766,
-   "end": 28.995
-  },
-  {
-   "seg": "E",
-   "text": "they",
-   "key": "they",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 28.995,
-   "end": 29.224
-  },
-  {
-   "seg": "E",
-   "text": "take",
-   "key": "take",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 29.224,
-   "end": 29.453
-  },
-  {
-   "seg": "E",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 29.453,
-   "end": 29.682
-  },
-  {
-   "seg": "E",
-   "text": "long",
-   "key": "long",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 29.682,
-   "end": 29.911
-  },
-  {
-   "seg": "E",
-   "text": "way:",
-   "key": "way",
-   "syl": 1,
-   "brk": 0.7,
-   "last": false,
-   "start": 29.911,
-   "end": 30.14
-  },
-  {
-   "seg": "E",
-   "text": "through",
-   "key": "through",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 30.38,
-   "end": 30.568
-  },
-  {
-   "seg": "E",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 30.568,
-   "end": 30.755
-  },
-  {
-   "seg": "E",
-   "text": "motor.",
-   "key": "motor",
-   "syl": 2,
-   "brk": 1.0,
-   "last": true,
-   "start": 30.755,
-   "end": 31.06
-  },
-  {
-   "seg": "F",
-   "text": "One",
-   "key": "one",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 31.47,
-   "end": 31.731
-  },
-  {
-   "seg": "F",
-   "text": "cell",
-   "key": "cell",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 31.731,
-   "end": 31.991
-  },
-  {
-   "seg": "F",
-   "text": "gives",
-   "key": "gives",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 31.991,
-   "end": 32.415
-  },
-  {
-   "seg": "F",
-   "text": "about",
-   "key": "about",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 32.415,
-   "end": 32.839
-  },
-  {
-   "seg": "F",
-   "text": "4",
-   "key": "4",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 32.839,
-   "end": 33.099
-  },
-  {
-   "seg": "F",
-   "text": "volts.",
-   "key": "volts",
-   "syl": 1,
-   "brk": 1.0,
-   "last": false,
-   "start": 33.099,
-   "end": 33.36
-  },
-  {
-   "seg": "F",
-   "text": "Around",
-   "key": "around",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 33.65,
-   "end": 34.022
-  },
-  {
-   "seg": "F",
-   "text": "100",
-   "key": "100",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 34.022,
-   "end": 34.536
-  },
-  {
-   "seg": "F",
-   "text": "cells",
-   "key": "cells",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 34.536,
-   "end": 34.765
-  },
-  {
-   "seg": "F",
-   "text": "in",
-   "key": "in",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 34.765,
-   "end": 34.993
-  },
-  {
-   "seg": "F",
    "text": "a",
    "key": "a",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 34.993,
-   "end": 35.222
+   "start": 15.452,
+   "end": 15.667
   },
   {
-   "seg": "F",
-   "text": "row",
-   "key": "row",
+   "seg": "C",
+   "text": "speed",
+   "key": "speed",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 35.222,
-   "end": 35.451
+   "start": 15.667,
+   "end": 15.881
   },
   {
-   "seg": "F",
-   "text": "add",
-   "key": "add",
+   "seg": "C",
+   "text": "sensor:",
+   "key": "sensor",
+   "syl": 2,
+   "brk": 0.7,
+   "last": false,
+   "start": 15.881,
+   "end": 16.23
+  },
+  {
+   "seg": "C",
+   "text": "a",
+   "key": "a",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 35.451,
-   "end": 35.679
+   "start": 16.49,
+   "end": 16.765
+  },
+  {
+   "seg": "C",
+   "text": "toothed",
+   "key": "toothed",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 16.765,
+   "end": 17.212
+  },
+  {
+   "seg": "C",
+   "text": "ring",
+   "key": "ring",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 17.212,
+   "end": 17.487
+  },
+  {
+   "seg": "C",
+   "text": "spins",
+   "key": "spins",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 17.487,
+   "end": 17.762
+  },
+  {
+   "seg": "C",
+   "text": "past",
+   "key": "past",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 17.762,
+   "end": 18.037
+  },
+  {
+   "seg": "C",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.037,
+   "end": 18.312
+  },
+  {
+   "seg": "C",
+   "text": "magnet,",
+   "key": "magnet",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 18.312,
+   "end": 18.759
+  },
+  {
+   "seg": "C",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.759,
+   "end": 19.035
+  },
+  {
+   "seg": "C",
+   "text": "each",
+   "key": "each",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 19.035,
+   "end": 19.31
+  },
+  {
+   "seg": "C",
+   "text": "tooth",
+   "key": "tooth",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 19.31,
+   "end": 19.585
+  },
+  {
+   "seg": "C",
+   "text": "sends",
+   "key": "sends",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 19.585,
+   "end": 19.86
+  },
+  {
+   "seg": "C",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 19.86,
+   "end": 20.135
+  },
+  {
+   "seg": "C",
+   "text": "pulse.",
+   "key": "pulse",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 20.135,
+   "end": 20.41
+  },
+  {
+   "seg": "D",
+   "text": "A",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 20.77,
+   "end": 21.012
+  },
+  {
+   "seg": "D",
+   "text": "small",
+   "key": "small",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 21.012,
+   "end": 21.254
+  },
+  {
+   "seg": "D",
+   "text": "computer",
+   "key": "computer",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 21.254,
+   "end": 21.799
+  },
+  {
+   "seg": "D",
+   "text": "compares",
+   "key": "compares",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 21.799,
+   "end": 22.344
+  },
+  {
+   "seg": "D",
+   "text": "all",
+   "key": "all",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.344,
+   "end": 22.586
+  },
+  {
+   "seg": "D",
+   "text": "4",
+   "key": "4",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.586,
+   "end": 22.828
+  },
+  {
+   "seg": "D",
+   "text": "wheels,",
+   "key": "wheels",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 22.828,
+   "end": 23.07
+  },
+  {
+   "seg": "D",
+   "text": "hundreds",
+   "key": "hundreds",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 23.2,
+   "end": 23.552
+  },
+  {
+   "seg": "D",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 23.552,
+   "end": 23.769
+  },
+  {
+   "seg": "D",
+   "text": "times",
+   "key": "times",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 23.769,
+   "end": 24.121
+  },
+  {
+   "seg": "D",
+   "text": "per",
+   "key": "per",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.121,
+   "end": 24.338
+  },
+  {
+   "seg": "D",
+   "text": "second.",
+   "key": "second",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 24.338,
+   "end": 24.69
+  },
+  {
+   "seg": "E",
+   "text": "If",
+   "key": "if",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.06,
+   "end": 25.296
+  },
+  {
+   "seg": "E",
+   "text": "one",
+   "key": "one",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.296,
+   "end": 25.532
+  },
+  {
+   "seg": "E",
+   "text": "wheel",
+   "key": "wheel",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.532,
+   "end": 25.768
+  },
+  {
+   "seg": "E",
+   "text": "suddenly",
+   "key": "suddenly",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.768,
+   "end": 26.3
+  },
+  {
+   "seg": "E",
+   "text": "slows",
+   "key": "slows",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 26.3,
+   "end": 26.536
+  },
+  {
+   "seg": "E",
+   "text": "down",
+   "key": "down",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 26.536,
+   "end": 26.772
+  },
+  {
+   "seg": "E",
+   "text": "much",
+   "key": "much",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 26.772,
+   "end": 27.008
+  },
+  {
+   "seg": "E",
+   "text": "faster",
+   "key": "faster",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.008,
+   "end": 27.392
+  },
+  {
+   "seg": "E",
+   "text": "than",
+   "key": "than",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.392,
+   "end": 27.628
+  },
+  {
+   "seg": "E",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.628,
+   "end": 27.864
+  },
+  {
+   "seg": "E",
+   "text": "car,",
+   "key": "car",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 27.864,
+   "end": 28.1
+  },
+  {
+   "seg": "E",
+   "text": "it's",
+   "key": "it's",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.34,
+   "end": 28.537
+  },
+  {
+   "seg": "E",
+   "text": "about",
+   "key": "about",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.537,
+   "end": 28.856
+  },
+  {
+   "seg": "E",
+   "text": "to",
+   "key": "to",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.856,
+   "end": 29.053
+  },
+  {
+   "seg": "E",
+   "text": "lock.",
+   "key": "lock",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 29.053,
+   "end": 29.25
+  },
+  {
+   "seg": "F",
+   "text": "So",
+   "key": "so",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.61,
+   "end": 29.861
+  },
+  {
+   "seg": "F",
+   "text": "valves",
+   "key": "valves",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.861,
+   "end": 30.269
+  },
+  {
+   "seg": "F",
+   "text": "release",
+   "key": "release",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.269,
+   "end": 30.677
+  },
+  {
+   "seg": "F",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.677,
+   "end": 30.928
+  },
+  {
+   "seg": "F",
+   "text": "brake",
+   "key": "brake",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.928,
+   "end": 31.179
+  },
+  {
+   "seg": "F",
+   "text": "pressure",
+   "key": "pressure",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 31.179,
+   "end": 31.587
+  },
+  {
+   "seg": "F",
+   "text": "on",
+   "key": "on",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 31.587,
+   "end": 31.838
+  },
+  {
+   "seg": "F",
+   "text": "that",
+   "key": "that",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 31.838,
+   "end": 32.089
+  },
+  {
+   "seg": "F",
+   "text": "wheel,",
+   "key": "wheel",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 32.089,
+   "end": 32.34
+  },
+  {
+   "seg": "F",
+   "text": "let",
+   "key": "let",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.52,
+   "end": 32.778
+  },
+  {
+   "seg": "F",
+   "text": "it",
+   "key": "it",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.778,
+   "end": 33.035
+  },
+  {
+   "seg": "F",
+   "text": "spin",
+   "key": "spin",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.035,
+   "end": 33.293
   },
   {
    "seg": "F",
@@ -999,358 +1019,258 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 35.679,
-   "end": 35.908
+   "start": 33.293,
+   "end": 33.551
   },
   {
    "seg": "F",
+   "text": "again,",
+   "key": "again",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 33.551,
+   "end": 33.969
+  },
+  {
+   "seg": "F",
+   "text": "then",
+   "key": "then",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.969,
+   "end": 34.227
+  },
+  {
+   "seg": "F",
+   "text": "squeeze",
+   "key": "squeeze",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 34.227,
+   "end": 34.485
+  },
+  {
+   "seg": "F",
+   "text": "once",
+   "key": "once",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 34.485,
+   "end": 34.742
+  },
+  {
+   "seg": "F",
+   "text": "more.",
+   "key": "more",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 34.742,
+   "end": 35.0
+  },
+  {
+   "seg": "G",
+   "text": "Release,",
+   "key": "release",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 35.41,
+   "end": 35.97
+  },
+  {
+   "seg": "G",
+   "text": "hold,",
+   "key": "hold",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 36.19,
+   "end": 36.63
+  },
+  {
+   "seg": "G",
+   "text": "squeeze:",
+   "key": "squeeze",
+   "syl": 1,
+   "brk": 0.7,
+   "last": false,
+   "start": 36.81,
+   "end": 37.47
+  },
+  {
+   "seg": "G",
+   "text": "up",
+   "key": "up",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.6,
+   "end": 37.877
+  },
+  {
+   "seg": "G",
    "text": "to",
    "key": "to",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 35.908,
-   "end": 36.137
+   "start": 37.877,
+   "end": 38.154
   },
   {
-   "seg": "F",
-   "text": "400",
-   "key": "400",
-   "syl": 3,
+   "seg": "G",
+   "text": "15",
+   "key": "15",
+   "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 36.137,
-   "end": 36.651
+   "start": 38.154,
+   "end": 38.603
   },
   {
-   "seg": "F",
-   "text": "volts.",
-   "key": "volts",
+   "seg": "G",
+   "text": "times",
+   "key": "times",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.603,
+   "end": 39.053
+  },
+  {
+   "seg": "G",
+   "text": "per",
+   "key": "per",
    "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.053,
+   "end": 39.33
+  },
+  {
+   "seg": "G",
+   "text": "second.",
+   "key": "second",
+   "syl": 2,
    "brk": 1.0,
-   "last": true,
-   "start": 36.651,
-   "end": 36.88
-  },
-  {
-   "seg": "G",
-   "text": "A",
-   "key": "a",
-   "syl": 1,
-   "brk": 0.0,
    "last": false,
-   "start": 37.25,
-   "end": 37.454
+   "start": 39.33,
+   "end": 39.78
   },
   {
    "seg": "G",
-   "text": "battery",
-   "key": "battery",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 37.454,
-   "end": 37.912
-  },
-  {
-   "seg": "G",
-   "text": "management",
-   "key": "management",
-   "syl": 4,
-   "brk": 0.0,
-   "last": false,
-   "start": 37.912,
-   "end": 38.497
-  },
-  {
-   "seg": "G",
-   "text": "system",
-   "key": "system",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 38.497,
-   "end": 38.828
-  },
-  {
-   "seg": "G",
-   "text": "watches",
-   "key": "watches",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 38.828,
-   "end": 39.158
-  },
-  {
-   "seg": "G",
-   "text": "every",
-   "key": "every",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 39.158,
-   "end": 39.616
-  },
-  {
-   "seg": "G",
-   "text": "cell,",
-   "key": "cell",
-   "syl": 1,
-   "brk": 0.45,
-   "last": false,
-   "start": 39.616,
-   "end": 39.82
-  },
-  {
-   "seg": "G",
-   "text": "balances",
-   "key": "balances",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 40.05,
-   "end": 40.583
-  },
-  {
-   "seg": "G",
-   "text": "them,",
-   "key": "them",
-   "syl": 1,
-   "brk": 0.45,
-   "last": false,
-   "start": 40.583,
-   "end": 40.82
-  },
-  {
-   "seg": "G",
-   "text": "and",
-   "key": "and",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 40.96,
-   "end": 41.165
-  },
-  {
-   "seg": "G",
-   "text": "liquid",
-   "key": "liquid",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 41.165,
-   "end": 41.498
-  },
-  {
-   "seg": "G",
-   "text": "cooling",
-   "key": "cooling",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 41.498,
-   "end": 41.831
-  },
-  {
-   "seg": "G",
-   "text": "keeps",
-   "key": "keeps",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 41.831,
-   "end": 42.037
-  },
-  {
-   "seg": "G",
-   "text": "them",
-   "key": "them",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 42.037,
-   "end": 42.242
-  },
-  {
-   "seg": "G",
-   "text": "from",
-   "key": "from",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 42.242,
-   "end": 42.447
-  },
-  {
-   "seg": "G",
-   "text": "getting",
-   "key": "getting",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 42.447,
-   "end": 42.78
-  },
-  {
-   "seg": "G",
-   "text": "too",
-   "key": "too",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 42.78,
-   "end": 42.985
-  },
-  {
-   "seg": "G",
-   "text": "hot.",
-   "key": "hot",
-   "syl": 1,
-   "brk": 1.0,
-   "last": true,
-   "start": 42.985,
-   "end": 43.19
-  },
-  {
-   "seg": "H",
    "text": "That's",
    "key": "that's",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 43.56,
-   "end": 43.811
+   "start": 40.08,
+   "end": 40.259
   },
   {
-   "seg": "H",
-   "text": "also",
-   "key": "also",
+   "seg": "G",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.259,
+   "end": 40.439
+  },
+  {
+   "seg": "G",
+   "text": "buzzing",
+   "key": "buzzing",
    "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 43.811,
-   "end": 44.218
+   "start": 40.439,
+   "end": 40.731
+  },
+  {
+   "seg": "G",
+   "text": "you",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.731,
+   "end": 40.91
+  },
+  {
+   "seg": "G",
+   "text": "feel",
+   "key": "feel",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.91,
+   "end": 41.089
+  },
+  {
+   "seg": "G",
+   "text": "in",
+   "key": "in",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.089,
+   "end": 41.269
+  },
+  {
+   "seg": "G",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.269,
+   "end": 41.448
+  },
+  {
+   "seg": "G",
+   "text": "pedal.",
+   "key": "pedal",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 41.448,
+   "end": 41.74
   },
   {
    "seg": "H",
-   "text": "why",
+   "text": "Why",
    "key": "why",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 44.218,
-   "end": 44.469
+   "start": 42.25,
+   "end": 42.533
   },
   {
    "seg": "H",
-   "text": "fast",
-   "key": "fast",
+   "text": "it",
+   "key": "it",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 44.469,
-   "end": 44.719
+   "start": 42.533,
+   "end": 42.817
   },
   {
    "seg": "H",
-   "text": "charging",
-   "key": "charging",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 44.719,
-   "end": 45.127
-  },
-  {
-   "seg": "H",
-   "text": "slows",
-   "key": "slows",
+   "text": "works:",
+   "key": "works",
    "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 45.127,
-   "end": 45.377
-  },
-  {
-   "seg": "H",
-   "text": "down",
-   "key": "down",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 45.377,
-   "end": 45.628
-  },
-  {
-   "seg": "H",
-   "text": "after",
-   "key": "after",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 45.628,
-   "end": 46.035
-  },
-  {
-   "seg": "H",
-   "text": "80",
-   "key": "80",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 46.035,
-   "end": 46.443
-  },
-  {
-   "seg": "H",
-   "text": "percent:",
-   "key": "percent",
-   "syl": 2,
    "brk": 0.7,
    "last": false,
-   "start": 46.443,
-   "end": 46.85
-  },
-  {
-   "seg": "H",
-   "text": "nearly",
-   "key": "nearly",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 47.2,
-   "end": 47.623
-  },
-  {
-   "seg": "H",
-   "text": "full",
-   "key": "full",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 47.623,
-   "end": 47.883
-  },
-  {
-   "seg": "H",
-   "text": "cells",
-   "key": "cells",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 47.883,
-   "end": 48.144
-  },
-  {
-   "seg": "H",
-   "text": "need",
-   "key": "need",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 48.144,
-   "end": 48.404
+   "start": 42.817,
+   "end": 43.1
   },
   {
    "seg": "H",
@@ -1359,208 +1279,218 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 48.404,
-   "end": 48.664
+   "start": 43.47,
+   "end": 43.681
   },
   {
    "seg": "H",
-   "text": "gentler",
-   "key": "gentler",
+   "text": "rolling",
+   "key": "rolling",
    "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 48.664,
-   "end": 49.087
+   "start": 43.681,
+   "end": 44.025
   },
   {
    "seg": "H",
-   "text": "current.",
-   "key": "current",
-   "syl": 2,
-   "brk": 1.0,
-   "last": true,
-   "start": 49.087,
-   "end": 49.51
-  },
-  {
-   "seg": "I",
-   "text": "The",
-   "key": "the",
+   "text": "tire",
+   "key": "tire",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 49.91,
-   "end": 50.197
+   "start": 44.025,
+   "end": 44.236
   },
   {
-   "seg": "I",
-   "text": "whole",
-   "key": "whole",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 50.197,
-   "end": 50.664
-  },
-  {
-   "seg": "I",
-   "text": "pack",
-   "key": "pack",
+   "seg": "H",
+   "text": "grips",
+   "key": "grips",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 50.664,
-   "end": 50.952
+   "start": 44.236,
+   "end": 44.447
   },
   {
-   "seg": "I",
-   "text": "weighs",
-   "key": "weighs",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 50.952,
-   "end": 51.239
-  },
-  {
-   "seg": "I",
-   "text": "over",
-   "key": "over",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 51.239,
-   "end": 51.706
-  },
-  {
-   "seg": "I",
-   "text": "1,000",
-   "key": "1000",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 51.706,
-   "end": 52.353
-  },
-  {
-   "seg": "I",
-   "text": "pounds.",
-   "key": "pounds",
-   "syl": 1,
-   "brk": 1.0,
-   "last": false,
-   "start": 52.353,
-   "end": 52.64
-  },
-  {
-   "seg": "I",
-   "text": "Flat",
-   "key": "flat",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 52.97,
-   "end": 53.197
-  },
-  {
-   "seg": "I",
-   "text": "under",
-   "key": "under",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 53.197,
-   "end": 53.566
-  },
-  {
-   "seg": "I",
+   "seg": "H",
    "text": "the",
    "key": "the",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 53.566,
-   "end": 53.793
+   "start": 44.447,
+   "end": 44.658
   },
   {
-   "seg": "I",
-   "text": "floor,",
-   "key": "floor",
-   "syl": 1,
-   "brk": 0.45,
-   "last": false,
-   "start": 53.793,
-   "end": 54.02
-  },
-  {
-   "seg": "I",
-   "text": "it",
-   "key": "it",
+   "seg": "H",
+   "text": "road",
+   "key": "road",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 54.18,
-   "end": 54.424
+   "start": 44.658,
+   "end": 44.87
   },
   {
-   "seg": "I",
-   "text": "keeps",
-   "key": "keeps",
+   "seg": "H",
+   "text": "better",
+   "key": "better",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.87,
+   "end": 45.213
+  },
+  {
+   "seg": "H",
+   "text": "than",
+   "key": "than",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 54.424,
-   "end": 54.668
+   "start": 45.213,
+   "end": 45.424
   },
   {
-   "seg": "I",
+   "seg": "H",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 45.424,
+   "end": 45.635
+  },
+  {
+   "seg": "H",
+   "text": "sliding",
+   "key": "sliding",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 45.635,
+   "end": 45.979
+  },
+  {
+   "seg": "H",
+   "text": "one.",
+   "key": "one",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 45.979,
+   "end": 46.19
+  },
+  {
+   "seg": "H",
+   "text": "So",
+   "key": "so",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.5,
+   "end": 46.778
+  },
+  {
+   "seg": "H",
    "text": "the",
    "key": "the",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 54.668,
-   "end": 54.912
+   "start": 46.778,
+   "end": 47.056
   },
   {
-   "seg": "I",
+   "seg": "H",
    "text": "car",
    "key": "car",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 54.912,
-   "end": 55.156
+   "start": 47.056,
+   "end": 47.334
   },
   {
-   "seg": "I",
-   "text": "low",
-   "key": "low",
+   "seg": "H",
+   "text": "stops",
+   "key": "stops",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 55.156,
-   "end": 55.4
+   "start": 47.334,
+   "end": 47.612
   },
   {
-   "seg": "I",
+   "seg": "H",
+   "text": "straight,",
+   "key": "straight",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 47.612,
+   "end": 47.89
+  },
+  {
+   "seg": "H",
    "text": "and",
    "key": "and",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 55.4,
-   "end": 55.643
+   "start": 48.03,
+   "end": 48.232
+  },
+  {
+   "seg": "H",
+   "text": "you",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.232,
+   "end": 48.434
+  },
+  {
+   "seg": "H",
+   "text": "can",
+   "key": "can",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.434,
+   "end": 48.636
+  },
+  {
+   "seg": "H",
+   "text": "still",
+   "key": "still",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.636,
+   "end": 48.838
+  },
+  {
+   "seg": "H",
+   "text": "steer.",
+   "key": "steer",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 48.838,
+   "end": 49.04
   },
   {
    "seg": "I",
-   "text": "stable",
-   "key": "stable",
-   "syl": 2,
+   "text": "So",
+   "key": "so",
+   "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 55.643,
-   "end": 56.04
+   "start": 49.42,
+   "end": 49.63
   },
   {
    "seg": "I",
@@ -1569,18 +1499,208 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 56.04,
-   "end": 56.284
+   "start": 49.63,
+   "end": 49.841
   },
   {
    "seg": "I",
-   "text": "corners.",
-   "key": "corners",
+   "text": "an",
+   "key": "an",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.841,
+   "end": 50.051
+  },
+  {
+   "seg": "I",
+   "text": "emergency",
+   "key": "emergency",
+   "syl": 4,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.051,
+   "end": 50.656
+  },
+  {
+   "seg": "I",
+   "text": "with",
+   "key": "with",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.656,
+   "end": 50.867
+  },
+  {
+   "seg": "I",
+   "text": "ABS:",
+   "key": "abs",
+   "syl": 3,
+   "brk": 0.7,
+   "last": false,
+   "start": 50.867,
+   "end": 51.34
+  },
+  {
+   "seg": "I",
+   "text": "stamp",
+   "key": "stamp",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.56,
+   "end": 51.772
+  },
+  {
+   "seg": "I",
+   "text": "on",
+   "key": "on",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.772,
+   "end": 51.984
+  },
+  {
+   "seg": "I",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.984,
+   "end": 52.196
+  },
+  {
+   "seg": "I",
+   "text": "pedal",
+   "key": "pedal",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.196,
+   "end": 52.54
+  },
+  {
+   "seg": "I",
+   "text": "as",
+   "key": "as",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.54,
+   "end": 52.752
+  },
+  {
+   "seg": "I",
+   "text": "hard",
+   "key": "hard",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.752,
+   "end": 52.964
+  },
+  {
+   "seg": "I",
+   "text": "as",
+   "key": "as",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.964,
+   "end": 53.176
+  },
+  {
+   "seg": "I",
+   "text": "you",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.176,
+   "end": 53.388
+  },
+  {
+   "seg": "I",
+   "text": "can,",
+   "key": "can",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 53.388,
+   "end": 53.6
+  },
+  {
+   "seg": "I",
+   "text": "keep",
+   "key": "keep",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.82,
+   "end": 54.11
+  },
+  {
+   "seg": "I",
+   "text": "pushing,",
+   "key": "pushing",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 54.11,
+   "end": 54.58
+  },
+  {
+   "seg": "I",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 54.76,
+   "end": 55.011
+  },
+  {
+   "seg": "I",
+   "text": "steer",
+   "key": "steer",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 55.011,
+   "end": 55.262
+  },
+  {
+   "seg": "I",
+   "text": "around",
+   "key": "around",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 55.262,
+   "end": 55.671
+  },
+  {
+   "seg": "I",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 55.671,
+   "end": 55.922
+  },
+  {
+   "seg": "I",
+   "text": "danger.",
+   "key": "danger",
    "syl": 2,
    "brk": 1.0,
    "last": true,
-   "start": 56.284,
-   "end": 56.68
+   "start": 55.922,
+   "end": 56.33
   },
   {
    "seg": "K",
@@ -1589,58 +1709,38 @@
    "syl": 1,
    "brk": 0.7,
    "last": false,
-   "start": 57.08,
-   "end": 57.55
+   "start": 56.81,
+   "end": 57.26
   },
   {
    "seg": "K",
-   "text": "ABS,",
-   "key": "abs",
-   "syl": 3,
+   "text": "airbags,",
+   "key": "airbags",
+   "syl": 2,
    "brk": 0.45,
    "last": false,
-   "start": 57.83,
-   "end": 58.6
+   "start": 57.54,
+   "end": 58.18
   },
   {
    "seg": "K",
-   "text": "the",
-   "key": "the",
+   "text": "from",
+   "key": "from",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 58.81,
-   "end": 59.046
+   "start": 58.34,
+   "end": 58.577
   },
   {
    "seg": "K",
-   "text": "brakes",
-   "key": "brakes",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 59.046,
-   "end": 59.429
-  },
-  {
-   "seg": "K",
-   "text": "that",
-   "key": "that",
+   "text": "crash",
+   "key": "crash",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 59.429,
-   "end": 59.665
-  },
-  {
-   "seg": "K",
-   "text": "refuse",
-   "key": "refuse",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 59.665,
-   "end": 60.048
+   "start": 58.577,
+   "end": 58.814
   },
   {
    "seg": "K",
@@ -1649,18 +1749,58 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 60.048,
-   "end": 60.284
+   "start": 58.814,
+   "end": 59.05
   },
   {
    "seg": "K",
-   "text": "lock.",
-   "key": "lock",
+   "text": "cushion",
+   "key": "cushion",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 59.05,
+   "end": 59.435
+  },
+  {
+   "seg": "K",
+   "text": "faster",
+   "key": "faster",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 59.435,
+   "end": 59.82
+  },
+  {
+   "seg": "K",
+   "text": "than",
+   "key": "than",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 59.82,
+   "end": 60.056
+  },
+  {
+   "seg": "K",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 60.056,
+   "end": 60.293
+  },
+  {
+   "seg": "K",
+   "text": "blink.",
+   "key": "blink",
    "syl": 1,
    "brk": 1.0,
    "last": false,
-   "start": 60.284,
-   "end": 60.52
+   "start": 60.293,
+   "end": 60.53
   },
   {
    "seg": "K",
@@ -1669,8 +1809,8 @@
    "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 60.86,
-   "end": 61.175
+   "start": 60.87,
+   "end": 61.232
   },
   {
    "seg": "K",
@@ -1679,8 +1819,8 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 61.175,
-   "end": 61.369
+   "start": 61.232,
+   "end": 61.455
   },
   {
    "seg": "K",
@@ -1689,18 +1829,18 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 61.369,
-   "end": 61.563
+   "start": 61.455,
+   "end": 61.677
   },
   {
    "seg": "K",
-   "text": "11!",
-   "key": "11",
-   "syl": 3,
+   "text": "12!",
+   "key": "12",
+   "syl": 1,
    "brk": 1.0,
    "last": true,
-   "start": 61.563,
-   "end": 62.0
+   "start": 61.677,
+   "end": 61.9
   }
  ]
 }

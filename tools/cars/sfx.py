@@ -1,4 +1,4 @@
-"""Sound design for 'How Cars Work - Part 10: EV battery'.  python3 sfx.py voice.mp3 -> mix.wav"""
+"""Sound design for 'How Cars Work - Part 11: ABS'.  python3 sfx.py voice.mp3 -> mix.wav"""
 import math, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
@@ -95,82 +95,58 @@ def buzz(d, f=100):
     t = tt(d); return (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(4 * np.pi * f * t) + 0.25 * np.sign(np.sin(2 * np.pi * f * t))) * np.minimum(1, t / 0.03)
 def chime(t0, g=0.15, m=84):
     add(FX, pluck(hz(m), 0.8) + 0.6 * pluck(hz(m + 7), 0.8), t0, g)
+# real recordings from tools/audio replace the synth helpers (Ali 08.12.)
+sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'audio'))
+import sfxlib as A
+globals().update(A.compat(SR))
+_bed = np.asarray(A.music('documentary', E.DUR + 1, sr=SR), dtype=np.float64)
+if _bed.ndim == 1:
+    _bed = np.stack([_bed, _bed], 1)
+MU[:] = 0
+n_ = min(len(_bed), N); MU[:n_] = _bed[:n_] * 0.35
 add(FX, thump(130, 60, 0.15), E.PART_S - 0.05, 0.5)                    # title slam
 for ts in (E.T['B'], E.T['C'], E.T['D'], E.T['E'], E.T['F'], E.T['G'], E.T['H'], E.T['I'], E.T['K']):
     add(FX, swell(0.5, 3000), ts - 0.4, 0.12)
-# hook: EV hum while driving, range counter ticks up to 300
-follow_tone(0.0, E.PART_S + 0.3, lambda x: 180 + 25 * min(1.0, x / 2), 0.01, -0.1)
-add(FX, hiss(E.PART_S + 0.3, 300, 1500), 0.0, 0.02)
-for x in np.arange(0.0, E.N300_S, 0.09):
-    add(FX, click(2600), x, 0.04, 0.2)
-add(FX, pluck(hz(76), 0.4), E.ENERGY_S, 0.12, -0.3)
-add(FX, thump(140, 60, 0.12), E.N300_S, 0.35); chime(E.N300_S, 0.16)
-add(FX, thump(120, 55, 0.1), E.MILES_S, 0.25)
-# pack: appears under the floor, cells light up, wired together
-add(FX, pluck(hz(72), 0.4), E.FLOOR_B, 0.12)
-add(FX, thump(130, 60, 0.1), E.BATT_B, 0.28); add(FX, pluck(hz(79), 0.5), E.PACK_B, 0.12)
-for i in range(24):
-    add(FX, click(2400 + 30 * i), E.THOUS_B - 0.1 + i * (E.CELLS_B + 0.4 - E.THOUS_B) / 24, 0.05, -0.5 + i / 24)
-chime(E.CELLS_B, 0.13, 81)
-add(FX, buzz(0.4, 120) * np.exp(-tt(0.4) / 0.15), E.WIRED_B, 0.05); add(FX, click(1900), E.WIRED_B, 0.2)
-# one cell: two sides, anode, cathode
-add(FX, thump(120, 55, 0.1), E.CELL_C, 0.25)
-add(FX, pluck(hz(69), 0.4), E.NEG_C, 0.12, -0.4); add(FX, pluck(hz(76), 0.4), E.POS_C, 0.12, 0.4)
-add(FX, pluck(hz(72), 0.5), E.ANODE_C, 0.12, -0.4); add(FX, pluck(hz(79), 0.5), E.CATH_C, 0.12, 0.4)
-add(FX, click(2200), E.GRAPH_C, 0.15, -0.4); add(FX, click(2800), E.METAL_C, 0.15, 0.4)
-# charging: plug in, ions swim to the anode one by one and park
-add(FX, click(1700), E.CHARGE_D - 0.1, 0.25); add(FX, thump(120, 55, 0.08), E.CHARGE_D, 0.22)
-env_add(FX, lambda d: buzz(d, 100), E.CHARGE_D, E.T['E'] - 0.1, lambda x: 1.0, 0.012)
-for i in range(E.NI):
-    t0 = E.SWIM_D - 0.25 + i * (E.PARK_D + 0.3 - E.SWIM_D) / E.NI
-    add(FX, drip(1200 + 60 * i), t0 + 0.85, 0.07, -0.4)
-add(FX, swell(0.8, 1500), E.ELYTE_D - 0.2, 0.08)
-for i, f in enumerate((1200, 1500, 1800)):
-    add(FX, beep(f, 0.1), E.PARK_D + 0.15 * i, 0.06, -0.3)
-chime(E.GRAPH_D, 0.12, 79)
-# driving: ions swim back, electrons blocked, then through the motor
-add(FX, pluck(hz(67), 0.5), E.DRIVE_E, 0.12)
-for i in range(E.NI):
-    t0 = E.SWIM_E - 0.25 + i * (E.BACK_E + 1.6 - E.SWIM_E) / E.NI
-    add(FX, drip(1900 - 50 * i), t0 + 0.85, 0.06, 0.4)
-add(FX, pluck(hz(76), 0.4), E.ELEC_E, 0.1)
-add(FX, thump(90, 45, 0.08), E.CANT_E, 0.3); add(FX, buzz(0.25, 70) * np.exp(-tt(0.25) / 0.08), E.CANT_E, 0.1)
-add(FX, swell(0.8, 2500), E.LONG_E - 0.3, 0.1)
-follow_tone(E.LONG_E - 0.1, E.T['F'] - 0.1, lambda x: 160 + 120 * min(1.0, max(0.0, x - E.LONG_E) / 1.0), 0.012, 0.1)
-chime(E.MOTOR_E, 0.14)
-# voltage: one cell 4 V, 100 in a row -> 400 V
-add(FX, pluck(hz(72), 0.4), E.ONE_F, 0.12)
-add(FX, thump(130, 60, 0.08), E.N4_F, 0.25); add(FX, pluck(hz(76), 0.5), E.VOLTS_F, 0.12)
-for j in range(9):
-    add(FX, click(2200 + 80 * j), E.N100_F - 0.1 + j * 0.07 + 0.2, 0.15, -0.5 + j / 8)
-follow_tone(E.N100_F, E.N400_F + 0.2, lambda x: 200 + 500 * min(1.0, max(0.0, (x - E.N100_F) / (E.N400_F - E.N100_F))), 0.01)
-add(FX, thump(150, 60, 0.14), E.N400_F, 0.4); add(FX, buzz(0.6, 60) * np.exp(-tt(0.6) / 0.2), E.N400_F, 0.08); chime(E.N400_F, 0.17, 86)
-# BMS watches + balances, coolant flows, temperature drops
-add(FX, thump(120, 55, 0.08), E.BMS_G, 0.22)
-for x in np.arange(E.WATCH_G, E.BAL_G + 0.3, 1 / 9):
-    add(FX, beep(2400, 0.04), x, 0.025, 0.2)
-add(FX, swell(1.0, 1500), E.BAL_G, 0.1); chime(E.BAL_G + 0.3, 0.12, 79)
-add(FX, hiss(E.T['H'] - E.LIQ_G, 400, 2500), E.LIQ_G, 0.03)
-add(FX, pluck(hz(72), 0.5), E.COOL_G, 0.12)
-chime(E.HOT_G, 0.13, 81)
-# fast charging curve: marker climbs, slows at 80 %
-follow_tone(E.FAST_H - 0.2, E.GENTLE_H + 0.6, lambda x: 300 + 3 * E.pw(E.soc(x)), 0.009)
-add(FX, pluck(hz(76), 0.4), E.FAST_H, 0.12)
-add(FX, thump(130, 60, 0.1), E.N80_H, 0.3); add(FX, pluck(hz(69), 0.6), E.SLOWS_H, 0.12)
-chime(E.GENTLE_H, 0.12, 74)
-# weight: thud, low centre of gravity, stable
-follow_tone(E.T['I'] - 0.1, E.T['K'] - 0.2, lambda x: 170, 0.006, 0.2)
-add(FX, thump(80, 40, 0.2), E.WEIGHS_I, 0.4); add(FX, thump(70, 35, 0.25), E.N1000_I, 0.45)
-add(FX, pluck(hz(67), 0.5), E.FLAT_I, 0.12)
-add(FX, thump(120, 55, 0.08), E.LOW_I, 0.25); chime(E.STABLE_I, 0.14)
-# teaser: ABS pulsing brake
-add(FX, swell(0.6, 2500), E.NEXT_S - 0.2, 0.1); add(FX, pluck(hz(72), 0.4), E.NEXT_S, 0.1)
-add(FX, thump(130, 60, 0.1), E.ABS_K, 0.28)
-for x in np.arange(E.BRAKES_K, E.FOLLOW_S - 0.5, 1 / 9):
-    add(FX, click(1500), x, 0.08, 0.1)
-add(FX, pluck(hz(79), 0.5), E.LOCK_K, 0.12)
-add(FX, pluck(hz(76), 0.4), E.FOLLOW_S - 0.45, 0.1, -0.4); add(FX, pluck(hz(79), 0.4), E.FOLLOW_S - 0.3, 0.1, 0.4)
-add(FX, pluck(hz(81), 0.8) + 0.6 * pluck(hz(88), 0.8), E.FOLLOW_S, 0.25)
+# hook: emergency stop, squeal, swerve
+add(FX, squeal(1.6), E.SLAM_A, 0.25); add(FX, thump(90, 45, 0.1), E.SLAM_A, 0.3)
+add(FX, swell(0.6, 2000), E.STEER_A - 0.3, 0.15); add(FX, thump(140, 60, 0.1), E.STEER_A, 0.3)
+# lock: wet, icy, wheels lock + skid
+add(FX, drip(), E.WET_B, 0.15); add(FX, pluck(900), E.ICY_B, 0.12)
+add(FX, squeal(1.8), E.LOCK_B, 0.3); add(FX, thump(90, 45, 0.1), E.LOCK_B, 0.35)
+add(FX, thump(80, 40, 0.1), E.CANT_B, 0.3)
+# sensor: ring ticks past the magnet
+add(FX, chime(), E.ABS_C, 0.14); add(FX, pluck(700), E.SENSOR_C, 0.12); add(FX, pluck(600), E.TOOTHED_C, 0.12)
+for x in np.arange(E.SPINS_C, E.T['D'] - 0.2, 0.12):
+    add(FX, click(), x, 0.05, 0.1)
+add(FX, ping(1200), E.PULSE_C, 0.12)
+# computer: 4 wheels, one slows -> warning
+add(FX, thump(130, 60, 0.1), E.COMPUTER_D, 0.25)
+for i in range(4):
+    add(FX, pluck(600 + 80 * i), E.N4_D + 0.12 * i, 0.1, -0.6 + 0.4 * i)
+add(FX, ping(1500), E.HUNDREDS_D, 0.1)
+add(FX, sweep(900, 300, 0.8), E.SLOWS_E, 0.12)
+for k in range(3):
+    add(FX, ping(1800), E.LOCK_E + 0.18 * k, 0.1)
+# valves: release, spin up, squeeze
+add(FX, click(), E.VALVES_F, 0.2); add(FX, whoosh(0.4), E.RELEASE_F, 0.15)
+add(FX, sweep(300, 900, 0.8), E.SPIN_F - 0.1, 0.12); add(FX, clink(), E.SQUEEZE_F, 0.25)
+# 15 per second: release/hold/squeeze, buzzing pedal
+add(FX, pop(), E.RELEASE_G, 0.15); add(FX, pop(), E.HOLD_G, 0.15); add(FX, pop(), E.SQUEEZE_G, 0.15)
+add(FX, thump(140, 60, 0.1), E.N15_G, 0.3)
+for x in np.arange(E.BUZZ_G, E.T['H'] - 0.3, 1 / 15):
+    add(FX, click(), x, 0.04, 0.2)
+# grip: rolling vs sliding, straight stop, steer
+add(FX, pluck(700), E.ROLLING_H, 0.12); add(FX, squeal(0.7), E.SLIDING_H, 0.15)
+add(FX, chime(), E.GRIPS_H, 0.12); add(FX, thump(120, 55, 0.08), E.STRAIGHT_H, 0.25)
+add(FX, swell(0.6, 2000), E.STEER_H - 0.3, 0.12); add(FX, chime(), E.STEER_H + 0.2, 0.12)
+# tips
+add(FX, thump(80, 40, 0.2), E.STAMP_I, 0.4); add(FX, pop(), E.KEEP_I, 0.15)
+add(FX, swell(0.6, 2000), E.STEER_I - 0.2, 0.15); add(FX, chime(), E.DANGER_I, 0.12)
+# teaser: crash + airbag
+add(FX, pluck(700), E.NEXT_S, 0.1); add(FX, thud(), E.CRASH_K, 0.4)
+add(FX, whoosh(0.3), E.CUSHION_K - 0.1, 0.3); add(FX, ping(1200), E.BLINK_K, 0.1)
+add(FX, pluck(800), E.FOLLOW_S - 0.45, 0.1, -0.4); add(FX, pluck(900), E.FOLLOW_S - 0.3, 0.1, 0.4)
+add(FX, chime(), E.FOLLOW_S, 0.22)
 voice = np.zeros(N)
 for path, t0 in ((sys.argv[1], 0.0),):
     raw = subprocess.run(['ffmpeg','-v','error','-i',path,'-ac','1','-ar',str(SR),'-f','f32le','-'], capture_output=True, check=True).stdout
