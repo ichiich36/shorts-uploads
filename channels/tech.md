@@ -97,7 +97,6 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
 - Ali (08.12.): Synth-Sounds klingen künstlich → echte Aufnahmen aus `tools/audio/` (`sfxlib.py`), sobald der Ordner auf `main` liegt.
 
 ## Log (neueste unten, max. 4)
-- 2026-12-09 Short_20 Gold Cube (What if #6) gepostet. Letztes What if.
 - 2026-12-09 22:59 Short_21 Don't Touch Red (Simulation #12, spikes.py) über Buffer: YouTube GfAX6a17DCQ, TikTok + IG Reel Dgvm03_oXqS.
 - 2026-12-10 Ali: Kurswechsel zu COLOR BATTLE, Besetzung bestätigt. #13 Don't Touch Red 2.0 gebaut (tools/tech/cb_red.py, SEED=20,
   26,8 s, Gewinner GRAPE), Short_22 in tech_queue.txt, von Ali am 10.12. freigegeben (postet die Aufgabe 10.12. 17:37).
@@ -105,3 +104,5 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
   Nächstes neues Video: **#15** = eigene Idee nach „Ideen finden“ (nicht Ausscheiden, nicht Fläche erobern).
 - 2026-12-10 17:40 Lauf „Tech“: Short_22 **NICHT gepostet**, Env `BUFFER_KEY_TECH` fehlt in der Umgebung der geplanten Aufgabe
   (Buffer-Connector = anderes Konto ohne Kanäle). Short_22 bleibt oben in tech_queue.txt, nächster Lauf mit Key postet es.
+- 2026-12-11 17:40 Lauf „Tech“: Short_22 wieder **NICHT gepostet**, `BUFFER_KEY_TECH` fehlt weiter (Buffer-Connector der Sitzung = Konto
+  mustermax107e ohne Kanäle, kein Ausweichen). Kein neues Video gebaut (Queue wartet). Short_22 bleibt oben in tech_queue.txt.
