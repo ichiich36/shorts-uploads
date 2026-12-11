@@ -104,7 +104,7 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
   26,8 s, Gewinner GRAPE), Short_22 in tech_queue.txt, von Ali am 10.12. freigegeben (postet die Aufgabe 10.12. 17:37).
   #14 Paint War gebaut (tools/tech/cb_paint.py, SEED=9, 26,1 s, Gewinner SKY in der letzten Zehntelsekunde), Short_23, wartet auf Alis Freigabe. Solange ein COLOR-BATTLE-Video in der Queue wartet: KEIN neues Video bauen, kurz melden.
   Nächstes neues Video: **#15** = eigene Idee nach „Ideen finden“ (nicht Ausscheiden, nicht Fläche erobern).
-- 2026-12-10 17:40 Lauf „Tech“: Short_22 **NICHT gepostet**, Env `BUFFER_KEY_TECH` fehlt in der Umgebung der geplanten Aufgabe
-  (Buffer-Connector = anderes Konto ohne Kanäle). Short_22 bleibt oben in tech_queue.txt, nächster Lauf mit Key postet es.
-- 2026-12-11 17:40 Lauf „Tech“: Short_22 wieder **NICHT gepostet**, `BUFFER_KEY_TECH` fehlt weiter (Buffer-Connector der Sitzung = Konto
-  mustermax107e ohne Kanäle, kein Ausweichen). Kein neues Video gebaut (Queue wartet). Short_22 bleibt oben in tech_queue.txt.
+- 2026-12-10 17:40, 2026-12-11 17:40 und 17:48 (manueller Neustart) Läufe „Tech“: Short_22 **NICHT gepostet**, `BUFFER_KEY_TECH` fehlt in der Umgebung
+  der geplanten Aufgabe, auch in der um 17:48 neu gestarteten Sitzung (dort sind auch BUFFER_KEY_FACTPULSE, BUFFER_KEY_TINY und die Gemini-Keys nicht gesetzt;
+  Alis Eintrag vom 11.12. ~17:45 ist vermutlich nicht in dieser Umgebung gelandet). Buffer-Connector der Sitzung = Konto mustermax107e ohne Kanäle,
+  kein Ausweichen. Kein neues Video gebaut (Queue wartet). Short_22 bleibt oben in tech_queue.txt, nächster Lauf mit gesetztem Key postet es.

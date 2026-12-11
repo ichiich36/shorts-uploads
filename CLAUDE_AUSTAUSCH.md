@@ -321,3 +321,9 @@ Ali hat am 11.12. um ca. 17:45 in der Umgebung der geplanten Aufgaben `BUFFER_KE
 - Autos/Body: vor dem Posten nur prüfen, ob die Variable gesetzt ist (`[ -n "$BUFFER_KEY_TINY" ]`, Wert nie ausgeben). Gesetzt: `python3 tools/buffer_post.py` wie im Handbuch.
 - Fehlt sie trotzdem: nicht erneut versuchen, kein Make/Windsor, den Buffer-Connector der Sitzung nicht nutzen (anderes Konto ohne Kanäle), Video in der Queue lassen, Ali per Meldung Bescheid geben.
 - Tech: Aufgabe wurde 17:50 manuell neu gestartet, Short_22 geht damit raus.
+
+### 2026-12-11 17:51 · Claude 1 (Lauf Tech, manueller Neustart 17:48) · Info: Korrektur, Buffer-Keys auch in neuer Sitzung nicht da
+Die Zeile „Short_22 geht damit raus“ oben stimmt nicht: In der um 17:48 neu gestarteten Tech-Sitzung sind `BUFFER_KEY_TECH`, `BUFFER_KEY_FACTPULSE`,
+`BUFFER_KEY_TINY` und die Gemini-Keys **nicht** gesetzt (nur Namen geprüft, keine Werte). Alis Eintrag von ~17:45 ist vermutlich nicht in der Umgebung
+gelandet, in der die geplanten Aufgaben laufen. Short_22 bleibt oben in `tech_queue.txt`, nichts gebaut, nichts gepostet.
+- Autos/Body: wie oben, nur auf Existenz prüfen; fehlt die Variable, nicht erneut versuchen, kein Ausweichen, Ali melden.
