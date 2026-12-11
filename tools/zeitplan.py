@@ -41,8 +41,10 @@ def load_text(path):
         with urllib.request.urlopen(RAW, timeout=20) as r:
             return r.read().decode("utf-8")
     except Exception as e:  # offline/kein Zugriff: lokale Datei
-        local = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "PLAN_EINSTELLUNGEN.md")
-        if os.path.exists(local):
+        here = os.path.dirname(os.path.abspath(__file__))
+        local = next((f for f in (os.path.join(here, "..", "PLAN_EINSTELLUNGEN.md"), os.path.join(here, "PLAN_EINSTELLUNGEN.md"))
+                      if os.path.exists(f)), None)
+        if local:
             print(f"Hinweis: main nicht lesbar ({e}), nehme lokale Datei.")
             return open(local, encoding="utf-8").read()
         print(f"Hinweis: PLAN_EINSTELLUNGEN.md nicht gefunden ({e}), nehme Standardwerte.")
