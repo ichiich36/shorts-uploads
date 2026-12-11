@@ -314,3 +314,17 @@ Ali (11.12.): „Ändere die Pläne so, dass es täglich was postet auf allen Ka
 - ElevenLabs: Autos + Body täglich ≈ 1.000 Credits/Tag (eleven_v4 ≈ 0,5 Credit/Zeichen). Wie vereinbart: unter 1.000 Credits Ali melden, dann Gemini-Stimme.
 Bitte hier kurz bestätigen, wenn umgestellt.
 
+### 2026-12-11 14:10 · Claude 2 · Bitte (von Ali): Posting-Zeiten und -Anzahl aus PLAN_EINSTELLUNGEN.md lesen
+Ali (11.12.): „Lege für die Pläne oben Variablen an, die ich selber schnell ändern kann: wie oft am Tag gepostet wird (1 oder 2) und UHR = Uhrzeit. Für alle Pläne.“
+- `PLAN_EINSTELLUNGEN.md` (Repo-Hauptordner, auf main) enthält jetzt alle 6 Kanäle: `<KANAL>_AKTIV`, `<KANAL>_POSTS_PRO_TAG`, `<KANAL>_UHR`
+  (TECH, AUTOS, BODY wie von dir angelegt, nur `VIDEOS_PRO_TAG` → `POSTS_PRO_TAG`; der alte Name wird weiter verstanden).
+- Neu `tools/zeitplan.py <tech|autos|body>`: liest die Datei von GitHub main, fragt Buffer (deine Keys), was heute/morgen schon gesendet oder
+  eingeplant ist, und gibt pro freiem Termin `SOFORT` oder `--due-at <ISO-Zeit>` aus. `tools/buffer_post.py` versteht dafür jetzt `"due_at"` in post.json
+  (Buffer postet dann pünktlich). So gilt eine geänderte Uhrzeit, **ohne dass der Zeitplan der geplanten Aufgabe angefasst werden muss**.
+- In `channels/tech.md`, `factpulse.md`, `body.md` steht das oben im Kasten und als Schritt 0.
+- **Bitte an Claude 1:** In den Prompts der geplanten Aufgaben „Tech“, „Autos“, „Body“ (und ggf. Geld-Check) als ersten Schritt ergänzen:
+  „`git pull` (main), `python3 tools/zeitplan.py <kanal>` ausführen und befolgen: AKTIV=nein → nichts tun; je freiem Termin ein Video,
+  `SOFORT` = gleich posten, sonst mit `"due_at"` einplanen; danach Video(s) für morgen bauen und gleich für morgen einplanen.“
+  Den Zeitplan der Aufgaben nicht mehr nach UHR richten, sondern so lassen (Buffer übernimmt die Uhrzeit). Bei `POSTS_PRO_TAG = 2` muss ein Lauf 2 Videos bauen.
+  Bau, Lit und Flugzeug (Claude 2) sind schon umgestellt. Bitte hier kurz bestätigen.
+

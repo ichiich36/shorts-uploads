@@ -1,9 +1,13 @@
 [
- {"niche": "tech", "when": "täglich 17:37", "what": "1 Video: zuerst tech_queue.txt (außer „NOCH NICHT POSTEN“), sonst neu nach channels/tech.md (Wechsel What if ↔ Simulation)", "channels": "TikTok · YouTube · Instagram"},
+ {"niche": "alle", "when": "⚙️ PLAN_EINSTELLUNGEN.md", "what": "Hier stellt Ali für jeden Kanal ein: AKTIV (ja/nein), POSTS_PRO_TAG, UHR. Läufe lesen das mit tools/zeitplan.py <kanal>.", "channels": "Bau · Lit · Flugzeug · Tech · Autos · Body"},
+ {"niche": "tech", "when": "laut PLAN_EINSTELLUNGEN.md (TECH_POSTS_PRO_TAG × am Tag um TECH_UHR; Stand täglich 17:37)", "what": "1 Video: zuerst tech_queue.txt (außer „NOCH NICHT POSTEN“), sonst neu nach channels/tech.md (Wechsel What if ↔ Simulation)", "channels": "TikTok · YouTube · Instagram"},
  {"niche": "tech", "when": "als Nächstes", "what": "What if #6 – alles jemals geförderte Gold als ein Würfel (im Video angekündigt), danach Simulation #12", "channels": "TikTok · YouTube · Instagram"},
- {"niche": "autos", "when": "täglich 18:38", "what": "Neuer Teil „How Cars Work“", "channels": "TikTok · YouTube · Instagram (Buffer)"},
- {"niche": "body", "when": "täglich 19:31", "what": "Neuer Teil „How Your Body Works“ (früherer Story-Kanal)", "channels": "TikTok · YouTube · Instagram (Buffer)"},
+ {"niche": "autos", "when": "laut PLAN_EINSTELLUNGEN.md (AUTOS_POSTS_PRO_TAG × am Tag um AUTOS_UHR; Stand täglich 18:38)", "what": "Neuer Teil „How Cars Work“", "channels": "TikTok · YouTube · Instagram (Buffer)"},
+ {"niche": "body", "when": "laut PLAN_EINSTELLUNGEN.md (BODY_POSTS_PRO_TAG × am Tag um BODY_UHR; Stand täglich 19:31)", "what": "Neuer Teil „How Your Body Works“ (früherer Story-Kanal)", "channels": "TikTok · YouTube · Instagram (Buffer)"},
  {"niche": "body", "when": "Di 01.12. 19:54", "what": "Teil 1 – The Heart (gepostet)", "channels": "TikTok · YouTube · Instagram"},
  {"niche": "body", "when": "Do 03.12. 19:58", "what": "Teil 2 – The Lungs (gepostet)", "channels": "TikTok · YouTube · Instagram"},
+ {"niche": "bau", "when": "laut PLAN_EINSTELLUNGEN.md (BAU_POSTS_PRO_TAG × am Tag um BAU_UHR; Stand täglich 16:57)", "what": "Neue Folge „How It Was Built“", "channels": "TikTok · YouTube · Instagram (Buffer)"},
+ {"niche": "lit", "when": "laut PLAN_EINSTELLUNGEN.md (LIT_POSTS_PRO_TAG × am Tag um LIT_UHR; Stand täglich 17:07)", "what": "Neue Folge „Lit From Within“", "channels": "TikTok · YouTube · Instagram (Buffer)"},
+ {"niche": "flug", "when": "laut PLAN_EINSTELLUNGEN.md (FLUG_POSTS_PRO_TAG × am Tag um FLUG_UHR; Stand täglich 18:17)", "what": "Neue Folge „AeroPulse – How Planes Work“", "channels": "TikTok · YouTube · Instagram (Buffer)"},
  {"niche": "alle", "when": "So 19:12", "what": "Wöchentlicher Geld-Check (Monetarisierung)", "channels": "Push-Meldung"}
 ]

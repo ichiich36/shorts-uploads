@@ -1,6 +1,7 @@
 # TinyTales – „How Your Body Works“ (Kanal-Handbuch)
 
-> **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
+> **⚙️ Wie oft und wann gepostet wird, stellt Ali in `PLAN_EINSTELLUNGEN.md` ein (Variablen `BODY_AKTIV`, `BODY_POSTS_PRO_TAG`, `BODY_UHR`).
+> Schritt 0 jedes Laufs: `python3 tools/zeitplan.py body` und danach richten (`SOFORT` posten bzw. mit `--due-at`/`"due_at"` einplanen). Gilt vor jeder Zeitangabe unten.**
 
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tools/story*/ und
 story_queue.txt NICHT lesen (Archiv; die Storys sind seit 01.12.2026 beendet). Sparsam arbeiten (Claude-Limit + Credits).
@@ -8,7 +9,7 @@ story_queue.txt NICHT lesen (Archiv; die Storys sind seit 01.12.2026 beendet). S
 ## Kanal
 - Konto ichiichii631@gmail.com (früherer Story-Kanal). Englisch, sachlich, **nur erklären, wie der Körper funktioniert –
   keine medizinischen Ratschläge, keine Gesundheitstipps.**
-- Rhythmus: **täglich** 19:31 Berlin (geplante Aufgabe „Body“, Ali 11.12.: jeder Kanal postet jeden Tag). Genau 1 Teil pro Tag.
+- Rhythmus: laut `PLAN_EINSTELLUNGEN.md` (Stand 11.12.: 1 Teil pro Tag, 19:31 Berlin, geplante Aufgabe „Body“). Pro freiem Termin genau 1 Teil.
   Liegt in `body_queue.txt` ein fertiges Video, zuerst das posten.
 - Stimme Jessica `cgSgspJ2msm6clMCkdW9`, `eleven_v4`, generations_count 1, vorher `creative_create_flow`. Nie ein zweiter Take.
 - Datei: `videos/HowBodyWorks_PartN_<Topic>.mp4`, 1080x1920, 30 fps, 65–70 s.
@@ -21,7 +22,7 @@ story_queue.txt NICHT lesen (Archiv; die Storys sind seit 01.12.2026 beendet). S
 Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf
-0. Log unten: heute schon gepostet → nichts tun, kurz melden.
+0. `python3 tools/zeitplan.py body` (siehe oben): AKTIV=nein oder kein freier Termin heute → nichts posten, kurz melden. Sonst pro freiem Termin 1 Video (Posten-Schritt mit `"due_at"`).
 1. Credits: ElevenLabs `account_get_usage`. Nicht mehr sparen (Ali 09.12.): nur wenn < 1.000 übrig → nicht bauen, Ali melden (dann Gemini-Stimme).
 2. `tools/body/script.py`: nur SEGMENTS ersetzen (+ NUM_SYL). A Hook-Frage + „Part N of How Your Body Works.“ …
    K Teaser Teil N+1 + „Follow for part N+1!“. **~1.000 Zeichen**, Zahlen als Ziffern. `python3 script.py x` prüft. Fakten kurz prüfen.

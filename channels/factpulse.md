@@ -1,13 +1,14 @@
 # FactPulse – „How Cars Work“ (Kanal-Handbuch)
 
-> **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
+> **⚙️ Wie oft und wann gepostet wird, stellt Ali in `PLAN_EINSTELLUNGEN.md` ein (Variablen `AUTOS_AKTIV`, `AUTOS_POSTS_PRO_TAG`, `AUTOS_UHR`).
+> Schritt 0 jedes Laufs: `python3 tools/zeitplan.py autos` und danach richten (`SOFORT` posten bzw. mit `--due-at`/`"due_at"` einplanen). Gilt vor jeder Zeitangabe unten.**
 
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md und
 render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenlimit und ElevenLabs-Credits sind knapp.
 
 ## Kanal
 - Konto dmax04105@gmail.com. Englisch, professionell, keine Gags. Serie, jede Folge alleine verständlich.
-- Rhythmus: **täglich** 18:38 Berlin (geplante Aufgabe „Autos“, Ali 11.12.: jeder Kanal postet jeden Tag). Genau 1 Teil pro Tag.
+- Rhythmus: laut `PLAN_EINSTELLUNGEN.md` (Stand 11.12.: 1 Teil pro Tag, 18:38 Berlin, geplante Aufgabe „Autos“). Pro freiem Termin genau 1 Teil.
 - Stimme Todd `g14YnDYCsy3k7XLlcKlO`, `eleven_v4`, generations_count 1, Flow `xot9linTH2GumUUt2pV3`. Nie ein zweiter Take.
 - Datei: `videos/HowCarsWork_PartN_<Topic>.mp4`, 1080x1920, 30 fps, 65–70 s (TikTok zahlt nur > 1 min).
 
@@ -17,7 +18,7 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenl
 Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf
-0. Log unten: heute schon gepostet → nichts tun, kurz melden.
+0. `python3 tools/zeitplan.py autos` (siehe oben): AKTIV=nein oder kein freier Termin heute → nichts posten, kurz melden. Sonst pro freiem Termin 1 Video (Posten-Schritt mit `"due_at"`).
 1. Credits: ElevenLabs `account_get_usage`. Nicht mehr sparen (Ali 09.12.): nur wenn < 1.000 übrig → nicht bauen, Ali melden (dann Gemini-Stimme).
 2. `tools/cars/script.py`: nur SEGMENTS ersetzen (+ NUM_SYL für Zahlen, SYL_OVERRIDE für Abkürzungen).
    A Hook-Frage + „Part N of our car series.“ … K Teaser Teil N+1 + „Follow for part N+1!“.
