@@ -6,7 +6,8 @@ story_queue.txt NICHT lesen (Archiv; die Storys sind seit 01.12.2026 beendet). S
 ## Kanal
 - Konto ichiichii631@gmail.com (früherer Story-Kanal). Englisch, sachlich, **nur erklären, wie der Körper funktioniert –
   keine medizinischen Ratschläge, keine Gesundheitstipps.**
-- Rhythmus: Di/Do/Sa 19:31 Berlin (geplante Aufgabe „Body“). Pro Tag höchstens 1 Teil.
+- Rhythmus: **täglich** 19:31 Berlin (geplante Aufgabe „Body“, Ali 11.12.: jeder Kanal postet jeden Tag). Genau 1 Teil pro Tag.
+  Liegt in `body_queue.txt` ein fertiges Video, zuerst das posten.
 - Stimme Jessica `cgSgspJ2msm6clMCkdW9`, `eleven_v4`, generations_count 1, vorher `creative_create_flow`. Nie ein zweiter Take.
 - Datei: `videos/HowBodyWorks_PartN_<Topic>.mp4`, 1080x1920, 30 fps, 65–70 s.
 - Design = Auto-Serie, Akzent Rosa ROSE (251,113,133): Header „HOW YOUR BODY WORKS“ + „PART N: THE …“ (gelb),
