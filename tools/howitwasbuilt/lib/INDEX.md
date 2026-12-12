@@ -98,3 +98,20 @@ Kopf Zeilen 1–358 = ep09b-Kopf (Helfer, setDay, daySky, groundV2, house/town, 
 | step01 / sparks / champ | 511 / 513 / 517 | Zähler „wie viele Treffer schon“, Funken (heißes Eisen), Marsfeld = Stadt + Wiese |
 | uAtInner | 691 | Höhe u, in der eine senkrechte Stütze bei x die Bein-Innenkante trifft |
 Szenen-Muster: Zeichenbüro (Blatt zeichnet sich selbst), Werkstatt mit Säulenbohrmaschine (Hebel + Bohrer auf Treffer), Schnitt-Baugrube, Hydraulikheber + Sandkasten, Nietkolonne (Schmiede, Fangtrichter, Gegenhalter, Zuschläger), Maler am Bootsmannsstuhl, Funkwellen.
+
+## ep11/film.js (Römische Aquädukte / Pont du Gard, 12.12.2026, neueste Vorlage: Stein-Bögen, Römer, Wasser)
+Kopf Zeilen 1–360 = ep10-Kopf ohne Eiffel-Teile (K() trägt jetzt Outfit `roman`: rostrote Tunika mit Clavi-Streifen, Ledergürtel). Römische Arbeiter: `RW()` = worker mit Erdton-Tuniken (RT).
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| masonry(ctx,pathFn,x,y,w,h,o) | 370 | beliebigen Pfad mit Quadermauerwerk füllen (Lagen, versetzte Fugen, Tonflecken, Licht, Kontur), evenodd = Öffnungen bleiben frei |
+| tier(...) | 387 | eine Bogenreihe: Wand mit Rundbögen (Laibung schattiert, Keilsteine, Kragsteine am Kämpfer, `knobs` = Gerüst-Haltesteine) |
+| pont(ctx,cx,yb,H,o) | 418 | Pont du Gard, 3 Etagen in echten Proportionen (22 + 20 + 7 m bei 48,8 m), gibt {k, y1, y2, y3} zurück |
+| riverBand / garrigue | 434 / 441 | Fluss mit Wellen; Hügel + Buschwerk der Provence |
+| specus / waterIn | 447 / 460 | Wasserkanal im Querschnitt (Wände, Putz `lining` 0..1, Deckplatte), Wasser mit Wellenlinie |
+| pick / mallet / trowel | 466–468 | Spitzhacke, Vorschlaghammer, Kelle an einem Handpunkt |
+| treadwheel | 470 | Tretradkran (aus ep09b) |
+| chorobates | 528 | 6-m-Nivelliertisch mit Wasserrille und Loten |
+| topChannel | 773 | Kanal oben auf der Brücke im Querschnitt, Himmel daneben |
+| rhouse / temple | 811 / 819 | römisches Stadthaus mit Ziegeldach, Tempel (Maison Carrée) |
+| trevi | 910 | Trevi-Brunnen in der Dämmerung (Fassade, Nische mit Statue, Felsen, Kaskaden, Becken) |
+Szenen-Muster: Kamera-Schwenk an einem langen Objekt entlang (level: cam x 540→1790), Schnitt im Erdreich (ground), Steinbruch mit Bank und Keilen (quarry), Kran mit Figuren in Tiefe (crane), Lehrgerüst + Schlussstein fällt (keystone), zwei Phasen in einer Szene per Zeit-Umschaltung (plaster, crust, outro Pont du Gard → Rom).

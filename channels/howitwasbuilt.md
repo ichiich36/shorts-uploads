@@ -9,6 +9,8 @@ Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem
   Kanäle: TikTok howitwasbuilt.tv, YouTube howitwasbuilt, Instagram howit_wasbuilt. Metricool, Windsor-Posting und Make für Bau nicht mehr nutzen (altes MCP-Buffer-Konto auch nicht).
 - Video-URL: `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/HowItWasBuilt_NN_<Thema>.mp4`.
 
+- **Zeitplan (Ali 11.12.):** Wie oft und wann gepostet wird, steht in `PLAN_EINSTELLUNGEN.md` auf main (Abschnitt Bau, fehlt er: 1 Post um 16:57). Zuerst `python3 tools/zeitplan.py bau` (aus main bzw. Branch claude/project-thread-mvfo9t holen): „FREI … SOFORT“ = jetzt posten, „FREI … --due-at <Zeit>“ = mit `--due-at` einplanen, danach `--status` muss „scheduled“ zeigen.
+
 ## Format (vom Nutzer festgelegt – NICHT ändern)
 - 2D-Cartoon, 1080x1920, 30 fps, **190–215 Wörter, Video > 62 s** (TikTok zahlt erst ab 1 Minute).
 - Stimme: **AB 08.12.2026 Gemini-TTS, Stimme Sadachbia** (jüngere, lockere Variante, Probe `jung_sadachbia.mp3` in /mnt/project-files/bau-kanal/stimmproben/), nur mit dem Bau-Key (nie den Lit-From-Within-Key, Key nie ausgeben). Aufruf: `cd tools/howitwasbuilt/epNN && python3 ../vo_gemini.py vo/script.json vo` → vo/vo.wav + vo/timing.json (gleiches Format wie vo.py). Key-Env: `Bau_Gemini_API_Key`. Vorher `pip install soundfile` (fehlt im frischen Container). Getestet 09.12.: ~73 s Audio bei ~194 Wörtern, ca. 1 s Pause zwischen Sätzen. Nur reinen Text schicken, keine Regie. Free Tier: 10 Requests/Tag, Reset ~9 Uhr Berlin, eine Folge = 1 Request. Wortzeiten sind aus Pausen geschätzt: vor dem Rendern Standbilder/Lip-Sync prüfen. Danach wie gewohnt vo_clean + timing.js. Kokoro `bm_fable` (vo.py) nur noch als Notfall-Rückfall, falls Gemini ausfällt. Fertige Folgen 07/08 bleiben mit Kokoro.
@@ -40,6 +42,15 @@ Pro Szene zuerst `ST.setLight(...)`, dann zeichnen. Vor dem Rendern Standbilder 
 - Pferd/Wagen: mit Karim im Vordergrund Gespann auf y 1420 mit s 0.9–0.95, langsam (≤ 30 px/s) fahren lassen, damit das Pferd nie aus dem Bild läuft.
 - Arbeiter mit Kappe: `worker()` zeichnet für Folgen ab 1850 eine Schirmmütze (`globalThis.__CAP`), `cap:false` schaltet sie aus.
 
+## Stolperfallen aus Ep11 (Aquädukte, 12.12.2026)
+- Gemini-Satzgrenzen nachprüfen: `ffmpeg -af silencedetect=noise=-38dB:d=0.18` listet die Pausen; Silbenzahl pro Satz grob gegen die Pausen halten. Die Grenzen von vo_gemini.py passten hier, auch wenn ein Satz mit 4,4 Wörtern/s auffällig schnell wirkte.
+- Lange Dinge in echter Größe (6-m-Tisch = 1870 px) nicht verkleinern: Kamera daran entlang schwenken (cam x animieren), Figuren an beiden Enden.
+- Große Bauwerke (Kran, Bogen 4,8 m) in die Tiefe stellen (Maßstab 0,45–0,5, Bodenlinie höher) und Karim groß in den Vordergrund: so stimmen die Proportionen und Karim bleibt Hauptfigur.
+- Nahaufnahme-Rand: auch Werkzeuge rechnen. Eine Figur außerhalb, deren Hacke ins Bild ragt, wirkt wie ein schwebendes Werkzeug: Figur spiegeln (flip), damit das Werkzeug von der Kante weg zeigt.
+- Labels kollidieren mit Köpfen, wenn Figuren hoch stehen (auf Mauer/Deckplatte, Kopf bei y≈500): dann Labels unter die Untertitel (y≈1440) oder nur in der passenden Phase zeigen.
+- Unter dem Abspann alle Szenen-Labels ausblenden (`if (t < S.endCard)`), sonst stapeln sie sich mit der Endkarte.
+- Eine Nahaufnahme unter 1,5 s wirkt wie ein Ruckler: zweiten Schnitt dann weglassen.
+
 ## Alis Kritik – Pflichtlektüre
 **Vor jedem Video `channels/howitwasbuilt_kritik.md` komplett lesen** und vor dem Rendern jeden Punkt an den Standbildern prüfen.
 Neue Kritik von Ali sofort dort ergänzen.
@@ -47,7 +58,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 ## Ablauf
 1. Repo pullen, `channels/howitwasbuilt_kritik.md` lesen. Thema wählen (nicht wiederholen, siehe „Serie“ unten). Skript in `tools/howitwasbuilt/epNN/script.json`
    (`title`, `lines` = 12 Sätze ≈ 12 Szenen, `keys` = gelbe Wörter). Fakten kurz prüfen.
-2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep10` kopieren (Stil v2, echter Ton, leise Effekte; Bauteile Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
+2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep11` kopieren (Stil v2, echter Ton, leise Effekte; Bauteile Römer/Bögen/Wasser in ep11, Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
    (Helfer mit Zeilennummern + Ablauf in Kurzform), nicht die ganze film.js. Stimme: `vo/script.json` → vo_gemini.py (Sadachbia) → vo_clean → timing.js.
 3. score.js (Ereignisse aus Wort-Zeiten), song.js, film.js (eine Funktion pro Szene + ANG-Nahaufnahme).
 4. Standbilder jeder Szene (Weit + Nah) ansehen. ANG-Nahaufnahme: fy wird auf ≥ 1000/z begrenzt, wer weit oben fokussiert (Fenster, Turm) und keine abgeschnittenen Figuren unten will, braucht z ≥ 2 und fy ≈ 500. Karim steht auf G0 = 1560 (Kopf über den Untertiteln), Arbeiter s 1.0 auf derselben Linie. Dann gegen das Kritik-Handbuch prüfen, korrigieren.
@@ -57,7 +68,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 
 ## Serie
 01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon ✓ (gepostet 07.12.) · 06 Machu Picchu ✓ (gebaut 07.12., tools/howitwasbuilt/ep06) ·
-07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 10 Eiffel Tower ✓ (gebaut + gepostet 11.12., tools/howitwasbuilt/ep10) · 09 Notre-Dame ✓ (gepostet 10.12. aus dem Thread „Je 2 Videos pro Kanal“, tools/howitwasbuilt/ep09; zweite Fassung ep09b vom Tageslauf = Vorlage, nicht posten) · 10 Eiffel Tower ✓ (gebaut + gepostet 11.12., tools/howitwasbuilt/ep10) · 11 Roman Aqueducts · 12 Angkor Wat
+07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame ✓ (gepostet 10.12. aus dem Thread „Je 2 Videos pro Kanal“, tools/howitwasbuilt/ep09; zweite Fassung ep09b vom Tageslauf = Vorlage, nicht posten) · 10 Eiffel Tower ✓ (gebaut + gepostet 11.12., tools/howitwasbuilt/ep10) · 11 Roman Aqueducts ✓ (gebaut + gepostet 12.12., Pont du Gard, tools/howitwasbuilt/ep11) · 12 Angkor Wat
 Posten-Hinweis: Instagram-Posts lassen sich zusätzlich mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen. Nie doppelt posten.
 
 ## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
