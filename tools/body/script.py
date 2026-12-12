@@ -3,16 +3,15 @@ import json
 import re
 
 SEGMENTS = [
-    ("A", "Your stomach digests meat. But it's made of meat. So why doesn't it digest itself? Part 6 of How Your Body Works."),
-    ("B", "It's a stretchy bag of muscle. Empty, it holds less than a cup. After a big meal, about 1 liter."),
-    ("C", "Its wall squeezes in waves, about 3 a minute, churning food like a washing machine."),
-    ("D", "Its lining makes about 1.5 liters of gastric juice a day, with hydrochloric acid around pH 2 that kills many germs."),
-    ("E", "Plus pepsin, an enzyme that cuts proteins apart. Your meal becomes a thick soup called chyme."),
-    ("F", "So why is it safe? First, pepsin is made switched off. It only turns on in the acid, away from the cells that made it."),
-    ("G", "Second, thick mucus coats the wall. Cells pump bicarbonate into it, neutralizing acid at the surface."),
-    ("H", "Third, the lining keeps renewing. Its surface cells are replaced every few days."),
-    ("I", "Then a ring of muscle at the exit opens a little at a time, squirting chyme into your small intestine."),
-    ("K", "Next: your eyes, and why the image inside them is upside down. Follow for part 7!"),
+    ("A", "Your eyes see the world upside down. But you see it upright. So who flips it? Part 7 of How Your Body Works."),
+    ("B", "Light enters through the clear cornea, then the pupil, a hole that shrinks in bright light and widens in the dark."),
+    ("C", "Behind it, a flexible lens bends the light. Tiny muscles squeeze it round for close things and flatten it for far ones."),
+    ("D", "The lens focuses a picture onto the retina, at the back of the eye. And it lands upside down."),
+    ("E", "The retina holds about 120 million rod cells for dim light, and 6 million cones for color."),
+    ("F", "Each cell turns light into an electric signal. About 1 million nerve fibers carry it down the optic nerve."),
+    ("G", "Where that nerve leaves the eye, there are no cells at all. That's your blind spot, and your brain quietly fills it in."),
+    ("H", "And the flip? Your brain learned that upside down is normal, so it reads the picture as upright."),
+    ("K", "Next: sleep, and what your brain does while you're out. Follow for part 8!"),
 ]
 
 
@@ -24,9 +23,9 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "atria": 3, "sinoatrial": 5, "aorta": 3, "dioxide": 3,
                 "pacemaker": 3, "valves": 1, "called": 1, "makes": 1, "ones": 1, "moves": 1, "times": 1, "comes": 1,
                 "diaphragm": 3, "alveoli": 4, "shaped": 1, "wrapped": 1, "lungs": 1,
-                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2, "bones": 1, "collagen": 3, "marrow": 2, "cartilage": 3, "stirrup": 2, "skeleton": 3, "honeycomb": 3, "switched": 1, "replaced": 2, "doesn't": 2, "doesnt": 2, "ph": 2}
+                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2, "bones": 1, "collagen": 3, "marrow": 2, "cartilage": 3, "stirrup": 2, "skeleton": 3, "honeycomb": 3, "switched": 1, "replaced": 2, "doesn't": 2, "doesnt": 2, "ph": 2, "cornea": 3, "retina": 3, "pupil": 2, "optic": 2, "upright": 2, "fills": 1, "leaves": 1, "squeeze": 1, "shrinks": 1, "widens": 2, "flexible": 3, "focuses": 3, "holds": 1, "turns": 1, "carry": 2, "fibers": 2, "million": 2, "electric": 3, "signal": 2}
 # numerals: spoken syllables keyed by the raw token without punctuation
-NUM_SYL = {"6": 1, "1": 1, "3": 1, "15": 4, "2": 1, "7": 2}
+NUM_SYL = {"6": 1, "1": 1, "3": 1, "15": 4, "2": 1, "7": 2, "120": 4, "8": 1}
 
 
 def syllables(word):
