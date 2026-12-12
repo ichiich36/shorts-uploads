@@ -23,3 +23,7 @@ BODY_UHR=19:31
 - Pro Lauf genau 1 Video. Stehen im Log des Handbuchs heute (Europe/Berlin) schon VIDEOS_PRO_TAG Videos → nichts tun, kurz melden. Sonst posten.
 - Die Uhrzeit liegt im Zeitplan der geplanten Aufgabe (nicht im Repo lesbar): Wer UHR ändert, sagt es Claude im Projekt-Chat, der Zeitplan wird angepasst. Mehr als 1 Video pro Tag = zusätzliche Zeitpunkte, ebenfalls Claude sagen (z. B. „Tech 2 pro Tag, 12:00 und 17:37“); dann hier die Zahl und die Uhrzeiten (`TECH_UHR=12:00, 17:37`) eintragen.
 - Fehlt diese Datei oder ein Wert: Standard 1 Video pro Tag zur bisherigen Uhrzeit.
+
+## Verlauf (gilt für jeden Lauf, ganz am Ende)
+- Eine Zeile in `VERLAUF.md` anhängen: `Datum Uhrzeit | Kanal | Video | Status je Kanal (TikTok/YouTube/Instagram) | Link`. Auch bei „nichts getan“ oder Fehler (mit Grund). Committen und pushen.
+- Den Thread des Laufs NICHT als erledigt markieren (nicht resolven), damit er im Projekt sichtbar bleibt.
