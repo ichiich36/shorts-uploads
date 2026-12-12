@@ -99,6 +99,19 @@ Kopf Zeilen 1–358 = ep09b-Kopf (Helfer, setDay, daySky, groundV2, house/town, 
 | uAtInner | 691 | Höhe u, in der eine senkrechte Stütze bei x die Bein-Innenkante trifft |
 Szenen-Muster: Zeichenbüro (Blatt zeichnet sich selbst), Werkstatt mit Säulenbohrmaschine (Hebel + Bohrer auf Treffer), Schnitt-Baugrube, Hydraulikheber + Sandkasten, Nietkolonne (Schmiede, Fangtrichter, Gegenhalter, Zuschläger), Maler am Bootsmannsstuhl, Funkwellen.
 
+## ep12/film.js (Angkor Wat, 12.12.2026, neueste Vorlage: Khmer-Tempel, Dschungel, Reliefs, Morgengrauen im Gegenlicht)
+Kopf Zeilen 1–484 = ep11-Kopf komplett (masonry, pont, riverBand, pick/mallet usw. bleiben nutzbar). K() trägt Outfit `khmer` (pflaumenfarbene Tunika, Goldschärpe, rot-weiß karierter Krama-Schal). Khmer-Arbeiter: `KW()` = worker mit Tuniken KT.
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| lotusTower(ctx,cx,yb,w,h,o) | 487 | Lotusknospen-Turm (Prasat) mit Stufenringen; `build` 0..1 = wie hoch er schon steht |
+| gallery(ctx,x0,x1,yb,h,o) | 502 | Galerie: Wand mit Säulenöffnungen, geschwungenes Dach |
+| angkor(ctx,cx,yb,s,o) | 513 | Angkor Wat von Westen: 3 Galerie-Ebenen, Mitteltreppe, 5 Türme; `col` dunkel = Silhouette im Gegenlicht; gibt {top, tb} zurück |
+| palm / jungle / crown | 528 / 536 / 540 | Zuckerpalme, Dschungelkante mit Bergen, Königskrone |
+| relief(ctx,x0,y0,w,h,prog,o) | 542 | Reliefwand: Apsaras oben, Soldaten unten, `prog` legt von links nach rechts frei, `sketch` = Kreidevorzeichnung für den Rest |
+| raft | 558 | Bambusfloß (optional mit Block) |
+| carveWall | 794 | gemeinsame Reliefwand mit Gerüstplanke (carve + unfinished) |
+Szenen-Muster: Floß mit Stakstange durch beide Handpunkte (canal), Stäbe in Bohrlöchern als Griffe zum Heben (rods), Schnitt-Ansicht Kern/Verkleidung, bei der ein Rest Kern sichtbar bleibt (laterite), Bau wächst auf Schläge (towers), Grundriss mit Kompass (west), Sonne steigt im Gegenlicht über die Turmspitze mit Spiegelung im Becken (outro).
+
 ## ep11/film.js (Römische Aquädukte / Pont du Gard, 12.12.2026, neueste Vorlage: Stein-Bögen, Römer, Wasser)
 Kopf Zeilen 1–360 = ep10-Kopf ohne Eiffel-Teile (K() trägt jetzt Outfit `roman`: rostrote Tunika mit Clavi-Streifen, Ledergürtel). Römische Arbeiter: `RW()` = worker mit Erdton-Tuniken (RT).
 | Helfer | Zeile | Wofür |
