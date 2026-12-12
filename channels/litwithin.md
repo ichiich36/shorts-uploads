@@ -64,3 +64,9 @@ Benötigt: `pip install opencv-python-headless`.
 - **Gehen:** Bei `camera()` mit Zoom 1 kann die Kamera nicht seitlich folgen (Klemme am Bildrand). Deshalb die Welt verschieben (`x0 = 380 - dist * U`), die Figur bleibt im Bild.
 - **Stimme zu kurz:** Gemini spricht kurze Skripte sehr schnell (07 v1: 14 s statt 22 s). In den Notes „take your time, speak slower, one-second pauses“ und lieber 1–2 Sätze mehr. Am Ende der Notes „Read ONLY the transcript“, dann wurde keine Regieanweisung mehr vorgelesen.
 
+## Bausteine (Stand 12.12., Video 08)
+- `v08/film_08.py`: Hantel 10 kg (`dumbbell_side` liegend, `dumbbell_end` in der Hand von der Seite), Stein 100 × 80 cm (`stone`), Kette mit 6 × 3,5-cm-Gliedern (`chain`), Fußfessel (`shackle`), Faust um den Griff (`fist_on_bar`), Raum mit Lichtkegel (`room`).
+- Objekte, die die Figur in der Hand hält: erst `joints()` berechnen, Objekt zeichnen, dann `figure()` (sonst verdeckt das Objekt die Hand).
+- **Stimme zu kurz trotz „slower“:** 08 kam mit 14 s, dann 18 s. `tools/litwithin/pausen.py stimme.mp3 VCUT out.mp3 0.45 t1 t2 …` fügt an den Satzgrenzen Stille ein (Stimme selbst bleibt gleich), danach `align.py` neu laufen lassen. 08: 17,8 s → 21,4 s.
+- Zeitplan: vor dem Posten `python3 /tmp/zeitplan.py lit` (Alis PLAN_EINSTELLUNGEN.md), das nächste Video gleich mit `--due-at` für morgen einplanen.
+

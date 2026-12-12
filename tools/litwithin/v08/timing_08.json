@@ -1,0 +1,10 @@
+{"offset": 0.2, "segments": [
+ {"key": "two", "text": "THERE ARE TWO KINDS OF PAIN.", "v0": 0.0, "v1": 1.76, "red": ["PAIN."], "sfx": [{"cat": "impact", "dt": -0.08, "gain": 0.35}, {"cat": "boom", "dt": 0.42, "gain": 0.7}]},
+ {"key": "disc", "text": "THE PAIN OF DISCIPLINE IS LIGHT.", "v0": 2.4, "v1": 4.45, "red": ["LIGHT."]},
+ {"key": "gone", "text": "YOU FEEL IT TODAY, AND THEN IT'S GONE.", "v0": 4.7, "v1": 7.33, "red": ["GONE."], "sfx": [{"cat": "impact", "dt": 1.95, "gain": 0.25}]},
+ {"key": "regret", "text": "THE PAIN OF REGRET IS HEAVY.", "v0": 8.2, "v1": 10.67, "red": ["HEAVY."], "style": "soft", "sfx": [{"cat": "subdrop", "dt": 1.8, "gain": 0.6}, {"cat": "impact", "dt": 1.95, "gain": 0.5}]},
+ {"key": "years", "text": "IT NEVER LEAVES. YOU CARRY IT FOR YEARS.", "v0": 11.1, "v1": 14.81, "red": ["YEARS."], "style": "soft", "sfx": [{"cat": "footsteps", "dt": 0.2, "gain": 0.4}, {"cat": "heartbeat", "dt": 2.2, "gain": 0.4}]},
+ {"key": "one", "text": "YOU WILL CARRY ONE OF THEM.", "v0": 15.4, "v1": 17.34, "red": ["ONE"], "style": "soft"},
+ {"key": "light", "text": "SO CHOOSE THE LIGHT ONE.", "v0": 18.1, "v1": 19.55, "red": ["LIGHT"], "sfx": [{"cat": "impact", "dt": 0.5, "gain": 0.4}, {"cat": "riser", "dt": 0.6, "gain": 0.3}]},
+ {"key": "today", "text": "CHOOSE IT TODAY!", "v0": 20.1, "v1": 21.33, "red": ["TODAY!"], "style": "slam"}
+]}
