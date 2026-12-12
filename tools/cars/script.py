@@ -3,16 +3,16 @@ import json
 import re
 
 SEGMENTS = [
-    ("A", "Why can you still steer when you slam on the brakes? Part 11 of our car series."),
-    ("B", "Brake too hard on a wet or icy road, and the wheels lock. A locked tire slides, and a sliding tire can't steer."),
-    ("C", "ABS stops that. Every wheel has a speed sensor: a toothed ring spins past a magnet, and each tooth sends a pulse."),
-    ("D", "A small computer compares all 4 wheels, hundreds of times per second."),
-    ("E", "If one wheel suddenly slows down much faster than the car, it's about to lock."),
-    ("F", "So valves release the brake pressure on that wheel, let it spin up again, then squeeze once more."),
-    ("G", "Release, hold, squeeze: up to 15 times per second. That's the buzzing you feel in the pedal."),
-    ("H", "Why it works: a rolling tire grips the road better than a sliding one. So the car stops straight, and you can still steer."),
-    ("I", "So in an emergency with ABS: stamp on the pedal as hard as you can, keep pushing, and steer around the danger."),
-    ("K", "Next: airbags, from crash to cushion faster than a blink. Follow for part 12!"),
+    ("A", "How can an airbag save you in a crash? Part 12 of our car series."),
+    ("B", "In a crash at 30 mph, your body keeps moving forward while the car stops. The airbag has to catch you in a split second."),
+    ("C", "Sensors in the car feel the sudden slowdown. If it's hard enough, a small computer decides: fire."),
+    ("D", "It sends current to an igniter inside the airbag module. That sets off a solid fuel, and it burns in an instant."),
+    ("E", "The burning makes a huge amount of nitrogen gas, and the bag fills in about 30 milliseconds. That's faster than a blink."),
+    ("F", "By the time your body reaches the bag, it's already open and ready."),
+    ("G", "Then the bag doesn't stay hard. Small vents let the gas out, so it cushions you, and slows you down gently."),
+    ("H", "The whole thing is over in about a tenth of a second. Airbags work together with seat belts, not instead of them."),
+    ("I", "So always wear your belt, and sit back, about 10 inches from the wheel."),
+    ("K", "Next: the cooling system, and why your engine doesn't melt. Follow for part 13!"),
 ]
 
 
@@ -20,10 +20,10 @@ def norm(w):
     return re.sub(r"[^a-z0-9'-]", "", w.lower())
 
 
-SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3}  # abbreviations are spoken letter by letter
+SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "mph": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"11": 3, "4": 1, "15": 2, "12": 1}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"12": 1, "30": 3, "13": 2, "10": 1}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):

@@ -1,4 +1,4 @@
-"""How Cars Work - Part 11: ABS.  python3 render.py stills t... | range a b out.mp4"""
+"""How Cars Work - Part 12: Airbags.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -36,69 +36,56 @@ COPPER = (214, 128, 60)
 
 
 # --- word times (every visual event is keyed to the spoken word)
-STEER_A = ws('A', 'steer')
-SLAM_A = ws('A', 'slam')
-BRAKES_A = ws('A', 'brakes')
 PART_S = ws('A', 'part')
-BRAKE_B = ws('B', 'brake')
-WET_B = ws('B', 'wet')
-ICY_B = ws('B', 'icy')
-LOCK_B = ws('B', 'lock')
-LOCKED_B = ws('B', 'locked')
-SLIDES_B = ws('B', 'slides')
-SLIDING_B = ws('B', 'sliding')
-CANT_B = ws('B', "can't")
-STEER_B = ws('B', 'steer')
-ABS_C = ws('C', 'abs')
-STOPS_C = ws('C', 'stops')
-WHEEL_C = ws('C', 'wheel')
-SENSOR_C = ws('C', 'sensor')
-TOOTHED_C = ws('C', 'toothed')
-SPINS_C = ws('C', 'spins')
-MAGNET_C = ws('C', 'magnet')
-TOOTH_C = ws('C', 'tooth')
-PULSE_C = ws('C', 'pulse')
-COMPUTER_D = ws('D', 'computer')
-N4_D = ws('D', '4')
-HUNDREDS_D = ws('D', 'hundreds')
-SECOND_D = ws('D', 'second')
-ONE_E = ws('E', 'one')
-SLOWS_E = ws('E', 'slows')
+CRASH_A = ws('A', 'crash')
+MPH_B = ws('B', 'mph')
+KEEPS_B = ws('B', 'keeps')
+STOPS_B = ws('B', 'stops')
+AIRBAG_B = ws('B', 'airbag')
+CATCH_B = ws('B', 'catch')
+SPLIT_B = ws('B', 'split')
+SENSORS_C = ws('C', 'sensors')
+SUDDEN_C = ws('C', 'sudden')
+HARD_C = ws('C', 'hard')
+ENOUGH_C = ws('C', 'enough')
+COMPUTER_C = ws('C', 'computer')
+FIRE_C = ws('C', 'fire')
+CURRENT_D = ws('D', 'current')
+IGNITER_D = ws('D', 'igniter')
+SETS_D = ws('D', 'sets')
+SOLID_D = ws('D', 'solid')
+BURNS_D = ws('D', 'burns')
+INSTANT_D = ws('D', 'instant')
+NITROGEN_E = ws('E', 'nitrogen')
+FILLS_E = ws('E', 'fills')
+MILLI_E = ws('E', 'milliseconds')
 FASTER_E = ws('E', 'faster')
-CAR_E = ws('E', 'car')
-LOCK_E = ws('E', 'lock')
-VALVES_F = ws('F', 'valves')
-RELEASE_F = ws('F', 'release')
-PRESSURE_F = ws('F', 'pressure')
-SPIN_F = ws('F', 'spin')
-SQUEEZE_F = ws('F', 'squeeze')
-RELEASE_G = ws('G', 'release')
-HOLD_G = ws('G', 'hold')
-SQUEEZE_G = ws('G', 'squeeze')
-N15_G = ws('G', '15')
-BUZZ_G = ws('G', 'buzzing')
-PEDAL_G = ws('G', 'pedal')
-WORKS_H = ws('H', 'works')
-ROLLING_H = ws('H', 'rolling')
-GRIPS_H = ws('H', 'grips')
-SLIDING_H = ws('H', 'sliding')
-STOPS_H = ws('H', 'stops')
-STRAIGHT_H = ws('H', 'straight')
-STEER_H = ws('H', 'steer')
-EMERG_I = ws('I', 'emergency')
-STAMP_I = ws('I', 'stamp')
-HARD_I = ws('I', 'hard')
-KEEP_I = ws('I', 'keep')
-PUSH_I = ws('I', 'pushing')
-STEER_I = ws('I', 'steer')
-DANGER_I = ws('I', 'danger')
+BLINK_E = ws('E', 'blink')
+TIME_F = ws('F', 'time')
+REACHES_F = ws('F', 'reaches')
+ALREADY_F = ws('F', 'already')
+READY_F = ws('F', 'ready')
+VENTS_G = ws('G', 'vents')
+GAS_G = ws('G', 'gas')
+CUSH_G = ws('G', 'cushions')
+GENTLY_G = ws('G', 'gently')
+OVER_H = ws('H', 'over')
+TENTH_H = ws('H', 'tenth')
+SECOND_H = ws('H', 'second')
+AIRBAGS_H = ws('H', 'airbags')
+TOGETHER_H = ws('H', 'together')
+SEAT_H = ws('H', 'seat')
+NOT_H = ws('H', 'not')
+INSTEAD_H = ws('H', 'instead')
+ALWAYS_I = ws('I', 'always')
+BELT_I = ws('I', 'belt')
+BACK_I = ws('I', 'back')
+INCHES_I = ws('I', 'inches')
 NEXT_S = ws('K', 'next')
-AIRBAGS_K = ws('K', 'airbags')
-CRASH_K = ws('K', 'crash')
-CUSHION_K = ws('K', 'cushion')
-BLINK_K = ws('K', 'blink')
+COOLING_K = ws('K', 'cooling')
+ENGINE_K = ws('K', 'engine')
+MELT_K = ws('K', 'melt')
 FOLLOW_S = ws('K', 'follow')
-
 
 
 def ramp(t, t0, d=0.3):
@@ -119,30 +106,30 @@ def pop_k(t, t0, d=0.35):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW CARS WORK', CYAN)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 11: ', WHITE), ('ABS', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 12: ', WHITE), ('AIRBAGS', YEL)], font(F_BLACK, 76)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('HOW CAN YOU STILL STEER?', YEL)),
-          (PART_S, T['B'], badge('ANTI-LOCK BRAKES')),
-          (T['B'], T['C'], badge('THE PROBLEM: LOCKED WHEELS', RED)),
-          (T['C'], T['D'], badge('STEP 1: SPEED SENSOR', CYAN)),
-          (T['D'], T['E'], badge('STEP 2: THE COMPUTER', BLUE)),
-          (T['E'], T['F'], badge('STEP 3: DANGER SPOTTED', ORANGE)),
-          (T['F'], T['G'], badge('STEP 4: VALVES', GREEN)),
-          (T['G'], T['H'], badge('15 TIMES PER SECOND', YEL)),
-          (T['H'], T['I'], badge('WHY IT WORKS', GREEN)),
+BADGES = [(0.0, PART_S, badge('HOW DO AIRBAGS SAVE YOU?', YEL)),
+          (PART_S, T['B'], badge('AIRBAGS')),
+          (T['B'], T['C'], badge('THE PROBLEM: YOU KEEP MOVING', RED)),
+          (T['C'], T['D'], badge('STEP 1: CRASH SENSOR', CYAN)),
+          (T['D'], T['E'], badge('STEP 2: IGNITER + FUEL', ORANGE)),
+          (T['E'], T['F'], badge('STEP 3: GAS FILLS THE BAG', BLUE)),
+          (T['F'], T['G'], badge('READY BEFORE YOU ARRIVE', GREEN)),
+          (T['G'], T['H'], badge('STEP 4: VENTS LET GAS OUT', YEL)),
+          (T['H'], T['I'], badge('0.1 SECOND + SEAT BELT', GREEN)),
           (T['I'], T['K'], badge('WHAT YOU SHOULD DO', ORANGE)),
-          (T['K'], 1e9, badge('NEXT: AIRBAGS', CYAN))]
+          (T['K'], 1e9, badge('NEXT: COOLING SYSTEM', CYAN))]
 BIG = {k: fit(text_sprite([(k, c)], font(F_BLACK, 120), stroke=6, shadow=0.8), 980) for k, c in
-       [('STEER?', YEL), ('LOCKED!', RED)]}
-SPR_HEAD1 = fit(text_sprite([('ABS', YEL)], font(F_BLACK, 170), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('ANTI-LOCK BRAKES', WHITE)], font(F_BLACK, 80), shadow=0.8))
-SPR_PART12 = fit(text_sprite([('PART 12: ', WHITE), ('AIRBAGS', YEL)], font(F_BLACK, 74)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 12', (10, 14, 24))], font(F_BLACK, 54), shadow=0), 560)
+       [('CRASH!', RED), ('FIRE!', ORANGE)]}
+SPR_HEAD1 = fit(text_sprite([('AIRBAGS', YEL)], font(F_BLACK, 170), shadow=0.8))
+SPR_HEAD2 = fit(text_sprite([('SAFETY SYSTEM', WHITE)], font(F_BLACK, 80), shadow=0.8))
+SPR_NEXT = fit(text_sprite([('PART 13: ', WHITE), ('COOLING', YEL)], font(F_BLACK, 74)))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 13', (10, 14, 24))], font(F_BLACK, 54), shadow=0), 560)
 
 LET = {p: text_sprite([(p, WHITE)], font(F_BLACK, 46), shadow=0.4) for p in 'NS'}
 LET_S = {p: text_sprite([(p, WHITE)], font(F_BLACK, 30), shadow=0.3) for p in 'NS'}
@@ -730,25 +717,102 @@ def chip_at(img, x, y, text, col, t, t0, size=36):
         chip(img, x, y, txf(text, col, size), col, k, pop_k(t, t0))
 
 
-# ------------------------------------------------------------------ 1 hook: emergency stop, swerve around a cone, MPH falling
-def mph_hook(t):
-    return 62 - 34 * ease_io(min(1.0, max(0.0, t - SLAM_A + 0.2) / 1.8))
+# ------------------------------------------------------------------ crash view (side cutaway: car, dummy, bag, wall)
+GY = 1200
+CS = 1.05
+WALLX = 975
+CXH = WALLX - 266 * CS - 8        # car centre when the nose touches the wall
+BAGC = (100, 120)                  # bag / steering wheel centre in car coords (u, v)
 
 
+def car_x(t, t0, t1, x0=300.0):
+    """car drives from x0 to the wall between t0 and t1, then stays (small crumple)"""
+    if t < t1:
+        return x0 + (CXH - x0) * min(1.0, max(0.0, (t - t0) / max(t1 - t0, 1e-3)))
+    return CXH - 14 * ease_out3(ramp(t, t1, 0.25))
+
+
+def wall(img):
+    rrect(img, WALLX, GY - 400, WALLX + 70, GY + 60, 6, C3(M_MID))
+    for j in range(9):
+        line(img, WALLX + 6, GY - 380 + j * 50, WALLX + 64, GY - 330 + j * 50, C3(M_DARK), 5)
+
+
+def dummy(img, cx, lean, belt=0.0, s=CS):
+    wy = GY - 62 * s
+    hx = cx - 20 * s + 35 * s * min(lean, 1.2)
+    hy = wy - 88 * s
+    rrect(img, cx - 70 * s, hy - 70 * s, cx - 40 * s, hy + 10 * s, 8, C3(mixc(M_DARK, M_MID, 0.5)))   # seat
+    px, py = hx + math.sin(lean) * 58 * s, hy - math.cos(lean) * 58 * s
+    line(img, hx, hy, px, py, C3(ORANGE), 30 * s)
+    line(img, hx, hy, hx + 30 * s, hy + 4 * s, C3(ORANGE), 22 * s)
+    hdx, hdy = px + math.sin(lean) * 26 * s, py - math.cos(lean) * 26 * s
+    circle(img, hdx, hdy, 22 * s, C3(YEL))
+    if belt > 0.01:
+        sx, sy = px - math.cos(lean) * 14 * s - math.sin(lean) * 6 * s, py + 2
+        e = (hx + 14 * s, hy + 6 * s)
+        line(img, sx, sy, sx + (e[0] - sx) * belt, sy + (e[1] - sy) * belt, C3(BLUE), 9)
+    return hdx, hdy
+
+
+def bag_pos(cx, s=CS):
+    wy = GY - 62 * s
+    return cx + BAGC[0] * s, wy - BAGC[1] * s
+
+
+def draw_bag(img, glow, cx, r, s=CS, vents=0.0, t=0.0):
+    if r < 3:
+        return
+    bx, by = bag_pos(cx, s)
+    circle(img, bx, by, r, C3((236, 240, 248)))
+    circle(img, bx, by, r, C3(M_LIGHT), th=6)
+    circle(glow, bx, by, r + 14, C3(WHITE, 0.2), th=26, s=0.5)
+    if vents > 0.01:
+        for a in (-1.0, -0.2):
+            vx, vy = bx + r * math.cos(a), by + r * math.sin(a)
+            circle(img, vx, vy, 7, C3(DARK))
+            for j in range(6):
+                u = ((t * 1.6 + j / 6.0) % 1.0)
+                d = 12 + 120 * u
+                px, py = vx + math.cos(a) * d, vy + math.sin(a) * d - 40 * u * u
+                circle(img, px, py, 8 * (1 - u * 0.6), C3(BLUE, vents * (1 - u)))
+
+
+def crash_view(img, glow, cx, lean, bag_r=0.0, belt=0.0, vents=0.0, t=0.0, with_wall=True, wang=0.0):
+    road_side(img, GY, 0)
+    if with_wall:
+        wall(img)
+    car_side(img, glow, cx, GY, s=CS, wang=wang, body=CYAN)
+    wy = GY - 62 * CS
+    a = (cx + 70 * CS, wy - 98 * CS)
+    b = (cx + 98 * CS, wy - 140 * CS)
+    line(img, a[0], a[1], b[0], b[1], C3(M_HI), 10)       # steering wheel
+    hd = dummy(img, cx, lean, belt)
+    draw_bag(img, glow, cx, bag_r, vents=vents, t=t)
+    return hd
+
+
+def box(img, cx, cy, w, h, col, k=1.0):
+    rrect(img, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 22, C3(DARK, k))
+    rrect_outline(img, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 22, C3(col, k), 5)
+
+
+# ------------------------------------------------------------------ 1 hook: car hits a wall at 30 MPH
 def scene_intro(img, glow, t):
-    v = mph_hook(t) / 62
-    off = 900 * t * (0.55 + 0.45 * v)
-    road_top(img, off)
-    cy = 560 + 210 * (t + 0.4)
-    cone(img, 540, cy)
-    sw = ease_io(min(1.0, max(0.0, t - STEER_A + 0.5) / 1.1))
-    dsw = math.sin(math.pi * sw) * (1.0 if t < STEER_A + 0.6 else 0.0)
-    car_top(img, glow, 540 + 190 * sw, 1050, ang=0.22 * dsw, steer=0.45 * dsw, phase=off / 300,
-            brake=ramp(t, SLAM_A - 0.1, 0.15))
-    counter(img, 900, 640, mph_hook(t), YEL, 'MPH', 1.0, pop=pop_k(t, SLAM_A, 0.45))
-    if t >= STEER_A - 0.1:
-        k = ease_out3((t - STEER_A + 0.1) / 0.3)
-        blit(img, BIG['STEER?'], 540, 1250, opacity=k, scale=1.5 - 0.5 * k)
+    cx = car_x(t, 0.0, CRASH_A)
+    off = 520 * min(t, CRASH_A)
+    road_side(img, GY, off)
+    wall(img)
+    car_side(img, glow, cx, GY, s=CS, wang=off / 62.0 * 0.0 + 14 * min(t, CRASH_A))
+    wy = GY - 62 * CS
+    dummy(img, cx, 0.0 if t < CRASH_A else 1.0 * ease_out3(ramp(t, CRASH_A, 0.5)))
+    v = 30 if t < CRASH_A else max(0.0, 30 * (1 - (t - CRASH_A) / 0.3))
+    counter(img, 880, 640, v, YEL, 'MPH', 1.0, pop=pop_k(t, CRASH_A, 0.45))
+    sparks(img, glow, WALLX - 10, GY - 150, t, CRASH_A, 0.3, seed=5, dirx=-1.0, n=22)
+    circle(glow, WALLX, GY - 150, 120, C3(RED, 0.6 * pop_k(t, CRASH_A, 0.4)), th=40, s=0.5)
+    if t >= CRASH_A - 0.1:
+        k = ease_out3((t - CRASH_A + 0.1) / 0.3)
+        blit(img, BIG['CRASH!'], 540, 800, opacity=k, scale=1.5 - 0.5 * k)
 
 
 # ------------------------------------------------------------------ 2 title
@@ -757,324 +821,274 @@ def scene_title(img, glow, t):
     blit(img, SPR_HEAD1, 540, 640, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
     blit(img, SPR_HEAD2, 540, 790, opacity=k2, scale=2.0 - k2)
-    pul = 1.0 if math.sin(t * 22) > 0 else 0.0
-    brake_disc(img, glow, 540, 1090, 170, 5.0 * t, heat=0.3, clamp=pul)
+    circle(img, 540, 1090, 180, C3(M_DARK))
+    circle(img, 540, 1090, 180, C3(M_HI), th=26)
+    for a in (math.pi / 2, math.pi * 7 / 6, -math.pi / 6):
+        line(img, 540, 1090, 540 + 165 * math.cos(a), 1090 + 165 * math.sin(a), C3(M_HI), 22)
+    circle(img, 540, 1090, 55, C3(M_MID))
+    r = 150 * (0.55 + 0.45 * math.sin((t - PART_S) * 4.0) ** 2)
+    circle(img, 540, 1090, r, C3((236, 240, 248)))
+    circle(img, 540, 1090, r, C3(M_LIGHT), th=6)
+    circle(glow, 540, 1090, r + 20, C3(WHITE, 0.25), th=30, s=0.5)
 
 
-# ------------------------------------------------------------------ 3 the problem: wheels lock, a sliding tyre can't steer
-def lock_wang(t):
-    return 9.0 * min(t, LOCK_B) - 9.0 * T['B']
+# ------------------------------------------------------------------ 3 the problem: car stops, body does not
+def scene_problem(img, glow, t):
+    cx = car_x(t, T['B'], STOPS_B)
+    lean = 0.55 * ramp(t, STOPS_B, CATCH_B - STOPS_B) + 0.4 * ease_io(ramp(t, CATCH_B, 1.6))
+    bag = 80 * ease_out3(ramp(t, CATCH_B, 0.2)) * (1 - 0.18 * ramp(t, CATCH_B + 0.6, 1.0))
+    off = 330 * min(t - T['B'], STOPS_B - T['B'])
+    road_side(img, GY, off)
+    wall(img)
+    car_side(img, glow, cx, GY, s=CS, wang=10 * min(t - T['B'], STOPS_B - T['B']), body=CYAN)
+    wy = GY - 62 * CS
+    a = (cx + 70 * CS, wy - 98 * CS)
+    line(img, a[0], a[1], cx + 98 * CS, wy - 140 * CS, C3(M_HI), 10)
+    hd = dummy(img, cx, lean)
+    draw_bag(img, glow, cx, bag)
+    sparks(img, glow, WALLX - 10, GY - 150, t, STOPS_B - 0.05, 0.3, seed=7, dirx=-1.0, n=22)
+    chip_at(img, 540, 540, '30 MPH', YEL, t, MPH_B, 36)
+    if KEEPS_B - 0.1 <= t < STOPS_B + 1.4:
+        k = ramp(t, KEEPS_B - 0.1, 0.3)
+        arrow(img, hd[0] - 40, hd[1] - 70, hd[0] + 120, hd[1] - 70, C3(ORANGE, k), 12, 30)
+        chip(img, 330, 760, txf('BODY KEEPS MOVING', ORANGE, 34, 560), ORANGE, k, pop_k(t, KEEPS_B))
+    chip_at(img, 540, 620, 'CAR STOPS', RED, t, STOPS_B, 36)
+    chip_at(img, 540, 700, 'AIRBAG MUST CATCH YOU', GREEN, t, CATCH_B - 0.4, 34)
 
 
-def scene_lock(img, glow, t):
-    k1 = 1 - eramp(t, SLIDES_B - 0.25, 0.35)
-    k2 = 1 - k1
-
-    def side(f):
-        sp = 1 - 0.55 * ramp(t, BRAKE_B, 1.2)
-        off = 700 * (t - T['B']) * sp
-        road_side(f, 1060, off)
-        for j in range(5):
-            xx = (j * 260 - off * 1.0) % 1300 - 110
-            rrect(f, xx, 1068, xx + 150, 1080, 6, C3(mixc(M_DARK, BLUE, 0.7 * ramp(t, WET_B, 0.3))))
-            if ramp(t, ICY_B, 0.3) > 0:
-                rrect(f, xx + 160, 1068, xx + 230, 1080, 6, C3(mixc(M_DARK, (210, 235, 255), 0.7 * ramp(t, ICY_B, 0.3))))
-        if t >= LOCK_B:
-            L = min(520, 600 * (t - LOCK_B))
-            for u in (165, -165):
-                skid(f, 540 + u * 1.3 - L, 1064, 1064, 1.0)
-                line(f, 540 + u * 1.3 - L, 1062, 540 + u * 1.3, 1062, C3((8, 10, 14)), 12)
-        car_side(f, glow, 540, 1060, 1.3, wang=lock_wang(t), pitch=0.05 * ramp(t, BRAKE_B, 0.3),
-                 brake=ramp(t, BRAKE_B, 0.2), body=CYAN)
-        if t >= LOCK_B:
-            for u in (165, -165):
-                red_x(f, 540 + u * 1.3, 1060 - 80, 34, ease_out3((t - LOCK_B) / 0.25))
-        chip_at(f, 270, 640, 'WET', BLUE, t, WET_B)
-        chip_at(f, 540, 640, 'ICY', (200, 230, 255), t, ICY_B)
-        if t >= LOCK_B - 0.1:
-            k = ease_out3((t - LOCK_B + 0.1) / 0.3)
-            blit(f, BIG['LOCKED!'], 540, 1250, opacity=k, scale=1.5 - 0.5 * k)
-
-    def top(f):
-        road_top(f, 0, wet=1.0, ice=0.6)
-        p = ease_io(ramp(t, SLIDES_B - 0.2, 2.2))
-        y = 1150 - 400 * p
-        for u in (-78, 78):
-            skid(f, 540 + u, y + 100, 1345, 1.0)
-        dashed(f, 540, 1000, 540, 660, C3(RED), th=8)
-        arrow(f, 540, 700, 540, 600, C3(RED), 10)
-        pts = [(540 + 260 * (1 - math.cos(a)), 960 - 360 * math.sin(a)) for a in np.linspace(0, 1.2, 14)]
-        if t >= SLIDING_B:
-            polyline(f, pts, C3(GREEN, 0.7), 6)
-        car_top(f, glow, 540, y, steer=0.5 * ramp(t, SLIDING_B, 0.4), wcol=[RED] * 4, brake=1.0)
-        if t >= CANT_B - 0.1:
-            red_x(f, pts[-1][0], pts[-1][1], 46, ease_out3((t - CANT_B + 0.1) / 0.25))
-        chip_at(f, 540, 1250, "CAN'T STEER", RED, t, STEER_B, 44)
-    faded(img, k1, side)
-    faded(img, k2, top)
-
-
-# ------------------------------------------------------------------ 4 sensor: toothed ring spins past a magnet -> pulses
-NT = 30
-RCX, RCY, RR = 540, 930, 210
-
-
-def ring_ang(t):
-    return 2.2 * (t - T['C'])
-
-
-def tooth_on(t):
-    return (ring_ang(t) * NT / (2 * math.pi) + 0.25) % 1.0 < 0.45
+# ------------------------------------------------------------------ 4 sensor -> computer -> fire
+def sig_val(tg):
+    base = 0.08 + 0.04 * math.sin(tg * 23) + 0.03 * math.sin(tg * 57)
+    if tg > SUDDEN_C:
+        u = tg - SUDDEN_C
+        base += 0.9 * math.exp(-u / 1.2) * min(1.0, u / 0.12) * (0.85 + 0.15 * math.sin(u * 40))
+    return base
 
 
 def scene_sensor(img, glow, t):
-    kr = ease_out3(ramp(t, WHEEL_C - 0.2, 0.4))
-    kt = pop_k(t, TOOTHED_C, 0.6) + pop_k(t, TOOTH_C, 0.6)
-    faded(img, kr, lambda f: gear(f, glow, RCX, RCY, RR, NT, ring_ang(t) - math.pi / 2, M_HI, glow_k=0.5 * kt))
-    km = ease_out3(ramp(t, SENSOR_C - 0.2, 0.3))
-    if km > 0.01:
-        on = tooth_on(t)
-        rrect(img, 500, 610, 580, 690, 12, C3(RED, km))
-        rrect(img, 500, 650, 580, 690, 12, C3(BLUE, km))
-        line(img, 580, 630, 760, 630, C3(M_LIGHT, km), 6)
-        if on:
-            circle(glow, 540, 690, 50, C3(YEL, 0.8 * km), s=0.5)
-    chip_at(img, 800, 560, 'SPEED SENSOR', CYAN, t, SENSOR_C, 32)
-    chip_at(img, 280, 560, 'TOOTHED RING', M_HI, t, TOOTHED_C, 32)
-    chip_at(img, 540, 500, 'ABS', YEL, t, ABS_C, 44)
-    kw = ease_out3(ramp(t, MAGNET_C - 0.1, 0.3))
-    if kw > 0.01:
-        rrect(img, 140, 1190, 940, 1330, 18, C3(DARK, kw))
-        rrect_outline(img, 140, 1190, 940, 1330, 18, C3(YEL, kw), 4)
-        pts = []
-        for i in range(161):
-            tau = t - 1.6 * (1 - i / 160)
-            v = 1.0 if tooth_on(tau) and tau > MAGNET_C - 0.1 else 0.0
-            pts.append((160 + 760 * i / 160, 1300 - 80 * v))
-        polyline(img, pts, C3(YEL, kw), 5)
-        if t >= PULSE_C - 0.1:
-            blit(img, txf('PULSE', YEL, 34), 540, 1160, opacity=ramp(t, PULSE_C - 0.1, 0.25),
-                 scale=1 + 0.3 * pop_k(t, PULSE_C))
+    x0, x1, yb = 240, 840, 700
+    box(img, 540, 620, 720, 230, CYAN)
+    blit(img, txf('CRASH SENSOR', CYAN, 36, 400), 540, 540)
+    t0, t1 = T['C'], FIRE_C + 0.3
+    pts = []
+    for i in range(61):
+        tg = t0 + (t1 - t0) * i / 60
+        if tg > t:
+            break
+        pts.append((x0 + (x1 - x0) * i / 60, yb - 120 * sig_val(tg)))
+    if len(pts) > 1:
+        polyline(img, pts, C3(YEL), 6)
+    arrow(img, 540, 750, 540, 830, C3(M_LIGHT, ramp(t, COMPUTER_C - 0.3, 0.3)), 10, 28)
+    k = ramp(t, COMPUTER_C - 0.3, 0.3)
+    hot = sig_val(t) > 0.55 and t > HARD_C
+    box(img, 540, 940, 720, 200, ORANGE if hot else BLUE, k)
+    blit(img, txf('COMPUTER', ORANGE if hot else BLUE, 36, 400), 540, 880, opacity=k)
+    lvl = 0.1 + 0.9 * ease_io(ramp(t, HARD_C - 0.2, ENOUGH_C + 0.4 - HARD_C))
+    if k > 0.01:
+        rrect(img, 240, 950, 840, 990, 14, C3(M_DARK, k))
+        rrect(img, 240, 950, 240 + 600 * lvl, 990, 14, C3(ORANGE if lvl > 0.7 else CYAN, k))
+        line(img, 240 + 600 * 0.7, 935, 240 + 600 * 0.7, 1005, C3(WHITE, k), 5)
+    if t >= FIRE_C - 0.1:
+        a = ease_out3((t - FIRE_C + 0.1) / 0.3)
+        arrow(img, 540, 1060, 540, 1120, C3(ORANGE, a), 10, 28)
+        blit(img, BIG['FIRE!'], 540, 1220, opacity=a, scale=1.5 - 0.5 * a)
+        circle(glow, 540, 1220, 160, C3(ORANGE, 0.5 * pop_k(t, FIRE_C, 0.5)), th=40, s=0.5)
 
 
-# ------------------------------------------------------------------ 5+6 computer compares 4 wheels, one is about to lock
-WH = [(220, 610), (860, 610), (220, 1110), (860, 1110)]
+# ------------------------------------------------------------------ 5 igniter + solid fuel
+PEL_X = [470 + 52 * j for j in range(6)]
+PEL_Y = [800, 868, 936]
 
 
-def wheel_v(i, t):
-    if i == 0 and t >= SLOWS_E - 0.1:
-        return 40 - 33 * ease_io(min(1.0, (t - SLOWS_E + 0.1) / 1.2))
-    return 40.0
+def ignite_t(j, i):
+    return SETS_D + 0.35 * j + 0.08 * i
 
 
-def wheel_a(i, t):
-    a = 3.0 * (t - T['D'])
-    if i == 0 and t > SLOWS_E - 0.1:
-        a = 3.0 * (SLOWS_E - 0.1 - T['D']) + 3.0 * 0.4 * (t - SLOWS_E + 0.1)
-    return a
+def scene_ignite(img, glow, t):
+    chip_at(img, 540, 540, 'CURRENT', YEL, t, CURRENT_D, 34)
+    chip_at(img, 540, 620, 'IGNITER', ORANGE, t, IGNITER_D, 34)
+    chip_at(img, 540, 700, 'SOLID FUEL', RED, t, SOLID_D, 34)
+    box(img, 590, 868, 560, 300, M_HI)
+    blit(img, txf('AIRBAG MODULE', M_LIGHT, 28, 380), 590, 1050)
+    path = [(80, 868), (330, 868)]
+    line(img, 80, 868, 330, 868, C3(M_MID), 8)
+    if t >= CURRENT_D - 0.1:
+        for j in range(7):
+            u = ((t - CURRENT_D) * 1.4 + j / 7.0) % 1.0
+            circle(img, 80 + 250 * u, 868, 9, C3(YEL))
+            circle(glow, 80 + 250 * u, 868, 14, C3(YEL, 0.5), s=0.5)
+    ig = ramp(t, IGNITER_D, 0.2)
+    rrect(img, 330, 836, 400, 900, 8, C3(mixc(M_MID, YEL, ig)))
+    if t >= IGNITER_D:
+        circle(glow, 365, 868, 60 + 18 * math.sin(t * 40), C3(YEL, 0.8 * ig), s=0.5)
+    for j, x in enumerate(PEL_X):
+        for i, y in enumerate(PEL_Y):
+            it = ignite_t(j, i)
+            hotk = ramp(t, it, 0.15)
+            col = mixc(M_MID, ORANGE if t < it + 0.3 else YEL, hotk)
+            circle(img, x, y, 22, C3(col))
+            if hotk > 0.01:
+                circle(glow, x, y, 36, C3(ORANGE, 0.55 * hotk), s=0.5)
+    if t >= BURNS_D:
+        for x in PEL_X[::2]:
+            flames(img, glow, x, 760, t, ramp(t, BURNS_D, 0.3) * (1 - 0.6 * ramp(t, INSTANT_D + 0.2, 0.8)), n=1, sz=1.0)
+    if t >= INSTANT_D:
+        circle(glow, 590, 868, 250, C3(WHITE, 0.5 * pop_k(t, INSTANT_D, 0.5)), th=60, s=0.5)
 
 
-def scene_ecu(img, glow, t):
-    danger = ramp(t, SLOWS_E, 0.6)
-    ke = ease_out3(ramp(t, COMPUTER_D - 0.2, 0.35))
-    for i, (x, y) in enumerate(WH):
-        col = RED if (i == 0 and danger > 0.5) else GREEN
-        hl = pop_k(t, N4_D + 0.12 * i, 0.5)
-        if ke > 0.01:
-            path = [(x, y), (540, 860)]
-            line(img, x, y, 540, 860, C3(mixc(M_DARK, col, 0.5), ke), 5)
-            flow(img, glow, path, t, 4, 0.9, col, 7.0, ke, seed=i)
-        wheel_icon(img, x, y, 70 * (1 + 0.2 * hl), wheel_a(i, t), col)
-        counter(img, x, y + 135, wheel_v(i, t), col, 'MPH', ke)
-    if ke > 0.01:
-        ec = mixc(BLUE, ORANGE, danger)
-        rrect(img, 400, 790, 680, 930, 22, C3(DARK, ke))
-        rrect_outline(img, 400, 790, 680, 930, 22, C3(ec, ke), 6)
-        blit(img, txf('ABS', ec, 54), 540, 845, opacity=ke)
-        blit(img, txf('COMPUTER', M_LIGHT, 28), 540, 895, opacity=ke)
-        if danger > 0.01 and math.sin(t * 16) > 0:
-            circle(glow, 540, 860, 170, C3(ORANGE, 0.5 * danger), th=24, s=0.5)
-    kh = ramp(t, HUNDREDS_D - 0.1, 0.25) * (1 - ramp(t, T['E'], 0.25))
-    if kh > 0.01:
-        chip(img, 540, 1000, txf('100s OF CHECKS / SECOND', BLUE, 32), BLUE, kh, pop_k(t, HUNDREDS_D))
-    kc = ramp(t, CAR_E - 0.1, 0.25)
-    if kc > 0.01:
-        chip(img, 540, 1000, txf('CAR: 40 MPH', WHITE, 34), WHITE, kc * (1 - ramp(t, LOCK_E - 0.15, 0.2)), pop_k(t, CAR_E))
-    chip_at(img, 540, 1000, 'ABOUT TO LOCK!', RED, t, LOCK_E, 40)
-    chip_at(img, 540, 720, 'TOO SLOW!', RED, t, FASTER_E, 34)
+# ------------------------------------------------------------------ 6 gas fills the bag
+def scene_gas(img, glow, t):
+    bx, by = 540, 820
+    chip_at(img, 540, 540, 'NITROGEN GAS', BLUE, t, NITROGEN_E, 34)
+    rrect(img, 440, 1050, 640, 1120, 14, C3(M_MID))
+    rrect_outline(img, 440, 1050, 640, 1120, 14, C3(M_HI), 4)
+    p = ease_out3(ramp(t, FILLS_E, 1.2))
+    r = 240 * p
+    if r > 3:
+        circle(img, bx, by + 20 - 0, r, C3((236, 240, 248)))
+        circle(img, bx, by + 20, r, C3(M_LIGHT), th=6)
+        circle(glow, bx, by + 20, r + 14, C3(WHITE, 0.2), th=26, s=0.5)
+    if t >= NITROGEN_E - 0.3:
+        n = int(10 + 22 * ramp(t, NITROGEN_E - 0.3, 2.2))
+        for j in range(n):
+            u = (t * (1.2 + 0.4 * (j % 3)) + hsh(j, 1)) % 1.0
+            ang = -math.pi / 2 + (hsh(j, 2) - 0.5) * 2.2
+            d = 40 + 330 * u * (0.4 + 0.6 * p)
+            circle(img, 540 + math.cos(ang) * d * 0.7, 1050 + math.sin(ang) * d, 9, C3(BLUE, 1 - u * 0.6))
+    ms = 30 * ease_io(ramp(t, FILLS_E - 0.1, MILLI_E + 0.3 - FILLS_E))
+    if t >= FILLS_E - 0.2:
+        counter(img, 900, 640, ms, YEL, 'MS', 1.0, pop=pop_k(t, MILLI_E, 0.4))
+    if t >= FASTER_E - 0.2:
+        k = ramp(t, FASTER_E - 0.2, 0.3)
+        blit(img, txf('AIRBAG  30 MS', YEL, 34, 520), 360, 1190, opacity=k)
+        rrect(img, 540 - 0, 1176, 540 + 30 * 1.6 * ease_out3(ramp(t, FASTER_E, 0.5)), 1204, 8, C3(YEL, k))
+        blit(img, txf('BLINK  ~300 MS', WHITE, 34, 560), 390, 1260, opacity=k)
+        rrect(img, 540, 1246, 540 + 300 * 1.6 * ease_out3(ramp(t, BLINK_E, 0.6)) * 0.9, 1274, 8, C3(M_LIGHT, k))
 
 
-# ------------------------------------------------------------------ 7 valves: release pressure, wheel spins up, squeeze again
-def press_f(t):
-    p = 1.0 - 0.85 * eramp(t, RELEASE_F, 0.35)
-    return p + 0.85 * eramp(t, SQUEEZE_F, 0.3)
+# ------------------------------------------------------------------ 7 bag is already open
+def scene_ready(img, glow, t):
+    lean = 0.2 + 0.4 * ease_io(ramp(t, T['F'], READY_F + 0.2 - T['F']))
+    cx = CXH - 14
+    hd = crash_view(img, glow, cx, lean, bag_r=80)
+    chip_at(img, 540, 540, 'BAG FULL: 30 MS', YEL, t, TIME_F, 34)
+    chip_at(img, 540, 620, 'BODY ARRIVES', ORANGE, t, REACHES_F, 34)
+    chip_at(img, 540, 700, 'ALREADY OPEN', GREEN, t, ALREADY_F, 34)
+    if t >= READY_F:
+        check(img, 880, 640, 38, ramp(t, READY_F, 0.25))
 
 
-def wspeed_f(t):
-    return 7 + 31 * eramp(t, SPIN_F - 0.2, 0.9) - 6 * eramp(t, SQUEEZE_F + 0.2, 0.8)
+# ------------------------------------------------------------------ 8 vents: bag cushions and slows you down
+def scene_vents(img, glow, t):
+    u = ease_io(ramp(t, T['G'], GENTLY_G + 0.4 - T['G']))
+    lean = 0.62 + 0.38 * u
+    bag = 80 - 24 * ease_io(ramp(t, VENTS_G, GENTLY_G + 0.4 - VENTS_G))
+    cx = CXH - 14
+    crash_view(img, glow, cx, lean, bag_r=bag, vents=ramp(t, VENTS_G - 0.1, 0.3), t=t)
+    chip_at(img, 540, 540, 'VENTS', BLUE, t, VENTS_G, 34)
+    chip_at(img, 540, 620, 'GAS OUT', BLUE, t, GAS_G, 34)
+    chip_at(img, 540, 700, 'SOFT LANDING', GREEN, t, CUSH_G, 34)
+    v = 30 * (1 - ease_io(ramp(t, CUSH_G, GENTLY_G + 0.4 - CUSH_G)))
+    counter(img, 880, 800, v, YEL, 'MPH', 1.0)
 
 
-def scene_valve(img, glow, t):
-    p = press_f(t)
-    ang = sum(0.0 for _ in ()) + (t - T['F']) * 0.0
-    # integrate wheel angle cheaply: speed ~ wspeed_f
-    ang = 0.2 * (t - T['F']) + 0.11 * max(0.0, t - SPIN_F) ** 1.0 * 1.0 * (1 if t > SPIN_F else 0) * 28
-    brake_disc(img, glow, 600, 900, 210, ang, heat=0.2 + 0.3 * p, clamp=1 - p)
-    for j in (-1, 1):
-        if p > 0.3:
-            arrow(img, 600 + 300, 900 + j * 70, 600 + 220, 900 + j * 70, C3(RED, p), 10, 22)
-    # pressure bar
-    rrect(img, 120, 600, 200, 1200, 16, C3(DARK))
-    rrect_outline(img, 120, 600, 200, 1200, 16, C3(RED), 4)
-    rrect(img, 132, 1188 - 576 * p, 188, 1188, 10, C3(RED))
-    blit(img, txf('PRESSURE', RED, 28), 160, 1240)
-    kv = ease_out3(ramp(t, VALVES_F - 0.1, 0.3))
-    if kv > 0.01:
-        op = eramp(t, RELEASE_F, 0.3) * (1 - eramp(t, SQUEEZE_F, 0.25))
-        circle(img, 160, 545, 38, C3(DARK, kv))
-        circle(img, 160, 545, 38, C3(GREEN, kv), th=5)
-        a = math.pi / 2 * (1 - op)
-        line(img, 160 - 30 * math.cos(a), 545 - 30 * math.sin(a), 160 + 30 * math.cos(a), 545 + 30 * math.sin(a), C3(GREEN, kv), 8)
-        blit(img, txf('VALVE', GREEN, 28), 285, 548, opacity=kv)
-    counter(img, 880, 600, wspeed_f(t), GREEN if t > SPIN_F else RED, 'WHEEL MPH', 1.0, pop=pop_k(t, SPIN_F, 0.4))
-    for t0, t1, txt, col in ((RELEASE_F, SPIN_F, 'RELEASE', GREEN), (SPIN_F, SQUEEZE_F, 'SPINS UP', CYAN),
-                             (SQUEEZE_F, 1e9, 'SQUEEZE AGAIN', RED)):
-        if t0 - 0.1 <= t < t1 - 0.05:
-            chip(img, 600, 1240, txf(txt, col, 40), col, ramp(t, t0 - 0.1, 0.2), pop_k(t, t0))
+# ------------------------------------------------------------------ 9 0.1 s + seat belt
+def scene_tenth(img, glow, t):
+    f = ease_io(ramp(t, OVER_H - 0.1, SECOND_H + 0.5 - OVER_H))
+    rrect(img, 140, 560, 940, 600, 18, C3(M_DARK))
+    rrect(img, 140, 560, 140 + 800 * f, 600, 18, C3(GREEN))
+    blit(img, txf('%.2f S' % (0.1 * f), YEL, 90, 500), 540, 700, scale=1 + 0.2 * pop_k(t, TENTH_H, 0.4))
+    blit(img, txf('WHOLE CRASH', M_LIGHT, 34, 500), 540, 790)
+    if t >= AIRBAGS_H - 0.1:
+        k = ramp(t, AIRBAGS_H - 0.1, 0.3)
+        chip(img, 280, 940, txf('AIRBAG', CYAN, 44, 340), CYAN, k, pop_k(t, AIRBAGS_H), h=48)
+    if t >= SEAT_H - 0.1:
+        k = ramp(t, SEAT_H - 0.1, 0.3)
+        chip(img, 800, 940, txf('SEAT BELT', BLUE, 44, 380), BLUE, k, pop_k(t, SEAT_H), h=48)
+    if t >= TOGETHER_H:
+        blit(img, txf('+', WHITE, 90, 100), 540, 940, opacity=ramp(t, TOGETHER_H, 0.25))
+        check(img, 540, 1060, 40, ramp(t, TOGETHER_H + 0.1, 0.25))
+    if t >= NOT_H - 0.1:
+        k = ramp(t, NOT_H - 0.1, 0.3)
+        chip(img, 540, 1190, txf('AIRBAG ONLY', M_LIGHT, 40, 500), RED, k, 0.0, h=44)
+        if t >= INSTEAD_H:
+            red_x(img, 540, 1190, 70, ramp(t, INSTEAD_H, 0.2))
 
 
-# ------------------------------------------------------------------ 8 15 times per second, buzzing pedal
-def abs_wave(tau):
-    ph = (tau * 1.6) % 1.0
-    if ph < 0.25:
-        return 1.0 - ph / 0.25 * 0.8
-    if ph < 0.5:
-        return 0.2
-    if ph < 0.65:
-        return 0.2 + (ph - 0.5) / 0.15 * 0.8
-    return 1.0
-
-
-def scene_pulse(img, glow, t):
-    kg = ease_out3(ramp(t, T['G'] - 0.1, 0.3))
-    rrect(img, 120, 520, 960, 840, 20, C3(DARK, kg))
-    rrect_outline(img, 120, 520, 960, 840, 20, C3(YEL, kg), 4)
-    pts = [(150 + 780 * i / 160, 800 - 240 * abs_wave(t * 1.0 - 2.0 * (1 - i / 160))) for i in range(161)]
-    polyline(img, pts, C3(YEL, kg), 6)
-    circle(glow, pts[-1][0], pts[-1][1], 26, C3(YEL, 0.8 * kg), s=0.5)
-    blit(img, txf('BRAKE PRESSURE (SLOW MOTION)', M_LIGHT, 26), 540, 548, opacity=kg)
-    for x, t0, txt, col in ((220, RELEASE_G, 'RELEASE', GREEN), (540, HOLD_G, 'HOLD', CYAN), (860, SQUEEZE_G, 'SQUEEZE', RED)):
-        chip_at(img, x, 910, txt, col, t, t0, 34)
-    kn = ramp(t, N15_G - 0.1, 0.25)
-    readout(img, 300, 1130, '15', YEL, 'PER SECOND', kn, pop_k(t, N15_G, 0.45))
-    bz = ramp(t, BUZZ_G - 0.1, 0.2)
-    sh = 9 * bz * (1 if math.sin(t * 90) > 0 else -1)
-    pedal(img, 780, 1170, 0.8, sh, 1.0, YEL if bz > 0.5 else M_HI)
-    if bz > 0.01:
-        for j in (-1, 1):
-            for r in (120, 150):
-                pts2 = [(780 + j * r + 8 * math.sin(i * 1.6 + t * 30), 1110 + i * 12) for i in range(10)]
-                polyline(img, pts2, C3(YEL, bz * 0.8), 4)
-    chip_at(img, 780, 1290, 'BUZZ!', YEL, t, PEDAL_G, 34)
-
-
-# ------------------------------------------------------------------ 9 why: rolling grips better -> straight stop + steering
-def scene_grip(img, glow, t):
-    k1 = 1 - eramp(t, STOPS_H - 0.3, 0.35)
-
-    def bars(f):
-        kr = ease_out3(ramp(t, ROLLING_H - 0.2, 0.3))
-        ks = ease_out3(ramp(t, SLIDING_H - 0.2, 0.3))
-        for x, kk, rot, col, g, txt in ((300, kr, True, GREEN, 1.0, 'ROLLING'), (780, ks, False, RED, 0.7, 'SLIDING')):
-            if kk <= 0.01:
-                continue
-            wheel_icon(f, x, 700, 110, 4.0 * t if rot else 0.3, col)
-            line(f, x - 170, 812, x + 170, 812, C3(M_LIGHT, kk), 5)
-            if not rot:
-                for j in range(3):
-                    line(f, x - 40 - 60 * j, 822, x - 90 - 60 * j, 822, C3(M_MID, kk), 8)
-            blit(f, txf(txt, col, 42), x, 880, opacity=kk)
-            gk = ease_out3(ramp(t, GRIPS_H - 0.1, 0.6)) * kk
-            rrect(f, x - 60, 1260 - 300, x + 60, 1260, 14, C3(DARK, kk))
-            rrect(f, x - 48, 1248 - 276 * g * gk, x + 48, 1248, 10, C3(col, kk))
-            blit(f, txf('GRIP', M_LIGHT, 30), x, 1295, opacity=kk)
-        if t >= GRIPS_H:
-            check(f, 300, 560, 40, ramp(t, GRIPS_H, 0.25))
-            red_x(f, 780, 560, 34, ease_out3((t - SLIDING_H) / 0.25) if t > SLIDING_H else 0)
-
-    def top(f):
-        p = ease_io(ramp(t, STOPS_H - 0.3, 2.6))
-        road_top(f, 900 * p, wet=1.0, ice=0.6)
-        sw = ease_io(ramp(t, STEER_H - 0.3, 1.0))
-        cy = 520 + 330 * p
-        cone(f, 540, cy)
-        car_top(f, glow, 540 + 190 * sw, 1100, ang=0.2 * math.sin(math.pi * sw), steer=0.4 * math.sin(math.pi * sw),
-                phase=p * 3, brake=1.0, wcol=[GREEN] * 4)
-        chip_at(f, 540, 1290, 'STRAIGHT STOP', GREEN, t, STRAIGHT_H, 36)
-        if t >= STEER_H - 0.1:
-            check(f, 820, 560, 40, ramp(t, STEER_H, 0.25))
-    faded(img, k1, bars)
-    faded(img, 1 - k1, top)
-
-
-# ------------------------------------------------------------------ 10 what to do: stamp, keep pushing, steer
+# ------------------------------------------------------------------ 10 tips: belt + sit back
 def scene_tips(img, glow, t):
-    for y, t0, txt, col in ((500, STAMP_I, '1  STAMP HARD', ORANGE), (590, KEEP_I, '2  KEEP PUSHING', YEL),
-                            (680, STEER_I, '3  STEER AROUND', GREEN)):
-        chip_at(img, 540, y, txt, col, t, t0, 36)
-    off = 700 * (t - T['I']) * (1 - 0.5 * ramp(t, STAMP_I, 1.5))
-    road_top(img, off, y0=760, y1=1345)
-    sw = ease_io(ramp(t, STEER_I - 0.3, 1.1))
-    cy = 700 + 320 * ramp(t, T['I'], DANGER_I + 0.6 - T['I'])
-    cone(img, 540, cy, ramp(t, T['I'], 0.4))
-    car_top(img, glow, 540 + 190 * sw, 1180, ang=0.2 * math.sin(math.pi * sw), steer=0.4 * math.sin(math.pi * sw), s=0.75,
-            phase=off / 300, brake=ramp(t, STAMP_I, 0.15))
-    pr = eramp(t, STAMP_I - 0.05, 0.2)
-    sh = 6 * pr * (1 if math.sin(t * 90) > 0 else -1) * (1 if t > PUSH_I else 0)
-    pedal(img, 120, 1100, pr, sh, 1.0, ORANGE if pr > 0.5 else M_HI)
-    if t >= DANGER_I - 0.1:
-        check(img, 960, 1100, 36, ramp(t, DANGER_I, 0.25))
+    cx = 450
+    road_side(img, GY, 0)
+    car_side(img, glow, cx, GY, s=CS, body=CYAN)
+    wy = GY - 62 * CS
+    a = (cx + 70 * CS, wy - 98 * CS)
+    line(img, a[0], a[1], cx + 98 * CS, wy - 140 * CS, C3(M_HI), 10)
+    dummy(img, cx, 0.0, belt=ramp(t, BELT_I - 0.1, 0.35))
+    chip_at(img, 540, 540, '1  WEAR YOUR BELT', ORANGE, t, ALWAYS_I, 34)
+    chip_at(img, 540, 620, '2  SIT BACK: 10 INCHES', YEL, t, BACK_I, 34)
+    if t >= INCHES_I - 0.4:
+        k = ramp(t, INCHES_I - 0.4, 0.3)
+        y = wy - 175 * CS
+        x0 = cx - 20 * CS + 24 * CS
+        x1 = cx + 70 * CS
+        dashed(img, x0, y, x1, y, C3(YEL, k), 5, 10, 8)
+        line(img, x0, y - 16, x0, y + 16, C3(YEL, k), 5)
+        line(img, x1, y - 16, x1, y + 16, C3(YEL, k), 5)
+        blit(img, txf('10 IN', YEL, 40, 220), (x0 + x1) / 2, y - 44, opacity=k, scale=1 + 0.2 * pop_k(t, INCHES_I, 0.4))
 
 
-# ------------------------------------------------------------------ 11 teaser: airbags
+# ------------------------------------------------------------------ 11 teaser: cooling system
 def scene_teaser(img, glow, t):
     cards = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
-    circle(img, 540, 900, 180, C3(M_DARK))
-    circle(img, 540, 900, 180, C3(M_HI), th=26)
-    for a in (math.pi / 2, math.pi * 7 / 6, -math.pi / 6):
-        line(img, 540, 900, 540 + 165 * math.cos(a), 900 + 165 * math.sin(a), C3(M_HI), 22)
-    circle(img, 540, 900, 55, C3(M_MID))
-    if t >= CRASH_K:
-        shake = 10 * pop_k(t, CRASH_K, 0.4) * math.sin(t * 80)
-        r = 165 * ease_out3(min(1.0, (t - CUSHION_K + 0.1) / 0.18)) if t >= CUSHION_K - 0.1 else 0
-        if r > 2:
-            circle(img, 540 + shake, 905, r, C3((236, 240, 248)))
-            circle(img, 540 + shake, 905, r, C3(M_LIGHT), th=6)
-            circle(glow, 540, 905, r + 20, C3(WHITE, 0.25), th=30, s=0.5)
-        circle(glow, 540, 900, 260, C3(RED, 0.6 * pop_k(t, CRASH_K, 0.5)), th=40, s=0.5)
+    heat = 0.25 + 0.65 * ramp(t, T['K'] + 2.5, MELT_K - T['K'] - 1.5)
+    shake = 5 * heat * math.sin(t * 70) * (1 if t < MELT_K + 0.3 else 0)
+    ex, ey = 380, 920
+    col = mixc(M_MID, RED, heat * (0.4 if t >= COOLING_K + 1.5 else 0.9))
+    rrect(img, ex - 150 + shake, ey - 110, ex + 150 + shake, ey + 110, 20, C3(col))
+    rrect_outline(img, ex - 150 + shake, ey - 110, ex + 150 + shake, ey + 110, 20, C3(M_HI), 5)
+    for j in range(4):
+        rrect(img, ex - 110 + 60 * j + shake, ey - 90, ex - 80 + 60 * j + shake, ey - 40, 6, C3(DARK))
+    circle(glow, ex, ey, 190, C3(RED, 0.5 * heat), th=50, s=0.5)
+    rx = 800
+    rrect(img, rx - 80, ey - 130, rx + 80, ey + 130, 14, C3(M_DARK))
+    rrect_outline(img, rx - 80, ey - 130, rx + 80, ey + 130, 14, C3(CYAN), 5)
+    for j in range(7):
+        line(img, rx - 60 + 20 * j, ey - 110, rx - 60 + 20 * j, ey + 110, C3(CYAN, 0.7), 5)
+    line(img, ex + 150, ey - 40, rx - 80, ey - 40, C3(M_MID), 12)
+    line(img, rx - 80, ey + 40, ex + 150, ey + 40, C3(M_MID), 12)
+    if t >= COOLING_K - 0.1:
+        k = ramp(t, COOLING_K - 0.1, 0.3)
+        for j in range(8):
+            u = ((t - COOLING_K) * 0.7 + j / 8.0) % 1.0
+            x = ex + 150 + (rx - 80 - ex - 150) * u
+            circle(img, x, ey - 40, 9, C3(ORANGE, k))
+            x2 = rx - 80 - (rx - 80 - ex - 150) * u
+            circle(img, x2, ey + 40, 9, C3(BLUE, k))
+    if t >= MELT_K:
+        check(img, ex + 20, ey - 150, 36, ramp(t, MELT_K + 0.1, 0.25))
     if cards < 0.99:
-        chip_at(img, 860, 640, 'CRASH', RED, t, CRASH_K, 34) if cards < 0.01 else None
-        if t >= BLINK_K - 0.1 and cards < 0.01:
-            chip(img, 540, 1110, txf('FASTER THAN A BLINK', YEL, 36), YEL, ramp(t, BLINK_K - 0.1, 0.25), pop_k(t, BLINK_K))
-    if t >= NEXT_S - 0.1 and t < BLINK_K - 0.1 or cards > 0.01:
-        blit(img, SPR_PART12, W / 2, 1185, opacity=ease_out3((t - NEXT_S + 0.1) / 0.3))
+        chip_at(img, 540, 640, 'COOLANT LOOP', BLUE, t, COOLING_K, 34) if cards < 0.01 else None
+        if t >= ENGINE_K - 0.1 and cards < 0.01:
+            chip(img, 540, 1110, txf('ENGINE STAYS COOL', GREEN, 36), GREEN, ramp(t, MELT_K - 0.1, 0.25), pop_k(t, MELT_K)) if t >= MELT_K - 0.1 else None
+    if t >= NEXT_S - 0.1:
+        blit(img, SPR_NEXT, W / 2, 1185, opacity=ease_out3((t - NEXT_S + 0.1) / 0.3))
     if cards > 0.01:
         kc = cards
-        blit(img, txf('EVER FELT THE PEDAL BUZZ?', WHITE, 46, 980), 540, 512, opacity=kc)
-        for x, key, col in ((298, 'YES', GREEN), (782, 'NEVER', ORANGE)):
+        blit(img, txf('DO YOU ALWAYS BUCKLE UP?', WHITE, 46, 980), 540, 512, opacity=kc)
+        for x, key, col in ((298, 'ALWAYS', GREEN), (782, 'NOT ALWAYS', ORANGE)):
             rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
             rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
-            if key == 'YES':
+            if key == 'ALWAYS':
                 check(img, x - 165, 605, 24, kc)
             else:
                 red_x(img, x - 165, 605, 20, kc)
-            blit(img, txf(key, WHITE, 46, 300), x + 30, 607, opacity=kc)
+            blit(img, txf(key, WHITE, 42, 300), x + 30, 607, opacity=kc)
         blit(img, txf('COMMENT BELOW', M_LIGHT, 36), 540, 690, opacity=kc)
 
 
-SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_lock),
-          (T['C'] - 0.15, scene_sensor), (T['D'] - 0.15, scene_ecu),
-          (T['F'] - 0.15, scene_valve), (T['G'] - 0.15, scene_pulse), (T['H'] - 0.15, scene_grip),
+SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_problem),
+          (T['C'] - 0.15, scene_sensor), (T['D'] - 0.15, scene_ignite), (T['E'] - 0.15, scene_gas),
+          (T['F'] - 0.15, scene_ready), (T['G'] - 0.15, scene_vents), (T['H'] - 0.15, scene_tenth),
           (T['I'] - 0.15, scene_tips), (T['K'] - 0.15, scene_teaser)]
 
 FADE = 0.25
@@ -1177,3 +1191,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
