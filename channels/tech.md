@@ -1,5 +1,7 @@
 # Tech – COLOR BATTLE (bunte Ball-Spiele im Neon-Ring) – Kanal-Handbuch
 
+> **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
+
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tech_growth_rules.md und
 tech_growth_log.csv NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 
@@ -97,11 +99,14 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
 - Ali (08.12.): Synth-Sounds klingen künstlich → echte Aufnahmen aus `tools/audio/` (`sfxlib.py`), sobald der Ordner auf `main` liegt.
 
 ## Log (neueste unten, max. 4)
-- 2026-12-09 Short_20 Gold Cube (What if #6) gepostet. Letztes What if.
 - 2026-12-09 22:59 Short_21 Don't Touch Red (Simulation #12, spikes.py) über Buffer: YouTube GfAX6a17DCQ, TikTok + IG Reel Dgvm03_oXqS.
 - 2026-12-10 Ali: Kurswechsel zu COLOR BATTLE, Besetzung bestätigt. #13 Don't Touch Red 2.0 gebaut (tools/tech/cb_red.py, SEED=20,
   26,8 s, Gewinner GRAPE), Short_22 in tech_queue.txt, von Ali am 10.12. freigegeben (postet die Aufgabe 10.12. 17:37).
   #14 Paint War gebaut (tools/tech/cb_paint.py, SEED=9, 26,1 s, Gewinner SKY in der letzten Zehntelsekunde), Short_23, wartet auf Alis Freigabe. Solange ein COLOR-BATTLE-Video in der Queue wartet: KEIN neues Video bauen, kurz melden.
   Nächstes neues Video: **#15** = eigene Idee nach „Ideen finden“ (nicht Ausscheiden, nicht Fläche erobern).
-- 2026-12-10 17:40 Lauf „Tech“: Short_22 **NICHT gepostet**, Env `BUFFER_KEY_TECH` fehlt in der Umgebung der geplanten Aufgabe
-  (Buffer-Connector = anderes Konto ohne Kanäle). Short_22 bleibt oben in tech_queue.txt, nächster Lauf mit Key postet es.
+- 2026-12-10 17:40, 2026-12-11 17:40 und 17:48 (manueller Neustart) Läufe „Tech“: Short_22 **NICHT gepostet**, `BUFFER_KEY_TECH` fehlt in der Umgebung
+  der geplanten Aufgabe, auch in der um 17:48 neu gestarteten Sitzung (dort sind auch BUFFER_KEY_FACTPULSE, BUFFER_KEY_TINY und die Gemini-Keys nicht gesetzt;
+  Alis Eintrag vom 11.12. ~17:45 ist vermutlich nicht in dieser Umgebung gelandet). Buffer-Connector der Sitzung = Konto mustermax107e ohne Kanäle,
+  kein Ausweichen. Kein neues Video gebaut (Queue wartet). Short_22 bleibt oben in tech_queue.txt, nächster Lauf mit gesetztem Key postet es.
+- 2026-12-11 18:22 #13 Don't Touch Red 2.0 (Short_22, cb_red.py, Gewinner GRAPE) aus Warteschlange über Buffer: YouTube lwXd4qQv50M,
+  TikTok 7718097374039592225, IG Reel gesendet (Status „sending“). #14 Short_23 wartet weiter auf Alis Freigabe.
