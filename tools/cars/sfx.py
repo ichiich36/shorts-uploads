@@ -1,4 +1,4 @@
-"""Sound design for 'How Cars Work - Part 11: ABS'.  python3 sfx.py voice.mp3 -> mix.wav"""
+"""Sound design for 'How Cars Work - Part 12: Airbags'.  python3 sfx.py voice.mp3 -> mix.wav"""
 import math, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
@@ -107,44 +107,33 @@ n_ = min(len(_bed), N); MU[:n_] = _bed[:n_] * 0.35
 add(FX, thump(130, 60, 0.15), E.PART_S - 0.05, 0.5)                    # title slam
 for ts in (E.T['B'], E.T['C'], E.T['D'], E.T['E'], E.T['F'], E.T['G'], E.T['H'], E.T['I'], E.T['K']):
     add(FX, swell(0.5, 3000), ts - 0.4, 0.12)
-# hook: emergency stop, squeal, swerve
-add(FX, squeal(1.6), E.SLAM_A, 0.25); add(FX, thump(90, 45, 0.1), E.SLAM_A, 0.3)
-add(FX, swell(0.6, 2000), E.STEER_A - 0.3, 0.15); add(FX, thump(140, 60, 0.1), E.STEER_A, 0.3)
-# lock: wet, icy, wheels lock + skid
-add(FX, drip(), E.WET_B, 0.15); add(FX, pluck(900), E.ICY_B, 0.12)
-add(FX, squeal(1.8), E.LOCK_B, 0.3); add(FX, thump(90, 45, 0.1), E.LOCK_B, 0.35)
-add(FX, thump(80, 40, 0.1), E.CANT_B, 0.3)
-# sensor: ring ticks past the magnet
-add(FX, chime(), E.ABS_C, 0.14); add(FX, pluck(700), E.SENSOR_C, 0.12); add(FX, pluck(600), E.TOOTHED_C, 0.12)
-for x in np.arange(E.SPINS_C, E.T['D'] - 0.2, 0.12):
+# hook + crash
+add(FX, thump(130, 55, 0.2), E.CRASH_A, 0.6); add(FX, crackle(0.5), E.CRASH_A, 0.3)
+add(FX, thump(130, 55, 0.2), E.STOPS_B, 0.6); add(FX, crackle(0.5), E.STOPS_B, 0.3)
+add(FX, pluck(900), E.MPH_B, 0.1); add(FX, swell(0.6, 2000), E.KEEPS_B - 0.2, 0.15)
+add(FX, whoosh(0.3), E.CATCH_B, 0.3); add(FX, chime(), E.CATCH_B + 0.2, 0.1)
+# sensor, computer, fire
+add(FX, pluck(700), E.SENSORS_C, 0.12); add(FX, thump(100, 50, 0.1), E.SUDDEN_C, 0.3)
+add(FX, pluck(600), E.COMPUTER_C, 0.12); add(FX, ping(1500), E.ENOUGH_C, 0.12)
+add(FX, thump(140, 60, 0.15), E.FIRE_C, 0.4); add(FX, ping(1800), E.FIRE_C, 0.12)
+# igniter + fuel
+for x in np.arange(E.CURRENT_D, E.IGNITER_D, 0.1):
     add(FX, click(), x, 0.05, 0.1)
-add(FX, ping(1200), E.PULSE_C, 0.12)
-# computer: 4 wheels, one slows -> warning
-add(FX, thump(130, 60, 0.1), E.COMPUTER_D, 0.25)
-for i in range(4):
-    add(FX, pluck(600 + 80 * i), E.N4_D + 0.12 * i, 0.1, -0.6 + 0.4 * i)
-add(FX, ping(1500), E.HUNDREDS_D, 0.1)
-add(FX, sweep(900, 300, 0.8), E.SLOWS_E, 0.12)
-for k in range(3):
-    add(FX, ping(1800), E.LOCK_E + 0.18 * k, 0.1)
-# valves: release, spin up, squeeze
-add(FX, click(), E.VALVES_F, 0.2); add(FX, whoosh(0.4), E.RELEASE_F, 0.15)
-add(FX, sweep(300, 900, 0.8), E.SPIN_F - 0.1, 0.12); add(FX, clink(), E.SQUEEZE_F, 0.25)
-# 15 per second: release/hold/squeeze, buzzing pedal
-add(FX, pop(), E.RELEASE_G, 0.15); add(FX, pop(), E.HOLD_G, 0.15); add(FX, pop(), E.SQUEEZE_G, 0.15)
-add(FX, thump(140, 60, 0.1), E.N15_G, 0.3)
-for x in np.arange(E.BUZZ_G, E.T['H'] - 0.3, 1 / 15):
-    add(FX, click(), x, 0.04, 0.2)
-# grip: rolling vs sliding, straight stop, steer
-add(FX, pluck(700), E.ROLLING_H, 0.12); add(FX, squeal(0.7), E.SLIDING_H, 0.15)
-add(FX, chime(), E.GRIPS_H, 0.12); add(FX, thump(120, 55, 0.08), E.STRAIGHT_H, 0.25)
-add(FX, swell(0.6, 2000), E.STEER_H - 0.3, 0.12); add(FX, chime(), E.STEER_H + 0.2, 0.12)
-# tips
-add(FX, thump(80, 40, 0.2), E.STAMP_I, 0.4); add(FX, pop(), E.KEEP_I, 0.15)
-add(FX, swell(0.6, 2000), E.STEER_I - 0.2, 0.15); add(FX, chime(), E.DANGER_I, 0.12)
-# teaser: crash + airbag
-add(FX, pluck(700), E.NEXT_S, 0.1); add(FX, thud(), E.CRASH_K, 0.4)
-add(FX, whoosh(0.3), E.CUSHION_K - 0.1, 0.3); add(FX, ping(1200), E.BLINK_K, 0.1)
+add(FX, crackle(0.4), E.IGNITER_D, 0.25); add(FX, ping(1400), E.IGNITER_D, 0.1)
+add(FX, crackle(1.5, 40), E.SETS_D, 0.2); add(FX, whoosh(0.4), E.BURNS_D, 0.2)
+add(FX, thump(120, 50, 0.2), E.INSTANT_D, 0.5)
+# gas fills the bag
+add(FX, pluck(800), E.NITROGEN_E, 0.1); add(FX, whoosh(0.5), E.FILLS_E, 0.45); add(FX, thump(100, 45, 0.15), E.MILLI_E, 0.3)
+add(FX, ping(1300), E.FASTER_E, 0.1); add(FX, pluck(900), E.BLINK_E, 0.1)
+add(FX, chime(), E.READY_F, 0.15); add(FX, pluck(700), E.ALREADY_F, 0.1)
+# vents
+add(FX, hiss(1.8, 1200, 5000), E.VENTS_G, 0.08); add(FX, pluck(700), E.CUSH_G, 0.12); add(FX, chime(), E.GENTLY_G, 0.12)
+# tenth, belt
+add(FX, ping(1200), E.TENTH_H, 0.12); add(FX, pluck(800), E.AIRBAGS_H, 0.1); add(FX, click(), E.SEAT_H, 0.2)
+add(FX, chime(), E.TOGETHER_H, 0.14)
+add(FX, click(), E.BELT_I, 0.25); add(FX, pluck(700), E.BACK_I, 0.12); add(FX, ping(1200), E.INCHES_I, 0.12)
+# teaser
+add(FX, pluck(700), E.NEXT_S, 0.1); add(FX, drip(), E.COOLING_K, 0.15); add(FX, chime(), E.MELT_K + 0.1, 0.12)
 add(FX, pluck(800), E.FOLLOW_S - 0.45, 0.1, -0.4); add(FX, pluck(900), E.FOLLOW_S - 0.3, 0.1, 0.4)
 add(FX, chime(), E.FOLLOW_S, 0.22)
 voice = np.zeros(N)
