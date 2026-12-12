@@ -13,7 +13,7 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenl
 
 ## Serienplan
 1 Engine ✓ · 2 Manual gearbox ✓ · 3 Automatic ✓ · 4 Differential ✓ · 5 Brakes ✓ · 6 Steering ✓ · 7 Suspension ✓ ·
-8 Turbocharger ✓ · 9 Electric motor ✓ · 10 EV battery ✓ · 11 ABS ✓ · 12 Airbags · 13 Cooling system · 14 Fuel injection · 15 Hybrid
+8 Turbocharger ✓ · 9 Electric motor ✓ · 10 EV battery ✓ · 11 ABS ✓ · 12 Airbags ✓ · 13 Cooling system · 14 Fuel injection · 15 Hybrid
 Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf
@@ -55,12 +55,12 @@ Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier
 - IG-Erstkommentar wird blockiert → nicht versuchen, Frage steht im Video.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-09 Teil 9 Elektromotor, 66,9 s, 986 Credits: Hook EV vs. Benziner (MPH), Elektromagnet mit Nägeln, Drehfeld
-  (N/S wandern, Rotor jagt, RPM bis 20.000), Drehmoment-Graph (voll ab 0 RPM), Rekuperation (Pfeile drehen sich um).
-  Cover 23,3 s (Stator/Rotor). Danach ~13.185 Credits übrig.
 - 2026-12-09 23:13 Teil 10 EV-Batterie, 65,0 s, 963 Credits, über Buffer: Hook Reichweitenzähler 300 Meilen, Pack unterm Boden
   (Tausende Zellen), Zelle Anode/Kathode mit Ionen (Laden/Fahren, Elektronen über den Motor), 4 V × 100 = 400 V, BMS + Kühlung,
   Ladekurve 80 %, 1.000+ lb tiefer Schwerpunkt. YouTube ELJHtgw__hk, TikTok + IG DgvoWbghBHS sent. ~11.170 Credits übrig.
 - 2026-12-11 18:50 Teil 11 ABS, 64,9 s, 478 Credits, über Buffer, echte Sounds (tools/audio): Hook Vollbremsung + Ausweichen (MPH),
   blockierte Räder rutschen geradeaus, Zahnkranz + Sensor mit Pulsen, Rechner vergleicht 4 Räder, Ventile lösen/drücken, 15×/s + Pedal,
   Haftung rollend vs. rutschend, 3 Tipps. YouTube VAYOibghHsM, TikTok 7718104203515792679, IG gesendet. ~10.200 Credits übrig.
+- 2026-12-12 20:20 Teil 12 Airbags, 63,5 s, 480 Credits, über Buffer, echte Sounds: Hook Crash gegen Wand (30 MPH), Körper fliegt weiter,
+  Sensor-Kurve + Computer-Schwelle, Zünder + Treibstoff, N2-Gas 30 ms vs. Blinzeln, Entlüftung, 0,1 s + Gurt, 10 Zoll Abstand.
+  YouTube 5RF7JyhvbWQ, IG Dg3Iw0lt6MA, TikTok sending. ~8.700 Credits übrig.

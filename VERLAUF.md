@@ -2,3 +2,4 @@
 
 2026-12-11 17:22 UTC | Tech | Short_22 COLOR BATTLE #13 | YouTube, TikTok, Instagram ok | https://www.youtube.com/watch?v=lwXd4qQv50M
 2026-12-11 17:48 UTC | Autos | Teil 11 ABS | YouTube, TikTok ok, Instagram in Arbeit | https://www.youtube.com/watch?v=VAYOibghHsM
+2026-12-12 20:20 | Autos | HowCarsWork_Part12_Airbags | TikTok sending / YouTube sent / Instagram sent | https://www.youtube.com/watch?v=5RF7JyhvbWQ
