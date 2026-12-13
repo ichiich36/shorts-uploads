@@ -112,21 +112,29 @@ def proj(p):
     return (W / 2 + FOC * (d @ rt) / z, H * 0.50 - FOC * (d @ up) / z, z)
 
 # ---- sprites ----
-S = 96
+S = 128
 yy, xx = np.mgrid[-1:1:S * 1j, -1:1:S * 1j]
 rr = xx ** 2 + yy ** 2; nz = np.sqrt(np.clip(1 - rr, 0, 1))
 nrm = np.stack([xx, -yy, -nz], -1)
-L2 = np.array([-0.45, 0.7, -0.55]); L2 /= np.linalg.norm(L2)
-dif = np.clip(nrm @ L2, 0, 1) * 0.8 + 0.3
+L2 = np.array([-0.5, 0.75, -0.45]); L2 /= np.linalg.norm(L2)
+ndl = nrm @ L2
+wrap = np.clip((ndl + 0.35) / 1.35, 0, 1)                 # soft wrap lighting
 hv = L2 + np.array([0, 0, -1.0]); hv /= np.linalg.norm(hv)
-spec = np.clip(nrm @ hv, 0, 1) ** 36
+spec = np.clip(nrm @ hv, 0, 1)
+sheen = spec ** 10 * 0.18 + spec ** 70 * 0.9              # broad soft sheen + tight highlight
+bounce = np.clip(-nrm[..., 1] * 0.6 + 0.1, 0, 1) * (1 - nz) ** 1.5   # warm light bounced from below
+rim = (1 - nz) ** 3.2
 ALPHA = np.clip((1 - np.sqrt(rr)) * S / 2, 0, 1)
 _cache = {}
-def sprite(ci, d, glow):
-    key = (ci, d, glow)
+def sprite(ci, d, glow, dk):
+    key = (ci, d, glow, dk)
     if key not in _cache:
-        col = pal(ci / 31)
-        rgb = col[None, None] * dif[..., None] + 255 * spec[..., None] * 0.85 + glow * 70
+        col = pal(ci / 63)
+        shade = wrap ** 1.35                                # darker core shadow
+        deep = (col / 255) ** 1.6 * 255 * 0.55             # shadows turn saturated + darker, not grey
+        rgb = deep[None, None] * (1 - shade[..., None]) + col[None, None] * shade[..., None] * 1.08
+        rgb = rgb + bounce[..., None] * col[None, None] * 0.35 + rim[..., None] * (col[None, None] * 0.4 + 70) * 0.55
+        rgb = rgb * dk + 255 * sheen[..., None] * 0.9 + glow * 70
         img = np.dstack([np.clip(rgb, 0, 255), ALPHA * 255]).astype(np.uint8)
         _cache[key] = Image.fromarray(img, 'RGBA').resize((d, d), Image.LANCZOS)
     return _cache[key]
@@ -136,17 +144,27 @@ DISC_R, DISC_Y = 3.35, -0.12
 def disc_poly(r, y, n=96):
     return [tuple(proj(np.array([r * np.cos(a), y, r * np.sin(a)]))[:2]) for a in np.linspace(0, 2 * np.pi, n)]
 def make_bg():
-    im = Image.new('RGB', (W, H), (0, 0, 0)); dr = ImageDraw.Draw(im)
-    pts_side = disc_poly(DISC_R, DISC_Y - 0.28); dr.polygon(pts_side, fill=(26, 26, 30))
+    yy_, xx_ = np.mgrid[0:H, 0:W].astype(np.float32)
+    # soft white light haze behind the funnel (black stays black at the edges)
+    haze = np.exp(-(((xx_ - W / 2) / 330) ** 2 + ((yy_ - H * 0.40) / 520) ** 2)) * 28
+    bg = np.repeat(haze[..., None], 3, 2) * np.array([1.0, 0.98, 1.0])
+    im = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8))
+    dr = ImageDraw.Draw(im)
     for k in range(40):                                              # thickness
-        dr.polygon(disc_poly(DISC_R, DISC_Y - 0.28 * k / 40), fill=(22 + k // 3, 22 + k // 3, 26 + k // 3))
-    dr.polygon(disc_poly(DISC_R, DISC_Y), fill=(44, 44, 48))
-    for k in range(1, 15):
-        r = DISC_R * k / 15
-        dr.line(disc_poly(r, DISC_Y + 0.005), fill=(66, 66, 72), width=2)
-    dr.line(disc_poly(DISC_R, DISC_Y), fill=(88, 88, 94), width=3)
-    return im
-BG = None
+        dr.polygon(disc_poly(DISC_R, DISC_Y - 0.30 * (1 - k / 40)), fill=(14 + k // 2, 14 + k // 2, 17 + k // 2))
+    mask = Image.new('L', (W, H), 0); ImageDraw.Draw(mask).polygon(disc_poly(DISC_R, DISC_Y), fill=255)
+    cx, cy, _ = proj(np.array([0, DISC_Y, 0]))
+    ex, _, _ = proj(np.array([DISC_R, DISC_Y, 0])); _, ey, _ = proj(np.array([0, DISC_Y, -DISC_R]))
+    u = ((xx_ - cx) / (ex - cx)) ** 2 + ((yy_ - cy) / (cy - ey)) ** 2                # 0 centre .. 1 rim
+    light = 30 + 58 * np.exp(-u / 0.30) + 26 * np.exp(-(((xx_ - cx - 90) / 300) ** 2 + ((yy_ - cy + 40) / 80) ** 2))
+    top = np.repeat(np.clip(light, 0, 255)[..., None], 3, 2) * np.array([1.0, 1.0, 1.04])
+    im.paste(Image.fromarray(np.clip(top, 0, 255).astype(np.uint8)), (0, 0), mask)
+    dr = ImageDraw.Draw(im)
+    for k in range(1, 19):
+        dr.line(disc_poly(DISC_R * k / 19, DISC_Y + 0.005), fill=(96, 96, 104), width=1)
+    dr.line(disc_poly(DISC_R, DISC_Y), fill=(150, 150, 158), width=3)
+    return im, mask
+BG = None; MASK = None
 
 def ripple_layer(t, img):
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(ov)
@@ -163,11 +181,10 @@ def ripple_layer(t, img):
     img.alpha_composite(ov)
 
 def frame(f):
-    global BG
-    if BG is None: BG = make_bg()
+    global BG, MASK
+    if BG is None: BG, MASK = make_bg()
     t = f / FPS
     base = BG.convert('RGBA')
-    ripple_layer(t, base)
     items = []
     for i in range(R):
         _, r = RING[i]
@@ -175,13 +192,33 @@ def frame(f):
             y, sc, gl = ball_state(i, j, t)
             if sc <= 0.02: continue
             a = PH[i] + 2 * np.pi * j / NB[i] + 2 * np.pi * DIR[i] * t / T
-            p = np.array([r * np.cos(a), y + BR, r * np.sin(a)])
-            x, yp, z = proj(p)
-            items.append((z, x, yp, 2 * BR * FOC / z * sc, int(i / (R - 1) * 31 + 0.5 * 0 + (j % 2) * 0), gl))
-    items.sort(key=lambda it: -it[0])
-    # soft contact shadows under falling balls could go here; kept calm and cheap
-    for z, x, yp, dd, ci, gl in items:
-        d = max(3, int(dd)); sp = sprite(ci, d, round(gl, 1))
+            sg = i / (R - 1) + 0.045 * np.sin(a * 2 + i)               # colour drifts along each ring
+            ci = int(np.clip(sg, 0, 1) * 63 + 0.5)
+            items.append((r * np.cos(a), y, r * np.sin(a), sc, ci, gl))
+    # contact shadows + mirror reflection on the glossy disc
+    sh = Image.new('RGBA', base.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+    rf = Image.new('RGBA', base.size, (0, 0, 0, 0))
+    refl = []
+    for (x3, y3, z3, sc, ci, gl) in items:
+        x, yp, z = proj(np.array([x3, DISC_Y, z3])); w = BR * 2.6 * FOC / z * sc * (1 + 0.15 * y3)
+        al = int(120 * max(0.0, 1 - y3 / 6.0) * sc)
+        sd.ellipse([x - w, yp - w * 0.28, x + w, yp + w * 0.28], fill=(0, 0, 0, al))
+        refl.append((proj(np.array([x3, 2 * DISC_Y - (y3 + BR), z3])), sc, ci, gl))
+    refl.sort(key=lambda it: -it[0][2])
+    for (x, yp, z), sc, ci, gl in refl:
+        d = max(3, int(2 * BR * FOC / z * sc)); rf.paste(sprite(ci, d, 0, 0.7), (int(x - d / 2), int(yp - d / 2)), sprite(ci, d, 0, 0.7))
+    rf = rf.filter(ImageFilter.GaussianBlur(3)); ra = np.asarray(rf).copy()
+    ra[..., 3] = (ra[..., 3] * (np.asarray(MASK, np.float32) / 255) * 0.30).astype(np.uint8)
+    base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)))
+    base.alpha_composite(Image.fromarray(ra))
+    ripple_layer(t, base)
+    objs = []
+    for (x3, y3, z3, sc, ci, gl) in items:
+        x, yp, z = proj(np.array([x3, y3 + BR, z3]))
+        objs.append((z, x, yp, 2 * BR * FOC / z * sc, ci, gl, float(np.clip(1.12 - (z - 6.5) * 0.045, 0.7, 1.12))))
+    objs.sort(key=lambda it: -it[0])
+    for z, x, yp, dd, ci, gl, dk in objs:
+        d = max(3, int(dd)); sp = sprite(ci, d, round(gl, 1), round(dk * 8) / 8)
         base.paste(sp, (int(x - d / 2), int(yp - d / 2)), sp)
     img = base.convert('RGB')
     a = np.asarray(img, np.uint8)
