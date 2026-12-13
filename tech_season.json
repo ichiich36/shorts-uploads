@@ -1,7 +1,7 @@
 {
   "season": 1,
   "confirmed": true,
-  "note": "Feste Besetzung COLOR BATTLE. Von Ali am 10.12. bestätigt. Kein roter Ball (Rot = Gefahr).",
+  "note": "Feste Besetzung COLOR BATTLE. Von Ali am 10.12. best\u00e4tigt. Kein roter Ball (Rot = Gefahr).",
   "cast": [
     {
       "name": "SUNNY",
@@ -28,7 +28,7 @@
         235,
         140
       ],
-      "wins": 0
+      "wins": 1
     },
     {
       "name": "SKY",
@@ -72,10 +72,17 @@
       "file": "Short_23_Color_Battle_14_Paint_War.mp4",
       "generator": "tools/tech/cb_paint.py SEED=9",
       "winner": "SKY"
+    },
+    {
+      "episode": 15,
+      "game": "Grow & Eat",
+      "file": "Short_24_Color_Battle_15_Grow_And_Eat.mp4",
+      "generator": "tools/tech/cb_grow.py SEED=8",
+      "winner": "MINTY"
     }
   ],
   "lore": {
-    "note": "Eigenheiten, Running Gags, Rivalitäten der Figuren – pro Folge ergänzen",
+    "note": "Eigenheiten, Running Gags, Rivalit\u00e4ten der Figuren \u2013 pro Folge erg\u00e4nzen",
     "rivalries": [],
     "gags": []
   }
