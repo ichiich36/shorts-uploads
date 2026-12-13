@@ -20,6 +20,7 @@ Loop-perfekt, 24 s, 1080x1920, ca. -14 LUFS.
 - `--mode zones`: ganze Zone fällt gleichzeitig. `--mode single`: einzelne Kugeln fallen nacheinander (schnellere Melodie).
 - Vorher mit `--stills 60 130 330` Standbilder prüfen (Bild lesen: Ringe sauber, Scheibe sichtbar, nichts abgeschnitten).
 - `tools/zen/stairs.py OUT.mp4 --palette … --steps N`: Kugeln hüpfen eine schwebende Treppe hinunter, jede Landung = Ton (24 s, ca. 1 Min Rendern).
+- **`tools/zen/helix.py OUT.mp4 --palette …` (bevorzugt, Ali 13.12.)**: Wendeltreppe dreht genau 1 Stufe pro Takt, Bälle hüpfen senkrecht und landen so jeden Takt eine Stufe tiefer (jede Landung exakt auf dem Beat, Stufe = Ton). Feste Spalten + festes Muster (1 Stimme → Kanon → Welle links/rechts → ausdünnen). Neue Folgen: Muster `PATTERN`, Palette, Stufenzahl, Tonleiter variieren.
 - `tools/zen/spiral.py OUT.mp4 --palette … --seed N`: Stange mit drehender Wendeltreppe, Bälle fallen nacheinander (echte Physik: Schwerkraft, Bounces, Töne nach Stufenhöhe). Ali 13.12.: bevorzugt natürliche, eigene Ideen statt 1:1 Screenshot; gerade Treppe (stairs.py) gefiel nicht.
 - Größere neue Varianten (andere Anordnung, z. B. Spirale, Gitter, Helix, Wand, Kreise nebeneinander): `funnel.py` kopieren und `ring_geom`/Kamera/`ball_state` ändern.
 
@@ -36,6 +37,7 @@ Loop-perfekt, 24 s, 1080x1920, ca. -14 LUFS.
 6. Kurze Meldung (Deutsch): Video, Variante, Status je Kanal.
 
 ## Log (neueste unten, max. 6)
+- 2026-12-13 Short_Zen_08_Helix_Canon (helix.py, sunset): komplett neu, alles im Takt. Vorschau, nicht gepostet.
 - 2026-12-13 Short_Zen_07_Spiral_Rhythm (spiral.py, feste Abwürfe im Takt, Kanon): Ali 13.12.: Zufall war zu wild, Struktur und Rhythmus sind Pflicht (feste Abwurfpunkte, feste Takte, wiederholtes Motiv). Vorschau, nicht gepostet.
 - 2026-12-13 Short_Zen_06_Spiral_Stairs (spiral.py, berry, seed 2): Vorschau für Ali, nicht gepostet.
 - 2026-12-13 Short_Zen_04 gepostet (TikTok+IG ok, YouTube Buffer-Tageslimit). Short_Zen_05_Stairs (tools/zen/stairs.py, berry): Treppen-Variante, Vorschau für Ali.
