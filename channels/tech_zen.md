@@ -1,6 +1,6 @@
 # Tech – ZEN (Video 2: ruhiges Musik-/Sound-Video) – Handbuch
 
-Gilt für die geplante Aufgabe „Tech Zen“ (12:00 Berlin, Ali 13.12.). Ein Lauf = genau 1 Zen-Video, englisch, keine Stimme (0 Credits).
+Gilt für die geplante Aufgabe „Tech Zen“ (11:51 Berlin, Ali 13.12.). Ein Lauf = genau 1 Zen-Video, englisch, keine Stimme (0 Credits).
 README/QUALITY/IMPROVEMENTS nicht lesen. `PLAN_EINSTELLUNGEN.md` gilt für an/aus.
 
 ## Look (Vorlage: Alis Screenshots 13.12.)
@@ -31,4 +31,4 @@ Loop-perfekt, 24 s, 1080x1920, ca. -14 LUFS.
 6. Kurze Meldung (Deutsch): Video, Variante, Status je Kanal.
 
 ## Log (neueste unten, max. 6)
-- 2026-12-13 Short_Zen_02_Funnel_Drops (zones, sunset, funnel, seed 3): Test-Post, Look wie Alis Screenshots (Trichter aus Kugelringen auf dunkler Scheibe).
+- 2026-12-13 (Test, Datum zählt nicht als „heute gepostet“ für 14.12.) Short_Zen_02_Funnel_Drops (zones, sunset, funnel, seed 3): TikTok + Instagram ok (IG https://www.instagram.com/reel/Dg5eECIBcg8/), YouTube abgelehnt: Buffer „daily posting limit for this channel“ (am selben Tag lief schon #15). Look wie Alis Screenshots (Trichter aus Kugelringen auf dunkler Scheibe).
