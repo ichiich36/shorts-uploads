@@ -17,6 +17,7 @@ Loop-perfekt, 24 s, 1080x1920, ca. -14 LUFS.
 - `--mode zones`: ganze Zone fällt gleichzeitig. `--mode single`: einzelne Kugeln fallen nacheinander (schnellere Melodie).
 - Vorher mit `--stills 60 130 330` Standbilder prüfen (Bild lesen: Ringe sauber, Scheibe sichtbar, nichts abgeschnitten).
 - `tools/zen/stairs.py OUT.mp4 --palette … --steps N`: Kugeln hüpfen eine schwebende Treppe hinunter, jede Landung = Ton (24 s, ca. 1 Min Rendern).
+- `tools/zen/spiral.py OUT.mp4 --palette … --seed N`: Stange mit drehender Wendeltreppe, Bälle fallen nacheinander (echte Physik: Schwerkraft, Bounces, Töne nach Stufenhöhe). Ali 13.12.: bevorzugt natürliche, eigene Ideen statt 1:1 Screenshot; gerade Treppe (stairs.py) gefiel nicht.
 - Größere neue Varianten (andere Anordnung, z. B. Spirale, Gitter, Helix, Wand, Kreise nebeneinander): `funnel.py` kopieren und `ring_geom`/Kamera/`ball_state` ändern.
 
 ## Ablauf
@@ -32,6 +33,7 @@ Loop-perfekt, 24 s, 1080x1920, ca. -14 LUFS.
 6. Kurze Meldung (Deutsch): Video, Variante, Status je Kanal.
 
 ## Log (neueste unten, max. 6)
+- 2026-12-13 Short_Zen_06_Spiral_Stairs (spiral.py, berry, seed 2): Vorschau für Ali, nicht gepostet.
 - 2026-12-13 Short_Zen_04 gepostet (TikTok+IG ok, YouTube Buffer-Tageslimit). Short_Zen_05_Stairs (tools/zen/stairs.py, berry): Treppen-Variante, Vorschau für Ali.
 - 2026-12-13 Short_Zen_03_Funnel_Glow (zones, sunset, funnel, seed 5), Short_Zen_04_Bowl_Bounce (zones, ocean, bowl, seed 7, natürliche Bounces): Vorschau für Ali, nicht gepostet.
 - 2026-12-13 (Test, Datum zählt nicht als „heute gepostet“ für 14.12.) Short_Zen_02_Funnel_Drops (zones, sunset, funnel, seed 3): TikTok + Instagram ok (IG https://www.instagram.com/reel/Dg5eECIBcg8/), YouTube abgelehnt: Buffer „daily posting limit for this channel“ (am selben Tag lief schon #15). Look wie Alis Screenshots (Trichter aus Kugelringen auf dunkler Scheibe).
