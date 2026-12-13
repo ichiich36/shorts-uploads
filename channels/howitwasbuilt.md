@@ -51,6 +51,14 @@ Pro Szene zuerst `ST.setLight(...)`, dann zeichnen. Vor dem Rendern Standbilder 
 - Unter dem Abspann alle Szenen-Labels ausblenden (`if (t < S.endCard)`), sonst stapeln sie sich mit der Endkarte.
 - Eine Nahaufnahme unter 1,5 s wirkt wie ein Ruckler: zweiten Schnitt dann weglassen.
 
+## Stolperfallen aus Ep13 (Taj Mahal, 13.12.2026)
+- Gemini sprach diesmal langsam (2,6 Wörter/s, 82 s): mit `atempo=1.1` beim Säubern beschleunigen und alle Zeiten in timing.json durch 1,1 teilen (ergibt ca. 2,9 Wörter/s).
+- Rauschen nach einer kurzen Stille am Ende blieb leiser als die alte Schwelle: vo_gemini.py schneidet jetzt auch ab einer Stille ≥ 60 ms in der letzten Sekunde, wenn danach fast nur spektral flaches Rauschen kommt. Trotzdem das Ende mit `python3`-Fensteranalyse (RMS + Nulldurchgänge) prüfen.
+- Lasten auf dem Kopf: `carry` legt die Hände auf Gesichtshöhe, Ziegel verdecken dann das Gesicht. Für Kopflasten `hands: headHands` + `brickLoad` nehmen.
+- Nahaufnahme von Figuren, die auf einer hohen Bodenlinie stehen (Brunnen-Schnitt, Bodenlinie 1150): die Köpfe landen unter dem Titel oder werden oben abgeschnitten. Dann keine Nahaufnahme.
+- Figuren nicht vor Minarette/Türme stellen (Kopf überlappt): Gebäude-Maßstab kleiner (0,8) und Karim/Arbeiter weiter an den Rand (120 / 970–990).
+- Hofstaat neben dem Kaiser stand in der Nahaufnahme halb im Bild: Nebenfiguren weglassen, wenn sie den Ausschnitt nicht ganz schaffen.
+
 ## Stolperfallen aus Ep12 (Angkor Wat, 12.12.2026)
 - vo_gemini.py hat eine Satzgrenze (Satz 6/7) falsch gesetzt: Schnitte und Labels lagen 1 s daneben. Immer `silencedetect` gegen die Satzgrenzen halten und timing.json von Hand korrigieren, bevor score.js geschrieben wird.
 - Labels in Nahaufnahmen: PUNCH rechnet die Label-Position mit der Kamera um (Bildschirm-x = (x − fx)·z + 540). Labels, die während der Nahaufnahme erscheinen, an Welt-x ≈ fx setzen, sonst landen sie abgeschnitten am Rand.
@@ -65,7 +73,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 ## Ablauf
 1. Repo pullen, `channels/howitwasbuilt_kritik.md` lesen. Thema wählen (nicht wiederholen, siehe „Serie“ unten). Skript in `tools/howitwasbuilt/epNN/script.json`
    (`title`, `lines` = 12 Sätze ≈ 12 Szenen, `keys` = gelbe Wörter). Fakten kurz prüfen.
-2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep12` kopieren (Stil v2, echter Ton, leise Effekte; Bauteile Khmer/Tempel/Reliefs/Dschungel in ep12, Römer/Bögen/Wasser in ep11, Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
+2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep13` kopieren (Stil v2, echter Ton, leise Effekte; Bauteile Mogul/Marmor/Elefant in ep13, Khmer/Tempel/Reliefs/Dschungel in ep12, Römer/Bögen/Wasser in ep11, Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
    (Helfer mit Zeilennummern + Ablauf in Kurzform), nicht die ganze film.js. Stimme: `vo/script.json` → vo_gemini.py (Sadachbia) → vo_clean → timing.js.
 3. score.js (Ereignisse aus Wort-Zeiten), song.js, film.js (eine Funktion pro Szene + ANG-Nahaufnahme).
 4. Standbilder jeder Szene (Weit + Nah) ansehen. ANG-Nahaufnahme: fy wird auf ≥ 1000/z begrenzt, wer weit oben fokussiert (Fenster, Turm) und keine abgeschnittenen Figuren unten will, braucht z ≥ 2 und fy ≈ 500. Karim steht auf G0 = 1560 (Kopf über den Untertiteln), Arbeiter s 1.0 auf derselben Linie. Dann gegen das Kritik-Handbuch prüfen, korrigieren.
@@ -75,7 +83,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 
 ## Serie
 01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon ✓ (gepostet 07.12.) · 06 Machu Picchu ✓ (gebaut 07.12., tools/howitwasbuilt/ep06) ·
-07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame ✓ (gepostet 10.12. aus dem Thread „Je 2 Videos pro Kanal“, tools/howitwasbuilt/ep09; zweite Fassung ep09b vom Tageslauf = Vorlage, nicht posten) · 10 Eiffel Tower ✓ (gebaut + gepostet 11.12., tools/howitwasbuilt/ep10) · 11 Roman Aqueducts ✓ (gebaut + gepostet 12.12., Pont du Gard, tools/howitwasbuilt/ep11) · 12 Angkor Wat ✓ (gebaut 12.12., eingeplant 13.12. 16:57, tools/howitwasbuilt/ep12) · 13 Taj Mahal
+07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame ✓ (gepostet 10.12. aus dem Thread „Je 2 Videos pro Kanal“, tools/howitwasbuilt/ep09; zweite Fassung ep09b vom Tageslauf = Vorlage, nicht posten) · 10 Eiffel Tower ✓ (gebaut + gepostet 11.12., tools/howitwasbuilt/ep10) · 11 Roman Aqueducts ✓ (gebaut + gepostet 12.12., Pont du Gard, tools/howitwasbuilt/ep11) · 12 Angkor Wat ✓ (gebaut 12.12., gepostet 13.12., tools/howitwasbuilt/ep12) · 13 Taj Mahal ✓ (gebaut 13.12., eingeplant 14.12. 16:57, tools/howitwasbuilt/ep13) · 14 Chichen Itza
 Posten-Hinweis: Instagram-Posts lassen sich zusätzlich mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen. Nie doppelt posten.
 
 ## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)

@@ -99,6 +99,21 @@ Kopf Zeilen 1–358 = ep09b-Kopf (Helfer, setDay, daySky, groundV2, house/town, 
 | uAtInner | 691 | Höhe u, in der eine senkrechte Stütze bei x die Bein-Innenkante trifft |
 Szenen-Muster: Zeichenbüro (Blatt zeichnet sich selbst), Werkstatt mit Säulenbohrmaschine (Hebel + Bohrer auf Treffer), Schnitt-Baugrube, Hydraulikheber + Sandkasten, Nietkolonne (Schmiede, Fangtrichter, Gegenhalter, Zuschläger), Maler am Bootsmannsstuhl, Funkwellen.
 
+## ep13/film.js (Taj Mahal, 13.12.2026, neueste Vorlage: Mogul-Bauten, Marmor, Elefant/Ochse, Nacht → Morgen)
+Kopf Zeilen 1–481 = ep12-Kopf (ep11-Bausteine bleiben nutzbar). K() trägt Outfit `mughal` (cremefarbene Jama, safranfarbene Patka-Schärpe, Turban). Mogul-Arbeiter: `MW()` mit Tuniken MT.
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| parch(k,x,yb,w,h) | 488 | Spitzbogen-Pfad (offen unten), für Nischen, Tore, Arkaden |
+| minaret / chhatri | 492 / 503 | Minarett mit 3 Balkonen + Kuppelkappe (`tilt` in rad), Pavillon mit Säulen und Kuppel |
+| taj(ctx,cx,yb,s,o) | 513 | Taj Mahal von Süden in echten Proportionen (s 1 = 900 px Plinthe), Optionen `build`, `lean` (Minarette kippen), `brick` (Kuppel noch Ziegel), `scaf` (Ziegelgerüst), `col` (Abendlicht/Nacht); gibt {top, dome, roof, plinth} zurück |
+| tajScaffold | 550 | Ziegelgerüst (Pfeiler + Bretter) entlang der Gebäudeform, wird von oben abgebaut |
+| cypress | 559 | Zypresse (Mogulgarten) |
+| elephant / ox / cart | 565 / 585 / 598 | Asiatischer Elefant (Schulterhöhe h px, `walk`, `flip`), Zebu-Ochse, Karren mit Marmorblock und drehendem Rad |
+| brickLoad / headHands | 609 / 610 | Ziegelstapel AUF dem Kopf + beide Hände oben (nicht `carry`, das liegt vor dem Gesicht) |
+| fortWall | 612 | rote Sandsteinmauer mit Spitzbogen-Nischen (Palast, Fort) |
+| flower | 790 | Pietra-dura-Blume: Umriss wird gemeißelt (`carved`), Blätter füllen sich mit Farbsteinen (`inlay`) |
+Szenen-Muster: Schnitt durch den Boden mit Brunnen, die sich mit Steinen füllen (wells), Plattform wächst auf Schläge mit Hochwasserlinie (platform), Elefant zieht Karren (marble), Erdrampe mit Ochsen + Karim stampft (ramp), Kuppel erst Ziegel dann Marmor (dome), Tafel mit Sichtlinien (letters), Erdbeben-Wackeln mit Geister-Minaretten (minarets), Abend → Nacht → Morgen in einer Szene (outro).
+
 ## ep12/film.js (Angkor Wat, 12.12.2026, neueste Vorlage: Khmer-Tempel, Dschungel, Reliefs, Morgengrauen im Gegenlicht)
 Kopf Zeilen 1–484 = ep11-Kopf komplett (masonry, pont, riverBand, pick/mallet usw. bleiben nutzbar). K() trägt Outfit `khmer` (pflaumenfarbene Tunika, Goldschärpe, rot-weiß karierter Krama-Schal). Khmer-Arbeiter: `KW()` = worker mit Tuniken KT.
 | Helfer | Zeile | Wofür |

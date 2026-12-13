@@ -40,6 +40,18 @@ def cut_noise_tail(a, sr):
     speech = rms[rms > 0.01]; med = np.median(speech) if len(speech) else 0.05
     k = n
     while k > 0 and ((flat(k-1) > 0.55 and rms[k-1] > 0.5 * med) or rms[k-1] < 0.01): k -= 1
+    # Ep13 (13.12.): leiseres Rauschen nach einer kurzen Stille (unter 0,5 x Median) blieb stehen.
+    # Liegt in der letzten Sekunde eine Stille >= 60 ms und ist danach fast alles spektral flach, ab der Stille schneiden.
+    q = k; quiet = 0
+    while q > max(0, k - 100):
+        q -= 1
+        if rms[q] < 0.002: quiet += 1
+        else:
+            if quiet >= 6:
+                tail = [flat(i) for i in range(q + quiet + 1, k)]
+                if tail and np.mean(np.array(tail) > 0.4) > 0.7: k = q + 1 + 2
+                break
+            quiet = 0
     a = a[:k*fr + 0].copy(); f = min(len(a), int(0.06 * sr))
     if f: a[-f:] *= np.linspace(1, 0, f)
     return a
