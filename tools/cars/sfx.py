@@ -1,4 +1,4 @@
-"""Sound design for 'How Cars Work - Part 12: Airbags'.  python3 sfx.py voice.mp3 -> mix.wav"""
+"""Sound design for 'How Cars Work - Part 13: Cooling'.  python3 sfx.py voice.mp3 -> mix.wav"""
 import math, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
@@ -104,36 +104,33 @@ if _bed.ndim == 1:
     _bed = np.stack([_bed, _bed], 1)
 MU[:] = 0
 n_ = min(len(_bed), N); MU[:n_] = _bed[:n_] * 0.35
-add(FX, thump(130, 60, 0.15), E.PART_S - 0.05, 0.5)                    # title slam
+add(FX, thump(130, 60, 0.15), E.PART_S - 0.05, 0.5)
 for ts in (E.T['B'], E.T['C'], E.T['D'], E.T['E'], E.T['F'], E.T['G'], E.T['H'], E.T['I'], E.T['K']):
     add(FX, swell(0.5, 3000), ts - 0.4, 0.12)
-# hook + crash
-add(FX, thump(130, 55, 0.2), E.CRASH_A, 0.6); add(FX, crackle(0.5), E.CRASH_A, 0.3)
-add(FX, thump(130, 55, 0.2), E.STOPS_B, 0.6); add(FX, crackle(0.5), E.STOPS_B, 0.3)
-add(FX, pluck(900), E.MPH_B, 0.1); add(FX, swell(0.6, 2000), E.KEEPS_B - 0.2, 0.15)
-add(FX, whoosh(0.3), E.CATCH_B, 0.3); add(FX, chime(), E.CATCH_B + 0.2, 0.1)
-# sensor, computer, fire
-add(FX, pluck(700), E.SENSORS_C, 0.12); add(FX, thump(100, 50, 0.1), E.SUDDEN_C, 0.3)
-add(FX, pluck(600), E.COMPUTER_C, 0.12); add(FX, ping(1500), E.ENOUGH_C, 0.12)
-add(FX, thump(140, 60, 0.15), E.FIRE_C, 0.4); add(FX, ping(1800), E.FIRE_C, 0.12)
-# igniter + fuel
-for x in np.arange(E.CURRENT_D, E.IGNITER_D, 0.1):
-    add(FX, click(), x, 0.05, 0.1)
-add(FX, crackle(0.4), E.IGNITER_D, 0.25); add(FX, ping(1400), E.IGNITER_D, 0.1)
-add(FX, crackle(1.5, 40), E.SETS_D, 0.2); add(FX, whoosh(0.4), E.BURNS_D, 0.2)
-add(FX, thump(120, 50, 0.2), E.INSTANT_D, 0.5)
-# gas fills the bag
-add(FX, pluck(800), E.NITROGEN_E, 0.1); add(FX, whoosh(0.5), E.FILLS_E, 0.45); add(FX, thump(100, 45, 0.15), E.MILLI_E, 0.3)
-add(FX, ping(1300), E.FASTER_E, 0.1); add(FX, pluck(900), E.BLINK_E, 0.1)
-add(FX, chime(), E.READY_F, 0.15); add(FX, pluck(700), E.ALREADY_F, 0.1)
-# vents
-add(FX, hiss(1.8, 1200, 5000), E.VENTS_G, 0.08); add(FX, pluck(700), E.CUSH_G, 0.12); add(FX, chime(), E.GENTLY_G, 0.12)
-# tenth, belt
-add(FX, ping(1200), E.TENTH_H, 0.12); add(FX, pluck(800), E.AIRBAGS_H, 0.1); add(FX, click(), E.SEAT_H, 0.2)
-add(FX, chime(), E.TOGETHER_H, 0.14)
-add(FX, click(), E.BELT_I, 0.25); add(FX, pluck(700), E.BACK_I, 0.12); add(FX, ping(1200), E.INCHES_I, 0.12)
+# hook: heat
+add(FX, thump(130, 55, 0.2), E.MELT_A, 0.5); add(FX, swell(1.5, 2500), E.MELT_A - 1.5, 0.15)
+# heat
+add(FX, pluck(800), E.BURN_B, 0.1); add(FX, crackle(1.2, 30), E.CYL_B - 0.3, 0.2); add(FX, thump(120, 50, 0.2), E.DEG_B, 0.4)
+# pump + coolant
+add(FX, pluck(700), E.PUMP_C, 0.12); add(FX, whoosh(0.6), E.PUMP_C + 0.1, 0.25)
+add(FX, drip(), E.WATER_C, 0.15); add(FX, ping(1400), E.SOAKS_C, 0.12)
+# radiator
+add(FX, pluck(650), E.RAD_D, 0.12); add(FX, click(), E.FINS_D, 0.2); add(FX, whoosh(0.8), E.AIR_D, 0.2); add(FX, chime(), E.AWAY_D, 0.12)
+# fan / wind
+add(FX, whoosh(1.0), E.FAN_E, 0.2); add(FX, pluck(800), E.STOPPED_E, 0.1)
+add(FX, whoosh(1.2), E.WIND_E - 0.5, 0.3); add(FX, pluck(900), E.SPEED_E, 0.1)
+# thermostat
+add(FX, pluck(700), E.THERMO_F, 0.12); add(FX, click(), E.COLD_F, 0.2); add(FX, pluck(800), E.SKIPS_F, 0.1)
+add(FX, ping(1300), E.WARMS_F, 0.1); add(FX, thump(100, 50, 0.1), E.N195_F, 0.3); add(FX, chime(), E.OPENS_F, 0.15)
+# loop
+add(FX, drip(), E.RETURNS_G, 0.15); add(FX, chime(), E.REPEATS_G, 0.14)
+# ideal / boils
+add(FX, ping(1200), E.N200_H, 0.12); add(FX, hiss(1.8, 1200, 5000), E.BOILS_H, 0.15); add(FX, thump(130, 55, 0.2), E.BOILS_H, 0.4)
+add(FX, pluck(600), E.DAMAGED_H, 0.12)
+# tips
+add(FX, pluck(800), E.GAUGE_I, 0.12); add(FX, click(), E.NEVER_I, 0.25); add(FX, hiss(0.9, 1500, 5000), E.CAP_I, 0.12)
 # teaser
-add(FX, pluck(700), E.NEXT_S, 0.1); add(FX, drip(), E.COOLING_K, 0.15); add(FX, chime(), E.MELT_K + 0.1, 0.12)
+add(FX, pluck(700), E.NEXT_S, 0.1); add(FX, click(), E.FUEL_K, 0.2); add(FX, ping(1400), E.INJ_K, 0.12)
 add(FX, pluck(800), E.FOLLOW_S - 0.45, 0.1, -0.4); add(FX, pluck(900), E.FOLLOW_S - 0.3, 0.1, 0.4)
 add(FX, chime(), E.FOLLOW_S, 0.22)
 voice = np.zeros(N)

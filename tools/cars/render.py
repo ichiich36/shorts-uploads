@@ -1,4 +1,4 @@
-"""How Cars Work - Part 12: Airbags.  python3 render.py stills t... | range a b out.mp4"""
+"""How Cars Work - Part 13: Cooling system.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -37,54 +37,40 @@ COPPER = (214, 128, 60)
 
 # --- word times (every visual event is keyed to the spoken word)
 PART_S = ws('A', 'part')
-CRASH_A = ws('A', 'crash')
-MPH_B = ws('B', 'mph')
-KEEPS_B = ws('B', 'keeps')
-STOPS_B = ws('B', 'stops')
-AIRBAG_B = ws('B', 'airbag')
-CATCH_B = ws('B', 'catch')
-SPLIT_B = ws('B', 'split')
-SENSORS_C = ws('C', 'sensors')
-SUDDEN_C = ws('C', 'sudden')
-HARD_C = ws('C', 'hard')
-ENOUGH_C = ws('C', 'enough')
-COMPUTER_C = ws('C', 'computer')
-FIRE_C = ws('C', 'fire')
-CURRENT_D = ws('D', 'current')
-IGNITER_D = ws('D', 'igniter')
-SETS_D = ws('D', 'sets')
-SOLID_D = ws('D', 'solid')
-BURNS_D = ws('D', 'burns')
-INSTANT_D = ws('D', 'instant')
-NITROGEN_E = ws('E', 'nitrogen')
-FILLS_E = ws('E', 'fills')
-MILLI_E = ws('E', 'milliseconds')
-FASTER_E = ws('E', 'faster')
-BLINK_E = ws('E', 'blink')
-TIME_F = ws('F', 'time')
-REACHES_F = ws('F', 'reaches')
-ALREADY_F = ws('F', 'already')
-READY_F = ws('F', 'ready')
-VENTS_G = ws('G', 'vents')
-GAS_G = ws('G', 'gas')
-CUSH_G = ws('G', 'cushions')
-GENTLY_G = ws('G', 'gently')
-OVER_H = ws('H', 'over')
-TENTH_H = ws('H', 'tenth')
-SECOND_H = ws('H', 'second')
-AIRBAGS_H = ws('H', 'airbags')
-TOGETHER_H = ws('H', 'together')
-SEAT_H = ws('H', 'seat')
-NOT_H = ws('H', 'not')
-INSTEAD_H = ws('H', 'instead')
-ALWAYS_I = ws('I', 'always')
-BELT_I = ws('I', 'belt')
-BACK_I = ws('I', 'back')
-INCHES_I = ws('I', 'inches')
+MELT_A = ws('A', 'melt')
+BURN_B = ws('B', 'burning')
+HOT_B = ws('B', 'hot')
+CYL_B = ws('B', 'cylinders')
+DEG_B = ws('B', 'degrees')
+PUMP_C = ws('C', 'pump')
+COOLANT_C = ws('C', 'coolant')
+WATER_C = ws('C', 'water')
+SOAKS_C = ws('C', 'soaks')
+RAD_D = ws('D', 'radiator')
+FINS_D = ws('D', 'fins')
+AIR_D = ws('D', 'air')
+AWAY_D = ws('D', 'away')
+FAN_E = ws('E', 'fan')
+STOPPED_E = ws('E', 'stopped')
+SPEED_E = ws('E', 'speed')
+WIND_E = ws('E', 'wind')
+THERMO_F = ws('F', 'thermostat')
+COLD_F = ws('F', 'cold')
+SKIPS_F = ws('F', 'skips')
+WARMS_F = ws('F', 'warms')
+N195_F = ws('F', '195')
+OPENS_F = ws('F', 'opens')
+RETURNS_G = ws('G', 'returns')
+REPEATS_G = ws('G', 'repeats')
+N200_H = ws('H', '200')
+BOILS_H = ws('H', 'boils')
+DAMAGED_H = ws('H', 'damaged')
+GAUGE_I = ws('I', 'gauge')
+NEVER_I = ws('I', 'never')
+CAP_I = ws('I', 'cap')
 NEXT_S = ws('K', 'next')
-COOLING_K = ws('K', 'cooling')
-ENGINE_K = ws('K', 'engine')
-MELT_K = ws('K', 'melt')
+FUEL_K = ws('K', 'fuel')
+INJ_K = ws('K', 'injection')
 FOLLOW_S = ws('K', 'follow')
 
 
@@ -106,30 +92,30 @@ def pop_k(t, t0, d=0.35):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW CARS WORK', CYAN)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 12: ', WHITE), ('AIRBAGS', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 13: ', WHITE), ('COOLING', YEL)], font(F_BLACK, 76)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('HOW DO AIRBAGS SAVE YOU?', YEL)),
-          (PART_S, T['B'], badge('AIRBAGS')),
-          (T['B'], T['C'], badge('THE PROBLEM: YOU KEEP MOVING', RED)),
-          (T['C'], T['D'], badge('STEP 1: CRASH SENSOR', CYAN)),
-          (T['D'], T['E'], badge('STEP 2: IGNITER + FUEL', ORANGE)),
-          (T['E'], T['F'], badge('STEP 3: GAS FILLS THE BAG', BLUE)),
-          (T['F'], T['G'], badge('READY BEFORE YOU ARRIVE', GREEN)),
-          (T['G'], T['H'], badge('STEP 4: VENTS LET GAS OUT', YEL)),
-          (T['H'], T['I'], badge('0.1 SECOND + SEAT BELT', GREEN)),
+BADGES = [(0.0, PART_S, badge('WHY DOESN\'T IT MELT?', YEL)),
+          (PART_S, T['B'], badge('THE COOLING SYSTEM')),
+          (T['B'], T['C'], badge('THE PROBLEM: HEAT', RED)),
+          (T['C'], T['D'], badge('STEP 1: PUMP + COOLANT', BLUE)),
+          (T['D'], T['E'], badge('STEP 2: RADIATOR', CYAN)),
+          (T['E'], T['F'], badge('STEP 3: FAN OR WIND', GREEN)),
+          (T['F'], T['G'], badge('THE THERMOSTAT VALVE', ORANGE)),
+          (T['G'], T['H'], badge('THE LOOP REPEATS', BLUE)),
+          (T['H'], T['I'], badge('IDEAL: ~200 DEGREES', YEL)),
           (T['I'], T['K'], badge('WHAT YOU SHOULD DO', ORANGE)),
-          (T['K'], 1e9, badge('NEXT: COOLING SYSTEM', CYAN))]
+          (T['K'], 1e9, badge('NEXT: FUEL INJECTION', CYAN))]
 BIG = {k: fit(text_sprite([(k, c)], font(F_BLACK, 120), stroke=6, shadow=0.8), 980) for k, c in
-       [('CRASH!', RED), ('FIRE!', ORANGE)]}
-SPR_HEAD1 = fit(text_sprite([('AIRBAGS', YEL)], font(F_BLACK, 170), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('SAFETY SYSTEM', WHITE)], font(F_BLACK, 80), shadow=0.8))
-SPR_NEXT = fit(text_sprite([('PART 13: ', WHITE), ('COOLING', YEL)], font(F_BLACK, 74)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 13', (10, 14, 24))], font(F_BLACK, 54), shadow=0), 560)
+       [('MELT?', RED), ('BOILS!', RED)]}
+SPR_HEAD1 = fit(text_sprite([('COOLING', YEL)], font(F_BLACK, 170), shadow=0.8))
+SPR_HEAD2 = fit(text_sprite([('SYSTEM', WHITE)], font(F_BLACK, 80), shadow=0.8))
+SPR_NEXT = fit(text_sprite([('PART 14: ', WHITE), ('FUEL INJECTION', YEL)], font(F_BLACK, 66)))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 14', (10, 14, 24))], font(F_BLACK, 54), shadow=0), 560)
 
 LET = {p: text_sprite([(p, WHITE)], font(F_BLACK, 46), shadow=0.4) for p in 'NS'}
 LET_S = {p: text_sprite([(p, WHITE)], font(F_BLACK, 30), shadow=0.3) for p in 'NS'}
@@ -797,288 +783,284 @@ def box(img, cx, cy, w, h, col, k=1.0):
     rrect_outline(img, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 22, C3(col, k), 5)
 
 
-# ------------------------------------------------------------------ 1 hook: car hits a wall at 30 MPH
+# ------------------------------------------------------------------ cooling helpers
+EXY = (260, 860)            # engine centre
+RADX = 810                  # radiator centre x
+HOT_P = [(410, 780), (730, 780)]
+COLD_P = [(730, 940), (410, 940)]
+BYP_P = [(410, 780), (560, 780), (560, 940), (410, 940)]
+
+
+def engine_blk(img, glow, cx, cy, heat, t, shake=0.0, fire=0.0):
+    sx = shake * math.sin(t * 70)
+    col = mixc(M_MID, RED, heat)
+    rrect(img, cx - 150 + sx, cy - 120, cx + 150 + sx, cy + 120, 22, C3(col))
+    rrect_outline(img, cx - 150 + sx, cy - 120, cx + 150 + sx, cy + 120, 22, C3(M_HI), 5)
+    for j in range(3):
+        x = cx - 90 + 90 * j + sx
+        rrect(img, x - 30, cy - 95, x + 30, cy + 10, 8, C3(DARK))
+        if fire > 0.01:
+            h = (40 + 22 * math.sin(t * 17 + j * 2.0)) * fire
+            poly(img, [(x - 20, cy + 5), (x + 20, cy + 5), (x, cy + 5 - h)], C3(ORANGE))
+            poly(img, [(x - 10, cy + 5), (x + 10, cy + 5), (x, cy + 5 - h * 0.55)], C3(YEL))
+            circle(glow, x, cy - 30, 46, C3(ORANGE, 0.6 * fire), s=0.5)
+        rrect(img, x - 24, cy - 30 + 12 * math.sin(t * 17 + j * 2.0) * fire, x + 24, cy + 20, 6, C3(M_LIGHT))
+    if heat > 0.2:
+        circle(glow, cx, cy, 170, C3(RED, 0.55 * heat), th=50, s=0.5)
+
+
+def radiator(img, glow, cx, cy, hot=0.0, k=1.0):
+    rrect(img, cx - 80, cy - 190, cx + 80, cy + 190, 14, C3(M_DARK, k))
+    rrect_outline(img, cx - 80, cy - 190, cx + 80, cy + 190, 14, C3(CYAN, k), 5)
+    for j in range(7):
+        line(img, cx - 60 + 20 * j, cy - 165, cx - 60 + 20 * j, cy + 165, C3(mixc(CYAN, ORANGE, hot), 0.8 * k), 5)
+
+
+def fan(img, cx, cy, r, ang, k=1.0):
+    circle(img, cx, cy, r, C3(DARK, k))
+    circle(img, cx, cy, r, C3(M_HI, k), th=5)
+    for j in range(3):
+        a = ang + j * 2 * math.pi / 3
+        poly(img, [(cx, cy), (cx + r * 0.9 * math.cos(a - 0.45), cy + r * 0.9 * math.sin(a - 0.45)),
+                   (cx + r * 0.9 * math.cos(a + 0.35), cy + r * 0.9 * math.sin(a + 0.35))], C3(M_LIGHT, k))
+    circle(img, cx, cy, r * 0.16, C3(M_HI, k))
+
+
+def pump(img, cx, cy, t, k=1.0):
+    circle(img, cx, cy, 38, C3(DARK, k))
+    circle(img, cx, cy, 38, C3(BLUE, k), th=5)
+    for j in range(4):
+        a = t * 8 + j * math.pi / 2
+        line(img, cx, cy, cx + 30 * math.cos(a), cy + 30 * math.sin(a), C3(BLUE, k), 7)
+
+
+def pipes(img, k=1.0, valve=None):
+    line(img, 410, 780, 730, 780, C3(M_MID, k), 14)
+    line(img, 730, 940, 410, 940, C3(M_MID, k), 14)
+
+
+def temp_gauge(img, x, y, v, col=YEL, k=1.0):
+    readout(img, x, y, '%d' % round(v), col, 'DEGREES F', k, hw=120)
+
+
+# ------------------------------------------------------------------ 1 hook: engine heats up
 def scene_intro(img, glow, t):
-    cx = car_x(t, 0.0, CRASH_A)
-    off = 520 * min(t, CRASH_A)
-    road_side(img, GY, off)
-    wall(img)
-    car_side(img, glow, cx, GY, s=CS, wang=off / 62.0 * 0.0 + 14 * min(t, CRASH_A))
-    wy = GY - 62 * CS
-    dummy(img, cx, 0.0 if t < CRASH_A else 1.0 * ease_out3(ramp(t, CRASH_A, 0.5)))
-    v = 30 if t < CRASH_A else max(0.0, 30 * (1 - (t - CRASH_A) / 0.3))
-    counter(img, 880, 640, v, YEL, 'MPH', 1.0, pop=pop_k(t, CRASH_A, 0.45))
-    sparks(img, glow, WALLX - 10, GY - 150, t, CRASH_A, 0.3, seed=5, dirx=-1.0, n=22)
-    circle(glow, WALLX, GY - 150, 120, C3(RED, 0.6 * pop_k(t, CRASH_A, 0.4)), th=40, s=0.5)
-    if t >= CRASH_A - 0.1:
-        k = ease_out3((t - CRASH_A + 0.1) / 0.3)
-        blit(img, BIG['CRASH!'], 540, 800, opacity=k, scale=1.5 - 0.5 * k)
+    heat = 0.35 + 0.6 * min(1.0, t / MELT_A)
+    engine_blk(img, glow, 540, 800, heat, t, shake=6 * heat, fire=1.0)
+    v = 200 + (2000 - 200) * min(1.0, t / MELT_A) ** 1.5
+    temp_gauge(img, 540, 1050, v, ORANGE if heat < 0.8 else RED)
+    if t >= MELT_A - 0.1:
+        k = ease_out3((t - MELT_A + 0.1) / 0.3)
+        blit(img, BIG['MELT?'], 540, 1190, opacity=k, scale=1.5 - 0.5 * k)
+        circle(glow, 540, 800, 220, C3(RED, 0.5 * pop_k(t, MELT_A, 0.5)), th=50, s=0.5)
 
 
-# ------------------------------------------------------------------ 2 title
+# ------------------------------------------------------------------ 2 title: a spinning fan
 def scene_title(img, glow, t):
     k = ease_out3((t - PART_S + 0.1) / 0.3)
     blit(img, SPR_HEAD1, 540, 640, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
     blit(img, SPR_HEAD2, 540, 790, opacity=k2, scale=2.0 - k2)
-    circle(img, 540, 1090, 180, C3(M_DARK))
-    circle(img, 540, 1090, 180, C3(M_HI), th=26)
-    for a in (math.pi / 2, math.pi * 7 / 6, -math.pi / 6):
-        line(img, 540, 1090, 540 + 165 * math.cos(a), 1090 + 165 * math.sin(a), C3(M_HI), 22)
-    circle(img, 540, 1090, 55, C3(M_MID))
-    r = 150 * (0.55 + 0.45 * math.sin((t - PART_S) * 4.0) ** 2)
-    circle(img, 540, 1090, r, C3((236, 240, 248)))
-    circle(img, 540, 1090, r, C3(M_LIGHT), th=6)
-    circle(glow, 540, 1090, r + 20, C3(WHITE, 0.25), th=30, s=0.5)
+    fan(img, 540, 1090, 190, (t - PART_S) * 9.0)
+    circle(glow, 540, 1090, 210, C3(CYAN, 0.3), th=30, s=0.5)
 
 
-# ------------------------------------------------------------------ 3 the problem: car stops, body does not
-def scene_problem(img, glow, t):
-    cx = car_x(t, T['B'], STOPS_B)
-    lean = 0.55 * ramp(t, STOPS_B, CATCH_B - STOPS_B) + 0.4 * ease_io(ramp(t, CATCH_B, 1.6))
-    bag = 80 * ease_out3(ramp(t, CATCH_B, 0.2)) * (1 - 0.18 * ramp(t, CATCH_B + 0.6, 1.0))
-    off = 330 * min(t - T['B'], STOPS_B - T['B'])
-    road_side(img, GY, off)
-    wall(img)
-    car_side(img, glow, cx, GY, s=CS, wang=10 * min(t - T['B'], STOPS_B - T['B']), body=CYAN)
-    wy = GY - 62 * CS
-    a = (cx + 70 * CS, wy - 98 * CS)
-    line(img, a[0], a[1], cx + 98 * CS, wy - 140 * CS, C3(M_HI), 10)
-    hd = dummy(img, cx, lean)
-    draw_bag(img, glow, cx, bag)
-    sparks(img, glow, WALLX - 10, GY - 150, t, STOPS_B - 0.05, 0.3, seed=7, dirx=-1.0, n=22)
-    chip_at(img, 540, 540, '30 MPH', YEL, t, MPH_B, 36)
-    if KEEPS_B - 0.1 <= t < STOPS_B + 1.4:
-        k = ramp(t, KEEPS_B - 0.1, 0.3)
-        arrow(img, hd[0] - 40, hd[1] - 70, hd[0] + 120, hd[1] - 70, C3(ORANGE, k), 12, 30)
-        chip(img, 330, 760, txf('BODY KEEPS MOVING', ORANGE, 34, 560), ORANGE, k, pop_k(t, KEEPS_B))
-    chip_at(img, 540, 620, 'CAR STOPS', RED, t, STOPS_B, 36)
-    chip_at(img, 540, 700, 'AIRBAG MUST CATCH YOU', GREEN, t, CATCH_B - 0.4, 34)
+# ------------------------------------------------------------------ 3 the problem: heat
+def scene_heat(img, glow, t):
+    heat = 0.5 + 0.5 * ramp(t, T['B'], DEG_B - T['B'])
+    engine_blk(img, glow, 540, 800, heat, t, shake=4, fire=1.0)
+    chip_at(img, 540, 540, 'FUEL BURNS', ORANGE, t, BURN_B, 34)
+    chip_at(img, 540, 1010, 'VERY HOT', RED, t, HOT_B, 34)
+    v = 90 + (2000 - 90) * ease_io(ramp(t, CYL_B - 0.2, DEG_B + 0.3 - CYL_B))
+    if t >= CYL_B - 0.3:
+        readout(img, 540, 1130, '%d' % round(v), RED, 'DEGREES F IN THE CYLINDER', ramp(t, CYL_B - 0.3, 0.3), pop_k(t, DEG_B, 0.4), hw=250)
 
 
-# ------------------------------------------------------------------ 4 sensor -> computer -> fire
-def sig_val(tg):
-    base = 0.08 + 0.04 * math.sin(tg * 23) + 0.03 * math.sin(tg * 57)
-    if tg > SUDDEN_C:
-        u = tg - SUDDEN_C
-        base += 0.9 * math.exp(-u / 1.2) * min(1.0, u / 0.12) * (0.85 + 0.15 * math.sin(u * 40))
-    return base
+# ------------------------------------------------------------------ 4 pump pushes coolant through the engine
+def scene_pump(img, glow, t):
+    k = ramp(t, T['C'], 0.3)
+    engine_blk(img, glow, 540, 800, 0.9 - 0.45 * ramp(t, SOAKS_C - 0.2, 1.5), t, shake=2, fire=0.0)
+    pump(img, 540, 1110, t, ramp(t, PUMP_C - 0.1, 0.3))
+    chip_at(img, 540, 540, 'WATER PUMP', BLUE, t, PUMP_C, 34)
+    chip_at(img, 540, 1250, 'COOLANT: MOSTLY WATER', BLUE, t, COOLANT_C, 32)
+    if t >= PUMP_C:
+        pth = [(300, 1110), (180, 1110), (180, 800), (330, 800), (330, 880), (750, 880), (750, 740), (630, 740)]
+        pth2 = [(540, 1072), (540, 940)]
+        flow(img, glow, [(480, 1110), (180, 1110), (180, 760), (260, 760)], t, 7, 220, BLUE, 8, ramp(t, PUMP_C, 0.3), gk=0.5)
+        flow(img, glow, [(260, 760), (820, 760), (820, 1110), (600, 1110)], t, 12, 260, mixc(BLUE, ORANGE, ramp(t, SOAKS_C, 1.0)),
+             8, ramp(t, PUMP_C, 0.3), seed=2, gk=0.5)
+    if t >= SOAKS_C - 0.1:
+        blit(img, txf('HEAT -> COOLANT', ORANGE, 34, 520), 540, 590, opacity=ramp(t, SOAKS_C - 0.1, 0.3))
 
 
-def scene_sensor(img, glow, t):
-    x0, x1, yb = 240, 840, 700
-    box(img, 540, 620, 720, 230, CYAN)
-    blit(img, txf('CRASH SENSOR', CYAN, 36, 400), 540, 540)
-    t0, t1 = T['C'], FIRE_C + 0.3
-    pts = []
-    for i in range(61):
-        tg = t0 + (t1 - t0) * i / 60
-        if tg > t:
-            break
-        pts.append((x0 + (x1 - x0) * i / 60, yb - 120 * sig_val(tg)))
-    if len(pts) > 1:
-        polyline(img, pts, C3(YEL), 6)
-    arrow(img, 540, 750, 540, 830, C3(M_LIGHT, ramp(t, COMPUTER_C - 0.3, 0.3)), 10, 28)
-    k = ramp(t, COMPUTER_C - 0.3, 0.3)
-    hot = sig_val(t) > 0.55 and t > HARD_C
-    box(img, 540, 940, 720, 200, ORANGE if hot else BLUE, k)
-    blit(img, txf('COMPUTER', ORANGE if hot else BLUE, 36, 400), 540, 880, opacity=k)
-    lvl = 0.1 + 0.9 * ease_io(ramp(t, HARD_C - 0.2, ENOUGH_C + 0.4 - HARD_C))
-    if k > 0.01:
-        rrect(img, 240, 950, 840, 990, 14, C3(M_DARK, k))
-        rrect(img, 240, 950, 240 + 600 * lvl, 990, 14, C3(ORANGE if lvl > 0.7 else CYAN, k))
-        line(img, 240 + 600 * 0.7, 935, 240 + 600 * 0.7, 1005, C3(WHITE, k), 5)
-    if t >= FIRE_C - 0.1:
-        a = ease_out3((t - FIRE_C + 0.1) / 0.3)
-        arrow(img, 540, 1060, 540, 1120, C3(ORANGE, a), 10, 28)
-        blit(img, BIG['FIRE!'], 540, 1220, opacity=a, scale=1.5 - 0.5 * a)
-        circle(glow, 540, 1220, 160, C3(ORANGE, 0.5 * pop_k(t, FIRE_C, 0.5)), th=40, s=0.5)
+# ------------------------------------------------------------------ 5 radiator
+def scene_radiator(img, glow, t):
+    hot = 0.8 - 0.5 * ramp(t, AWAY_D - 1.0, 1.2)
+    engine_blk(img, glow, EXY[0], EXY[1], 0.5, t, shake=2)
+    pipes(img)
+    radiator(img, glow, RADX, 860, hot)
+    flow(img, glow, HOT_P, t, 9, 220, ORANGE, 8, ramp(t, RAD_D - 0.4, 0.3), gk=0.4)
+    flow(img, glow, COLD_P, t, 9, 220, BLUE, 8, ramp(t, AWAY_D - 0.8, 0.3), seed=3, gk=0.4)
+    chip_at(img, 540, 540, 'HOT COOLANT', ORANGE, t, T['D'] + 0.2, 34)
+    chip_at(img, 540, 620, 'RADIATOR', CYAN, t, RAD_D, 34)
+    chip_at(img, 540, 1180, 'METAL FINS + AIR', M_HI, t, FINS_D, 34)
+    if t >= AIR_D - 0.1:
+        k = ramp(t, AIR_D - 0.1, 0.3)
+        for j in range(5):
+            u = ((t - AIR_D) * 1.1 + j / 5.0) % 1.0
+            y = 720 + 70 * j
+            arrow(img, 520 + 120 * u, y, 640 + 120 * u, y, C3(WHITE, k * (1 - u * 0.7)), 6, 18)
+    if t >= AWAY_D:
+        for j in range(4):
+            u = ((t - AWAY_D) * 0.9 + j / 4.0) % 1.0
+            circle(img, RADX - 50 + 33 * j, 650 - 90 * u, 10, C3(ORANGE, 1 - u))
 
 
-# ------------------------------------------------------------------ 5 igniter + solid fuel
-PEL_X = [470 + 52 * j for j in range(6)]
-PEL_Y = [800, 868, 936]
+# ------------------------------------------------------------------ 6 fan (stopped) / wind (speed)
+def scene_fan(img, glow, t):
+    ph = t * 12
+    top = ramp(t, T['E'], 0.3)
+    # panel 1: stopped -> fan
+    radiator(img, glow, 540, 700, 0.5)
+    fan(img, 540, 700, 110, ph if t < SPEED_E else ph * 0.4, 1.0)
+    chip_at(img, 540, 540, 'STOPPED: FAN', GREEN, t, FAN_E, 34)
+    if t >= FAN_E:
+        for j in range(4):
+            u = ((t - FAN_E) * 1.2 + j / 4.0) % 1.0
+            x = 360 + 60 * j
+            arrow(img, x, 1020 - 0 * u, x, 860 - 70 * u, C3(WHITE, ramp(t, FAN_E, 0.3) * (1 - u * 0.6) * (1 if t < SPEED_E else 0.3)), 6, 18)
+    # panel 2: at speed -> wind
+    if t >= SPEED_E - 0.3:
+        k = ramp(t, SPEED_E - 0.3, 0.3)
+        gy = 1250
+        faded(img, k, lambda im: (road_side(im, gy, (t - SPEED_E) * 500),
+                                  car_side(im, glow, 480, gy, s=0.8, wang=(t - SPEED_E) * 14, body=CYAN)))
+        chip_at(img, 540, 1010, 'AT SPEED: WIND', CYAN, t, SPEED_E, 34)
+        for j in range(5):
+            u = ((t - SPEED_E) * 1.5 + j / 5.0) % 1.0
+            y = 1090 + 22 * j
+            line(img, 900 - 560 * u, y, 900 - 560 * u + 90, y, C3(WHITE, k * 0.7 * min(1, u * 6, (1 - u) * 6)), 5)
 
 
-def ignite_t(j, i):
-    return SETS_D + 0.35 * j + 0.08 * i
+# ------------------------------------------------------------------ 7 thermostat valve
+def scene_thermo(img, glow, t):
+    op = ease_io(ramp(t, OPENS_F - 0.1, 0.5))
+    warm = ease_io(ramp(t, COLD_F, N195_F + 0.2 - COLD_F))
+    temp = 90 + 105 * warm
+    engine_blk(img, glow, EXY[0], EXY[1], 0.15 + 0.5 * warm, t, shake=1)
+    pipes(img)
+    line(img, 560, 780, 560, 940, C3(M_MID), 14)
+    radiator(img, glow, RADX, 860, 0.5 * op)
+    # valve flap
+    ang = -0.1 - 1.2 * op
+    circle(img, 560, 780, 24, C3(DARK))
+    circle(img, 560, 780, 24, C3(ORANGE), th=5)
+    line(img, 560, 780, 560 + 52 * math.cos(ang), 780 + 52 * math.sin(ang), C3(ORANGE), 10)
+    byp = 1 - op
+    flow(img, glow, BYP_P, t, 9, 220, mixc(BLUE, ORANGE, warm), 8, ramp(t, COLD_F - 0.2, 0.3) * byp, gk=0.4)
+    flow(img, glow, [(560, 780), (730, 780)], t, 5, 220, ORANGE, 8, op, seed=4, gk=0.4)
+    flow(img, glow, COLD_P, t, 5, 220, BLUE, 8, op, seed=5, gk=0.4)
+    chip_at(img, 540, 540, 'THERMOSTAT', ORANGE, t, THERMO_F, 34)
+    chip_at(img, 540, 620, 'COLD: SKIP RADIATOR', BLUE, t, SKIPS_F - 0.8, 32)
+    chip_at(img, 540, 1180, 'ENGINE WARMS UP FAST', YEL, t, WARMS_F, 32)
+    readout(img, 540, 1060, '%d' % round(temp), YEL if op < 0.5 else ORANGE, 'DEGREES F', 1.0, pop_k(t, N195_F, 0.4), hw=120)
+    if t >= OPENS_F:
+        chip(img, 700, 560, txf('VALVE OPENS', GREEN, 32), GREEN, ramp(t, OPENS_F, 0.25), pop_k(t, OPENS_F))
 
 
-def scene_ignite(img, glow, t):
-    chip_at(img, 540, 540, 'CURRENT', YEL, t, CURRENT_D, 34)
-    chip_at(img, 540, 620, 'IGNITER', ORANGE, t, IGNITER_D, 34)
-    chip_at(img, 540, 700, 'SOLID FUEL', RED, t, SOLID_D, 34)
-    box(img, 590, 868, 560, 300, M_HI)
-    blit(img, txf('AIRBAG MODULE', M_LIGHT, 28, 380), 590, 1050)
-    path = [(80, 868), (330, 868)]
-    line(img, 80, 868, 330, 868, C3(M_MID), 8)
-    if t >= CURRENT_D - 0.1:
-        for j in range(7):
-            u = ((t - CURRENT_D) * 1.4 + j / 7.0) % 1.0
-            circle(img, 80 + 250 * u, 868, 9, C3(YEL))
-            circle(glow, 80 + 250 * u, 868, 14, C3(YEL, 0.5), s=0.5)
-    ig = ramp(t, IGNITER_D, 0.2)
-    rrect(img, 330, 836, 400, 900, 8, C3(mixc(M_MID, YEL, ig)))
-    if t >= IGNITER_D:
-        circle(glow, 365, 868, 60 + 18 * math.sin(t * 40), C3(YEL, 0.8 * ig), s=0.5)
-    for j, x in enumerate(PEL_X):
-        for i, y in enumerate(PEL_Y):
-            it = ignite_t(j, i)
-            hotk = ramp(t, it, 0.15)
-            col = mixc(M_MID, ORANGE if t < it + 0.3 else YEL, hotk)
-            circle(img, x, y, 22, C3(col))
-            if hotk > 0.01:
-                circle(glow, x, y, 36, C3(ORANGE, 0.55 * hotk), s=0.5)
-    if t >= BURNS_D:
-        for x in PEL_X[::2]:
-            flames(img, glow, x, 760, t, ramp(t, BURNS_D, 0.3) * (1 - 0.6 * ramp(t, INSTANT_D + 0.2, 0.8)), n=1, sz=1.0)
-    if t >= INSTANT_D:
-        circle(glow, 590, 868, 250, C3(WHITE, 0.5 * pop_k(t, INSTANT_D, 0.5)), th=60, s=0.5)
+# ------------------------------------------------------------------ 8 the loop repeats
+def scene_loop(img, glow, t):
+    warm = 1.0
+    engine_blk(img, glow, EXY[0], EXY[1], 0.45, t, shake=1)
+    pipes(img)
+    radiator(img, glow, RADX, 860, 0.35)
+    pump(img, 560, 940, t)
+    flow(img, glow, HOT_P, t, 10, 240, ORANGE, 8, 1.0, gk=0.4)
+    flow(img, glow, COLD_P, t, 10, 240, BLUE, 8, 1.0, seed=3, gk=0.4)
+    arc_arrow(img, 540, 860, 150, -2.6, -0.6 + 6.28 * 0 + 0.0, C3(M_HI, 0.0), 1, 1)
+    chip_at(img, 540, 560, 'COOLED LIQUID RETURNS', BLUE, t, RETURNS_G - 0.2, 32)
+    if t >= REPEATS_G - 0.1:
+        k = ramp(t, REPEATS_G - 0.1, 0.3)
+        arc_arrow(img, 540, 1120, 110, math.pi * 0.1, math.pi * 1.75, C3(YEL, k), 10, 26)
+        chip(img, 540, 1260, txf('LOOP: ALL DAY LONG', YEL, 34), YEL, k, pop_k(t, REPEATS_G))
 
 
-# ------------------------------------------------------------------ 6 gas fills the bag
-def scene_gas(img, glow, t):
-    bx, by = 540, 820
-    chip_at(img, 540, 540, 'NITROGEN GAS', BLUE, t, NITROGEN_E, 34)
-    rrect(img, 440, 1050, 640, 1120, 14, C3(M_MID))
-    rrect_outline(img, 440, 1050, 640, 1120, 14, C3(M_HI), 4)
-    p = ease_out3(ramp(t, FILLS_E, 1.2))
-    r = 240 * p
-    if r > 3:
-        circle(img, bx, by + 20 - 0, r, C3((236, 240, 248)))
-        circle(img, bx, by + 20, r, C3(M_LIGHT), th=6)
-        circle(glow, bx, by + 20, r + 14, C3(WHITE, 0.2), th=26, s=0.5)
-    if t >= NITROGEN_E - 0.3:
-        n = int(10 + 22 * ramp(t, NITROGEN_E - 0.3, 2.2))
-        for j in range(n):
-            u = (t * (1.2 + 0.4 * (j % 3)) + hsh(j, 1)) % 1.0
-            ang = -math.pi / 2 + (hsh(j, 2) - 0.5) * 2.2
-            d = 40 + 330 * u * (0.4 + 0.6 * p)
-            circle(img, 540 + math.cos(ang) * d * 0.7, 1050 + math.sin(ang) * d, 9, C3(BLUE, 1 - u * 0.6))
-    ms = 30 * ease_io(ramp(t, FILLS_E - 0.1, MILLI_E + 0.3 - FILLS_E))
-    if t >= FILLS_E - 0.2:
-        counter(img, 900, 640, ms, YEL, 'MS', 1.0, pop=pop_k(t, MILLI_E, 0.4))
-    if t >= FASTER_E - 0.2:
-        k = ramp(t, FASTER_E - 0.2, 0.3)
-        blit(img, txf('AIRBAG  30 MS', YEL, 34, 520), 360, 1190, opacity=k)
-        rrect(img, 540 - 0, 1176, 540 + 30 * 1.6 * ease_out3(ramp(t, FASTER_E, 0.5)), 1204, 8, C3(YEL, k))
-        blit(img, txf('BLINK  ~300 MS', WHITE, 34, 560), 390, 1260, opacity=k)
-        rrect(img, 540, 1246, 540 + 300 * 1.6 * ease_out3(ramp(t, BLINK_E, 0.6)) * 0.9, 1274, 8, C3(M_LIGHT, k))
+# ------------------------------------------------------------------ 9 ideal ~200, too hot boils
+def scene_ideal(img, glow, t):
+    x0, x1, y = 170, 910, 800
+    for a, b, col in ((0.0, 0.6, BLUE), (0.6, 0.8, GREEN), (0.8, 1.0, RED)):
+        rrect(img, x0 + (x1 - x0) * a, y - 26, x0 + (x1 - x0) * b, y + 26, 10, C3(col))
+    for v, lab in ((0.0, '100'), (0.7, '200'), (1.0, '260')):
+        blit(img, txf(lab, M_LIGHT, 32, 120), x0 + (x1 - x0) * v, y + 70)
+    u = 0.35 + 0.35 * ease_io(ramp(t, T['H'], N200_H + 0.4 - T['H']))
+    u += 0.28 * ease_io(ramp(t, BOILS_H - 1.2, 1.2))
+    mx = x0 + (x1 - x0) * u
+    poly(img, [(mx, y - 34), (mx - 22, y - 80), (mx + 22, y - 80)], C3(WHITE))
+    chip_at(img, 540, 540, 'BEST: ~200 DEGREES', GREEN, t, N200_H, 34)
+    readout(img, 540, 1000, '%d' % round(100 + 160 * u), GREEN if u < 0.8 else RED, 'DEGREES F', 1.0, pop_k(t, N200_H, 0.4), hw=120)
+    if t >= BOILS_H - 0.1:
+        k = ease_out3((t - BOILS_H + 0.1) / 0.3)
+        blit(img, BIG['BOILS!'], 540, 1150, opacity=k, scale=1.5 - 0.5 * k)
+        for j in range(8):
+            w = ((t - BOILS_H) * 1.3 + j / 8.0) % 1.0
+            circle(img, 300 + 70 * j + 15 * math.sin(t * 6 + j), 920 - 160 * w, 10, C3(WHITE, (1 - w) * 0.8))
+    if t >= DAMAGED_H:
+        chip(img, 540, 1260, txf('ENGINE DAMAGE', RED, 34), RED, ramp(t, DAMAGED_H, 0.25), pop_k(t, DAMAGED_H))
 
 
-# ------------------------------------------------------------------ 7 bag is already open
-def scene_ready(img, glow, t):
-    lean = 0.2 + 0.4 * ease_io(ramp(t, T['F'], READY_F + 0.2 - T['F']))
-    cx = CXH - 14
-    hd = crash_view(img, glow, cx, lean, bag_r=80)
-    chip_at(img, 540, 540, 'BAG FULL: 30 MS', YEL, t, TIME_F, 34)
-    chip_at(img, 540, 620, 'BODY ARRIVES', ORANGE, t, REACHES_F, 34)
-    chip_at(img, 540, 700, 'ALREADY OPEN', GREEN, t, ALREADY_F, 34)
-    if t >= READY_F:
-        check(img, 880, 640, 38, ramp(t, READY_F, 0.25))
-
-
-# ------------------------------------------------------------------ 8 vents: bag cushions and slows you down
-def scene_vents(img, glow, t):
-    u = ease_io(ramp(t, T['G'], GENTLY_G + 0.4 - T['G']))
-    lean = 0.62 + 0.38 * u
-    bag = 80 - 24 * ease_io(ramp(t, VENTS_G, GENTLY_G + 0.4 - VENTS_G))
-    cx = CXH - 14
-    crash_view(img, glow, cx, lean, bag_r=bag, vents=ramp(t, VENTS_G - 0.1, 0.3), t=t)
-    chip_at(img, 540, 540, 'VENTS', BLUE, t, VENTS_G, 34)
-    chip_at(img, 540, 620, 'GAS OUT', BLUE, t, GAS_G, 34)
-    chip_at(img, 540, 700, 'SOFT LANDING', GREEN, t, CUSH_G, 34)
-    v = 30 * (1 - ease_io(ramp(t, CUSH_G, GENTLY_G + 0.4 - CUSH_G)))
-    counter(img, 880, 800, v, YEL, 'MPH', 1.0)
-
-
-# ------------------------------------------------------------------ 9 0.1 s + seat belt
-def scene_tenth(img, glow, t):
-    f = ease_io(ramp(t, OVER_H - 0.1, SECOND_H + 0.5 - OVER_H))
-    rrect(img, 140, 560, 940, 600, 18, C3(M_DARK))
-    rrect(img, 140, 560, 140 + 800 * f, 600, 18, C3(GREEN))
-    blit(img, txf('%.2f S' % (0.1 * f), YEL, 90, 500), 540, 700, scale=1 + 0.2 * pop_k(t, TENTH_H, 0.4))
-    blit(img, txf('WHOLE CRASH', M_LIGHT, 34, 500), 540, 790)
-    if t >= AIRBAGS_H - 0.1:
-        k = ramp(t, AIRBAGS_H - 0.1, 0.3)
-        chip(img, 280, 940, txf('AIRBAG', CYAN, 44, 340), CYAN, k, pop_k(t, AIRBAGS_H), h=48)
-    if t >= SEAT_H - 0.1:
-        k = ramp(t, SEAT_H - 0.1, 0.3)
-        chip(img, 800, 940, txf('SEAT BELT', BLUE, 44, 380), BLUE, k, pop_k(t, SEAT_H), h=48)
-    if t >= TOGETHER_H:
-        blit(img, txf('+', WHITE, 90, 100), 540, 940, opacity=ramp(t, TOGETHER_H, 0.25))
-        check(img, 540, 1060, 40, ramp(t, TOGETHER_H + 0.1, 0.25))
-    if t >= NOT_H - 0.1:
-        k = ramp(t, NOT_H - 0.1, 0.3)
-        chip(img, 540, 1190, txf('AIRBAG ONLY', M_LIGHT, 40, 500), RED, k, 0.0, h=44)
-        if t >= INSTEAD_H:
-            red_x(img, 540, 1190, 70, ramp(t, INSTEAD_H, 0.2))
-
-
-# ------------------------------------------------------------------ 10 tips: belt + sit back
+# ------------------------------------------------------------------ 10 tips: gauge + hot cap
 def scene_tips(img, glow, t):
-    cx = 450
-    road_side(img, GY, 0)
-    car_side(img, glow, cx, GY, s=CS, body=CYAN)
-    wy = GY - 62 * CS
-    a = (cx + 70 * CS, wy - 98 * CS)
-    line(img, a[0], a[1], cx + 98 * CS, wy - 140 * CS, C3(M_HI), 10)
-    dummy(img, cx, 0.0, belt=ramp(t, BELT_I - 0.1, 0.35))
-    chip_at(img, 540, 540, '1  WEAR YOUR BELT', ORANGE, t, ALWAYS_I, 34)
-    chip_at(img, 540, 620, '2  SIT BACK: 10 INCHES', YEL, t, BACK_I, 34)
-    if t >= INCHES_I - 0.4:
-        k = ramp(t, INCHES_I - 0.4, 0.3)
-        y = wy - 175 * CS
-        x0 = cx - 20 * CS + 24 * CS
-        x1 = cx + 70 * CS
-        dashed(img, x0, y, x1, y, C3(YEL, k), 5, 10, 8)
-        line(img, x0, y - 16, x0, y + 16, C3(YEL, k), 5)
-        line(img, x1, y - 16, x1, y + 16, C3(YEL, k), 5)
-        blit(img, txf('10 IN', YEL, 40, 220), (x0 + x1) / 2, y - 44, opacity=k, scale=1 + 0.2 * pop_k(t, INCHES_I, 0.4))
+    cx, cy, R = 540, 780, 150
+    circle(img, cx, cy, R + 14, C3(DARK))
+    circle(img, cx, cy, R + 14, C3(M_MID), th=5)
+    for j in range(16):
+        a = math.radians(150 + 240 * j / 15)
+        col = RED if j >= 12 else (GREEN if 7 <= j <= 10 else M_LIGHT)
+        line(img, cx + (R - 30) * math.cos(a), cy + (R - 30) * math.sin(a), cx + (R - 4) * math.cos(a), cy + (R - 4) * math.sin(a), C3(col), 6)
+    v = 0.62 + 0.04 * math.sin(t * 3)
+    a = math.radians(150 + 240 * v)
+    line(img, cx, cy, cx + (R - 40) * math.cos(a), cy + (R - 40) * math.sin(a), C3(WHITE), 8)
+    circle(img, cx, cy, 14, C3(M_HI))
+    chip_at(img, 540, 540, '1  WATCH THE GAUGE', GREEN, t, GAUGE_I, 34)
+    # radiator cap
+    px, py = 540, 1090
+    rrect(img, px - 70, py - 10, px + 70, py + 40, 10, C3(M_MID))
+    rrect(img, px - 50, py - 50, px + 50, py - 8, 12, C3(RED))
+    rrect_outline(img, px - 50, py - 50, px + 50, py - 8, 12, C3(M_HI), 4)
+    chip_at(img, 540, 1250, '2  NEVER OPEN A HOT CAP', ORANGE, t, NEVER_I, 32)
+    if t >= CAP_I:
+        k = ramp(t, CAP_I, 0.25)
+        red_x(img, px, py - 20, 90, k)
+        for j in range(5):
+            w = ((t - CAP_I) * 1.2 + j / 5.0) % 1.0
+            circle(img, px - 40 + 20 * j, py - 70 - 90 * w, 10, C3(WHITE, (1 - w) * 0.8 * k))
 
 
-# ------------------------------------------------------------------ 11 teaser: cooling system
+# ------------------------------------------------------------------ 11 teaser: fuel injection
 def scene_teaser(img, glow, t):
     cards = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
-    heat = 0.25 + 0.65 * ramp(t, T['K'] + 2.5, MELT_K - T['K'] - 1.5)
-    shake = 5 * heat * math.sin(t * 70) * (1 if t < MELT_K + 0.3 else 0)
-    ex, ey = 380, 920
-    col = mixc(M_MID, RED, heat * (0.4 if t >= COOLING_K + 1.5 else 0.9))
-    rrect(img, ex - 150 + shake, ey - 110, ex + 150 + shake, ey + 110, 20, C3(col))
-    rrect_outline(img, ex - 150 + shake, ey - 110, ex + 150 + shake, ey + 110, 20, C3(M_HI), 5)
-    for j in range(4):
-        rrect(img, ex - 110 + 60 * j + shake, ey - 90, ex - 80 + 60 * j + shake, ey - 40, 6, C3(DARK))
-    circle(glow, ex, ey, 190, C3(RED, 0.5 * heat), th=50, s=0.5)
-    rx = 800
-    rrect(img, rx - 80, ey - 130, rx + 80, ey + 130, 14, C3(M_DARK))
-    rrect_outline(img, rx - 80, ey - 130, rx + 80, ey + 130, 14, C3(CYAN), 5)
-    for j in range(7):
-        line(img, rx - 60 + 20 * j, ey - 110, rx - 60 + 20 * j, ey + 110, C3(CYAN, 0.7), 5)
-    line(img, ex + 150, ey - 40, rx - 80, ey - 40, C3(M_MID), 12)
-    line(img, rx - 80, ey + 40, ex + 150, ey + 40, C3(M_MID), 12)
-    if t >= COOLING_K - 0.1:
-        k = ramp(t, COOLING_K - 0.1, 0.3)
-        for j in range(8):
-            u = ((t - COOLING_K) * 0.7 + j / 8.0) % 1.0
-            x = ex + 150 + (rx - 80 - ex - 150) * u
-            circle(img, x, ey - 40, 9, C3(ORANGE, k))
-            x2 = rx - 80 - (rx - 80 - ex - 150) * u
-            circle(img, x2, ey + 40, 9, C3(BLUE, k))
-    if t >= MELT_K:
-        check(img, ex + 20, ey - 150, 36, ramp(t, MELT_K + 0.1, 0.25))
-    if cards < 0.99:
-        chip_at(img, 540, 640, 'COOLANT LOOP', BLUE, t, COOLING_K, 34) if cards < 0.01 else None
-        if t >= ENGINE_K - 0.1 and cards < 0.01:
-            chip(img, 540, 1110, txf('ENGINE STAYS COOL', GREEN, 36), GREEN, ramp(t, MELT_K - 0.1, 0.25), pop_k(t, MELT_K)) if t >= MELT_K - 0.1 else None
+    cx, cy = 540, 890
+    rrect(img, cx - 130, cy - 40, cx + 130, cy + 200, 14, C3(M_DARK))
+    rrect_outline(img, cx - 130, cy - 40, cx + 130, cy + 200, 14, C3(M_HI), 5)
+    rrect(img, cx - 36, cy - 190, cx + 36, cy - 40, 10, C3(CYAN))
+    poly(img, [(cx - 36, cy - 40), (cx + 36, cy - 40), (cx + 12, cy - 4), (cx - 12, cy - 4)], C3(M_HI))
+    if t >= FUEL_K - 0.1:
+        k = ramp(t, FUEL_K - 0.1, 0.3)
+        for j in range(14):
+            u = ((t - FUEL_K) * 2.2 + j / 14.0) % 1.0
+            sp = (hsh(j, 1) - 0.5) * 2
+            circle(img, cx + sp * 90 * u, cy + 10 + 200 * u, 7, C3(YEL, k * (1 - u * 0.5)))
+    if t >= INJ_K - 0.1:
+        circle(glow, cx, cy + 100, 120, C3(ORANGE, 0.5 * pop_k(t, INJ_K, 0.5)), th=40, s=0.5)
     if t >= NEXT_S - 0.1:
         blit(img, SPR_NEXT, W / 2, 1185, opacity=ease_out3((t - NEXT_S + 0.1) / 0.3))
     if cards > 0.01:
         kc = cards
-        blit(img, txf('DO YOU ALWAYS BUCKLE UP?', WHITE, 46, 980), 540, 512, opacity=kc)
-        for x, key, col in ((298, 'ALWAYS', GREEN), (782, 'NOT ALWAYS', ORANGE)):
+        blit(img, txf('HAS YOUR GAUGE EVER GONE RED?', WHITE, 46, 980), 540, 512, opacity=kc)
+        for x, key, col in ((298, 'NEVER', GREEN), (782, 'ONCE OR MORE', ORANGE)):
             rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
             rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
-            if key == 'ALWAYS':
+            if key == 'NEVER':
                 check(img, x - 165, 605, 24, kc)
             else:
                 red_x(img, x - 165, 605, 20, kc)
@@ -1086,9 +1068,9 @@ def scene_teaser(img, glow, t):
         blit(img, txf('COMMENT BELOW', M_LIGHT, 36), 540, 690, opacity=kc)
 
 
-SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_problem),
-          (T['C'] - 0.15, scene_sensor), (T['D'] - 0.15, scene_ignite), (T['E'] - 0.15, scene_gas),
-          (T['F'] - 0.15, scene_ready), (T['G'] - 0.15, scene_vents), (T['H'] - 0.15, scene_tenth),
+SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_heat),
+          (T['C'] - 0.15, scene_pump), (T['D'] - 0.15, scene_radiator), (T['E'] - 0.15, scene_fan),
+          (T['F'] - 0.15, scene_thermo), (T['G'] - 0.15, scene_loop), (T['H'] - 0.15, scene_ideal),
           (T['I'] - 0.15, scene_tips), (T['K'] - 0.15, scene_teaser)]
 
 FADE = 0.25

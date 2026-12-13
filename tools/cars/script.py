@@ -1,18 +1,18 @@
-"""Narration script for 'How Cars Work - Part 11: ABS' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 13: Cooling' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "How can an airbag save you in a crash? Part 12 of our car series."),
-    ("B", "In a crash at 30 mph, your body keeps moving forward while the car stops. The airbag has to catch you in a split second."),
-    ("C", "Sensors in the car feel the sudden slowdown. If it's hard enough, a small computer decides: fire."),
-    ("D", "It sends current to an igniter inside the airbag module. That sets off a solid fuel, and it burns in an instant."),
-    ("E", "The burning makes a huge amount of nitrogen gas, and the bag fills in about 30 milliseconds. That's faster than a blink."),
-    ("F", "By the time your body reaches the bag, it's already open and ready."),
-    ("G", "Then the bag doesn't stay hard. Small vents let the gas out, so it cushions you, and slows you down gently."),
-    ("H", "The whole thing is over in about a tenth of a second. Airbags work together with seat belts, not instead of them."),
-    ("I", "So always wear your belt, and sit back, about 10 inches from the wheel."),
-    ("K", "Next: the cooling system, and why your engine doesn't melt. Follow for part 13!"),
+    ("A", "Why doesn't your engine melt? Part 13 of our car series."),
+    ("B", "Burning fuel makes an engine extremely hot. Inside the cylinders, the gas reaches over 2000 degrees."),
+    ("C", "So a pump pushes coolant, mostly water, through channels inside the engine. The coolant soaks up the heat."),
+    ("D", "Then the hot coolant flows to the radiator, at the front of the car. Thin metal fins and moving air carry the heat away."),
+    ("E", "A fan pulls air through when you're stopped. At speed, the wind does the job."),
+    ("F", "A valve called the thermostat picks the route. When the engine is cold, the coolant skips the radiator, so the engine warms up fast. At about 195 degrees, the valve opens."),
+    ("G", "Then the cooled liquid returns to the engine, and the loop repeats, all day long."),
+    ("H", "Your engine runs best near 200 degrees. If it gets much hotter, the coolant boils, and the engine can be damaged."),
+    ("I", "So watch your temperature gauge, and never open a hot radiator cap."),
+    ("K", "Next: fuel injection, and how the engine gets its fuel. Follow for part 14!"),
 ]
 
 
@@ -23,7 +23,7 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "mph": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"12": 1, "30": 3, "13": 2, "10": 1}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"13": 2, "14": 2, "2000": 3, "195": 5, "200": 3}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):
