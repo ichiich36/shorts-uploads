@@ -5,8 +5,9 @@ Zeiten in Europe/Berlin, Format HH:MM.
 
 ## Tech (techtbe24 / tech.nik4 / technik96)
 TECH_AKTIV=ja
-TECH_VIDEOS_PRO_TAG=1
-TECH_UHR=17:37
+TECH_VIDEOS_PRO_TAG=2
+TECH_UHR=12:00 (Zen), 17:37 (Spiel)
+# Zwei Aufgaben: „Tech Zen“ 12:00 baut 1 Zen-Video (channels/tech_zen.md), „Tech Spiel“ 17:37 baut 1 COLOR-BATTLE-Video (channels/tech.md). Jede prüft nur ihr eigenes Format im Log.
 
 ## Autos – How Cars Work (FactPulse)
 AUTOS_AKTIV=ja

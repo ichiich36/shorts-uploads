@@ -18,7 +18,7 @@ NICHES = {  # key env, [tiktok, youtube, instagram] channel ids, youtube categor
     'cars': ('BUFFER_KEY_FACTPULSE', ['6b19cb2f5ead0a865d75009f', '6b19cb465ead0a865d75017c', '6b19cb195ead0a865d74ffbd'], '27'),
     'body': ('BUFFER_KEY_TINY', ['6b19c3745ead0a865d749c15', '6b19c30d5ead0a865d748dd5', '6b19c86f5ead0a865d74e552'], '27'),
 }
-RAW = 'https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/'
+RAW = 'https://raw.githubusercontent.com/ichiich36/shorts-uploads/%s/videos/' % os.environ.get('BUFFER_RAW_BRANCH', 'main')  # branch override only for tests before merge
 MUT = ('mutation($i:CreatePostInput!){ createPost(input:$i){ __typename ... on PostActionSuccess { post { id status } } '
        '... on MutationError { message } } }')
 

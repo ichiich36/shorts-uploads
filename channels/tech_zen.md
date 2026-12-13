@@ -1,0 +1,34 @@
+# Tech – ZEN (Video 2: ruhiges Musik-/Sound-Video) – Handbuch
+
+Gilt für die geplante Aufgabe „Tech Zen“ (12:00 Berlin, Ali 13.12.). Ein Lauf = genau 1 Zen-Video, englisch, keine Stimme (0 Credits).
+README/QUALITY/IMPROVEMENTS nicht lesen. `PLAN_EINSTELLUNGEN.md` gilt für an/aus.
+
+## Look (Vorlage: Alis Screenshots 13.12.)
+Schwarzer Hintergrund, glänzende 3D-Kugeln mit Farbverlauf (Standard gelb → orange → pink → lila), Ringe als Trichter/Schale,
+darunter dunkle Scheibe mit feinen Rillen. Kein Text im Bild, kein Wasserzeichen. Ruhig: langsame Drehung, sanfte Glocken-Töne, Hall.
+
+## Prinzip
+Mehrere **Zonen** (Ringe) aus Kugeln. Auf dem Beat fällt eine ganze Zone gleichzeitig auf die Scheibe = 1 weicher Ton (Tonhöhe je Ring,
+innen hoch), Ripple auf der Scheibe, Kugeln tauchen oben wieder auf. Zonen lösen sich nacheinander ab → zusammen eine Melodie.
+Loop-perfekt, 24 s, 1080x1920, ca. -14 LUFS.
+
+## Generator: `tools/zen/funnel.py` (Rendern ca. 25 s)
+`python3 tools/zen/funnel.py videos/Short_NN_Zen_<Name>.mp4 --mode zones|single --palette sunset|ocean|mint|berry --shape funnel|bowl|tower --seed N`
+- `--mode zones`: ganze Zone fällt gleichzeitig. `--mode single`: einzelne Kugeln fallen nacheinander (schnellere Melodie).
+- Vorher mit `--stills 60 130 330` Standbilder prüfen (Bild lesen: Ringe sauber, Scheibe sichtbar, nichts abgeschnitten).
+- Größere neue Varianten (andere Anordnung, z. B. Spirale, Gitter, Helix, Wand, Kreise nebeneinander): `funnel.py` kopieren und `ring_geom`/Kamera/`ball_state` ändern.
+
+## Ablauf
+0. `git pull`. Im Log unten: heute schon ein Zen-Video → nichts tun. `tech_ideen_log.md` NICHT nötig, aber Abwechslung hier prüfen.
+1. Variante wählen: Kombination aus mode/palette/shape/seed, die in den letzten 3 Log-Einträgen nicht vorkam (Pflicht: andere Palette ODER Form UND anderer Modus oder Seed).
+   Etwa jedes 3. Video eine neue Anordnung (siehe oben) oder neue Bewegung (Kugeln steigen auf statt zu fallen, Wellen, Rotation).
+2. Bauen (Datei `videos/Short_NN_Zen_<Name>.mp4`, NN = höchste Nummer in videos/ + 1), 3 Standbilder + 1 Blick auf Lautheit (`ffmpeg -af ebur128`).
+3. Committen, auf `main` pushen (Buffer holt per raw.githubusercontent.com/…/main/videos/).
+4. Posten wie in `channels/tech.md` Schritt 4 (`python3 tools/buffer_post.py /tmp/post.json`, niche "tech", Key BUFFER_KEY_TECH, nie Wert ausgeben).
+   Titel: „<Adjektiv> ball melody 🎶 #shorts“ (≤ 60 Zeichen), z. B. „Satisfying ball funnel melody 🎶 #shorts“. Caption: ein Satz („Watch the rings fall note by note.“) + 5 Hashtags:
+   #satisfying #oddlysatisfying #asmr #relaxing #fyp; IG zusätzlich #reels. Kein Aufruf zum Folgen.
+5. Log-Eintrag unten (1 Zeile: Datum, Short_NN, mode/palette/shape/seed, Link) und `VERLAUF.md`-Zeile, committen, pushen.
+6. Kurze Meldung (Deutsch): Video, Variante, Status je Kanal.
+
+## Log (neueste unten, max. 6)
+- 2026-12-13 Short_Zen_02_Funnel_Drops (zones, sunset, funnel, seed 3): Test-Post, Look wie Alis Screenshots (Trichter aus Kugelringen auf dunkler Scheibe).
