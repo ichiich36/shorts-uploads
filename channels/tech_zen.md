@@ -7,6 +7,9 @@ README/QUALITY/IMPROVEMENTS nicht lesen. `PLAN_EINSTELLUNGEN.md` gilt für an/au
 Schwarzer Hintergrund, glänzende 3D-Kugeln mit Farbverlauf (Standard gelb → orange → pink → lila), Ringe als Trichter/Schale,
 darunter dunkle Scheibe mit feinen Rillen. Kein Text im Bild, kein Wasserzeichen. Ruhig: langsame Drehung, sanfte Glocken-Töne, Hall.
 
+## Pflicht (Ali 13.12.): rhythmisch und strukturiert, nie zufällig
+Feste Takt-Raster, feste Abwurfpunkte, wiederholte Motive (Kanon, Spiegelung, Aufbau und Ausdünnen über die Schleife). Zufall nur im Kleinen (Seed für Farbe/Details), nie bei Abwurfzeit oder Ton.
+
 ## Prinzip
 Mehrere **Zonen** (Ringe) aus Kugeln. Auf dem Beat fällt eine ganze Zone gleichzeitig auf die Scheibe = 1 weicher Ton (Tonhöhe je Ring,
 innen hoch), Ripple auf der Scheibe, Kugeln tauchen oben wieder auf. Zonen lösen sich nacheinander ab → zusammen eine Melodie.
@@ -33,6 +36,7 @@ Loop-perfekt, 24 s, 1080x1920, ca. -14 LUFS.
 6. Kurze Meldung (Deutsch): Video, Variante, Status je Kanal.
 
 ## Log (neueste unten, max. 6)
+- 2026-12-13 Short_Zen_07_Spiral_Rhythm (spiral.py, feste Abwürfe im Takt, Kanon): Ali 13.12.: Zufall war zu wild, Struktur und Rhythmus sind Pflicht (feste Abwurfpunkte, feste Takte, wiederholtes Motiv). Vorschau, nicht gepostet.
 - 2026-12-13 Short_Zen_06_Spiral_Stairs (spiral.py, berry, seed 2): Vorschau für Ali, nicht gepostet.
 - 2026-12-13 Short_Zen_04 gepostet (TikTok+IG ok, YouTube Buffer-Tageslimit). Short_Zen_05_Stairs (tools/zen/stairs.py, berry): Treppen-Variante, Vorschau für Ali.
 - 2026-12-13 Short_Zen_03_Funnel_Glow (zones, sunset, funnel, seed 5), Short_Zen_04_Bowl_Bounce (zones, ocean, bowl, seed 7, natürliche Bounces): Vorschau für Ali, nicht gepostet.

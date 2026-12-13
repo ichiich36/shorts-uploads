@@ -34,19 +34,24 @@ def tread_angle(k, t): return k * DTH + OMEGA * t
 
 # ---- physics: precompute every ball's trajectory once (240 Hz) ----
 SUB = 240; MAXLIFE = 9.0
-rng = np.random.default_rng(A.seed)
+# fixed beat grid: one beat = one tread passing (0.5 s). 3 drop columns, pattern repeats every turn (10 beats = 5 s),
+# so every ball follows the same path and plays the same descending motif -> the balls form a round / canon.
+BEAT = 2 * np.pi / PER_TURN / OMEGA
+COLS = [3 * np.pi / 2 - 0.85, 3 * np.pi / 2, 3 * np.pi / 2 + 0.85]
+EVEN = [0, 1, 2, 1, 0]                                   # columns on beats 0,2,4,6,8 (mirror: A B C B A)
+ODD = [[], [5], [1, 5], [1, 5, 9], [5, 9]]               # extra off-beat drops (column B) per turn: builds up, thins out
 SPAWNS = []
-for s in range(42):
-    if s < 2 or rng.random() < 0.12: continue
-    SPAWNS.append((s * 0.58, float(rng.uniform(np.pi * 0.85, np.pi * 2.15)), float(rng.uniform(0.9, 1.9)), float(rng.uniform(0.36, 0.5))))
+for u in range(5):
+    for bi, col in enumerate(EVEN): SPAWNS.append(((u * 10 + 2 * bi) * BEAT, COLS[col], 1.35, 0.45, col, u * 10 + 2 * bi))
+    for ob in ODD[u]: SPAWNS.append(((u * 10 + ob) * BEAT, COLS[1], 1.35, 0.45, 1, u * 10 + ob))
 def covering(phi, r, t):
     out = []
     for k in range(NT):
         d = (phi - tread_angle(k, t) + np.pi) % (2 * np.pi) - np.pi
         if abs(d) < HW + 0.06 and R0 - 0.05 < r < R1 + 0.05: out.append(k)
     return out
-def simulate(ts, phi, r, rest):
-    n = int(MAXLIFE * SUB); y = 7.0; vy = 0.0; traj = np.zeros(n); ev = []; settled = None
+def simulate(ts, phi, r, rest, col):
+    n = int(MAXLIFE * SUB); y = 7.0; vy = 0.0; traj = np.zeros(n); ev = []; settled = None; cnt = 0
     for i in range(n):
         t = ts + i / SUB
         if settled is None:
@@ -56,7 +61,7 @@ def simulate(ts, phi, r, rest):
                 if tread_y(k) <= y - BR + 0.03 and tread_y(k) > sup: sup, ks = tread_y(k), k
             if ynew - BR <= sup and vy < 0:
                 ynew = sup + BR
-                if -vy > 0.5: ev.append(((t) % T, ks, -vy, phi, r))
+                if -vy > 1.3: ev.append(((t) % T, ks, -vy, phi, r, cnt, col)); cnt += 1
                 vy = -vy * rest if -vy * rest > 0.9 else 0.0
                 if ks == -1 and vy == 0.0: settled = i
             y = ynew
@@ -64,14 +69,14 @@ def simulate(ts, phi, r, rest):
         if settled is not None and i - settled > SUB * 0.9: traj[i:] = -9; break
     return traj, ev, settled
 BALLS = []
-for (ts, phi, r, rest) in SPAWNS:
-    traj, ev, settled = simulate(ts, phi, r, rest)
-    BALLS.append((ts, phi, r, traj, settled))
-    for e in ev: EVENTS = globals().setdefault('EVENTS', []); EVENTS.append(e + (ts,))
-EVENTS = globals().get('EVENTS', [])
+EVENTS = []
+for (ts, phi, r, rest, col, gi) in SPAWNS:
+    traj, ev, settled = simulate(ts, phi, r, rest, col)
+    BALLS.append((ts, phi, r, traj, settled, gi))
+    EVENTS += ev
 
 def ball_at(b, t):
-    ts, phi, r, traj, settled = b
+    ts, phi, r, traj, settled, gi = b
     age = (t - ts) % T; i = int(age * SUB)
     if i >= len(traj) or traj[i] < -5: return None
     y = traj[i]; sc = 1.0
@@ -79,7 +84,7 @@ def ball_at(b, t):
     return np.array([r * np.cos(phi), y, r * np.sin(phi)]), sc
 def pulse(t, k):
     v = 0.0
-    for (te, ks, sp, phi, r, ts) in EVENTS:
+    for (te, ks, sp, phi, r, nb, col) in EVENTS:
         if ks != k: continue
         d = (t - te) % T
         if d < 1.0: v = max(v, np.exp(-d / 0.22) * min(1, sp / 5))
@@ -147,7 +152,7 @@ BG = None; MASK = None
 
 def ripple_layer(t, img):
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(ov)
-    for (te, ks, sp, phi, r, ts) in EVENTS:
+    for (te, ks, sp, phi, r, nb, col) in EVENTS:
         if ks != -1: continue
         d = (t - te) % T
         if d > 1.6: continue
@@ -210,7 +215,7 @@ def frame(f):
         if st is None: continue
         p, sc = st
         if sc <= 0.02: continue
-        ci = int((bi % 9) / 8 * 63 + 0.5)
+        ci = int(((b[5] % 10) / 9) * 63 + 0.5)
         x, y, z = proj(p + np.array([0, BR, 0]))
         items.append((z - 0.15, 'ball', (x, y, 2 * BR * FOC / z * sc, ci, float(np.clip(1.12 - (z - 8.5) * 0.04, 0.7, 1.12)))))
         if p[1] < 0.9:
@@ -240,9 +245,9 @@ def audio(path, sr=48000):
     semis = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33]
     base = 261.63 / 2
     dur = int(2.4 * sr); tt = np.arange(dur) / sr
-    for (te, ks, sp, phi, r, ts) in EVENTS:
+    for (te, ks, sp, phi, r, nb, col) in EVENTS:
         if ks == -1: fr, vol, tau = base / 2, 0.20, 1.5
-        else: fr, vol, tau = base * 2 ** (semis[min(14, ks // 2)] / 12), 0.15, 0.9
+        else: fr, vol, tau = base * 2 ** (semis[(14 - nb - 2 * col) % 12 + 2] / 12), 0.15, 0.9
         vol *= min(1.0, 0.25 + sp / 7)
         env = (1 - np.exp(-tt / 0.005)) * np.exp(-tt / tau)
         sig = env * (np.sin(2 * np.pi * fr * tt) + 0.3 * np.sin(2 * np.pi * 2 * fr * tt) * np.exp(-tt / 0.3)
