@@ -1,76 +1,86 @@
 {
- "duration": 61.43,
- "audio_len": 60.56,
+ "duration": 65.39,
+ "audio_len": 64.48,
  "words": [
   {
    "seg": "A",
-   "text": "Your",
+   "text": "You",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.0,
+   "end": 0.298
+  },
+  {
+   "seg": "A",
+   "text": "spend",
+   "key": "spend",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.298,
+   "end": 0.596
+  },
+  {
+   "seg": "A",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.596,
+   "end": 0.894
+  },
+  {
+   "seg": "A",
+   "text": "third",
+   "key": "third",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.894,
+   "end": 1.192
+  },
+  {
+   "seg": "A",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.192,
+   "end": 1.49
+  },
+  {
+   "seg": "A",
+   "text": "your",
    "key": "your",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 0.04,
-   "end": 0.343
+   "start": 1.49,
+   "end": 1.788
   },
   {
    "seg": "A",
-   "text": "eyes",
-   "key": "eyes",
+   "text": "life",
+   "key": "life",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 0.343,
-   "end": 0.646
+   "start": 1.788,
+   "end": 2.086
   },
   {
    "seg": "A",
-   "text": "see",
-   "key": "see",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 0.646,
-   "end": 0.949
-  },
-  {
-   "seg": "A",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 0.949,
-   "end": 1.252
-  },
-  {
-   "seg": "A",
-   "text": "world",
-   "key": "world",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 1.252,
-   "end": 1.555
-  },
-  {
-   "seg": "A",
-   "text": "upside",
-   "key": "upside",
+   "text": "asleep.",
+   "key": "asleep",
    "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 1.555,
-   "end": 2.047
-  },
-  {
-   "seg": "A",
-   "text": "down.",
-   "key": "down",
-   "syl": 1,
    "brk": 1.0,
    "last": false,
-   "start": 2.047,
-   "end": 2.35
+   "start": 2.086,
+   "end": 2.57
   },
   {
    "seg": "A",
@@ -79,48 +89,58 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 2.63,
-   "end": 2.884
+   "start": 2.79,
+   "end": 3.104
   },
   {
    "seg": "A",
-   "text": "you",
-   "key": "you",
+   "text": "your",
+   "key": "your",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 2.884,
-   "end": 3.138
+   "start": 3.104,
+   "end": 3.419
   },
   {
    "seg": "A",
-   "text": "see",
-   "key": "see",
+   "text": "brain",
+   "key": "brain",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 3.138,
-   "end": 3.393
+   "start": 3.419,
+   "end": 3.733
   },
   {
    "seg": "A",
-   "text": "it",
-   "key": "it",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 3.393,
-   "end": 3.647
-  },
-  {
-   "seg": "A",
-   "text": "upright.",
-   "key": "upright",
+   "text": "never",
+   "key": "never",
    "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 3.733,
+   "end": 4.244
+  },
+  {
+   "seg": "A",
+   "text": "switches",
+   "key": "switches",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 4.244,
+   "end": 4.756
+  },
+  {
+   "seg": "A",
+   "text": "off.",
+   "key": "off",
+   "syl": 1,
    "brk": 1.0,
    "last": false,
-   "start": 3.647,
-   "end": 4.06
+   "start": 4.756,
+   "end": 5.07
   },
   {
    "seg": "A",
@@ -129,38 +149,48 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 4.36,
-   "end": 4.68
+   "start": 5.28,
+   "end": 5.582
   },
   {
    "seg": "A",
-   "text": "who",
-   "key": "who",
+   "text": "what",
+   "key": "what",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 4.68,
-   "end": 5.0
+   "start": 5.582,
+   "end": 5.884
   },
   {
    "seg": "A",
-   "text": "flips",
-   "key": "flips",
+   "text": "is",
+   "key": "is",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 5.0,
-   "end": 5.32
+   "start": 5.884,
+   "end": 6.187
   },
   {
    "seg": "A",
-   "text": "it?",
+   "text": "it",
    "key": "it",
    "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 6.187,
+   "end": 6.489
+  },
+  {
+   "seg": "A",
+   "text": "doing?",
+   "key": "doing",
+   "syl": 2,
    "brk": 1.0,
    "last": false,
-   "start": 5.32,
-   "end": 5.64
+   "start": 6.489,
+   "end": 6.98
   },
   {
    "seg": "A",
@@ -169,18 +199,18 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 5.9,
-   "end": 6.168
+   "start": 7.33,
+   "end": 7.604
   },
   {
    "seg": "A",
-   "text": "7",
-   "key": "7",
-   "syl": 2,
+   "text": "8",
+   "key": "8",
+   "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 6.168,
-   "end": 6.603
+   "start": 7.604,
+   "end": 7.878
   },
   {
    "seg": "A",
@@ -189,8 +219,8 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 6.603,
-   "end": 6.871
+   "start": 7.878,
+   "end": 8.152
   },
   {
    "seg": "A",
@@ -199,8 +229,8 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 6.871,
-   "end": 7.139
+   "start": 8.152,
+   "end": 8.426
   },
   {
    "seg": "A",
@@ -209,8 +239,8 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 7.139,
-   "end": 7.407
+   "start": 8.426,
+   "end": 8.7
   },
   {
    "seg": "A",
@@ -219,8 +249,8 @@
    "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 7.407,
-   "end": 7.842
+   "start": 8.7,
+   "end": 9.146
   },
   {
    "seg": "A",
@@ -229,28 +259,138 @@
    "syl": 1,
    "brk": 1.0,
    "last": true,
-   "start": 7.842,
-   "end": 8.11
+   "start": 9.146,
+   "end": 9.42
   },
   {
    "seg": "B",
-   "text": "Light",
-   "key": "light",
+   "text": "Each",
+   "key": "each",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 8.58,
-   "end": 8.842
+   "start": 9.9,
+   "end": 10.148
   },
   {
    "seg": "B",
-   "text": "enters",
-   "key": "enters",
+   "text": "night",
+   "key": "night",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.148,
+   "end": 10.396
+  },
+  {
+   "seg": "B",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.396,
+   "end": 10.643
+  },
+  {
+   "seg": "B",
+   "text": "brain",
+   "key": "brain",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.643,
+   "end": 10.891
+  },
+  {
+   "seg": "B",
+   "text": "runs",
+   "key": "runs",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.891,
+   "end": 11.139
+  },
+  {
+   "seg": "B",
+   "text": "in",
+   "key": "in",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.139,
+   "end": 11.387
+  },
+  {
+   "seg": "B",
+   "text": "cycles",
+   "key": "cycles",
    "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 8.842,
-   "end": 9.267
+   "start": 11.387,
+   "end": 11.789
+  },
+  {
+   "seg": "B",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.789,
+   "end": 12.037
+  },
+  {
+   "seg": "B",
+   "text": "about",
+   "key": "about",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 12.037,
+   "end": 12.44
+  },
+  {
+   "seg": "B",
+   "text": "90",
+   "key": "90",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 12.44,
+   "end": 12.997
+  },
+  {
+   "seg": "B",
+   "text": "minutes.",
+   "key": "minutes",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 12.997,
+   "end": 13.4
+  },
+  {
+   "seg": "B",
+   "text": "You",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 13.63,
+   "end": 13.841
+  },
+  {
+   "seg": "B",
+   "text": "go",
+   "key": "go",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 13.841,
+   "end": 14.052
   },
   {
    "seg": "B",
@@ -259,1228 +399,1048 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 9.267,
-   "end": 9.528
+   "start": 14.052,
+   "end": 14.264
   },
   {
    "seg": "B",
-   "text": "the",
-   "key": "the",
+   "text": "4",
+   "key": "4",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 9.528,
-   "end": 9.79
+   "start": 14.264,
+   "end": 14.475
   },
   {
    "seg": "B",
-   "text": "clear",
-   "key": "clear",
+   "text": "to",
+   "key": "to",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 9.79,
-   "end": 10.051
+   "start": 14.475,
+   "end": 14.686
   },
   {
    "seg": "B",
-   "text": "cornea,",
-   "key": "cornea",
-   "syl": 3,
-   "brk": 0.45,
-   "last": false,
-   "start": 10.051,
-   "end": 10.64
-  },
-  {
-   "seg": "B",
-   "text": "then",
-   "key": "then",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 10.87,
-   "end": 11.14
-  },
-  {
-   "seg": "B",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 11.14,
-   "end": 11.411
-  },
-  {
-   "seg": "B",
-   "text": "pupil,",
-   "key": "pupil",
-   "syl": 2,
-   "brk": 0.45,
-   "last": false,
-   "start": 11.411,
-   "end": 11.85
-  },
-  {
-   "seg": "B",
-   "text": "a",
-   "key": "a",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 12.08,
-   "end": 12.317
-  },
-  {
-   "seg": "B",
-   "text": "hole",
-   "key": "hole",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 12.317,
-   "end": 12.702
-  },
-  {
-   "seg": "B",
-   "text": "that",
-   "key": "that",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 12.702,
-   "end": 12.939
-  },
-  {
-   "seg": "B",
-   "text": "shrinks",
-   "key": "shrinks",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 12.939,
-   "end": 13.176
-  },
-  {
-   "seg": "B",
-   "text": "in",
-   "key": "in",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 13.176,
-   "end": 13.413
-  },
-  {
-   "seg": "B",
-   "text": "bright",
-   "key": "bright",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 13.413,
-   "end": 13.65
-  },
-  {
-   "seg": "B",
-   "text": "light",
-   "key": "light",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 13.65,
-   "end": 13.887
-  },
-  {
-   "seg": "B",
-   "text": "and",
-   "key": "and",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 13.887,
-   "end": 14.124
-  },
-  {
-   "seg": "B",
-   "text": "widens",
-   "key": "widens",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 14.124,
-   "end": 14.509
-  },
-  {
-   "seg": "B",
-   "text": "in",
-   "key": "in",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 14.509,
-   "end": 14.746
-  },
-  {
-   "seg": "B",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 14.746,
-   "end": 14.983
-  },
-  {
-   "seg": "B",
-   "text": "dark.",
-   "key": "dark",
-   "syl": 1,
-   "brk": 1.0,
-   "last": true,
-   "start": 14.983,
-   "end": 15.22
-  },
-  {
-   "seg": "C",
-   "text": "Behind",
-   "key": "behind",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 15.59,
-   "end": 15.949
-  },
-  {
-   "seg": "C",
-   "text": "it,",
-   "key": "it",
-   "syl": 1,
-   "brk": 0.45,
-   "last": false,
-   "start": 15.949,
-   "end": 16.17
-  },
-  {
-   "seg": "C",
-   "text": "a",
-   "key": "a",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 16.33,
-   "end": 16.622
-  },
-  {
-   "seg": "C",
-   "text": "flexible",
-   "key": "flexible",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 16.622,
-   "end": 17.28
-  },
-  {
-   "seg": "C",
-   "text": "lens",
-   "key": "lens",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 17.28,
-   "end": 17.573
-  },
-  {
-   "seg": "C",
-   "text": "bends",
-   "key": "bends",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 17.573,
-   "end": 17.865
-  },
-  {
-   "seg": "C",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 17.865,
-   "end": 18.158
-  },
-  {
-   "seg": "C",
-   "text": "light.",
-   "key": "light",
-   "syl": 1,
-   "brk": 1.0,
-   "last": false,
-   "start": 18.158,
-   "end": 18.45
-  },
-  {
-   "seg": "C",
-   "text": "Tiny",
-   "key": "tiny",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 18.77,
-   "end": 19.217
-  },
-  {
-   "seg": "C",
-   "text": "muscles",
-   "key": "muscles",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 19.217,
-   "end": 19.665
-  },
-  {
-   "seg": "C",
-   "text": "squeeze",
-   "key": "squeeze",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 19.665,
-   "end": 19.94
-  },
-  {
-   "seg": "C",
-   "text": "it",
-   "key": "it",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 19.94,
-   "end": 20.215
-  },
-  {
-   "seg": "C",
-   "text": "round",
-   "key": "round",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 20.215,
-   "end": 20.49
-  },
-  {
-   "seg": "C",
-   "text": "for",
-   "key": "for",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 20.49,
-   "end": 20.766
-  },
-  {
-   "seg": "C",
-   "text": "close",
-   "key": "close",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 20.766,
-   "end": 21.041
-  },
-  {
-   "seg": "C",
-   "text": "things",
-   "key": "things",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 21.041,
-   "end": 21.316
-  },
-  {
-   "seg": "C",
-   "text": "and",
-   "key": "and",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 21.316,
-   "end": 21.592
-  },
-  {
-   "seg": "C",
-   "text": "flatten",
-   "key": "flatten",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 21.592,
-   "end": 22.039
-  },
-  {
-   "seg": "C",
-   "text": "it",
-   "key": "it",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 22.039,
-   "end": 22.314
-  },
-  {
-   "seg": "C",
-   "text": "for",
-   "key": "for",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 22.314,
-   "end": 22.589
-  },
-  {
-   "seg": "C",
-   "text": "far",
-   "key": "far",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 22.589,
-   "end": 22.865
-  },
-  {
-   "seg": "C",
-   "text": "ones.",
-   "key": "ones",
-   "syl": 1,
-   "brk": 1.0,
-   "last": true,
-   "start": 22.865,
-   "end": 23.14
-  },
-  {
-   "seg": "D",
-   "text": "The",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 23.51,
-   "end": 23.706
-  },
-  {
-   "seg": "D",
-   "text": "lens",
-   "key": "lens",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 23.706,
-   "end": 23.902
-  },
-  {
-   "seg": "D",
-   "text": "focuses",
-   "key": "focuses",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 23.902,
-   "end": 24.343
-  },
-  {
-   "seg": "D",
-   "text": "a",
-   "key": "a",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 24.343,
-   "end": 24.539
-  },
-  {
-   "seg": "D",
-   "text": "picture",
-   "key": "picture",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 24.539,
-   "end": 24.858
-  },
-  {
-   "seg": "D",
-   "text": "onto",
-   "key": "onto",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 24.858,
-   "end": 25.176
-  },
-  {
-   "seg": "D",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 25.176,
-   "end": 25.373
-  },
-  {
-   "seg": "D",
-   "text": "retina,",
-   "key": "retina",
-   "syl": 3,
-   "brk": 0.45,
-   "last": false,
-   "start": 25.373,
-   "end": 25.814
-  },
-  {
-   "seg": "D",
-   "text": "at",
-   "key": "at",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 25.814,
-   "end": 26.01
-  },
-  {
-   "seg": "D",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 26.01,
-   "end": 26.206
-  },
-  {
-   "seg": "D",
-   "text": "back",
-   "key": "back",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 26.206,
-   "end": 26.402
-  },
-  {
-   "seg": "D",
-   "text": "of",
-   "key": "of",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 26.402,
-   "end": 26.598
-  },
-  {
-   "seg": "D",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 26.598,
-   "end": 26.794
-  },
-  {
-   "seg": "D",
-   "text": "eye.",
-   "key": "eye",
-   "syl": 1,
-   "brk": 1.0,
-   "last": false,
-   "start": 26.794,
-   "end": 26.99
-  },
-  {
-   "seg": "D",
-   "text": "And",
-   "key": "and",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 27.28,
-   "end": 27.607
-  },
-  {
-   "seg": "D",
-   "text": "it",
-   "key": "it",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 27.607,
-   "end": 27.934
-  },
-  {
-   "seg": "D",
-   "text": "lands",
-   "key": "lands",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 27.934,
-   "end": 28.261
-  },
-  {
-   "seg": "D",
-   "text": "upside",
-   "key": "upside",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 28.261,
-   "end": 28.793
-  },
-  {
-   "seg": "D",
-   "text": "down.",
-   "key": "down",
-   "syl": 1,
-   "brk": 1.0,
-   "last": true,
-   "start": 28.793,
-   "end": 29.12
-  },
-  {
-   "seg": "E",
-   "text": "The",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 29.51,
-   "end": 29.766
-  },
-  {
-   "seg": "E",
-   "text": "retina",
-   "key": "retina",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 29.766,
-   "end": 30.341
-  },
-  {
-   "seg": "E",
-   "text": "holds",
-   "key": "holds",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 30.341,
-   "end": 30.596
-  },
-  {
-   "seg": "E",
-   "text": "about",
-   "key": "about",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 30.596,
-   "end": 31.012
-  },
-  {
-   "seg": "E",
-   "text": "120",
-   "key": "120",
-   "syl": 4,
-   "brk": 0.0,
-   "last": false,
-   "start": 31.012,
-   "end": 31.747
-  },
-  {
-   "seg": "E",
-   "text": "million",
-   "key": "million",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 31.747,
-   "end": 32.162
-  },
-  {
-   "seg": "E",
-   "text": "rod",
-   "key": "rod",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 32.162,
-   "end": 32.418
-  },
-  {
-   "seg": "E",
-   "text": "cells",
-   "key": "cells",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 32.418,
-   "end": 32.673
-  },
-  {
-   "seg": "E",
-   "text": "for",
-   "key": "for",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 32.673,
-   "end": 32.929
-  },
-  {
-   "seg": "E",
-   "text": "dim",
-   "key": "dim",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 32.929,
-   "end": 33.184
-  },
-  {
-   "seg": "E",
-   "text": "light,",
-   "key": "light",
-   "syl": 1,
-   "brk": 0.45,
-   "last": false,
-   "start": 33.184,
-   "end": 33.44
-  },
-  {
-   "seg": "E",
-   "text": "and",
-   "key": "and",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 33.59,
-   "end": 33.843
-  },
-  {
-   "seg": "E",
    "text": "6",
    "key": "6",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 33.843,
-   "end": 34.095
+   "start": 14.686,
+   "end": 14.898
   },
   {
-   "seg": "E",
-   "text": "million",
-   "key": "million",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 34.095,
-   "end": 34.506
-  },
-  {
-   "seg": "E",
-   "text": "cones",
-   "key": "cones",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 34.506,
-   "end": 34.917
-  },
-  {
-   "seg": "E",
-   "text": "for",
-   "key": "for",
+   "seg": "B",
+   "text": "of",
+   "key": "of",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 34.917,
-   "end": 35.169
+   "start": 14.898,
+   "end": 15.109
   },
   {
-   "seg": "E",
-   "text": "color.",
-   "key": "color",
-   "syl": 2,
+   "seg": "B",
+   "text": "them.",
+   "key": "them",
+   "syl": 1,
    "brk": 1.0,
    "last": true,
-   "start": 35.169,
-   "end": 35.58
+   "start": 15.109,
+   "end": 15.32
   },
   {
-   "seg": "F",
-   "text": "Each",
-   "key": "each",
+   "seg": "C",
+   "text": "First",
+   "key": "first",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 35.9,
-   "end": 36.163
+   "start": 15.65,
+   "end": 16.07
   },
   {
-   "seg": "F",
-   "text": "cell",
-   "key": "cell",
+   "seg": "C",
+   "text": "comes",
+   "key": "comes",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 36.163,
-   "end": 36.426
+   "start": 16.07,
+   "end": 16.49
   },
   {
-   "seg": "F",
-   "text": "turns",
-   "key": "turns",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 36.426,
-   "end": 36.689
-  },
-  {
-   "seg": "F",
+   "seg": "C",
    "text": "light",
    "key": "light",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 36.689,
-   "end": 36.951
+   "start": 16.49,
+   "end": 16.91
   },
   {
-   "seg": "F",
-   "text": "into",
-   "key": "into",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 36.951,
-   "end": 37.379
-  },
-  {
-   "seg": "F",
-   "text": "an",
-   "key": "an",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 37.379,
-   "end": 37.641
-  },
-  {
-   "seg": "F",
-   "text": "electric",
-   "key": "electric",
-   "syl": 3,
-   "brk": 0.0,
-   "last": false,
-   "start": 37.641,
-   "end": 38.233
-  },
-  {
-   "seg": "F",
-   "text": "signal.",
-   "key": "signal",
-   "syl": 2,
-   "brk": 1.0,
-   "last": false,
-   "start": 38.233,
-   "end": 38.66
-  },
-  {
-   "seg": "F",
-   "text": "About",
-   "key": "about",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 38.93,
-   "end": 39.329
-  },
-  {
-   "seg": "F",
-   "text": "1",
-   "key": "1",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 39.329,
-   "end": 39.575
-  },
-  {
-   "seg": "F",
-   "text": "million",
-   "key": "million",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 39.575,
-   "end": 39.974
-  },
-  {
-   "seg": "F",
-   "text": "nerve",
-   "key": "nerve",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 39.974,
-   "end": 40.22
-  },
-  {
-   "seg": "F",
-   "text": "fibers",
-   "key": "fibers",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 40.22,
-   "end": 40.619
-  },
-  {
-   "seg": "F",
-   "text": "carry",
-   "key": "carry",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 40.619,
-   "end": 41.018
-  },
-  {
-   "seg": "F",
-   "text": "it",
-   "key": "it",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 41.018,
-   "end": 41.264
-  },
-  {
-   "seg": "F",
-   "text": "down",
-   "key": "down",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 41.264,
-   "end": 41.509
-  },
-  {
-   "seg": "F",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 41.509,
-   "end": 41.755
-  },
-  {
-   "seg": "F",
-   "text": "optic",
-   "key": "optic",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 41.755,
-   "end": 42.154
-  },
-  {
-   "seg": "F",
-   "text": "nerve.",
-   "key": "nerve",
-   "syl": 1,
-   "brk": 1.0,
-   "last": true,
-   "start": 42.154,
-   "end": 42.4
-  },
-  {
-   "seg": "G",
-   "text": "Where",
-   "key": "where",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 42.75,
-   "end": 43.0
-  },
-  {
-   "seg": "G",
-   "text": "that",
-   "key": "that",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 43.0,
-   "end": 43.25
-  },
-  {
-   "seg": "G",
-   "text": "nerve",
-   "key": "nerve",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 43.25,
-   "end": 43.5
-  },
-  {
-   "seg": "G",
-   "text": "leaves",
-   "key": "leaves",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 43.5,
-   "end": 43.75
-  },
-  {
-   "seg": "G",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 43.75,
-   "end": 44.0
-  },
-  {
-   "seg": "G",
-   "text": "eye,",
-   "key": "eye",
-   "syl": 1,
-   "brk": 0.45,
-   "last": false,
-   "start": 44.0,
-   "end": 44.25
-  },
-  {
-   "seg": "G",
-   "text": "there",
-   "key": "there",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 44.38,
-   "end": 44.615
-  },
-  {
-   "seg": "G",
-   "text": "are",
-   "key": "are",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 44.615,
-   "end": 44.85
-  },
-  {
-   "seg": "G",
-   "text": "no",
-   "key": "no",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 44.85,
-   "end": 45.085
-  },
-  {
-   "seg": "G",
-   "text": "cells",
-   "key": "cells",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 45.085,
-   "end": 45.32
-  },
-  {
-   "seg": "G",
-   "text": "at",
-   "key": "at",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 45.32,
-   "end": 45.555
-  },
-  {
-   "seg": "G",
-   "text": "all.",
-   "key": "all",
+   "seg": "C",
+   "text": "sleep.",
+   "key": "sleep",
    "syl": 1,
    "brk": 1.0,
    "last": false,
-   "start": 45.555,
-   "end": 45.79
+   "start": 16.91,
+   "end": 17.33
   },
   {
-   "seg": "G",
-   "text": "That's",
-   "key": "that's",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 46.13,
-   "end": 46.398
-  },
-  {
-   "seg": "G",
-   "text": "your",
-   "key": "your",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 46.398,
-   "end": 46.665
-  },
-  {
-   "seg": "G",
-   "text": "blind",
-   "key": "blind",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 46.665,
-   "end": 46.933
-  },
-  {
-   "seg": "G",
-   "text": "spot,",
-   "key": "spot",
-   "syl": 1,
-   "brk": 0.45,
-   "last": false,
-   "start": 46.933,
-   "end": 47.2
-  },
-  {
-   "seg": "G",
-   "text": "and",
-   "key": "and",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 47.4,
-   "end": 47.654
-  },
-  {
-   "seg": "G",
-   "text": "your",
-   "key": "your",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 47.654,
-   "end": 47.909
-  },
-  {
-   "seg": "G",
-   "text": "brain",
-   "key": "brain",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 47.909,
-   "end": 48.163
-  },
-  {
-   "seg": "G",
-   "text": "quietly",
-   "key": "quietly",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 48.163,
-   "end": 48.577
-  },
-  {
-   "seg": "G",
-   "text": "fills",
-   "key": "fills",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 48.577,
-   "end": 48.831
-  },
-  {
-   "seg": "G",
-   "text": "it",
-   "key": "it",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 48.831,
-   "end": 49.086
-  },
-  {
-   "seg": "G",
-   "text": "in.",
-   "key": "in",
-   "syl": 1,
-   "brk": 1.0,
-   "last": true,
-   "start": 49.086,
-   "end": 49.34
-  },
-  {
-   "seg": "H",
-   "text": "And",
-   "key": "and",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 49.76,
-   "end": 49.973
-  },
-  {
-   "seg": "H",
-   "text": "the",
-   "key": "the",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 49.973,
-   "end": 50.187
-  },
-  {
-   "seg": "H",
-   "text": "flip?",
-   "key": "flip",
-   "syl": 1,
-   "brk": 1.0,
-   "last": false,
-   "start": 50.187,
-   "end": 50.4
-  },
-  {
-   "seg": "H",
+   "seg": "C",
    "text": "Your",
    "key": "your",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 50.68,
-   "end": 50.929
+   "start": 17.59,
+   "end": 17.915
+  },
+  {
+   "seg": "C",
+   "text": "heart",
+   "key": "heart",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 17.915,
+   "end": 18.241
+  },
+  {
+   "seg": "C",
+   "text": "slows,",
+   "key": "slows",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 18.241,
+   "end": 18.566
+  },
+  {
+   "seg": "C",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.566,
+   "end": 18.891
+  },
+  {
+   "seg": "C",
+   "text": "body",
+   "key": "body",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.891,
+   "end": 19.42
+  },
+  {
+   "seg": "C",
+   "text": "cools,",
+   "key": "cools",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 19.42,
+   "end": 19.745
+  },
+  {
+   "seg": "C",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 19.745,
+   "end": 20.07
+  },
+  {
+   "seg": "C",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 20.07,
+   "end": 20.396
+  },
+  {
+   "seg": "C",
+   "text": "brain",
+   "key": "brain",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 20.396,
+   "end": 20.721
+  },
+  {
+   "seg": "C",
+   "text": "waves",
+   "key": "waves",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 20.721,
+   "end": 21.046
+  },
+  {
+   "seg": "C",
+   "text": "get",
+   "key": "get",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 21.046,
+   "end": 21.371
+  },
+  {
+   "seg": "C",
+   "text": "slower.",
+   "key": "slower",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 21.371,
+   "end": 21.9
+  },
+  {
+   "seg": "D",
+   "text": "Then",
+   "key": "then",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.23,
+   "end": 22.743
+  },
+  {
+   "seg": "D",
+   "text": "deep",
+   "key": "deep",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.743,
+   "end": 23.257
+  },
+  {
+   "seg": "D",
+   "text": "sleep.",
+   "key": "sleep",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 23.257,
+   "end": 23.77
+  },
+  {
+   "seg": "D",
+   "text": "Huge",
+   "key": "huge",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.03,
+   "end": 24.434
+  },
+  {
+   "seg": "D",
+   "text": "slow",
+   "key": "slow",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.434,
+   "end": 24.838
+  },
+  {
+   "seg": "D",
+   "text": "waves",
+   "key": "waves",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.838,
+   "end": 25.242
+  },
+  {
+   "seg": "D",
+   "text": "roll",
+   "key": "roll",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.242,
+   "end": 25.646
+  },
+  {
+   "seg": "D",
+   "text": "across",
+   "key": "across",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.646,
+   "end": 26.302
+  },
+  {
+   "seg": "D",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 26.302,
+   "end": 26.706
+  },
+  {
+   "seg": "D",
+   "text": "brain.",
+   "key": "brain",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 26.706,
+   "end": 27.11
+  },
+  {
+   "seg": "D",
+   "text": "Your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.41,
+   "end": 27.654
+  },
+  {
+   "seg": "D",
+   "text": "body",
+   "key": "body",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.654,
+   "end": 28.051
+  },
+  {
+   "seg": "D",
+   "text": "releases",
+   "key": "releases",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.051,
+   "end": 28.601
+  },
+  {
+   "seg": "D",
+   "text": "growth",
+   "key": "growth",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.601,
+   "end": 28.846
+  },
+  {
+   "seg": "D",
+   "text": "hormone",
+   "key": "hormone",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.846,
+   "end": 29.243
+  },
+  {
+   "seg": "D",
+   "text": "to",
+   "key": "to",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.243,
+   "end": 29.487
+  },
+  {
+   "seg": "D",
+   "text": "repair",
+   "key": "repair",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.487,
+   "end": 29.884
+  },
+  {
+   "seg": "D",
+   "text": "muscles",
+   "key": "muscles",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.884,
+   "end": 30.281
+  },
+  {
+   "seg": "D",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.281,
+   "end": 30.526
+  },
+  {
+   "seg": "D",
+   "text": "bones.",
+   "key": "bones",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 30.526,
+   "end": 30.77
+  },
+  {
+   "seg": "E",
+   "text": "And",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 31.03,
+   "end": 31.391
+  },
+  {
+   "seg": "E",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 31.391,
+   "end": 31.752
+  },
+  {
+   "seg": "E",
+   "text": "brain",
+   "key": "brain",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 31.752,
+   "end": 32.113
+  },
+  {
+   "seg": "E",
+   "text": "cleans",
+   "key": "cleans",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.113,
+   "end": 32.474
+  },
+  {
+   "seg": "E",
+   "text": "itself.",
+   "key": "itself",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 32.474,
+   "end": 33.06
+  },
+  {
+   "seg": "E",
+   "text": "Fluid",
+   "key": "fluid",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.3,
+   "end": 33.581
+  },
+  {
+   "seg": "E",
+   "text": "flushes",
+   "key": "flushes",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.581,
+   "end": 34.038
+  },
+  {
+   "seg": "E",
+   "text": "through",
+   "key": "through",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 34.038,
+   "end": 34.319
+  },
+  {
+   "seg": "E",
+   "text": "it,",
+   "key": "it",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 34.319,
+   "end": 34.6
+  },
+  {
+   "seg": "E",
+   "text": "washing",
+   "key": "washing",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 34.6,
+   "end": 35.057
+  },
+  {
+   "seg": "E",
+   "text": "out",
+   "key": "out",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.057,
+   "end": 35.338
+  },
+  {
+   "seg": "E",
+   "text": "waste",
+   "key": "waste",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.338,
+   "end": 35.619
+  },
+  {
+   "seg": "E",
+   "text": "built",
+   "key": "built",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.619,
+   "end": 35.9
+  },
+  {
+   "seg": "E",
+   "text": "up",
+   "key": "up",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.9,
+   "end": 36.181
+  },
+  {
+   "seg": "E",
+   "text": "during",
+   "key": "during",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 36.181,
+   "end": 36.638
+  },
+  {
+   "seg": "E",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 36.638,
+   "end": 36.919
+  },
+  {
+   "seg": "E",
+   "text": "day.",
+   "key": "day",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 36.919,
+   "end": 37.2
+  },
+  {
+   "seg": "F",
+   "text": "Then",
+   "key": "then",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.66,
+   "end": 38.14
+  },
+  {
+   "seg": "F",
+   "text": "REM",
+   "key": "rem",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.14,
+   "end": 38.62
+  },
+  {
+   "seg": "F",
+   "text": "sleep.",
+   "key": "sleep",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 38.62,
+   "end": 39.1
+  },
+  {
+   "seg": "F",
+   "text": "Your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.41,
+   "end": 39.641
+  },
+  {
+   "seg": "F",
+   "text": "eyes",
+   "key": "eyes",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.641,
+   "end": 39.871
+  },
+  {
+   "seg": "F",
+   "text": "dart",
+   "key": "dart",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.871,
+   "end": 40.102
+  },
+  {
+   "seg": "F",
+   "text": "under",
+   "key": "under",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.102,
+   "end": 40.476
+  },
+  {
+   "seg": "F",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.476,
+   "end": 40.707
+  },
+  {
+   "seg": "F",
+   "text": "eyelids",
+   "key": "eyelids",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.707,
+   "end": 41.082
+  },
+  {
+   "seg": "F",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.082,
+   "end": 41.312
+  },
+  {
+   "seg": "F",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.312,
+   "end": 41.543
+  },
+  {
+   "seg": "F",
+   "text": "brain",
+   "key": "brain",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.543,
+   "end": 41.773
+  },
+  {
+   "seg": "F",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.773,
+   "end": 42.004
+  },
+  {
+   "seg": "F",
+   "text": "almost",
+   "key": "almost",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 42.004,
+   "end": 42.378
+  },
+  {
+   "seg": "F",
+   "text": "as",
+   "key": "as",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 42.378,
+   "end": 42.609
+  },
+  {
+   "seg": "F",
+   "text": "active",
+   "key": "active",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 42.609,
+   "end": 42.984
+  },
+  {
+   "seg": "F",
+   "text": "as",
+   "key": "as",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 42.984,
+   "end": 43.214
+  },
+  {
+   "seg": "F",
+   "text": "when",
+   "key": "when",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 43.214,
+   "end": 43.445
+  },
+  {
+   "seg": "F",
+   "text": "you're",
+   "key": "you're",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 43.445,
+   "end": 43.675
+  },
+  {
+   "seg": "F",
+   "text": "awake.",
+   "key": "awake",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 43.675,
+   "end": 44.05
+  },
+  {
+   "seg": "F",
+   "text": "This",
+   "key": "this",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.35,
+   "end": 44.614
+  },
+  {
+   "seg": "F",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.614,
+   "end": 44.878
+  },
+  {
+   "seg": "F",
+   "text": "when",
+   "key": "when",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.878,
+   "end": 45.142
+  },
+  {
+   "seg": "F",
+   "text": "you",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 45.142,
+   "end": 45.406
+  },
+  {
+   "seg": "F",
+   "text": "dream.",
+   "key": "dream",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 45.406,
+   "end": 45.67
+  },
+  {
+   "seg": "G",
+   "text": "But",
+   "key": "but",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 45.96,
+   "end": 46.243
+  },
+  {
+   "seg": "G",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.243,
+   "end": 46.525
+  },
+  {
+   "seg": "G",
+   "text": "body",
+   "key": "body",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.525,
+   "end": 46.985
+  },
+  {
+   "seg": "G",
+   "text": "stays",
+   "key": "stays",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.985,
+   "end": 47.267
+  },
+  {
+   "seg": "G",
+   "text": "still.",
+   "key": "still",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 47.267,
+   "end": 47.55
+  },
+  {
+   "seg": "G",
+   "text": "Your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 47.86,
+   "end": 48.121
+  },
+  {
+   "seg": "G",
+   "text": "brain",
+   "key": "brain",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.121,
+   "end": 48.382
+  },
+  {
+   "seg": "G",
+   "text": "switches",
+   "key": "switches",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.382,
+   "end": 48.806
+  },
+  {
+   "seg": "G",
+   "text": "off",
+   "key": "off",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.806,
+   "end": 49.067
+  },
+  {
+   "seg": "G",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.067,
+   "end": 49.328
+  },
+  {
+   "seg": "G",
+   "text": "muscles,",
+   "key": "muscles",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 49.328,
+   "end": 49.753
+  },
+  {
+   "seg": "G",
+   "text": "so",
+   "key": "so",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.753,
+   "end": 50.014
+  },
+  {
+   "seg": "G",
+   "text": "you",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.014,
+   "end": 50.275
+  },
+  {
+   "seg": "G",
+   "text": "can't",
+   "key": "can't",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.275,
+   "end": 50.536
+  },
+  {
+   "seg": "G",
+   "text": "act",
+   "key": "act",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.536,
+   "end": 50.797
+  },
+  {
+   "seg": "G",
+   "text": "out",
+   "key": "out",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.797,
+   "end": 51.058
+  },
+  {
+   "seg": "G",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.058,
+   "end": 51.319
+  },
+  {
+   "seg": "G",
+   "text": "dreams.",
+   "key": "dreams",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 51.319,
+   "end": 51.58
+  },
+  {
+   "seg": "H",
+   "text": "All",
+   "key": "all",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.98,
+   "end": 52.263
+  },
+  {
+   "seg": "H",
+   "text": "night,",
+   "key": "night",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 52.263,
+   "end": 52.545
+  },
+  {
+   "seg": "H",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.545,
+   "end": 52.828
   },
   {
    "seg": "H",
@@ -1489,98 +1449,18 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 50.929,
-   "end": 51.178
+   "start": 52.828,
+   "end": 53.11
   },
   {
    "seg": "H",
-   "text": "learned",
-   "key": "learned",
+   "text": "replays",
+   "key": "replays",
    "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 51.178,
-   "end": 51.583
-  },
-  {
-   "seg": "H",
-   "text": "that",
-   "key": "that",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 51.583,
-   "end": 51.832
-  },
-  {
-   "seg": "H",
-   "text": "upside",
-   "key": "upside",
-   "syl": 2,
-   "brk": 0.0,
-   "last": false,
-   "start": 51.832,
-   "end": 52.237
-  },
-  {
-   "seg": "H",
-   "text": "down",
-   "key": "down",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 52.237,
-   "end": 52.486
-  },
-  {
-   "seg": "H",
-   "text": "is",
-   "key": "is",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 52.486,
-   "end": 52.735
-  },
-  {
-   "seg": "H",
-   "text": "normal,",
-   "key": "normal",
-   "syl": 2,
-   "brk": 0.45,
-   "last": false,
-   "start": 52.735,
-   "end": 53.14
-  },
-  {
-   "seg": "H",
-   "text": "so",
-   "key": "so",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 53.33,
-   "end": 53.575
-  },
-  {
-   "seg": "H",
-   "text": "it",
-   "key": "it",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 53.575,
-   "end": 53.82
-  },
-  {
-   "seg": "H",
-   "text": "reads",
-   "key": "reads",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 53.82,
-   "end": 54.065
+   "start": 53.11,
+   "end": 53.57
   },
   {
    "seg": "H",
@@ -1589,18 +1469,58 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 54.065,
-   "end": 54.309
+   "start": 53.57,
+   "end": 53.852
   },
   {
    "seg": "H",
-   "text": "picture",
-   "key": "picture",
+   "text": "day",
+   "key": "day",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.852,
+   "end": 54.135
+  },
+  {
+   "seg": "H",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 54.135,
+   "end": 54.417
+  },
+  {
+   "seg": "H",
+   "text": "stores",
+   "key": "stores",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 54.417,
+   "end": 54.7
+  },
+  {
+   "seg": "H",
+   "text": "what",
+   "key": "what",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 54.7,
+   "end": 54.982
+  },
+  {
+   "seg": "H",
+   "text": "matters",
+   "key": "matters",
    "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 54.309,
-   "end": 54.707
+   "start": 54.982,
+   "end": 55.442
   },
   {
    "seg": "H",
@@ -1609,18 +1529,108 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 54.707,
-   "end": 54.952
+   "start": 55.442,
+   "end": 55.724
   },
   {
    "seg": "H",
-   "text": "upright.",
-   "key": "upright",
-   "syl": 2,
+   "text": "memories.",
+   "key": "memories",
+   "syl": 3,
+   "brk": 1.0,
+   "last": false,
+   "start": 55.724,
+   "end": 56.36
+  },
+  {
+   "seg": "H",
+   "text": "That's",
+   "key": "that's",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.62,
+   "end": 56.85
+  },
+  {
+   "seg": "H",
+   "text": "why",
+   "key": "why",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.85,
+   "end": 57.08
+  },
+  {
+   "seg": "H",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.08,
+   "end": 57.31
+  },
+  {
+   "seg": "H",
+   "text": "night",
+   "key": "night",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.31,
+   "end": 57.54
+  },
+  {
+   "seg": "H",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.54,
+   "end": 57.77
+  },
+  {
+   "seg": "H",
+   "text": "sleep",
+   "key": "sleep",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.77,
+   "end": 58.0
+  },
+  {
+   "seg": "H",
+   "text": "helps",
+   "key": "helps",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 58.0,
+   "end": 58.23
+  },
+  {
+   "seg": "H",
+   "text": "you",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 58.23,
+   "end": 58.46
+  },
+  {
+   "seg": "H",
+   "text": "learn.",
+   "key": "learn",
+   "syl": 1,
    "brk": 1.0,
    "last": true,
-   "start": 54.952,
-   "end": 55.35
+   "start": 58.46,
+   "end": 58.69
   },
   {
    "seg": "K",
@@ -1629,18 +1639,18 @@
    "syl": 1,
    "brk": 0.7,
    "last": false,
-   "start": 55.83,
-   "end": 56.35
+   "start": 59.16,
+   "end": 59.77
   },
   {
    "seg": "K",
-   "text": "sleep,",
-   "key": "sleep",
+   "text": "blood,",
+   "key": "blood",
    "syl": 1,
    "brk": 0.45,
    "last": false,
-   "start": 56.5,
-   "end": 56.756
+   "start": 60.06,
+   "end": 60.58
   },
   {
    "seg": "K",
@@ -1649,78 +1659,68 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 56.756,
-   "end": 57.011
+   "start": 60.68,
+   "end": 60.941
   },
   {
    "seg": "K",
-   "text": "what",
-   "key": "what",
+   "text": "the",
+   "key": "the",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 57.011,
-   "end": 57.267
+   "start": 60.941,
+   "end": 61.203
   },
   {
    "seg": "K",
-   "text": "your",
-   "key": "your",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 57.267,
-   "end": 57.522
-  },
-  {
-   "seg": "K",
-   "text": "brain",
-   "key": "brain",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 57.522,
-   "end": 57.778
-  },
-  {
-   "seg": "K",
-   "text": "does",
-   "key": "does",
-   "syl": 1,
-   "brk": 0.0,
-   "last": false,
-   "start": 57.778,
-   "end": 58.034
-  },
-  {
-   "seg": "K",
-   "text": "while",
-   "key": "while",
+   "text": "river",
+   "key": "river",
    "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 58.034,
-   "end": 58.449
+   "start": 61.203,
+   "end": 61.628
   },
   {
    "seg": "K",
-   "text": "you're",
-   "key": "you're",
+   "text": "that",
+   "key": "that",
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 58.449,
-   "end": 58.704
+   "start": 61.628,
+   "end": 61.889
   },
   {
    "seg": "K",
-   "text": "out.",
-   "key": "out",
+   "text": "never",
+   "key": "never",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 61.889,
+   "end": 62.314
+  },
+  {
+   "seg": "K",
+   "text": "stops",
+   "key": "stops",
    "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 62.314,
+   "end": 62.575
+  },
+  {
+   "seg": "K",
+   "text": "flowing.",
+   "key": "flowing",
+   "syl": 2,
    "brk": 1.0,
    "last": false,
-   "start": 58.704,
-   "end": 58.96
+   "start": 62.575,
+   "end": 63.0
   },
   {
    "seg": "K",
@@ -1729,8 +1729,8 @@
    "syl": 2,
    "brk": 0.0,
    "last": false,
-   "start": 59.31,
-   "end": 59.704
+   "start": 63.27,
+   "end": 63.664
   },
   {
    "seg": "K",
@@ -1739,8 +1739,8 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 59.704,
-   "end": 59.946
+   "start": 63.664,
+   "end": 63.906
   },
   {
    "seg": "K",
@@ -1749,18 +1749,18 @@
    "syl": 1,
    "brk": 0.0,
    "last": false,
-   "start": 59.946,
-   "end": 60.188
+   "start": 63.906,
+   "end": 64.148
   },
   {
    "seg": "K",
-   "text": "8!",
-   "key": "8",
+   "text": "9!",
+   "key": "9",
    "syl": 1,
    "brk": 1.0,
    "last": true,
-   "start": 60.188,
-   "end": 60.43
+   "start": 64.148,
+   "end": 64.39
   }
  ]
 }

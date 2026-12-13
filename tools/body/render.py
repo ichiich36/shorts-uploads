@@ -1,4 +1,4 @@
-"""How Your Body Works - Part 7: The Eyes.  python3 render.py stills t... | range a b out.mp4"""
+"""How Your Body Works - Part 8: Sleep.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -55,18 +55,8 @@ CART = (130, 196, 230)
 
 
 
-UPS_A, UPR_A, WHO_A, FLIP_A, PART_S = ws('A', 'upside'), ws('A', 'upright'), ws('A', 'who'), ws('A', 'flips'), ws('A', 'part')
-CORNEA_B, PUPIL_B, SHRINK_B, BRIGHT_B, WIDEN_B, DARK_B = (ws('B', 'cornea'), ws('B', 'pupil'), ws('B', 'shrinks'), ws('B', 'bright'),
-                                                          ws('B', 'widens'), ws('B', 'dark'))
-LENS_C, BENDS_C, SQZ_C, CLOSE_C, FLAT_C, FAR_C = (ws('C', 'lens'), ws('C', 'bends'), ws('C', 'squeeze'), ws('C', 'close'),
-                                                  ws('C', 'flatten'), ws('C', 'far'))
-FOC_D, RET_D, UPS_D, DOWN_D = ws('D', 'focuses'), ws('D', 'retina'), ws('D', 'upside'), ws('D', 'down')
-N120_E, ROD_E, DIM_E, N6_E, CONES_E, COLOR_E = ws('E', '120'), ws('E', 'rod'), ws('E', 'dim'), ws('E', '6'), ws('E', 'cones'), ws('E', 'color')
-CELL_F, TURNS_F, SIG_F, N1_F, FIB_F, OPTIC_F = ws('F', 'cell'), ws('F', 'turns'), ws('F', 'signal'), ws('F', '1'), ws('F', 'fibers'), ws('F', 'optic')
-WHERE_G, LEAVES_G, NOCELL_G, BLIND_G, SPOT_G, BRAIN_G, FILLS_G = (ws('G', 'where'), ws('G', 'leaves'), ws('G', 'cells'), ws('G', 'blind'),
-                                                                  ws('G', 'spot'), ws('G', 'brain'), ws('G', 'fills'))
-FLIP_H, LEARN_H, NORMAL_H, READS_H, UPR_H = ws('H', 'flip'), ws('H', 'learned'), ws('H', 'normal'), ws('H', 'reads'), ws('H', 'upright')
-NEXT_K, SLEEP_K, BRAIN_K, OUT_K, FOLLOW_S = ws('K', 'next'), ws('K', 'sleep'), ws('K', 'brain'), ws('K', 'out'), ws('K', 'follow')
+PART_S = ws('A', 'part')
+NEXT_K, RIVER_K, FOLLOW_S = ws('K', 'next'), ws('K', 'river'), ws('K', 'follow')
 
 def ramp(t, t0, d=0.3):
     return min(1.0, max(0.0, (t - t0) / d))
@@ -102,35 +92,34 @@ def win(t, t0, t1, d=0.25):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW YOUR BODY WORKS', ROSE)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 6: ', WHITE), ('THE STOMACH', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 8: ', WHITE), ('SLEEP', YEL)], font(F_BLACK, 76)))
 
 
 SPR_SERIES = text_sprite([('HOW YOUR BODY WORKS', ROSE)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 7: ', WHITE), ('THE EYES', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 8: ', WHITE), ('SLEEP', YEL)], font(F_BLACK, 76)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('WHO FLIPS THE PICTURE?', YEL)),
-          (PART_S, T['B'], badge('YOUR LIVING CAMERA', CYAN)),
-          (T['B'], T['C'], badge('THE PUPIL ADJUSTS', YEL)),
-          (T['C'], T['D'], badge('THE LENS FOCUSES', CYAN)),
-          (T['D'], T['E'], badge('THE IMAGE LANDS UPSIDE DOWN', ROSE)),
-          (T['E'], T['F'], badge('RODS AND CONES', YEL)),
-          (T['F'], T['G'], badge('LIGHT BECOMES SIGNALS', CYAN)),
-          (T['G'], T['H'], badge('YOUR BLIND SPOT', ROSE)),
-          (T['H'], T['K'], badge('THE BRAIN FLIPS IT BACK', YEL)),
-          (T['K'], 1e9, badge('NEXT: SLEEP', ROSE))]
+BADGES = [(0.0, PART_S, badge('WHAT IS YOUR BRAIN DOING?', YEL)),
+          (PART_S, T['B'], badge('YOUR NIGHTLY SHUTDOWN', CYAN)),
+          (T['B'], T['C'], badge('90-MINUTE CYCLES', YEL)),
+          (T['C'], T['D'], badge('STAGE 1: LIGHT SLEEP', CYAN)),
+          (T['D'], T['E'], badge('STAGE 2: DEEP SLEEP', VIOLET)),
+          (T['E'], T['F'], badge('THE BRAIN CLEANS ITSELF', CYAN)),
+          (T['F'], T['G'], badge('STAGE 3: REM SLEEP', ROSE)),
+          (T['G'], T['H'], badge('BODY SWITCHED OFF', RED)),
+          (T['H'], T['K'], badge('MEMORIES GET STORED', YEL)),
+          (T['K'], 1e9, badge('NEXT: BLOOD', ROSE))]
 
 SPR_HEAD1 = fit(text_sprite([('YOUR', WHITE)], font(F_BLACK, 110), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('EYES', YEL)], font(F_BLACK, 150), shadow=0.8))
-SPR_PART8 = fit(text_sprite([('PART 8: ', WHITE), ('SLEEP', YEL)], font(F_BLACK, 74)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 8', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
-TX_UPS = fit(text_sprite([('THEY SEE IT ', WHITE), ('UPSIDE DOWN', ROSE)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
-TX_UPR = fit(text_sprite([('YOU SEE IT ', WHITE), ('UPRIGHT', GREEN)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
-BIG_WHO = fit(text_sprite([('WHO FLIPS IT?', YEL)], font(F_BLACK, 120), stroke=6, shadow=0.8), 990)
+SPR_HEAD2 = fit(text_sprite([('SLEEP', YEL)], font(F_BLACK, 150), shadow=0.8))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 9', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
+TX_ASLEEP = fit(text_sprite([('1/3 OF LIFE ', WHITE), ('ASLEEP', VIOLET)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
+TX_NEVER = fit(text_sprite([('BRAIN NEVER ', WHITE), ('SWITCHES OFF', GREEN)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
+BIG_WHAT = fit(text_sprite([('SO WHAT IS IT DOING?', YEL)], font(F_BLACK, 90), stroke=6, shadow=0.8), 990)
 
 _tx = {}
 
@@ -309,302 +298,266 @@ def beaker(img, glow, cx, cy, vol, k=1.0, col=ACID, vmax=1.5, h=300, w=180):
 
 
 
-# ================================================================== EYE SCENES
-EYE_BG = (22, 36, 66)
 SCL = (236, 240, 246)
 IRIS = (70, 150, 226)
-LENSC = (176, 214, 244)
-NERVE = (240, 200, 120)
-RET = ROSE
-TREE_H = 80
+# ================================================================== SLEEP SCENES
+BRAIN_X = lambda cx, cy, s: Xf(cx, cy, s)
+WAVE_C = (130, 200, 255)
+MOONC = YEL
+FLUID = (96, 190, 255)
+WASTE = (176, 120, 70)
 
 
-def EP(cx, cy, s):
-    return lambda x, y: (cx + x * s, cy + y * s)
+def eeg(img, glow, x0, x1, y, amp, freq, t, col, th=7, k=1.0, noise=0.0):
+    xs = np.linspace(x0, x1, 150)
+    ph = (xs - x0) / (x1 - x0)
+    ys = y + amp * np.sin(ph * freq * 2 * math.pi - t * 5) * (0.5 + 0.5 * np.sin(ph * math.pi)) \
+        + noise * amp * np.sin(ph * freq * 7.3 * 2 * math.pi + t * 9) * 0.35
+    pts = np.stack([xs, ys], 1)
+    polyline(img, pts, C3(col, k), th)
+    polyline(glow, pts / 2, C3(col, 0.5 * k), 5, s=1.0) if False else None
+    return pts
 
 
-def eye_geom(cx, cy, s, pupil=0.5, fat=0.5, squeeze=0.0, k=1.0, glow=None, ret_glow=0.0):
-    """side view eye, cornea to the left. local coords centred on the eyeball (R=215). returns point helper"""
-    p = EP(cx, cy, s)
-    R = 215
-    circle(img_g[0], cx, cy, (R + 7) * s, C3((150, 160, 178), k)) if False else None
-    return p
+def stars(img, t, k=1.0):
+    rng = np.random.default_rng(3)
+    for i in range(26):
+        x, y = rng.uniform(70, 1010), rng.uniform(430, 1240)
+        tw = 0.5 + 0.5 * math.sin(t * 2 + i)
+        circle(img, x, y, 2 + 2 * rng.random(), C3(WHITE, 0.35 * k * (0.5 + 0.5 * tw)))
 
 
-def draw_eye_full(img, glow, cx, cy, s, pupil=0.5, fat=0.5, squeeze=0.0, k=1.0, ret_glow=0.0, spot=False):
-    p = EP(cx, cy, s)
-    R = 215
-    # optic nerve behind
-    tube(img, [p(R - 20, 50), p(R + 50, 66), p(R + 130, 62)], 36 * s, NERVE, k)
-    circle(img, cx, cy, (R + 7) * s, C3((150, 160, 178), k))
-    circle(img, cx, cy, R * s, C3(SCL, k))
-    circle(img, cx + 8 * s, cy, (R - 16) * s, C3(EYE_BG, k))
-    # retina (back wall)
-    fline(img, np.array([p(R - 16 + 8 - 0 + (-(R - 16)) + (R - 16) * math.cos(a), (R - 16) * math.sin(a))
-                         for a in np.linspace(-1.05, 1.05, 30)]), C3(RET, k), 12 * s)
-    if ret_glow > 0:
-        fline(glow, np.array([p(R - 8 + (R - 16) * (math.cos(a) - 1), (R - 16) * math.sin(a)) for a in np.linspace(-1.05, 1.05, 30)]) / 2,
-              C3(RET, 0.7 * ret_glow * k), 8)
-    # cornea bulge
-    cv2.ellipse(img, P(*p(-R + 6, 0)), (int(44 * s * SC), int(100 * s * SC)), 0, 90, 270, C3((190, 226, 250), k), max(2, int(8 * s)),
-                cv2.LINE_AA, SH)
-    # iris with pupil gap
-    half = 14 + 62 * pupil
-    xi = -R + 78
-    for sg in (-1, 1):
-        line(img, *p(xi, sg * half), *p(xi, sg * 118), C3(IRIS, k), 26 * s)
-        circle(img, *p(xi, sg * half), 13 * s, C3(IRIS, k))
-    # lens
-    fx = 14 + 26 * fat
-    cv2.ellipse(img, P(*p(-R + 128, 0)), (int(fx * s * SC), int((64 - 6 * fat) * s * SC)), 0, 0, 360, C3(LENSC, k), -1, cv2.LINE_AA, SH)
-    cv2.ellipse(img, P(*p(-R + 128, 0)), (int(fx * s * SC), int((64 - 6 * fat) * s * SC)), 0, 0, 360, C3(WHITE, k), max(2, int(4 * s)),
-                cv2.LINE_AA, SH)
-    # ciliary muscles
-    for sg in (-1, 1):
-        w = 20 + 16 * squeeze
-        circle(img, *p(-R + 128, sg * (92 - 10 * squeeze)), w * s, C3(MUSCLE, k))
-        circle(img, *p(-R + 128, sg * (92 - 10 * squeeze)), w * s, C3(MUSCLE_D, k), th=3)
-    if spot:
-        circle(img, *p(R - 20, 52), 22 * s, C3(EYE_BG, k))
-    return p
+def sparks_on_brain(img, glow, X, t, k=1.0, n=7, speed=1.0):
+    for i in range(n):
+        j = int(((t * speed * 2.3) + i * 5) % len(NEURONS))
+        x, y = X.pt(*NEURONS[j])
+        kk = 0.5 + 0.5 * math.sin(t * 6 * speed + i * 2.1)
+        spark(img, glow, x, y, 8, YEL, k * kk)
 
 
-def src_tree(img, x, y, s=1.0, k=1.0):
-    draw_tree_icon(img, x, y, s, 0.0, k)
-
-
-def rays_to_retina(img, glow, p, sx, sy, k=1.0, fx=1.0, inv=True, col=YEL, R=215, lensx=None, kk=1.0):
-    """two bundles from a source top/bottom, through the lens, to the (inverted) point on the retina"""
-    lx = p(-R + 128, 0)[0]
-    for sg in (-1, 1):
-        srcy = sy + sg * 70
-        ty = p(0, -sg * 66)[1] if inv else p(0, sg * 66)[1]
-        tx_ = p(R - 22, 0)[0]
-        for off in (-34, 34):
-            ly = p(0, off)[1]
-            ex = lx + (tx_ - lx) * fx
-            ey = ly + (ty - ly) * fx
-            line(img, sx, srcy, lx, ly, C3(col, 0.75 * k), 4)
-            line(img, lx, ly, ex, ey, C3(col, 0.75 * k), 4)
-    return
-
-
-def picture_on_retina(img, p, s, k=1.0, ang=math.pi, size=0.4):
-    x, y = p(215 - 56, 0)
-    draw_tree_icon(img, x, y, size * s * 1.15, ang, k)
-
-
-# ------------------------------------------------------------------ A hook
 def scene_hook(img, glow, t):
-    cx, cy, s = 650, 870, 1.0
-    p = draw_eye_full(img, glow, cx, cy, s, 0.5 + 0.1 * math.sin(t * 2), 0.5, 0.0, 1.0, 0.5)
-    src_tree(img, 130, cy, 1.0)
-    rays_to_retina(img, glow, p, 200, cy, 1.0, 1.0)
-    picture_on_retina(img, p, s, ramp(t, 0.3, 0.4), math.pi)
-    ang = 180 * ease_io(ramp(t, 0.3, 1.5))
-    counter_box(img, 200, 600, f'{int(ang)}', ROSE, 'DEGREES FLIPPED', 1.0, pop_k(t, UPS_A, 0.4), hw=150)
-    seq_text(img, t, [(-1.0, UPR_A, TX_UPS), (UPR_A, WHO_A, TX_UPR), (WHO_A, 99.0, BIG_WHO)], 540, 1300)
+    stars(img, t)
+    X = Xf(540, 830, 1.0)
+    draw_brain(img, glow, X, 1.0, 0.3 + 0.2 * math.sin(t * 3))
+    sparks_on_brain(img, glow, X, t, 1.0, 9)
+    draw_moon(img, glow, 870, 560, 70, ramp(t, 0.2, 0.4))
+    for j, (zx, zy, zs) in enumerate(((760, 520, 40), (800, 460, 54))):
+        blit(img, tx('Z', WHITE, zs), zx, zy - 8 * math.sin(t * 2 + j), opacity=ramp(t, 0.4 + 0.3 * j, 0.3))
+    counter_box(img, 220, 560, '1/3', VIOLET, 'OF YOUR LIFE', ramp(t, 0.2, 0.3), pop_k(t, ws('A', 'third'), 0.4), hw=150)
+    seq_text(img, t, [(-1.0, ws('A', 'but'), TX_ASLEEP), (ws('A', 'but'), ws('A', 'so'), TX_NEVER), (ws('A', 'so'), 99.0, BIG_WHAT)], 540, 1300)
 
 
 def scene_title(img, glow, t):
+    stars(img, t)
     k = ease_out3((t - PART_S + 0.1) / 0.3)
     blit(img, SPR_HEAD1, 540, 600, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
-    blit(img, SPR_HEAD2, 540, 760, opacity=k2, scale=2.0 - k2)
-    sc = 0.78 + 0.02 * math.sin(t * 3)
-    blink = max(0.0, 1 - abs(((t * 0.4) % 1.0) - 0.5) * 30)
-    draw_eye_full(img, glow, 520, 1090, sc, 0.45 + 0.2 * math.sin(t * 2), 0.5, 0.0, 1.0, 0.0)
+    blit(img, SPR_HEAD2, 540, 780, opacity=k2, scale=2.0 - k2)
+    draw_moon(img, glow, 540, 1060, 130 + 5 * math.sin(t * 2), 1.0)
+    for j, (zx, zy, zs) in enumerate(((680, 960, 60), (760, 880, 80), (860, 790, 100))):
+        blit(img, tx('Z', WHITE, zs), zx, zy - 8 * math.sin(t * 2 + j), opacity=ramp(t, PART_S + 0.3 * j, 0.3))
 
 
-# ------------------------------------------------------------------ B cornea + pupil
-def scene_pupil(img, glow, t):
-    cx, cy, s = 600, 900, 1.15
-    pu = 0.55 - 0.45 * eramp(t, SHRINK_B - 0.1, 0.5) + 0.8 * eramp(t, WIDEN_B - 0.1, 0.6)
-    pu = min(1.0, max(0.05, pu))
-    bright = ramp(t, BRIGHT_B - 0.5, 0.3) * (1 - ramp(t, WIDEN_B - 0.4, 0.4))
-    p = draw_eye_full(img, glow, cx, cy, s, pu, 0.4, 0.0, 1.0, 0.3 + bright)
-    n = int(2 + 6 * (0.3 + bright))
-    for j in range(n):
-        y = cy + (j - (n - 1) / 2) * 38
-        line(img, 150, y, p(-215 - 8, 0)[0] + 6, y, C3(YEL, 0.8), 4)
-    circle(img, 100, cy, 40 + 14 * bright, C3(YEL, 1.0))
-    circle(glow, 50, cy / 2, 50 + 30 * bright, C3(YEL, 0.6 * (0.4 + bright)), s=1.0)
-    if t >= DARK_B - 0.1:
-        blend_draw(img, 0.0, lambda i: None)
-    chip(img, 330, 600, tx('CORNEA', LENSC, 40), LENSC, ramp(t, CORNEA_B - 0.1, 0.25), pop_k(t, CORNEA_B))
-    chip(img, 830, 1250, tx('PUPIL', IRIS, 40), IRIS, ramp(t, PUPIL_B - 0.1, 0.25), pop_k(t, PUPIL_B))
-    chip(img, 330, 1250, tx('BRIGHT: SMALL', YEL, 38), YEL, ramp(t, SHRINK_B - 0.1, 0.25) * (1 - ramp(t, WIDEN_B - 0.5, 0.2)),
-         pop_k(t, SHRINK_B))
-    chip(img, 330, 1250, tx('DARK: WIDE', BLUE_T, 38), BLUE_T, ramp(t, WIDEN_B - 0.1, 0.25), pop_k(t, WIDEN_B))
+HYP = [0.0, 0.25, 0.7, 1.0, 0.7, 0.35, 0.0]   # stage depth over one cycle (0 awake .. 1 deep)
 
 
-# ------------------------------------------------------------------ C lens
-def scene_lens(img, glow, t):
-    cx, cy, s = 620, 900, 1.15
-    near = ramp(t, CLOSE_C - 0.4, 0.4) * (1 - ramp(t, FAR_C - 0.9, 0.5))
-    far = ramp(t, FAR_C - 0.9, 0.5)
-    fat = 0.5
-    if t >= LENS_C:
-        fat = 0.5 + 0.5 * ease_io(near) - 0.45 * ease_io(far)
-    sq = max(0.0, (fat - 0.5) * 2)
-    sq = max(sq, 0.4 * ramp(t, SQZ_C - 0.1, 0.3) * (1 if far < 0.5 else 0.0))
-    p = draw_eye_full(img, glow, cx, cy, s, 0.5, fat, sq, 1.0, 0.0)
-    if far < 0.5:
-        src_tree(img, 130, cy, 1.0 + 0.4 * near)
-        rays_to_retina(img, glow, p, 230, cy, 1.0, 1.0)
-    else:
-        src_tree(img, 130, cy, 0.5)
-        rays_to_retina(img, glow, p, 200, cy, 1.0, 1.0)
-    chip(img, 330, 640, tx('LENS', LENSC, 40), LENSC, ramp(t, LENS_C - 0.1, 0.25), pop_k(t, LENS_C))
-    chip(img, 800, 640, tx('MUSCLES', MUSCLE, 40), MUSCLE, ramp(t, SQZ_C - 0.4, 0.25), pop_k(t, SQZ_C - 0.3))
-    chip(img, 330, 1250, tx('CLOSE: ROUND', GREEN, 38), GREEN, ramp(t, CLOSE_C - 0.4, 0.25) * (1 - far), pop_k(t, CLOSE_C))
-    chip(img, 330, 1250, tx('FAR: FLAT', BLUE_T, 38), BLUE_T, far, pop_k(t, FLAT_C))
+def hyp_pts(x0, x1, y0, y1, ncyc, upto=1.0):
+    n = 240
+    xs = np.linspace(x0, x1, n)
+    ys = []
+    for i in range(n):
+        u = (i / (n - 1)) * ncyc
+        f = u % 1.0
+        d = np.interp(f * (len(HYP) - 1), range(len(HYP)), HYP)
+        rem = bump(f, 0.88, 0.05) * 0.55 if False else 0
+        ys.append(y0 + (y1 - y0) * d)
+    m = max(2, int(n * upto))
+    return np.stack([xs, ys], 1)[:m]
 
 
-# ------------------------------------------------------------------ D picture lands upside down
-def scene_retina(img, glow, t):
-    cx, cy, s = 600, 880, 1.15
-    p = draw_eye_full(img, glow, cx, cy, s, 0.5, 0.5, 0.0, 1.0, ramp(t, FOC_D, 0.4))
-    src_tree(img, 130, cy, 1.0)
-    rays_to_retina(img, glow, p, 200, cy, 1.0, ease_io(ramp(t, FOC_D - 0.2, 0.7)))
-    kr = ramp(t, RET_D, 0.4)
-    ang = math.pi * ease_io(ramp(t, UPS_D - 0.8, 0.9)) if False else math.pi
-    picture_on_retina(img, p, s, kr, ang, 0.55)
-    chip(img, 830, 590, tx('RETINA', ROSE, 40), ROSE, ramp(t, RET_D - 0.1, 0.25), pop_k(t, RET_D))
-    chip(img, 540, 1290, tx('UPSIDE DOWN!', YEL, 46), YEL, ramp(t, UPS_D - 0.1, 0.25), pop_k(t, UPS_D))
+def scene_cycles(img, glow, t):
+    stars(img, t, 0.6)
+    t0 = T['B']
+    rrect(img, 70, 600, 1010, 1130, 26, C3(DARK))
+    rrect_outline(img, 70, 600, 1010, 1130, 26, C3(M_DARK), 4)
+    for yy, nm in ((660, 'AWAKE'), (780, 'LIGHT'), (900, 'DEEP')):
+        blit(img, sm(nm, M_HI, 24), 150, yy)
+        line(img, 200, yy, 990, yy, C3(M_DARK), 2)
+    u = ramp(t, t0 + 0.2, TL.duration * 0 + (T['C'] - t0) * 0.9)
+    pts = hyp_pts(215, 985, 650, 930, 5, u)
+    polyline(img, pts, C3(VIOLET), 9)
+    x, y = pts[-1]
+    circle(img, x, y, 13, C3(WHITE))
+    n_c = min(6, 1 + int(u * 5))
+    counter_box(img, 300, 1040, f'{int(90 * min(1, ramp(t, ws("B", "90"), 0.5)))}', VIOLET, 'MINUTES PER CYCLE', ramp(t, t0 + 0.2, 0.3),
+                pop_k(t, ws('B', '90'), 0.4), hw=190)
+    counter_box(img, 740, 1040, f'{n_c}', ROSE, 'CYCLES SO FAR', ramp(t, t0 + 0.2, 0.3), pop_k(t, ws('B', '4'), 0.4), hw=190)
 
 
-# ------------------------------------------------------------------ E rods and cones
-RODS = [(x, 0.3 + 0.7 * ((x * 7) % 5) / 5) for x in range(90, 1000, 36)]
+def scene_light(img, glow, t):
+    stars(img, t, 0.5)
+    X = Xf(540, 760, 0.7)
+    draw_brain(img, glow, X, 1.0, 0.25)
+    sparks_on_brain(img, glow, X, t, 1.0, 5, 0.8)
+    f = 5.5 - 2.5 * ramp(t, ws('C', 'brain'), 2.5)
+    eeg(img, glow, 90, 990, 1080, 70, f, t, WAVE_C)
+    blit(img, sm('BRAIN WAVES', M_HI, 28), 540, 980)
+    mini_heart(img, glow, 250, 1190, 44, RED_B, 1.0, max(0.0, math.sin(t * (7.5 - 3.5 * ramp(t, ws('C', 'heart'), 2.0)))) )
+    chip(img, 560, 1190, tx('HEART SLOWS', WHITE, 36), RED_B, ramp(t, ws('C', 'heart'), 0.25), pop_k(t, ws('C', 'heart')))
+    th = ramp(t, ws('C', 'cools'), 1.5)
+    chip(img, 800, 560, tx('BODY COOLS', CYAN, 34), CYAN, ramp(t, ws('C', 'cools'), 0.25), pop_k(t, ws('C', 'cools')))
 
 
-def scene_cells(img, glow, t):
-    # retina close-up: light from the left? cells row, rods = thin bars, cones = coloured triangles
-    y0 = 960
-    rrect(img, 60, y0 - 190, 1020, y0 + 190, 28, C3((30, 44, 74)))
-    fline(img, np.array([(60, y0 + 160), (1020, y0 + 160)]), C3(ROSE), 20)
-    kr = ramp(t, ROD_E - 0.1, 0.3) if False else 1.0
-    cols = [(248, 100, 100), (110, 220, 130), (110, 150, 255)]
-    n = 0
-    for i, x in enumerate(range(100, 1000, 52)):
-        cone = i % 3 == 1
-        pulse = 0.5 + 0.5 * math.sin(t * 3 + i * 0.8)
-        if cone:
-            col = cols[(i // 3) % 3]
-            ka = ramp(t, N6_E - 0.2, 0.3)
-            c = mixc((110, 120, 140), col, ka)
-            poly(img, [(x, y0 - 70), (x - 20, y0 + 150), (x + 20, y0 + 150)], C3(c))
-            circle(glow, x / 2, (y0 + 20) / 2, 30, C3(col, 0.45 * ka * pulse), s=1.0)
-        else:
-            ka = ramp(t, N120_E - 0.1, 0.3)
-            c = mixc((110, 120, 140), (220, 230, 250), ka)
-            rrect(img, x - 10, y0 - 120, x + 10, y0 + 150, 8, C3(c))
-            circle(glow, x / 2, (y0 + 20) / 2, 20, C3((190, 210, 255), 0.3 * ka * pulse), s=1.0)
-    kd = ramp(t, DIM_E - 0.2, 0.3)
-    n1 = int(120 * ease_io(ramp(t, N120_E - 0.1, 0.9)))
-    n2 = int(6 * ease_io(ramp(t, N6_E - 0.1, 0.5)))
-    counter_box(img, 300, 620, f'{n1} M', (190, 210, 255), 'RODS: DIM LIGHT', ramp(t, N120_E - 0.3, 0.25), pop_k(t, N120_E), hw=190)
-    counter_box(img, 780, 620, f'{n2} M', (248, 120, 120), 'CONES: COLOR', ramp(t, N6_E - 0.3, 0.25), pop_k(t, N6_E), hw=190)
-    chip(img, 540, 1290, tx('RETINA = 126 MILLION SENSORS', YEL, 38), YEL, ramp(t, COLOR_E - 0.3, 0.3), pop_k(t, COLOR_E))
+def scene_deep(img, glow, t):
+    X = Xf(540, 740, 0.7)
+    draw_brain(img, glow, X, 1.0, 0.4)
+    for i in range(3):
+        rr = 120 + ((t * 70 + i * 90) % 270)
+        k = max(0.0, 1 - rr / 390)
+        circle(img, 540, 740, rr, C3(VIOLET, 0.7 * k), th=6)
+    eeg(img, glow, 90, 990, 1080, 90, 1.6, t, VIOLET, 9)
+    blit(img, sm('SLOW WAVES', M_HI, 28), 540, 980)
+    kg = ramp(t, ws('D', 'growth'), 0.3)
+    chip(img, 540, 1190, tx('GROWTH HORMONE', GREEN, 40), GREEN, kg, pop_k(t, ws('D', 'growth')))
+    rr = ramp(t, ws('D', 'repair'), 0.3)
+    for i in range(6):
+        y = 560 - ((t * 60 + i * 55) % 330) * 0.0
+        px = 150 + i * 150
+        if rr > 0.05:
+            blit(img, tx('+', GREEN, 70), px, 1135 - ((t * 90 + i * 60) % 110), opacity=rr * 0.9)
 
 
-# ------------------------------------------------------------------ F signal to the brain
-BR_X = Xf(800, 1010, 0.62)
-EYE_F = (260, 1010, 0.5)
-NERVE_PATH = Path([(EYE_F[0] + 215 * EYE_F[2] - 20 * EYE_F[2], EYE_F[1] + 50 * EYE_F[2]),
-                   (EYE_F[0] + 345 * EYE_F[2], EYE_F[1] + 62 * EYE_F[2]), (560, 1020), (700, 1030), (790, 1000)])
+def scene_clean(img, glow, t):
+    X = Xf(540, 780, 1.0)
+    draw_brain(img, glow, X, 1.0, 0.15)
+    k = ramp(t, ws('E', 'fluid'), 0.4)
+    kw = 1 - ramp(t, ws('E', 'washing'), 1.5)
+    for i in range(40):
+        j = i % len(NEURONS)
+        x, y = X.pt(*NEURONS[j])
+        if k > 0.01:
+            ox = ((t * 140 + i * 37) % 700) - 350
+            fx = x + ox * ramp(t, ws('E', 'fluid'), 0.5) * (1 if i % 2 else 1)
+            circle(img, x + ((t * 120 + i * 53) % 640) - 320 if False else x, y, 9, C3(FLUID, 0.8 * k))
+    flow = (t * 300) % 1000
+    for i in range(14):
+        yy = 560 + i * 48
+        xx = ((flow + i * 211) % 1100) - 60
+        circle(img, xx, yy, 10, C3(FLUID, 0.7 * k))
+        circle(glow, xx / 2, yy / 2, 8, C3(FLUID, 0.5 * k), s=1.0)
+    for i in range(10):
+        j = (i * 3) % len(NEURONS)
+        x, y = X.pt(*NEURONS[j])
+        kk = max(0.0, kw) * ramp(t, T['E'], 0.4)
+        circle(img, x + 30 * (1 - kk), y - 120 * (1 - kk), 11, C3(WASTE, kk))
+    chip(img, 540, 1130, tx('FLUID WASHES OUT WASTE', FLUID, 38), FLUID, ramp(t, ws('E', 'waste'), 0.25), pop_k(t, ws('E', 'waste')))
+    blit(img, sm('WASTE FROM THE DAY', WASTE, 28), 540, 1010, opacity=kw * ramp(t, T['E'], 0.4))
 
 
-def scene_signal(img, glow, t):
-    ks = ramp(t, SIG_F - 0.1, 0.3)
-    p = draw_eye_full(img, glow, EYE_F[0], EYE_F[1], EYE_F[2], 0.5, 0.5, 0.0, 1.0, ramp(t, CELL_F, 0.3))
-    tube(img, NERVE_PATH.p, 30, NERVE)
-    draw_brain(img, glow, BR_X, 1.0, 0.6 * ks, 0.5 * ks)
-    dots_along(img, glow, NERVE_PATH, t, 260, 12, YEL, ks)
-    for j in range(6):
-        a = (t * 3 + j) % 2
-        if t > CELL_F:
-            spark(img, glow, p(165, -40 + 25 * j)[0], p(165, -40 + 25 * j)[1], 5, YEL, 0.8)
-    n = int(1000000 * ease_io(ramp(t, N1_F - 0.1, 1.2)))
-    counter_box(img, 540, 640, f'{n:,}', YEL, 'NERVE FIBERS', ramp(t, N1_F - 0.3, 0.3), pop_k(t, N1_F) + pop_k(t, FIB_F), hw=230)
-    chip(img, 560, 1250, tx('OPTIC NERVE', NERVE, 40), NERVE, ramp(t, OPTIC_F - 0.1, 0.25), pop_k(t, OPTIC_F))
-    chip(img, 260, 780, tx('LIGHT → SIGNAL', YEL, 34), YEL, ramp(t, TURNS_F - 0.1, 0.25), pop_k(t, TURNS_F))
+def eyelid(img, cx, cy, t, k=1.0, move=0.0):
+    ell_pts = ell(cx, cy, 190, 100)
+    fpoly(img, ell_pts, C3(SCL, k))
+    ix = cx + 80 * math.sin(t * 9) * move
+    circle(img, ix, cy, 62, C3(IRIS, k))
+    circle(img, ix, cy, 28, C3((10, 14, 28), k))
+    cv2.ellipse(img, P(cx, cy - 6), (int(190 * SC), int(95 * SC)), 0, 0, 180, C3(SKIN, k), -1, cv2.LINE_AA, SH)
+    cv2.ellipse(img, P(cx, cy - 6), (int(190 * SC), int(95 * SC)), 0, 0, 180, C3(SKIN_D, k), 6, cv2.LINE_AA, SH)
+    for i in range(7):
+        a = math.radians(20 + i * 23)
+        line(img, cx + 170 * math.cos(a) * 1.0, cy - 6 + 92 * math.sin(a), cx + 190 * math.cos(a), cy - 6 + 115 * math.sin(a), C3((60, 40, 40), k), 5)
 
 
-# ------------------------------------------------------------------ G blind spot
-def scene_blind(img, glow, t):
-    y0 = 960
-    rrect(img, 60, y0 - 150, 1020, y0 + 150, 28, C3((30, 44, 74)))
-    gx = 540
-    for i, x in enumerate(range(100, 1000, 52)):
-        if abs(x - gx) < 70:
+def scene_rem(img, glow, t):
+    stars(img, t, 0.5)
+    X = Xf(540, 690, 0.62)
+    draw_brain(img, glow, X, 1.0, 0.5)
+    sparks_on_brain(img, glow, X, t, 1.0, 12, 2.0)
+    eeg(img, glow, 90, 990, 1010, 55, 7.5, t, YEL, 6, noise=1.0)
+    blit(img, sm('ACTIVE LIKE WHEN AWAKE', M_HI, 28), 540, 940)
+    m = ramp(t, ws('F', 'eyes'), 0.3)
+    eyelid(img, 540, 1160, t, 1.0, m)
+    chip(img, 800, 1010 + 0, tx('REM', ROSE, 40), ROSE, ramp(t, ws('F', 'rem'), 0.25), pop_k(t, ws('F', 'rem')))
+    kd = ramp(t, ws('F', 'dream'), 0.3)
+    if kd > 0.02:
+        blit(img, tx('DREAMING', VIOLET, 46), 540, 1300 - 0, opacity=kd)
+
+
+def scene_still(img, glow, t):
+    X = Xf(540, 840, 1.0)
+    draw_body(img, glow, X, 1.0)
+    kb = ramp(t, ws('G', 'switches'), 0.3)
+    for (x, y) in ((375, 770), (705, 770), (480, 1130), (600, 1130)):
+        red_x(img, x, y, 28, kb)
+    hx, hy = X.pt(0, -300)
+    circle(img, hx, hy, 70, C3(BRAIN, 1.0))
+    sparks_on_brain(img, glow, Xf(hx, hy, 0.26), t, 1.0, 5, 1.0)
+    chip(img, 540, 1250, tx('MUSCLES SWITCHED OFF', RED, 36), RED, ramp(t, ws('G', 'muscles'), 0.25), pop_k(t, ws('G', 'muscles')))
+    blit(img, tx('DREAMS ONLY IN YOUR HEAD', WHITE, 36), 540, 520, opacity=ramp(t, ws('G', 'act'), 0.3))
+
+
+def scene_memory(img, glow, t):
+    stars(img, t, 0.5)
+    X = Xf(540, 940, 0.85)
+    draw_brain(img, glow, X, 1.0, 0.3 + 0.2 * math.sin(t * 3))
+    cards = [('MATHS', CYAN), ('FACES', YEL), ('WORDS', GREEN), ('MUSIC', ROSE), ('PATHS', VIOLET)]
+    for i, (nm, col) in enumerate(cards):
+        t_on = ws('H', 'replays') + 0.55 * i
+        u = ramp(t, t_on, 1.3)
+        if u <= 0 or u >= 1.0 and False:
             continue
-        pulse = 0.5 + 0.5 * math.sin(t * 3 + i * 0.8)
-        rrect(img, x - 10, y0 - 100, x + 10, y0 + 100, 8, C3((200, 212, 236)))
-        circle(glow, x / 2, y0 / 2, 18, C3((190, 210, 255), 0.25 * pulse), s=1.0)
-    ke = ramp(t, LEAVES_G - 0.3, 0.4)
-    if ke > 0.02:
-        tube(img, [(gx, y0 + 40), (gx, y0 + 230), (gx + 80, y0 + 300)], 50, NERVE, ke)
-    kf = ramp(t, FILLS_G - 0.1, 0.5)
-    circle(img, gx, y0 - 20, 66, C3((20, 30, 52)))
-    circle(img, gx, y0 - 20, 66, C3(RED, ramp(t, BLIND_G - 0.2, 0.3) * (1 - kf)), th=6)
-    if kf > 0:
-        for x in (gx - 36, gx, gx + 36):
-            rrect(img, x - 8, y0 - 80, x + 8, y0 + 60, 8, C3(GREEN, 0.8 * kf))
-        circle(glow, gx / 2, y0 / 2, 50, C3(GREEN, 0.5 * kf), s=1.0)
-    chip(img, 300, 640, tx('NO CELLS HERE', RED, 40), RED, ramp(t, NOCELL_G - 0.6, 0.3), pop_k(t, NOCELL_G - 0.5))
-    chip(img, 760, 640, tx('BLIND SPOT', YEL, 44), YEL, ramp(t, BLIND_G - 0.1, 0.25) * (1 - kf), pop_k(t, SPOT_G))
-    chip(img, 540, 1290, tx('BRAIN FILLS THE GAP', GREEN, 40), GREEN, kf, pop_k(t, FILLS_G))
-    if kf > 0.02:
-        draw_brain(img, glow, Xf(900, 1180, 0.28), kf)
+        sx = 130 + i * 205
+        x = sx + (540 - sx) * ease_io(u)
+        y = 520 + (880 - 520) * ease_io(u)
+        k = 1 - ramp(t, t_on + 1.2, 0.2)
+        if k > 0.02:
+            rrect(img, x - 90, y - 34, x + 90, y + 34, 14, C3(DARK, k))
+            rrect_outline(img, x - 90, y - 34, x + 90, y + 34, 14, C3(col, k), 4)
+            blit(img, sm(nm, col, 28), x, y, opacity=k)
+        if u >= 0.97:
+            kk = max(0.0, 1 - (t - t_on - 1.3) / 0.6)
+            circle(glow, 270, 470, 60 * kk, C3(col, 0.5 * kk), s=1.0)
+    sparks_on_brain(img, glow, X, t, 1.0, 9, 1.5)
+    chip(img, 540, 1190, tx('SLEEP HELPS YOU LEARN', GREEN, 38), GREEN, ramp(t, ws('H', 'learn'), 0.25), pop_k(t, ws('H', 'learn')))
 
 
-# ------------------------------------------------------------------ H brain flips it back
-def scene_flip(img, glow, t):
-    kb = 1.0
-    BX = Xf(780, 940, 0.72)
-    draw_brain(img, glow, BX, 1.0, 0.5 + 0.3 * math.sin(t * 4), 0.0)
-    fl = ease_io(ramp(t, FLIP_H - 0.1, 0.9))
-    ang = math.pi * (1 - fl)
-    kin = 1.0
-    draw_tree_icon(img, 220, 940, 1.2, math.pi, 1.0 - ramp(t, READS_H + 0.2, 0.3) * 0.0)
-    arrow(img, 340, 940, 480, 940, C3(YEL), 10, 30)
-    ou = ramp(t, UPR_H - 0.6, 0.4)
-    if ou > 0.02:
-        draw_tree_icon(img, 780, 940, 0.7, 0.0, ou)
-    chip(img, 220, 720, tx('FROM EYE', ROSE, 36), ROSE, 1.0)
-    chip(img, 540, 1290, tx('LEARNED: DOWN = NORMAL', YEL, 38), YEL, ramp(t, LEARN_H - 0.1, 0.25) * (1 - ou), pop_k(t, NORMAL_H))
-    chip(img, 540, 1290, tx('YOU SEE IT UPRIGHT', GREEN, 42), GREEN, ou, pop_k(t, UPR_H))
+def drop(img, glow, cx, cy, r, k=1.0):
+    pts = []
+    for a in np.linspace(0, 2 * math.pi, 60):
+        pts.append((cx + r * math.sin(a) * (1 - 0.0), cy - r * math.cos(a) * 0 + r * 0))
+    top = [(cx, cy - r * 1.7)]
+    c = np.array([(cx + r * math.cos(a), cy + r * 0.25 + r * math.sin(a)) for a in np.linspace(math.radians(-35), math.radians(215), 50)])
+    poly_ = np.concatenate([[top[0]], c[::-1]]) if False else np.concatenate([c, [top[0]]])
+    fpoly(img, poly_, C3(RED_B, k))
+    circle(glow, cx / 2, (cy + r * 0.25) / 2, r * 0.7, C3(RED_B, 0.45 * k), s=1.0)
 
 
-# ------------------------------------------------------------------ K teaser: sleep + comment cards
 def scene_teaser(img, glow, t):
     ke = ease_out3(ramp(t, NEXT_K - 0.1, 0.35))
     if ke > 0.01:
-        draw_moon(img, glow, 540, 800, 150 * (0.9 + 0.1 * ke), ke)
-        for j, (zx, zy, zs) in enumerate(((680, 700, 60), (760, 620, 80), (860, 530, 100))):
-            kz = ramp(t, SLEEP_K + 0.2 * j - 0.1, 0.3) * ke
-            blit(img, tx('Z', WHITE, zs), zx, zy - 8 * math.sin(t * 2 + j), opacity=kz)
-        chip(img, 540, 1010, tx('YOUR BRAIN AT NIGHT', VIOLET, 40), VIOLET, ramp(t, BRAIN_K - 0.1, 0.25) * ke, pop_k(t, BRAIN_K))
+        drop(img, glow, 540, 820, 120 * (0.9 + 0.1 * ke) + 5 * math.sin(t * 3), ke)
+        for j in range(3):
+            kz = ramp(t, RIVER_K + 0.2 * j - 0.1, 0.3) * ke
+            yy = 1030 + 22 * j
+            pts = np.array([[150 + 780 * i / 40, yy + 14 * math.sin(i * 0.5 - t * 4 + j)] for i in range(41)])
+            polyline(img, pts, C3(BLUE_B if j % 2 else RED_B, kz), 7)
+        chip(img, 540, 1120, tx('THE RIVER INSIDE YOU', RED_B, 36), RED_B, ramp(t, RIVER_K - 0.1, 0.25) * ke, pop_k(t, RIVER_K))
     if t >= NEXT_K - 0.1:
-        blit(img, SPR_PART8, W / 2, 1180, opacity=ease_out3((t - NEXT_K + 0.1) / 0.3))
+        blit(img, SPR_PART9, W / 2, 1180 + 0, opacity=ease_out3((t - NEXT_K + 0.1) / 0.3)) if False else None
     kc = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
     if kc > 0.01:
-        blit(img, tx('WHICH EYE IS YOUR STRONGER ONE?', WHITE, 40), 540, 512, opacity=kc)
-        for x, key, col in ((298, 'LEFT', ROSE), (782, 'RIGHT', GREEN)):
+        blit(img, tx('HOW MANY HOURS DO YOU SLEEP?', WHITE, 40), 512 + 0, 512, opacity=kc)
+        for x, key, col in ((298, 'UNDER 7', ROSE), (782, '7 OR MORE', GREEN)):
             rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
             rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
             blit(img, tx(key, WHITE, 46), x, 607, opacity=kc)
         blit(img, sm('COMMENT BELOW', M_LIGHT, 32), 540, 690, opacity=kc)
 
 
-LABELS = [('CORNEA', LENSC, 250, 640, lambda t: (400, 830), 0, 0),
-          ]
 LABELS = []
 
-SCENES = [(0.0, scene_hook), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_pupil), (T['C'] - 0.15, scene_lens),
-          (T['D'] - 0.15, scene_retina), (T['E'] - 0.15, scene_cells), (T['F'] - 0.15, scene_signal), (T['G'] - 0.15, scene_blind),
-          (T['H'] - 0.15, scene_flip), (T['K'] - 0.15, scene_teaser)]
+SCENES = [(0.0, scene_hook), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_cycles), (T['C'] - 0.15, scene_light),
+          (T['D'] - 0.15, scene_deep), (T['E'] - 0.15, scene_clean), (T['F'] - 0.15, scene_rem), (T['G'] - 0.15, scene_still),
+          (T['H'] - 0.15, scene_memory), (T['K'] - 0.15, scene_teaser)]
 
 
 FADE = 0.25
