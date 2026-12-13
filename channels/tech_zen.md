@@ -7,6 +7,9 @@ README/QUALITY/IMPROVEMENTS nicht lesen. `PLAN_EINSTELLUNGEN.md` gilt für an/au
 Schwarzer Hintergrund, glänzende 3D-Kugeln mit Farbverlauf (Standard gelb → orange → pink → lila), Ringe als Trichter/Schale,
 darunter dunkle Scheibe mit feinen Rillen. Kein Text im Bild, kein Wasserzeichen. Ruhig: langsame Drehung, sanfte Glocken-Töne, Hall.
 
+## STIL-VORLAGE (Ali 13.12. 23:56, gilt vor allem anderen)
+Vorbild ist Short_Zen_01 (`tools/zen/render.py`): frei schwebende Treppe/Plättchen OHNE Stange, ruhig, harmonisch, Pastell-Farben, dunkelvioletter Verlaufs-Hintergrund mit Spiegelung, Bälle hüpfen hintereinander mit sauberer Physik, jede Berührung ein weicher Glockenton. Neue Folgen = neue Anordnung in GENAU diesem Stil (z. B. `render_cone.py`: Spirale verengt sich wie ein Kegel). Nicht: Stange, schwarze Scheibe, Trichter-Ringe, Gewimmel, zwei Bälle am selben Fleck.
+
 ## Pflicht (Ali 13.12.): rhythmisch und strukturiert, nie zufällig
 Feste Takt-Raster, feste Abwurfpunkte, wiederholte Motive (Kanon, Spiegelung, Aufbau und Ausdünnen über die Schleife). Zufall nur im Kleinen (Seed für Farbe/Details), nie bei Abwurfzeit oder Ton.
 
@@ -37,6 +40,7 @@ Loop-perfekt, 24 s, 1080x1920, ca. -14 LUFS.
 6. Kurze Meldung (Deutsch): Video, Variante, Status je Kanal.
 
 ## Log (neueste unten, max. 6)
+- 2026-12-13 Short_Zen_10_Cone_Spiral (render_cone.py): Zen_01-Stil, Kegel-Spirale. Vorschau, nicht gepostet.
 - 2026-12-13 Short_Zen_09_Helix_Stairs (helix.py v2, sunset): Bälle laufen hintereinander die Treppe hinunter. Vorschau, nicht gepostet.
 - 2026-12-13 Short_Zen_08_Helix_Canon (helix.py, sunset): komplett neu, alles im Takt. Vorschau, nicht gepostet.
 - 2026-12-13 Short_Zen_07_Spiral_Rhythm (spiral.py, feste Abwürfe im Takt, Kanon): Ali 13.12.: Zufall war zu wild, Struktur und Rhythmus sind Pflicht (feste Abwurfpunkte, feste Takte, wiederholtes Motiv). Vorschau, nicht gepostet.
