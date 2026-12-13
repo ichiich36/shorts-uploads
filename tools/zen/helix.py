@@ -1,13 +1,13 @@
-"""Calm 3D helix-staircase music loop (Ali 13.12.: natural, rhythmic, structured).
+"""Calm 3D spiral-staircase music loop (Ali 13.12.: natural, rhythmic, structured, no balls on the same spot).
 
-A pole with a spiral staircase that turns exactly one step per beat. A ball that bounces straight up and down in place
-therefore lands on the NEXT LOWER step every beat (the stairs screw downward under it): every landing is on the beat,
-every step is one note of a pentatonic scale (high at the top, low at the bottom). Balls drop in from fixed columns on a
-fixed pattern (sparse -> canon -> sweep left/right -> thin out), so the melody is a structured round, never random.
-Ballistic arcs with real gravity, squash on impact, contact shadows, steps flash in the ball's colour. Loop-perfect.
+A pole with a slowly turning spiral staircase. Balls are released one after another at the top and bounce down the
+spiral like on real stairs: exactly one step per beat (ballistic arc, real gravity, squash on impact, contact shadow).
+Every step is one note of a pentatonic scale (high at the top, low at the bottom), the step flashes in the ball's colour.
+Releases are >= 2 beats apart, so balls never overlap; at the bottom they hop onto the floor, bounce out and fade.
+Structure via RELEASE: sparse -> steady line -> close train (chords) -> thin out. Loop-perfect.
 
   python3 tools/zen/helix.py OUT.mp4 [--palette sunset|ocean|mint|berry] [--stills f ...]
-Render ~1 min on 4 cores."""
+Render ~30 s on 4 cores."""
 import argparse, subprocess, wave
 import numpy as np
 from multiprocessing import Pool
@@ -28,84 +28,74 @@ def pal(s):
 
 BEAT = 0.5; NB = 50; T = NB * BEAT; NF = int(round(T * FPS))      # 25 s loop
 NT, PER = 20, 10                                                 # 20 steps, 10 per turn (2 turns)
-DTH = 2 * np.pi / PER; OMEGA = DTH / BEAT                        # one step per beat -> 5 turns per loop
+DTH = 2 * np.pi / PER; ROT = 2 * np.pi / T                       # staircase turns slowly: 1 turn per loop
 DY, Y0 = 0.24, 0.62
-A0 = (3 * np.pi / 2) % DTH                                       # a step centre always points straight at the camera
+A0 = 3 * np.pi / 2
 R0, R1, TH, HW = 0.30, 2.05, 0.12, DTH * 0.46
-BR, G, RB = 0.16, 9.0, 1.38                                      # ball radius, gravity, ball distance from pole
+BR, G, RB = 0.16, 9.0, 1.32                                      # ball radius, gravity, ball distance from pole
 FLOOR = 0.0
 def step_y(k): return Y0 + k * DY
-def step_ang(k, t): return A0 + k * DTH + OMEGA * t
+def step_ang(k, t): return A0 + k * DTH + ROT * t
 VY0 = (-DY + 0.5 * G * BEAT ** 2) / BEAT                         # launch speed of a one-beat hop one step down
-FALL = 1.5 * BEAT                                                # balls fall in for 1.5 beats
+FALL = 1.5 * BEAT
 
-# columns (front arc) and the fixed pattern: (landing beat, column)
-COLS = [A0 + m * DTH for m in range(PER)]
-FRONT = sorted(COLS, key=lambda a: np.sin(a))[:5]                # the 5 angles nearest the camera
-FRONT = sorted(FRONT, key=lambda a: np.cos(a))                   # left -> right on screen
-L2, L1, C, R1, R2 = range(5)
-PATTERN = ([(0, C), (4, C), (8, C)] +                            # 1: a single voice
-           [(10, C), (12, L1), (14, C), (16, R1), (18, C)] +      # 2: canon, three voices
-           [(20, L2), (22, L1), (24, C), (26, R1), (28, R2)] +    # 3: sweep left -> right
-           [(30, R2), (32, R1), (34, C), (36, L1), (38, L2)] +    #    and back
-           [(40, C), (44, C)])                                   # 4: thin out to one voice
-def top_step_under(phi, t):
-    best = -1
-    for k in range(NT):
-        if abs((phi - step_ang(k, t) + np.pi) % (2 * np.pi) - np.pi) < 1e-6: best = max(best, k)
-    return best
-
-BALLS = []          # (t_land, phi, col, k_top, floor bounce list)
-EVENTS = []         # (time, step (-1 floor), speed, col)
-for (b, col) in PATTERN:
-    tl = b * BEAT; phi = FRONT[col]; kt = top_step_under(phi, tl)
-    for n in range(kt + 1):
-        EVENTS.append(((tl + n * BEAT) % T, kt - n, G * FALL if n == 0 else abs(VY0 - G * BEAT), col))
-    # last hop off step 0 to the floor, then damped bounces
-    y0 = step_y(0) + 0.0; tt = (VY0 + np.sqrt(VY0 ** 2 + 2 * G * y0)) / G
-    t_f = tl + (kt + 1) * BEAT - BEAT + tt; v = abs(VY0 - G * tt)
-    fl = [(t_f, v)]
+# Balls are released one after another at the top and bounce down the spiral like on real stairs: one step per beat
+# (constant speed along the spiral, ballistic arc). Releases are >= 2 beats apart, so two balls are always >= 2 steps
+# apart and never share a spot. Structure: sparse -> steady line -> close "train" (chords) -> thin out.
+RELEASE = [0, 8, 16, 20, 24, 28, 30, 32, 34, 36, 40, 44]
+NBALL = len(RELEASE)
+BALLS, EVENTS = [], []          # EVENTS: (time, step (-1 floor), speed, ball index)
+for i, b in enumerate(RELEASE):
+    tl = b * BEAT
+    for n in range(NT):
+        EVENTS.append(((tl + n * BEAT) % T, NT - 1 - n, G * FALL if n == 0 else abs(VY0 - G * BEAT), i))
+    tt = (VY0 + np.sqrt(VY0 ** 2 + 2 * G * (step_y(0)))) / G       # last hop off step 0 down to the floor
+    t_f = tl + (NT - 1) * BEAT + tt; v = abs(VY0 - G * tt); fl = [(t_f, v)]
     while v * 0.5 > 0.8:
         t_f += 2 * v / G; v *= 0.5; fl.append((t_f, v))
-    for (tf, vf) in fl: EVENTS.append((tf % T, -1, vf, col))
-    BALLS.append((tl, phi, col, kt, fl))
+    for (tf, vf) in fl: EVENTS.append((tf % T, -1, vf, i))
+    BALLS.append((tl, i, fl))
 
 def ball_state(ball, t):
-    """-> (y, squash, alpha-scale, step under) or None."""
-    tl, phi, col, kt, fl = ball
-    d = (t - (tl - FALL) + T) % T - FALL                          # time relative to the first landing
-    end = fl[-1][0] - tl + 2 * fl[-1][1] / G + 0.9
+    """-> (angle, radius, y, squash, size-scale, step under) or None."""
+    tl, i, fl = ball
+    d = (t - (tl - FALL) + T) % T - FALL
+    end = fl[-1][0] - tl + 1.2
     if d < -FALL or d > end: return None
-    if d < 0:                                                     # falling in
-        return step_y(kt) + 0.5 * G * d * d, 1.0, min(1.0, (d + FALL) / 0.25), kt
-    n, tau = divmod(d, BEAT); n = int(n)
-    sq = 1.0 - 0.16 * np.exp(-tau / 0.028) * (1 if n <= kt else 0)
-    if n < kt:                                                    # hop step kt-n -> kt-n-1
-        return step_y(kt - n) + VY0 * tau - 0.5 * G * tau * tau, sq, 1.0, kt - n - (tau > BEAT * 0.5)
-    t_hop = tl + kt * BEAT
-    tf0 = fl[0][0]
     tabs = tl + d
-    if tabs < tf0:                                                # last hop off the bottom step
-        tau = tabs - t_hop
-        return step_y(0) + VY0 * tau - 0.5 * G * tau * tau, sq, 1.0, (0 if tau < BEAT * 0.5 else -1)
-    for i, (tf, vf) in enumerate(fl):                             # floor bounces
-        nxt = fl[i + 1][0] if i + 1 < len(fl) else tf + 2 * vf * 0.5 / G
-        if tabs < nxt or i == len(fl) - 1:
-            tau = tabs - tf; vv = vf * 0.5
-            y = max(0.0, vv * tau - 0.5 * G * tau * tau) if i + 1 < len(fl) else 0.0
-            sqf = 1.0 - 0.14 * np.exp(-tau / 0.028) * min(1, vf / 4)
-            fade = 1.0 if i + 1 < len(fl) else max(0.0, 1 - max(0.0, tau - 0.35) / 0.5)
-            return FLOOR + y, sqf, fade, -1
-    return None
+    if d < 0:                                                       # falls in onto the top step
+        return step_ang(NT - 1, tabs), RB, step_y(NT - 1) + 0.5 * G * d * d, 1.0, min(1.0, (d + FALL) / 0.3), NT - 1
+    n, tau = divmod(d, BEAT); n = int(n); k = NT - 1 - n
+    sq = 1.0 - 0.16 * np.exp(-tau / 0.028)
+    w = DTH / BEAT                                                   # angular speed along the spiral
+    if tabs < fl[0][0]:                                              # hop from step k down to k-1 (or off the bottom)
+        if k < 0: k = 0; tau = tabs - (tl + (NT - 1) * BEAT); sq = 1.0
+        ang = step_ang(k, tabs) - w * tau
+        y = step_y(k) + VY0 * tau - 0.5 * G * tau * tau
+        return ang, RB, y, sq, 1.0, (k if tau < BEAT / 2 else k - 1)
+    t0 = fl[0][0]; e = tabs - t0                                     # on the floor: keeps rolling, slows down
+    base_ang = step_ang(0, t0) + ROT * 0 - w * (t0 - (tl + (NT - 1) * BEAT))
+    ang = base_ang - w * 0.45 * (1 - np.exp(-e / 0.45)) + ROT * e
+    r = RB + 0.55 * (1 - np.exp(-e / 0.5))
+    y, sqf, fade = 0.0, 1.0, 1.0
+    for j, (tf, vf) in enumerate(fl):
+        nxt = fl[j + 1][0] if j + 1 < len(fl) else None
+        if nxt is None or tabs < nxt:
+            tau2 = tabs - tf; vv = vf * 0.5
+            y = max(0.0, vv * tau2 - 0.5 * G * tau2 * tau2) if nxt is not None else 0.0
+            sqf = 1.0 - 0.14 * np.exp(-tau2 / 0.028) * min(1, vf / 4)
+            if nxt is None: fade = max(0.0, 1 - max(0.0, tau2 - 0.4) / 0.5)
+            break
+    return ang, r, FLOOR + y, sqf, fade, -1
 
 def pulse(t, k):
     v, c = 0.0, 0
-    for (te, ks, sp_, col) in EVENTS:
+    for (te, ks, sp_, bi) in EVENTS:
         if ks != k: continue
         dd = (t - te) % T
         if dd < 1.0:
             w = np.exp(-dd / 0.22)
-            if w > v: v, c = w, col
+            if w > v: v, c = w, bi
     return v, c
 
 # ---- camera ----
@@ -168,8 +158,8 @@ def make_bg():
     dr.line(disc_poly(DISC_R, DISC_Y), fill=(140, 140, 150), width=3)
     return im, mask
 BG = None; MASK = None
-COLC = [pal(i / 4) for i in range(5)]
-COLI = [int(i / 4 * 63 + 0.5) for i in range(5)]
+COLC = [pal(i / (NBALL - 1)) for i in range(NBALL)]
+COLI = [int(i / (NBALL - 1) * 63 + 0.5) for i in range(NBALL)]
 
 def ellipse_on(x3, y3, z3, rad, n=24):
     return [tuple(proj(np.array([x3 + rad * np.cos(a), y3, z3 + rad * np.sin(a)]))[:2]) for a in np.linspace(0, 2 * np.pi, n)]
@@ -220,17 +210,17 @@ def pole_item():
 
 def ripple_layer(t, img):
     dr = ImageDraw.Draw(img, 'RGBA')
-    for (tl, phi, col, kt, fl) in BALLS:
-        x3, z3 = RB * np.cos(phi), RB * np.sin(phi)
-        for (tf, vf) in fl[:1]:
-            d = (t - tf) % T
-            if d > 1.6: continue
-            c = COLC[col]
-            for j in range(3):
-                dd = d - j * 0.18
-                if dd <= 0: continue
-                rad = 0.12 + dd * 1.1; a = np.exp(-dd / 0.5) * (1 - j * 0.3)
-                dr.line(ellipse_on(x3, DISC_Y + 0.01, z3, rad, 56), fill=(int(c[0]), int(c[1]), int(c[2]), int(170 * a)), width=3)
+    for ball in BALLS:
+        tf = ball[2][0][0]; d = (t - tf) % T
+        if d > 1.6: continue
+        st = ball_state(ball, tf + 0.001)
+        if st is None: continue
+        ang, r = st[0], st[1]; x3, z3 = r * np.cos(ang), r * np.sin(ang); c = COLC[ball[1]]
+        for j in range(3):
+            dd = d - j * 0.18
+            if dd <= 0: continue
+            rad = 0.12 + dd * 1.1; a = np.exp(-dd / 0.5) * (1 - j * 0.3)
+            dr.line(ellipse_on(x3, DISC_Y + 0.01, z3, rad, 56), fill=(int(c[0]), int(c[1]), int(c[2]), int(170 * a)), width=3)
 
 def frame(f):
     global BG, MASK
@@ -243,9 +233,9 @@ def frame(f):
     for ball in BALLS:
         st = ball_state(ball, t)
         if st is None: continue
-        y, sq, al, ku = st
-        phi, col = ball[1], ball[2]
-        x3, z3 = RB * np.cos(phi), RB * np.sin(phi)
+        ang, r, y, sq, al, ku = st
+        col = ball[1]
+        x3, z3 = r * np.cos(ang), r * np.sin(ang)
         if ku >= 0: shadows.setdefault(ku, []).append((x3, z3, max(0.0, y - step_y(ku)), col))
         else:
             h = max(0.0, y - FLOOR)
@@ -281,7 +271,7 @@ def audio(path, sr=48000):
     def semis(deg): return 12 * (deg // 5) + PENT[deg % 5]
     base = 98.0                                                   # G2
     dur = int(2.6 * sr); tt = np.arange(dur) / sr
-    for (te, ks, spd, col) in EVENTS:
+    for (te, ks, spd, bi) in EVENTS:
         if ks >= 0:
             fr = base * 2 ** (semis(ks + 3) / 12); vol = 0.16 * (0.65 + 0.35 * min(1, spd / 9)) * (1 - 0.35 * ks / NT)
             tau = 1.1 - 0.5 * ks / NT
@@ -290,7 +280,7 @@ def audio(path, sr=48000):
         env = (1 - np.exp(-tt / 0.004)) * np.exp(-tt / tau)
         sig = env * (np.sin(2 * np.pi * fr * tt) + 0.35 * np.sin(2 * np.pi * 2 * fr * tt) * np.exp(-tt / 0.25)
                      + 0.12 * np.sin(2 * np.pi * 3.93 * fr * tt) * np.exp(-tt / 0.06)) * vol
-        pan = 0.2 + 0.6 * col / 4
+        pan = 0.5
         idx = (int(round(te * sr)) + np.arange(dur)) % n
         np.add.at(L, idx, sig * np.sqrt(1 - pan)); np.add.at(Rr, idx, sig * np.sqrt(pan))
     t = np.arange(n) / sr
