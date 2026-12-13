@@ -50,7 +50,7 @@ PH = [i * 2.399 for i in range(R)]
 rng = np.random.default_rng(A.seed)
 def melody():
     ev, last = [], {}
-    gap = 3 if SINGLE else 5
+    gap = 3 if SINGLE else 6
     motif = [int(x) for x in rng.integers(0, R, 6)]
     cur = int(rng.integers(0, R))
     for s in range(NSTEP):
@@ -82,24 +82,39 @@ G_EV = {}   # (ring, ball|None) -> [impact times]
 for (s, ring, b) in EV: G_EV.setdefault((ring, b), []).append(s * STEP + 0.6)   # impact on beat (+0.6 s lead-in)
 def fall_time(ring): return np.sqrt(2 * RING[ring][0] / G)
 
+def hrand(ring, j, k):
+    return (np.sin(ring * 12.9898 + j * 78.233 + k * 37.719) * 43758.5453) % 1.0
+
 def ball_state(ring, j, t):
-    """-> (y, scale, glow). Balls hover, drop on their zone's beat, bounce, vanish, fade back in."""
+    """-> (y, scale, glow, radial scale). Balls hover, drop on their zone's beat, bounce a few times with
+    gravity-correct damped arcs (each ball slightly different), settle, shrink away, fade back in."""
     y0 = RING[ring][0]
     evs = list(G_EV.get((ring, None), [])) + list(G_EV.get((ring, j), []))
     ft = fall_time(ring)
     for tb in evs:
         d = (t - (tb - ft)) % T
-        if d >= ft + 2.0: continue
+        if d >= ft + 2.6: continue
         if d < ft:
-            return y0 - 0.5 * G * d * d, 1.0, 0.0
+            return y0 - 0.5 * G * d * d, 1.0, 0.0, 1.0
         e = d - ft
-        if e < 0.35:
-            u = e / 0.35; return 0.55 * np.sin(np.pi * u) * min(1, y0 * 0.35) * (1 - u * 0.4), 1.0, np.exp(-e / 0.12)
-        if e < 1.0: return 0.0, max(0.0, 1 - (e - 0.35) / 0.65), 0.0
-        if e < 1.4: return y0, 0.0, 0.0
-        u = (e - 1.4) / 0.6; u = u * u * (3 - 2 * u)
-        return y0, u, 0.0
-    return y0, 1.0, 0.0
+        v = np.sqrt(2 * G * y0) * (0.34 + 0.12 * hrand(ring, j, 1))     # restitution differs per ball
+        rs = 1.0 + 0.07 * (hrand(ring, j, 2) - 0.5)
+        tt, k, y, gl = e, 0, 0.0, np.exp(-e / 0.12)
+        while v > 0.9 and k < 3:                                        # damped parabolic bounces
+            dur = 2 * v / G
+            if tt < dur:
+                y = v * tt - 0.5 * G * tt * tt; gl = 0.5 * np.exp(-tt / 0.1) if k else gl
+                return y, 1.0, gl, 1 + (rs - 1) * min(1, e / 0.8)
+            tt -= dur; v *= 0.42 + 0.08 * hrand(ring, j, 3 + k); k += 1
+        settle = e - tt                                                 # time of the last touch-down
+        r = 1 + (rs - 1) * min(1, e / 0.8)
+        if e < settle + 0.3: return 0.0, 1.0, 0.0, r                    # rest
+        if e < settle + 0.8: return 0.0, 1 - (e - settle - 0.3) / 0.5, 0.0, r   # shrink away
+        hid = settle + 0.85
+        if e < hid: return y0, 0.0, 0.0, 1.0
+        u = np.clip((e - hid) / 0.25, 0, 1); u = u * u * (3 - 2 * u)
+        return y0, u, 0.0, 1.0
+    return y0, 1.0, 0.0, 1.0
 
 # ---- camera ----
 CAM = np.array([0.0, 4.9, -9.6]); TGT = np.array([0.0, 1.5, 0.0])
@@ -189,12 +204,12 @@ def frame(f):
     for i in range(R):
         _, r = RING[i]
         for j in range(NB[i]):
-            y, sc, gl = ball_state(i, j, t)
+            y, sc, gl, rs = ball_state(i, j, t)
             if sc <= 0.02: continue
             a = PH[i] + 2 * np.pi * j / NB[i] + 2 * np.pi * DIR[i] * t / T
             sg = i / (R - 1) + 0.045 * np.sin(a * 2 + i)               # colour drifts along each ring
             ci = int(np.clip(sg, 0, 1) * 63 + 0.5)
-            items.append((r * np.cos(a), y, r * np.sin(a), sc, ci, gl))
+            items.append((r * rs * np.cos(a), y, r * rs * np.sin(a), sc, ci, gl))
     # contact shadows + mirror reflection on the glossy disc
     sh = Image.new('RGBA', base.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
     rf = Image.new('RGBA', base.size, (0, 0, 0, 0))
