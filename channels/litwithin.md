@@ -70,3 +70,7 @@ Benötigt: `pip install opencv-python-headless`.
 - **Stimme zu kurz trotz „slower“:** 08 kam mit 14 s, dann 18 s. `tools/litwithin/pausen.py stimme.mp3 VCUT out.mp3 0.45 t1 t2 …` fügt an den Satzgrenzen Stille ein (Stimme selbst bleibt gleich), danach `align.py` neu laufen lassen. 08: 17,8 s → 21,4 s.
 - Zeitplan: vor dem Posten `python3 /tmp/zeitplan.py lit` (Alis PLAN_EINSTELLUNGEN.md), das nächste Video gleich mit `--due-at` für morgen einplanen.
 
+## Bausteine (Stand 13.12., Video 09)
+- `v09/film_09.py`: Wandkalender 30 × 42 cm mit Aufdruck (`calendar`, Text als Druck aus dem Blatt ausgespart, `glow_k` für leuchtendes Blatt), abgerissene Blätter (`flying_page`), Wanduhr Ø 30 cm mit Zeigern (`clock`), Sofa im Profil (`couch`, Sitzhöhe 45 cm) mit Sitzfigur (`seated`, Füße per IK), Tür 90 × 200 cm, die aufgeht und Licht hereinlässt (`shot_door`), Rennen (`walk_pose` mit stride 130 und angewinkelten Armen).
+- Nahaufnahmen von Einzelobjekten (Kalender, Uhr) mit U ≈ 19–21, damit das Objekt das halbe Bild füllt (Regel 1); bei U 13 wirkte es zu klein.
+
