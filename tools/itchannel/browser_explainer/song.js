@@ -1,0 +1,93 @@
+// THE SONG: soft 90 BPM lo-fi bed + a click or blip for every event in score.js -> out/music.wav
+//   node song.js   (STEMS=1 writes stems, LUFS=-14 masters to a loudness)
+const path = require('path');
+const { SR, Bus, reverb, pingpong } = require('./engine/audio/dsp');
+const I = require('./engine/audio/instruments');
+const MIX = require('./engine/audio/mix');
+const Genre = require('./engine/audio/genres');
+const sc = require('./score');
+const { BEAT, DURATION, clock, SCENES, WIPE, dns, bytes, layout, raster, gc, town, PENTA } = sc;
+
+const N = Math.ceil(DURATION * SR);
+const bus = () => new Bus(N);
+const drums = bus(), bass = bus(), pad = bus(), keys = bus(), sfx = bus(), verb = bus(), dly = bus();
+
+// ---------- the lo-fi bed: keys alone for bar 0, the dusty kit joins on bar 1, last bar keys only ----------
+Genre.play('lofi', { clock, from: 0, to: 1, chordAt: sc.chordAt, buses: { drums, bass, pad, keys }, drums: false, bassline: false });
+const { kicks } = Genre.play('lofi', { clock, from: 1, to: 14, chordAt: sc.chordAt, buses: { drums, bass, pad, keys }, gain: 0.85 });
+Genre.play('lofi', { clock, from: 14, to: 15, chordAt: sc.chordAt, buses: { drums, bass, pad, keys }, drums: false });
+// a warm pad underneath, very quiet
+for (const c of sc.chords) for (const n of c.notes) { const { L, R } = I.padNote(n, c.t1 - c.t0, { cutoff: 900, attack: 0.6, release: 1.2 }); pad.addStereo(L, R, c.t0, 0.035); }
+
+// ---------- a soft sine "blip" (no samples: a tiny synth voice) ----------
+function blip(midi, { dur = 0.16, bend = 0, gain = 1 } = {}) {
+  const n = Math.ceil((dur + 0.05) * SR), out = new Float32Array(n);
+  let ph = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / SR;
+    const f = 440 * Math.pow(2, (midi - 69 + bend * Math.exp(-t * 40)) / 12);
+    ph += (2 * Math.PI * f) / SR;
+    const env = Math.min(1, t / 0.004) * Math.exp(-t / (dur * 0.35));
+    out[i] = gain * env * (Math.sin(ph) + 0.15 * Math.sin(2 * ph));
+  }
+  return out;
+}
+const put = (x, t, g, pan = 0, wet = 0.25) => { sfx.addMono(x, t, g, pan); if (wet) verb.addMono(x, t, g * wet); };
+
+// ---------- transitions ----------
+for (const s of SCENES) {
+  if (s.in === 'wipe') put(I.noiseSweep(WIPE + 0.1, 600, 5000, { q: 0.8, pink: true, seed: 30 + s.i }), s.t0 - WIPE / 2 - 0.05, 0.16, 0, 0.1);
+  if (s.in === 'cut') put(I.woodTick(0.8), s.t0, 0.5, 0, 0.1);
+}
+
+// ---------- scene 1: dns ----------
+dns.typeTicks.forEach((t, i) => put(I.woodTick(1.7 + (i % 3) * 0.15), t, 0.22, -0.2 + i * 0.05, 0));
+dns.split.forEach((t, i) => put(blip(PENTA[2 + i * 1], { bend: 3 }), t, 0.26, [-0.4, 0, 0.4][i]));
+dns.hops.forEach((t, i) => put(I.pop(1200 + i * 250, 40 + i), t, 0.3, -0.3 + i * 0.2, 0.15));
+put(I.ting(84), dns.ip, 0.2, 0.1, 0.4);
+
+// ---------- scene 2: bytes ----------
+bytes.arrive.forEach((b) => put(I.woodTick(1.2 + (b.i % 4) * 0.12), b.t, 0.3, 0.2, 0.1));
+put(blip(sc.m('G5'), { dur: 0.3, bend: -2 }), bytes.lock, 0.24, 0, 0.4);
+put(blip(sc.m('C6'), { dur: 0.3 }), bytes.lock + BEAT / 2, 0.2, 0, 0.4);
+
+// ---------- scene 3: layout ----------
+layout.boxes.forEach((b, i) => put(I.pop(1600 + i * 120, 50 + i), b.t, 0.32, -0.3 + i * 0.15, 0.15));
+put(I.noiseSweep(layout.resize1 - layout.resize0, 3000, 900, { q: 1.5, pink: true, seed: 61 }), layout.resize0, 0.05, 0, 0);
+put(I.woodTick(1), layout.reflowTick, 0.35, 0, 0.2);
+
+// ---------- scene 4: raster tiles ----------
+for (const tl of raster.tiles) {
+  const pan = (tl.c / (raster.cols - 1) - 0.5) * 0.8;
+  put(I.woodTick(2.2), tl.start, 0.08, pan, 0);
+  put(blip(tl.midi, { dur: 0.18 }), tl.done, 0.17, pan, 0.3);
+}
+put(I.ting(88), raster.composite, 0.18, 0, 0.4);
+
+// ---------- scene 5: garbage collection ----------
+gc.blobs.forEach((b, i) => put(I.pop(900 + i * 90, 70 + i), b.born, 0.22, -0.4 + (b.gx * 0.3), 0.1));
+put(blip(sc.m('E5'), { dur: 0.35, bend: -5 }), gc.mark, 0.22, 0, 0.4);
+gc.blobs.filter((b) => !b.live).forEach((b, i) => put(blip(sc.m('C4') - i, { dur: 0.14, bend: 6 }), gc.sweep + i * BEAT / 4, 0.2, -0.2 + i * 0.1, 0.1));
+gc.blobs.filter((b) => b.live).forEach((b, i) => put(blip(PENTA[i + 1], { dur: 0.16 }), gc.promote0 + ((gc.promote1 - gc.promote0) * i) / 5 + 0.25, 0.16, 0.4, 0.3));
+put(I.ting(86), gc.done, 0.18, 0, 0.4);
+
+// ---------- scene 6: town ----------
+town.buildings.forEach((b, i) => { const x = I.marimba(b.midi, { thock: 0.1 }); put(x, b.t, 0.2, -0.4 + i * 0.1, 0.3); dly.addMono(x, b.t, 0.04); });
+put(I.ting(84), town.roads, 0.14, 0, 0.5);
+
+// ---------- voiceover (male, Gemini TTS) with the music ducked under it ----------
+const voice = bus();
+for (const l of sc.VO) { const x = MIX.loadAudio(path.join(__dirname, l.file), { at: l.at, length: DURATION }); for (let i = 0; i < N; i++) { voice.L[i] += x.L[i] || 0; voice.R[i] += x.R[i] || 0; } }
+MIX.duck([drums, bass, pad, keys, sfx], voice, { depth: 0.45 });
+
+// ---------- mix ----------
+const stems = { voice, drums, bass, pad, keys, sfx, verb: reverb(verb, { room: 0.8, damp: 0.4 }), dly: pingpong(dly, BEAT * 0.75, 0.35, 3000) };
+const GAIN = { voice: 1.6, drums: 0.75, bass: 0.55, pad: 1, keys: 1.1, sfx: 1.4, verb: 0.9, dly: 1 };
+const out = path.join(__dirname, 'out');
+const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? out : null });
+Genre.fx('lofi', mix, { kicks, buses: [pad, keys] });
+MIX.highpass(mix, 28);
+MIX.fadeOut(mix, DURATION - 1.6, DURATION);
+const M = MIX.master(mix, 0.8, undefined, { lufs: parseFloat(process.env.LUFS || '-14') });
+MIX.writeWav(path.join(out, 'music.wav'), mix);
+console.log(`wrote out/music.wav (${DURATION.toFixed(2)}s, ${M.lufs.toFixed(1)} LUFS)`);

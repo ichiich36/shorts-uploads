@@ -1,4 +1,6 @@
-# Lit From Within – Warteschlange
+# IT-Kanal (früher Lit From Within) – Warteschlange
+
+Ab 15.12.2026 nur noch IT-Videos (Handbuch channels/litwithin.md). Zeilen 02–10 = alte Motivationsvideos (Archiv).
 
 | Nr | Datei | Status | Titel | Beschreibung / Hashtags |
 |----|-------|--------|-------|--------------------------|
@@ -10,4 +12,5 @@
 | 07 | LitWithin_07_Stand_Up_Eight.mp4 | gepostet 12.12.2026 17:10 (Buffer-API Lit-Konto): TikTok 7718450687880842535, YouTube WB5J7-PlvLc, Instagram Dg2s9F3Bmxz | Fall 7 times. Stand up 8. ⚡ | Nobody remembers how often you fell. #motivation #discipline #mindset #resilience #selfimprovement #fyp |
 | 08 | LitWithin_08_Two_Kinds_Of_Pain.mp4 | gepostet 13.12.2026 17:07 (eingeplant über Buffer): TikTok 7718821152612715815, YouTube QGMIdfrJPg4, Instagram Dg5RWyVhI0s | Two kinds of pain. Choose the light one. ⚡ | Discipline weighs ounces. Regret weighs tons. #motivation #discipline #mindset #noregrets #selfimprovement #fyp |
 | 09 | LitWithin_09_Stop_Waiting_For_Monday.mp4 | gepostet 14.12.2026 17:07 (eingeplant über Buffer): TikTok 7719192871277972769, YouTube quQ_X1AsI4U, Instagram Dg72mJ9ASpK | Monday never comes. Start now. ⏰ | There is no perfect day. There is only today. #motivation #discipline #mindset #startnow #selfimprovement #fyp |
-| 10 | LitWithin_10_Future_Self_Watching.mp4 | eingeplant 15.12.2026 17:07 (Buffer --due-at): TikTok 6b2018593cf0e436772fc07e, YouTube 6b20185a9a0d4f4cee2ab182, Instagram 6b20185a8bd4105bbb3873fe (alle scheduled) | Your future self is watching. 👀 | Every choice you make today builds them. Make them proud. #motivation #discipline #mindset #futureself #selfimprovement #fyp |
+| 10 | LitWithin_10_Future_Self_Watching.mp4 | **NICHT GEPOSTET: von Ali am 14.12. um ~21:05 in Buffer gelöscht (Kanal wird IT)**. War eingeplant 15.12.2026 17:07 (Buffer --due-at): TikTok 6b2018593cf0e436772fc07e, YouTube 6b20185a9a0d4f4cee2ab182, Instagram 6b20185a8bd4105bbb3873fe (alle scheduled) | Your future self is watching. 👀 | Every choice you make today builds them. Make them proud. #motivation #discipline #mindset #futureself #selfimprovement #fyp |
+| IT 01 | IT_Sample_Browser_Rendering_9x16.mp4 | bereit (14.12., Vorlage für den Stil) | What happens when you type a URL? 🌐 | DNS, sandbox, layout, raster tiles, garbage collection and a whole town of processes, in 40 seconds. #tech #coding #programming #computerscience #webdev #learnontiktok #fyp |
