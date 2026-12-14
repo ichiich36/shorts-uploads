@@ -74,3 +74,9 @@ Benötigt: `pip install opencv-python-headless`.
 - `v09/film_09.py`: Wandkalender 30 × 42 cm mit Aufdruck (`calendar`, Text als Druck aus dem Blatt ausgespart, `glow_k` für leuchtendes Blatt), abgerissene Blätter (`flying_page`), Wanduhr Ø 30 cm mit Zeigern (`clock`), Sofa im Profil (`couch`, Sitzhöhe 45 cm) mit Sitzfigur (`seated`, Füße per IK), Tür 90 × 200 cm, die aufgeht und Licht hereinlässt (`shot_door`), Rennen (`walk_pose` mit stride 130 und angewinkelten Armen).
 - Nahaufnahmen von Einzelobjekten (Kalender, Uhr) mit U ≈ 19–21, damit das Objekt das halbe Bild füllt (Regel 1); bei U 13 wirkte es zu klein.
 
+## Bausteine (Stand 14.12., Video 10)
+- `v10/film_10.py` importiert Bausteine direkt aus `v08/film_08.py` (Hantel) und `v09/film_09.py` (Sofa, Sitzfigur): `sys.path` auf die Ordner setzen, `import film_08 as F8`. So nichts neu schreiben.
+- Zweite Figur in der Ferne (`future`): gleiche Körpergröße, nur kleineres U und höherer Boden (hinterer Boden `far_ground`), damit sie weiter weg wirkt statt kleiner. Verblassen über `dim` (Farbe Richtung kaltes Grau), nicht nur über `lit`, sonst leuchtet der Rand weiter.
+- Faust an Faust (`fist`): bei U 12 wirkten die Fäuste winzig, mit U 19 füllen sie die Bildmitte.
+- Gemini-Stimme: Skripte unter ~45 Wörtern werden zu kurz (10: 13 s). Lieber 55–60 Wörter schreiben und danach mit `pausen.py` auf 21–23 s bringen.
+

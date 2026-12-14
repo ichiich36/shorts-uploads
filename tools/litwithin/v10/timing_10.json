@@ -1,0 +1,10 @@
+{"offset": 0.2, "segments": [
+ {"key": "watch", "text": "YOUR FUTURE SELF IS WATCHING.", "v0": 0.0, "v1": 1.89, "red": ["WATCHING."], "sfx": [{"cat": "boom", "dt": -0.08, "gain": 0.5}]},
+ {"key": "now", "text": "RIGHT NOW.", "v0": 2.4, "v1": 3.4, "red": ["NOW."], "style": "soft", "sfx": [{"cat": "heartbeat", "dt": 0.1, "gain": 0.45}]},
+ {"key": "build", "text": "EVERY CHOICE YOU MAKE TODAY BUILDS THEM, OR BREAKS THEM.", "v0": 4.1, "v1": 7.71, "red": ["BUILDS", "BREAKS"], "sfx": [{"cat": "riser", "dt": 1.4, "gain": 0.25}, {"cat": "impact", "dt": 2.9, "gain": 0.4}]},
+ {"key": "fade", "text": "SKIP THE WORK, AND THEY FADE.", "v0": 8.3, "v1": 10.54, "red": ["FADE."], "style": "soft", "sfx": [{"cat": "subdrop", "dt": 1.4, "gain": 0.45}]},
+ {"key": "grow", "text": "DO THE WORK, AND THEY GROW STRONGER.", "v0": 11.1, "v1": 13.73, "red": ["STRONGER."], "sfx": [{"cat": "riser", "dt": 1.0, "gain": 0.35}]},
+ {"key": "day", "text": "EVERY SINGLE DAY.", "v0": 14.1, "v1": 15.72, "red": ["DAY."], "sfx": [{"cat": "footsteps", "dt": 0.0, "gain": 0.45}, {"cat": "whoosh", "dt": 0.8, "gain": 0.3}, {"cat": "whoosh", "dt": 1.65, "gain": 0.3}]},
+ {"key": "meet", "text": "ONE DAY, YOU'LL MEET THEM, FACE TO FACE.", "v0": 16.7, "v1": 20.09, "red": ["FACE."], "style": "soft", "sfx": [{"cat": "footsteps", "dt": 0.2, "gain": 0.35}]},
+ {"key": "proud", "text": "MAKE THEM PROUD!", "v0": 20.7, "v1": 22.06, "red": ["PROUD!"], "style": "slam", "sfx": [{"cat": "punch", "dt": 0.97, "gain": 0.6}]}
+]}
