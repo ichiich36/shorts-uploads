@@ -51,6 +51,17 @@ Pro Szene zuerst `ST.setLight(...)`, dann zeichnen. Vor dem Rendern Standbilder 
 - Unter dem Abspann alle Szenen-Labels ausblenden (`if (t < S.endCard)`), sonst stapeln sie sich mit der Endkarte.
 - Eine Nahaufnahme unter 1,5 s wirkt wie ein Ruckler: zweiten Schnitt dann weglassen.
 
+## Stolperfallen aus Ep14 (Chichen Itza, 14.12.2026)
+- Gemini setzt Satzgrenzen immer wieder auf die falsche Pause (Ep12, Ep13, Ep14). Neu: `python3 tools/howitwasbuilt/retime.py vo/script.json vo/vo.wav vo/timing.json [--tempo 1.1]` direkt nach vo_gemini.py laufen lassen. Es nimmt die N−1 längsten Pausen als Satzgrenzen (Gemini: ca. 0,8–1,1 s zwischen Sätzen, 0,2–0,45 s an Kommas), legt Komma-Teilsätze auf die kurzen Pausen und rechnet die Wortzeiten neu. Die Ausgabe zeigt Wörter/s pro Satz zum Gegenprüfen. Ersetzt das Korrigieren von Hand.
+- Gemini sprach wieder langsam (80 s für 211 Wörter): wie bei Ep13 `atempo=1.1` im vo_clean-Filter und `--tempo 1.1` bei retime.py.
+- Labels stapeln sich in der Nahaufnahme, wenn vorher schon zwei oder drei stehen: frühere Labels mit `if (t < cu('szene'))` nur bis zum Schnitt zeigen.
+- Kleine Dinge in Karims Hand (Meißel) wirken bei KS 0,42 wie Striche: im prop mit `k2.scale(2.4)` zeichnen (Länge ca. 60 px ≈ 20 cm).
+- Pose `pointlow` legt die Hand auf y ≈ 1240, genau hinter die Untertitel. Dann `point` nehmen.
+- Eine Nebenfigur außerhalb der Nahaufnahme, die zeigt, schiebt ihren Arm ins Bild (schwebende Hand). Nebenfiguren am Rand der Nahaufnahme nicht zeigen lassen, nur staunen/nicken.
+- Nahaufnahme kurz vor der Endkarte (unter 1,5 s) weglassen, stattdessen das Motiv in der Totalen größer zeichnen (Quetzal s 1,7).
+- Sync-Marker auf einen Schlag in der Nahaufnahme legen: in der Totalen lag der Schlagstein hinter den Untertiteln, verify maß −8 Frames (Fehlalarm). In der Nahaufnahme −2 Frames = Abwärtsschwung, Kontakt-Frame stimmt, Ton-Transient auf der fx-Spur ±0 ms.
+- `ANG`-Fokus fx darf eine Funktion von t sein (`(t) => tumpX(1, t)`): so bleibt eine laufende Figur in der Nahaufnahme mittig.
+
 ## Stolperfallen aus Ep13 (Taj Mahal, 13.12.2026)
 - Gemini sprach diesmal langsam (2,6 Wörter/s, 82 s): mit `atempo=1.1` beim Säubern beschleunigen und alle Zeiten in timing.json durch 1,1 teilen (ergibt ca. 2,9 Wörter/s).
 - Rauschen nach einer kurzen Stille am Ende blieb leiser als die alte Schwelle: vo_gemini.py schneidet jetzt auch ab einer Stille ≥ 60 ms in der letzten Sekunde, wenn danach fast nur spektral flaches Rauschen kommt. Trotzdem das Ende mit `python3`-Fensteranalyse (RMS + Nulldurchgänge) prüfen.
@@ -73,8 +84,8 @@ Neue Kritik von Ali sofort dort ergänzen.
 ## Ablauf
 1. Repo pullen, `channels/howitwasbuilt_kritik.md` lesen. Thema wählen (nicht wiederholen, siehe „Serie“ unten). Skript in `tools/howitwasbuilt/epNN/script.json`
    (`title`, `lines` = 12 Sätze ≈ 12 Szenen, `keys` = gelbe Wörter). Fakten kurz prüfen.
-2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep13` kopieren (Stil v2, echter Ton, leise Effekte; Bauteile Mogul/Marmor/Elefant in ep13, Khmer/Tempel/Reliefs/Dschungel in ep12, Römer/Bögen/Wasser in ep11, Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
-   (Helfer mit Zeilennummern + Ablauf in Kurzform), nicht die ganze film.js. Stimme: `vo/script.json` → vo_gemini.py (Sadachbia) → vo_clean → timing.js.
+2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep14` kopieren (Stil v2, echter Ton, leise Effekte; Bauteile Maya/Stufenpyramide/Steinbruch/Tafel-Rechnung in ep14, Mogul/Marmor/Elefant in ep13, Khmer/Tempel/Reliefs/Dschungel in ep12, Römer/Bögen/Wasser in ep11, Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
+   (Helfer mit Zeilennummern + Ablauf in Kurzform), nicht die ganze film.js. Stimme: `vo/script.json` → vo_gemini.py (Sadachbia) → retime.py (Satzgrenzen aus den Pausen) → vo_clean → timing.js.
 3. score.js (Ereignisse aus Wort-Zeiten), song.js, film.js (eine Funktion pro Szene + ANG-Nahaufnahme).
 4. Standbilder jeder Szene (Weit + Nah) ansehen. ANG-Nahaufnahme: fy wird auf ≥ 1000/z begrenzt, wer weit oben fokussiert (Fenster, Turm) und keine abgeschnittenen Figuren unten will, braucht z ≥ 2 und fy ≈ 500. Karim steht auf G0 = 1560 (Kopf über den Untertiteln), Arbeiter s 1.0 auf derselben Linie. Dann gegen das Kritik-Handbuch prüfen, korrigieren.
 5. video → mux → verify → 40er-Raster; Video nach `videos/HowItWasBuilt_NN_<Thema>.mp4`, Quellen nach `tools/howitwasbuilt/epNN`, Warteschlange „bereit“.
@@ -83,7 +94,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 
 ## Serie
 01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon ✓ (gepostet 07.12.) · 06 Machu Picchu ✓ (gebaut 07.12., tools/howitwasbuilt/ep06) ·
-07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame ✓ (gepostet 10.12. aus dem Thread „Je 2 Videos pro Kanal“, tools/howitwasbuilt/ep09; zweite Fassung ep09b: Ali hat sie am 14.12. freigegeben, eingeplant 15.12. 16:57 als „🔥 Notre-Dame: Built Twice by Hand“) · 10 Eiffel Tower ✓ (gebaut + gepostet 11.12., tools/howitwasbuilt/ep10) · 11 Roman Aqueducts ✓ (gebaut + gepostet 12.12., Pont du Gard, tools/howitwasbuilt/ep11) · 12 Angkor Wat ✓ (gebaut 12.12., gepostet 13.12., tools/howitwasbuilt/ep12) · 13 Taj Mahal ✓ (gebaut 13.12., eingeplant 14.12. 16:57, tools/howitwasbuilt/ep13) · 14 Chichen Itza
+07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame ✓ (gepostet 10.12. aus dem Thread „Je 2 Videos pro Kanal“, tools/howitwasbuilt/ep09; zweite Fassung ep09b: Ali hat sie am 14.12. freigegeben, eingeplant 15.12. 16:57 als „🔥 Notre-Dame: Built Twice by Hand“) · 10 Eiffel Tower ✓ (gebaut + gepostet 11.12., tools/howitwasbuilt/ep10) · 11 Roman Aqueducts ✓ (gebaut + gepostet 12.12., Pont du Gard, tools/howitwasbuilt/ep11) · 12 Angkor Wat ✓ (gebaut 12.12., gepostet 13.12., tools/howitwasbuilt/ep12) · 13 Taj Mahal ✓ (gebaut 13.12., gepostet 14.12., tools/howitwasbuilt/ep13) · 14 Chichen Itza ✓ (gebaut 14.12., bereit für 16.12., tools/howitwasbuilt/ep14) · 15 Easter Island (Moai)
 Posten-Hinweis: Instagram-Posts lassen sich zusätzlich mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen. Nie doppelt posten.
 
 ## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)

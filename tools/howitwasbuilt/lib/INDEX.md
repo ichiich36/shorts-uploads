@@ -99,7 +99,25 @@ Kopf Zeilen 1–358 = ep09b-Kopf (Helfer, setDay, daySky, groundV2, house/town, 
 | uAtInner | 691 | Höhe u, in der eine senkrechte Stütze bei x die Bein-Innenkante trifft |
 Szenen-Muster: Zeichenbüro (Blatt zeichnet sich selbst), Werkstatt mit Säulenbohrmaschine (Hebel + Bohrer auf Treffer), Schnitt-Baugrube, Hydraulikheber + Sandkasten, Nietkolonne (Schmiede, Fangtrichter, Gegenhalter, Zuschläger), Maler am Bootsmannsstuhl, Funkwellen.
 
-## ep13/film.js (Taj Mahal, 13.12.2026, neueste Vorlage: Mogul-Bauten, Marmor, Elefant/Ochse, Nacht → Morgen)
+## ep14/film.js (Chichen Itza, 14.12.2026, neueste Vorlage: Maya-Pyramide, Steinbruch, Kalkofen, Tagundnachtgleiche, Tafel-Rechnung)
+Kopf Zeilen 1–615 = ep13-Kopf (alle Mogul-/Römer-Bausteine bleiben nutzbar). K() trägt Outfit `maya` (weiße Baumwolltunika, türkis-rotes Stufenmuster-Band an Taille und Saum, rote Schärpe, weißes Stirnband mit Jadeperle). Maya-Arbeiter: `YW()` = worker mit hellen Tuniken YT + farbigem Stirnband YB.
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| palm (aus ep12) | 616 | Palme |
+| light / dusk | 633 / 634 | Tageslicht Yucatán / Abendlicht von Westen (Sonne tief links) |
+| castillo(ctx,cx,yb,s,o) | 638 | El Castillo, Nordseite, echte Proportionen (s 1 = 900 px Basis, 24 m + 6 m Tempel); `build` 0..9 Terrassen, `temple` 0..1, `stepHi` = Stufen von unten gelb, `west` + `serp` 0..1 = Licht-Dreiecke der Schattenschlange auf der Westbrüstung |
+| serpentHead | 700 | Kukulcan-Steinkopf im Profil (s 1 = 470 px ≈ 1,5 m), `face:true` = kleine Frontansicht am Treppenfuß |
+| jaguarThrone | 730 | roter Jaguar-Thron mit Jadescheiben, `glint` = Funkeln |
+| quetzal | 754 | Quetzal mit langen Schwanzfedern, `flap`, `flip` |
+| chiselStone / stonePick | 766 / 798 | Obsidian-/Jade-Meißel an einem Handpunkt, Steinhacke |
+| jar | 774 | Tonkrug (kippt mit rot) |
+| backBlock / tumpStrap | 780 / 781 | Block auf dem Rücken (VOR der Figur zeichnen) + Stirnband-Gurt (NACH der Figur) |
+| flatJungle / ySky / plaza / stoneGround | 787–793 | flacher Dschungelrand (Yucatán hat keine Berge), Himmel, Grasplatz, Kalkstein-Boden |
+| cu(name) | 797 | Startzeit der ersten Nahaufnahme einer Szene: frühere Labels mit `if (t < cu('szene'))` ausblenden, damit sie sich in der Nahaufnahme nicht stapeln |
+| chalkText / stepOutline | 799 / 806 | Kreide-Schrift, die sich von links schreibt; Stufenpyramiden-Umriss für die Tafel |
+Szenen-Muster: Steinbruch mit Rille, die pro Schlag tiefer wird (quarry), Arbeiter HINTER dem Block mit Meißel + Schlagstein (chisel), Träger mit Tumpline laufen, Kamera folgt einem mit `fx` als Funktion von t (tumpline), Kalkofen + Mörtelgrube mit Paddel und Wasserkrug (lime), Tafel: Pyramide in der Pyramide (inner), dunkle Kraggewölbe-Kammer mit Fackellicht (jaguar), Terrassen fallen auf Schläge ein (terraces), Stufen zählen hoch (stairs), Tafel-Rechnung 4 × 91 + 1 (math), Licht-Dreiecke kriechen die Brüstung herunter (equinox), Klatschen über dem Kopf + Echo-Ringe + Vogel landet (clap).
+
+## ep13/film.js (Taj Mahal, 13.12.2026, Vorlage: Mogul-Bauten, Marmor, Elefant/Ochse, Nacht → Morgen)
 Kopf Zeilen 1–481 = ep12-Kopf (ep11-Bausteine bleiben nutzbar). K() trägt Outfit `mughal` (cremefarbene Jama, safranfarbene Patka-Schärpe, Turban). Mogul-Arbeiter: `MW()` mit Tuniken MT.
 | Helfer | Zeile | Wofür |
 |---|---|---|
