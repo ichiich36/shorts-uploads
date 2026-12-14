@@ -105,3 +105,4 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
   TikTok 7718097374039592225, IG Reel gesendet (Status „sending“). #14 Short_23 wartet weiter auf Alis Freigabe.
 - 2026-12-12 20:19 #14 Paint War (Short_23, cb_paint.py, Gewinner SKY) nach Alis Freigabe über Buffer gepostet (YouTube rE3dVmEvpGg). Ali 12.12.: nicht mehr auf Freigabe warten, direkt posten.
 - 2026-12-13 #15 Grow & Eat (Short_24, cb_grow.py SEED=8, Grundmechanik wachsen/sammeln, Gewinner MINTY) gebaut und gepostet.
+- 2026-12-14 #16 King of the Zone (Short_25, cb_zone.py SEED=47, Grundmechanik Zone halten, Gewinner PINKY) gebaut, auf main. NICHT gepostet: Buffer meldet für alle 3 Kanäle „Video could not be read from its URL" (URL liefert 200, Format wie Short_24). Nicht blind wiederholen.
