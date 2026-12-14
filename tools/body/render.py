@@ -1,4 +1,4 @@
-"""How Your Body Works - Part 8: Sleep.  python3 render.py stills t... | range a b out.mp4"""
+"""How Your Body Works - Part 9: Blood.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -56,7 +56,7 @@ CART = (130, 196, 230)
 
 
 PART_S = ws('A', 'part')
-NEXT_K, RIVER_K, FOLLOW_S = ws('K', 'next'), ws('K', 'river'), ws('K', 'follow')
+NEXT_K, ARMY_K, FOLLOW_S = ws('K', 'next'), ws('K', 'army'), ws('K', 'follow')
 
 def ramp(t, t0, d=0.3):
     return min(1.0, max(0.0, (t - t0) / d))
@@ -92,34 +92,29 @@ def win(t, t0, t1, d=0.25):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW YOUR BODY WORKS', ROSE)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 8: ', WHITE), ('SLEEP', YEL)], font(F_BLACK, 76)))
-
-
-SPR_SERIES = text_sprite([('HOW YOUR BODY WORKS', ROSE)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 8: ', WHITE), ('SLEEP', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 9: ', WHITE), ('BLOOD', YEL)], font(F_BLACK, 76)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('WHAT IS YOUR BRAIN DOING?', YEL)),
-          (PART_S, T['B'], badge('YOUR NIGHTLY SHUTDOWN', CYAN)),
-          (T['B'], T['C'], badge('90-MINUTE CYCLES', YEL)),
-          (T['C'], T['D'], badge('STAGE 1: LIGHT SLEEP', CYAN)),
-          (T['D'], T['E'], badge('STAGE 2: DEEP SLEEP', VIOLET)),
-          (T['E'], T['F'], badge('THE BRAIN CLEANS ITSELF', CYAN)),
-          (T['F'], T['G'], badge('STAGE 3: REM SLEEP', ROSE)),
-          (T['G'], T['H'], badge('BODY SWITCHED OFF', RED)),
-          (T['H'], T['K'], badge('MEMORIES GET STORED', YEL)),
-          (T['K'], 1e9, badge('NEXT: BLOOD', ROSE))]
+BADGES = [(0.0, PART_S, badge('WHY DOESN\'T A CUT DRAIN YOU?', YEL)),
+          (PART_S, T['B'], badge('THE RIVER INSIDE YOU', CYAN)),
+          (T['B'], T['C'], badge('5 LITERS OF BLOOD', YEL)),
+          (T['C'], T['D'], badge('RED BLOOD CELLS', RED_B)),
+          (T['D'], T['E'], badge('A CELL FACTORY IN YOUR BONES', YEL)),
+          (T['E'], T['F'], badge('WHITE BLOOD CELLS', CYAN)),
+          (T['F'], T['G'], badge('PLATELETS', YEL)),
+          (T['G'], T['H'], badge('HOW A CLOT FORMS', RED_B)),
+          (T['H'], T['K'], badge('PLASMA', YEL)),
+          (T['K'], 1e9, badge('NEXT: IMMUNE SYSTEM', ROSE))]
 
 SPR_HEAD1 = fit(text_sprite([('YOUR', WHITE)], font(F_BLACK, 110), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('SLEEP', YEL)], font(F_BLACK, 150), shadow=0.8))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 9', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
-TX_ASLEEP = fit(text_sprite([('1/3 OF LIFE ', WHITE), ('ASLEEP', VIOLET)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
-TX_NEVER = fit(text_sprite([('BRAIN NEVER ', WHITE), ('SWITCHES OFF', GREEN)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
-BIG_WHAT = fit(text_sprite([('SO WHAT IS IT DOING?', YEL)], font(F_BLACK, 90), stroke=6, shadow=0.8), 990)
+SPR_HEAD2 = fit(text_sprite([('BLOOD', RED_B)], font(F_BLACK, 150), shadow=0.8))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 10', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
+TX_7000 = fit(text_sprite([('7,000 LITERS ', RED_B), ('A DAY', WHITE)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
+BIG_WHY = fit(text_sprite([('SO WHY DOESN\'T A CUT ', WHITE), ('DRAIN YOU?', YEL)], font(F_BLACK, 80), stroke=6, shadow=0.8), 990)
 
 _tx = {}
 
@@ -328,236 +323,323 @@ def stars(img, t, k=1.0):
 
 
 def sparks_on_brain(img, glow, X, t, k=1.0, n=7, speed=1.0):
-    for i in range(n):
-        j = int(((t * speed * 2.3) + i * 5) % len(NEURONS))
-        x, y = X.pt(*NEURONS[j])
-        kk = 0.5 + 0.5 * math.sin(t * 6 * speed + i * 2.1)
-        spark(img, glow, x, y, 8, YEL, k * kk)
+    pass
 
 
+# ------------------------------------------------------------------ blood parts
+RBC_D = (150, 24, 40)
+WBC = (232, 234, 246)
+WBC_N = (150, 120, 220)
+PLT = (250, 204, 90)
+GERM = (110, 210, 90)
+PLASMA = (246, 206, 92)
+VES_IN = (52, 16, 28)
+VES_W = (226, 110, 128)
+_rr = np.random.default_rng(9)
+FLOW = _rr.uniform(0, 1, (26, 3))
+
+
+def rbc(img, glow, x, y, r, k=1.0, tilt=1.0, col=RED_B):
+    """red blood cell: disc with a pale dimple; tilt<1 squashes it to show the flat disc"""
+    if k <= 0.01:
+        return
+    ax, ay = max(2, int(r * SC)), max(2, int(r * max(0.18, tilt) * SC))
+    cv2.ellipse(img, P(x, y), (ax, ay), 0, 0, 360, C3(col, k), -1, cv2.LINE_AA, SH)
+    cv2.ellipse(img, P(x, y), (int(ax * 0.5), int(ay * 0.5)), 0, 0, 360, C3(mixc(col, RBC_D, 0.6), k), -1, cv2.LINE_AA, SH)
+    cv2.ellipse(img, P(x - r * 0.3, y - r * 0.3 * tilt), (int(ax * 0.22), int(ay * 0.16)), -30, 0, 360, C3(mixc(col, WHITE, 0.5), k), -1, cv2.LINE_AA, SH)
+
+
+def wbc(img, glow, x, y, r, k=1.0, t=0.0):
+    if k <= 0.01:
+        return
+    pts = [(x + r * (1 + 0.07 * math.sin(5 * a + t * 4)) * math.cos(a), y + r * (1 + 0.07 * math.sin(5 * a + t * 4)) * math.sin(a))
+           for a in np.linspace(0, 2 * math.pi, 40, endpoint=False)]
+    poly(img, pts, C3(WBC, k))
+    for dx, dy in ((-0.3, -0.15), (0.12, -0.3), (0.25, 0.15), (-0.1, 0.25)):
+        circle(img, x + dx * r, y + dy * r, r * 0.26, C3(WBC_N, k))
+    circle(glow, x / 2, y / 2, r * 0.6, C3(WBC, 0.25 * k), s=1.0)
+
+
+def platelet(img, x, y, r, k=1.0, ang=0.0):
+    if k <= 0.01:
+        return
+    cv2.ellipse(img, P(x, y), (int(r * SC), int(r * 0.6 * SC)), math.degrees(ang), 0, 360, C3(PLT, k), -1, cv2.LINE_AA, SH)
+
+
+def germ(img, glow, x, y, r, k=1.0, t=0.0):
+    if k <= 0.01 or r < 1:
+        return
+    for i in range(10):
+        a = i * math.pi / 5 + t
+        line(img, x + r * math.cos(a), y + r * math.sin(a), x + 1.45 * r * math.cos(a), y + 1.45 * r * math.sin(a), C3(GERM, k), 5)
+    circle(img, x, y, r, C3(GERM, k))
+    circle(img, x - r * 0.3, y - r * 0.2, r * 0.22, C3(mixc(GERM, DARK, 0.5), k))
+    circle(glow, x / 2, y / 2, r * 0.7, C3(GERM, 0.35 * k), s=1.0)
+
+
+VY0, VY1 = 600, 880          # vessel walls
+
+
+def vessel(img, glow, t, k=1.0, hole=0.0, n=22, speed=260, gap=None):
+    rrect(img, -40, VY0, W + 40, VY1, 10, C3(VES_IN, k))
+    for y in (VY0, VY1):
+        if gap is not None and y == VY1 and hole > 0:
+            line(img, -20, y, gap[0], y, C3(VES_W, k), 22)
+            line(img, gap[1], y, W + 20, y, C3(VES_W, k), 22)
+        else:
+            line(img, -20, y, W + 20, y, C3(VES_W, k), 22)
+    for i, (fx, fy, ph) in enumerate(FLOW[:n]):
+        x = ((fx * (W + 200)) + t * speed) % (W + 200) - 100
+        y = VY0 + 50 + (VY1 - VY0 - 100) * fy + 10 * math.sin(t * 2 + ph * 6)
+        rbc(img, glow, x, y, 34, k, 0.55 + 0.4 * abs(math.sin(t * 1.5 + ph * 7)))
+
+
+def finger(img, glow, cx, cy, k=1.0, cut=0.0, bleed=0.0, t=0.0):
+    rrect(img, cx - 120, cy - 300, cx + 120, cy + 420, 120, C3(SKIN, k))
+    rrect(img, cx - 70, cy - 270, cx + 70, cy - 120, 50, C3(mixc(SKIN, WHITE, 0.35), k))
+    if cut > 0:
+        line(img, cx - 80 * cut, cy + 40, cx + 80 * cut, cy + 70, C3(RED_V, k), 9)
+    if bleed > 0:
+        r = 26 * bleed
+        yy = cy + 60 + 80 * bleed
+        poly(img, [(cx - r, yy), (cx + r, yy), (cx, yy - 2.2 * r)], C3(RED_B, k))
+        circle(img, cx, yy, r, C3(RED_B, k))
+
+
+def drop(img, glow, cx, cy, r, k=1.0):
+    c = np.array([(cx + r * math.cos(a), cy + r * 0.25 + r * math.sin(a)) for a in np.linspace(math.radians(-35), math.radians(215), 50)])
+    fpoly(img, np.concatenate([c, [(cx, cy - r * 1.7)]]), C3(RED_B, k))
+    circle(glow, cx / 2, (cy + r * 0.25) / 2, r * 0.7, C3(RED_B, 0.45 * k), s=1.0)
+    circle(img, cx - r * 0.4, cy - r * 0.1, r * 0.16, C3(mixc(RED_B, WHITE, 0.5), k))
+
+
+LOOP_P = Path(chaikin([(540, 520), (860, 600), (900, 900), (700, 1080), (380, 1080), (180, 900), (220, 600)] + [(540, 520)], 3))
+
+
+# ------------------------------------------------------------------ scenes
 def scene_hook(img, glow, t):
-    stars(img, t)
-    X = Xf(540, 830, 1.0)
-    draw_brain(img, glow, X, 1.0, 0.3 + 0.2 * math.sin(t * 3))
-    sparks_on_brain(img, glow, X, t, 1.0, 9)
-    draw_moon(img, glow, 870, 560, 70, ramp(t, 0.2, 0.4))
-    for j, (zx, zy, zs) in enumerate(((760, 520, 40), (800, 460, 54))):
-        blit(img, tx('Z', WHITE, zs), zx, zy - 8 * math.sin(t * 2 + j), opacity=ramp(t, 0.4 + 0.3 * j, 0.3))
-    counter_box(img, 220, 560, '1/3', VIOLET, 'OF YOUR LIFE', ramp(t, 0.2, 0.3), pop_k(t, ws('A', 'third'), 0.4), hw=150)
-    seq_text(img, t, [(-1.0, ws('A', 'but'), TX_ASLEEP), (ws('A', 'but'), ws('A', 'so'), TX_NEVER), (ws('A', 'so'), 99.0, BIG_WHAT)], 540, 1300)
+    t_so = ws('A', 'so')
+    a = 1 - eramp(t, t_so - 0.1, 0.35)
+
+    def heart_part(im):
+        beat = max(0.0, math.sin(t * 2 * math.pi * 1.3)) ** 8
+        dots_along(im, glow, LOOP_P, t, 520, 16, RED_B, a, r=14)
+        mini_heart(im, glow, 540, 780, 150, RED_B, a, beat)
+        litres = int(min(7000, 140 + 7000 * ramp(t, 0.0, max(0.5, ws('A', 'liters')))))
+        counter_box(im, 540, 1180, f'{litres:,} L', RED_B, 'BLOOD PUMPED PER DAY', 1.0, pop_k(t, ws('A', 'liters'), 0.4), hw=260)
+
+    def finger_part(im):
+        finger(im, glow, 540, 820, 1.0, ramp(t, ws('A', 'cut') - 0.1, 0.3), ramp(t, ws('A', 'cut') + 0.2, 0.8) * (0.7 + 0.1 * math.sin(t * 3)), t)
+        blit(im, tx('?', YEL, 170), 800, 640, opacity=ramp(t, ws('A', 'drain'), 0.25), scale=1 + 0.3 * pop_k(t, ws('A', 'drain')))
+    blend_draw(img, a, heart_part)
+    blend_draw(img, 1 - a, finger_part)
+    seq_text(img, t, [(-1.0, t_so, TX_7000), (t_so, 99.0, BIG_WHY)], 540, 1330)
 
 
 def scene_title(img, glow, t):
-    stars(img, t)
     k = ease_out3((t - PART_S + 0.1) / 0.3)
     blit(img, SPR_HEAD1, 540, 600, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
     blit(img, SPR_HEAD2, 540, 780, opacity=k2, scale=2.0 - k2)
-    draw_moon(img, glow, 540, 1060, 130 + 5 * math.sin(t * 2), 1.0)
-    for j, (zx, zy, zs) in enumerate(((680, 960, 60), (760, 880, 80), (860, 790, 100))):
-        blit(img, tx('Z', WHITE, zs), zx, zy - 8 * math.sin(t * 2 + j), opacity=ramp(t, PART_S + 0.3 * j, 0.3))
+    drop(img, glow, 540, 1040, 120 + 6 * math.sin(t * 3), k2)
 
 
-HYP = [0.0, 0.25, 0.7, 1.0, 0.7, 0.35, 0.0]   # stage depth over one cycle (0 awake .. 1 deep)
+JUG_L = [None] + [text_sprite([(f'{i} L', M_HI)], font(F_XBOLD, 30)) for i in range(1, 6)]
 
 
-def hyp_pts(x0, x1, y0, y1, ncyc, upto=1.0):
-    n = 240
-    xs = np.linspace(x0, x1, n)
-    ys = []
-    for i in range(n):
-        u = (i / (n - 1)) * ncyc
-        f = u % 1.0
-        d = np.interp(f * (len(HYP) - 1), range(len(HYP)), HYP)
-        rem = bump(f, 0.88, 0.05) * 0.55 if False else 0
-        ys.append(y0 + (y1 - y0) * d)
-    m = max(2, int(n * upto))
-    return np.stack([xs, ys], 1)[:m]
-
-
-def scene_cycles(img, glow, t):
-    stars(img, t, 0.6)
+def scene_amount(img, glow, t):
     t0 = T['B']
-    rrect(img, 70, 600, 1010, 1130, 26, C3(DARK))
-    rrect_outline(img, 70, 600, 1010, 1130, 26, C3(M_DARK), 4)
-    for yy, nm in ((660, 'AWAKE'), (780, 'LIGHT'), (900, 'DEEP')):
-        blit(img, sm(nm, M_HI, 24), 150, yy)
-        line(img, 200, yy, 990, yy, C3(M_DARK), 2)
-    u = ramp(t, t0 + 0.2, TL.duration * 0 + (T['C'] - t0) * 0.9)
-    pts = hyp_pts(215, 985, 650, 930, 5, u)
-    polyline(img, pts, C3(VIOLET), 9)
-    x, y = pts[-1]
-    circle(img, x, y, 13, C3(WHITE))
-    n_c = min(6, 1 + int(u * 5))
-    counter_box(img, 300, 1040, f'{int(90 * min(1, ramp(t, ws("B", "90"), 0.5)))}', VIOLET, 'MINUTES PER CYCLE', ramp(t, t0 + 0.2, 0.3),
-                pop_k(t, ws('B', '90'), 0.4), hw=190)
-    counter_box(img, 740, 1040, f'{n_c}', ROSE, 'CYCLES SO FAR', ramp(t, t0 + 0.2, 0.3), pop_k(t, ws('B', '4'), 0.4), hw=190)
+    draw_jug(img, glow, 300, 820, eramp(t, t0, max(0.4, ws('B', 'liters') - t0)), 1.0, JUG_L)
+    chip(img, 300, 1100, tx('5 LITERS', RED_B, 40), RED_B, ramp(t, ws('B', 'liters'), 0.25), pop_k(t, ws('B', 'liters')))
+    km = eramp(t, ws('B', 'closer') - 0.1, 0.4)
+    if km > 0.01:
+        cx, cy, R = 760, 800, 210 * (0.6 + 0.4 * km)
+        line(img, 380, 760, cx - R * 0.8, cy - R * 0.5, C3(M_HI, km), 4)
+        circle(img, cx, cy, R, C3((40, 12, 22), km))
+        for i, (fx, fy, ph) in enumerate(FLOW[:14]):
+            x = cx + R * 0.8 * (2 * fx - 1) + 10 * math.sin(t + ph * 5)
+            y = cy + R * 0.8 * (2 * fy - 1) + 10 * math.cos(t * 1.2 + ph * 5)
+            if math.hypot(x - cx, y - cy) < R - 30:
+                rbc(img, glow, x, y, 26 * km, km, 0.6 + 0.4 * abs(math.sin(t + ph * 4)))
+        wbc(img, glow, cx + 40, cy + 70, 34 * km, km * ramp(t, ws('B', 'cells'), 0.3), t)
+        platelet(img, cx - 80, cy - 40, 12 * km, km * ramp(t, ws('B', 'cells'), 0.3), t)
+        platelet(img, cx + 90, cy - 110, 12 * km, km * ramp(t, ws('B', 'cells'), 0.3), 1 + t)
+        circle(img, cx, cy, R, C3(M_HI, km), th=10)
+        chip(img, 760, 1100, tx('PACKED WITH CELLS', YEL, 34), YEL, ramp(t, ws('B', 'cells'), 0.25), pop_k(t, ws('B', 'cells')))
 
 
-def scene_light(img, glow, t):
-    stars(img, t, 0.5)
-    X = Xf(540, 760, 0.7)
-    draw_brain(img, glow, X, 1.0, 0.25)
-    sparks_on_brain(img, glow, X, t, 1.0, 5, 0.8)
-    f = 5.5 - 2.5 * ramp(t, ws('C', 'brain'), 2.5)
-    eeg(img, glow, 90, 990, 1080, 70, f, t, WAVE_C)
-    blit(img, sm('BRAIN WAVES', M_HI, 28), 540, 980)
-    mini_heart(img, glow, 250, 1190, 44, RED_B, 1.0, max(0.0, math.sin(t * (7.5 - 3.5 * ramp(t, ws('C', 'heart'), 2.0)))) )
-    chip(img, 560, 1190, tx('HEART SLOWS', WHITE, 36), RED_B, ramp(t, ws('C', 'heart'), 0.25), pop_k(t, ws('C', 'heart')))
-    th = ramp(t, ws('C', 'cools'), 1.5)
-    chip(img, 800, 560, tx('BODY COOLS', CYAN, 34), CYAN, ramp(t, ws('C', 'cools'), 0.25), pop_k(t, ws('C', 'cools')))
+def scene_red(img, glow, t):
+    kb = 1 - eramp(t, ws('C', 'grabs') - 0.3, 0.4)
+    if kb > 0.01:
+        tilt = 0.25 + 0.75 * abs(math.cos(t * 0.9))
+        rbc(img, glow, 540, 800, 190, kb, tilt)
+        chip(img, 540, 1110, tx('TINY DISC', RED_B, 38), RED_B, kb * ramp(t, ws('C', 'disc'), 0.25), pop_k(t, ws('C', 'disc')))
+        if t > ws('C', 'hemoglobin') - 0.1:
+            for i in range(10):
+                a = i * 2 * math.pi / 10 + t
+                circle(img, 540 + 110 * math.cos(a), 800 + 110 * math.sin(a) * tilt, 16, C3(mixc(RED_B, WHITE, 0.5), kb * ramp(t, ws('C', 'hemoglobin'), 0.3)))
+            chip(img, 540, 560, tx('HEMOGLOBIN', YEL, 38), YEL, kb * ramp(t, ws('C', 'hemoglobin'), 0.25), pop_k(t, ws('C', 'hemoglobin')))
+    kt = eramp(t, ws('C', 'grabs') - 0.3, 0.4)
+    if kt > 0.01:
+        lx, bx, y = 190, 890, 820
+        chip(img, lx, 620, tx('LUNGS', CYAN, 36), CYAN, kt)
+        chip(img, bx, 620, tx('BODY', ROSE, 36), ROSE, kt)
+        line(img, lx, y, bx, y, C3(M_DARK, kt), 12)
+        u = min(1.0, max(0.0, (t - ws('C', 'grabs')) / max(0.8, ws('C', 'everywhere') - ws('C', 'grabs'))))
+        x = lx + (bx - lx) * ease_io(u)
+        oxy = ramp(t, ws('C', 'grabs') - 0.1, 0.4) * (1 - ramp(t, ws('C', 'drops'), 0.6))
+        col = mixc(BLUE_B, RED_B, ramp(t, ws('C', 'grabs') - 0.1, 0.4) * (1 - 0.5 * ramp(t, ws('C', 'drops'), 0.6)))
+        rbc(img, glow, x, y, 90, kt, 0.6, col)
+        for i in range(4):
+            a = i * math.pi / 2 + t * 2
+            ox, oy = x + 120 * math.cos(a), y + 60 * math.sin(a)
+            if t > ws('C', 'drops'):
+                ox, oy = ox + 60 * ramp(t, ws('C', 'drops'), 0.8), oy + 260 * ramp(t, ws('C', 'drops'), 0.8)
+            circle(img, ox, oy, 22, C3(CYAN, kt * max(oxy, ramp(t, ws('C', 'drops'), 0.3) * (1 - ramp(t, ws('C', 'drops') + 1.0, 0.5)))))
+        blit(img, sm('O2', CYAN, 34), x, y - 150, opacity=kt * oxy)
 
 
-def scene_deep(img, glow, t):
-    X = Xf(540, 740, 0.7)
-    draw_brain(img, glow, X, 1.0, 0.4)
-    for i in range(3):
-        rr = 120 + ((t * 70 + i * 90) % 270)
-        k = max(0.0, 1 - rr / 390)
-        circle(img, 540, 740, rr, C3(VIOLET, 0.7 * k), th=6)
-    eeg(img, glow, 90, 990, 1080, 90, 1.6, t, VIOLET, 9)
-    blit(img, sm('SLOW WAVES', M_HI, 28), 540, 980)
-    kg = ramp(t, ws('D', 'growth'), 0.3)
-    chip(img, 540, 1190, tx('GROWTH HORMONE', GREEN, 40), GREEN, kg, pop_k(t, ws('D', 'growth')))
-    rr = ramp(t, ws('D', 'repair'), 0.3)
-    for i in range(6):
-        y = 560 - ((t * 60 + i * 55) % 330) * 0.0
-        px = 150 + i * 150
-        if rr > 0.05:
-            blit(img, tx('+', GREEN, 70), px, 1135 - ((t * 90 + i * 60) % 110), opacity=rr * 0.9)
+def scene_marrow(img, glow, t):
+    cx, cy = 540, 760
+    rrect(img, 90, cy - 130, 990, cy + 130, 90, C3(BONE))
+    rrect(img, 150, cy - 80, 930, cy + 80, 60, C3(MARROW))
+    blit(img, sm('BONE MARROW', WHITE, 32), cx, cy - 175, opacity=ramp(t, ws('D', 'marrow') - 0.1, 0.25))
+    for i, (fx, fy, ph) in enumerate(FLOW[:18]):
+        age = (t * 0.55 + ph) % 1.0
+        x = 170 + 740 * fx
+        y = cy + 40 * (fy - 0.5) - 250 * ease_io(age) * ramp(t, T['D'], 0.3) + 20
+        if y > cy - 60:
+            rbc(img, glow, x, y, 22 * min(1, age * 6), 1.0, 0.7)
+        else:
+            rbc(img, glow, x, y, 30 * min(1.0, (1 - age) * 4), 1.0, 0.4 + 0.5 * abs(math.sin(t + ph * 5)))
+    t_m = ws('D', 'million')
+    n = int(2_000_000 * max(0.0, t - ws('D', '2') + 1.0))
+    counter_box(img, 540, 1110, f'{n:,}', RED_B, 'NEW RED CELLS', ramp(t, ws('D', '2') - 0.1, 0.25), pop_k(t, t_m, 0.4), hw=330)
+    chip(img, 540, 1260, tx('EVERY SECOND', YEL, 38), YEL, ramp(t, ws('D', 'second'), 0.25), pop_k(t, ws('D', 'second')))
 
 
-def scene_clean(img, glow, t):
-    X = Xf(540, 780, 1.0)
-    draw_brain(img, glow, X, 1.0, 0.15)
-    k = ramp(t, ws('E', 'fluid'), 0.4)
-    kw = 1 - ramp(t, ws('E', 'washing'), 1.5)
-    for i in range(40):
-        j = i % len(NEURONS)
-        x, y = X.pt(*NEURONS[j])
-        if k > 0.01:
-            ox = ((t * 140 + i * 37) % 700) - 350
-            fx = x + ox * ramp(t, ws('E', 'fluid'), 0.5) * (1 if i % 2 else 1)
-            circle(img, x + ((t * 120 + i * 53) % 640) - 320 if False else x, y, 9, C3(FLUID, 0.8 * k))
-    flow = (t * 300) % 1000
-    for i in range(14):
-        yy = 560 + i * 48
-        xx = ((flow + i * 211) % 1100) - 60
-        circle(img, xx, yy, 10, C3(FLUID, 0.7 * k))
-        circle(glow, xx / 2, yy / 2, 8, C3(FLUID, 0.5 * k), s=1.0)
-    for i in range(10):
-        j = (i * 3) % len(NEURONS)
-        x, y = X.pt(*NEURONS[j])
-        kk = max(0.0, kw) * ramp(t, T['E'], 0.4)
-        circle(img, x + 30 * (1 - kk), y - 120 * (1 - kk), 11, C3(WASTE, kk))
-    chip(img, 540, 1130, tx('FLUID WASHES OUT WASTE', FLUID, 38), FLUID, ramp(t, ws('E', 'waste'), 0.25), pop_k(t, ws('E', 'waste')))
-    blit(img, sm('WASTE FROM THE DAY', WASTE, 28), 540, 1010, opacity=kw * ramp(t, T['E'], 0.4))
+def scene_white(img, glow, t):
+    vessel(img, glow, t)
+    t_sq = ws('E', 'squeeze')
+    u = eramp(t, t_sq - 0.1, 1.2)
+    gx, gy = 700, 1130
+    hunt = ramp(t, ws('E', 'germs') - 0.2, 0.9)
+    x = 420 + (gx - 60 - 420) * hunt
+    y = 740 + (1100 - 740) * u
+    squash = 1 - 0.45 * bump(y, VY1, 40)
+    if squash < 0.99:
+        cv2.ellipse(img, P(x, y), (int(70 * (2 - squash) * SC), int(70 * squash * SC)), 0, 0, 360, C3(WBC), -1, cv2.LINE_AA, SH)
+    else:
+        wbc(img, glow, x, y, 70, 1.0, t)
+    eat = ramp(t, ws('E', 'germs') + 0.6, 0.6)
+    for j, (dx, dy) in enumerate(((0, 0), (110, 90), (150, -40))):
+        germ(img, glow, gx + dx - eat * dx * 0.6, gy + dy + 6 * math.sin(t * 3 + j), 30 * (1 - eat), ramp(t, ws('E', 'hunt') - 0.4, 0.3), t)
+    chip(img, 260, 500, tx('WHITE BLOOD CELL', WBC, 32), WBC, ramp(t, T['E'], 0.25))
+    chip(img, 540, 1330, tx('HUNTING GERMS', GERM, 38), GERM, ramp(t, ws('E', 'germs'), 0.25), pop_k(t, ws('E', 'germs')))
 
 
-def eyelid(img, cx, cy, t, k=1.0, move=0.0):
-    ell_pts = ell(cx, cy, 190, 100)
-    fpoly(img, ell_pts, C3(SCL, k))
-    ix = cx + 80 * math.sin(t * 9) * move
-    circle(img, ix, cy, 62, C3(IRIS, k))
-    circle(img, ix, cy, 28, C3((10, 14, 28), k))
-    cv2.ellipse(img, P(cx, cy - 6), (int(190 * SC), int(95 * SC)), 0, 0, 180, C3(SKIN, k), -1, cv2.LINE_AA, SH)
-    cv2.ellipse(img, P(cx, cy - 6), (int(190 * SC), int(95 * SC)), 0, 0, 180, C3(SKIN_D, k), 6, cv2.LINE_AA, SH)
-    for i in range(7):
-        a = math.radians(20 + i * 23)
-        line(img, cx + 170 * math.cos(a) * 1.0, cy - 6 + 92 * math.sin(a), cx + 190 * math.cos(a), cy - 6 + 115 * math.sin(a), C3((60, 40, 40), k), 5)
+GAP = (470, 610)
 
 
-def scene_rem(img, glow, t):
-    stars(img, t, 0.5)
-    X = Xf(540, 690, 0.62)
-    draw_brain(img, glow, X, 1.0, 0.5)
-    sparks_on_brain(img, glow, X, t, 1.0, 12, 2.0)
-    eeg(img, glow, 90, 990, 1010, 55, 7.5, t, YEL, 6, noise=1.0)
-    blit(img, sm('ACTIVE LIKE WHEN AWAKE', M_HI, 28), 540, 940)
-    m = ramp(t, ws('F', 'eyes'), 0.3)
-    eyelid(img, 540, 1160, t, 1.0, m)
-    chip(img, 800, 1010 + 0, tx('REM', ROSE, 40), ROSE, ramp(t, ws('F', 'rem'), 0.25), pop_k(t, ws('F', 'rem')))
-    kd = ramp(t, ws('F', 'dream'), 0.3)
-    if kd > 0.02:
-        blit(img, tx('DREAMING', VIOLET, 46), 540, 1300 - 0, opacity=kd)
+def scene_platelets(img, glow, t):
+    hole = ramp(t, ws('F', 'cut') - 0.1, 0.25)
+    vessel(img, glow, t, 1.0, hole, gap=GAP if hole > 0 else None)
+    t_r = ws('F', 'rush')
+    plug = ramp(t, ws('F', 'plug') - 0.4, 0.6)
+    if hole > 0:
+        for i in range(7):
+            age = (t * 0.9 + i / 7) % 1.0
+            rbc(img, glow, 540 + 40 * math.sin(i * 2.3), VY1 + 20 + 380 * age, 28 * min(1.0, (1 - age) * 3) * (1 - plug), 1.0, 0.6)
+    for i in range(12):
+        sx, sy = -60 - 90 * i, VY0 + 60 + (i * 37) % 160
+        tx_, ty_ = GAP[0] + 15 + (i % 6) * 22, VY1 - 6 + 18 * (i // 6)
+        u = eramp(t, t_r - 0.2 + 0.08 * i, 0.9)
+        fx_ = ((i / 12) * (W + 200) + t * 260) % (W + 200) - 100
+        x = fx_ + (tx_ - fx_) * u
+        y = sy + (ty_ - sy) * u
+        platelet(img, x, y, 22, ramp(t, T['F'], 0.3), i + t * (1 - u) * 3)
+    if hole > 0:
+        blit(img, tx('CUT!', RED, 60), 540, 1150, opacity=hole * (1 - ramp(t, t_r, 0.3)), scale=1 + 0.3 * pop_k(t, ws('F', 'cut')))
+    chip(img, 540, 500, tx('PLATELETS = REPAIR CREW', PLT, 34), PLT, ramp(t, ws('F', 'platelets'), 0.25), pop_k(t, ws('F', 'platelets')))
+    chip(img, 540, 1250, tx('PLUG', PLT, 42), PLT, plug, pop_k(t, ws('F', 'plug')))
 
 
-def scene_still(img, glow, t):
-    X = Xf(540, 840, 1.0)
-    draw_body(img, glow, X, 1.0)
-    kb = ramp(t, ws('G', 'switches'), 0.3)
-    for (x, y) in ((375, 770), (705, 770), (480, 1130), (600, 1130)):
-        red_x(img, x, y, 28, kb)
-    hx, hy = X.pt(0, -300)
-    circle(img, hx, hy, 70, C3(BRAIN, 1.0))
-    sparks_on_brain(img, glow, Xf(hx, hy, 0.26), t, 1.0, 5, 1.0)
-    chip(img, 540, 1250, tx('MUSCLES SWITCHED OFF', RED, 36), RED, ramp(t, ws('G', 'muscles'), 0.25), pop_k(t, ws('G', 'muscles')))
-    blit(img, tx('DREAMS ONLY IN YOUR HEAD', WHITE, 36), 540, 520, opacity=ramp(t, ws('G', 'act'), 0.3))
+_rn = np.random.default_rng(4)
+NET = [(_rn.uniform(-1, 1, 2), _rn.uniform(-1, 1, 2)) for _ in range(16)]
+TRAP = _rn.uniform(-1, 1, (9, 2))
 
 
-def scene_memory(img, glow, t):
-    stars(img, t, 0.5)
-    X = Xf(540, 940, 0.85)
-    draw_brain(img, glow, X, 1.0, 0.3 + 0.2 * math.sin(t * 3))
-    cards = [('MATHS', CYAN), ('FACES', YEL), ('WORDS', GREEN), ('MUSIC', ROSE), ('PATHS', VIOLET)]
-    for i, (nm, col) in enumerate(cards):
-        t_on = ws('H', 'replays') + 0.55 * i
-        u = ramp(t, t_on, 1.3)
-        if u <= 0 or u >= 1.0 and False:
-            continue
-        sx = 130 + i * 205
-        x = sx + (540 - sx) * ease_io(u)
-        y = 520 + (880 - 520) * ease_io(u)
-        k = 1 - ramp(t, t_on + 1.2, 0.2)
-        if k > 0.02:
-            rrect(img, x - 90, y - 34, x + 90, y + 34, 14, C3(DARK, k))
-            rrect_outline(img, x - 90, y - 34, x + 90, y + 34, 14, C3(col, k), 4)
-            blit(img, sm(nm, col, 28), x, y, opacity=k)
-        if u >= 0.97:
-            kk = max(0.0, 1 - (t - t_on - 1.3) / 0.6)
-            circle(glow, 270, 470, 60 * kk, C3(col, 0.5 * kk), s=1.0)
-    sparks_on_brain(img, glow, X, t, 1.0, 9, 1.5)
-    chip(img, 540, 1190, tx('SLEEP HELPS YOU LEARN', GREEN, 38), GREEN, ramp(t, ws('H', 'learn'), 0.25), pop_k(t, ws('H', 'learn')))
+def scene_clot(img, glow, t):
+    cx, cy, R = 540, 820, 300
+    circle(img, cx, cy, R + 30, C3(VES_IN))
+    circle(img, cx, cy, R + 30, C3(VES_W), th=14)
+    for i in range(22):
+        a = i * 2.4
+        platelet(img, cx + R * 0.7 * math.cos(a) * ((i % 5) / 5 + 0.2), cy + R * 0.7 * math.sin(a) * ((i % 4) / 4 + 0.2), 30, 1.0, a)
+    tw = ws('G', 'weave')
+    for i, (p, q) in enumerate(NET):
+        f = eramp(t, tw - 0.3 + 0.12 * i, 0.5)
+        if f > 0.01:
+            x0, y0 = cx + p[0] * R, cy + p[1] * R
+            x1, y1 = x0 + (q[0] * R - p[0] * R) * f, y0 + (q[1] * R - p[1] * R) * f
+            line(img, x0, y0, x1, y1, C3(WHITE), 6)
+            line(glow, x0 / 2, y0 / 2, x1 / 2, y1 / 2, C3(WHITE, 0.4), 3)
+    tt = ws('G', 'trapped')
+    for i, (fx, fy) in enumerate(TRAP):
+        u = eramp(t, tt - 0.8 + 0.1 * i, 0.7)
+        x = cx + fx * R * 0.7 - (1 - u) * 600
+        rbc(img, glow, x, cy + fy * R * 0.7, 40, ramp(t, tt - 0.8 + 0.1 * i, 0.2), 0.6 + 0.3 * math.sin(i + t))
+    chip(img, 540, 470, tx('FIBRIN NET', WHITE, 38), WHITE, ramp(t, ws('G', 'fibrin'), 0.25), pop_k(t, ws('G', 'fibrin')))
+    chip(img, 540, 1210, tx('CLOT', RED_B, 46), RED_B, ramp(t, ws('G', 'clot'), 0.25), pop_k(t, ws('G', 'clot')))
+    chip(img, 540, 1330, tx('BLEEDING STOPS', GREEN, 40), GREEN, ramp(t, ws('G', 'stops'), 0.25), pop_k(t, ws('G', 'stops')))
 
 
-def drop(img, glow, cx, cy, r, k=1.0):
-    pts = []
-    for a in np.linspace(0, 2 * math.pi, 60):
-        pts.append((cx + r * math.sin(a) * (1 - 0.0), cy - r * math.cos(a) * 0 + r * 0))
-    top = [(cx, cy - r * 1.7)]
-    c = np.array([(cx + r * math.cos(a), cy + r * 0.25 + r * math.sin(a)) for a in np.linspace(math.radians(-35), math.radians(215), 50)])
-    poly_ = np.concatenate([[top[0]], c[::-1]]) if False else np.concatenate([c, [top[0]]])
-    fpoly(img, poly_, C3(RED_B, k))
-    circle(glow, cx / 2, (cy + r * 0.25) / 2, r * 0.7, C3(RED_B, 0.45 * k), s=1.0)
+def scene_plasma(img, glow, t):
+    x0, x1, y0, y1 = 220, 440, 520, 1240
+    rrect(img, x0 - 10, y0 - 10, x1 + 10, y1 + 10, 40, C3((22, 32, 54)))
+    sep = eramp(t, T['H'], 1.0)
+    split = y1 - (y1 - y0 - 20) * 0.45
+    mixcol = mixc(RED_B, PLASMA, 0.0)
+    rrect(img, x0 + 6, y0 + 20, x1 - 6, y1 - 6, 34, C3(mixc(mixcol, PLASMA, sep)))
+    rrect(img, x0 + 6, split, x1 - 6, y1 - 6, 34, C3(RED_B))
+    poly(img, [(x0 + 8, split), (x1 - 8, split), (x1 - 8, split + 10 * sep), (x0 + 8, split + 10 * sep)], C3(WBC, sep))
+    rrect_outline(img, x0, y0, x1, y1, 36, C3(M_HI), 6)
+    blit(img, sm('PLASMA', DARK, 30), 330, (y0 + split) / 2, opacity=sep * ramp(t, ws('H', 'plasma'), 0.3))
+    blit(img, sm('CELLS', WHITE, 30), 330, (split + y1) / 2, opacity=sep)
+    chip(img, 760, 520, tx('PLASMA', PLASMA, 42), PLASMA, ramp(t, ws('H', 'plasma'), 0.25), pop_k(t, ws('H', 'plasma')))
+    for j, (key, lab, col) in enumerate((('water', 'MOSTLY WATER', CYAN), ('salt', 'SALT', WHITE), ('sugar', 'SUGAR', YEL), ('heat', 'HEAT', ORANGE))):
+        t0 = ws('H', key)
+        k = ramp(t, t0 - 0.1, 0.25)
+        x = 760 + 20 * math.sin(t * 2 + j)
+        chip(img, x, 680 + 140 * j, tx(lab, col, 36), col, k, pop_k(t, t0))
+        dots_along(img, glow, Path([(470, 600 + 140 * j), (600, 680 + 140 * j)]), t, 120, 3, col, k * 0.8, r=7)
 
 
 def scene_teaser(img, glow, t):
     ke = ease_out3(ramp(t, NEXT_K - 0.1, 0.35))
     if ke > 0.01:
-        drop(img, glow, 540, 820, 120 * (0.9 + 0.1 * ke) + 5 * math.sin(t * 3), ke)
-        for j in range(3):
-            kz = ramp(t, RIVER_K + 0.2 * j - 0.1, 0.3) * ke
-            yy = 1030 + 22 * j
-            pts = np.array([[150 + 780 * i / 40, yy + 14 * math.sin(i * 0.5 - t * 4 + j)] for i in range(41)])
-            polyline(img, pts, C3(BLUE_B if j % 2 else RED_B, kz), 7)
-        chip(img, 540, 1120, tx('THE RIVER INSIDE YOU', RED_B, 36), RED_B, ramp(t, RIVER_K - 0.1, 0.25) * ke, pop_k(t, RIVER_K))
-    if t >= NEXT_K - 0.1:
-        blit(img, SPR_PART9, W / 2, 1180 + 0, opacity=ease_out3((t - NEXT_K + 0.1) / 0.3)) if False else None
+        for i in range(5):
+            x = 180 + 180 * i
+            wbc(img, glow, x, 980 + 12 * math.sin(t * 6 + i), 60 * ke, ke, t + i)
+        germ(img, glow, 540, 800, 40, ke * (1 - ramp(t, ARMY_K + 0.6, 0.6)), t)
+        chip(img, 540, 1130, tx('THE ARMY INSIDE YOU', CYAN, 36), CYAN, ramp(t, ARMY_K - 0.1, 0.25) * ke, pop_k(t, ARMY_K))
     kc = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
     if kc > 0.01:
-        blit(img, tx('HOW MANY HOURS DO YOU SLEEP?', WHITE, 40), 512 + 0, 512, opacity=kc)
-        for x, key, col in ((298, 'UNDER 7', ROSE), (782, '7 OR MORE', GREEN)):
-            rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
-            rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
-            blit(img, tx(key, WHITE, 46), x, 607, opacity=kc)
+        blit(img, tx('WHAT IS YOUR BLOOD TYPE?', WHITE, 42), 540, 512, opacity=kc)
+        for j, key in enumerate(('A', 'B', 'AB', 'O')):
+            x = 195 + 230 * j
+            rrect(img, x - 100, 560, x + 100, 650, 22, C3(DARK, kc))
+            rrect_outline(img, x - 100, 560, x + 100, 650, 22, C3(RED_B, kc), 4)
+            blit(img, tx(key, WHITE, 52), x, 607, opacity=kc)
         blit(img, sm('COMMENT BELOW', M_LIGHT, 32), 540, 690, opacity=kc)
 
 
 LABELS = []
 
-SCENES = [(0.0, scene_hook), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_cycles), (T['C'] - 0.15, scene_light),
-          (T['D'] - 0.15, scene_deep), (T['E'] - 0.15, scene_clean), (T['F'] - 0.15, scene_rem), (T['G'] - 0.15, scene_still),
-          (T['H'] - 0.15, scene_memory), (T['K'] - 0.15, scene_teaser)]
+SCENES = [(0.0, scene_hook), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_amount), (T['C'] - 0.15, scene_red),
+          (T['D'] - 0.15, scene_marrow), (T['E'] - 0.15, scene_white), (T['F'] - 0.15, scene_platelets), (T['G'] - 0.15, scene_clot),
+          (T['H'] - 0.15, scene_plasma), (T['K'] - 0.15, scene_teaser)]
+
 
 
 FADE = 0.25
