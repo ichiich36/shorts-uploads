@@ -1,17 +1,17 @@
-"""Narration script for 'How Your Body Works - Part 6: The Stomach' and timing helpers."""
+"""Narration script for 'How Your Body Works - Part 8: Sleep' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Your eyes see the world upside down. But you see it upright. So who flips it? Part 7 of How Your Body Works."),
-    ("B", "Light enters through the clear cornea, then the pupil, a hole that shrinks in bright light and widens in the dark."),
-    ("C", "Behind it, a flexible lens bends the light. Tiny muscles squeeze it round for close things and flatten it for far ones."),
-    ("D", "The lens focuses a picture onto the retina, at the back of the eye. And it lands upside down."),
-    ("E", "The retina holds about 120 million rod cells for dim light, and 6 million cones for color."),
-    ("F", "Each cell turns light into an electric signal. About 1 million nerve fibers carry it down the optic nerve."),
-    ("G", "Where that nerve leaves the eye, there are no cells at all. That's your blind spot, and your brain quietly fills it in."),
-    ("H", "And the flip? Your brain learned that upside down is normal, so it reads the picture as upright."),
-    ("K", "Next: sleep, and what your brain does while you're out. Follow for part 8!"),
+    ("A", "You spend a third of your life asleep. But your brain never switches off. So what is it doing? Part 8 of How Your Body Works."),
+    ("B", "Each night your brain runs in cycles of about 90 minutes. You go through 4 to 6 of them."),
+    ("C", "First comes light sleep. Your heart slows, your body cools, and your brain waves get slower."),
+    ("D", "Then deep sleep. Huge slow waves roll across the brain. Your body releases growth hormone to repair muscles and bones."),
+    ("E", "And your brain cleans itself. Fluid flushes through it, washing out waste built up during the day."),
+    ("F", "Then REM sleep. Your eyes dart under your eyelids and your brain is almost as active as when you're awake. This is when you dream."),
+    ("G", "But your body stays still. Your brain switches off your muscles, so you can't act out your dreams."),
+    ("H", "All night, your brain replays the day and stores what matters as memories. That's why a night of sleep helps you learn."),
+    ("K", "Next: blood, and the river that never stops flowing. Follow for part 9!"),
 ]
 
 
@@ -23,9 +23,9 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "atria": 3, "sinoatrial": 5, "aorta": 3, "dioxide": 3,
                 "pacemaker": 3, "valves": 1, "called": 1, "makes": 1, "ones": 1, "moves": 1, "times": 1, "comes": 1,
                 "diaphragm": 3, "alveoli": 4, "shaped": 1, "wrapped": 1, "lungs": 1,
-                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2, "bones": 1, "collagen": 3, "marrow": 2, "cartilage": 3, "stirrup": 2, "skeleton": 3, "honeycomb": 3, "switched": 1, "replaced": 2, "doesn't": 2, "doesnt": 2, "ph": 2, "cornea": 3, "retina": 3, "pupil": 2, "optic": 2, "upright": 2, "fills": 1, "leaves": 1, "squeeze": 1, "shrinks": 1, "widens": 2, "flexible": 3, "focuses": 3, "holds": 1, "turns": 1, "carry": 2, "fibers": 2, "million": 2, "electric": 3, "signal": 2}
+                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2, "bones": 1, "collagen": 3, "marrow": 2, "cartilage": 3, "stirrup": 2, "skeleton": 3, "honeycomb": 3, "switched": 1, "replaced": 2, "doesn't": 2, "doesnt": 2, "ph": 2, "cornea": 3, "retina": 3, "pupil": 2, "optic": 2, "upright": 2, "fills": 1, "leaves": 1, "squeeze": 1, "shrinks": 1, "widens": 2, "flexible": 3, "focuses": 3, "holds": 1, "turns": 1, "carry": 2, "fibers": 2, "million": 2, "electric": 3, "signal": 2, "cycles": 2, "minutes": 2, "hormone": 2, "dreams": 1, "eyelids": 2, "muscles": 2, "flushes": 2, "washes": 2, "rolls": 1, "waves": 1, "replays": 2, "stores": 1, "matters": 2, "rem": 1, "memories": 3, "cleans": 1, "darts": 1, "dart": 1}
 # numerals: spoken syllables keyed by the raw token without punctuation
-NUM_SYL = {"6": 1, "1": 1, "3": 1, "15": 4, "2": 1, "7": 2, "120": 4, "8": 1}
+NUM_SYL = {"6": 1, "1": 1, "3": 1, "15": 4, "2": 1, "7": 2, "120": 4, "8": 1, "90": 3, "4": 1, "5": 1, "9": 1}
 
 
 def syllables(word):

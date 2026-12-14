@@ -14,6 +14,8 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenl
 ## Serienplan
 1 Engine ✓ · 2 Manual gearbox ✓ · 3 Automatic ✓ · 4 Differential ✓ · 5 Brakes ✓ · 6 Steering ✓ · 7 Suspension ✓ ·
 8 Turbocharger ✓ · 9 Electric motor ✓ · 10 EV battery ✓ · 11 ABS ✓ · 12 Airbags ✓ · 13 Cooling system ✓ · 14 Fuel injection · 15 Hybrid
+**Ab Teil 16 (Vorschlag Geld-Check 13.12., Ali kann ändern):** 16 Why do brakes squeal? · 17 Why does your engine need oil? ·
+18 Why does a manual car stall? (clutch) · 19 Why do your windows fog up? · 20 Why does your car pull to one side?
 Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf
@@ -53,6 +55,8 @@ Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier
 - Loop-Ende (letzte 0,6 s blenden in Bild 0). Teaser zeigt das nächste Thema schon bildlich.
 - Todd ≈ 15,7–16,9 Zeichen/s → ~1.000 Zeichen = 62–64 s Stimme + 2 s Outro.
 - IG-Erstkommentar wird blockiert → nicht versuchen, Frage steht im Video.
+- **Ab 14.12. (Geld-Check):** Titel + Hook als Alltagsfrage „Why does your car …?“. Vorderräder/Turbo/Federung brachten
+  6,6–10,3 YouTube-Abos je 1.000 Aufrufe, die EV-Folgen bisher 2–3.
 
 ## Log (neueste unten, max. 3)
 - 2026-12-11 18:50 Teil 11 ABS, 64,9 s, 478 Credits, über Buffer, echte Sounds (tools/audio): Hook Vollbremsung + Ausweichen (MPH),

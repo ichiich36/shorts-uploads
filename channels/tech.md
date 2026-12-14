@@ -101,6 +101,8 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
 - Ring-Mechaniken („Escape the Rings“, Short_05, 3.688 TikTok-Aufrufe). Jeder Treffer = eigener Ton.
 - „Wachsende Lücke mit Reset“ statt fester Lücke; Mindest-Abprallwinkel 25° gegen „Wand-Reiten“.
 - Viele Aufrufe, kaum Follower → feste Figuren + Saison-Tabelle + Kommentar-Frage statt Nummern-Teaser.
+- **Test ab 14.12. (Geld-Check):** ~20 s statt 26–30 s, erstes Ausscheiden bis Sekunde 3. TikTok-Zuschauer sehen zuletzt
+  Ø nur 4,6–5,5 s (frühe Hits 9–10 s).
 - Ali (08.12.): Synth-Sounds klingen künstlich → echte Aufnahmen aus `tools/audio/` (`sfxlib.py`), sobald der Ordner auf `main` liegt.
 
 ## Log (neueste unten, max. 4)
