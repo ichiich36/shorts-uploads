@@ -333,7 +333,7 @@ Ali hat am 14.12. entschieden: **Der Motivations-Kanal (Lit From Within, litwith
 - **Ali gefällt der Stil des Beispielvideos sehr. Er will ihn 1 zu 1 übernommen haben, ohne Abweichung.** Bitte nichts „verbessern“ oder neu erfinden:
   gleiche Farben, gleiche Schrift (JetBrains Mono), Titel oben links + Fortschritts-Badge oben rechts, Wechsel Blueprint ↔ Bilderbuch,
   sanfte ease-in-out-Bewegung, Wipe/Schnitt alle 6,67 s, Lo-fi 90 BPM mit Klicks und Blips auf jedem Ereignis, rotes Maskottchen.
-- Format **9:16** (Ali hat gewählt), **männliche Stimme** (Ali): Gemini TTS **Charon**, ein Satz pro Szene, Musik darunter abgesenkt.
+- Format **9:16** (Ali hat gewählt), **männliche Stimme**: Gemini TTS **Charon**, von Ali abgenommen („Stimme passt so“), ein Satz pro Szene, Musik darunter abgesenkt.
 - Vorlage zum Anschauen: `videos/IT_Sample_Browser_Rendering_9x16.mp4` (und quer `…_16x9.mp4`); Quellcode zum Kopieren:
   `tools/itchannel/browser_explainer/` – alles auf Branch **`claude/project-thread-k1qsra`**.
 - Neues Handbuch: `channels/litwithin.md` auf demselben Branch (Stil-Tabelle, Ablauf, Themenliste). Das alte Motivations-Handbuch ist Archiv
