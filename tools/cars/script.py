@@ -1,18 +1,18 @@
-"""Narration script for 'How Cars Work - Part 13: Cooling' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 14: Fuel injection' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Why doesn't your engine melt? Part 13 of our car series."),
-    ("B", "Burning fuel makes an engine extremely hot. Inside the cylinders, the gas reaches over 2000 degrees."),
-    ("C", "So a pump pushes coolant, mostly water, through channels inside the engine. The coolant soaks up the heat."),
-    ("D", "Then the hot coolant flows to the radiator, at the front of the car. Thin metal fins and moving air carry the heat away."),
-    ("E", "A fan pulls air through when you're stopped. At speed, the wind does the job."),
-    ("F", "A valve called the thermostat picks the route. When the engine is cold, the coolant skips the radiator, so the engine warms up fast. At about 195 degrees, the valve opens."),
-    ("G", "Then the cooled liquid returns to the engine, and the loop repeats, all day long."),
-    ("H", "Your engine runs best near 200 degrees. If it gets much hotter, the coolant boils, and the engine can be damaged."),
-    ("I", "So watch your temperature gauge, and never open a hot radiator cap."),
-    ("K", "Next: fuel injection, and how the engine gets its fuel. Follow for part 14!"),
+    ("A", "Why does your car spray its fuel? Part 14 of our car series."),
+    ("B", "An engine needs fuel and air in the right mix. Too much fuel wastes gas. Too little can damage the engine."),
+    ("C", "Old engines used a carburetor, which sucked fuel in with the air flow. It was simple, but not precise."),
+    ("D", "Modern cars use fuel injectors. A pump pushes fuel from the tank to a rail, at high pressure."),
+    ("E", "An injector is a tiny electric valve, one at each cylinder. A coil opens it, and the fuel sprays out as a fine mist."),
+    ("F", "The computer decides how long each injector stays open. Often just 2 milliseconds, far faster than a blink."),
+    ("G", "Sensors help. One measures the air coming in, and another checks the exhaust. So the computer adjusts the fuel every moment."),
+    ("H", "Press the pedal, and the injectors stay open longer. A fine mist burns faster, so you get more power and less pollution."),
+    ("I", "So fuel injection saves gas, and keeps the engine clean. Use good fuel, and it lasts."),
+    ("K", "Next: hybrid cars, and how they use two power sources. Follow for part 15!"),
 ]
 
 
@@ -23,7 +23,7 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "mph": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"13": 2, "14": 2, "2000": 3, "195": 5, "200": 3}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"14": 2, "15": 2, "2": 1}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):

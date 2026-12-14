@@ -19,7 +19,7 @@
         95,
         200
       ],
-      "wins": 0
+      "wins": 1
     },
     {
       "name": "MINTY",
@@ -79,6 +79,13 @@
       "file": "Short_24_Color_Battle_15_Grow_And_Eat.mp4",
       "generator": "tools/tech/cb_grow.py SEED=8",
       "winner": "MINTY"
+    },
+    {
+      "episode": 16,
+      "game": "King of the Zone",
+      "file": "Short_25_Color_Battle_16_King_Of_The_Zone.mp4",
+      "generator": "tools/tech/cb_zone.py SEED=47",
+      "winner": "PINKY"
     }
   ],
   "lore": {

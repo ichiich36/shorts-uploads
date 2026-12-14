@@ -1,4 +1,4 @@
-"""Sound design for 'How Cars Work - Part 13: Cooling'.  python3 sfx.py voice.mp3 -> mix.wav"""
+"""Sound design for 'How Cars Work - Part 14: Fuel injection'.  python3 sfx.py voice.mp3 -> mix.wav"""
 import math, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
@@ -107,30 +107,27 @@ n_ = min(len(_bed), N); MU[:n_] = _bed[:n_] * 0.35
 add(FX, thump(130, 60, 0.15), E.PART_S - 0.05, 0.5)
 for ts in (E.T['B'], E.T['C'], E.T['D'], E.T['E'], E.T['F'], E.T['G'], E.T['H'], E.T['I'], E.T['K']):
     add(FX, swell(0.5, 3000), ts - 0.4, 0.12)
-# hook: heat
-add(FX, thump(130, 55, 0.2), E.MELT_A, 0.5); add(FX, swell(1.5, 2500), E.MELT_A - 1.5, 0.15)
-# heat
-add(FX, pluck(800), E.BURN_B, 0.1); add(FX, crackle(1.2, 30), E.CYL_B - 0.3, 0.2); add(FX, thump(120, 50, 0.2), E.DEG_B, 0.4)
-# pump + coolant
-add(FX, pluck(700), E.PUMP_C, 0.12); add(FX, whoosh(0.6), E.PUMP_C + 0.1, 0.25)
-add(FX, drip(), E.WATER_C, 0.15); add(FX, ping(1400), E.SOAKS_C, 0.12)
-# radiator
-add(FX, pluck(650), E.RAD_D, 0.12); add(FX, click(), E.FINS_D, 0.2); add(FX, whoosh(0.8), E.AIR_D, 0.2); add(FX, chime(), E.AWAY_D, 0.12)
-# fan / wind
-add(FX, whoosh(1.0), E.FAN_E, 0.2); add(FX, pluck(800), E.STOPPED_E, 0.1)
-add(FX, whoosh(1.2), E.WIND_E - 0.5, 0.3); add(FX, pluck(900), E.SPEED_E, 0.1)
-# thermostat
-add(FX, pluck(700), E.THERMO_F, 0.12); add(FX, click(), E.COLD_F, 0.2); add(FX, pluck(800), E.SKIPS_F, 0.1)
-add(FX, ping(1300), E.WARMS_F, 0.1); add(FX, thump(100, 50, 0.1), E.N195_F, 0.3); add(FX, chime(), E.OPENS_F, 0.15)
-# loop
-add(FX, drip(), E.RETURNS_G, 0.15); add(FX, chime(), E.REPEATS_G, 0.14)
-# ideal / boils
-add(FX, ping(1200), E.N200_H, 0.12); add(FX, hiss(1.8, 1200, 5000), E.BOILS_H, 0.15); add(FX, thump(130, 55, 0.2), E.BOILS_H, 0.4)
-add(FX, pluck(600), E.DAMAGED_H, 0.12)
+# hook: spray
+add(FX, thump(130, 55, 0.2), E.SPRAY_A, 0.4); add(FX, whoosh(0.6), E.SPRAY_A - 0.3, 0.2)
+# mix
+add(FX, pluck(800), E.MIX_B, 0.1); add(FX, thump(100, 50, 0.15), E.MUCH_B, 0.3); add(FX, thump(100, 50, 0.15), E.LITTLE_B, 0.3)
+add(FX, pluck(600), E.DAMAGE_B, 0.12)
+# carburetor
+add(FX, pluck(700), E.OLD_C, 0.12); add(FX, whoosh(0.9), E.SUCKED_C - 0.3, 0.2); add(FX, pluck(500), E.PRECISE_C, 0.12)
+# pump + rail
+add(FX, pluck(700), E.INJS_D, 0.12); add(FX, whoosh(0.6), E.PUMP_D, 0.25); add(FX, click(), E.RAIL_D, 0.2); add(FX, thump(110, 50, 0.1), E.PRESS_D, 0.3)
+# injector
+add(FX, pluck(800), E.VALVE_E, 0.1); add(FX, click(), E.COIL_E, 0.3); add(FX, click(), E.OPENS_E, 0.3); add(FX, hiss(0.8, 2000, 6000), E.MIST_E, 0.12)
+# computer
+add(FX, pluck(900), E.COMP_F, 0.1); add(FX, click(), E.MS_F, 0.3); add(FX, ping(1300), E.BLINK_F, 0.12)
+# sensors
+add(FX, pluck(700), E.SENS_G, 0.1); add(FX, ping(1200), E.AIRS_G, 0.12); add(FX, ping(1000), E.EXH_G, 0.12); add(FX, chime(), E.ADJ_G, 0.12)
+# pedal
+add(FX, thump(100, 50, 0.1), E.PEDAL_H, 0.3); add(FX, whoosh(0.8), E.LONGER_H, 0.2); add(FX, chime(), E.POWER_H, 0.12); add(FX, ping(1400), E.POLL_H, 0.1)
 # tips
-add(FX, pluck(800), E.GAUGE_I, 0.12); add(FX, click(), E.NEVER_I, 0.25); add(FX, hiss(0.9, 1500, 5000), E.CAP_I, 0.12)
+add(FX, chime(), E.SAVES_I, 0.12); add(FX, chime(), E.CLEAN_I, 0.12); add(FX, chime(), E.LASTS_I, 0.12)
 # teaser
-add(FX, pluck(700), E.NEXT_S, 0.1); add(FX, click(), E.FUEL_K, 0.2); add(FX, ping(1400), E.INJ_K, 0.12)
+add(FX, pluck(700), E.NEXT_S, 0.1); add(FX, click(), E.HYB_K, 0.2); add(FX, ping(1400), E.TWO_K, 0.12)
 add(FX, pluck(800), E.FOLLOW_S - 0.45, 0.1, -0.4); add(FX, pluck(900), E.FOLLOW_S - 0.3, 0.1, 0.4)
 add(FX, chime(), E.FOLLOW_S, 0.22)
 voice = np.zeros(N)
