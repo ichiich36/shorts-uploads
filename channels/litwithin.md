@@ -30,7 +30,7 @@ Alles Folgende bleibt exakt gleich (Code dafür nicht anfassen):
 | Übergänge | abwechselnd: **diagonaler Wipe** (0,55 s, drei farbige Streifen an der Kante) und **harter Schnitt**, auf dem Takt |
 | Musik | weicher Lo-fi, **90 BPM**, `Genre.play('lofi')`, Akkorde Fmaj7 – Em7 – Dm7 – Cmaj7, Vinyl/Tape (`Genre.fx('lofi')`) |
 | Klicks und Blips | **jedes Ereignis im Bild hat seinen Ton** (Tippen = woodTick, Teil fällt = Sinus-Blip in C-Pentatonik, Paket = pop, Ergebnis = ting, Wipe = leiser Whoosh). Zeit steht in score.js, Bild und Ton lesen dieselbe Zeit |
-| Stimme | **männlich** (Ali 14.12.): Gemini TTS **Charon**, ruhiger, freundlicher Erklärer. Ein Satz pro Szene, startet 0,35 s nach Szenenbeginn, max. 6,2 s, Musik wird darunter abgesenkt (`MIX.duck`, depth 0.45, Stimme Gain 1.6) |
+| Stimme | **männlich, Gemini TTS Charon, von Ali am 14.12. abgenommen („Stimme passt so“), nicht wechseln**. Ruhiger, freundlicher Erklärer. Ein Satz pro Szene, startet 0,35 s nach Szenenbeginn, max. 6,2 s, Musik wird darunter abgesenkt (`MIX.duck`, depth 0.45, Stimme Gain 1.6) |
 | Untertitel | keine. Titel + Beschriftungen im Bild tragen das Video (wie in der Vorlage) |
 
 ## Ablauf pro Video
