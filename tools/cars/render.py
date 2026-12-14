@@ -1,4 +1,4 @@
-"""How Cars Work - Part 14: Fuel injection.  python3 render.py stills t... | range a b out.mp4"""
+"""How Cars Work - Part 15: Hybrid.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -37,41 +37,41 @@ COPPER = (214, 128, 60)
 
 # --- word times (every visual event is keyed to the spoken word)
 PART_S = ws('A', 'part')
-SPRAY_A = ws('A', 'spray')
-MIX_B = ws('B', 'mix')
-MUCH_B = ws('B', 'much')
-LITTLE_B = ws('B', 'little')
-DAMAGE_B = ws('B', 'damage')
-OLD_C = ws('C', 'carburetor')
-SUCKED_C = ws('C', 'sucked')
-PRECISE_C = ws('C', 'precise')
-INJS_D = ws('D', 'injectors')
-PUMP_D = ws('D', 'pump')
-RAIL_D = ws('D', 'rail')
-PRESS_D = ws('D', 'pressure')
-INJ_E = ws('E', 'injector')
-VALVE_E = ws('E', 'valve')
-COIL_E = ws('E', 'coil')
-OPENS_E = ws('E', 'opens')
-MIST_E = ws('E', 'mist')
-COMP_F = ws('F', 'computer')
-MS_F = ws('F', 'milliseconds')
-BLINK_F = ws('F', 'blink')
-SENS_G = ws('G', 'sensors')
-AIRS_G = ws('G', 'air')
-EXH_G = ws('G', 'exhaust')
-ADJ_G = ws('G', 'adjusts')
-PEDAL_H = ws('H', 'pedal')
-LONGER_H = ws('H', 'longer')
-BURNS_H = ws('H', 'burns')
-POWER_H = ws('H', 'power')
-POLL_H = ws('H', 'pollution')
-SAVES_I = ws('I', 'saves')
-CLEAN_I = ws('I', 'clean')
-LASTS_I = ws('I', 'lasts')
+SILENT_A = ws('A', 'silent')
+RED_A = ws('A', 'red')
+TWO_B = ws('B', 'two')
+HEARTS_B = ws('B', 'hearts')
+GAS_B = ws('B', 'gas')
+MOTOR_B = ws('B', 'motor')
+BATT_B = ws('B', 'battery')
+STOP_C = ws('C', 'stop')
+OFF_C = ws('C', 'off')
+FUEL_C = ws('C', 'fuel')
+PULL_D = ws('D', 'pulling')
+ALONE_D = ws('D', 'alone')
+ZERO_D = ws('D', 'zero')
+NOISE_D = ws('D', 'noise')
+HWY_E = ws('E', 'highway')
+OVER_E = ws('E', 'over')
+EFF_E = ws('E', 'efficiently')
+POWER_F = ws('F', 'power')
+SPLIT_F = ws('F', 'split')
+PUSH_F = ws('F', 'push')
+TOG_F = ws('F', 'together')
+BRAKE_G = ws('G', 'brake')
+GEN_G = ws('G', 'generator')
+HEAT_G = ws('G', 'heat')
+CHARGES_G = ws('G', 'charges')
+COMP_H = ws('H', 'computer')
+SEC_H = ws('H', 'second')
+WHICH_H = ws('H', 'which')
+SWITCH_H = ws('H', 'switch')
+CITY_I = ws('I', 'city')
+PCT_I = ws('I', '30')
+LESS_I = ws('I', 'less')
+PLUG_I = ws('I', 'plug')
 NEXT_S = ws('K', 'next')
-HYB_K = ws('K', 'hybrid')
-TWO_K = ws('K', 'two')
+SQUEAL_K = ws('K', 'squeal')
 FOLLOW_S = ws('K', 'follow')
 
 
@@ -93,30 +93,30 @@ def pop_k(t, t0, d=0.35):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW CARS WORK', CYAN)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 14: ', WHITE), ('FUEL INJECTION', YEL)], font(F_BLACK, 70)))
+SPR_TITLE = fit(text_sprite([('PART 15: ', WHITE), ('HYBRID', YEL)], font(F_BLACK, 70)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('WHY DOES IT SPRAY?', YEL)),
-          (PART_S, T['B'], badge('FUEL INJECTION')),
-          (T['B'], T['C'], badge('THE RIGHT MIX', GREEN)),
-          (T['C'], T['D'], badge('THE OLD WAY: CARBURETOR', ORANGE)),
-          (T['D'], T['E'], badge('PUMP + FUEL RAIL', BLUE)),
-          (T['E'], T['F'], badge('THE INJECTOR', CYAN)),
-          (T['F'], T['G'], badge('THE COMPUTER DECIDES', YEL)),
-          (T['G'], T['H'], badge('SENSORS ADJUST IT', GREEN)),
-          (T['H'], T['I'], badge('PEDAL = LONGER SPRAY', ORANGE)),
+BADGES = [(0.0, PART_S, badge('WHY IS IT SILENT?', YEL)),
+          (PART_S, T['B'], badge('HYBRID CARS')),
+          (T['B'], T['C'], badge('TWO HEARTS', GREEN)),
+          (T['C'], T['D'], badge('STOPPED: ENGINE OFF', ORANGE)),
+          (T['D'], T['E'], badge('PULLING AWAY: ELECTRIC', GREEN)),
+          (T['E'], T['F'], badge('HIGHWAY: GAS ENGINE', ORANGE)),
+          (T['F'], T['G'], badge('FULL POWER: BOTH', YEL)),
+          (T['G'], T['H'], badge('BRAKING CHARGES IT', CYAN)),
+          (T['H'], T['I'], badge('THE COMPUTER DECIDES', YEL)),
           (T['I'], T['K'], badge('WHY IT MATTERS', GREEN)),
-          (T['K'], 1e9, badge('NEXT: HYBRID CARS', CYAN))]
+          (T['K'], 1e9, badge('NEXT: SQUEALING BRAKES', CYAN))]
 BIG = {k: fit(text_sprite([(k, c)], font(F_BLACK, 120), stroke=6, shadow=0.8), 980) for k, c in
-       [('SPRAY?', YEL), ('2 MS', GREEN)]}
-SPR_HEAD1 = fit(text_sprite([('FUEL', YEL)], font(F_BLACK, 170), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('INJECTION', WHITE)], font(F_BLACK, 80), shadow=0.8))
-SPR_NEXT = fit(text_sprite([('PART 15: ', WHITE), ('HYBRID CARS', YEL)], font(F_BLACK, 66)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 15', (10, 14, 24))], font(F_BLACK, 54), shadow=0), 560)
+       [('SILENT?', YEL), ('-30%', GREEN)]}
+SPR_HEAD1 = fit(text_sprite([('HYBRID', YEL)], font(F_BLACK, 170), shadow=0.8))
+SPR_HEAD2 = fit(text_sprite([('CARS', WHITE)], font(F_BLACK, 80), shadow=0.8))
+SPR_NEXT = fit(text_sprite([('PART 16: ', WHITE), ('SQUEALING BRAKES', YEL)], font(F_BLACK, 66)))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 16', (10, 14, 24))], font(F_BLACK, 54), shadow=0), 560)
 
 LET = {p: text_sprite([(p, WHITE)], font(F_BLACK, 46), shadow=0.4) for p in 'NS'}
 LET_S = {p: text_sprite([(p, WHITE)], font(F_BLACK, 30), shadow=0.3) for p in 'NS'}
@@ -784,36 +784,6 @@ def box(img, cx, cy, w, h, col, k=1.0):
     rrect_outline(img, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 22, C3(col, k), 5)
 
 
-# ------------------------------------------------------------------ fuel injection helpers
-def pump(img, cx, cy, t, k=1.0):
-    circle(img, cx, cy, 38, C3(DARK, k))
-    circle(img, cx, cy, 38, C3(BLUE, k), th=5)
-    for j in range(4):
-        a = t * 8 + j * math.pi / 2
-        line(img, cx, cy, cx + 30 * math.cos(a), cy + 30 * math.sin(a), C3(BLUE, k), 7)
-
-
-def injector(img, glow, cx, y0, op=0.0, t=0.0, scale=1.0, mist=1.0, n=16):
-    s = scale
-    rrect(img, cx - 34 * s, y0, cx + 34 * s, y0 + 190 * s, 10, C3(M_MID))
-    rrect_outline(img, cx - 34 * s, y0, cx + 34 * s, y0 + 190 * s, 10, C3(CYAN), 4)
-    rrect(img, cx - 44 * s, y0 + 40 * s, cx + 44 * s, y0 + 100 * s, 8, C3(COPPER))
-    poly(img, [(cx - 34 * s, y0 + 190 * s), (cx + 34 * s, y0 + 190 * s), (cx + 8 * s, y0 + 225 * s), (cx - 8 * s, y0 + 225 * s)], C3(M_HI))
-    if op > 0.01:
-        ny = y0 + 225 * s
-        for j in range(n):
-            u = (t * 2.6 + j / n) % 1.0
-            sp = (hsh(j, 7) - 0.5) * 2
-            circle(img, cx + sp * 120 * s * u, ny + 260 * s * u, 7 * s, C3(YEL, op * mist * (1 - u * 0.6)))
-        circle(glow, cx, ny + 60 * s, 80 * s, C3(YEL, 0.35 * op * mist), th=30, s=0.5)
-
-
-def cyl(img, cx, cy, w, h, py=0.0):
-    rrect(img, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 14, C3(DARK))
-    rrect_outline(img, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 14, C3(M_HI), 5)
-    rrect(img, cx - w / 2 + 8, cy + h / 2 - 60 + py, cx + w / 2 - 8, cy + h / 2 - 20 + py, 8, C3(M_LIGHT))
-
-
 def ecu(img, glow, cx, cy, act=0.0, k=1.0):
     box(img, cx, cy, 240, 110, YEL, k)
     blit(img, txf('COMPUTER', YEL, 34, 220), cx, cy, opacity=k)
@@ -821,19 +791,70 @@ def ecu(img, glow, cx, cy, act=0.0, k=1.0):
         circle(glow, cx, cy, 110, C3(YEL, 0.4 * act), th=30, s=0.5)
 
 
-def pulse_bar(img, x0, y, w_ms, scale, col, k=1.0):
-    rrect(img, x0, y - 22, x0 + w_ms * scale, y + 22, 8, C3(col, k))
+
+# ------------------------------------------------------------------ hybrid helpers
+def engine_box(img, glow, cx, cy, on=1.0, t=0.0, k=1.0, s=1.0, hl=0.0):
+    """gas engine block with 3 pistons that move while it runs"""
+    if k <= 0.01:
+        return
+    w, h = 150 * s, 110 * s
+    rrect(img, cx - w, cy - h, cx + w, cy + h, 18, C3(DARK, k))
+    rrect_outline(img, cx - w, cy - h, cx + w, cy + h, 18, C3(mixc(M_HI, ORANGE, max(on, hl)), k), 5)
+    for j in range(3):
+        x = cx + (j - 1) * 90 * s
+        rrect(img, x - 32 * s, cy - 80 * s, x + 32 * s, cy + 60 * s, 8, C3(M_DARK, k))
+        py = 28 * s * on * math.sin(t * 22 + j * 2.1)
+        rrect(img, x - 26 * s, cy - 10 * s + py, x + 26 * s, cy + 22 * s + py, 6, C3(M_LIGHT, k))
+    if on > 0.01:
+        circle(glow, cx, cy, 170 * s, C3(ORANGE, 0.35 * on * k), th=30, s=0.5)
+    blit(img, txf('GAS ENGINE', ORANGE, 30 * s, 280 * s), cx, cy + h + 32 * s, opacity=k)
 
 
-# ------------------------------------------------------------------ 1 hook: injector sprays into a cylinder
+def heart(img, glow, cx, cy, r, col, k=1.0, pop=0.0):
+    if k <= 0.01:
+        return
+    r = r * (1 + 0.25 * pop)
+    pts = [(cx + r * 16 * math.sin(a) ** 3 / 16, cy - r * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)) / 16)
+           for a in np.linspace(0, 2 * math.pi, 60)]
+    poly(img, pts, C3(col, k))
+    circle(glow, cx, cy, r * 1.3, C3(col, 0.4 * k * max(0.3, pop)), s=0.5)
+
+
+def traffic_light(img, glow, x, y, state='red', k=1.0):
+    line(img, x, y + 150, x, y + 520, C3(M_MID, k), 14)
+    rrect(img, x - 50, y - 150, x + 50, y + 150, 20, C3(DARK, k))
+    rrect_outline(img, x - 50, y - 150, x + 50, y + 150, 20, C3(M_HI, k), 4)
+    for j, (nm, col) in enumerate((('red', RED), ('yellow', YEL), ('green', GREEN))):
+        on = nm == state
+        circle(img, x, y - 95 + 95 * j, 34, C3(col if on else M_DARK, k))
+        if on:
+            circle(glow, x, y - 95 + 95 * j, 70, C3(col, 0.6 * k), s=0.5)
+
+
+def motor_small(img, glow, cx, cy, t, run=1.0, k=1.0, s=1.0):
+    motor(img, glow, cx, cy, 70 * s, t * 9 * run, coil_en(t * 9 * run, run), k=k, ecol=GREEN, ring_hl=0.5 * run)
+    blit(img, txf('E-MOTOR', GREEN, 30 * s, 260 * s), cx, cy + 135 * s, opacity=k)
+
+
+def car_x_stop(t, t0, t1, x0, x1):
+    """decelerate from x0 to a stop at x1 between t0 and t1"""
+    u = min(1.0, max(0.0, (t - t0) / (t1 - t0)))
+    return x0 + (x1 - x0) * (1 - (1 - u) ** 2)
+
+
+# ------------------------------------------------------------------ 1 hook: car rolls to a red light, rpm drops to 0
 def scene_intro(img, glow, t):
-    cyl(img, 540, 1060, 260, 300, py=-30 * abs(math.sin(t * 3)))
-    injector(img, glow, 540, 560, 1.0, t, 1.0)
-    n = int(t * 14) + 1
-    readout(img, 540, 1290, '%d' % n, YEL, 'SPRAYS', 1.0, 0.0, hw=120)
-    if t >= SPRAY_A - 0.1:
-        k = ease_out3((t - SPRAY_A + 0.1) / 0.3)
-        blit(img, BIG['SPRAY?'], 540, 470, opacity=k, scale=1.5 - 0.5 * k)
+    gy = 1180
+    road_side(img, gy, 0)
+    traffic_light(img, glow, 930, 680)
+    x = car_x_stop(t, 0.0, max(1.0, RED_A), 180, 540)
+    v = max(0.0, 1 - t / max(1.0, RED_A))
+    car_side(img, glow, x, gy, s=0.95, wang=-(1 - (1 - min(1, t / max(1.0, RED_A))) ** 2) * 6, brake=1.0 - v * 0.5)
+    rpm = 2400 * v
+    counter(img, 300, 700, rpm, ORANGE if rpm > 0 else GREEN, 'RPM', 1.0, pop_k(t, RED_A))
+    if t >= SILENT_A - 0.1:
+        k = ease_out3((t - SILENT_A + 0.1) / 0.3)
+        blit(img, BIG['SILENT?'], 540, 520, opacity=k, scale=1.5 - 0.5 * k)
 
 
 def scene_title(img, glow, t):
@@ -841,202 +862,173 @@ def scene_title(img, glow, t):
     blit(img, SPR_HEAD1, 540, 640, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
     blit(img, SPR_HEAD2, 540, 790, opacity=k2, scale=2.0 - k2)
-    injector(img, glow, 540, 880, 1.0, t, 1.0)
+    road_side(img, 1180, t * 200)
+    car_side(img, glow, 540, 1180, s=0.95, wang=t * 6)
 
 
-# ------------------------------------------------------------------ 2 the right mix
-def scene_mix(img, glow, t):
-    x0, x1, y = 170, 910, 860
-    rrect(img, x0, y - 30, x1, y + 30, 12, C3(M_DARK))
-    for a, b, col in ((0.0, 0.35, RED), (0.35, 0.65, GREEN), (0.65, 1.0, RED)):
-        rrect(img, x0 + (x1 - x0) * a, y - 30, x0 + (x1 - x0) * b, y + 30, 10, C3(col, 0.8))
-    u = 0.5 + 0.0
-    u += 0.4 * ease_io(ramp(t, MUCH_B - 0.3, 0.8)) * (1 if t < LITTLE_B - 0.6 else 0)
-    if t >= LITTLE_B - 0.6:
-        u = 0.9 - 0.8 * ease_io(ramp(t, LITTLE_B - 0.6, 1.0))
-    mx = x0 + (x1 - x0) * u
-    poly(img, [(mx, y - 38), (mx - 22, y - 86), (mx + 22, y - 86)], C3(WHITE))
-    blit(img, txf('AIR', BLUE, 40, 160), 260, y + 90)
-    blit(img, txf('FUEL', YEL, 40, 160), 820, y + 90)
-    chip_at(img, 540, 560, 'FUEL + AIR: RIGHT MIX', GREEN, t, MIX_B - 0.3, 34)
-    chip_at(img, 540, 1150, 'TOO MUCH: WASTES GAS', RED, t, MUCH_B - 0.3, 32)
-    if t >= LITTLE_B - 0.2:
-        chip(img, 540, 1250, txf('TOO LITTLE: DAMAGE', RED, 32), RED, ramp(t, LITTLE_B - 0.2, 0.25), pop_k(t, DAMAGE_B))
+# ------------------------------------------------------------------ 2 two hearts
+def scene_hearts(img, glow, t):
+    gy = 1230
+    road_side(img, gy, t * 120)
+    car_side(img, glow, 540, gy, s=0.9, wang=t * 4)
+    ke = ramp(t, GAS_B - 0.2, 0.3)
+    engine_box(img, glow, 280, 830, 0.6, t, ke, 0.85)
+    km = ramp(t, MOTOR_B - 0.2, 0.3)
+    motor_small(img, glow, 720, 800, t, 0.6, km, 0.9)
+    kb = ramp(t, BATT_B - 0.2, 0.3)
+    battery_icon(img, glow, 870, 740, 970, 880, 0.7, kb, GREEN, pop=pop_k(t, BATT_B))
+    if t >= HEARTS_B - 0.2:
+        kh = ramp(t, HEARTS_B - 0.2, 0.25)
+        heart(img, glow, 280, 640, 40, RED, kh, pop_k(t, HEARTS_B))
+        heart(img, glow, 760, 640, 40, RED, kh, pop_k(t, HEARTS_B))
+    chip_at(img, 540, 540, 'TWO POWER SOURCES', GREEN, t, TWO_B - 0.2, 34)
 
 
-# ------------------------------------------------------------------ 3 carburetor
-def scene_carb(img, glow, t):
-    cy = 850
-    rrect(img, 120, cy - 70, 960, cy - 20, 10, C3(M_MID))
-    rrect(img, 120, cy + 20, 960, cy + 70, 10, C3(M_MID))
-    poly(img, [(380, cy - 20), (540, cy - 4), (700, cy - 20), (700, cy + 20), (540, cy + 4), (380, cy + 20)], C3(M_HI))
-    rrect(img, 440, cy + 150, 640, cy + 260, 14, C3(DARK))
-    rrect_outline(img, 440, cy + 150, 640, cy + 260, 14, C3(YEL), 4)
-    line(img, 540, cy + 150, 540, cy + 4, C3(YEL, 0.6), 8)
-    k = ramp(t, T['C'], 0.3)
-    for j in range(7):
-        u = ((t - T['C']) * 0.9 + j / 7.0) % 1.0
-        arrow(img, 150 + 780 * u, cy - 0, 190 + 780 * u, cy, C3(WHITE, k * min(1, u * 5, (1 - u) * 5) * 0.8), 6, 16)
-    if t >= SUCKED_C - 0.1:
-        for j in range(9):
-            u = ((t - SUCKED_C) * 1.0 + j / 9.0) % 1.0
-            circle(img, 540 + 160 * u * (1 if u > 0.5 else 0) * 0 + 12 * math.sin(j) + 120 * max(0, u - 0.5) * 2, cy + 130 - 130 * min(1, u * 2), 8, C3(YEL, (1 - u * 0.5)))
-    chip_at(img, 540, 560, 'CARBURETOR', ORANGE, t, OLD_C - 0.2, 34)
-    chip_at(img, 540, 650, 'AIR FLOW SUCKS FUEL IN', BLUE, t, SUCKED_C - 0.3, 32)
-    if t >= PRECISE_C - 0.5:
-        kk = ramp(t, PRECISE_C - 0.5, 0.25)
-        chip(img, 540, 1250, txf('NOT PRECISE', RED, 36), RED, kk, pop_k(t, PRECISE_C))
-        red_x(img, 540, 1130, 60, kk)
+# ------------------------------------------------------------------ 3 stopped: engine off
+def scene_stop(img, glow, t):
+    gy = 1230
+    road_side(img, gy, 0)
+    traffic_light(img, glow, 930, 760)
+    car_side(img, glow, 470, gy, s=0.9, brake=1.0)
+    off = ease_io(ramp(t, OFF_C - 0.2, 0.6))
+    engine_box(img, glow, 400, 800, 1 - off, t, 1.0, 0.85)
+    counter(img, 160, 800, 800 * (1 - off), GREEN if off > 0.99 else ORANGE, 'RPM', 1.0, pop_k(t, OFF_C + 0.4))
+    chip_at(img, 540, 520, 'ENGINE OFF', ORANGE, t, OFF_C, 34)
+    if t >= FUEL_C - 0.2:
+        k = ramp(t, FUEL_C - 0.2, 0.3)
+        chip(img, 540, 1400 - 100, txf('0 FUEL BURNED', GREEN, 34), GREEN, k, pop_k(t, FUEL_C))
+        check(img, 300, 1300, 26, k)
 
 
-# ------------------------------------------------------------------ 4 pump + rail + injectors
-def scene_rail(img, glow, t):
-    ry = 880
-    rrect(img, 120, 1130, 300, 1260, 16, C3(DARK))
-    rrect_outline(img, 120, 1130, 300, 1260, 16, C3(YEL), 5)
-    blit(img, txf('TANK', YEL, 32, 150), 210, 1195)
-    rrect(img, 330, ry - 24, 960, ry + 24, 12, C3(M_MID))
-    rrect_outline(img, 330, ry - 24, 960, ry + 24, 12, C3(BLUE, ramp(t, RAIL_D - 0.1, 0.3)), 5)
-    for x in (450, 640, 830):
-        rrect(img, x - 26, ry + 24, x + 26, ry + 120, 8, C3(M_HI))
-    pump(img, 210, 1020, t, ramp(t, PUMP_D - 0.1, 0.3))
-    if t >= PUMP_D:
-        f = ramp(t, PUMP_D, 0.3)
-        flow(img, glow, [(210, 1130), (210, 1060)], t, 3, 180, YEL, 8, f, gk=0.4)
-        flow(img, glow, [(210, 980), (210, ry), (940, ry)], t, 14, 300, YEL, 8, f, seed=2, gk=0.4)
-    chip_at(img, 540, 560, 'FUEL FLOWS TO THE INJECTORS', CYAN, t, INJS_D - 0.3, 32)
-    chip_at(img, 540, 1060, 'FUEL PUMP', BLUE, t, PUMP_D, 32)
-    chip_at(img, 700, 740, 'FUEL RAIL', BLUE, t, RAIL_D, 32)
-    if t >= PRESS_D - 0.4:
-        v = 60 * ease_io(ramp(t, PRESS_D - 0.4, 0.8))
-        readout(img, 640, 1180, '%d' % round(v), ORANGE, 'PSI: HIGH PRESSURE', 1.0, pop_k(t, PRESS_D, 0.4), hw=190)
+# ------------------------------------------------------------------ 4 pulling away: electric only
+def scene_pull(img, glow, t):
+    gy = 1230
+    u = ease_io(ramp(t, PULL_D - 0.1, 3.0))
+    road_side(img, gy, (t - T['D']) ** 2 * 60 * u)
+    car_side(img, glow, 540, gy, s=0.9, wang=(t - T['D']) ** 2 * 2 * u)
+    battery_icon(img, glow, 140, 740, 260, 900, 0.7, 1.0, GREEN, hl=0.6)
+    motor_small(img, glow, 600, 820, t, 0.4 + 0.6 * u, 1.0, 0.9)
+    if t >= PULL_D:
+        flow(img, glow, [(260, 820), (500, 820)], t, 6, 260, GREEN, 8, ramp(t, PULL_D, 0.3), gk=0.4)
+    engine_box(img, glow, 880, 640, 0.0, t, 0.35, 0.6)
+    red_x(img, 880, 640, 50, ramp(t, ALONE_D - 0.2, 0.3) * 0.9)
+    counter(img, 880, 900, 25 * u, GREEN, 'MPH', 1.0)
+    chip_at(img, 540, 520, 'ELECTRIC ONLY', GREEN, t, ALONE_D - 0.2, 34)
+    chip_at(img, 340, 640, 'STRONG FROM 0', YEL, t, ZERO_D - 0.2, 32)
+    chip_at(img, 540, 1400 - 100, 'NO NOISE', CYAN, t, NOISE_D - 0.2, 32)
 
 
-# ------------------------------------------------------------------ 5 the injector valve
-def scene_inj(img, glow, t):
-    coil = ease_io(ramp(t, COIL_E - 0.1, 0.25))
-    op = ease_io(ramp(t, OPENS_E - 0.1, 0.2))
-    cx = 540
-    rrect(img, cx - 90, 560, cx + 90, 880, 18, C3(M_DARK))
-    rrect_outline(img, cx - 90, 560, cx + 90, 880, 18, C3(CYAN), 5)
-    for j in range(6):
-        y = 620 + 34 * j
-        line(img, cx - 70, y, cx + 70, y, C3(mixc(COPPER, YEL, coil), 1.0), 8)
-    circle(glow, cx, 720, 150, C3(YEL, 0.4 * coil), th=40, s=0.5)
-    rrect(img, cx - 14, 750 + 0, cx + 14, 900 - 40 * op, 6, C3(M_HI))
-    poly(img, [(cx - 90, 880), (cx + 90, 880), (cx + 12, 960), (cx - 12, 960)], C3(M_HI))
-    if t >= OPENS_E - 0.1:
-        injector_spray(img, glow, cx, 960, op, t)
-    chip_at(img, 540, 520, 'TINY ELECTRIC VALVE', CYAN, t, VALVE_E - 0.2, 34)
-    chip_at(img, 280, 1200, 'COIL ON', YEL, t, COIL_E, 32)
-    chip_at(img, 800, 1200, 'VALVE OPENS', GREEN, t, OPENS_E, 32)
-    chip_at(img, 540, 1290, 'FINE MIST', ORANGE, t, MIST_E, 34)
+# ------------------------------------------------------------------ 5 highway: gas engine
+def scene_hwy(img, glow, t):
+    gy = 1230
+    road_side(img, gy, t * 900)
+    car_side(img, glow, 540, gy, s=0.9, wang=t * 30)
+    on = ease_io(ramp(t, OVER_E - 0.2, 0.4))
+    engine_box(img, glow, 540, 820, on, t, 1.0, 0.95, hl=pop_k(t, OVER_E, 0.5))
+    counter(img, 860, 600, 70, ORANGE, 'MPH', ramp(t, HWY_E - 0.2, 0.3), pop_k(t, HWY_E))
+    chip_at(img, 360, 600, 'GAS TAKES OVER', ORANGE, t, OVER_E, 30)
+    chip_at(img, 540, 1060, 'MOST EFFICIENT HERE', GREEN, t, EFF_E - 0.3, 32)
 
 
-def injector_spray(img, glow, cx, ny, op, t):
-    for j in range(18):
-        u = (t * 2.8 + j / 18.0) % 1.0
-        sp = (hsh(j, 9) - 0.5) * 2
-        circle(img, cx + sp * 130 * u, ny + 260 * u, 7, C3(YEL, op * (1 - u * 0.6)))
-    circle(glow, cx, ny + 70, 90, C3(YEL, 0.35 * op), th=30, s=0.5)
-
-
-# ------------------------------------------------------------------ 6 computer + 2 ms
-def scene_comp(img, glow, t):
-    ecu(img, glow, 540, 640, 1.0)
+# ------------------------------------------------------------------ 6 power split: both push
+def planet(img, glow, cx, cy, t, k=1.0, act=0.0):
+    circle(img, cx, cy, 120, C3(M_DARK, k))
+    circle(img, cx, cy, 120, C3(mixc(M_HI, YEL, act), k), th=10)
+    circle(img, cx, cy, 34, C3(YEL, k))
     for j in range(3):
-        line(img, 540, 700, 540, 790, C3(YEL, 0.5), 6)
-    rrect(img, 140, 880, 940, 884, 2, C3(M_MID))
-    # pulse train
-    ph = (t * 1.4) % 1.0
-    for j in range(5):
-        x = 160 + 150 * j + 150 * (1 - ph) - 150
-        if 150 < x < 900:
-            rrect(img, x, 830, x + 28, 880, 4, C3(YEL))
-    k = ramp(t, MS_F - 0.5, 0.3)
-    if k > 0:
-        blit(img, BIG['2 MS'], 540, 1030, opacity=k, scale=1.4 - 0.4 * k)
-    chip_at(img, 540, 540, 'COMPUTER SETS THE TIME', YEL, t, COMP_F, 32)
-    if t >= BLINK_F - 0.1:
-        kb = ramp(t, BLINK_F - 0.1, 0.3)
-        rrect(img, 140, 1170, 940, 1180, 5, C3(M_MID))
-        rrect(img, 140, 1150, 140 + 760 * kb, 1200, 8, C3(BLUE, 0.9))
-        chip(img, 540, 1260, txf('A BLINK = 300 MS', BLUE, 32), BLUE, kb, pop_k(t, BLINK_F))
+        a = t * 2.5 + j * 2 * math.pi / 3
+        circle(img, cx + 76 * math.cos(a), cy + 76 * math.sin(a), 30, C3(CYAN, k))
+        circle(img, cx + 76 * math.cos(a), cy + 76 * math.sin(a), 30, C3(M_HI, k), th=3)
+    if act > 0.01:
+        circle(glow, cx, cy, 150, C3(YEL, 0.4 * act * k), th=30, s=0.5)
 
 
-# ------------------------------------------------------------------ 7 sensors
-def scene_sens(img, glow, t):
-    ecu(img, glow, 540, 880, 0.6 + 0.4 * math.sin(t * 6))
-    box(img, 220, 640, 300, 90, BLUE, ramp(t, AIRS_G - 0.3, 0.3))
-    box(img, 860, 640, 300, 90, ORANGE, ramp(t, EXH_G - 0.3, 0.3))
-    if t >= AIRS_G - 0.3:
-        blit(img, txf('AIR SENSOR', BLUE, 30, 260), 220, 640, opacity=ramp(t, AIRS_G - 0.3, 0.3))
-        flow(img, glow, [(220, 685), (220, 880), (420, 880)], t, 7, 200, BLUE, 7, ramp(t, AIRS_G, 0.3), gk=0.3)
-    if t >= EXH_G - 0.3:
-        blit(img, txf('EXHAUST SENSOR', ORANGE, 28, 280), 860, 640, opacity=ramp(t, EXH_G - 0.3, 0.3))
-        flow(img, glow, [(860, 685), (860, 880), (660, 880)], t, 7, 200, ORANGE, 7, ramp(t, EXH_G, 0.3), seed=4, gk=0.3)
-    chip_at(img, 540, 540, 'SENSORS HELP', GREEN, t, SENS_G, 34)
-    if t >= ADJ_G - 0.2:
-        k = ramp(t, ADJ_G - 0.2, 0.3)
-        arrow(img, 540, 940, 540, 1080, C3(YEL, k), 10, 26)
-        chip(img, 540, 1180, txf('FUEL ADJUSTED NON-STOP', YEL, 34), YEL, k, pop_k(t, ADJ_G))
-        injector(img, glow, 540, 1080, 0.0, t, 0.4)
+def scene_split(img, glow, t):
+    kp = ramp(t, SPLIT_F - 0.3, 0.3)
+    push = ease_io(ramp(t, PUSH_F - 0.2, 0.3))
+    engine_box(img, glow, 220, 760, 1.0, t, 1.0, 0.7)
+    motor_small(img, glow, 860, 760, t, 1.0, 1.0, 0.8)
+    planet(img, glow, 540, 760, t, kp, push)
+    if push > 0.01:
+        arrow(img, 340, 760, 410, 760, C3(ORANGE, push), 10, 24)
+        arrow(img, 760, 760, 670, 760, C3(GREEN, push), 10, 24)
+        arrow(img, 540, 890, 540, 1010, C3(YEL, push), 12, 28)
+    wheel_icon(img, 540, 1090, 70, t * 8 * (1 + push), M_HI)
+    if push > 0.01:
+        circle(glow, 540, 1090, 100, C3(YEL, 0.5 * push * (0.6 + 0.4 * pop_k(t, TOG_F, 0.6))), th=24, s=0.5)
+    chip_at(img, 540, 520, 'FULL POWER', YEL, t, POWER_F - 0.2, 34)
+    chip_at(img, 540, 610, 'POWER SPLIT DEVICE', CYAN, t, SPLIT_F, 30)
+    chip_at(img, 540, 1260, 'BOTH PUSH TOGETHER', GREEN, t, TOG_F - 0.3, 32)
 
 
-# ------------------------------------------------------------------ 8 pedal -> longer pulses
-def scene_pedal(img, glow, t):
-    pr = ease_io(ramp(t, PEDAL_H - 0.1, 0.5))
-    pedal(img, 200, 900, pr, 0.0, ramp(t, T['H'], 0.3))
-    w = 30 + 120 * ease_io(ramp(t, LONGER_H - 0.2, 0.6))
-    ph = (t * 2.0) % 1.0
-    for j in range(3):
-        x = 330 + 190 * j
-        rrect(img, x, 930 - 16 - w * 0.0, x + w, 930 + 16, 8, C3(YEL))
-    chip_at(img, 540, 540, 'PEDAL DOWN', ORANGE, t, PEDAL_H, 34)
-    chip_at(img, 640, 1020, 'INJECTOR OPEN LONGER', YEL, t, LONGER_H - 0.2, 30)
-    injector(img, glow, 700, 640, 0.4 + 0.6 * pr, t, 0.7, mist=0.5 + 0.5 * pr)
-    chip_at(img, 300, 1220, 'BURNS FASTER', ORANGE, t, BURNS_H - 0.2, 30)
-    chip_at(img, 760, 1220, 'MORE POWER', GREEN, t, POWER_H - 0.2, 30)
-    chip_at(img, 540, 1290, 'LESS POLLUTION', GREEN, t, POLL_H - 0.3, 32)
+# ------------------------------------------------------------------ 7 regenerative braking
+def scene_regen(img, glow, t):
+    gy = 1130
+    br = ease_io(ramp(t, BRAKE_G - 0.1, 0.3))
+    road_side(img, gy, (t - T['G']) * 500 * (1 - 0.7 * br))
+    car_side(img, glow, 540, gy, s=0.9, wang=(t - T['G']) * 14 * (1 - 0.6 * br), brake=br)
+    kg = ramp(t, GEN_G - 0.2, 0.3)
+    chip_at(img, 540, 520, 'MOTOR = GENERATOR', CYAN, t, GEN_G, 32)
+    battery_icon(img, glow, 440, 690, 640, 860, 0.43 + 0.15 * ease_io(ramp(t, CHARGES_G - 0.2, 1.2)), 1.0, GREEN,
+                 hl=ramp(t, CHARGES_G - 0.2, 0.3), pop=pop_k(t, CHARGES_G))
+    lvl = 43 + 15 * ease_io(ramp(t, CHARGES_G - 0.2, 1.2))
+    counter(img, 800, 775, lvl, GREEN, '% CHARGE', 1.0, pop_k(t, CHARGES_G + 1.0))
+    if kg > 0.01:
+        flow(img, glow, [(690, 1070), (690, 940), (560, 940), (560, 870)], t, 7, 220, YEL, 8, kg, gk=0.4)
+        flow(img, glow, [(390, 1070), (390, 940), (520, 940), (520, 870)], t, 7, 220, YEL, 8, kg, seed=3, gk=0.4)
+    if t >= HEAT_G - 0.3:
+        chip(img, 540, 1300, txf('HEAT  >  BATTERY', ORANGE, 32), ORANGE, ramp(t, HEAT_G - 0.3, 0.3), pop_k(t, HEAT_G))
+
+
+# ------------------------------------------------------------------ 8 the computer decides
+def scene_brain(img, glow, t):
+    ecu(img, glow, 540, 640, 0.6 + 0.4 * math.sin(t * 8))
+    sw = math.sin((t - T['H']) * 7.0) > 0
+    engine_box(img, glow, 270, 930, 1.0 if sw else 0.0, t, 1.0, 0.7)
+    motor_small(img, glow, 810, 910, t, 0.0 if sw else 1.0, 1.0, 0.8)
+    line(img, 480, 700, 300, 820, C3(ORANGE if sw else M_MID), 6)
+    line(img, 600, 700, 780, 810, C3(GREEN if not sw else M_MID), 6)
+    n = int(max(0.0, t - COMP_H) * 9)
+    readout(img, 540, 1180, '%d' % n, YEL, 'DECISIONS', ramp(t, SEC_H - 0.4, 0.3), hw=130)
+    chip_at(img, 540, 520, 'WHICH HEART DRIVES?', YEL, t, WHICH_H - 0.2, 32)
+    chip_at(img, 540, 1400 - 100, 'YOU NEVER FEEL IT', GREEN, t, SWITCH_H - 0.3, 32)
 
 
 # ------------------------------------------------------------------ 9 why it matters
 def scene_tips(img, glow, t):
-    for y, key, t0, col in ((640, 'SAVES GAS', SAVES_I - 0.2, GREEN), (860, 'CLEAN ENGINE', CLEAN_I - 0.3, CYAN),
-                            (1080, 'GOOD FUEL = LONG LIFE', LASTS_I - 1.0, YEL)):
-        k = ramp(t, t0, 0.3)
-        if k <= 0:
+    k = ramp(t, PCT_I - 0.5, 0.3)
+    if k > 0:
+        blit(img, BIG['-30%'], 540, 700, opacity=k, scale=1.4 - 0.4 * k)
+    chip_at(img, 540, 540, 'CITY TRAFFIC', CYAN, t, CITY_I - 0.2, 34)
+    for y, key, t0, col in ((900, 'UP TO 30% LESS FUEL', LESS_I - 0.2, GREEN), (1110, 'NO PLUG NEEDED', PLUG_I - 0.4, YEL)):
+        kk = ramp(t, t0, 0.3)
+        if kk <= 0:
             continue
-        rrect(img, 120, y - 60, 960, y + 60, 24, C3(DARK, k))
-        rrect_outline(img, 120, y - 60, 960, y + 60, 24, C3(col, k), 5)
-        check(img, 200, y, 30, k)
-        blit(img, txf(key, WHITE, 42, 640), 600, y + 2, opacity=k, scale=1 + 0.1 * pop_k(t, t0 + 0.2))
+        rrect(img, 120, y - 60, 960, y + 60, 24, C3(DARK, kk))
+        rrect_outline(img, 120, y - 60, 960, y + 60, 24, C3(col, kk), 5)
+        check(img, 200, y, 30, kk)
+        blit(img, txf(key, WHITE, 42, 640), 600, y + 2, opacity=kk, scale=1 + 0.1 * pop_k(t, t0 + 0.2))
 
 
-# ------------------------------------------------------------------ 10 teaser: hybrid
+# ------------------------------------------------------------------ 10 teaser: squealing brakes
 def scene_teaser(img, glow, t):
     cards = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
-    gy = 980
-    road_side(img, gy + 70, t * 300)
-    car_side(img, glow, 540, gy, s=0.9, wang=t * 10, body=CYAN)
-    if t >= HYB_K - 0.1:
-        k = ramp(t, HYB_K - 0.1, 0.3)
-        box(img, 300, 800, 190, 70, ORANGE, k)
-        blit(img, txf('ENGINE', ORANGE, 30, 170), 300, 800, opacity=k)
-    if t >= TWO_K - 0.1:
-        k = ramp(t, TWO_K - 0.1, 0.3)
-        box(img, 780, 800, 190, 70, GREEN, k)
-        blit(img, txf('BATTERY', GREEN, 30, 170), 780, 800, opacity=k)
-        circle(glow, 540, 900, 150, C3(GREEN, 0.3 * pop_k(t, TWO_K, 0.5)), th=40, s=0.5)
+    brake_disc(img, glow, 540, 920, 170, t * 3, heat=0.3, clamp=1.0)
+    if t >= SQUEAL_K - 0.1:
+        k = ramp(t, SQUEAL_K - 0.1, 0.2)
+        for j in range(3):
+            r = 200 + 40 * j + 30 * ((t * 3) % 1.0)
+            arc_arrow(img, 540, 920, r, -0.5, 0.5, C3(YEL, k * (0.9 - 0.25 * j)), 6, 0)
+        sparks(img, glow, 720, 980, t, SQUEAL_K, 0.8, seed=5)
     if t >= NEXT_S - 0.1:
         blit(img, SPR_NEXT, W / 2, 1185, opacity=ease_out3((t - NEXT_S + 0.1) / 0.3))
     if cards > 0.01:
         kc = cards
-        blit(img, txf('EVER RUN OUT OF GAS?', WHITE, 46, 980), 540, 512, opacity=kc)
-        for x, key, col in ((298, 'NEVER', GREEN), (782, 'ONCE OR MORE', ORANGE)):
+        blit(img, txf('WOULD YOU DRIVE A HYBRID?', WHITE, 46, 980), 540, 512, opacity=kc)
+        for x, key, col in ((298, 'YES', GREEN), (782, 'NO WAY', ORANGE)):
             rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
             rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
-            if key == 'NEVER':
+            if key == 'YES':
                 check(img, x - 165, 605, 24, kc)
             else:
                 red_x(img, x - 165, 605, 20, kc)
@@ -1044,9 +1036,9 @@ def scene_teaser(img, glow, t):
         blit(img, txf('COMMENT BELOW', M_LIGHT, 36), 540, 690, opacity=kc)
 
 
-SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_mix),
-          (T['C'] - 0.15, scene_carb), (T['D'] - 0.15, scene_rail), (T['E'] - 0.15, scene_inj),
-          (T['F'] - 0.15, scene_comp), (T['G'] - 0.15, scene_sens), (T['H'] - 0.15, scene_pedal),
+SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_hearts),
+          (T['C'] - 0.15, scene_stop), (T['D'] - 0.15, scene_pull), (T['E'] - 0.15, scene_hwy),
+          (T['F'] - 0.15, scene_split), (T['G'] - 0.15, scene_regen), (T['H'] - 0.15, scene_brain),
           (T['I'] - 0.15, scene_tips), (T['K'] - 0.15, scene_teaser)]
 
 FADE = 0.25

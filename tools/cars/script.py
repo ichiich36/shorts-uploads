@@ -1,18 +1,18 @@
-"""Narration script for 'How Cars Work - Part 14: Fuel injection' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 15: Hybrid' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Why does your car spray its fuel? Part 14 of our car series."),
-    ("B", "An engine needs fuel and air in the right mix. Too much fuel wastes gas. Too little can damage the engine."),
-    ("C", "Old engines used a carburetor, which sucked fuel in with the air flow. It was simple, but not precise."),
-    ("D", "Modern cars use fuel injectors. A pump pushes fuel from the tank to a rail, at high pressure."),
-    ("E", "An injector is a tiny electric valve, one at each cylinder. A coil opens it, and the fuel sprays out as a fine mist."),
-    ("F", "The computer decides how long each injector stays open. Often just 2 milliseconds, far faster than a blink."),
-    ("G", "Sensors help. One measures the air coming in, and another checks the exhaust. So the computer adjusts the fuel every moment."),
-    ("H", "Press the pedal, and the injectors stay open longer. A fine mist burns faster, so you get more power and less pollution."),
-    ("I", "So fuel injection saves gas, and keeps the engine clean. Use good fuel, and it lasts."),
-    ("K", "Next: hybrid cars, and how they use two power sources. Follow for part 15!"),
+    ("A", "Why does a hybrid car go silent at a red light? Part 15 of our car series."),
+    ("B", "A hybrid has two hearts: a gas engine, and an electric motor with its own battery."),
+    ("C", "At a stop, the engine simply switches off. No fuel is burned while you wait at the light."),
+    ("D", "Pulling away, the electric motor often does the work alone. It is strong right from zero, and it makes no noise."),
+    ("E", "At highway speed, the gas engine takes over, because that is where it runs most efficiently."),
+    ("F", "Need full power? A power split device lets the engine and the motor push the wheels together."),
+    ("G", "When you brake, the motor turns into a generator. Energy that would become heat charges the battery instead."),
+    ("H", "A computer decides many times every second which heart drives the car. You never feel the switch."),
+    ("I", "In city traffic, a hybrid can use up to 30 percent less fuel. And a normal hybrid never needs a plug."),
+    ("K", "Next: why do brakes squeal? Follow for part 16!"),
 ]
 
 
@@ -23,7 +23,7 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "mph": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"14": 2, "15": 2, "2": 1}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"15": 2, "16": 2, "30": 2}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):

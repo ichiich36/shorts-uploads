@@ -1,4 +1,4 @@
-"""Sound design for 'How Cars Work - Part 14: Fuel injection'.  python3 sfx.py voice.mp3 -> mix.wav"""
+"""Sound design for 'How Cars Work - Part 15: Hybrid'.  python3 sfx.py voice.mp3 -> mix.wav"""
 import math, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
@@ -107,27 +107,31 @@ n_ = min(len(_bed), N); MU[:n_] = _bed[:n_] * 0.35
 add(FX, thump(130, 60, 0.15), E.PART_S - 0.05, 0.5)
 for ts in (E.T['B'], E.T['C'], E.T['D'], E.T['E'], E.T['F'], E.T['G'], E.T['H'], E.T['I'], E.T['K']):
     add(FX, swell(0.5, 3000), ts - 0.4, 0.12)
-# hook: spray
-add(FX, thump(130, 55, 0.2), E.SPRAY_A, 0.4); add(FX, whoosh(0.6), E.SPRAY_A - 0.3, 0.2)
-# mix
-add(FX, pluck(800), E.MIX_B, 0.1); add(FX, thump(100, 50, 0.15), E.MUCH_B, 0.3); add(FX, thump(100, 50, 0.15), E.LITTLE_B, 0.3)
-add(FX, pluck(600), E.DAMAGE_B, 0.12)
-# carburetor
-add(FX, pluck(700), E.OLD_C, 0.12); add(FX, whoosh(0.9), E.SUCKED_C - 0.3, 0.2); add(FX, pluck(500), E.PRECISE_C, 0.12)
-# pump + rail
-add(FX, pluck(700), E.INJS_D, 0.12); add(FX, whoosh(0.6), E.PUMP_D, 0.25); add(FX, click(), E.RAIL_D, 0.2); add(FX, thump(110, 50, 0.1), E.PRESS_D, 0.3)
-# injector
-add(FX, pluck(800), E.VALVE_E, 0.1); add(FX, click(), E.COIL_E, 0.3); add(FX, click(), E.OPENS_E, 0.3); add(FX, hiss(0.8, 2000, 6000), E.MIST_E, 0.12)
+# hook: car stops at the red light, engine falls silent
+add(FX, engine(60, 25, max(1.0, E.RED_A)), 0.0, 0.18); add(FX, thump(130, 55, 0.2), E.SILENT_A, 0.4); add(FX, whoosh(0.6), E.SILENT_A - 0.3, 0.2)
+# two hearts
+add(FX, pluck(800), E.TWO_B, 0.1); add(FX, ping(1200), E.HEARTS_B, 0.14); add(FX, thump(100, 50, 0.12), E.GAS_B, 0.3)
+add(FX, ping(1000), E.MOTOR_B, 0.12); add(FX, chime(), E.BATT_B, 0.12)
+# stop: engine off
+add(FX, engine(40, 15, 0.8), E.OFF_C - 0.2, 0.15); add(FX, click(), E.OFF_C, 0.3); add(FX, chime(), E.FUEL_C, 0.12)
+# pulling away electric
+follow_tone(E.PULL_D, E.T['E'] - 0.2, lambda x: 180 + 500 * min(1, max(0, (x - E.PULL_D) / 3)), 0.05)
+add(FX, pluck(800), E.ALONE_D, 0.12); add(FX, ping(1300), E.ZERO_D, 0.12); add(FX, ping(1500), E.NOISE_D, 0.1)
+# highway
+add(FX, whoosh(0.8), E.HWY_E - 0.3, 0.2); add(FX, engine(80, 110, 2.5), E.OVER_E - 0.1, 0.12); add(FX, chime(), E.EFF_E, 0.12)
+# power split
+add(FX, thump(110, 50, 0.12), E.POWER_F, 0.3); add(FX, click(), E.SPLIT_F, 0.25); add(FX, whoosh(0.7), E.PUSH_F - 0.2, 0.22); add(FX, chime(), E.TOG_F, 0.14)
+# regen braking
+add(FX, thump(100, 50, 0.12), E.BRAKE_G, 0.3); add(FX, ping(1100), E.GEN_G, 0.12); add(FX, hiss(0.6, 1500, 5000), E.HEAT_G, 0.1); add(FX, chime(), E.CHARGES_G, 0.14)
 # computer
-add(FX, pluck(900), E.COMP_F, 0.1); add(FX, click(), E.MS_F, 0.3); add(FX, ping(1300), E.BLINK_F, 0.12)
-# sensors
-add(FX, pluck(700), E.SENS_G, 0.1); add(FX, ping(1200), E.AIRS_G, 0.12); add(FX, ping(1000), E.EXH_G, 0.12); add(FX, chime(), E.ADJ_G, 0.12)
-# pedal
-add(FX, thump(100, 50, 0.1), E.PEDAL_H, 0.3); add(FX, whoosh(0.8), E.LONGER_H, 0.2); add(FX, chime(), E.POWER_H, 0.12); add(FX, ping(1400), E.POLL_H, 0.1)
-# tips
-add(FX, chime(), E.SAVES_I, 0.12); add(FX, chime(), E.CLEAN_I, 0.12); add(FX, chime(), E.LASTS_I, 0.12)
+add(FX, pluck(900), E.COMP_H, 0.1)
+for j in range(6):
+    add(FX, click(), E.SEC_H + j * 0.22, 0.12)
+add(FX, ping(1300), E.WHICH_H, 0.1); add(FX, chime(), E.SWITCH_H, 0.12)
+# why it matters
+add(FX, pluck(700), E.CITY_I, 0.1); add(FX, thump(130, 60, 0.15), E.PCT_I, 0.35); add(FX, chime(), E.LESS_I, 0.12); add(FX, chime(), E.PLUG_I, 0.12)
 # teaser
-add(FX, pluck(700), E.NEXT_S, 0.1); add(FX, click(), E.HYB_K, 0.2); add(FX, ping(1400), E.TWO_K, 0.12)
+add(FX, pluck(700), E.NEXT_S, 0.1); add(FX, squeal(0.7), E.SQUEAL_K, 0.12)
 add(FX, pluck(800), E.FOLLOW_S - 0.45, 0.1, -0.4); add(FX, pluck(900), E.FOLLOW_S - 0.3, 0.1, 0.4)
 add(FX, chime(), E.FOLLOW_S, 0.22)
 voice = np.zeros(N)
