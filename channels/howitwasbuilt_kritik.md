@@ -123,3 +123,6 @@ Keine Sinus/Rauschen-Effekte und kein selbst gebautes Musikbett mehr. Node/anima
 `const A = require('../../audio/sfxlib'); const IR = A.realInstruments(I);` Effekte über `IR.*` oder `A.sfx('chisel'|'impact/stone'|'rocks'|'rope'|'boom'|'whoosh'…)`,
 Musik `A.music('egypt'|'rome'|'china'|'middle_east'|'ancient'|'documentary'|'epic', DURATION)` in einen Bus, dann wie bisher `MIX.duck`.
 Beispiel: `tools/audio/beispiel_song_real_petra.js`. Ab Folge 09; fertige Videos (bis 08) bleiben wie sie sind.
+
+## Soundeffekte (Ali 14.12., Ep09)
+- Effekte nur ganz leise unter der Stimme (fx-Stem ca. -34 dB RMS, Stimme -23). Plakate (Labels) bekommen nur ein sanftes Wusch, keinen Holz-/Stein-Schlag, keine Dings, kein Ticken (kein clock, footsteps, ui/click). Stimme Kokoro bm_fable passt.
