@@ -66,3 +66,7 @@ Pro Netzwerk genau ein Versuch, nach 1–2 min `--status <ids>`, IDs in die Queu
 
 ## Log
 - 14.12. Umstellung auf IT (Ali). Motivationsvideo 10 (geplant 15.12. 17:07) hat Ali selbst in Buffer gelöscht (alle 3 Posts). Vorlage IT_Sample_Browser_Rendering_9x16.mp4 in der Queue als 01.
+- 14.12. IT 01 auf Alis Wunsch sofort gepostet. IT 02 HTTPS gebaut (tools/itchannel/02_https), ~25 min. Stolperfallen:
+  - Stimme: `python3 tools/itchannel/02_https/tts.py vo/prompt.txt vo/all.wav` (Charon, Key DEFAULT_GEMINI_API_KEY). Gemini spricht „Read ONLY the transcript“ mit → letzten Abschnitt nach silencedetect weglassen (mit pocketsphinx prüfen).
+  - `tw()` in film.js gibt jetzt bei u ≤ 0 genau 0 zurück (outBack(0) war 1e-16 > 0 → Mini-Reste sichtbar).
+  - Kontaktbogen kann täuschen: einzelne Zeitpunkte mit `node engine/render.js stills 8.2 13.4 --format 9:16` prüfen. `verify` ohne --format sucht out/video.mp4 (mux prüft schon selbst).

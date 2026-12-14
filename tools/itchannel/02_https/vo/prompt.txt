@@ -1,0 +1,20 @@
+# AUDIO PROFILE
+A calm, friendly male tech explainer. Warm, clear, relaxed, slightly curious. Medium pace.
+
+### DIRECTOR'S NOTES
+Six separate lines. Pause about two seconds between lines. Natural, conversational, no drama.
+
+#### TRANSCRIPT
+Before any data flows, your browser says hello, and lists the ciphers it speaks.
+
+The server answers with a certificate, signed by an authority your browser already trusts.
+
+Then both sides mix public numbers with private secrets, and land on the same key.
+
+Anyone listening only sees the public part, so they can never rebuild that key.
+
+Now every request is encrypted with that key, before it leaves your machine.
+
+And that little padlock means all of this just happened, in milliseconds.
+
+Read ONLY the transcript.
