@@ -7,3 +7,4 @@
 2026-12-13 18:05 | Tech Zen | Short_Zen_02_Funnel_Drops (Test) | TikTok sending / Instagram ok / YouTube FEHLER daily posting limit | https://www.instagram.com/reel/Dg5eECIBcg8/
 2026-12-13 21:15 | Tech Zen | Short_Zen_04_Bowl_Bounce | TikTok sending / Instagram ok / YouTube FEHLER daily posting limit | https://www.instagram.com/reel/Dg5snwmoczu/
 2026-12-14 11:51 | Tech Zen | nichts gebaut | channels/tech_zen.md fehlt auf main (PR 'Tech 2 Videos pro Tag' nicht gemerged) | -
+2026-12-14 18:50 | Tech Zen | Short_Zen_10_Cone_Spiral | YouTube ok / Instagram ok / TikTok sending | https://www.youtube.com/watch?v=-RqGL-pX8cg

@@ -1,6 +1,6 @@
 # Tech – ZEN (Video 2: ruhiges Musik-/Sound-Video) – Handbuch
 
-Gilt für die geplante Aufgabe „Tech Zen“ (11:51 Berlin, Ali 13.12.). Ein Lauf = genau 1 Zen-Video, englisch, keine Stimme (0 Credits).
+Gilt für die geplante Aufgabe „Tech Zen“ (10:00 Berlin, Ali 14.12.). Ein Lauf = genau 1 Zen-Video, englisch, keine Stimme (0 Credits).
 README/QUALITY/IMPROVEMENTS nicht lesen. `PLAN_EINSTELLUNGEN.md` gilt für an/aus.
 
 ## Look (Vorlage: Alis Screenshots 13.12.)
@@ -40,7 +40,7 @@ Loop-perfekt, 24 s, 1080x1920, ca. -14 LUFS.
 6. Kurze Meldung (Deutsch): Video, Variante, Status je Kanal.
 
 ## Log (neueste unten, max. 6)
-- 2026-12-13 Short_Zen_10_Cone_Spiral (render_cone.py): Zen_01-Stil, Kegel-Spirale. Vorschau, nicht gepostet.
+- 2026-12-14 Short_Zen_10_Cone_Spiral (render_cone.py): Zen_01-Stil, Kegel-Spirale. GEPOSTET 14.12. 18:50: YouTube -RqGL-pX8cg, IG Dg8BpZziYWE, TikTok sending.
 - 2026-12-13 Short_Zen_09_Helix_Stairs (helix.py v2, sunset): Bälle laufen hintereinander die Treppe hinunter. Vorschau, nicht gepostet.
 - 2026-12-13 Short_Zen_08_Helix_Canon (helix.py, sunset): komplett neu, alles im Takt. Vorschau, nicht gepostet.
 - 2026-12-13 Short_Zen_07_Spiral_Rhythm (spiral.py, feste Abwürfe im Takt, Kanon): Ali 13.12.: Zufall war zu wild, Struktur und Rhythmus sind Pflicht (feste Abwurfpunkte, feste Takte, wiederholtes Motiv). Vorschau, nicht gepostet.

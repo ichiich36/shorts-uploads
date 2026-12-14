@@ -10,8 +10,8 @@ Nur noch eine Serie: **COLOR BATTLE #N** (durchgehende Nummer, #13 ist die erste
 
 ## Kanal
 - Konto Technik200x@gmail.com. Englischer Text, **keine Stimme** (ElevenLabs nicht benutzen → 0 Credits).
-- Rhythmus (Ali 13.12.): **2 Videos pro Tag**, getrennte geplante Aufgaben: 17:37 Berlin „Tech Spiel“ = Video 1 (dieses Handbuch, COLOR BATTLE),
-  11:51 Berlin „Tech Zen“ = Video 2 (ruhiges Musik-Video, Handbuch `channels/tech_zen.md`). Jeder Lauf baut genau 1 Video seines Formats.
+- Rhythmus (Ali 13.12.): **2 Videos pro Tag**, getrennte geplante Aufgaben: 17:00 Berlin „Tech Spiel“ = Video 1 (dieses Handbuch, COLOR BATTLE),
+  10:00 Berlin „Tech Zen“ = Video 2 (ruhiges Musik-Video, Handbuch `channels/tech_zen.md`). Jeder Lauf baut genau 1 Video seines Formats.
   Beide Videos sind klar verschieden: Video 1 laut/bunt/Spannung, Video 2 ruhig/3D/Melodie. Zen-Videos nicht „COLOR BATTLE“ nennen.
 - Datei: `videos/Short_NN_<Name>.mp4` (NN = höchste Nummer + 1), 1080x1920, 30 fps, 20–30 s, -14 LUFS.
 

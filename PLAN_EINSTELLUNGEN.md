@@ -7,8 +7,8 @@ Zeiten in Europe/Berlin, Format HH:MM.
 TECH_AKTIV=ja
 TECH_VIDEOS_PRO_TAG=1
 TECH_ZEN_VIDEOS_PRO_TAG=1
-TECH_UHR=17:37 (Spiel), TECH_ZEN_UHR=11:51 (Zen)
-# Insgesamt 2 Videos/Tag = 1 COLOR BATTLE (TECH_VIDEOS_PRO_TAG, zählt nur COLOR-BATTLE-Videos) + 1 Zen. „Tech Zen“ 11:51 baut 1 Zen-Video (channels/tech_zen.md), „Tech Spiel“ 17:37 baut 1 COLOR-BATTLE-Video (channels/tech.md). Jede prüft nur ihr eigenes Format im Log.
+TECH_ZEN_UHR=10:00 (Zen), TECH_UHR=17:00 (Spiel)
+# Insgesamt 2 Videos/Tag = 1 COLOR BATTLE (TECH_VIDEOS_PRO_TAG, zählt nur COLOR-BATTLE-Videos) + 1 Zen. „Tech Zen“ 10:00 baut 1 Zen-Video (channels/tech_zen.md), „Tech Spiel“ 17:37 baut 1 COLOR-BATTLE-Video (channels/tech.md). Jede prüft nur ihr eigenes Format im Log.
 
 ## Autos – How Cars Work (FactPulse)
 AUTOS_AKTIV=ja
