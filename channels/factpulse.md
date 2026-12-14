@@ -13,7 +13,7 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenl
 
 ## Serienplan
 1 Engine ✓ · 2 Manual gearbox ✓ · 3 Automatic ✓ · 4 Differential ✓ · 5 Brakes ✓ · 6 Steering ✓ · 7 Suspension ✓ ·
-8 Turbocharger ✓ · 9 Electric motor ✓ · 10 EV battery ✓ · 11 ABS ✓ · 12 Airbags ✓ · 13 Cooling system ✓ · 14 Fuel injection · 15 Hybrid
+8 Turbocharger ✓ · 9 Electric motor ✓ · 10 EV battery ✓ · 11 ABS ✓ · 12 Airbags ✓ · 13 Cooling system ✓ · 14 Fuel injection ✓ · 15 Hybrid
 **Ab Teil 16 (Vorschlag Geld-Check 13.12., Ali kann ändern):** 16 Why do brakes squeal? · 17 Why does your engine need oil? ·
 18 Why does a manual car stall? (clutch) · 19 Why do your windows fog up? · 20 Why does your car pull to one side?
 Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier das ✓ setzen.
@@ -59,12 +59,11 @@ Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier
   6,6–10,3 YouTube-Abos je 1.000 Aufrufe, die EV-Folgen bisher 2–3.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-11 18:50 Teil 11 ABS, 64,9 s, 478 Credits, über Buffer, echte Sounds (tools/audio): Hook Vollbremsung + Ausweichen (MPH),
-  blockierte Räder rutschen geradeaus, Zahnkranz + Sensor mit Pulsen, Rechner vergleicht 4 Räder, Ventile lösen/drücken, 15×/s + Pedal,
-  Haftung rollend vs. rutschend, 3 Tipps. YouTube VAYOibghHsM, TikTok 7718104203515792679, IG gesendet. ~10.200 Credits übrig.
 - 2026-12-12 20:20 Teil 12 Airbags, 63,5 s, 480 Credits, über Buffer, echte Sounds: Hook Crash gegen Wand (30 MPH), Körper fliegt weiter,
   Sensor-Kurve + Computer-Schwelle, Zünder + Treibstoff, N2-Gas 30 ms vs. Blinzeln, Entlüftung, 0,1 s + Gurt, 10 Zoll Abstand.
   YouTube 5RF7JyhvbWQ, IG Dg3Iw0lt6MA, TikTok sending. ~8.700 Credits übrig.
 - 2026-12-13 18:45 Teil 13 Kühlsystem, 63,5 s, 488 Credits, über Buffer, echte Sounds: Hook Motor-Temperaturzähler bis 2000 °F, Pumpe + Kühlmittel,
   Kühler mit Lamellen, Lüfter (Stand) / Fahrtwind, Thermostat-Ventil öffnet bei 195, Kreislauf, ideal ~200 / Kochen, Tipps (Anzeige, heißer Deckel).
   YouTube y8xZ7LsRM8I, TikTok + IG sending. ~8.290 Credits übrig. ACHTUNG: in post.json "file" nur der Dateiname (ohne videos/).
+- 2026-12-14 18:50 Teil 14 Fuel injection, 68,6 s, 498 Credits, über Buffer, echte Sounds: Hook Injektor sprüht in Zylinder, Gemisch-Balken, Vergaser vs. Einspritzung,
+  Pumpe + Rail (PSI), Spulenventil + Nebel, Computer 2 MS vs. Blinzeln, Sensoren, Pedal = längere Pulse. YouTube 4Cs2V1Kf5MU, TikTok + IG sending. ~7.320 Credits übrig.
