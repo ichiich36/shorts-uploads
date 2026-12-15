@@ -6,3 +6,4 @@ mix.wav
 part*.mp4
 render_*.log
 parts.txt
+__pycache__/
