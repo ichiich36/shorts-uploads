@@ -239,7 +239,7 @@ const rtOpt = { type: THREE.HalfFloatType, samples: 4, colorSpace: THREE.LinearS
 const rtA = new THREE.WebGLRenderTarget(W, H, rtOpt), rtB = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
 const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const blurMat = new THREE.ShaderMaterial({
-  uniforms: { tex: { value: null }, dir: { value: new THREE.Vector2() }, yc: { value: 960 }, band: { value: 130 }, maxR: { value: 22 }, k: { value: 1 }, final: { value: 0 }, expo: { value: 1.25 } },
+  uniforms: { tex: { value: null }, dir: { value: new THREE.Vector2() }, yc: { value: 960 }, band: { value: 110 }, maxR: { value: 22 }, k: { value: 1 }, final: { value: 0 }, expo: { value: 1.25 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
   fragmentShader: `
     uniform sampler2D tex; uniform vec2 dir; uniform float yc, band, maxR, k, final, expo; varying vec2 vUv;
@@ -249,7 +249,7 @@ const blurMat = new THREE.ShaderMaterial({
     vec3 srgb(vec3 c){ return mix(c*12.92, 1.055*pow(c, vec3(1./2.4)) - 0.055, step(0.0031308, c)); }
     void main(){
       float y = (1. - vUv.y) * ${H}.;
-      float r = k * maxR * smoothstep(band, band + 620., abs(y - yc));
+      float r = k * maxR * smoothstep(band, band + 400., abs(y - yc));
       vec3 acc = vec3(0.); float wsum = 0.;
       for (int i = -12; i <= 12; i++) { float fi = float(i) / 12.; float w = exp(-3.*fi*fi);
         acc += texture2D(tex, vUv + dir * fi * r / vec2(${W}., ${H}.)).rgb * w; wsum += w; }

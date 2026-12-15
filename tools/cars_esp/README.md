@@ -8,15 +8,17 @@ Ali 15.12.: Erklärungen bleiben im **alten Auto-Design** (`tools/cars/render.py
   eigenfarbige Konturen, keine Glanzlichter, schraffierte Schnittflächen, Farbe nach Baugruppe:
   Rahmen `#DCD7CE`, Ink `#24272C`, Antrieb/Hydraulik `#E6B94E`, Nabe/Räder `#74AA9A`, Mechanik `#8391CE`,
   Akzent `#E54828`; Inter 600 + IBM Plex Mono in Großbuchstaben; „Farbstoff“ fließt sichtbar durch Leitungen).
-- Übergänge: Draufsicht in beiden Stilen auf **gleichem Maßstab (48 px/m, Auto in Bildmitte)**, dann Überblendung.
-  Kopfzeile, Badge-Zone und Untertitel bleiben in allen drei Stilen an derselben Stelle.
+- **Ali 15.12. 06:50:** Hauptteil bleibt alter Stil. Tilt-Shift und Cel laufen **in einem Rahmen** (x 50–1030, y 455–1395)
+  auf dem alten Hintergrund; Kopfzeile, Badge und Untertitel bleiben. Der Rahmen blendet auf/zu (`base_frame()` in render.py).
+- Übergänge: Draufsicht in allen Stilen auf **gleichem Maßstab (48 px/m, Auto bei Bildschirm-y 960)**, dann Überblendung.
+  Tilt-Shift wird im Vollformat gerendert und auf den Rahmen zugeschnitten; Cel wird direkt in Rahmengröße (980×940) gerendert.
 
 ## Ablauf ESP-Folge (63,5 s)
 | Zeit | Stil | Inhalt |
 |---|---|---|
 | 0–18,7 | alt | Hook (Ausbrechen ohne ESP), Sensoren, Rechner 25×/s |
-| 18,7–37,5 | Tilt-Shift | Autobahn: Lkw zieht rüber, Ausweichen, Heck bricht aus (×0,25 Zeitlupe), ESP bremst vorne links |
-| 37,0–44,1 | Cel | Schnitt durchs Auto: Bremsdruck nur vorne links → Giermoment um den Schwerpunkt, Paddel/Kanu |
+| 18,7–37,5 | Tilt-Shift im Rahmen | Autobahn: Lkw zieht rüber, Ausweichen, Heck bricht aus (×0,25 Zeitlupe), ESP bremst vorne links |
+| 37,0–44,1 | Cel im Rahmen | Schnitt durchs Auto: Bremsdruck nur vorne links → Giermoment um den Schwerpunkt, Paddel/Kanu |
 | 43,6–63,5 | alt | Elchtest 1997, ESP Serie, EU-Pflicht 2014, Fan-Frage ESP an/aus, Follow |
 
 ## Bauen

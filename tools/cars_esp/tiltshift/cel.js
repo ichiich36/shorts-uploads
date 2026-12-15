@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-const W = 1080, H = 1920;
+const W = 980, H = 940, FULL_H = 1010;   // rendered at panel size; the panel sits at screen (50, 455), car start = screen (540, 960)
 const P = await (await fetch('params.json')).json();
 const C = { ground: 0xF4F1EA, frame: 0xDCD7CE, ink: 0x24272C, drive: 0xE6B94E, hub: 0x74AA9A, pawl: 0x8391CE, accent: 0xE54828 };
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -20,7 +20,8 @@ await document.fonts.load('600 40px Inter');
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(W, H); renderer.setPixelRatio(1); renderer.localClippingEnabled = true;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(C.ground);
-const camera = new THREE.PerspectiveCamera(28, W / H, 0.5, 400);
+const camera = new THREE.PerspectiveCamera(2 * Math.atan(FULL_H / 48 / 2 / 80) * 180 / Math.PI, W / FULL_H, 0.5, 400);
+camera.setViewOffset(W, FULL_H, 0, 0, W, H);   // 48 px/m at 80 m, like the tilt-shift board
 const out = document.createElement('canvas'); out.width = W; out.height = H; const g2 = out.getContext('2d');
 scene.add(new THREE.AmbientLight(0xffffff, 1.2));
 const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-4, 10, 3); scene.add(key);
@@ -192,7 +193,7 @@ window.renderFrame = t => {
   yawArrow.visible = t > P.twists + 0.15; yawArrow.scale.setScalar(clamp((t - P.twists - 0.15) / 0.3) || 0.001);
   // canoe slides in at "paddle", turns left the same way
   const kc = seg(t, P.paddle - 0.5, P.paddle + 0.2);
-  canoe.visible = kc > 0.01; canoe.position.set(lerp(6, 0.3, kc), 0.0, 5.3); canoe.scale.setScalar(0.9);
+  canoe.visible = kc > 0.01; canoe.position.set(lerp(6, 0.9, kc), 0.0, 4.6); canoe.scale.setScalar(0.9);
   canoe.rotation.y = 0.5 * seg(t, P.paddle, P.canoe + 0.4);
   canoe.userData.paddle.rotation.x = 0.3 * Math.sin((t - P.paddle) * 3);
   ripples.forEach((r, i) => {
@@ -202,8 +203,8 @@ window.renderFrame = t => {
   });
   // camera: flat top-down (matches the tilt-shift end frame), then cranes to a 3/4 cutaway view, then pulls back for the canoe
   const u1 = seg(t, tc - 0.2, tc + 1.2), u2 = seg(t, P.paddle - 0.6, P.paddle + 0.4);
-  const pch = lerp(90, 56, u1) + lerp(0, 12, u2), az = lerp(0, 24, u1) - lerp(0, 24, u2), d = lerp(80, 13.5, u1) + lerp(0, 9, u2);
-  const tgt = new THREE.Vector3(0, 0.4, lerp(0, 2.7, u2));
+  const pch = lerp(90, 56, u1) + lerp(0, 12, u2), az = lerp(0, 24, u1) - lerp(0, 24, u2), d = lerp(80, 23, u1) + lerp(0, 16, u2);
+  const tgt = new THREE.Vector3(lerp(0, 0.4, u2), 0.4, lerp(0, 2.9, u2));
   const pr = pch * Math.PI / 180, ar = az * Math.PI / 180;
   camera.position.set(tgt.x + d * Math.cos(pr) * Math.sin(ar), d * Math.sin(pr), tgt.z + d * Math.cos(pr) * Math.cos(ar));
   camera.up.set(-Math.sin(ar), 0, -Math.cos(ar)); camera.lookAt(tgt); camera.updateMatrixWorld();
@@ -212,15 +213,15 @@ window.renderFrame = t => {
   g2.clearRect(0, 0, W, H); g2.drawImage(renderer.domElement, 0, 0);
   // labels
   const kl = clamp((t - tc - 1.0) / 0.3) * (1 - clamp((t - P.H + 0.5) / 0.3));
-  const [hx, hy] = scr(hcu); tag('FIG. 21-3  ESP HYDRAULIC UNIT', 110, 520, kl * (1 - u2));
-  if (kl * (1 - u2) > 0.01) { g2.save(); g2.globalAlpha = kl * (1 - u2); g2.strokeStyle = hex(C.ink); g2.lineWidth = 2; g2.beginPath(); g2.moveTo(150, 540); g2.lineTo(hx, hy); g2.stroke(); g2.restore(); }
+  const [hx, hy] = scr(hcu); tag('FIG. 21-3  ESP HYDRAULIC UNIT', 40, 50, kl * (1 - u2));
+  if (kl * (1 - u2) > 0.01) { g2.save(); g2.globalAlpha = kl * (1 - u2); g2.strokeStyle = hex(C.ink); g2.lineWidth = 2; g2.beginPath(); g2.moveTo(80, 68); g2.lineTo(hx, hy); g2.stroke(); g2.restore(); }
   const [fx, fy] = scr(wheels[0].g);
-  callout('BRAKE · FRONT LEFT ONLY', 540, 640, clamp((t - P.braking - 0.6) / 0.25) * (1 - u2), C.accent, 40, fx, fy);
-  callout('YAW MOMENT', 540, 1290, clamp((t - P.twists - 0.3) / 0.25) * kl * (1 - u2), C.accent, 64);
-  callout('SAME TURN', 820, 1180, clamp((t - P.paddle - 0.2) / 0.3) * kl, C.accent, 48);
+  callout('BRAKE · FRONT LEFT ONLY', 490, 150, clamp((t - P.braking - 0.6) / 0.25) * (1 - u2), C.accent, 40, fx, fy);
+  callout('YAW MOMENT', 490, 850, clamp((t - P.twists - 0.3) / 0.25) * kl * (1 - u2), C.accent, 64);
+  callout('SAME TURN', 790, 560, clamp((t - P.paddle - 0.2) / 0.3) * kl, C.accent, 48);
   tag('CG', ...scr(cg, new THREE.Vector3(0.45, 0.1, 0)), clamp((t - P.twists) / 0.2) * kl, C.ink, 28);
-  tag('DRAG ON ONE SIDE', 820, 1250, clamp((t - P.paddle) / 0.3) * kl, C.ink, 26, 'center');
-  tag('TOP CUTAWAY · NOT TO SCALE', 1000, 1395, kl * (1 - u2), 0x6E727A, 22, 'right');
+  tag('DRAG ON ONE SIDE', 790, 625, clamp((t - P.paddle) / 0.3) * kl, C.ink, 26, 'center');
+  tag('TOP CUTAWAY · NOT TO SCALE', 950, 910, kl * (1 - u2), 0x6E727A, 22, 'right');
   return out.toDataURL('image/jpeg', 0.93);
 };
 window.ready = true;

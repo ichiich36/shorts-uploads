@@ -121,53 +121,18 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py'))
 
 SPR_SERIES = text_sprite([('HOW CARS WORK', CYAN)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
 SPR_TITLE = fit(text_sprite([('PART 21: ', WHITE), ('ESP', YEL)], font(F_BLACK, 70)))
-SPR_SERIES_INK = text_sprite([('HOW CARS WORK', (60, 120, 150))], font(F_XBOLD, 34), tracking=7, shadow=0)
-SPR_TITLE_INK = fit(text_sprite([('PART 21: ', INK), ('ESP', ACC)], font(F_BLACK, 70), shadow=0))
-
-
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-def hwy_badge(text):
-    """highway-green info badge (tilt-shift segments): Overpass bold, white keyline"""
-    spr = text_sprite([(text, WHITE)], font(F_OVER, 44), shadow=0)
-    ys, xs = np.where(spr[..., 3] > 0.02)
-    spr = spr[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    th, tw = spr.shape[:2]
-    pw, ph = tw + 64, th + 40
-    bw, bh = pw + 16, ph + 24
-    col = np.zeros((bh, bw, 3), np.uint8)
-    rrect(col, 8, 8, pw + 8, ph + 8, 16, HWY)
-    rrect_outline(col, 14, 14, pw + 2, ph + 2, 11, WHITE, 3)
-    mask = np.zeros((bh, bw, 3), np.uint8)
-    rrect(mask, 8, 8, pw + 8, ph + 8, 16, (255, 255, 255))
-    a = mask[..., :1].astype(np.float32) / 255
-    out = np.concatenate([col.astype(np.float32) * a, a], 2)
-    y0, x0 = 8 + (ph - th) // 2, 8 + (pw - tw) // 2
-    reg = out[y0:y0 + th, x0:x0 + tw]
-    al = spr[..., 3:4]
-    reg[..., :3] = reg[..., :3] * (1 - al) + spr[..., :3]
-    sh = np.roll(cv2.GaussianBlur(out[..., 3], (0, 0), 6), 6, axis=0)[..., None] * 0.5
-    res = np.concatenate([out[..., :3], out[..., 3:] + sh * (1 - out[..., 3:])], 2)
-    pad = np.zeros((bh, bw + 60, 4), np.float32)
-    pad[:, 30:-30] = res
-    return pad
-
-
-def cel_badge(text):
-    return fit(text_sprite([(text, INK)], font(F_ISEMI, 42), tracking=2, shadow=0))
-
-
-B_OLD, B_HWY, B_CEL = 0, 1, 2
 BADGES = [(0.0, PART_S, badge('WHAT STOPS A SPIN?', RED)),
           (PART_S, T['B'], badge('ESP · ELECTRONIC STABILITY', YEL)),
           (T['B'], T['C'], badge('THE SENSORS', CYAN)),
-          (T['C'], X_IN[0], badge('THE BRAIN: 25 CHECKS / SECOND', YEL)),
-          (X_IN[1], T['E'], hwy_badge('THE AUTOBAHN SWERVE')),
-          (T['E'], T['F'], hwy_badge('OVERSTEER')),
-          (T['F'], X_MID[0], hwy_badge('ESP: OUTER FRONT BRAKE')),
-          (X_MID[1], X_OUT[0], cel_badge('WHY ONE WHEEL?')),
+          (T['C'], X_IN[1], badge('THE BRAIN: 25 CHECKS / SECOND', YEL)),
+          (X_IN[1], T['E'], badge('ON THE AUTOBAHN', CYAN)),
+          (T['E'], T['F'], badge('OVERSTEER · SLOW MOTION', RED)),
+          (T['F'], X_MID[0], badge('ESP: OUTER FRONT BRAKE', GREEN)),
+          (X_MID[1], X_OUT[0], badge('WHY ONE WHEEL?', YEL)),
           (X_OUT[1], T['I'], badge('THE MOOSE TEST', ORANGE)),
           (T['I'], 1e9, badge('YOUR CALL', CYAN))]
 SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 22', (10, 14, 24))], font(F_BLACK, 54), shadow=0), 560)
@@ -1093,24 +1058,53 @@ def xf(t, a, b):
     return ease_io(min(1.0, max(0.0, (t - a) / (b - a))))
 
 
-TOPSHADE = np.linspace(0.55, 0, 360, dtype=np.float32)[:, None, None]
+PANEL = (50, 455, 1030, 1395)     # 3D examples play inside this frame; the old background stays around it
+_pm = np.zeros((H, W, 3), np.uint8)
+rrect(_pm, *PANEL, 30, (255, 255, 255))
+PMASK = (_pm[..., :1].astype(np.float32) / 255)
+PX0, PY0, PX1, PY1 = PANEL
+
+
+def panel_content(t):
+    ts = lambda: load3d(FR_TS, t)[PY0:PY1, PX0:PX1]
+    if t < X_MID[0]:
+        return ts()
+    cel = load3d(FR_CEL, t)
+    if t < X_MID[1]:
+        return cv2.addWeighted(ts(), 1 - xf(t, *X_MID), cel, xf(t, *X_MID), 0)
+    return cel
+
+
+def mixf(a, b, k):
+    return (a.astype(np.float32) * (1 - k) + b.astype(np.float32) * k).astype(np.uint8)
 
 
 def base_frame(t):
-    """old style / tilt-shift / cel cutaway, with the hand-overs between them"""
+    """old style full screen; road and cutaway examples inside a rounded panel on the old background"""
     if t < X_IN[0] or t >= X_OUT[1]:
-        return old_frame(t), 'old'
+        return old_frame(t)
     if t < X_IN[1]:
-        return cv2.addWeighted(old_frame(t), 1 - xf(t, *X_IN), load3d(FR_TS, t), xf(t, *X_IN), 0), 'old' if t < NOW_D else 'ts'
-    if t < X_MID[0]:
-        return load3d(FR_TS, t), 'ts'
-    if t < X_MID[1]:
-        a = xf(t, *X_MID)
-        return cv2.addWeighted(load3d(FR_TS, t), 1 - a, load3d(FR_CEL, t), a, 0), 'ts' if a < 0.5 else 'cel'
-    if t < X_OUT[0]:
-        return load3d(FR_CEL, t), 'cel'
-    a = xf(t, *X_OUT)
-    return cv2.addWeighted(load3d(FR_CEL, t), 1 - a, old_frame(t), a, 0), 'cel' if a < 0.5 else 'old'
+        k = xf(t, *X_IN)            # panel opens: old road fades out around it, 3D fades in inside it
+        old = old_frame(t)
+        under = mixf(old, BG, k)
+    elif t >= X_OUT[0]:
+        k = 1 - xf(t, *X_OUT)       # panel closes into the next old-style scene
+        old = old_frame(t)
+        under = mixf(old, BG, k)
+    else:
+        k, old, under = 1.0, None, BG.copy()
+    inner = panel_content(t)
+    if old is not None:
+        inner = mixf(old[PY0:PY1, PX0:PX1], inner, k)
+    frame = under
+    if k > 0.01:
+        fade_draw(frame, 0.6 * k, lambda f: rrect(f, PX0 + 6, PY0 + 14, PX1 + 6, PY1 + 14, 30, (2, 4, 10)))
+    m = PMASK[PY0:PY1, PX0:PX1]
+    reg = frame[PY0:PY1, PX0:PX1].astype(np.float32)
+    frame[PY0:PY1, PX0:PX1] = (reg * (1 - m) + inner.astype(np.float32) * m).astype(np.uint8)
+    if k > 0.01:
+        fade_draw(frame, k, lambda f: rrect_outline(f, *PANEL, 30, M_LIGHT, 4))
+    return frame
 
 
 _mono = {}
@@ -1130,32 +1124,26 @@ def hud_ts(frame, t):
     if k <= 0.01:
         return
     slow = t >= SLIDE_E - 0.3
-    fade_draw(frame, 0.55 * k, lambda f: rrect(f, 70, 452, 470, 548 if t < ROT_E else 640, 12, (10, 14, 24)))
-    mono_at(frame, '×0.25 SLOW MOTION' if slow else '×1 REAL TIME', 92, 480, YEL if slow else WHITE, 30, k)
-    mono_at(frame, '80 MPH · 130 KM/H', 92, 520, M_HI, 26, k)
+    fade_draw(frame, 0.55 * k, lambda f: rrect(f, 76, 480, 476, 576 if t < ROT_E else 668, 12, (10, 14, 24)))
+    mono_at(frame, '×0.25 SLOW MOTION' if slow else '×1 REAL TIME', 98, 508, YEL if slow else WHITE, 30, k)
+    mono_at(frame, '80 MPH · 130 KM/H', 98, 548, M_HI, 26, k)
     if t > ROT_E - 0.1:
         tgt = 10
         act = 10 + 22 * eramp(t, ROT_E - 0.1, OVER_E - ROT_E) - 22 * eramp(t, BRAKES_F + 0.2, DRAGS_F - BRAKES_F + 0.6)
         kk = k * ramp(t, ROT_E - 0.1, 0.25)
-        mono_at(frame, f'STEERING ASKS {tgt:2d}°/S', 92, 572, TEAL, 26, kk)
-        mono_at(frame, f'CAR TURNS     {int(round(act)):2d}°/S', 92, 610, (255, 92, 104) if act > 14 else TEAL, 26, kk)
+        mono_at(frame, f'STEERING ASKS {tgt:2d}°/S', 98, 600, TEAL, 26, kk)
+        mono_at(frame, f'CAR TURNS     {int(round(act)):2d}°/S', 98, 638, (255, 92, 104) if act > 14 else TEAL, 26, kk)
     if t > CUTS_F - 0.1:
-        chip(frame, 820, 500, mono('ENGINE POWER: CUT', WHITE, 28), RED, k * ramp(t, CUTS_F - 0.1, 0.25), pop_k(t, CUTS_F))
+        chip(frame, 790, 528, mono('ENGINE POWER: CUT', WHITE, 28), RED, k * ramp(t, CUTS_F - 0.1, 0.25), pop_k(t, CUTS_F))
 
 
 def render_core(t):
-    frame, style = base_frame(t)
-    if style == 'ts':
-        frame[:360] = (frame[:360].astype(np.float32) * (1 - TOPSHADE) + np.array([10, 14, 24], np.float32) * TOPSHADE).astype(np.uint8)
-    if style == 'cel':
-        blit(frame, SPR_SERIES_INK, W / 2, 168)
-        blit(frame, SPR_TITLE_INK, W / 2, 238)
-    else:
-        blit(frame, SPR_SERIES, W / 2, 168)
-        blit(frame, SPR_TITLE, W / 2, 238)
+    frame = base_frame(t)
+    blit(frame, SPR_SERIES, W / 2, 168)
+    blit(frame, SPR_TITLE, W / 2, 238)
     prog = min(1.0, t / max(DUR - LOOP, 1))
-    rrect(frame, 140, 300, 940, 310, 5, C3(M_DARK if style != 'cel' else (210, 205, 196)))
-    rrect(frame, 140, 300, 140 + max(12, 800 * prog), 310, 5, C3(CYAN if style != 'cel' else ACC))
+    rrect(frame, 140, 300, 940, 310, 5, C3(M_DARK))
+    rrect(frame, 140, 300, 140 + max(12, 800 * prog), 310, 5, C3(CYAN))
     for b0, b1, spr in BADGES:
         if b0 <= t < b1:
             first = b0 <= 0.0

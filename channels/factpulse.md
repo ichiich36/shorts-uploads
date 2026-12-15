@@ -36,6 +36,17 @@ Zuschauer = Auto-Enthusiast, der weiß, wie ein Motor aussieht. Vorlage: Teil 17
 - Ein-/Ausblenden immer mit echter Transparenz: `fade_draw()` bzw. `chip/counter/readout` mit k (machen das jetzt selbst). Nie Farbe×k auf dunkle Füllung (ergab schwarze Kästen).
 - Stimme: im AUDIO PROFILE „Confident male car enthusiast and mechanic talking to fellow gearheads“, Style „energetic, precise, genuinely fascinated by engines“.
 
+## Stil-Mix: Straße + Technik in 3D (Ali 15.12.)
+- **Hauptteil bleibt immer der alte Stil** (`tools/cars/render.py`). Nur einzelne Beispiel-Szenen wechseln den Look:
+  - **Auf der Straße** (Fahrmanöver, Verkehr, Autobahn): Tilt-Shift-Miniatur (Spielzeug-Diorama, Sonne, navy Schatten,
+    schmales Schärfeband, Drauf- und Schrägsicht, Markierungen als Leuchtlinsen im Asphalt, nie Straßenperspektive).
+  - **Komplexe Mechanik** (was im Bauteil passiert): Cel-Shading-Cutaway (heller Grund, Toon-Shading, Konturen,
+    Farbe nach Baugruppe, Flüssigkeit/Kraft fließt sichtbar, ehrliche Zeitlupe).
+- **Diese Beispiele laufen nicht im Vollbild**, sondern in einem **abgerundeten Rahmen** (x 50–1030, y 455–1395)
+  auf dem **alten Hintergrund**. Kopfzeile, Badge und Untertitel bleiben wie immer. Rahmen blendet auf und zu,
+  Draufsicht innen und außen im gleichen Maßstab, damit der Übergang nahtlos ist.
+- Vorlage + Anleitung: `tools/cars_esp/` (Teil 21 ESP, README.md). 3D-Rendern dauert ~10 Min., nur 1–2 solche Szenen pro Folge.
+
 ## Ablauf
 0. Log unten: heute schon gepostet → nichts tun, kurz melden.
 1. Liegt in `cars_queue.txt` ein Video: nur das posten (Schritt 7), Zeile danach löschen.
