@@ -16,7 +16,7 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 
 ## Serienplan
 1 Engine ✓ · 2 Manual gearbox ✓ · 3 Automatic ✓ · 4 Differential ✓ · 5 Brakes ✓ · 6 Steering ✓ · 7 Suspension ✓ ·
-8 Turbocharger ✓ · 9 Electric motor ✓ · 10 EV battery ✓ · 11 ABS ✓ · 12 Airbags ✓ · 13 Cooling system ✓ · 14 Fuel injection ✓ · 15 Hybrid (gebaut, in Queue)
+8 Turbocharger ✓ · 9 Electric motor ✓ · 10 EV battery ✓ · 11 ABS ✓ · 12 Airbags ✓ · 13 Cooling system ✓ · 14 Fuel injection ✓ · 15 Hybrid ✓ (YouTube fehlt)
 **17 Engine oil ist schon FERTIG** (`videos/HowCarsWork_Part17_EngineOil.mp4`, Vorlage für den neuen Enthusiasten-Stil, Ali 15.12. abgenommen).
 **Ab Teil 16 (Vorschlag Geld-Check 13.12., Ali kann ändern):** 16 Why do brakes squeal? · 17 Why does your engine need oil? ·
 18 Why does a manual car stall? (clutch) · 19 Why do your windows fog up? · 20 Why does your car pull to one side?
@@ -89,3 +89,5 @@ Zuschauer = Auto-Enthusiast, der weiß, wie ein Motor aussieht. Vorlage: Teil 17
 - 2026-12-14 18:50 Teil 14 Fuel injection, 68,6 s, 498 Credits, über Buffer, echte Sounds: Hook Injektor sprüht in Zylinder, Gemisch-Balken, Vergaser vs. Einspritzung,
   Pumpe + Rail (PSI), Spulenventil + Nebel, Computer 2 MS vs. Blinzeln, Sensoren, Pedal = längere Pulse. YouTube 4Cs2V1Kf5MU, TikTok + IG sending. ~7.320 Credits übrig.
 - 2026-12-14 22:50 Teil 15 Hybrid im ALTEN Design neu gebaut (63,5 s, erstmals Gemini Puck statt Todd), liegt in cars_queue.txt → postet der Lauf am 15.12.
+- 2026-12-15 18:45 Teil 15 Hybrid aus Warteschlange gepostet (63,5 s, Gemini Puck, ohne Musik). TikTok 7719586884275539239 ✓, IG Dg-lfbJOk7y ✓,
+  YouTube NICHT gepostet: Buffer LimitReached (1 YouTube-Post/Tag, heute schon belegt durch Teil-14-Neu-Upload 21:30). Ali 15.12.: Teil 15 auf YouTube auslassen, Teil 16 normal.
