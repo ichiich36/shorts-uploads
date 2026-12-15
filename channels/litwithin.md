@@ -70,3 +70,5 @@ Pro Netzwerk genau ein Versuch, nach 1–2 min `--status <ids>`, IDs in die Queu
   - Stimme: `python3 tools/itchannel/02_https/tts.py vo/prompt.txt vo/all.wav` (Charon, Key DEFAULT_GEMINI_API_KEY). Gemini spricht „Read ONLY the transcript“ mit → letzten Abschnitt nach silencedetect weglassen (mit pocketsphinx prüfen).
   - `tw()` in film.js gibt jetzt bei u ≤ 0 genau 0 zurück (outBack(0) war 1e-16 > 0 → Mini-Reste sichtbar).
   - Kontaktbogen kann täuschen: einzelne Zeitpunkte mit `node engine/render.js stills 8.2 13.4 --format 9:16` prüfen. `verify` ohne --format sucht out/video.mp4 (mux prüft schon selbst).
+- 15.12. IT 02: YouTube lehnte ab („daily posting limit reached“) – YouTube-Kanal verträgt offenbar nur 1 Upload pro ~24 h über Buffer; Extra-Posts außerhalb von 17:07 vermeiden. IT 03 Passwörter gebaut (~20 min).
+  - TTS: Gemini macht zwischen den Sätzen teils nur ~0,6 s Pause → silencedetect mit d=0.35 statt 0.7, Satz > 6,2 s mit atempo 1.05.
