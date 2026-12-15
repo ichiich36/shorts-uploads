@@ -16,7 +16,8 @@ Ali 15.12.: Erklärungen bleiben im **alten Auto-Design** (`tools/cars/render.py
 ## Ablauf ESP-Folge (63,5 s)
 | Zeit | Stil | Inhalt |
 |---|---|---|
-| 0–18,7 | alt | Hook (Ausbrechen ohne ESP), Sensoren, Rechner 25×/s |
+| 0–5,4 | Tilt-Shift im Rahmen | Hook (Ali 15.12.: kurz 3D am Anfang): Ausweichen ohne ESP, Heck kommt rum, Rahmen schließt bei „Part 21“ |
+| 5,4–18,7 | alt | Sensoren, Rechner 25×/s |
 | 18,7–37,5 | Tilt-Shift im Rahmen | Autobahn: Lkw zieht rüber, Ausweichen, Heck bricht aus (×0,25 Zeitlupe), ESP bremst vorne links |
 | 37,0–44,1 | Cel im Rahmen | Schnitt durchs Auto: Bremsdruck nur vorne links → Giermoment um den Schwerpunkt, Paddel/Kanu |
 | 43,6–63,5 | alt | Elchtest 1997, ESP Serie, EU-Pflicht 2014, Fan-Frage ESP an/aus, Follow |
@@ -28,7 +29,7 @@ python3 align.py voice.mp3                       # timeline.json
 cd tiltshift && python3 params.py                # Wortzeiten für die 3D-Seiten
 npm i three@0.187 --prefix /tmp/tsnpm && ln -sfn /tmp/tsnpm/node_modules node_modules
 python3 -m http.server 8767 &                    # im Ordner tiltshift
-cd .. && python3 render.py ranges                # z. B. "ts 553:1130  cel 1106:1330"
+cd .. && python3 render.py ranges                # z. B. "hook 0:163  ts 553:1130  cel 1106:1330" (hook + ts beide nach frames_ts/)
 cd tiltshift && node render.js ../frames_ts 553:745 & ...   # 3 Teile parallel (~1,2 s/Bild)
 node render.js ../frames_cel 1106:1330 cel.html  # ~0,1 s/Bild
 cd ../../.. && python3 tools/build.py tools/cars_esp videos/HowCarsWork_Part21_ESP.mp4

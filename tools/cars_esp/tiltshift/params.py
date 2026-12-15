@@ -15,7 +15,7 @@ P = dict(now=w('D', 'now'), truck=w('D', 'truck'), drifts=w('D', 'drifts'), lane
          right=w('D', 'right'), steps=w('E', 'steps'), rotates=w('E', 'rotates'), steering=w('E', 'steering'),
          oversteer=w('E', 'oversteer'), brakes=w('F', 'brakes'), cuts=w('F', 'cuts'), drags=w('F', 'drags'),
          line=w('F', 'line'), why=w('G', 'why'), wheelG=w('G', 'wheel'), braking=w('G', 'braking'), twists=w('G', 'twists'),
-         center=w('G', 'center'), paddle=w('G', 'paddle'), canoe=w('G', 'canoe'), H=w('H', 'in'))
+         center=w('G', 'center'), swerve=w('A', 'swerve'), front=w('A', 'front'), partA=w('A', 'part'), paddle=w('G', 'paddle'), canoe=w('G', 'canoe'), H=w('H', 'in'))
 P['slow0'] = P['right'] + 0.35
 P['slow1'] = P['steps']
 json.dump(P, open(os.path.join(D, 'params.json'), 'w'), indent=1)

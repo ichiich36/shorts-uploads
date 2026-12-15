@@ -45,6 +45,7 @@ Zuschauer = Auto-Enthusiast, der weiß, wie ein Motor aussieht. Vorlage: Teil 17
 - **Diese Beispiele laufen nicht im Vollbild**, sondern in einem **abgerundeten Rahmen** (x 50–1030, y 455–1395)
   auf dem **alten Hintergrund**. Kopfzeile, Badge und Untertitel bleiben wie immer. Rahmen blendet auf und zu,
   Draufsicht innen und außen im gleichen Maßstab, damit der Übergang nahtlos ist.
+- **Hook:** die ersten ~5 s zeigen kurz die 3D-Szene im Rahmen (hält die Zuschauer), Rahmen schließt bei „Part N“.
 - Vorlage + Anleitung: `tools/cars_esp/` (Teil 21 ESP, README.md). 3D-Rendern dauert ~10 Min., nur 1–2 solche Szenen pro Folge.
 
 ## Ablauf

@@ -32,13 +32,28 @@ function beta(t) {   // oversteer: extra yaw to the right (rad)
   const back = seg(t, P.brakes + 0.15, P.drags + 0.4);
   return up * (1 - back) - 0.05 * Math.sin(Math.PI * clamp((t - P.drags) / 1.6)) ;
 }
+// ---- hook (video t < HOOK_END): the same swerve WITHOUT ESP -> the rear comes all the way round
+const HOOK_END = 10;
+const rateH = t => lerp(1, 0.35, seg(t, P.swerve + 1.0, P.swerve + 1.6));   // slow motion x0.35 for the spin
+const SH_T = []; { let s = 0; for (let t = 0; t < HOOK_END + 1; t += DT) { SH_T.push(s); s += rateH(t) * DT; } }
+const SH = t => { const i = t / DT; const a = Math.floor(clamp(i, 0, SH_T.length - 2)); return lerp(SH_T[a], SH_T[a + 1], i - a); };
+const xh = t => lerp(0, -2.6, seg(t, P.swerve - 0.1, P.swerve + 1.0)) + lerp(0, 1.8, seg(t, P.swerve + 1.3, P.front + 0.4));
+const betaH = t => 3.25 * seg(t, P.swerve + 1.05, P.front + 0.2);
+function poseH(t) {
+  const h = 0.02, dx = (xh(t + h) - xh(t - h)) / (2 * h) / rateH(t);
+  const path = Math.atan2(dx, V);
+  return { x: xh(t), z: -V * SH(t), path, yaw: path + betaH(t) };
+}
+const steerH = t => -0.3 * Math.sin(Math.PI * clamp((t - P.swerve + 0.1) / 0.8)) + 0.35 * Math.sin(Math.PI * clamp((t - P.swerve - 0.6) / 0.9))
+  - 0.3 * Math.sin(Math.PI * clamp((t - P.swerve - 1.6) / 2.4));
 function pose(t) {
+  if (t < HOOK_END) return poseH(t);
   const h = 0.02, dx = (xcar(t + h) - xcar(t - h)) / (2 * h) / rate(t);
   const path = Math.atan2(dx, V);
   return { x: xcar(t), z: -V * S(t), path, yaw: path + beta(t) };
 }
-const steerAng = t => -0.28 * Math.sin(Math.PI * clamp((t - P.left + 0.3) / 0.75)) + 0.3 * Math.sin(Math.PI * clamp((t - P.right + 0.2) / 1.4));
-const brakeK = t => clamp((t - P.brakes + 0.05) / 0.2) * (1 - seg(t, P.drags + 0.3, P.line + 0.2));
+const steerAng = t => t < HOOK_END ? steerH(t) : -0.28 * Math.sin(Math.PI * clamp((t - P.left + 0.3) / 0.75)) + 0.3 * Math.sin(Math.PI * clamp((t - P.right + 0.2) / 1.4));
+const brakeK = t => t < HOOK_END ? 0 : clamp((t - P.brakes + 0.05) / 0.2) * (1 - seg(t, P.drags + 0.3, P.line + 0.2));
 
 // ---------------------------------------------------------------- renderer
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
@@ -218,9 +233,10 @@ let skidMesh = null;
 function L2W(p, lx, lz) { const c = Math.cos(p.yaw), s = Math.sin(p.yaw); return [p.x + lx * c - lz * s, p.z + lx * s + lz * c]; }
 function buildSkids(t) {
   if (skidMesh) { scene.remove(skidMesh); skidMesh.geometry.dispose(); skidMesh = null; }
-  const ta = P.steps - 0.1; if (t < ta + 0.05) return;
+  const ta = t < HOOK_END ? P.swerve + 1.05 : P.steps - 0.1; if (t < ta + 0.05) return;
+  const tb = t < HOOK_END ? 1e9 : P.brakes;
   const pos = [], idx = [];
-  for (const [lx, lz, from] of [[-0.86, 1.35, ta], [0.86, 1.35, ta], [-0.86, -1.35, P.brakes]]) {
+  for (const [lx, lz, from] of [[-0.86, 1.35, ta], [0.86, 1.35, ta], [-0.86, -1.35, tb]]) {
     if (t < from + 0.05) continue;
     const n = Math.max(2, Math.ceil((t - from) * 30)); const base = pos.length / 3;
     for (let i = 0; i <= n; i++) {
@@ -269,6 +285,10 @@ const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blurMat); const quadS
 
 // ---------------------------------------------------------------- camera path (pitch deg, azimuth deg, distance m)
 function camParams(t) {
+  if (t < HOOK_END) {
+    const u = seg(t, P.swerve + 0.9, P.front);
+    return { p: lerp(54, 60, u) * Math.PI / 180, a: (20 + 22 * clamp(t / 5)) * Math.PI / 180, d: lerp(60, 46, u) };
+  }
   let p = 90, a = 0, d = 80;
   const u1 = seg(t, P.now + 0.35, P.truck + 0.4);            // tilt from top-down to oblique
   p = lerp(90, 50, u1); a = lerp(0, 32, u1); d = lerp(80, 100, u1);
@@ -289,10 +309,11 @@ function place(t) {
   hero.userData.wheels[0].rotation.y = -st; hero.userData.wheels[1].rotation.y = -st;
   // truck: ahead in the right lane, drifts into ours
   const tz = pose(P.truck).z - 34 - 28 * (S(t) - S(P.truck));
+  truck.visible = t >= HOOK_END;
   truck.position.set(lerp(3.75, 1.35, seg(t, P.drifts - 0.1, P.lane + 0.5)), 0, tz);
   truck.rotation.y = -0.08 * Math.sin(Math.PI * clamp((t - P.drifts + 0.1) / 1.9));
   TRAFFIC.forEach(([x, v, off], i) => {
-    let z = off - v * S(t); const rel = ((z - hp.z + 160) % 320 + 320) % 320 - 160; traffic[i].position.set(x, 0, hp.z + rel);
+    let z = off - v * (t < HOOK_END ? SH(t) : S(t)); const rel = ((z - hp.z + 160) % 320 + 320) % 320 - 160; traffic[i].position.set(x, 0, hp.z + rel);
   });
   // brake + lenses
   const bk = brakeK(t);
@@ -322,7 +343,7 @@ window.renderFrame = t => {
   sun.position.set(tgt.x - 70, 60, tgt.z + 30); sun.target.position.copy(tgt);
   renderer.setRenderTarget(rtA); renderer.render(scene, camera);
   // tilt-shift grows in after the flat board view (k), band follows the car
-  const k = lerp(0.15, 1, seg(t, P.now, P.truck)) * lerp(1, 0.3, seg(t, P.line - 0.3, P.why));
+  const k = t < HOOK_END ? 1 : lerp(0.15, 1, seg(t, P.now, P.truck)) * lerp(1, 0.3, seg(t, P.line - 0.3, P.why));
   Object.assign(blurMat.uniforms.k, { value: k });
   blurMat.uniforms.tex.value = rtA.texture; blurMat.uniforms.dir.value.set(1, 0); blurMat.uniforms.final.value = 0;
   renderer.setRenderTarget(rtB); renderer.render(quadScene, quadCam);

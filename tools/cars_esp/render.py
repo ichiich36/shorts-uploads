@@ -84,6 +84,7 @@ NEXT_S = 1e9
 # 3D segments (frames rendered by tiltshift/render.js into frames_ts/ and frames_cel/)
 TS0, TS1 = NOW_D - 0.3, WHY_G + 0.15          # tilt-shift Autobahn
 CEL0, CEL1 = WHY_G - 0.6, T['H'] + 0.35       # cel-shaded cutaway
+X_H = (PART_S - 0.05, PART_S + 0.45)          # hook: tilt-shift spin in the panel from frame 0, closes into the old style
 X_IN = (NOW_D - 0.25, NOW_D + 0.2)            # old style -> tilt-shift
 X_MID = (WHY_G - 0.45, WHY_G + 0.05)          # tilt-shift -> cel
 X_OUT = (T['H'] - 0.3, T['H'] + 0.2)          # cel -> old style
@@ -790,7 +791,7 @@ def car_s(Z):
 def hook_pose(t):
     """hook: swerve at 80 mph without ESP -> the rear comes round (world x, yaw rad, + = clockwise)"""
     x = -2.2 * eramp(t, SWERVE_A - 0.1, 1.1) + 1.2 * eramp(t, 1.2, 2.2)
-    ang = -0.14 * math.sin(math.pi * min(1, max(0, (t - SWERVE_A + 0.1) / 1.2))) + 1.25 * ease_io(min(1, max(0, (t - 1.15) / (FRONT_A - 0.95))))
+    ang = -0.14 * math.sin(math.pi * min(1, max(0, (t - SWERVE_A + 0.1) / 1.2))) + 3.25 * ease_io(min(1, max(0, (t - 1.15) / (FRONT_A - 0.95))))
     return x, ang
 
 
@@ -1081,9 +1082,15 @@ def mixf(a, b, k):
 
 def base_frame(t):
     """old style full screen; road and cutaway examples inside a rounded panel on the old background"""
-    if t < X_IN[0] or t >= X_OUT[1]:
+    if X_H[1] <= t < X_IN[0] or t >= X_OUT[1]:
         return old_frame(t)
-    if t < X_IN[1]:
+    if t < X_H[0]:
+        k, old, under = 1.0, None, BG.copy()
+    elif t < X_H[1]:
+        k = 1 - xf(t, *X_H)
+        old = old_frame(t)
+        under = mixf(old, BG, k)
+    elif t < X_IN[1]:
         k = xf(t, *X_IN)            # panel opens: old road fades out around it, 3D fades in inside it
         old = old_frame(t)
         under = mixf(old, BG, k)
@@ -1118,8 +1125,24 @@ def mono_at(frame, text, x, y, col=WHITE, size=30, opacity=1.0):
     blit(frame, spr, x + (spr.shape[1] - 60) / 2, y, opacity=opacity)
 
 
+def hud_hook(frame, t):
+    k = 1 - xf(t, *X_H)
+    if k <= 0.01:
+        return
+    slow = t >= SWERVE_A + 1.1
+    fade_draw(frame, 0.55 * k, lambda f: rrect(f, 76, 480, 476, 576, 12, (10, 14, 24)))
+    mono_at(frame, '×0.35 SLOW MOTION' if slow else '×1 REAL TIME', 98, 508, YEL if slow else WHITE, 30, k)
+    mono_at(frame, '80 MPH · 130 KM/H', 98, 548, M_HI, 26, k)
+    chip(frame, 870, 528, txf('NO ESP', RED, 38), RED, k)
+    if t > OVER_A - 0.2:
+        kb = ease_out3(ramp(t, OVER_A - 0.2, 0.3)) * k
+        blit(frame, BIG['SPIN OUT'], W / 2, 1250, opacity=kb, scale=0.9 + 0.1 * kb)
+
+
 def hud_ts(frame, t):
     """tilt-shift HUD: time base + live yaw numbers (Overpass Mono, 80 px safe margin)"""
+    if t < X_H[1]:
+        return hud_hook(frame, t)
     k = ramp(t, NOW_D + 0.2, 0.3) * (1 - ramp(t, WHY_G - 0.5, 0.3))
     if k <= 0.01:
         return
@@ -1175,7 +1198,7 @@ def main():
         print('stills done; DUR', round(DUR, 2), 'frames', N_FRAMES)
         return
     if len(sys.argv) > 1 and sys.argv[1] == 'ranges':     # frame ranges the 3D pages must render
-        print(f'ts {int(TS0 * FPS)}:{int(math.ceil(TS1 * FPS)) + 1}  cel {int(CEL0 * FPS)}:{int(math.ceil(CEL1 * FPS)) + 1}')
+        print(f'hook 0:{int(math.ceil(X_H[1] * FPS)) + 1}  ts {int(TS0 * FPS)}:{int(math.ceil(TS1 * FPS)) + 1}  cel {int(CEL0 * FPS)}:{int(math.ceil(CEL1 * FPS)) + 1}')
         return
     a, b, out = int(sys.argv[2]), min(int(sys.argv[3]), N_FRAMES), sys.argv[4]
     cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
