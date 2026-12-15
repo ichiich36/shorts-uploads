@@ -1,4 +1,4 @@
-"""Chiptune bed + SFX from events.json, mixed under the voiceover (atempo 1.1)."""
+"""Chiptune bed + SFX cues (events.json) mixed under the voiceover. python3 audio.py episodes/NN_name [atempo]  -> <episode>/mix.wav"""
 import json, subprocess, numpy as np
 SR = 48000; DUR = 30.0; N = int(SR * DUR)
 def tt(d): return np.arange(int(SR * d)) / SR
@@ -50,7 +50,9 @@ SFX = {
                             env(sq(mf(72), 0.9, 0.5, 0.24) + sq(mf(76), 0.9, 0.25, 0.14), a=0.01, r=1.2)]),
 }
 fx = np.zeros(N)
-for t, name, vol in json.load(open("events.json")):
+import sys, os
+EP = sys.argv[1]
+for t, name, vol in json.load(open(os.path.join(EP, "events.json"))):
     s = SFX[name] * vol; i = int(t * SR); j = min(N, i + len(s)); fx[i:j] += s[:j - i]
 # music: 120 bpm, bars of 2 s. Am F C G ... ends on C
 prog = [57, 53, 48, 55] * 3 + [57, 53, 55]
@@ -69,7 +71,7 @@ end = env(sq(mf(60), 3.4, 0.5, 0.09) + sq(mf(64), 3.4, 0.25, 0.07) + sq(mf(67), 
 i = int(26.6 * SR); mus[i:i + len(end)] = mus[i:i + len(end)] * 0.3 + end[:N - i]
 mus[-int(0.3*SR):] *= np.linspace(1, 0, int(0.3*SR))
 # voiceover
-raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "vo.wav", "-af", "atempo=1.1", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"],
+raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(EP, "vo.wav"), "-af", "atempo=%s" % (sys.argv[2] if len(sys.argv) > 2 else "1.0"), "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"],
                      capture_output=True, check=True).stdout
 vo = np.frombuffer(raw, np.float32).astype(float)
 v = np.zeros(N); v[:min(N, len(vo))] = vo[:N]
@@ -78,5 +80,5 @@ duck = 1 - 0.6 * np.clip(vo_env / 0.03, 0, 1)
 mix = v * 1.0 + mus * 0.5 * duck + fx * 0.55 * (1 - 0.3 * (duck < 0.7))
 mix /= max(1.0, np.abs(mix).max() / 0.95)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "mix.wav"], input=mix.astype(np.float32).tobytes(), check=True)
+                "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", os.path.join(EP, "mix.wav")], input=mix.astype(np.float32).tobytes(), check=True)
 print("ok", len(vo) / SR)

@@ -3,7 +3,7 @@ MODEL, VOICE = sys.argv[3], sys.argv[4]
 body = {"contents": [{"parts": [{"text": open(sys.argv[1]).read()}]}], "generationConfig": {"responseModalities": ["AUDIO"],
         "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-      data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_KEY_ATUO_DMAX"]})
+      data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_KEY") or os.environ.get("GEMINI_KEY_BODY_ICHI") or os.environ["GEMINI_KEY_ATUO_DMAX"]})
 try: d = json.load(urllib.request.urlopen(req, timeout=240))
 except urllib.error.HTTPError as e: print("ERR", e.code, e.read()[:300].decode(errors="ignore")); sys.exit(1)
 part = d["candidates"][0]["content"]["parts"][0]["inlineData"]; raw = base64.b64decode(part["data"]); print(part["mimeType"])
