@@ -101,7 +101,8 @@ Gelten vor den älteren Regeln oben, wo sie sich widersprechen.
 
 ## Ideenliste (Vorrat, kein Fahrplan)
 - Alis Beispiele 10.12.: Multiply, Grow & Eat, Ring Escape, Trail Battle, Fire vs Water vs Plant.
-- Bisherige Grundmechaniken: #13 Ausscheiden (rote Zonen), #14 Fläche erobern (Paint War), #15 Wachsen/Sammeln (Grow & Eat).
+- Bisherige Grundmechaniken: #13 Ausscheiden (rote Zonen), #14 Fläche erobern (Paint War), #15 Wachsen/Sammeln (Grow & Eat), #16 Zone halten, #17 Ausbrechen (Ring Escape).
+- Offene Ideen 15.12.: Plinko-Rennen in Zielfächer, Basketball-Korb (erster 3 Körbe), Heißer Kartoffel-Bombe (wird bei Berührung weitergegeben), Turm-Sprung nach oben, Farbtausch-Infektion (Teams), schrumpfende Plattform mit Schwerkraft.
 
 ## Was funktioniert
 - Ring-Mechaniken („Escape the Rings“, Short_05, 3.688 TikTok-Aufrufe). Jeder Treffer = eigener Ton.
@@ -112,8 +113,7 @@ Gelten vor den älteren Regeln oben, wo sie sich widersprechen.
 - Ali (08.12.): Synth-Sounds klingen künstlich → echte Aufnahmen aus `tools/audio/` (`sfxlib.py`), sobald der Ordner auf `main` liegt.
 
 ## Log (neueste unten, max. 4)
-- 2026-12-11 18:22 #13 Don't Touch Red 2.0 (Short_22, cb_red.py, Gewinner GRAPE) aus Warteschlange über Buffer: YouTube lwXd4qQv50M,
-  TikTok 7718097374039592225, IG Reel gesendet (Status „sending“). #14 Short_23 wartet weiter auf Alis Freigabe.
 - 2026-12-12 20:19 #14 Paint War (Short_23, cb_paint.py, Gewinner SKY) nach Alis Freigabe über Buffer gepostet (YouTube rE3dVmEvpGg). Ali 12.12.: nicht mehr auf Freigabe warten, direkt posten.
 - 2026-12-13 #15 Grow & Eat (Short_24, cb_grow.py SEED=8, Grundmechanik wachsen/sammeln, Gewinner MINTY) gebaut und gepostet.
 - 2026-12-14 18:56 #16 King of the Zone (Short_25, cb_zone.py SEED=47, Grundmechanik Zone halten, Gewinner PINKY) über Buffer: YouTube 1k9jV5seJ_k, IG Reel Dg8CQ4JRs8t, TikTok „sending“. Achtung: "file" in post.json OHNE "videos/" (Script hängt es selbst an).
+- 2026-12-15 17:20 #17 Ring Escape (Short_26, cb_escape.py SEED=22, Grundmechanik Ausbrechen/Wettrennen nach außen, 3 verschachtelte Ringe, Gewinner SUNNY) über Buffer: TikTok + IG „sending“, YouTube abgelehnt (Tageslimit, nicht wiederholt).

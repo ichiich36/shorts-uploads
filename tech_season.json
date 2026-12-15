@@ -10,7 +10,7 @@
         222,
         40
       ],
-      "wins": 0
+      "wins": 1
     },
     {
       "name": "PINKY",
@@ -86,11 +86,20 @@
       "file": "Short_25_Color_Battle_16_King_Of_The_Zone.mp4",
       "generator": "tools/tech/cb_zone.py SEED=47",
       "winner": "PINKY"
+    },
+    {
+      "episode": 17,
+      "game": "Ring Escape",
+      "file": "Short_26_Color_Battle_17_Ring_Escape.mp4",
+      "generator": "tools/tech/cb_escape.py SEED=22",
+      "winner": "SUNNY"
     }
   ],
   "lore": {
     "note": "Eigenheiten, Running Gags, Rivalit\u00e4ten der Figuren \u2013 pro Folge erg\u00e4nzen",
     "rivalries": [],
-    "gags": []
+    "gags": [
+      "#17: SUNNY sass 14 s im innersten Ring fest, dann Comeback durch 2 Luecken in 2,5 s und erster Sieg"
+    ]
   }
 }

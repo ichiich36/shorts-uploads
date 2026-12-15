@@ -7,3 +7,4 @@
 2026-12-14 11:51 | Tech Zen | nichts gebaut | channels/tech_zen.md fehlt auf main (PR 'Tech 2 Videos pro Tag' nicht gemerged) | -
 2026-12-14 18:56 | Tech | Short_25 COLOR BATTLE #16 King of the Zone | TikTok sending / YouTube sent / Instagram sent | https://www.youtube.com/watch?v=1k9jV5seJ_k
 2026-12-14 19:31 | Body | HowBodyWorks_Part9_Blood.mp4 | TikTok sent / YouTube sent / Instagram sent | https://www.youtube.com/watch?v=bBTQngiosC4
+2026-12-15 17:20 | Tech | Short_26 COLOR BATTLE #17 Ring Escape | TikTok sending / YouTube Fehler (Buffer: Tageslimit erreicht, nicht wiederholt) / Instagram sending | -
