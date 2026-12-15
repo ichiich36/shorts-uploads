@@ -1,6 +1,7 @@
 import { THREE, W, H, PAL, rnd, reseed, clamp, ease, easeOut, seg, lerp, V3, vlerp, glow, textSprite, canvasTex,
   lam, std, basic, mesh, skyDome, stars, moon, nightLights, terrain, mountain, forest, person, walkPose, torch, flicker,
   runtime, nightScene } from '../core.js';
+import { dayNight } from '../daynight.js';
 
 const timing = await (await fetch('timing.json')).json();
 const script = await (await fetch('script.json')).json();
@@ -102,14 +103,14 @@ function town(scene, place, n) {
   for (let i = 0; i < n; i++) { const [x, y, z] = place(); const w = 7 + rnd() * 5, h = 8 + rnd() * 8, dp = 7 + rnd() * 4, ry = rnd() < 0.5 ? 0 : Math.PI / 2;
     d.position.set(x, y + h / 2, z); d.rotation.set(0, ry, 0); d.scale.set(w, h, dp); d.updateMatrix(); hm.setMatrixAt(i, d.matrix);
     d.position.set(x, y + h + 2.5, z); d.rotation.set(0, Math.PI / 4 + ry, 0); d.scale.set(w * 0.95, 5, dp * 0.95); d.updateMatrix(); rm.setMatrixAt(i, d.matrix);
-    if (rnd() < 0.55) { const g = glow(0xFFC070, 3 + rnd() * 2, 0.75); g.position.set(x + (rnd() - 0.5) * w * 0.6, y + 2 + rnd() * (h - 3), z + (rnd() < 0.5 ? -1 : 1) * dp * 0.52); scene.add(g); } }
+    if (rnd() < 0.55) { const g = glow(0xFFC070, 3 + rnd() * 2, 0.75); g.userData.win = true; g.position.set(x + (rnd() - 0.5) * w * 0.6, y + 2 + rnd() * (h - 3), z + (rnd() < 0.5 ? -1 : 1) * dp * 0.52); scene.add(g); } }
   hm.instanceColor = null; scene.add(hm); scene.add(rm);
 }
 
 // ================= world: Ile de la Cite at night =================
 const world = nightScene(0.0014);
 const moonDir = V3(-0.55, 0.38, -0.75).normalize();
-world.add(skyDome(3000)); world.add(stars(2800)); world.add(moon(moonDir, 2600, 55)); nightLights(world, moonDir, 1.9);
+world.add(skyDome(3000)); const wStars = stars(2800), wMoon = moon(moonDir, 2600, 55); world.add(wStars); world.add(wMoon); nightLights(world, moonDir, 1.9);
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const hW = (x, z) => { const e = (x / 200) ** 2 + (z / 62) ** 2; const isl = 2 - 9 * sstep(0.85, 1.2, e); const bank = -7 + 10 * sstep(115, 140, Math.abs(z)); return Math.max(isl, bank) + 0.3 * Math.sin(x * 0.05 + z * 0.07); };
 world.add(terrain(1600, 200, hW, 0x23302A, 0x2A3A31));
@@ -137,6 +138,19 @@ function setGlass(k) { cat.userData.glassM.color.setScalar(0.35 + 0.65 * k); cat
 const sizeLabs = (cp, k = 0.03) => Object.values(lab).forEach(l => fixSize(l, cp, k));
 const orbit = (a, r, h, c = V3(0, 20, 0)) => V3(c.x + Math.sin(a) * r, h, c.z - Math.cos(a) * r);
 
+const dnW = dayNight(world, { r: 3000, stars: wStars, moon: wMoon });
+function envAt(t) {
+  const sg = (i) => (t - S[i].a) / ((i + 1 < S.length ? S[i + 1].a : DUR) - S[i].a);
+  if (t < S[2].a - 0.12) return [lerp(0.55, 0.42, clamp(t / S[2].a)), 1];
+  if (t < S[3].a - 0.12) { const x = lerp(0.22, 3.5, clamp(sg(2))); const k = 0.5 - 0.5 * Math.cos(2 * Math.PI * x); return [k, clamp(1 - Math.abs(k - 0.45) * 3)]; }
+  if (t < S[5].a - 0.12) return [1, 0];
+  if (t < S[6].a - 0.12) return [lerp(1, 0.85, clamp(sg(5))), lerp(0, 0.35, clamp(sg(5)))];
+  if (t < S[11].a - 0.12) { const u = clamp(sg(10)); return [lerp(0.5, 0.02, ease(u)), lerp(0.9, 0.3, u)]; }
+  if (t < S[12].a - 0.12) return [0, 0];
+  const r = seg(t, wt(12, 'reopened') - 0.6, wt(12, 'reopened') + 1.4); return [0.55 * r, r];
+}
+const envW = (t, ex) => { const [k, w] = envAt(t); return dnW.set(k, w, ex); };
+const envS = (t, ex) => { const [k, w] = envAt(t); return dnS.set(k, w, ex); };
 const scenes = [];
 // 0 hook: the finished cathedral, vault height
 scenes.push({ from: 0, scene: world, update: (t, lt, u) => {
@@ -145,13 +159,13 @@ scenes.push({ from: 0, scene: world, update: (t, lt, u) => {
   fade(lab.m33, seg(t, t33 - 0.2, t33 + 0.4));
   const cp = orbit(lerp(-0.85, -0.55, ease(u)), lerp(230, 190, ease(u)), lerp(30, 42, u));
   sizeLabs(cp, 0.032);
-  return { pos: cp, tgt: V3(-5, 30, 0), fov: 50, exposure: 1.2 };
+  return { pos: cp, tgt: V3(-5, 30, 0), fov: 50, exposure: envW(t, 1.2) };
 } });
 // 1 title: facade, rose window, low angle push in
 scenes.push({ from: 1, scene: world, update: (t, lt, u) => {
   worldReset();
   const cp = V3(lerp(-175, -140, ease(u)), 6, lerp(-40, -28, ease(u)));
-  return { pos: cp, tgt: V3(-56, lerp(38, 44, u), 0), fov: 50, exposure: 1.2 };
+  return { pos: cp, tgt: V3(-56, lerp(38, 44, u), 0), fov: 50, exposure: envW(t, 1.2) };
 } });
 // 2 1163: island, east end rises over the years
 scenes.push({ from: 2, scene: world, update: (t, lt, u) => {
@@ -164,12 +178,12 @@ scenes.push({ from: 2, scene: world, update: (t, lt, u) => {
   lab.y200.position.set(0, 82, 0); fade(lab.y200, seg(t, t2 - 0.3, t2 + 0.3));
   const cp = orbit(lerp(-0.35, -0.75, ease(u)), lerp(105, 135, ease(u)), lerp(42, 55, u), V3(5, 20, 0));
   sizeLabs(cp, 0.034);
-  return { pos: cp, tgt: V3(lerp(25, 0, ease(u)), 18, 0), fov: 50, exposure: 1.5 };
+  return { pos: cp, tgt: V3(lerp(25, 0, ease(u)), 18, 0), fov: 50, exposure: envW(t, 1.5) };
 } });
 
 // ================= building site (scenes 3, 4, 5) =================
 const site = nightScene(0.005);
-site.add(skyDome(1500)); site.add(stars(1400)); site.add(moon(moonDir, 1300, 30)); nightLights(site, moonDir, 1.9);
+site.add(skyDome(1500)); const sStars = stars(1400), sMoon = moon(moonDir, 1300, 30); site.add(sStars); site.add(sMoon); nightLights(site, moonDir, 1.9);
 const earth = lam(0x4A3A2A), grass = lam(0x23302A); const gmats = [earth, earth, grass, earth, earth, earth];
 const gb = (x0, x1, z0, z1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 6, z1 - z0), gmats); m.position.set((x0 + x1) / 2, -3, (z0 + z1) / 2); site.add(m); };
 gb(-400, -12, -400, 400); gb(12, 400, -400, 400); gb(-12, 12, 6, 400); gb(-12, 12, -400, -6);
@@ -220,6 +234,7 @@ const lift = box(1.6, 0.8, 0.8, lam(0xC8BFA8), 0, 0, 0); site.add(lift);
 const ropeA = mesh(new THREE.CylinderGeometry(0.04, 0.04, 1, 4), basic(0xC8A070)), ropeB = ropeA.clone(); site.add(ropeA); site.add(ropeB);
 function ropeBetween(r, a, b) { const d = b.clone().sub(a); r.position.copy(a.clone().add(b).multiplyScalar(0.5)); r.scale.set(1, d.length(), 1); r.quaternion.setFromUnitVectors(Y, d.normalize()); }
 addT(TX - 3, TZ + 2); sl.tw.position.set(TX + 3, 13.5, TZ + 1);
+const dnS = dayNight(site, { r: 1500, stars: sStars, moon: sMoon });
 function siteReset() { Object.values(sl).forEach(l => l.visible = false); sTorch.forEach((tc, i) => flicker(0, tc, i)); }
 
 scenes.push({ from: 3, scene: site, update: (t, lt, u) => {
@@ -236,7 +251,7 @@ scenes.push({ from: 3, scene: site, update: (t, lt, u) => {
   fade(sl.deep, seg(t, tf - 0.2, tf + 0.3) * (1 - seg(t, tl - 0.6, tl - 0.2))); fade(sl.lime, seg(t, tl - 0.2, tl + 0.3));
   const cp = V3(lerp(-5, 4, ease(u)), lerp(23, 19, ease(u)), lerp(19, 16, ease(u)));
   fixSize(sl.lime, cp, 0.035); fixSize(sl.deep, cp, 0.035);
-  return { pos: cp, tgt: V3(0, -4, -1), fov: 50, exposure: 1.3 };
+  return { pos: cp, tgt: V3(0, -4, -1), fov: 50, exposure: envS(t, 1.3) };
 } });
 scenes.push({ from: 4, scene: site, update: (t, lt, u) => {
   siteReset(); sTorch.forEach((tc, i) => flicker(t, tc, i));
@@ -250,7 +265,7 @@ scenes.push({ from: 4, scene: site, update: (t, lt, u) => {
   fade(sl.mark, seg(t, tm - 0.1, tm + 0.4));
   const cp = V3(MX + lerp(4.2, 3.4, ease(u)), lerp(2.0, 1.9, u), MZ + lerp(2.8, 2.3, ease(u)));
   fixSize(sl.mark, cp, 0.035);
-  return { pos: cp, tgt: V3(MX + 0.2, 1.2, MZ + 0.5), fov: 46, near: 0.05, exposure: 1.4 };
+  return { pos: cp, tgt: V3(MX + 0.2, 1.2, MZ + 0.5), fov: 46, near: 0.05, exposure: envS(t, 1.4) };
 } });
 scenes.push({ from: 5, scene: site, update: (t, lt, u) => {
   siteReset(); sTorch.forEach((tc, i) => flicker(t, tc, i));
@@ -262,11 +277,11 @@ scenes.push({ from: 5, scene: site, update: (t, lt, u) => {
   const tt = wt(5, 'treadwheel'); fade(sl.tw, seg(t, tt - 0.2, tt + 0.3));
   const cp = V3(TX + lerp(3, 6, ease(u)), lerp(7, 10, ease(u)), TZ + lerp(28, 25, ease(u)));
   fixSize(sl.tw, cp, 0.033);
-  return { pos: cp, tgt: V3(TX + 4.5, lerp(7.5, 9.5, ease(u)), TZ - 3), fov: 50, exposure: 1.45 };
+  return { pos: cp, tgt: V3(TX + 4.5, lerp(7.5, 9.5, ease(u)), TZ - 3), fov: 50, exposure: envS(t, 1.45) };
 } });
 
 // ================= studio: round vs pointed arch =================
-const studio = new THREE.Scene(); studio.background = new THREE.Color(0x0E1420);
+const studio = new THREE.Scene(); studio.background = new THREE.Color(0x1C2638);
 studio.add(new THREE.HemisphereLight(0x6A7FAC, 0x10141C, 1.5)); { const k = new THREE.DirectionalLight(0xFFF1DD, 2.2); k.position.set(2, 4, 5); studio.add(k); const r = new THREE.DirectionalLight(0x9DB4E8, 1.4); r.position.set(-3, 2, -3); studio.add(r); }
 { const g = new THREE.GridHelper(30, 60, 0x2E3E66, 0x1F2A44); studio.add(g); }
 function archShape(span, th, pointed, ph) {
@@ -302,7 +317,7 @@ scenes.push({ from: 6, scene: studio, update: (t, lt, u) => {
 } });
 
 // ================= section through nave (scenes 7, 8, 9) =================
-const sec = new THREE.Scene(); sec.background = new THREE.Color(0x0E1420);
+const sec = new THREE.Scene(); sec.background = new THREE.Color(0x1C2638);
 sec.add(new THREE.HemisphereLight(0x6A7FAC, 0x10141C, 1.5)); { const k = new THREE.DirectionalLight(0xFFF1DD, 2.4); k.position.set(30, 40, 20); sec.add(k); const r = new THREE.DirectionalLight(0x9DB4E8, 1.4); r.position.set(-20, 20, -30); sec.add(r); }
 { const g = new THREE.GridHelper(160, 80, 0x2E3E66, 0x1F2A44); sec.add(g); }
 sec.add(box(10, 0.6, 52, lam(0x2A3142), 0, -0.3, 0));
@@ -382,7 +397,7 @@ scenes.push({ from: 10, scene: world, update: (t, lt, u) => {
   lab.glass.position.set(-10, 40, -24); fade(lab.glass, seg(t, tg - 0.2, tg + 0.3));
   const cp = V3(lerp(-75, -35, ease(u)), lerp(14, 20, u), -62);
   sizeLabs(cp, 0.032);
-  return { pos: cp, tgt: V3(lerp(-10, 15, ease(u)), 22, 0), fov: 50, exposure: 1.2 };
+  return { pos: cp, tgt: V3(lerp(-10, 15, ease(u)), 22, 0), fov: 50, exposure: envW(t, 1.2) };
 } });
 // 11 the forest and the lead roof
 scenes.push({ from: 11, scene: world, update: (t, lt, u) => {
@@ -394,7 +409,7 @@ scenes.push({ from: 11, scene: world, update: (t, lt, u) => {
   lab.lead.position.set(-10, 62, 0); fade(lab.lead, seg(t, tl - 0.1, tl + 0.4));
   const cp = V3(lerp(-95, -70, ease(u)), lerp(70, 62, u), lerp(-55, -45, ease(u)));
   sizeLabs(cp, 0.033);
-  return { pos: cp, tgt: V3(-8, 38, 0), fov: 50, exposure: 1.2 };
+  return { pos: cp, tgt: V3(-8, 38, 0), fov: 50, exposure: envW(t, 1.2) };
 } });
 // 12 fire 2019, rebuilt, reopened 2024
 scenes.push({ from: 12, scene: world, update: (t, lt, u) => {
@@ -410,7 +425,7 @@ scenes.push({ from: 12, scene: world, update: (t, lt, u) => {
   setGlass(1);
   const cp = orbit(lerp(-0.2, -0.75, ease(u)), lerp(170, 240, ease(u)), lerp(55, 45, u));
   sizeLabs(cp, 0.032);
-  return { pos: cp, tgt: V3(0, 35, 0), fov: 50, exposure: 1.2 };
+  return { pos: cp, tgt: V3(0, 35, 0), fov: 50, exposure: envW(t, 1.2) };
 } });
 
 runtime(scenes, timing, script, { duration: DUR, exposure: 1.45 });
