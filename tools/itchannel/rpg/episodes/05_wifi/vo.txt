@@ -1,0 +1,14 @@
+# AUDIO PROFILE: Charon
+A warm, confident male narrator for a retro fantasy adventure explainer.
+
+### DIRECTOR'S NOTES
+Style: Epic but friendly storyteller, like the opening of a classic adventure game. Clear diction.
+Pace: Brisk and energetic, with a short pause between each sentence.
+
+#### TRANSCRIPT
+Hit send, and your photo begins a journey without a single wire.
+First, it's chopped into hundreds of tiny numbered packets.
+Your phone turns each packet into radio waves that wiggle billions of times per second.
+The router catches them, and if a packet gets lost in the noise, it simply asks for it again.
+Then it fires them down the cable, where they're rebuilt in the right order.
+Invisible waves, numbered packets, and your photo lands in a blink.

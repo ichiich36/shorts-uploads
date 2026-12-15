@@ -22,6 +22,9 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 18 Why does a manual car stall? (clutch) · 19 Why do your windows fog up? · 20 Why does your car pull to one side?
 Teil N = höchste Nummer **mit ✓ im Serienplan** + 1 (nicht nach Dateien in videos/ zählen, Teil 17 liegt dort schon).
 Nach dem Posten hier das ✓ setzen. **Nach dem Posten von Teil 16:** Zeile `HowCarsWork_Part17_EngineOil.mp4` in `cars_queue.txt` eintragen (postet der nächste Lauf), Teil 17 dann ✓.
+**Vorproduziert 16.12. (Übergabe):** Teil 20 Pull (`videos/HowCarsWork_Part20_PullsToOneSide.mp4`) und Teil 21 ESP (PR 20, `videos/HowCarsWork_Part21_ESP.mp4` nach Merge) sind fertig.
+Reihenfolge: 16 (Lauf baut) → 17 → 20 → 21 (je aus `cars_queue.txt`, ein Teil pro Tag). Danach Teil 18, dann 19 bauen, danach weiter mit 22.
+Die Regel „höchste ✓ + 1“ gilt erst wieder ab 22; 18/19 vorher nachholen.
 
 ## Musik: KEINE (15.12.)
 Teil 14 wurde auf YouTube **weltweit gesperrt**: Content-ID-Anspruch „Ancient Monuments – LowMile“ (We Are Era Music AB) auf das Musikbett

@@ -34,13 +34,22 @@ NN = {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8
 def midi(s):
     return 12 * (int(s[-1]) + 1) + NN[s[:-1]]
 
-# Ode to Joy (Beethoven, 9th symphony), bars 1-8 in C major, one token per 8th, "X+Y" = melody + bass, "-" = hold.
+# Songs (all public domain). One token per 8th, "X+Y" = melody + bass, "-" = hold. Pick with env SONG=ode|jingle|twinkle.
 B1 = "E4+C3 - E4 - F4 - G4 -"
 B2 = "G4+G2 - F4 - E4 - D4 -"
 B3 = "C4+C3 - C4 - D4 - E4 -"
-BARS = [B1, B2, B3, "E4+G2 - - D4 D4 - - -", B1, B2, B3, "D4+G2 - - C4 C4+C3"]
-TITLE, COMPOSER = "ODE TO JOY", "BEETHOVEN"
-STEP = 0.27                      # seconds per 8th
+SONGS = {
+    "ode": ([B1, B2, B3, "E4+G2 - - D4 D4 - - -", B1, B2, B3, "D4+G2 - - C4 C4+C3"], "ODE TO JOY", "BEETHOVEN", 0.27),
+    # Jingle Bells (J. Pierpont, 1857), chorus in C major
+    "jingle": (["E4+C3 - E4 - E4 - - -", "E4+C3 - E4 - E4 - - -", "E4+C3 - G4 - C4 - D4 -", "E4+C3 - - C4 E4 - - -",
+                "F4+F2 - F4 - F4 - F4 -", "F4+C3 - E4 - E4 - E4 E4", "E4+G2 - D4 - D4 - E4 -", "D4+G2 - - B3 G4 - - -"],
+               "JINGLE BELLS", "JAMES LORD PIERPONT, 1857", 0.24),
+    # Twinkle Twinkle Little Star (French melody, 1761), C major
+    "twinkle": (["C4+C3 - C4 - G4 - G4 -", "A4+F2 - A4 - G4 - - -", "F4+F2 - F4 - E4 - E4 -", "D4+G2 - D4 - C4 - - -",
+                 "G4+C3 - G4 - F4 - F4 -", "E4+C3 - E4 - D4 - - -", "G4+C3 - G4 - F4 - F4 -", "E4+C3 - E4 - D4+G2 - - -"],
+                "TWINKLE TWINKLE", "FRENCH FOLK TUNE, 1761", 0.28),
+}
+BARS, TITLE, COMPOSER, STEP = SONGS[os.environ.get("SONG", "ode")]
 T0 = 0.45                        # first landing (ball already falling in frame 0)
 SPLIT = 60                       # notes below C4 -> bass (damped, softer)
 
