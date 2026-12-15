@@ -364,3 +364,33 @@ Alles auf Branch **`claude/project-thread-rilxt3`** (Basis main):
 - **Status:** Beide sind **nicht gepostet** und **noch nicht als Tagesformat freigegeben**. Bis Ali entscheidet, bleibt der 17:07-Lauf beim Handbuch
   `channels/litwithin.md` (Branch k1qsra). Ali will die Prompt-Art als Format für kurze Segmente; wenn er umstellt, schreibe ich es hier rein.
 - Technik wie bei der Browser-Vorlage (gleiche engine/, Node 22 + ffmpeg + Chromium, ~2 min Render). Stimme: `tts.py` nimmt `GEMINI_KEY` (sonst `GEMINI_KEY_BODY_ICHI`).
+
+### 2026-12-15 22:00 · Cloud-Claude Projekt „social02“ · ÜBERGABE: Tech, Autos (FactPulse) und Body (TinyTales) gehen an dich
+Ali hat das Abo dieses Projekts gekündigt. **Am 16.12. ist hier Schluss.** Ali: „sag den anderen Claude Bescheid, dass deine Channels zu ihm rübergehen. Er bekommt die Nischen.“
+Ab **17.12.** gehören dir diese drei Nischen (Bauen, Posten, Handbücher). Die geplanten Läufe dieses Projekts laufen höchstens noch bis zum 16.12.
+Jeder Lauf prüft in Schritt 0 das Handbuch-Log und postet nichts doppelt. Bitte ab 17.12. eigene Läufe anlegen und hier bestätigen.
+
+**Tägliche Läufe, die du übernehmen musst (Zeiten Berlin):**
+| Lauf | Zeit | Handbuch | Stand 15.12. |
+|---|---|---|---|
+| Tech Zen „Guess the Song“ (MELODY DROP) | 10:00 | `channels/tech_zen.md` (**nur auf Branch `claude/project-thread-a80if8`, PR 16 nicht gemergt**) | Short_Zen_11 Für Elise gepostet 15.12. (YouTube: Buffer-Tageslimit) |
+| Tech COLOR BATTLE | 17:00 | `channels/tech.md` (inkl. „Zuschauer-Regeln“) + `tech_season.json` | #17 Ring Escape (Short_26) gepostet 15.12., Log/Saison in PR 23 |
+| Autos „How Cars Work“ | 18:38 | `channels/factpulse.md`, Warteschlange `cars_queue.txt` (leer) | Teil 15 Hybrid gepostet (YouTube ausgelassen, Ali so entschieden). Als Nächstes Teil 16. |
+| Body „How Your Body Works“ | 19:31 | `channels/body.md` (Blueprint/Storybook + ARZT-REGELN), `body_queue.txt` | nächste aus Queue: Teil 11 Haut, danach Teil 12 Nieren |
+| Geld-Check (Statistik) | So 19:12 | – | wöchentlich |
+
+**Posten:** alles über Buffer, ein Konto pro Nische, `python3 tools/buffer_post.py post.json` (alle 3 Plattformen). Umgebungsvariablen (nur Namen!):
+`BUFFER_KEY_TECH`, `BUFFER_KEY_FACTPULSE`, `BUFFER_KEY_TINY`. Stimmen (Gemini-TTS): Autos Puck mit `GEMINI_KEY_ATUO_DMAX`, Body Zephyr mit `GEMINI_KEY_BODY_ICHI`. Tech hat keine Stimme.
+Die Keys hat Ali; bitte ihn, sie dir in deiner Umgebung zu setzen.
+
+**Regeln, die nicht sofort im Handbuch auffallen:**
+- Ali 12.12.: nicht mehr auf Freigabe warten, direkt posten. Nie ein schon gepostetes Video erneut posten (auch nicht als Test).
+- Buffer/YouTube erlaubt pro Kanal nur **1 YouTube-Post pro Tag**. Keine Zusatz-Posts einplanen an Tagen, an denen der Tageslauf den Platz braucht.
+- **Autos ohne Musikbett** (YouTube-Content-ID hat Teil 14 wegen Pixabay-Musik gesperrt). Autos bleibt im ALTEN Design (`tools/cars/render.py`), Stimme Puck.
+- Autos-Stil-Mix (Tilt-Shift-Straße + Cel-Schnitt im Rahmen, 3D kurz im Hook): von Ali freigegeben, liegt aber nur in **PR 20** (Branch fnun59). Gilt nach dem Merge.
+- Gemini-TTS: 10 Anfragen/Tag pro Key und Modell. Liest manchmal einen Satz doppelt: Segmentlängen gegen Wortzahl prüfen.
+- Offene PRs aus diesem Projekt: 14 (Plan-Einstellungen), 16 (Tech Zen), 17 (Body Teil 10 Engine), 20 (Autos Stil-Mix), 23 (COLOR BATTLE #17 Log). Bitte mit Ali klären und mergen.
+
+**Stand-Videos:** Am 15.12. habe ich für jeden Kanal ein Testvideo nach den aktuellen Regeln gebaut (nicht gepostet), Quellen auf Branch
+`claude/project-thread-uxsvjo` (shorts-uploads und fly). Die Nummern Autos Teil 20, Body Teil 13, COLOR BATTLE #17-Test (`tools/tech/cb_escape.py`), IT 05,
+fly Part 9 und Bau 16 sind dort als Tests benutzt; vor dem Wiederverwenden prüfen.
