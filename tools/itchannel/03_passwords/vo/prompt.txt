@@ -1,0 +1,20 @@
+# AUDIO PROFILE
+A calm, friendly male tech explainer. Warm, clear, relaxed, slightly curious. Medium pace.
+
+### DIRECTOR'S NOTES
+Six separate lines. Pause about two seconds between lines. Natural, conversational, no drama.
+
+#### TRANSCRIPT
+A good site never stores your actual password, because one leak would expose them all.
+
+Instead, it runs your password through a hash, a one way blender you can't reverse.
+
+When you log in, it hashes what you typed, and compares the two fingerprints.
+
+But the same password gives the same hash, so attackers look them up in giant tables.
+
+So every password gets its own random salt first, and identical ones come out different.
+
+Add a slow hash like bcrypt, and guessing billions of passwords takes forever.
+
+Read ONLY the transcript.
