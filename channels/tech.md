@@ -66,6 +66,17 @@ Ausscheiden und im Finale, Beinahe-Treffer zeigen.
 Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Loop).
 **Ton:** Wandtreffer = Ton aus Pentatonik, Pop beim Ausscheiden, Ticken/Herzschlag im Finale, Jubel beim Sieg.
 
+## Zuschauer-Regeln (Ali 15.12.: „Nimm das, was du empfiehlst“, Analyse `channels/tech_zuschauer_analyse.md`)
+Gelten vor den älteren Regeln oben, wo sie sich widersprechen.
+- **Melodie statt Klimpern:** Wandtreffer spielen nacheinander die Noten eines bekannten, gemeinfreien Lieds (Ode an die Freude,
+  In der Halle des Bergkönigs, Für Elise, Türkischer Marsch, Can-Can …): egal welcher Ball trifft, es kommt die nächste Note.
+  Echte Klavier-Samples aus `tools/audio/piano_samples/` (Laden/Tonhöhe: `melody_drop.piano(midi, dauer)`), Credit in die YouTube-Beschreibung:
+  „Piano samples: Salamander Grand Piano (CC BY 3.0)“.
+- **Physik mit Gewicht:** Schwerkraft nach unten im Ring (Bälle hüpfen, statt zu treiben), Aufprall verliert etwas Energie, Abprallwinkel = Einfallswinkel.
+- **Groß:** Bälle mindestens 7 % der Bildbreite (Radius ≥ 38 px), höchstens 6 Bälle, Gesichter müssen am Handy lesbar sein.
+- **Sieg als Moment, nicht als Tabelle:** keine Prozent- oder Punkte-Leiste. Wer gewinnt, muss man im Bild sehen (letzter im Ring, erster im Ziel, größter …).
+- **Hook als Frage** (max. 4 Wörter), z. B. „WHO ESCAPES FIRST?“, statt nur „PICK YOUR COLOR“. Länge 18–22 s.
+
 ## Selbstprüfung (Standbilder: Hook, Mitte, Finale, Sieg)
 - Gefahr knallrot und sofort verständlich? Kein roter Ball, kein roter Ring?
 - Liegt Text über der Action? Mehr als ~5 Wörter gleichzeitig?

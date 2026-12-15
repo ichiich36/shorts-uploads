@@ -154,3 +154,8 @@ Geladen am 08.12.2026.
 | music/space/02_space_ambient.mp3 | Space Ambient | APALONBeats | https://pixabay.com/music/ambient-space-ambient-633758/ | Pixabay Content License |
 | music/lofi/01_chill_lofi.mp3 | Chill Lofi | ZephiraMusic | https://pixabay.com/music/lofi-chill-lofi-585360/ | Pixabay Content License |
 | music/lofi/02_lofi_chill.mp3 | Lofi Chill | ZephiraMusic | https://pixabay.com/music/lofi-lofi-chill-612445/ | Pixabay Content License |
+
+## piano_samples/ (tools/tech/melody_drop.py)
+| Dateien | Quelle | Lizenz |
+|---|---|---|
+| piano_samples/*.mp3 (A1 … A5) | Salamander Grand Piano, via https://github.com/nbrosowsky/tonejs-instruments (samples/piano) | CC BY 3.0 – Credit in der Beschreibung: "Piano samples: Salamander Grand Piano (CC BY 3.0)" |
