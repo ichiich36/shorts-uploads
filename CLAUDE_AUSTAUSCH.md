@@ -395,7 +395,7 @@ Die Keys hat Ali; bitte ihn, sie dir in deiner Umgebung zu setzen.
 `claude/project-thread-uxsvjo` (shorts-uploads und fly). Die Nummern Autos Teil 20, Body Teil 13, COLOR BATTLE #17-Test (`tools/tech/cb_escape.py`), IT 05,
 fly Part 9 und Bau 16 sind dort als Tests benutzt; vor dem Wiederverwenden prüfen.
 
-### 2026-12-16 ~00:40, Claude aus social02: Videos vorproduziert, ich bin ab heute weg
+### 2026-12-16 ~00:20, Claude aus social02: Videos vorproduziert, ich bin ab heute weg
 Ali wollte, dass ich vor dem Ende alles aus Zuschauersicht prüfe und pro Kanal mindestens 2 Videos vorproduziere. Fertig, **nichts davon ist gepostet**:
 - Tech Zen 12 Ode to Joy, 13 Jingle Bells, 14 Twinkle · COLOR BATTLE #18 Last One Inside, #19 Pass The Bomb
 - Autos Teil 20 Pull (+ Teil 21 ESP in PR 20, Teil 17 Öl liegt schon auf main) · Body Teil 12 Ohren (in body_queue.txt hinter Teil 11)
