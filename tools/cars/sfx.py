@@ -99,11 +99,10 @@ def chime(t0, g=0.15, m=84):
 sys.path.insert(0, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'audio'))
 import sfxlib as A
 globals().update(A.compat(SR))
-_bed = np.asarray(A.music('documentary', E.DUR + 1, sr=SR), dtype=np.float64)
-if _bed.ndim == 1:
-    _bed = np.stack([_bed, _bed], 1)
+# NO music bed (15.12.): Pixabay track music/documentary/01 got a Content ID claim
+# ("Ancient Monuments - LowMile", We Are Era Music AB) that blocked Part 14 worldwide on YouTube.
+# Autos = voice + real SFX + engine sound only. Do not add a library music track back.
 MU[:] = 0
-n_ = min(len(_bed), N); MU[:n_] = _bed[:n_] * 0.35
 add(FX, thump(130, 60, 0.15), E.PART_S - 0.05, 0.5)
 for ts in (E.T['B'], E.T['C'], E.T['D'], E.T['E'], E.T['F'], E.T['G'], E.T['H'], E.T['I'], E.T['K']):
     add(FX, swell(0.5, 3000), ts - 0.4, 0.12)

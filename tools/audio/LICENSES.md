@@ -7,6 +7,10 @@ Falls YouTube trotzdem einen Content-ID-Anspruch auf ein Musikstück meldet: Pix
 
 Geladen am 08.12.2026.
 
+**GESPERRT (Content ID):** `music/documentary/01_history_documentary.mp3` (leberch) – am 14./15.12.2026 von YouTube als
+„Ancient Monuments – LowMile“ (We Are Era Music AB) erkannt, Autos Teil 14 weltweit blockiert. `sfxlib` (py + js) überspringt die Datei.
+Jeder Pixabay-Musiktrack kann so von Dritten registriert sein: Musik nur leise und wo nötig; Autos nutzt keine Musik mehr.
+
 | Datei | Titel | Urheber | Quelle | Lizenz |
 |---|---|---|---|---|
 | sfx/whoosh/01_whoosh_bright_panning_6.mp3 | Whoosh Bright Panning 6 | SoundReality | https://pixabay.com/sound-effects/film-special-effects-whoosh-bright-panning-6-620360/ | Pixabay Content License |
