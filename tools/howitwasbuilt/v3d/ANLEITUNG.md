@@ -50,3 +50,21 @@ Kokoro (Bau, falls die Stimme noch Kokoro ist): `python3 ../vo.py script.json` i
 - Labels nicht abgeschnitten und nicht im Titelbereich (oberste 300 px).
 - Kamera nie in Geometrie (Pfeiler, Rumpf); Objekte stehen auf etwas.
 - Untertitel synchron, keine Szene leer oder schwarz.
+
+
+## Bau-Kanal ab Folge 09 (Ali 15.12.2026): Tag-Nacht-Verlauf, echter Ton
+Vorlage: `ep09/` (Notre-Dame) kopieren, nicht mehr ep11.
+```
+cp -r ep09 epNN                                   # script.json neu, hiwb.js Szenen ersetzen
+python3 tts_bau.py epNN/script.json epNN/voice.wav          # Sadachbia, reiner Text
+python3 trim_tts_tail.py epNN/voice.wav /tmp/v.wav && mv /tmp/v.wav epNN/voice.wav
+python3 align_pauses.py epNN                                # timing.json aus Sprechpausen
+node render.js epNN/index.html /tmp/st <zeiten>  ;  python3 sheet.py ...   # Standbilder prüfen
+./build.sh epNN hiwb.js /tmp/epNN_raw.mp4                   # nur Bild (Ton daraus wird ersetzt)
+./mix_real.sh /tmp/epNN_raw.mp4 epNN/voice.wav ../../audio/music/documentary/01_history_documentary.mp3 \
+   ../../../videos/HowItWasBuilt_NN_<Thema>.mp4 "../../audio/sfx/chisel/02_stone_strikes.mp3@<start>@<ende>@0.25"
+```
+- `daynight.js`: `const dn = dayNight(scene, { r, stars, moon })` einmal pro Außenszene (nach town/Lichtern), im Szenen-Update
+  `exposure: dn.set(k, warm, basisBelichtung)` (k 0 Nacht … 1 Tag, warm = Abend-/Morgenrot). In ep09 steuert `envAt(t)` den Verlauf über das ganze Video.
+  Fenster-Glows mit `userData.win = true` gehen am Tag aus. Studio-/Querschnittszenen: Hintergrund 0x1C2638 (nicht schwarz).
+- Pro Satz ein passendes echtes Geräusch, wo es Sinn ergibt (Meißel, Seil, Steine), Musik passend zur Epoche (rome, egypt, documentary …).

@@ -1,4 +1,4 @@
-// THE FILM: How Your Body Works, part 10 (immune system), in the fixed explainer look. Pure function of t.
+// THE FILM: How Your Body Works, part 11 (skin: how a cut heals), in the fixed explainer look. Pure function of t.
 // Technical scenes: navy blueprint. Story scenes: cream storybook. Events come from score.js.
 (function () {
   const U = globalThis.U, G = globalThis.G, Ch = globalThis.Ch, S = globalThis.SCORE, Studio = globalThis.Studio;
@@ -73,6 +73,7 @@
     ctx.strokeStyle = acc; ctx.beginPath(); ctx.arc(bx, by, r, -Math.PI / 2, -Math.PI / 2 + Math.max(0.001, u) * Math.PI * 2); ctx.stroke();
     ctx.restore();
     mono(ctx, `${sc.i + 1}/${SCENES.length}`, bx, by + 9, { size: 26, color: col, align: 'center' });
+    clockPill(ctx, sc, x, y + 108);
   }
 
 
@@ -153,344 +154,363 @@
     mono(ctx, str, x, y, { size, color: col, align, alpha });
   };
 
-  // ======================= 1: a splinter (tech) =======================
-  function sceneSplinter(ctx, t) {
-    const P = S.splinter;
-    blueprint(ctx);
-    const surf = 720, derm = 820, ves = 1260;
-    // skin layers
-    crisp(ctx, (c) => { c.moveTo(40, surf); for (let x = 40; x <= 1040; x += 20) c.lineTo(x, surf + Math.sin(x * 0.03) * 6); }, { lw: 3.5 });
-    crisp(ctx, (c) => { c.moveTo(40, derm); for (let x = 40; x <= 1040; x += 20) c.lineTo(x, derm + Math.sin(x * 0.02 + 1) * 10); }, { lw: 2.5, stroke: BP.dim });
-    for (let x = 60; x < 1040; x += 70) crisp(ctx, (c) => { c.moveTo(x, surf + 18); c.lineTo(x + 30, surf + 18); c.moveTo(x + 15, surf + 50); c.lineTo(x + 45, surf + 50); }, { lw: 2, stroke: BP.grid });
-    crisp(ctx, (c) => { c.moveTo(40, ves - 40); c.bezierCurveTo(400, ves - 70, 700, ves - 10, 1040, ves - 40); c.moveTo(40, ves + 40); c.bezierCurveTo(400, ves + 10, 700, ves + 70, 1040, ves + 40); }, { lw: 3 });
-    for (let k = 0; k < 7; k++) { const x = ((t * 90 + k * 160) % 1100) - 40; crisp(ctx, (c) => c.ellipse(x, ves + Math.sin(x * 0.01) * 10, 22, 12, 0, 0, Math.PI * 2), { lw: 2, stroke: BP.dim }); }
-    mono(ctx, 'skin surface', 70, surf - 24, { size: 22, color: BP.dim, weight: 400 });
-    mono(ctx, 'blood vessel', 70, ves - 62, { size: 22, color: BP.dim, weight: 400 });
-    // splinter slides in
-    const k = tw(t, P.poke - 0.5, 0.5);
-    const tipX = 470, tipY = 900, ang = -0.75, len = 520;
-    const dx = Math.cos(ang), dy = Math.sin(ang), off = (1 - k) * 360;
-    const tx = tipX - dx * off, ty = tipY - dy * off;
-    crisp(ctx, (c) => { c.moveTo(tx, ty); c.lineTo(tx + dx * len - dy * 26, ty + dy * len + dx * 26); c.lineTo(tx + dx * len + dy * 26, ty + dy * len - dx * 26); c.closePath(); }, { lw: 3.5, stroke: BP.line, fill: 'rgba(232,236,255,0.10)' });
-    for (let j = 1; j < 5; j++) crisp(ctx, (c) => { c.moveTo(tx + dx * j * 100, ty + dy * j * 100); c.lineTo(tx + dx * (j * 100 + 60), ty + dy * (j * 100 + 60)); }, { lw: 1.5, stroke: BP.dim });
-    // germs: 2, then doubling
-    let n = t >= P.germs ? 2 : 0;
-    for (const d of P.doubles) if (t >= d) n *= 2;
-    const shown = Math.min(n, 64);
-    for (let i = 0; i < shown; i++) {
-      const g = P.germPos[i];
-      const born = i < 2 ? P.germs : P.doubles[Math.floor(Math.log2(i))] ?? P.germs; // the double that made it
-      const s = tw(t, born, 0.3, ease.outBack) * 0.75;
-      germ(ctx, tipX + Math.cos(g.a) * g.r * 1.4, Math.max(surf + 40, tipY + Math.sin(g.a) * g.r * 0.7), s, t, i, { tech: true });
-    }
-    // hook counter
-    const lastD = [...P.doubles].reverse().find((d) => t >= d);
-    const pop = lastD ? Math.exp(-(t - lastD) * 7) : 0;
-    ctx.save(); ctx.translate(540, 520); ctx.scale(1 + 0.12 * pop, 1 + 0.12 * pop);
-    mono(ctx, `${n}`, 0, 0, { size: 120, color: n ? BP.acc : BP.dim, align: 'center' });
+  // ---------- part 11 actors ----------
+  const YEL = '#F2D27A';
+  // a platelet (story): small lemon disc with dot eyes
+  function platelet(ctx, x, y, s, seed, { sticky = 0 } = {}) {
+    if (s <= 0.01) return;
+    ctx.save(); ctx.translate(x, y); ctx.rotate((U.hash(seed) - 0.5) * 0.8); ctx.scale(s, s);
+    G.ellipse(ctx, 0, 0, 26, 17, { fill: sticky > 0.5 ? '#F5C46A' : YEL, seed: 500 + seed, lw: 3 });
+    ctx.fillStyle = SB.ink; ctx.beginPath(); ctx.arc(-7, -2, 2.6, 0, Math.PI * 2); ctx.arc(7, -2, 2.6, 0, Math.PI * 2); ctx.fill();
+    if (sticky > 0.02) { ctx.strokeStyle = `rgba(122,90,58,${0.6 * sticky})`; ctx.lineWidth = 2.5; for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(k * 24, 6); ctx.lineTo(k * 34, 12); ctx.stroke(); } }
     ctx.restore();
-    mono(ctx, 'bacteria', 540, 580, { size: 30, color: BP.line, align: 'center' });
-    if (lastD && t - lastD < 0.5) mono(ctx, '×2', 760, 470, { size: 44, color: BP.acc, alpha: 1 - (t - lastD) / 0.5 });
-    mono(ctx, 'can double every ~20 min', 540, 1400, { size: 26, color: BP.dim, align: 'center', weight: 400, alpha: tw(t, P.doubles[0], 0.4) });
   }
-
-  // ======================= 2: the alarm (story) =======================
-  function sceneAlarm(ctx, t) {
-    const A = S.alarm;
-    storybook(ctx);
-    // a row of skin cells, the middle one hurt
-    for (let i = 0; i < 6; i++) {
-      const x = 70 + i * 152, y = 640, hurt = i === 3;
-      G.rrect(ctx, x, y, 136, 120, 22, { fill: hurt ? '#F6C6BC' : SB.s3, seed: 500 + i, lw: 4 });
-      ctx.fillStyle = SB.ink; ctx.beginPath(); ctx.arc(x + 50, y + 55, 5, 0, Math.PI * 2); ctx.arc(x + 86, y + 55, 5, 0, Math.PI * 2); ctx.fill();
-      if (hurt) G.line(ctx, [[x + 30, y + 10], [x + 55, y + 45], [x + 40, y + 70], [x + 70, y + 110]], { color: SB.ink, lw: 4, seed: 510 });
-    }
-    // bell above the hurt cell, swinging on each ring
-    const last = [...A.rings].reverse().find((r) => t >= r);
-    const sw = last ? Math.sin((t - last) * 18) * Math.exp(-(t - last) * 4) * 0.5 : 0;
-    const bx = 70 + 3 * 152 + 68, by = 540;
-    ctx.save(); ctx.translate(bx, by - 60); ctx.rotate(sw);
-    G.poly(ctx, [[-40, 50], [-30, 0], [0, -14], [30, 0], [40, 50]], { fill: '#F7C56B', seed: 520, lw: 4 });
-    G.ellipse(ctx, 0, 58, 10, 10, { fill: SB.wood, seed: 521, lw: 3 });
-    ctx.restore();
-    for (const r of A.rings) { const a = t - r; if (a > 0 && a < 1) for (let k = 1; k <= 2; k++) { ctx.strokeStyle = `rgba(229,82,63,${(1 - a) * 0.8})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(bx, by - 30, 60 + a * 120 * k, -2.6, -0.5); ctx.stroke(); } }
-    // the vessel widens
-    const wv = tw(t, A.widen0, A.widen1 - A.widen0), vy = 1020, vh = lerp(80, 170, wv);
-    G.rrect(ctx, 30, vy - vh / 2, 1020, vh, vh / 2, { fill: '#F2B5A8', seed: 530, lw: 4.5 });
-    for (let k = 0; k < 9; k++) { const x = ((t * 140 + k * 130) % 1150) - 40; G.ellipse(ctx, x, vy + Math.sin(k * 2) * vh * 0.2, 26, 16, { fill: SB.red, seed: 540 + k, lw: 3 }); }
-    for (const sgn of [-1, 1]) if (wv > 0 && wv < 1) G.line(ctx, [[540, vy + sgn * (vh / 2 + 20)], [540, vy + sgn * (vh / 2 + 70)]], { color: SB.ink, lw: 4, seed: 550 + sgn });
-    mono(ctx, 'blood vessel', 540, vy - vh / 2 - 26, { size: 24, color: SB.ink, align: 'center', alpha: 0.8 });
-    // red, warm, swollen
-    const words = ['red', 'warm', 'swollen'], cols = ['#F2B5A8', SB.s2, SB.s1];
-    A.words.forEach((w, i) => {
-      const p = t < w ? 0 : tw(t, w, 0.35, ease.outBack);
-      if (p <= 0.001) return;
-      const x = 200 + i * 340, y = 1270;
-      ctx.save(); ctx.translate(x, y); ctx.scale(p, p);
-      G.rrect(ctx, -120, -50, 240, 90, 20, { fill: cols[i], seed: 560 + i, lw: 4 });
-      mono(ctx, words[i], 0, 12, { size: 38, color: SB.ink, align: 'center' });
-      ctx.restore();
-    });
-    Ch.claude(ctx, { x: 880, y: 1440, s: 0.42, eyes: t > A.words[2] ? 'happy' : 'worried', look: -0.6, lookY: -0.6, armL: 0.3, armR: 0.3, blush: 0.5 });
+  // a neutrophil (story): pale round cell, 3-lobed nucleus, dot eyes
+  function neuStory(ctx, x, y, r, seed, { mouth = 0 } = {}) {
+    G.ellipse(ctx, x, y, r, r * 0.95, { fill: '#E9EEF7', seed: 600 + seed, lw: 4 });
+    for (const [dx, dy] of [[-0.35, 0.25], [0, 0.4], [0.35, 0.25]]) { ctx.fillStyle = 'rgba(160,120,200,0.55)'; ctx.beginPath(); ctx.arc(x + dx * r, y + dy * r, r * 0.2, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = SB.ink; ctx.beginPath(); ctx.arc(x - r * 0.25, y - r * 0.22, r * 0.08, 0, Math.PI * 2); ctx.arc(x + r * 0.25, y - r * 0.22, r * 0.08, 0, Math.PI * 2); ctx.fill();
+    if (mouth > 0.05) { ctx.fillStyle = '#7A3A2E'; ctx.beginPath(); ctx.ellipse(x, y + r * 0.02, r * 0.2, r * 0.18 * mouth, 0, 0, Math.PI * 2); ctx.fill(); }
   }
-
-  // ======================= 3: first responders (tech) =======================
-  function sceneResponders(ctx, t) {
-    const R = S.responders;
-    blueprint(ctx);
-    const vy = 1180, vh = 170, gx = 540, gy = 640;
-    // the germs and their chemical trail
-    for (let k = 1; k <= 4; k++) crisp(ctx, (c) => c.arc(gx, gy, 80 + k * 90 + ((t * 30) % 90), 0, Math.PI * 2), { stroke: BP.acc, lw: 2, dash: [6, 12], alpha: 0.5 - k * 0.1 });
-    for (let i = 0; i < 6; i++) { const a = i * 1.05; germ(ctx, gx + Math.cos(a) * 60, gy + Math.sin(a) * 40, 0.8, t, i, { tech: true }); }
-    mono(ctx, 'chemical trail', gx + 210, gy - 170, { size: 24, color: BP.acc, weight: 400 });
-    // the vessel
-    crisp(ctx, (c) => { c.moveTo(30, vy - vh / 2); c.lineTo(1050, vy - vh / 2); c.moveTo(30, vy + vh / 2); c.lineTo(1050, vy + vh / 2); }, { lw: 3.5 });
-    for (let k = 0; k < 8; k++) { const x = ((t * 160 + k * 140) % 1120) - 40; crisp(ctx, (c) => c.ellipse(x, vy + 30 * Math.sin(k), 24, 13, 0, 0, Math.PI * 2), { lw: 2, stroke: BP.dim }); }
-    mono(ctx, 'blood vessel', 60, vy + vh / 2 + 44, { size: 22, color: BP.dim, weight: 400 });
-    // neutrophils: roll in, squeeze through the wall, follow the trail
-    const xs = [240, 420, 640, 820];
-    R.squeeze.forEach((ts, i) => {
-      const roll = tw(t, ts - 1.6, 1.1);
-      const sq = clamp((t - (ts - 0.5)) / 0.5);
-      let x = lerp(-80, xs[i], roll), y = vy, sx = 1, sy = 1;
-      if (sq > 0) { y = lerp(vy, vy - vh / 2 - 50, io(sq)); const pinch = Math.sin(Math.PI * sq); sx = 1 - 0.45 * pinch; sy = 1 + 0.35 * pinch; }
-      if (t > ts) { // follow the trail up to the germs
-        const f = tw(t, ts + 0.1, R.arrive - ts - 0.1);
-        const ang = Math.PI * 0.55 + i * 0.6, ex = gx + Math.cos(ang) * 150, ey = gy + Math.sin(ang) * 110;
-        x = lerp(xs[i], ex, f); y = lerp(vy - vh / 2 - 50, ey, f) + Math.sin(f * Math.PI * 2) * 20;
+  // clock pill under the title (doctor's view: the real time scale)
+  function clockPill(ctx, sc, x, y) {
+    if (!sc.clock) return;
+    const tech = sc.kind === 'tech';
+    const col = tech ? BP.line : SB.ink, acc = tech ? BP.acc : SB.red;
+    const w = G.measure(ctx, sc.clock, 26, MONO, 700) + 76;
+    box(ctx, x, y - 26, w, 48, 24, { stroke: acc, lw: 3, fill: tech ? 'rgba(15,22,64,0.9)' : 'rgba(255,253,246,0.92)' });
+    crisp(ctx, (c) => { c.moveTo(x + 42, y - 2); c.arc(x + 30, y - 2, 12, 0, Math.PI * 2); c.moveTo(x + 30, y - 2); c.lineTo(x + 30, y - 10); c.moveTo(x + 30, y - 2); c.lineTo(x + 36, y + 1); }, { stroke: acc, lw: 2.5 });
+    mono(ctx, sc.clock, x + 54, y + 7, { size: 26, color: col });
+  }
+  // skin cross-section in blueprint (used by 1 and 7): returns geometry
+  const SK = { surf: 700, epi: 780, derm: 1090, sub: 1260, cx: 500, half: 130, depth: 1010 };
+  function skinLayers(ctx, open, { labels = 1 } = {}) {
+    const { surf, epi, derm, sub, cx, depth } = SK, half = SK.half * open;
+    const d = surf + (depth - surf) * open;
+    const L = (y, wob, lw, st) => crisp(ctx, (c) => {
+      c.moveTo(60, y); for (let x = 60; x <= 940; x += 20) {
+        const inCut = open > 0.01 && x > cx - half - 10 && x < cx + half + 10;
+        if (inCut && y < d) { c.moveTo(x, y + Math.sin(x * 0.03) * wob); continue; }
+        c.lineTo(x, y + Math.sin(x * 0.03 + y) * wob);
       }
-      neutrophil(ctx, x, y, 36, { sx, sy, hot: Math.exp(-Math.abs(t - ts) * 5) });
-    });
-    const lp = tw(t, R.squeeze[0], 0.4);
-    if (lp > 0) label(ctx, 'neutrophil', 260, 960, { col: BP.line, bg: 'rgba(15,22,64,0.9)', alpha: lp * (1 - tw(t, R.squeeze[3], 0.4)) });
+    }, { lw, stroke: st });
+    L(surf, 5, 3.5, BP.line); L(epi, 6, 2.5, BP.dim); L(derm, 8, 2.5, BP.dim); L(sub, 6, 2, BP.grid);
+    // little fat lobules in the subcutis
+    for (let x = 90; x < 930; x += 90) crisp(ctx, (c) => c.ellipse(x, (derm + sub) / 2, 34, 50, 0, 0, Math.PI * 2), { lw: 1.5, stroke: BP.grid });
+    // a vessel in the dermis
+    crisp(ctx, (c) => { c.moveTo(60, 960); c.bezierCurveTo(300, 930, 700, 990, 940, 950); c.moveTo(60, 1000); c.bezierCurveTo(300, 970, 700, 1030, 940, 990); }, { lw: 2.5 });
+    if (open > 0.01) crisp(ctx, (c) => { c.moveTo(cx - half, surf); c.lineTo(cx, d); c.lineTo(cx + half, surf); }, { lw: 3.5, stroke: BP.acc });
+    if (labels > 0) {
+      mono(ctx, 'epidermis', 940, surf + 52, { size: 24, color: BP.line, align: 'right', weight: 400, alpha: labels });
+      mono(ctx, 'dermis', 940, derm - 30, { size: 24, color: BP.line, align: 'right', weight: 400, alpha: labels });
+      mono(ctx, 'subcutis (fat)', 940, sub - 30, { size: 24, color: BP.line, align: 'right', weight: 400, alpha: labels });
+    }
   }
 
-  // ======================= 4: the big eaters (story) =======================
-  function sceneEaters(ctx, t) {
-    const E = S.eaters;
+  // ======================= 1: a cut (tech) =======================
+  function sceneCut(ctx, t) {
+    const P = S.cut;
+    blueprint(ctx);
+    const open = tw(t, P.slice0, P.slice1 - P.slice0);
+    const lab = Math.min(...[0, 1, 2].map((i) => tw(t, P.layers[i], 0.4)));
+    // layers: labels pop one by one
+    skinLayers(ctx, open, { labels: 0 });
+    ['epidermis', 'dermis', 'subcutis (fat)'].forEach((s, i) => {
+      const y = [SK.surf + 52, SK.derm - 30, SK.sub - 30][i];
+      const a = tw(t, P.layers[i], 0.35);
+      if (a > 0) label(ctx, s, 935, y, { size: 26, col: BP.line, bg: 'rgba(15,22,64,0.9)', align: 'right', alpha: a });
+    });
+    // the blade: comes in from the upper right, presses into the cut, then lifts away
+    const down = tw(t, 0, P.slice1 * 0.6), up = tw(t, P.slice1 * 0.75, 0.6);
+    const tipY = lerp(SK.surf - 4, SK.depth - 30, down) - up * 400, tipX = SK.cx + up * 260;
+    if (up < 0.99) {
+      ctx.save(); ctx.globalAlpha = 1 - up; ctx.translate(tipX, tipY); ctx.rotate(-0.34);
+      crisp(ctx, (c) => { c.moveTo(0, 0); c.lineTo(190, -22); c.lineTo(190, 18); c.closePath(); }, { lw: 3.5, fill: 'rgba(232,236,255,0.15)' });
+      box(ctx, 190, -16, 200, 32, 10, { lw: 3, fill: 'rgba(232,236,255,0.08)' });
+      ctx.restore();
+    }
+    // blood wells up out of the cut
+    P.drops.forEach((d, i) => {
+      const k = tw(t, d, 0.5, ease.outBack); if (k <= 0) return;
+      const x = SK.cx + (i - 1) * 50, y = SK.surf - 10 - k * (30 + i * 12);
+      crisp(ctx, (c) => { c.moveTo(x, y - 30); c.bezierCurveTo(x + 26, y, x + 22, y + 22, x, y + 22); c.bezierCurveTo(x - 22, y + 22, x - 26, y, x, y - 30); }, { stroke: BP.acc, lw: 3, fill: 'rgba(224,100,90,0.45)' });
+    });
+    // hook number: skin strength 100 % -> a scar gets back only ~80 %
+    const c = tw(t, P.count0, P.count1 - P.count0, ease.inOutQuad);
+    const n = Math.round(lerp(100, 80, c));
+    const scarMode = t >= P.count0;
+    const pop = scarMode && c >= 1 ? Math.exp(-(t - P.count1) * 6) : 0;
+    ctx.save(); ctx.translate(500, 510); ctx.scale(1 + 0.12 * pop, 1 + 0.12 * pop);
+    mono(ctx, `${n}%`, 0, 0, { size: 130, color: scarMode ? BP.acc : BP.line, align: 'center' });
+    ctx.restore();
+    mono(ctx, scarMode ? 'max strength of a scar' : 'strength of your skin', 500, 568, { size: 30, color: BP.line, align: 'center' });
+    mono(ctx, 'tensile strength vs. unhurt skin', 500, 1400, { size: 24, color: BP.dim, align: 'center', weight: 400, alpha: tw(t, P.count0, 0.5) });
+  }
+
+  // ======================= 2: the plug (story) =======================
+  function scenePlug(ctx, t) {
+    const P = S.plug;
     storybook(ctx);
-    const cx = 540, cy = 960, R0 = 200;
-    const near = E.gulps.find((g) => t >= g - 0.45 && t < g + 0.15);
-    const mouth = near ? Math.sin(Math.PI * clamp((t - (near - 0.45)) / 0.6)) : 0;
-    const ngone = E.gulps.filter((g) => t >= g).length;
-    // germs around, pulled in one by one
-    E.gulps.forEach((g, i) => {
-      const a = -Math.PI / 2 + (i - 2.5) * 0.55 + (i % 2 ? Math.PI : 0) * 0;
-      const ang = (i / 6) * Math.PI * 2 - Math.PI / 2;
-      const ox = cx + Math.cos(ang) * 360, oy = cy + Math.sin(ang) * 330;
-      const k = tw(t, g - 0.45, 0.45);
+    const vy = 1000, sq = tw(t, P.squeeze, 0.6) * (1 - 0.0), h0 = 220, h = h0 * (1 - 0.28 * sq);
+    const hole0 = 470, hole1 = 590;
+    // vessel walls (a gap in the top wall)
+    G.line(ctx, [[60, vy - h / 2], [hole0, vy - h / 2]], { lw: 6, seed: 701 });
+    G.line(ctx, [[hole1, vy - h / 2], [940, vy - h / 2]], { lw: 6, seed: 702 });
+    G.line(ctx, [[60, vy + h / 2], [940, vy + h / 2]], { lw: 6, seed: 703 });
+    ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#F6C6BC'; ctx.fillRect(60, vy - h / 2 + 4, 880, h - 8); ctx.restore();
+    // squeeze arrows
+    if (sq > 0 && t < P.platelets[2]) for (const k of [-1, 1]) { const y = vy + k * (h / 2 + 60); crisp(ctx, (c) => { c.moveTo(250, y); c.lineTo(250, y - k * 34); c.moveTo(750, y); c.lineTo(750, y - k * 34); }, { stroke: SB.red, lw: 5 }); arrowHead(ctx, 250, y - k * 40, k > 0 ? -Math.PI / 2 : Math.PI / 2, 16, SB.red); arrowHead(ctx, 750, y - k * 40, k > 0 ? -Math.PI / 2 : Math.PI / 2, 16, SB.red); }
+    // red cells drifting
+    for (let k = 0; k < 6; k++) { const x = ((t * 120 + k * 170) % 980) + 20; G.ellipse(ctx, x, vy + Math.sin(k * 2) * 40, 30, 18, { fill: '#E98A7E', seed: 720 + k, lw: 3 }); }
+    // platelets fly to the hole and stack
+    const slots = [[495, vy - h / 2], [565, vy - h / 2], [530, vy - h / 2 - 22], [470, vy - h / 2 - 40], [590, vy - h / 2 - 40], [530, vy - h / 2 - 64], [490, vy - h / 2 - 90], [570, vy - h / 2 - 90]];
+    P.platelets.forEach((p, i) => {
+      const k = tw(t, p - 0.6, 0.6);
+      const sx = 80 + (i % 4) * 30, sy = vy + (i % 2 ? 40 : -30);
+      const [ex, ey] = slots[i];
+      platelet(ctx, lerp(sx, ex, k), lerp(sy, ey, k) - Math.sin(k * Math.PI) * 60, t < p - 0.6 ? 0 : 1.15, i, { sticky: tw(t, p, 0.3) });
+    });
+    label(ctx, 'blood vessel', 500, vy + h / 2 + 70, { size: 26 });
+    label(ctx, 'platelets', 300, 690, { size: 28, alpha: tw(t, P.platelets[0], 0.4) });
+    if (t > P.done) label(ctx, 'platelet plug', 530, 790, { size: 30, col: SB.red, alpha: tw(t, P.done, 0.4) });
+    const ok = t > P.done;
+    Ch.claude(ctx, { x: 850, y: 1440, s: 0.42, eyes: ok ? 'happy' : 'wide', look: -0.6, lookY: -0.6, armL: 0.3, armR: ok ? 1.3 : 0.3, blush: 0.5 });
+  }
+
+  // ======================= 3: the fibrin net (tech) =======================
+  function sceneNet(ctx, t) {
+    const P = S.net;
+    blueprint(ctx);
+    const cx = 500, cy = 950, R = 330;
+    // magnifier ring
+    crisp(ctx, (c) => c.arc(cx, cy, R, 0, Math.PI * 2), { lw: 4 });
+    crisp(ctx, (c) => { c.moveTo(cx + R * 0.72, cy + R * 0.72); c.lineTo(cx + R * 0.95, cy + R * 0.95); }, { lw: 10 });
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R - 3, 0, Math.PI * 2); ctx.clip();
+    // platelets + red cells inside
+    const rng = U.mulberry32(31);
+    for (let i = 0; i < 16; i++) { const a = rng() * 6.28, r = Math.sqrt(rng()) * (R - 50); const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; crisp(ctx, (c) => c.ellipse(x, y, 28, 16, a, 0, Math.PI * 2), { lw: 2.5, stroke: BP.acc, fill: 'rgba(224,100,90,0.2)' }); }
+    for (let i = 0; i < 12; i++) { const a = rng() * 6.28, r = Math.sqrt(rng()) * (R - 40); const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; crisp(ctx, (c) => c.ellipse(x, y, 12, 8, a, 0, Math.PI * 2), { lw: 2, stroke: '#F2D27A', fill: 'rgba(242,210,122,0.25)' }); }
+    // fibrin threads draw in
+    const rt = U.mulberry32(77);
+    P.threads.forEach((ts, i) => {
+      const a0 = rt() * 6.28, a1 = a0 + 2 + rt() * 2.2;
+      const k = tw(t, ts, 0.45); if (k <= 0) return;
+      const x0 = cx + Math.cos(a0) * R, y0 = cy + Math.sin(a0) * R, x1 = cx + Math.cos(a1) * R, y1 = cy + Math.sin(a1) * R;
+      crisp(ctx, (c) => { c.moveTo(x0, y0); c.lineTo(lerp(x0, x1, k), lerp(y0, y1, k)); }, { lw: 2.5, stroke: BP.line });
+    });
+    // scab: the top dries
+    const sc = tw(t, P.scab, 0.8);
+    if (sc > 0) { ctx.fillStyle = `rgba(122,90,58,${0.75 * sc})`; ctx.fillRect(cx - R, cy - R, 2 * R, R * 0.55); for (let x = cx - R; x < cx + R; x += 22) crisp(ctx, (c) => { c.moveTo(x, cy - R); c.lineTo(x + 30, cy - R * 0.45); }, { lw: 1.5, stroke: 'rgba(232,236,255,0.3)', alpha: sc }); }
+    ctx.restore();
+    label(ctx, 'fibrin', 160, 560, { size: 28, col: BP.line, bg: 'rgba(15,22,64,0.9)', alpha: tw(t, P.threads[0], 0.4) });
+    label(ctx, 'red cells + platelets', 500, 1340, { size: 24, col: BP.dim, bg: 'rgba(15,22,64,0.9)' });
+    if (sc > 0) label(ctx, 'scab = dried clot', 720, 560, { size: 28, col: BP.acc, bg: 'rgba(15,22,64,0.9)', alpha: sc });
+  }
+
+  // ======================= 4: clean-up crew (story) =======================
+  function sceneClean(ctx, t) {
+    const P = S.clean;
+    storybook(ctx);
+    // the wound bed
+    const pts = []; for (let j = 0; j <= 30; j++) { const a = Math.PI * (j / 30); pts.push([500 - Math.cos(a) * 400, 820 + Math.sin(a) * 420]); }
+    G.shape(ctx, pts, { fill: '#F6C6BC', seed: 810, lw: 4.5, hatch: { color: 'rgba(122,90,58,0.12)', gap: 10 } });
+    label(ctx, 'the wound', 500, 790, { size: 26 });
+    const homes = [[300, 960], [500, 1080], [700, 960]];
+    P.gulps.forEach((g, i) => {
       if (t >= g) return;
-      germ(ctx, lerp(ox, cx, k), lerp(oy, cy + R0 * 0.22, k), 1.3 * (1 - 0.6 * k), t, i);
+      const k = tw(t, g - 0.4, 0.4);
+      const [hx, hy] = homes[i];
+      germ(ctx, lerp(hx, hx, k), lerp(hy + 60, hy, k), 1.2 * (1 - 0.7 * k), t, 40 + i);
     });
-    eater(ctx, cx, cy, R0, t, { mouth, happy: t > E.digest, look: Math.sin(t * 1.5) * 0.5 });
-    // eaten germs inside bubbles, digested at the end
-    const dig = tw(t, E.digest, 0.8);
-    for (let i = 0; i < ngone; i++) {
-      const a = i * 1.1 + t * 0.4, x = cx + Math.cos(a) * 80, y = cy + 70 + Math.sin(a) * 40;
-      ctx.strokeStyle = 'rgba(59,42,30,0.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 30 * (1 - 0.5 * dig), 0, Math.PI * 2); ctx.stroke();
-      germ(ctx, x, y, 0.55 * (1 - dig), t, i, { alpha: 0.85 });
-    }
-    label(ctx, 'macrophage', cx, cy - R0 - 40, { size: 30 });
-    if (dig > 0) label(ctx, 'phagocytosis', cx, 1390, { size: 32, col: SB.red, alpha: dig });
-    Ch.claude(ctx, { x: 150, y: 1450, s: 0.42, eyes: dig > 0 ? 'happy' : 'wide', look: 0.7, lookY: -0.5, armL: 0.3, armR: dig > 0 ? 1.3 : 0.4, blush: 0.5 });
-  }
-
-  // ======================= 5: the wanted poster (tech) =======================
-  function scenePoster(ctx, t) {
-    const P = S.poster;
-    blueprint(ctx);
-    const path = [[200, 560], [330, 760], [260, 960], [520, 1060], [700, 1180], [760, 1290]];
-    const along = (u) => { const seg = (path.length - 1) * u, i = Math.min(path.length - 2, Math.floor(seg)), f = seg - i; return [lerp(path[i][0], path[i + 1][0], f), lerp(path[i][1], path[i + 1][1], f)]; };
-    crisp(ctx, (c) => { c.moveTo(...path[0]); for (const p of path.slice(1)) c.lineTo(...p); }, { stroke: BP.dim, lw: 3, dash: [12, 10] });
-    mono(ctx, 'lymph vessel', 370, 900, { size: 22, color: BP.dim, weight: 400 });
-    // infection spot
-    crisp(ctx, (c) => c.arc(200, 560, 90, 0, Math.PI * 2), { stroke: BP.acc, lw: 2.5, dash: [6, 8] });
-    for (let i = 0; i < 3; i++) germ(ctx, 160 + i * 40, 540 + (i % 2) * 40, 0.6, t, i, { tech: true });
-    mono(ctx, 'infection', 200, 690, { size: 22, color: BP.acc, align: 'center', weight: 400 });
-    // lymph node (bean)
-    crisp(ctx, (c) => { c.ellipse(770, 1330, 170, 110, -0.3, 0, Math.PI * 2); }, { lw: 3.5, fill: 'rgba(232,236,255,0.06)' });
-    crisp(ctx, (c) => { c.arc(690, 1300, 40, -1, 1.4); }, { lw: 2, stroke: BP.dim });
-    mono(ctx, 'lymph node', 770, 1475, { size: 26, color: BP.line, align: 'center' });
-    // the macrophage carrying the poster
-    const u = tw(t, P.go0, P.go1 - P.go0);
-    const [x, y] = along(u);
-    const bob = Math.sin(t * 6) * 4;
-    neutrophil(ctx, x, y + bob, 40);
-    const ps = t < P.show ? 0 : tw(t, P.show, 0.35, ease.outBack);
-    if (ps > 0.001) {
-      ctx.save(); ctx.translate(x + 120, y - 120 + bob); ctx.scale(ps, ps);
-      box(ctx, -95, -80, 190, 160, 10, { stroke: BP.acc, lw: 3.5, fill: 'rgba(15,22,64,0.95)' });
-      mono(ctx, 'wanted', 0, -46, { size: 26, color: BP.acc, align: 'center' });
-      // the invader's piece: a star-shaped antigen
-      ctx.strokeStyle = BP.line; ctx.lineWidth = 3; ctx.beginPath();
-      for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? 14 : 34; k ? ctx.lineTo(Math.cos(a) * rr, 18 + Math.sin(a) * rr) : ctx.moveTo(Math.cos(a) * rr, 18 + Math.sin(a) * rr); }
-      ctx.closePath(); ctx.stroke();
-      ctx.restore();
-      crisp(ctx, (c) => { c.moveTo(x + 25, y - 25 + bob); c.lineTo(x + 60, y - 60 + bob); }, { lw: 2.5 });
-    }
-    if (t > P.arrive) { const f = Math.exp(-(t - P.arrive) * 3); crisp(ctx, (c) => c.ellipse(770, 1330, 170 + 60 * (1 - f), 110 + 40 * (1 - f), -0.3, 0, Math.PI * 2), { stroke: BP.acc, lw: 3, alpha: f }); }
-  }
-
-  // ======================= 6: the lymph node (story) =======================
-  function sceneNode(ctx, t) {
-    const N = S.nodeS;
-    storybook(ctx);
-    G.ellipse(ctx, 540, 900, 470, 440, { fill: '#EAD7E8', seed: 600, lw: 5, hatch: { color: 'rgba(122,90,58,0.1)', gap: 12 } });
-    // the poster on top
-    G.rrect(ctx, 420, 420, 240, 150, 10, { fill: '#FFFDF6', seed: 601, lw: 4 });
-    mono(ctx, 'wanted', 540, 460, { size: 26, color: SB.red, align: 'center' });
-    receptor(ctx, 3, 540, 515, 1.4, '#FFFDF6');
-    // 8 T cells, two rows; a scan ring visits each
-    const pos = (i) => [190 + (i % 4) * 233, 720 + Math.floor(i / 4) * 230];
-    const cur = [...N.scans].reverse().findIndex((s) => t >= s);
-    const scanI = cur < 0 ? -1 : N.scans.length - 1 - cur;
-    const matched = t >= N.match;
-    const clones = N.clones.filter((c) => t >= c).length;
-    for (let i = 0; i < 8; i++) {
-      const [x, y] = pos(i);
-      const hit = matched && i === N.matchIdx;
-      const glow = hit ? tw(t, N.match, 0.3) : 0;
-      const bounce = t >= N.scans[i] ? Math.exp(-(t - N.scans[i]) * 8) : 0;
-      tcell(ctx, x, y, 0.85, KINDS[i], 610 + i, { glow, bounce, eyes: hit ? 'happy' : 'dot' });
-      if (scanI === i && !matched) { ctx.strokeStyle = SB.red; ctx.lineWidth = 5; ctx.setLineDash([10, 8]); ctx.beginPath(); ctx.arc(x, y - 20, 95, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
-      if (t >= N.scans[i] + 0.15 && !hit && i !== N.matchIdx) mono(ctx, '×', x + 46, y - 60, { size: 30, color: 'rgba(59,42,30,0.55)' });
-    }
-    if (matched) label(ctx, 'match ✓', pos(N.matchIdx)[0], pos(N.matchIdx)[1] + 110, { size: 28, col: SB.red });
-    // clones: 2, 4, 8, 16 copies stream out along the bottom
-    const nC = clones ? 2 ** clones : 0;
-    for (let i = 0; i < nC; i++) {
-      const born = N.clones[Math.floor(Math.log2(Math.max(1, i))) ] ?? N.clones[0];
-      const p = tw(t, born, 0.3, ease.outBack);
-      const x = 120 + (i % 8) * 108, y = 1240 + Math.floor(i / 8) * 120;
-      tcell(ctx, x, y, 0.42 * p, 3, 700 + i, { glow: 1, eyes: 'happy' });
-    }
-    if (nC) label(ctx, `×${nC}`, 950, 1200, { size: 34, col: SB.red });
-  }
-
-  // ======================= 7: antibodies (tech) =======================
-  function sceneAntibodies(ctx, t) {
-    const A = S.anti;
-    blueprint(ctx);
-    const fx = 250, fy = 880;
-    // the plasma cell factory
-    crisp(ctx, (c) => c.arc(fx, fy, 120, 0, Math.PI * 2), { lw: 3.5, fill: 'rgba(232,236,255,0.08)' });
-    crisp(ctx, (c) => c.arc(fx - 20, fy, 45, 0, Math.PI * 2), { lw: 2.5, stroke: BP.dim });
-    for (let k = 0; k < 4; k++) crisp(ctx, (c) => { c.arc(fx + 30, fy - 60 + k * 30, 40, -0.6, 0.6); }, { lw: 2, stroke: BP.grid });
-    mono(ctx, 'b cell', fx, fy + 165, { size: 26, color: BP.line, align: 'center' });
-    // the stream of Ys
-    if (t > A.start) {
-      for (let k = 0; k < 90; k++) {
-        const born = A.start + k * 0.055;
-        const a = t - born;
-        if (a < 0 || a > 3.2) continue;
-        const dir = -0.9 + U.hash(k, 3) * 1.6, sp = 230 + U.hash(k, 4) * 120;
-        const x = fx + 120 + Math.cos(dir) * a * sp, y = fy + Math.sin(dir) * a * sp;
-        if (x > 1060 || y < 380 || y > 1480) continue;
-        yShape(ctx, x, y, 1, dir + Math.PI / 2 + a * 1.5, k % 5 ? BP.line : BP.acc, 3);
-      }
-    }
-    // counter
-    const n = Math.max(0, (t - A.start) * 2000);
-    mono(ctx, num(n), 540, 520, { size: 100, color: BP.acc, align: 'center' });
-    mono(ctx, 'antibodies made', 540, 580, { size: 30, color: BP.line, align: 'center' });
-    mono(ctx, '≈ 2,000 per second, per cell', 540, 1420, { size: 26, color: BP.dim, align: 'center', weight: 400, alpha: tw(t, A.start + 0.5, 0.4) });
-  }
-
-  // ======================= 8: tag and catch (story) =======================
-  function sceneTag(ctx, t) {
-    const G8 = S.tag;
-    storybook(ctx);
-    const gp = [[260, 640], [540, 560], [820, 650], [330, 880], [640, 830], [860, 950]];
-    const eaten = (i) => { const c = G8.catches[Math.floor(i / 2)]; return t >= c; };
-    gp.forEach(([x0, y0], i) => {
-      if (eaten(i)) return;
-      const c = G8.catches[Math.floor(i / 2)];
-      const k = tw(t, c - 0.55, 0.55);
-      const ex = 540, ey = 1180;
-      const x = lerp(x0, ex, k), y = lerp(y0 + Math.sin(t * 2 + i) * 10, ey, k);
-      germ(ctx, x, y, 1.5 * (1 - 0.5 * k), t, i);
-      // the antibody that tagged it
-      const st = G8.sticks[i];
-      const fly = tw(t, st - 0.4, 0.4);
-      if (t >= st - 0.4) {
-        const sx = lerp(x0 + 220 * (i % 2 ? 1 : -1), x, fly), sy = lerp(y0 - 260, y - 34, fly);
-        yShape(ctx, sx, sy, 1.4 * (1 - 0.5 * k), Math.PI, SB.red, 5);
-      }
-      if (t >= st) { const f = Math.exp(-(t - st) * 6); if (f > 0.05) { ctx.strokeStyle = `rgba(229,82,63,${f})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 50 + 30 * (1 - f), 0, Math.PI * 2); ctx.stroke(); } }
+    P.arrive.forEach((a, i) => {
+      const s = tw(t, a, 0.4, ease.outBack); if (s <= 0) return;
+      const [hx, hy] = homes[i];
+      const g = P.gulps[i];
+      const mouth = t > g - 0.4 && t < g + 0.2 ? Math.sin(Math.PI * clamp((t - (g - 0.4)) / 0.6)) : 0;
+      neuStory(ctx, hx, hy - 10 + (1 - s) * 60, 62 * s, i, { mouth });
     });
-    // an eater rises from the bottom and catches tagged germs
-    const rise = tw(t, G8.catches[0] - 1.2, 0.8);
-    const near = G8.catches.find((c) => t >= c - 0.45 && t < c + 0.15);
-    eater(ctx, 540, lerp(1600, 1260, rise), 150, t, { mouth: near ? Math.sin(Math.PI * clamp((t - (near - 0.45)) / 0.6)) : 0, happy: t > G8.catches[2] + 0.2, seed: 800 });
-    if (t > G8.sticks[0]) label(ctx, 'tagged', 540, 470, { size: 30, col: SB.red, alpha: tw(t, G8.sticks[0], 0.3) * (1 - tw(t, G8.catches[0] - 0.8, 0.4)) });
-    const cheer = t > G8.catches[2];
-    Ch.claude(ctx, { x: 150, y: 1450, s: 0.42, eyes: cheer ? 'happy' : 'normal', look: 0.6, armL: cheer ? 1.3 : 0.2, armR: cheer ? 1.3 + 0.3 * Math.sin(t * 9) : 0.3, blush: 0.5, mouth: cheer ? 'open' : 'none' });
+    if (t > P.arrive[0]) label(ctx, 'neutrophils', 500, 1270, { size: 28, alpha: tw(t, P.arrive[0], 0.4) * (1 - tw(t, P.macro, 0.3)) });
+    // the macrophage rolls in
+    const m0 = tw(t, P.macro, 0.8);
+    if (m0 > 0) { eater(ctx, lerp(1200, 760, m0), 620, 120, t, { happy: true, look: -0.6 }); label(ctx, 'macrophage', lerp(1200, 760, m0), 470, { size: 28, col: SB.red }); }
+    Ch.claude(ctx, { x: 150, y: 1450, s: 0.42, eyes: t > P.gulps[2] ? 'happy' : 'normal', look: 0.6, lookY: -0.4, armL: 0.3, armR: t > P.gulps[2] ? 1.3 : 0.3, blush: 0.5 });
   }
 
-  // ======================= 9: memory (tech) =======================
-  function sceneMemory(ctx, t) {
-    const M = S.memory;
+  // ======================= 5: the foreman (tech) =======================
+  function sceneBoss(ctx, t) {
+    const P = S.boss;
     blueprint(ctx);
-    const x0 = 120, x1 = 960, y0 = 1180, y1 = 560;
-    crisp(ctx, (c) => { c.moveTo(x0, y1 - 20); c.lineTo(x0, y0); c.lineTo(x1, y0); }, { lw: 3 });
-    arrowHead(ctx, x1 + 6, y0, 0, 16, BP.line); arrowHead(ctx, x0, y1 - 26, -Math.PI / 2, 16, BP.line);
-    mono(ctx, 'time', x1 - 10, y0 + 46, { size: 24, color: BP.dim, align: 'right', weight: 400 });
-    mono(ctx, 'antibodies', x0 + 16, y1 - 10, { size: 24, color: BP.dim, weight: 400 });
-    const curve = (u0, u1, peak, w) => (u) => { const z = (u - u0) / (u1 - u0); return z < 0 || z > 1.6 ? 0 : peak * Math.exp(-((z - 0.6) ** 2) / w); };
-    const first = curve(0.02, 0.42, 0.25, 0.12), second = curve(0.55, 0.72, 0.95, 0.05);
-    const draw = (fn, prog, uA, uB, col, lw) => {
-      if (prog <= 0) return;
-      crisp(ctx, (c) => { for (let k = 0; k <= 120 * prog; k++) { const u = lerp(uA, uB, k / 120); const x = lerp(x0, x1, u), y = y0 - fn(u) * (y0 - y1); k ? c.lineTo(x, y) : c.moveTo(x, y); } }, { stroke: col, lw });
-    };
-    draw(first, tw(t, M.first0, M.first1 - M.first0), 0, 0.52, BP.line, 4);
-    draw(second, tw(t, M.second0, M.second1 - M.second0), 0.52, 1, BP.acc, 5);
-    mono(ctx, '1st time: slow, small', 150, y0 - 330, { size: 24, color: BP.line, weight: 400, alpha: tw(t, M.first1 - 0.5, 0.4) });
-    if (t > M.big) mono(ctx, 'next time: fast, strong', 520, y1 + 20, { size: 26, color: BP.acc, alpha: tw(t, M.big, 0.3) });
-    // memory cell saved
-    const sv = t < M.save ? 0 : tw(t, M.save, 0.35, ease.outBack);
-    if (sv > 0.001) {
-      ctx.save(); ctx.translate(540, 1330); ctx.scale(sv, sv);
-      box(ctx, -250, -50, 500, 100, 50, { stroke: BP.acc, lw: 3.5, fill: 'rgba(224,100,90,0.12)' });
-      neutrophil(ctx, -190, 0, 28);
-      mono(ctx, 'memory cell saved', 30, 10, { size: 30, color: BP.line, align: 'center' });
-      ctx.restore();
-    }
-    if (t > M.big) { const f = Math.exp(-(t - M.big) * 3); const px = lerp(x0, x1, 0.55 + 0.6 * 0.17), py = y0 - 0.95 * (y0 - y1); crisp(ctx, (c) => c.arc(px, py, 20 + 60 * (1 - f), 0, Math.PI * 2), { stroke: BP.acc, lw: 3, alpha: f }); }
+    const mx = 500, my = 620;
+    // the macrophage (tech outline)
+    crisp(ctx, (c) => { for (let j = 0; j <= 40; j++) { const a = (j / 40) * 6.283, r = 110 * (1 + 0.08 * Math.sin(a * 5 + t * 2)); j ? c.lineTo(mx + Math.cos(a) * r, my + Math.sin(a) * r * 0.85) : c.moveTo(mx + Math.cos(a) * r, my + Math.sin(a) * r * 0.85); } c.closePath(); }, { lw: 3.5, fill: 'rgba(232,236,255,0.08)' });
+    crisp(ctx, (c) => c.ellipse(mx - 10, my + 5, 40, 30, 0.3, 0, Math.PI * 2), { lw: 2.5, fill: 'rgba(224,100,90,0.3)' });
+    label(ctx, 'macrophage', mx, my - 130, { size: 28, col: BP.line, bg: 'rgba(15,22,64,0.9)' });
+    // three workers
+    const W3 = [{ x: 200, y: 1150, name: 'fibroblast' }, { x: 500, y: 1240, name: 'skin cell' }, { x: 800, y: 1150, name: 'vessel cell' }];
+    W3.forEach((w, i) => {
+      const s0 = P.signals[i], on = tw(t, P.wake[i], 0.3);
+      // signal: dashed line + travelling dot
+      const k = tw(t, s0, P.wake[i] - s0, ease.linear || ((x) => x));
+      if (t > s0) {
+        crisp(ctx, (c) => { c.moveTo(mx, my + 100); c.lineTo(lerp(mx, w.x, k), lerp(my + 100, w.y - 80, k)); }, { stroke: BP.acc, lw: 3, dash: [8, 10] });
+        if (k < 1) crisp(ctx, (c) => c.arc(lerp(mx, w.x, k), lerp(my + 100, w.y - 80, k), 10, 0, Math.PI * 2), { stroke: BP.acc, fill: BP.acc });
+      }
+      const col = on > 0.5 ? BP.acc : BP.line;
+      const bob = on > 0 ? Math.sin((t - P.wake[i]) * 8) * 6 * (1 - tw(t, P.wake[i] + 0.6, 0.5)) : 0;
+      if (i === 0) crisp(ctx, (c) => { c.moveTo(w.x - 90, w.y + bob); c.quadraticCurveTo(w.x, w.y - 50 + bob, w.x + 90, w.y + bob); c.quadraticCurveTo(w.x, w.y + 50 + bob, w.x - 90, w.y + bob); }, { stroke: col, lw: 3.5, fill: on > 0.5 ? 'rgba(224,100,90,0.2)' : null });
+      if (i === 1) box(ctx, w.x - 60, w.y - 45 + bob, 120, 90, 14, { stroke: col, lw: 3.5, fill: on > 0.5 ? 'rgba(224,100,90,0.2)' : null });
+      if (i === 2) crisp(ctx, (c) => { c.moveTo(w.x - 80, w.y - 30 + bob); c.lineTo(w.x + 80, w.y - 30 + bob); c.moveTo(w.x - 80, w.y + 30 + bob); c.lineTo(w.x + 80, w.y + 30 + bob); }, { stroke: col, lw: 3.5 });
+      label(ctx, w.name, w.x, w.y + 110, { size: 26, col: BP.line, bg: 'rgba(15,22,64,0.9)' });
+      if (on > 0) mono(ctx, ['build!', 'close!', 'grow!'][i], w.x, w.y - 90, { size: 30, color: BP.acc, align: 'center', alpha: on });
+    });
+    mono(ctx, 'growth factors', 860, my + 20, { size: 24, color: BP.acc, align: 'right', weight: 400, alpha: tw(t, P.signals[0], 0.4) });
   }
 
-  // ======================= 10: next: your skin (story) =======================
+  // ======================= 6: closing the gap (story) =======================
+  function sceneCrawl(ctx, t) {
+    const P = S.crawl;
+    storybook(ctx);
+    const y0 = 900, bh = 70, bw = 110, gapL = 230, gapR = 770;
+    // wound bed below
+    G.rrect(ctx, 60, y0 + bh + 10, 880, 300, 20, { fill: '#F6C6BC', seed: 840, lw: 4, hatch: { color: 'rgba(122,90,58,0.12)', gap: 10 } });
+    mono(ctx, 'wound bed', 500, y0 + bh + 180, { size: 26, color: SB.ink, align: 'center', weight: 400 });
+    // fixed skin on both sides
+    for (let x = 60; x < gapL; x += bw + 6) G.rrect(ctx, x, y0, Math.min(bw, gapL - x), bh, 10, { fill: SB.s2, seed: 850 + x, lw: 4 });
+    for (let x = gapR; x < 940; x += bw + 6) G.rrect(ctx, x, y0, Math.min(bw, 940 - x), bh, 10, { fill: SB.s2, seed: 860 + x, lw: 4 });
+    // new cells crawl in from both edges, alternating
+    const nL = [gapL + 6, gapL + 6 + 70, gapL + 6 + 140, gapL + 6 + 210], nR = [gapR - 76, gapR - 146, gapR - 216, gapR - 286];
+    P.steps.forEach((s, i) => {
+      const k = tw(t, s - 0.5, 0.5); if (k <= 0) return;
+      const left = i % 2 === 0, j = i >> 1;
+      const tx = left ? nL[j] : nR[j], sx = left ? gapL - 70 : gapR;
+      const x = lerp(sx, tx, k);
+      G.rrect(ctx, x, y0 + 6, 66, bh - 6, 14, { fill: '#F6C6BC', seed: 870 + i, lw: 3.5 });
+      ctx.fillStyle = SB.ink; ctx.beginPath(); ctx.arc(x + 24, y0 + 32, 3, 0, Math.PI * 2); ctx.arc(x + 42, y0 + 32, 3, 0, Math.PI * 2); ctx.fill();
+    });
+    // the scab lid on top
+    const lid = []; for (let j = 0; j <= 20; j++) { const x = lerp(gapL - 40, gapR + 40, j / 20); lid.push([x, y0 - 6 - Math.sin((j / 20) * Math.PI) * 60]); }
+    for (let j = 20; j >= 0; j--) { const x = lerp(gapL - 40, gapR + 40, j / 20); lid.push([x, y0 + 2]); }
+    const lift = tw(t, P.closed, 0.8);
+    ctx.save(); ctx.translate(0, -lift * 120); ctx.globalAlpha = 1 - 0.5 * lift;
+    G.shape(ctx, lid, { fill: '#8A5A3E', seed: 880, lw: 4, hatch: { color: 'rgba(243,235,217,0.25)', gap: 9 } });
+    ctx.restore();
+    label(ctx, 'scab', 500, 760 - lift * 120, { size: 28 });
+    label(ctx, 'new skin cells crawl in', 500, 1330, { size: 28, alpha: tw(t, P.steps[0], 0.4) });
+    if (lift > 0) label(ctx, 'gap closed', 500, 640, { size: 32, col: SB.red, alpha: lift });
+    Ch.claude(ctx, { x: 850, y: 1450, s: 0.42, eyes: lift > 0 ? 'happy' : 'focus', look: -0.6, lookY: -0.5, armL: lift > 0 ? 1.3 : 0.3, armR: lift > 0 ? 1.3 + 0.3 * Math.sin(t * 9) : 0.3, blush: 0.5, mouth: lift > 0 ? 'open' : 'none' });
+  }
+
+  // ======================= 7: new tissue (tech) =======================
+  function sceneFill(ctx, t) {
+    const P = S.fill;
+    blueprint(ctx);
+    skinLayers(ctx, 1, { labels: 0 });
+    const { surf, cx, depth } = SK, half = SK.half;
+    const pk = tw(t, P.pink, 0.8);
+    // fibres stack from the bottom of the V
+    P.fibres.forEach((f, i) => {
+      const k = tw(t, f, 0.45); if (k <= 0) return;
+      const y = depth - 30 - i * 36, hw = half * ((depth - y) / (depth - surf)) - 8;
+      crisp(ctx, (c) => { c.moveTo(cx - hw, y); for (let x = -hw; x <= -hw + 2 * hw * k; x += 8) c.lineTo(cx + x, y + Math.sin(x * 0.12 + i) * 5); }, { stroke: BP.line, lw: 2.5 });
+    });
+    // sprouting capillary loops
+    P.sprouts.forEach((s, i) => {
+      const k = tw(t, s, 0.6); if (k <= 0) return;
+      const x = cx + (i - 1) * 60, yb = 975, ht = 170 * k;
+      crisp(ctx, (c) => { c.moveTo(x - 10, yb); c.lineTo(x - 10, yb - ht); c.arc(x, yb - ht, 10, Math.PI, 0); c.lineTo(x + 10, yb); }, { stroke: BP.acc, lw: 3 });
+    });
+    if (pk > 0) { ctx.save(); ctx.globalAlpha = 0.28 * pk; ctx.fillStyle = BP.acc; ctx.beginPath(); ctx.moveTo(cx - half, surf); ctx.lineTo(cx, depth); ctx.lineTo(cx + half, surf); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    label(ctx, 'collagen', 210, 860, { size: 28, col: BP.line, bg: 'rgba(15,22,64,0.9)', alpha: tw(t, P.fibres[0], 0.4) });
+    label(ctx, 'new vessels', 800, 860, { size: 28, col: BP.acc, bg: 'rgba(15,22,64,0.9)', alpha: tw(t, P.sprouts[0], 0.4) });
+    if (pk > 0) { label(ctx, 'granulation tissue', 500, 560, { size: 32, col: BP.acc, bg: 'rgba(15,22,64,0.9)', alpha: pk }); mono(ctx, 'why a healing wound looks pink', 500, 615, { size: 24, color: BP.line, align: 'center', weight: 400, alpha: pk }); }
+    mono(ctx, 'fibroblasts at work', 500, 1400, { size: 24, color: BP.dim, align: 'center', weight: 400 });
+  }
+
+  // ======================= 8: the drawstring (story) =======================
+  function scenePull(ctx, t) {
+    const P = S.pull;
+    storybook(ctx);
+    const n = P.tugs.filter((g) => t >= g).length;
+    const last = P.tugs[n - 1];
+    const gap0 = 420, gap = lerp(gap0, 120, (n + (last ? tw(t, last, 0.35, ease.outBack) - 1 : 0)) / 3);
+    const cy = 960, lx = 500 - gap / 2, rx = 500 + gap / 2;
+    // the two skin edges
+    G.rrect(ctx, 40, cy - 140, lx - 40, 280, 22, { fill: SB.s2, seed: 901, lw: 4.5, hatch: { color: 'rgba(122,90,58,0.15)', gap: 9 } });
+    G.rrect(ctx, rx, cy - 140, 960 - rx, 280, 22, { fill: SB.s2, seed: 902, lw: 4.5, hatch: { color: 'rgba(122,90,58,0.15)', gap: 9 } });
+    // ropes and three red puller cells in the gap
+    const jerk = last ? Math.exp(-(t - last) * 6) : 0;
+    [-80, 0, 80].forEach((dy, i) => {
+      const y = cy + dy;
+      ctx.strokeStyle = SB.wood; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(lx, y); ctx.lineTo(rx, y); ctx.stroke();
+      const x = 500, sq = 1 + 0.25 * jerk;
+      ctx.save(); ctx.translate(x, y); ctx.scale(sq, 1 / sq);
+      G.ellipse(ctx, 0, 0, Math.min(34, gap / 2 - 6), 22, { fill: '#F2A79A', seed: 910 + i, lw: 3 });
+      ctx.restore();
+      ctx.fillStyle = SB.ink; ctx.beginPath(); ctx.arc(x - 8, y - 4, 3, 0, Math.PI * 2); ctx.arc(x + 8, y - 4, 3, 0, Math.PI * 2); ctx.fill();
+    });
+    label(ctx, 'myofibroblasts', 500, cy + 230, { size: 28 });
+    mono(ctx, `gap ${Math.round(gap / 4.2)}%`, 500, 700, { size: 40, color: SB.red, align: 'center' });
+    if (t > P.done) label(ctx, 'wound contraction', 500, 1320, { size: 30, col: SB.red, alpha: tw(t, P.done, 0.4) });
+    Ch.claude(ctx, { x: 150, y: 1450, s: 0.42, eyes: n ? 'focus' : 'normal', look: 0.6, lookY: -0.4, armL: 0.6 + 0.4 * jerk, armR: 0.6 + 0.4 * jerk, blush: 0.5 });
+  }
+
+  // ======================= 9: the scar (tech) =======================
+  function sceneScar(ctx, t) {
+    const P = S.scar;
+    blueprint(ctx);
+    const x0 = 140, x1 = 900, y0 = 1250, y1 = 640;
+    const Y = (p) => lerp(y0, y1, p / 100);
+    crisp(ctx, (c) => { c.moveTo(x0, y1 - 40); c.lineTo(x0, y0); c.lineTo(x1 + 20, y0); }, { lw: 3 });
+    arrowHead(ctx, x0, y1 - 46, -Math.PI / 2, 16, BP.line); arrowHead(ctx, x1 + 26, y0, 0, 16, BP.line);
+    mono(ctx, 'strength', x0 + 14, y1 - 50, { size: 22, color: BP.dim, weight: 400 });
+    // unhurt skin = 100 %
+    crisp(ctx, (c) => { c.moveTo(x0, Y(100)); c.lineTo(x1, Y(100)); }, { lw: 2.5, dash: [10, 10], stroke: BP.line });
+    mono(ctx, 'unhurt skin 100%', x1, Y(100) - 14, { size: 24, color: BP.line, align: 'right', weight: 400 });
+    const D = [['1 wk', 3], ['3 wk', 20], ['3 mo', 50], ['1 yr', 80]];
+    const xs = D.map((_, i) => lerp(x0 + 90, x1 - 40, i / 3));
+    D.forEach(([lab, p], i) => {
+      const k = tw(t, P.pts[i], 0.4, ease.outBack); if (k <= 0) return;
+      if (i > 0) { const kk = tw(t, P.pts[i] - 0.4, 0.4); crisp(ctx, (c) => { c.moveTo(xs[i - 1], Y(D[i - 1][1])); c.lineTo(lerp(xs[i - 1], xs[i], kk), lerp(Y(D[i - 1][1]), Y(p), kk)); }, { stroke: BP.acc, lw: 4 }); }
+      crisp(ctx, (c) => c.arc(xs[i], Y(p), 12 * k, 0, Math.PI * 2), { stroke: BP.acc, fill: BP.acc });
+      mono(ctx, `${p}%`, xs[i], Y(p) - 26, { size: 30, color: BP.acc, align: 'center', alpha: clamp(k) });
+      mono(ctx, lab, xs[i], y0 + 44, { size: 24, color: BP.line, align: 'center', weight: 400, alpha: clamp(k) });
+    });
+    const ce = tw(t, P.ceiling, 0.5);
+    if (ce > 0) { crisp(ctx, (c) => { c.moveTo(x0, Y(80)); c.lineTo(lerp(x0, x1, ce), Y(80)); }, { stroke: BP.acc, lw: 2.5, dash: [6, 8] }); }
+    if (t > P.stamp) { label(ctx, 'scar tissue: no hair, no sweat glands', 520, 1390, { size: 26, col: BP.line, bg: 'rgba(15,22,64,0.9)', alpha: tw(t, P.stamp, 0.4) }); }
+  }
+
+  // ======================= 10: next: your kidneys (story) =======================
   function sceneNext(ctx, t) {
     const X = S.next;
     storybook(ctx);
-    // the skin wall: 12 bricks, 3 rows of 4
-    const bw = 210, bh = 90, wx = 540 - 2 * bw - 10, wy = 1000;
-    X.bricks.forEach((b, i) => {
-      const r = Math.floor(i / 4), c = i % 4;
-      const drop = t < b ? 0 : tw(t, b - 0.05, 0.3);
-      if (drop <= 0) return;
-      const x = wx + c * (bw + 6) + (r % 2 ? bw / 2 - 50 : 0), y = wy - r * (bh + 6);
-      G.rrect(ctx, x, lerp(y - 300, y, ease.outBounce(drop)), bw - 10, bh, 10, { fill: [SB.s2, '#F6C6BC', SB.s2][r], seed: 900 + i, lw: 4, hatch: { color: 'rgba(122,90,58,0.15)', gap: 8 } });
+    const bean = (cx, cy, s, seed, flip) => {
+      if (s <= 0.01) return;
+      const pts = []; for (let j = 0; j < 48; j++) { const a = (j / 48) * Math.PI * 2; let r = 1 - 0.35 * Math.max(0, Math.cos(a)) ** 3; pts.push([cx + flip * Math.cos(a) * 110 * r * s, cy + Math.sin(a) * 170 * s]); }
+      G.shape(ctx, pts, { fill: '#D98A7A', seed, lw: 4.5, hatch: { color: 'rgba(122,58,46,0.2)', gap: 9 } });
+      ctx.fillStyle = SB.ink; ctx.beginPath(); ctx.arc(cx - 22 * flip * s, cy - 30 * s, 6 * s, 0, Math.PI * 2); ctx.arc(cx + 14 * flip * s, cy - 30 * s, 6 * s, 0, Math.PI * 2); ctx.fill();
+    };
+    bean(330, 780, tw(t, X.pop[0], 0.4, ease.outBack), 960, -1);
+    bean(670, 780, tw(t, X.pop[1], 0.4, ease.outBack), 961, 1);
+    X.drops.forEach((d, i) => {
+      const k = clamp((t - d) / 0.9); if (k <= 0 || k >= 1) return;
+      const x = i % 2 ? 640 : 360, y = lerp(980, 1180, k);
+      ctx.save(); ctx.globalAlpha = 1 - k; G.ellipse(ctx, x, y, 12, 16, { fill: '#C9D6E0', seed: 970 + i, lw: 3 }); ctx.restore();
     });
-    if (t > X.bricks[11]) label(ctx, 'your skin', 540, wy + bh + 60, { size: 32 });
-    // germs bounce off the top of the wall
-    for (let i = 0; i < 3; i++) {
-      const ph = ((t - X.bricks[11]) * 0.9 + i / 3) % 1;
-      if (t < X.bricks[11]) break;
-      const x = 280 + i * 260, y = 560 + Math.abs(Math.sin(ph * Math.PI)) * -0 + (1 - Math.abs(Math.cos(ph * Math.PI))) * 180;
-      germ(ctx, x, y, 1.1, t, 20 + i);
-    }
+    if (t > X.pop[1]) label(ctx, 'your kidneys', 500, 1050, { size: 32 });
+    label(ctx, '~180 litres filtered a day', 500, 560, { size: 28, col: SB.red, alpha: tw(t, X.drops[0], 0.4) });
     const f = t < X.follow ? 0 : tw(t, X.follow, 0.4, ease.outBack);
     if (f > 0.001) {
-      ctx.save(); ctx.translate(540, 1270); ctx.scale(f, f);
+      ctx.save(); ctx.translate(500, 1270); ctx.scale(f, f);
       G.rrect(ctx, -300, -55, 600, 110, 55, { fill: SB.red, seed: 950, lw: 4 });
-      mono(ctx, 'follow for part 11', 0, 12, { size: 36, color: '#FFFDF6', align: 'center' });
+      mono(ctx, 'follow for part 12', 0, 12, { size: 36, color: '#FFFDF6', align: 'center' });
       ctx.restore();
     }
     const wave = t > X.follow;
-    Ch.claude(ctx, { x: 880, y: 1460, s: 0.42, eyes: 'happy', look: -0.5, armR: wave ? 1.4 + 0.3 * Math.sin(t * 9) : 0.4, armL: 0.2, blush: 0.6, mouth: 'smile' });
+    Ch.claude(ctx, { x: 860, y: 1460, s: 0.42, eyes: 'happy', look: -0.5, armR: wave ? 1.4 + 0.3 * Math.sin(t * 9) : 0.4, armL: 0.2, blush: 0.6, mouth: 'smile' });
   }
 
-  const DRAW = { splinter: sceneSplinter, alarm: sceneAlarm, responders: sceneResponders, eaters: sceneEaters, poster: scenePoster, node: sceneNode, antibodies: sceneAntibodies, tag: sceneTag, memory: sceneMemory, next: sceneNext };
+  const DRAW = { cut: sceneCut, plug: scenePlug, net: sceneNet, clean: sceneClean, boss: sceneBoss, crawl: sceneCrawl, fill: sceneFill, pull: scenePull, scar: sceneScar, next: sceneNext };
   function drawScene(ctx, sc, t) {
     ctx.save();
     // a slow ease-in-out push-in during each scene

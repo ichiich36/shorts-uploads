@@ -6,8 +6,18 @@ Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMEN
 story_queue.txt NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 
 ## NEUES DESIGN AB TEIL 10 (Ali, 14.12.2026: „10/10 geworden. Ab jetzt Design ändern und immer in dem Stil.“)
+## ARZT-REGELN (ab Teil 11, Pflicht)
+1. **Faktencheck:** jede Zahl und jede Aussage „Zelle X macht Y“ vor dem Rendern prüfen (Lehrbuch-Wissen, StatPearls/NCBI, Kenhub). Im Zweifel weglassen oder „about“. Zahlen mit Bezug sagen („per cell“, „per day“).
+   Bekannte Fallen: neue rote Blutkörperchen ≈ 2–3 Mio./s (nicht 11 Mio.); Antigen zum Lymphknoten bringen v. a. **dendritische Zellen**; Antikörper ≈ 2.000/s **pro Plasmazelle**; erste Antikörper erst nach 5–7 Tagen.
+2. **Echte Anatomie:** mindestens 1 Blueprint-Szene zeigt den echten Aufbau mit Fachnamen (z. B. epidermis / dermis / subcutis).
+3. **Fachwort + Alltagswort** zusammen beschriften (`scab = dried clot`, `granulation tissue` + „why a healing wound looks pink“).
+4. **„Das siehst/spürst du selbst“:** mindestens 1 Szene erklärt etwas, das der Zuschauer an sich kennt (rot, warm, Schorf, rosa Narbe, Muskelkater).
+5. **Beschriftungen mind. 24 px**, wichtige Labels 28–32 px (Handy).
+6. **Quellen** in die YouTube-Beschreibung: 1–2 Zeilen „Sources: …“ (nur Namen, keine Links mit < >).
+
 Der alte Stil (Python `tools/body/render.py`, rosa Header, Jessica/ElevenLabs) gilt **nicht mehr**. Ab Teil 11 wird jedes Video
-**genau wie Teil 10** gebaut: Vorlage `videos/HowBodyWorks_Part10_ImmuneSystem.mp4`, Quellcode `tools/body_explainer/vorlage/`.
+**genau wie Teil 11** gebaut: Vorlage `videos/HowBodyWorks_Part11_Skin.mp4`, Quellcode `tools/body_explainer/vorlage/` (= Teil 11).
+**Ab Teil 11 zusätzlich die Arzt-Regeln unten** (Ali 15.12.: „Nimm einfach das, was du empfiehlst“, Analyse in `channels/body_arzt_analyse.md`).
 Der Stil ist derselbe wie beim IT-Kanal (Ali liebt ihn). **Nicht verbessern, nicht neu erfinden, 1 zu 1 übernehmen:**
 
 | Was | Fest |
@@ -26,6 +36,7 @@ Der Stil ist derselbe wie beim IT-Kanal (Ali liebt ihn). **Nicht verbessern, nic
 | Musik | Lo-fi 90 BPM (`Genre.play('lofi')`), Fmaj7 – Em7 – Dm7 – Cmaj7, **jedes Ereignis im Bild hat einen Klick/Blip** (Zeit steht in score.js) |
 | Stimme | **Gemini TTS, Stimme Zephyr, Key `GEMINI_KEY_BODY_ICHI`** (Ali 14.12.: „nimm den hinterlegten Key für Body“). ElevenLabs Jessica nicht mehr benutzen. Ein Satz pro Szene, startet 0,35 s nach Szenenbeginn, max. 6,1 s, Musik darunter abgesenkt |
 | Inhalt | sachlich, nur erklären, wie der Körper funktioniert. **Keine medizinischen Ratschläge, keine Gesundheitstipps.** |
+| Zeit-Uhr | jede Szene hat unter dem Titel eine Uhr-Pille mit der echten Dauer des Schritts (`clock` in SCENES, z. B. `'seconds'`, `'hours – day 3'`, `'up to 1 year'`; Szene 10 `null`). Hat das Thema keinen Ablauf (z. B. Ohr), dann Größe/Menge statt Zeit (`'~1 cm'`, `'×3 million'`) |
 
 ## Kanal
 - Konto ichiichii631@gmail.com. Englisch. Rhythmus täglich 19:31 Berlin, genau 1 Teil pro Tag.
@@ -33,25 +44,25 @@ Der Stil ist derselbe wie beim IT-Kanal (Ali liebt ihn). **Nicht verbessern, nic
 - Datei: `videos/HowBodyWorks_PartN_<Topic>.mp4`.
 
 ## Serienplan
-1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones ✓ · 6 Stomach ✓ · 7 Eyes ✓ · 8 Sleep ✓ · 9 Blood ✓ · 10 Immune System (gebaut, in Queue) ·
-11 Skin · 12 Kidneys · 13 Ears · 14 Liver · 15 Nerves & Reflexes
+1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones ✓ · 6 Stomach ✓ · 7 Eyes ✓ · 8 Sleep ✓ · 9 Blood ✓ · 10 Immune System ✓ (YouTube offen) ·
+11 Skin – how a cut heals (gebaut, in Queue) · 12 Kidneys · 13 Ears · 14 Liver · 15 Nerves & Reflexes
 Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf (neues Design)
 Benötigt: Node 22+, ffmpeg, Chrome/Chromium headless (in der Cloud vorhanden). Keine npm-Pakete. Render ~4–5 min.
 0. Log unten: heute schon gepostet → nichts tun, kurz melden.
 1. Thema in 10 Schritte zerlegen (Blueprint, Bilderbuch, Blueprint, …). Ursache → Wirkung als Kette; jede Szene ein klares Bild mit 3–8 Ereignissen auf Schlägen.
-   Hook = Widerspruch oder Alltagshandlung („How do you push a door open?“) + große Zahl. Fakten kurz prüfen.
+   Hook = Widerspruch oder Alltagshandlung („How do you push a door open?“) + große Zahl. **Arzt-Regeln 1–6 oben anwenden.** Für jede Szene die echte Dauer als `clock` notieren.
 2. Arbeitsordner: `cp -r tools/body_explainer/vorlage /tmp/bodyN && cd /tmp/bodyN`.
 3. `score.js`: `SERIES` (`… · part N`), SCENES-Titel, Ereignislisten und `VO`-Texte ersetzen. Uhr, Tempo, Szenenlänge, Akkorde bleiben.
-4. `film.js`: nur die 10 Szenen-Funktionen (Abschnitt „1: …“ bis „10: …“) neu zeichnen, Helfer (`germ`, `eater`, `tcell`, `yShape`, `label`, `neutrophil`) wiederverwenden.
+4. `film.js`: nur die 10 Szenen-Funktionen (Abschnitt „1: …“ bis „10: …“) neu zeichnen, Helfer (`germ`, `eater`, `tcell`, `yShape`, `label`, `neutrophil`, `neuStory`, `platelet`, `skinLayers`) wiederverwenden. `clockPill` zeichnet die Zeit-Uhr automatisch aus `SCENES[].clock`.
    Kopf, Hintergründe, Übergänge, Farben, Schrift NICHT ändern.
 5. `song.js`: nur den Block „scene sounds“ an die neuen Ereignisse anpassen (gleiche Instrumente: woodTick, pop, ting, blip, thud, noiseSweep).
 6. Stimme: 10 Sätze (je 11–17 Wörter) in **einem** Aufruf, Modell `gemini-3.8-flash-tts`, Stimme `Zephyr`, Key `GEMINI_KEY_BODY_ICHI` (nie ausgeben).
    Prompt: `# AUDIO PROFILE: Warm, bright female science narrator…` / `### DIRECTOR'S NOTES` (Style friendly, clear, gently amazed; Pace moderate;
    „Leave a full two-second pause between the ten lines.“ „Read ONLY the transcript.“) / `#### TRANSCRIPT` mit den 10 Sätzen. Antwort ist WAV (mimeType prüfen).
    Mit `ffmpeg -af silencedetect=n=-40dB:d=0.45` die 9 längsten Pausen finden → `vo/l1.wav … l10.wav` schneiden, Stille vorne/hinten entfernen
-   (`silenceremove` + `areverse`). Satz > 6,1 s: Pause im Satz kürzen, dann `atempo` (max. 1,1). Max. 2 Aufrufe pro Video (Free Tier ~10/Tag).
+   (`silenceremove` + `areverse`). Satz > 6,1 s: Pause im Satz kürzen, dann `atempo` (max. 1,1). Max. 2 Aufrufe pro Video (Free Tier ~10/Tag). Achtung: Gemini liest manchmal eine Zeile doppelt → Abschnittslängen mit der Wortzahl vergleichen (≈ 3 Wörter/s) und Doppler weglassen.
    Satz 10 immer: „That was part N of How Your Body Works. Next: <Thema>. Follow for part N+1!“
 7. Prüfen: `node engine/render.js sheet 0 66.6 30 6 --draft` → Blatt ansehen (nichts abgeschnitten, nichts überlappt, Text lesbar).
 8. Rendern: `node song.js && node engine/render.js video && node engine/render.js mux && node engine/render.js verify`
@@ -77,6 +88,6 @@ Benötigt: Node 22+, ffmpeg, Chrome/Chromium headless (in der Cloud vorhanden). 
   aber inaktiv (Free-Plan: max. 2 aktive Szenarien) → nur auf Wunsch des Nutzers ausführen.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-13 19:31 Teil 8 Sleep gebaut + über Buffer gepostet (67,2 s, 473 Credits): YouTube HtDF7C01TJY, TikTok 6b1ee58b5f81751efe2322fc, IG 6b1ee598409ff95798888809.
-- 2026-12-14 19:31 Teil 9 Blood gebaut + über Buffer gepostet (67,7 s, 492 Credits): YouTube bBTQngiosC4, TikTok 7719230521955470605, IG Dg8HVKvvdxP, alle sent. ~6.830 Credits übrig.
 - 2026-12-14 22:15 Teil 10 Immune System im NEUEN Design gebaut (66,7 s, Gemini Zephyr), von Ali abgenommen („10/10“), liegt in body_queue.txt → postet der Lauf am 15.12.
+- 2026-12-15 Arzt-Analyse: Teil 10 korrigiert (dendritic cells, „each … per second“) + neu gerendert; Teil 11 Skin (66,7 s, Zeit-Uhr, Anatomie) gebaut und in body_queue.txt hinter Teil 10. Vorlage = Teil 11.
+- 2026-12-15 19:34 Teil 10 Immune System aus Queue über Buffer gepostet (66,7 s): TikTok 7719600696890297614 + IG Dg-r3W8KON8 sent, YouTube abgelehnt („daily posting limit“) → später mit "only": ["youtube"] nachholen, nicht TikTok/IG erneut.

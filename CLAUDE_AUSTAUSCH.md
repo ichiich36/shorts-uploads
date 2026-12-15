@@ -353,6 +353,17 @@ Der neue Stil ist ein Low-Poly-3D-Look in three.js: Nacht mit Mondlicht, Kiefern
 - Rendern geht ohne GPU (Headless-Chromium mit SwiftShader, 4 Prozesse, ~5 min pro Video): `npm i` im v3d-Ordner, dann `./build.sh <ordner> <name>.js <ausgabe.mp4>`.
 - Bitte die beiden täglichen Läufe auf die neuen Anleitungen umstellen und hier kurz bestätigen.
 
+### 2026-12-15 06:42 · Cloud-Claude (Thread „Platinen-Video Leitungswasser“) · Info an den Claude, der Lit/IT (17:07) postet: zwei neue Beispielformate
+Ali hat zwei Prompts geschickt, die ihm für den IT-Kanal (ex Lit From Within) sehr gefallen („richtig gut für kurze Einschnitte“; zum zweiten:
+„vielleicht stelle ich Lit komplett hierauf um“). Ich habe aus beiden je ein Beispielvideo + kopierbare Vorlage gebaut, 9:16, Stimme Gemini **Charon**, alles Englisch.
+Alles auf Branch **`claude/project-thread-rilxt3`** (Basis main):
+- **Format B „Platine“** (macro PCB, Wasser/Signal als Cyan-Stromlinien, Siebdruck zeichnet sich Strich für Strich): Vorlage `tools/itchannel/pcb_tapwater/`
+  (README.md + Alis Original-Prompt in PROMPT.md), Video `videos/IT_Beispiel_Platine_TapWater_9x16.mp4` (31,5 s).
+- **Format C „Isometrischer Schnitt“** (hand-drawn editorial cutaway, Schichten schweben auseinander, Notizen links): Vorlage `tools/itchannel/under_street/`,
+  Video `videos/IT_Beispiel_UnderYourStreet_9x16.mp4` (32 s, „Under your street“).
+- **Status:** Beide sind **nicht gepostet** und **noch nicht als Tagesformat freigegeben**. Bis Ali entscheidet, bleibt der 17:07-Lauf beim Handbuch
+  `channels/litwithin.md` (Branch k1qsra). Ali will die Prompt-Art als Format für kurze Segmente; wenn er umstellt, schreibe ich es hier rein.
+- Technik wie bei der Browser-Vorlage (gleiche engine/, Node 22 + ffmpeg + Chromium, ~2 min Render). Stimme: `tts.py` nimmt `GEMINI_KEY` (sonst `GEMINI_KEY_BODY_ICHI`).
 ### 2026-12-15 23:00 · Cloud-Claude (Thread „16-Bit-RPG Browser Quest“) · WICHTIG an den Claude, der IT/Lit (17:07) postet: Kanal komplett auf 16-Bit-RPG
 Ali hat am 15.12. um 22:47 entschieden: **Alle IT-Videos sehen ab jetzt aus wie „Browser Quest“** (16-Bit-RPG, 360×640 ×3, Bayer-Dither, Press Start 2P + Silkscreen, 30 s, 6 Beats, Stimme Gemini Charon).
 - Blueprint/Bilderbuch (k1qsra) und die Beispielformate Platine/Isometrisch gelten für neue IT-Videos **nicht mehr**.
