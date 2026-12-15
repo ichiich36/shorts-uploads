@@ -44,8 +44,8 @@ Der Stil ist derselbe wie beim IT-Kanal (Ali liebt ihn). **Nicht verbessern, nic
 - Datei: `videos/HowBodyWorks_PartN_<Topic>.mp4`.
 
 ## Serienplan
-1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones ✓ · 6 Stomach ✓ · 7 Eyes ✓ · 8 Sleep ✓ · 9 Blood ✓ · 10 Immune System (gebaut, 15.12. fachlich korrigiert, in Queue) ·
-11 Skin – how a cut heals (gebaut, in Queue nach Teil 10) · 12 Kidneys · 13 Ears · 14 Liver · 15 Nerves & Reflexes
+1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones ✓ · 6 Stomach ✓ · 7 Eyes ✓ · 8 Sleep ✓ · 9 Blood ✓ · 10 Immune System ✓ (YouTube offen) ·
+11 Skin – how a cut heals (gebaut, in Queue) · 12 Kidneys · 13 Ears · 14 Liver · 15 Nerves & Reflexes
 Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf (neues Design)
@@ -88,6 +88,6 @@ Benötigt: Node 22+, ffmpeg, Chrome/Chromium headless (in der Cloud vorhanden). 
   aber inaktiv (Free-Plan: max. 2 aktive Szenarien) → nur auf Wunsch des Nutzers ausführen.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-14 19:31 Teil 9 Blood gebaut + über Buffer gepostet (67,7 s, 492 Credits): YouTube bBTQngiosC4, TikTok 7719230521955470605, IG Dg8HVKvvdxP, alle sent. ~6.830 Credits übrig.
 - 2026-12-14 22:15 Teil 10 Immune System im NEUEN Design gebaut (66,7 s, Gemini Zephyr), von Ali abgenommen („10/10“), liegt in body_queue.txt → postet der Lauf am 15.12.
 - 2026-12-15 Arzt-Analyse: Teil 10 korrigiert (dendritic cells, „each … per second“) + neu gerendert; Teil 11 Skin (66,7 s, Zeit-Uhr, Anatomie) gebaut und in body_queue.txt hinter Teil 10. Vorlage = Teil 11.
+- 2026-12-15 19:34 Teil 10 Immune System aus Queue über Buffer gepostet (66,7 s): TikTok 7719600696890297614 sent, IG sending, YouTube abgelehnt („daily posting limit“) → später mit "only": ["youtube"] nachholen, nicht TikTok/IG erneut.
