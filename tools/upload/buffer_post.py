@@ -21,8 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _http import request  # noqa: E402
 
 API = "https://api.buffer.com"
-NICHES = ["tech", "autos", "body", "bau", "lit"]
-YT_CATEGORY = {"tech": "28", "autos": "28", "body": "27", "bau": "27", "lit": "22"}
+NICHES = ["tech", "autos", "body", "bau", "lit", "fly"]
+YT_CATEGORY = {"tech": "28", "autos": "28", "body": "27", "bau": "27", "lit": "22", "fly": "28"}
 
 
 def gql(key, query, variables=None):
