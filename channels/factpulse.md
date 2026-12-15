@@ -23,6 +23,13 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 Teil N = höchste Nummer **mit ✓ im Serienplan** + 1 (nicht nach Dateien in videos/ zählen, Teil 17 liegt dort schon).
 Nach dem Posten hier das ✓ setzen. **Nach dem Posten von Teil 16:** Zeile `HowCarsWork_Part17_EngineOil.mp4` in `cars_queue.txt` eintragen (postet der nächste Lauf), Teil 17 dann ✓.
 
+## Musik: KEINE (15.12.)
+Teil 14 wurde auf YouTube **weltweit gesperrt**: Content-ID-Anspruch „Ancient Monuments – LowMile“ (We Are Era Music AB) auf das Musikbett
+`tools/audio/music/documentary/01_history_documentary.mp3` (Pixabay, lief seit Teil 11 unter jeder Folge). Darum:
+- Autos hat **kein Musikbett** mehr: nur Stimme + echte Effekte + Motorgeräusch (`tools/cars/sfx.py` setzt `MU` auf 0, nicht ändern).
+- Keine Bibliotheks-Musik und keine Buffer-/TikTok-/Instagram-Musik zufügen. Der gesperrte Track ist in `sfxlib` blockiert (`BLOCKED_MUSIC`).
+- Teil 15 und 17 in `videos/` sind schon ohne Musik neu gemischt (Bild unverändert).
+
 ## Stil für Auto-Fans (Ali 15.12., gilt ab Teil 16)
 Zuschauer = Auto-Enthusiast, der weiß, wie ein Motor aussieht. Vorlage: Teil 17 (`tools/cars/render.py`).
 - **Echte Bauteile statt Symbolkästen.** Motor = Schnitt mit Kolben + Ringen, Pleuel, Kurbelwelle + Gegengewicht, Nocken, Ventilen + Federn, Ölwanne
