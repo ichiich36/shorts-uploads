@@ -1,0 +1,8 @@
+frames_ts/
+frames_cel/
+tiltshift/node_modules
+still_*.png
+mix.wav
+part*.mp4
+render_*.log
+parts.txt
