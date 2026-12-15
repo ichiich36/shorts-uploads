@@ -60,8 +60,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 7. Eine Zeile in IMPROVEMENTS.md: was diesmal besser wurde.
 
 ## Serie
-01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon ✓ (gepostet 07.12.) · 06 Machu Picchu ✓ (gebaut 07.12., tools/howitwasbuilt/ep06) ·
-07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame ✓ (3D mit Tag-Nacht, 15.12., Buffer 15.12. 16:57 statt 09b, `videos/HowItWasBuilt_09_NotreDame.mp4`) · 10 Eiffel Tower · **11 Roman Aqueducts ✓ (gebaut 15.12., 3D-Nachtstil, bereit, `videos/HowItWasBuilt_11_RomanAqueducts.mp4`)** · 12 Angkor Wat
+01 Pyramids · 02 Colosseum (gebaut, nicht freigegeben) · 03 Great Wall (gebaut, nicht freigegeben) · 04 Stonehenge · 05 Parthenon · 06 Machu Picchu · 07 Hagia Sophia · 08 Petra · 09 Notre-Dame (2D gepostet 10.12., 3D eingeplant 15.12.) · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat · 13 Taj Mahal (01, 04–13 gepostet bis 14.12.) · 14 Chichen Itza (2D gebaut 14.12. als Rückfall, wird für 16.12. in 3D neu gebaut) · 15 Easter Island (Moai)
 Posten-Hinweis: Instagram-Posts lassen sich zusätzlich mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen. Nie doppelt posten.
 
 ## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
