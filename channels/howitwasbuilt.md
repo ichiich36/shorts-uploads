@@ -1,5 +1,12 @@
 # How It Was Built – Kanal-Handbuch (Bau-Kanal)
 
+> **AB 15.12.2026 NEUES FORMAT: 3D-Nachtstil** (Ali: „Die 2 Channels müssen ab jetzt in dem Stil bauen“). Gilt für alle neuen Folgen.
+> Anleitung + Vorlage: **`tools/howitwasbuilt/v3d/ANLEITUNG.md`**, Vorbild Folge 11 `tools/howitwasbuilt/v3d/ep11/` → `videos/HowItWasBuilt_11_RomanAqueducts.mp4` (66 s).
+> Was davon abweicht, ersetzt die alten Punkte unten: **kein 2D-Cartoon und kein Karim mehr** (Arbeiter = Low-Poly-Figuren mit Fackeln),
+> Nacht mit Mondlicht, Low-Poly-3D in three.js. Weiter gültig: Englisch, 190–215 Wörter, > 62 s, Stimme Sadachbia (Bau-Key), Untertitel unten,
+> Titel ohne Kasten, Text synchron, „alles steht auf etwas und ergibt Sinn“, Details, die erklären wie es funktioniert, −14 LUFS, erst Standbilder prüfen.
+> Folge 11 wurde noch mit Kokoro bm_fable vertont (Ali hat sie so gesehen). Die 2D-Engine (stil-v2, epNN/film.js) ist nur noch Archiv.
+
 Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem Nutzer (Ali), kurz.
 
 ## Kanäle
@@ -10,7 +17,7 @@ Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem
 - Video-URL: `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/HowItWasBuilt_NN_<Thema>.mp4`.
 
 ## Format (vom Nutzer festgelegt – NICHT ändern)
-- 2D-Cartoon, 1080x1920, 30 fps, **190–215 Wörter, Video > 62 s** (TikTok zahlt erst ab 1 Minute).
+- ~~2D-Cartoon~~ 3D-Nachtstil (ab 15.12., siehe oben), 1080x1920, 30 fps, **190–215 Wörter, Video > 62 s** (TikTok zahlt erst ab 1 Minute).
 - Stimme: **AB 08.12.2026 Gemini-TTS, Stimme Sadachbia** (jüngere, lockere Variante, Probe `jung_sadachbia.mp3` in /mnt/project-files/bau-kanal/stimmproben/), nur mit dem Bau-Key (nie den Lit-From-Within-Key, Key nie ausgeben). Aufruf: `cd tools/howitwasbuilt/epNN && python3 ../vo_gemini.py vo/script.json vo` → vo/vo.wav + vo/timing.json (gleiches Format wie vo.py). Key-Env: `Bau_Gemini_API_Key`. Vorher `pip install soundfile` (fehlt im frischen Container). Getestet 09.12.: ~73 s Audio bei ~194 Wörtern, ca. 1 s Pause zwischen Sätzen. Nur reinen Text schicken, keine Regie. Free Tier: 10 Requests/Tag, Reset ~9 Uhr Berlin, eine Folge = 1 Request. Wortzeiten sind aus Pausen geschätzt: vor dem Rendern Standbilder/Lip-Sync prüfen. Danach wie gewohnt vo_clean + timing.js. Kokoro `bm_fable` (vo.py) nur noch als Notfall-Rückfall, falls Gemini ausfällt. Fertige Folgen 07/08 bleiben mit Kokoro.
   (GitHub-Release thewh1teagle/kokoro-onnx „model-files-v1.0“) nach `$KOKORO_DIR` (Standard /tmp/kok).
 - Hauptfigur **Karim**: immer gleich (runder weißer Kopf, Seil-Arme/-Beine, einfache Cartoon-Hände in Kopffarbe (seit 09.12., `hand2` in stil-v2/karim.js; keine schwarzen Gabel-Hände mehr), Kopf schattiert, Hals+Ausschnitt ein Teil,
@@ -49,7 +56,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 
 ## Serie
 01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon ✓ (gepostet 07.12.) · 06 Machu Picchu ✓ (gebaut 07.12., tools/howitwasbuilt/ep06) ·
-07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat
+07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame · 10 Eiffel Tower · **11 Roman Aqueducts ✓ (gebaut 15.12., 3D-Nachtstil, bereit, `videos/HowItWasBuilt_11_RomanAqueducts.mp4`)** · 12 Angkor Wat
 Posten-Hinweis: Instagram-Posts lassen sich zusätzlich mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen. Nie doppelt posten.
 
 ## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
