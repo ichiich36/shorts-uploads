@@ -1,18 +1,18 @@
-"""Narration script for 'How Cars Work - Part 15: Hybrid' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 17: Engine Oil' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Why does a hybrid car go silent at a red light? Part 15 of our car series."),
-    ("B", "A hybrid has two hearts: a gas engine, and an electric motor with its own battery."),
-    ("C", "At a stop, the engine simply switches off. No fuel is burned while you wait at the light."),
-    ("D", "Pulling away, the electric motor often does the work alone. It is strong right from zero, and it makes no noise."),
-    ("E", "At highway speed, the gas engine takes over, because that is where it runs most efficiently."),
-    ("F", "Need full power? A power split device lets the engine and the motor push the wheels together."),
-    ("G", "When you brake, the motor turns into a generator. Energy that would become heat charges the battery instead."),
-    ("H", "A computer decides many times every second which heart drives the car. You never feel the switch."),
-    ("I", "In city traffic, a hybrid can use up to 30 percent less fuel. And a normal hybrid never needs a plug."),
-    ("K", "Next: why do brakes squeal? Follow for part 16!"),
+    ("A", "Why does your engine need oil? Part 17 of our car series."),
+    ("B", "At 6000 RPM, every piston stops and turns around 200 times a second, and hits 60 miles per hour in between."),
+    ("C", "Steel rubbing on steel at that speed would get red hot and seize the engine in minutes."),
+    ("D", "So a pump, driven by the crankshaft, pushes oil at about 50 PSI through the filter and tiny drillings in the block."),
+    ("E", "In the main bearings, the crank never touches metal. It floats on an oil film 10 times thinner than a human hair."),
+    ("F", "Oil also cools. Jets spray it under each piston, because the top of a piston can pass 500 degrees."),
+    ("G", "And it cleans. It grabs soot and metal dust, and the filter traps the big bits. That is why old oil turns black."),
+    ("H", "5W-30 means: flows like a thin 5 on a cold morning, and protects like a 30 when hot."),
+    ("I", "What is in your engine? 0W-20 or 5W-30?"),
+    ("K", "Next: why does a manual car stall? Follow for part 18!"),
 ]
 
 
@@ -20,10 +20,10 @@ def norm(w):
     return re.sub(r"[^a-z0-9'-]", "", w.lower())
 
 
-SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "mph": 3}  # abbreviations are spoken letter by letter
+SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "mph": 3, "psi": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"15": 2, "16": 2, "30": 2}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"17": 3, "18": 2, "6000": 3, "200": 3, "60": 2, "50": 2, "10": 1, "500": 3, "5w-30": 4, "5": 1, "30": 2, "0w-20": 4}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):

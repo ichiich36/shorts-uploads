@@ -1,4 +1,4 @@
-"""Sound design for 'How Cars Work - Part 15: Hybrid'.  python3 sfx.py voice.mp3 -> mix.wav"""
+"""Sound design for 'How Cars Work - Part 17: Engine Oil'.  python3 sfx.py voice.mp3 -> mix.wav"""
 import math, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
@@ -107,31 +107,46 @@ n_ = min(len(_bed), N); MU[:n_] = _bed[:n_] * 0.35
 add(FX, thump(130, 60, 0.15), E.PART_S - 0.05, 0.5)
 for ts in (E.T['B'], E.T['C'], E.T['D'], E.T['E'], E.T['F'], E.T['G'], E.T['H'], E.T['I'], E.T['K']):
     add(FX, swell(0.5, 3000), ts - 0.4, 0.12)
-# hook: car stops at the red light, engine falls silent
-add(FX, engine(60, 25, max(1.0, E.RED_A)), 0.0, 0.18); add(FX, thump(130, 55, 0.2), E.SILENT_A, 0.4); add(FX, whoosh(0.6), E.SILENT_A - 0.3, 0.2)
-# two hearts
-add(FX, pluck(800), E.TWO_B, 0.1); add(FX, ping(1200), E.HEARTS_B, 0.14); add(FX, thump(100, 50, 0.12), E.GAS_B, 0.3)
-add(FX, ping(1000), E.MOTOR_B, 0.12); add(FX, chime(), E.BATT_B, 0.12)
-# stop: engine off
-add(FX, engine(40, 15, 0.8), E.OFF_C - 0.2, 0.15); add(FX, click(), E.OFF_C, 0.3); add(FX, chime(), E.FUEL_C, 0.12)
-# pulling away electric
-follow_tone(E.PULL_D, E.T['E'] - 0.2, lambda x: 180 + 500 * min(1, max(0, (x - E.PULL_D) / 3)), 0.05)
-add(FX, pluck(800), E.ALONE_D, 0.12); add(FX, ping(1300), E.ZERO_D, 0.12); add(FX, ping(1500), E.NOISE_D, 0.1)
-# highway
-add(FX, whoosh(0.8), E.HWY_E - 0.3, 0.2); add(FX, engine(80, 110, 2.5), E.OVER_E - 0.1, 0.12); add(FX, chime(), E.EFF_E, 0.12)
-# power split
-add(FX, thump(110, 50, 0.12), E.POWER_F, 0.3); add(FX, click(), E.SPLIT_F, 0.25); add(FX, whoosh(0.7), E.PUSH_F - 0.2, 0.22); add(FX, chime(), E.TOG_F, 0.14)
-# regen braking
-add(FX, thump(100, 50, 0.12), E.BRAKE_G, 0.3); add(FX, ping(1100), E.GEN_G, 0.12); add(FX, hiss(0.6, 1500, 5000), E.HEAT_G, 0.1); add(FX, chime(), E.CHARGES_G, 0.14)
-# computer
-add(FX, pluck(900), E.COMP_H, 0.1)
-for j in range(6):
-    add(FX, click(), E.SEC_H + j * 0.22, 0.12)
-add(FX, ping(1300), E.WHICH_H, 0.1); add(FX, chime(), E.SWITCH_H, 0.12)
-# why it matters
-add(FX, pluck(700), E.CITY_I, 0.1); add(FX, thump(130, 60, 0.15), E.PCT_I, 0.35); add(FX, chime(), E.LESS_I, 0.12); add(FX, chime(), E.PLUG_I, 0.12)
-# teaser
-add(FX, pluck(700), E.NEXT_S, 0.1); add(FX, squeal(0.7), E.SQUEAL_K, 0.12)
+# engine note follows the crank speed of the animation (firing pulses + harmonics)
+def engine_bed(t0, t1, g, base=38.0):
+    n = int((t1 - t0) * SR); i = np.arange(n)
+    f = np.interp(i, np.arange(0, n, 480), [base + 24 * E.omega(t0 + j / SR) for j in range(0, n, 480)])
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    s = 0.6 * np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph) + 0.15 * np.sign(np.sin(0.5 * ph))
+    s += 0.15 * lp(rng.standard_normal(n), 900)
+    env = np.interp(i, np.arange(0, n, 480), [min(1.0, E.omega(t0 + j / SR) / 0.8) for j in range(0, n, 480)])
+    add(FX, s * env * np.minimum(1, i / (0.1 * SR)) * np.minimum(1, (n - i) / (0.3 * SR)), t0, g)
+engine_bed(0.0, E.T['H'] - 0.1, 0.07)
+# hook: rod knock once per crank turn + grinding
+for x in np.arange(0.05, E.T['B'] - 0.1, 0.002):
+    if math.floor(E.crank(x) / (2 * math.pi)) != math.floor(E.crank(x - 0.002) / (2 * math.pi)):
+        add(FX, thump(160, 70, 0.05), x, 0.35)
+add(FX, hiss(E.T['B'] - 0.2, 2500, 7000), 0.0, 0.03)
+add(FX, beep(900, 0.1), 0.05, 0.08); add(FX, beep(900, 0.1), 0.38, 0.08)
+add(FX, thump(130, 55, 0.2), E.OIL_A, 0.4); add(FX, whoosh(0.6), E.OIL_A - 0.3, 0.2)
+# 6000 rpm / 200 stops / 60 mph
+add(FX, whine(1.0, 300, 900), E.RPM_B - 0.4, 0.05); add(FX, ping(1300), E.STOPS_B, 0.1)
+add(FX, chime(), E.N200_B, 0.12); add(FX, ping(1500), E.MPH_B, 0.12)
+# no oil: grinding, squeal, seize
+add(FX, hiss(E.SEIZE_C - E.RUB_C + 0.2, 1500, 6000), E.RUB_C, 0.08)
+add(FX, squeal(max(0.6, E.SEIZE_C - E.RED_C), 900), E.RED_C, 0.07)
+add(FX, thump(90, 35, 0.3), E.SEIZE_C, 0.6); add(FX, crackle(0.5), E.SEIZE_C, 0.25)
+# oil circuit
+add(FX, engine(40, 70, 0.9), E.T['D'] - 0.1, 0.1); add(FX, click(), E.PUMP_D, 0.25)
+follow_tone(E.PUSH_D, E.T['E'] - 0.2, lambda x: 220 + 160 * min(1, max(0, (x - E.PUSH_D) / 2)), 0.025)
+add(FX, chime(), E.PSI_D, 0.12); add(FX, pluck(800), E.FILTER_D, 0.1); add(FX, pluck(950), E.DRILL_D, 0.1)
+# bearing film
+add(FX, whoosh(0.7), E.T['E'] - 0.4, 0.18); add(FX, ping(1100), E.FLOAT_E, 0.12); add(FX, chime(), E.TEN_E, 0.14)
+# cooling
+add(FX, hiss(1.2, 2000, 7000), E.JETS_F, 0.06); add(FX, thump(110, 50, 0.12), E.DEG_F, 0.3)
+# cleaning
+add(FX, pluck(700), E.SOOT_G, 0.1); add(FX, whoosh(0.7), E.FILTER_G - 0.4, 0.18); add(FX, thump(100, 50, 0.12), E.BLACK_G, 0.3)
+# 5W-30
+add(FX, thump(130, 60, 0.15), E.VISC_H, 0.35); add(FX, ping(1500), E.FLOWS_H, 0.1); add(FX, ping(1000), E.HOT_H, 0.1)
+# question
+add(FX, pluck(800), E.OW20_I, 0.12); add(FX, pluck(1000), E.W530_I, 0.12)
+# teaser: stall
+add(FX, engine(30, 8, max(0.6, E.STALL_K - E.T['K'] + 0.3), 0.3), E.T['K'], 0.15); add(FX, thump(100, 40, 0.2), E.STALL_K, 0.35)
 add(FX, pluck(800), E.FOLLOW_S - 0.45, 0.1, -0.4); add(FX, pluck(900), E.FOLLOW_S - 0.3, 0.1, 0.4)
 add(FX, chime(), E.FOLLOW_S, 0.22)
 voice = np.zeros(N)
