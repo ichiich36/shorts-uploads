@@ -42,32 +42,38 @@ for (const s of SCENES) {
 }
 
 // ---------- scene sounds (each one is an event in score.js) ----------
-const { splinter, alarm, responders, eaters, poster, nodeS, anti, tag, memory, next, m } = sc;
-put(I.thud(90, 0.06), splinter.poke, 0.35, 0, 0.1);
-put(I.pop(1300, 41), splinter.germs, 0.3, 0, 0.1);
-splinter.doubles.forEach((t, i) => put(blip(PENTA[i % PENTA.length], { bend: 2 }), t, 0.24, -0.3 + i * 0.12));
-alarm.rings.forEach((t, i) => put(I.ting(86 - i * 2), t, 0.16, 0, 0.4));
-put(I.noiseSweep(alarm.widen1 - alarm.widen0, 400, 2000, { q: 1, pink: true, seed: 71 }), alarm.widen0, 0.06, 0, 0);
-alarm.words.forEach((t, i) => put(blip(PENTA[2 + i], { dur: 0.2 }), t, 0.24, [-0.3, 0, 0.3][i]));
-responders.squeeze.forEach((t, i) => put(I.pop(900 + i * 150, 60 + i), t, 0.3, -0.3 + i * 0.2, 0.15));
-put(I.ting(84), responders.arrive, 0.16, 0, 0.4);
-eaters.gulps.forEach((t, i) => { put(I.pop(700 + i * 60, 80 + i), t, 0.32, -0.2 + i * 0.08, 0.1); put(blip(PENTA[i % 5], { dur: 0.14, bend: -3 }), t + 0.05, 0.14, 0, 0.2); });
-put(blip(m('G4'), { dur: 0.4, bend: 4 }), eaters.digest, 0.2, 0, 0.4);
-put(blip(m('E5'), { dur: 0.3 }), poster.show, 0.22, 0, 0.3);
-put(I.noiseSweep(poster.go1 - poster.go0, 800, 2500, { q: 1.2, pink: true, seed: 72 }), poster.go0, 0.05, 0, 0);
-put(I.ting(88), poster.arrive, 0.18, 0, 0.4);
-nodeS.scans.forEach((t, i) => put(I.woodTick(1.4 + (i % 3) * 0.15), t, 0.24, -0.35 + i * 0.1, 0));
-put(I.ting(84), nodeS.match, 0.2, 0, 0.5);
-nodeS.clones.forEach((t, i) => put(blip(PENTA[3 + i], { dur: 0.18 }), t, 0.22, 0, 0.3));
-anti.ticks.forEach((t, i) => put(I.woodTick(2 + (i % 4) * 0.1), t, 0.14, -0.4 + (i % 5) * 0.2, 0));
-tag.sticks.forEach((t, i) => put(I.pop(1600 + i * 100, 90 + i), t, 0.26, -0.3 + i * 0.12, 0.1));
-tag.catches.forEach((t, i) => { put(I.pop(700, 95 + i), t, 0.32, 0, 0.1); put(blip(PENTA[4 + i], { dur: 0.2 }), t + 0.05, 0.16, 0, 0.3); });
-put(blip(m('C5'), { dur: 0.3 }), memory.save, 0.22, 0, 0.3);
-put(I.ting(88), memory.big, 0.2, 0, 0.4);
-next.bricks.forEach((t, i) => put(I.woodTick(1 + (i % 4) * 0.12), t, 0.28, -0.3 + (i % 4) * 0.2, 0.1));
+const { cut, plug, net, clean, boss, crawl, fill, pull, scar, next, m } = sc;
+put(I.noiseSweep(cut.slice1, 2500, 7000, { q: 2, pink: false, seed: 70 }), 0.05, 0.08, 0, 0);
+cut.drops.forEach((t, i) => put(blip(PENTA[i], { dur: 0.14, bend: 3 }), t, 0.22, -0.2 + i * 0.2));
+cut.layers.forEach((t, i) => put(I.woodTick(1.2 + i * 0.15), t, 0.26, 0, 0.05));
+for (let k = 0; k < 20; k++) put(I.woodTick(2.2), cut.count0 + (k / 20) * (cut.count1 - cut.count0), 0.08, 0, 0);
+put(I.ting(84), cut.count1, 0.18, 0, 0.4);
+put(I.noiseSweep(0.6, 300, 1500, { q: 1, pink: true, seed: 71 }), plug.squeeze, 0.07, 0, 0);
+plug.platelets.forEach((t, i) => put(I.pop(1200 + i * 80, 40 + i), t, 0.28, -0.3 + i * 0.08, 0.1));
+put(I.ting(88), plug.done, 0.18, 0, 0.4);
+net.threads.forEach((t, i) => put(blip(PENTA[i % PENTA.length], { dur: 0.12 }), t, 0.16, -0.4 + (i % 5) * 0.2, 0.2));
+put(I.thud(70, 0.08), net.scab, 0.3, 0, 0.1);
+clean.arrive.forEach((t, i) => put(I.pop(900 + i * 150, 60 + i), t, 0.3, -0.3 + i * 0.3, 0.15));
+clean.gulps.forEach((t, i) => { put(I.pop(700, 80 + i), t, 0.32, 0, 0.1); put(blip(PENTA[i], { dur: 0.14, bend: -3 }), t + 0.05, 0.14, 0, 0.2); });
+put(blip(m('G4'), { dur: 0.4, bend: 4 }), clean.macro, 0.2, 0, 0.4);
+boss.signals.forEach((t, i) => put(I.noiseSweep(0.5, 800, 2500, { q: 1.2, pink: true, seed: 72 + i }), t, 0.05, -0.4 + i * 0.4, 0));
+boss.wake.forEach((t, i) => put(blip(PENTA[3 + i], { dur: 0.2 }), t, 0.24, -0.4 + i * 0.4, 0.3));
+put(I.ting(86), boss.done, 0.16, 0, 0.4);
+crawl.steps.forEach((t, i) => put(I.woodTick(1 + (i % 4) * 0.12), t, 0.28, i % 2 ? 0.3 : -0.3, 0.1));
+put(I.ting(88), crawl.closed, 0.2, 0, 0.5);
+fill.fibres.forEach((t, i) => put(I.woodTick(1.6 + (i % 3) * 0.1), t, 0.18, -0.3 + (i % 4) * 0.2, 0));
+fill.sprouts.forEach((t, i) => put(blip(PENTA[4 + i], { dur: 0.25, bend: 2 }), t, 0.2, 0, 0.3));
+put(I.ting(84), fill.pink, 0.16, 0, 0.4);
+pull.tugs.forEach((t, i) => { put(I.thud(80 + i * 10, 0.06), t, 0.34, 0, 0.1); put(blip(PENTA[i + 1], { dur: 0.2 }), t + 0.05, 0.14, 0, 0.3); });
+put(I.ting(88), pull.done, 0.18, 0, 0.4);
+scar.pts.forEach((t, i) => put(blip(PENTA[i * 2 % PENTA.length], { dur: 0.2 }), t, 0.22, -0.3 + i * 0.2, 0.3));
+put(I.noiseSweep(0.5, 600, 3000, { q: 1, pink: true, seed: 80 }), scar.ceiling, 0.05, 0, 0);
+put(blip(m('C5'), { dur: 0.3 }), scar.stamp, 0.2, 0, 0.3);
+next.pop.forEach((t, i) => put(I.pop(900 + i * 200, 90 + i), t, 0.32, i ? 0.3 : -0.3, 0.1));
+next.drops.forEach((t, i) => put(blip(PENTA[5 + (i % 3)], { dur: 0.12, bend: -2 }), t, 0.14, i % 2 ? 0.3 : -0.3, 0.3));
 put(I.ting(84), next.follow, 0.18, 0, 0.5);
 
-// ---------- voiceover (male, Gemini TTS) with the music ducked under it ----------
+// ---------- voiceover (female, Gemini TTS Zephyr) with the music ducked under it ----------
 const voice = bus();
 for (const l of sc.VO) { const x = MIX.loadAudio(path.join(__dirname, l.file), { at: l.at, length: DURATION }); for (let i = 0; i < N; i++) { voice.L[i] += x.L[i] || 0; voice.R[i] += x.R[i] || 0; } }
 MIX.duck([drums, bass, pad, keys, sfx], voice, { depth: 0.45 });

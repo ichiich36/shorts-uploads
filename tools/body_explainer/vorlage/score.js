@@ -1,4 +1,4 @@
-// THE SCORE: How Your Body Works, part 10: the immune system. 9:16, 10 scenes x 10 beats at 90 BPM = 66.7 s.
+// THE SCORE: How Your Body Works, part 11: skin, how a cut heals. 9:16, 10 scenes x 10 beats at 90 BPM = 66.7 s.
 // Same fixed look as the IT channel template (tools/itchannel/browser_explainer). Every click/blip is an event here.
 (function () {
   const node = typeof require !== 'undefined';
@@ -17,19 +17,20 @@
   const N_SCENES = 10;
   const BARS = (N_SCENES * SCENE_BEATS) / 4; // 25
   const DURATION = T(BARS);
-  const SERIES = 'how your body works · part 10';
+  const SERIES = 'how your body works · part 11';
 
+  // doctor's view: every scene carries a clock pill, so the viewer feels the real time scale of healing
   const SCENES = [
-    { id: 'splinter', title: 'a splinter', kind: 'tech' },
-    { id: 'alarm', title: 'the alarm', kind: 'story' },
-    { id: 'responders', title: 'first responders', kind: 'tech' },
-    { id: 'eaters', title: 'the big eaters', kind: 'story' },
-    { id: 'poster', title: 'the wanted poster', kind: 'tech' },
-    { id: 'node', title: 'the lymph node', kind: 'story' },
-    { id: 'antibodies', title: 'antibodies', kind: 'tech' },
-    { id: 'tag', title: 'tag and catch', kind: 'story' },
-    { id: 'memory', title: 'memory', kind: 'tech' },
-    { id: 'next', title: 'next: your skin', kind: 'story' },
+    { id: 'cut', title: 'a cut', kind: 'tech', clock: '0 s' },
+    { id: 'plug', title: 'the plug', kind: 'story', clock: 'seconds' },
+    { id: 'net', title: 'the fibrin net', kind: 'tech', clock: 'minutes' },
+    { id: 'clean', title: 'clean-up crew', kind: 'story', clock: 'hours – day 3' },
+    { id: 'boss', title: 'the foreman', kind: 'tech', clock: 'day 2 – 3' },
+    { id: 'crawl', title: 'closing the gap', kind: 'story', clock: 'day 1 – 7' },
+    { id: 'fill', title: 'new tissue', kind: 'tech', clock: 'day 3 – week 3' },
+    { id: 'pull', title: 'the drawstring', kind: 'story', clock: 'day 5 – week 3' },
+    { id: 'scar', title: 'the scar', kind: 'tech', clock: 'up to 1 year' },
+    { id: 'next', title: 'next: your kidneys', kind: 'story', clock: null },
   ].map((s, i) => ({ ...s, i, t0: i * SCENE_BEATS * BEAT, t1: (i + 1) * SCENE_BEATS * BEAT, in: i === 0 ? 'none' : i % 2 ? 'wipe' : 'cut' }));
   const at = (k, beats) => SCENES[k].t0 + beats * BEAT;
   const WIPE = 0.55;
@@ -43,46 +44,43 @@
     Cmaj7: { notes: ['E3', 'G3', 'B3', 'C4'], bass: 'C2' },
   }, Array.from({ length: BARS }, (_, b) => [b, 0, 4, b === BARS - 1 ? 'Fmaj7' : ['Fmaj7', 'Em7', 'Dm7', 'Cmaj7'][b % 4]]));
   const PENTA = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'].map(m);
-  const rng = U.mulberry32(10);
 
-  // 1 splinter: it pokes in, germs appear and double
-  const splinter = { poke: at(0, 0.5), germs: at(0, 1.5), doubles: [3, 4, 5, 6, 7, 8].map((b) => at(0, b)) };
-  splinter.germPos = Array.from({ length: 64 }, (_, i) => ({ a: rng() * Math.PI * 2, r: 30 + Math.sqrt(rng()) * 150, s: rng() }));
-  // 2 alarm: bell rings, vessel widens, three words
-  const alarm = { rings: [1, 2, 3].map((b) => at(1, b)), widen0: at(1, 3.75), widen1: at(1, 5.75), words: [6.25, 7, 7.75].map((b) => at(1, b)) };
-  // 3 responders: four neutrophils squeeze through the wall, then chase the trail
-  const responders = { squeeze: [1.5, 2.5, 3.5, 4.5].map((b) => at(2, b)), arrive: at(2, 7.5) };
-  // 4 eaters: six gulps
-  const eaters = { gulps: [1.5, 2.5, 3.5, 4.5, 5.5, 6.5].map((b) => at(3, b)), digest: at(3, 7.5) };
-  // 5 poster: travel to the lymph node
-  const poster = { show: at(4, 1), go0: at(4, 2.5), go1: at(4, 7), arrive: at(4, 7.25) };
-  // 6 node: scan 8 T cells, match, clone
-  const nodeS = { scans: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5].map((b) => at(5, b)), match: at(5, 5), clones: [6, 6.75, 7.5, 8.25].map((b) => at(5, b)) };
-  nodeS.matchIdx = 5;
-  // 7 antibodies: a stream, one tick per 8th
-  const anti = { start: at(6, 1), ticks: Array.from({ length: 14 }, (_, i) => at(6, 1 + i * 0.5)) };
-  // 8 tag: antibodies stick, eaters catch
-  const tag = { sticks: [1, 1.5, 2, 2.5, 3, 3.5].map((b) => at(7, b)), catches: [5, 6, 7].map((b) => at(7, b)) };
-  // 9 memory: first response draws, then the second
-  const memory = { first0: at(8, 1), first1: at(8, 4), save: at(8, 4.5), second0: at(8, 5.5), second1: at(8, 7.5), big: at(8, 7.75) };
-  // 10 next: bricks of the skin wall stack
-  const next = { bricks: Array.from({ length: 12 }, (_, i) => at(9, 0.75 + i * 0.25)), follow: at(9, 5) };
+  // 1 cut: a blade opens the skin (frame 0 already cutting), drops well up, the strength meter climbs to 80 %
+  const cut = { slice0: 0, slice1: at(0, 2), drops: [2.25, 2.75, 3.25].map((b) => at(0, b)), layers: [3.75, 4.25, 4.75].map((b) => at(0, b)), count0: at(0, 5.5), count1: at(0, 8.5) };
+  // 2 plug: the vessel squeezes, platelets pile into the hole
+  const plug = { squeeze: at(1, 1.25), platelets: [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5].map((b) => at(1, b)), done: at(1, 6.5) };
+  // 3 net: fibrin threads, then the top dries into a scab
+  const net = { threads: Array.from({ length: 10 }, (_, i) => at(2, 1 + i * 0.5)), scab: at(2, 7) };
+  // 4 clean: three neutrophils pop in, eat germs; the macrophage rolls in last
+  const clean = { arrive: [1, 1.75, 2.5].map((b) => at(3, b)), gulps: [3.5, 4.25, 5].map((b) => at(3, b)), macro: at(3, 6.25) };
+  // 5 boss: the macrophage sends signals to three workers
+  const boss = { signals: [1.5, 3, 4.5].map((b) => at(4, b)), wake: [2.25, 3.75, 5.25].map((b) => at(4, b)), done: at(4, 7) };
+  // 6 crawl: skin cells crawl in under the scab from both edges, row by row
+  const crawl = { steps: [1, 1.75, 2.5, 3.25, 4, 4.75, 5.5, 6.25].map((b) => at(5, b)), closed: at(5, 7.25) };
+  // 7 fill: collagen fibres are laid, little vessels sprout
+  const fill = { fibres: Array.from({ length: 8 }, (_, i) => at(6, 1 + i * 0.5)), sprouts: [5.5, 6.25, 7].map((b) => at(6, b)), pink: at(6, 7.75) };
+  // 8 pull: myofibroblasts pull the edges together, three tugs
+  const pull = { tugs: [2, 3.75, 5.5].map((b) => at(7, b)), done: at(7, 7.25) };
+  // 9 scar: the strength curve, four real data points, the 80 % ceiling
+  const scar = { pts: [1.5, 2.75, 4, 5.25].map((b) => at(8, b)), ceiling: at(8, 6.5), stamp: at(8, 7.5) };
+  // 10 next: two kidneys pop, drops fall through, follow button
+  const next = { pop: [0.75, 1.25].map((b) => at(9, b)), drops: Array.from({ length: 6 }, (_, i) => at(9, 2 + i * 0.5)), follow: at(9, 5) };
 
   const VO = [
-    'A splinter breaks your skin. A few bacteria slip in, and some can double every twenty minutes.',
-    'Hurt cells sound the alarm. Nearby vessels widen, so the spot turns red, warm and swollen.',
-    'White blood cells called neutrophils squeeze through the vessel wall and follow the chemical trail.',
-    'Macrophages swallow the bacteria whole and digest them from the inside.',
-    'Then they carry a piece of the invader to a lymph node, like a wanted poster.',
-    'Millions of T cells check the poster. Only the one that fits wakes up and copies itself.',
-    'B cells turn into factories, pumping out about two thousand antibodies every second.',
-    'Antibodies stick to the germs and tag them, so the eaters find them faster.',
-    'Memory cells stay behind, so next time your defense is faster and stronger.',
-    'That was part 10 of How Your Body Works. Next: your skin. Follow for part 11!',
+    'Cut your finger and it closes within days. But the scar never gets its full strength back.',
+    'Within seconds, the torn vessel tightens and platelets pile up into a sticky plug.',
+    'Threads of fibrin weave a net through the plug. On top, it dries into a scab.',
+    'Within hours, white blood cells rush in to eat germs. Then macrophages clear the debris.',
+    'Macrophages are also the foremen. Their signals tell the repair cells to start building.',
+    'Underneath the scab, new skin cells crawl in from the edges until the gap is closed.',
+    'Deeper down, fibroblasts lay down fresh collagen, and tiny new vessels sprout into the wound.',
+    'Some fibroblasts turn into muscle-like cells that pull the edges together, like a drawstring.',
+    'The collagen keeps remodeling for a year, yet a scar only reaches about eighty percent strength.',
+    'That was part 11 of How Your Body Works. Next: your kidneys. Follow for part 12!',
   ].map((text, i) => ({ text, file: `vo/l${i + 1}.wav`, at: SCENES[i].t0 + 0.35 }));
 
-  const markers = { anti: { t: SCENES[6].t0, sync: 'av' }, memory: { t: SCENES[8].t0, sync: 'av' }, end: DURATION - 1 };
+  const markers = { fill: { t: SCENES[6].t0, sync: 'av' }, scar: { t: SCENES[8].t0, sync: 'av' }, end: DURATION - 1 };
 
-  const SCORE = { FPS, FORMAT, W, H, SAFE, WIDE, DURATION, clock, T, BEAT, S, m, chords, chordAt, PENTA, SCENES, SCENE_BEATS, WIPE, VO, SERIES, splinter, alarm, responders, eaters, poster, nodeS, anti, tag, memory, next, markers, at };
+  const SCORE = { FPS, FORMAT, W, H, SAFE, WIDE, DURATION, clock, T, BEAT, S, m, chords, chordAt, PENTA, SCENES, SCENE_BEATS, WIPE, VO, SERIES, cut, plug, net, clean, boss, crawl, fill, pull, scar, next, markers, at };
   if (node) module.exports = SCORE; else globalThis.SCORE = SCORE;
 })();
