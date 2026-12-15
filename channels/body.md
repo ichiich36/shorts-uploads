@@ -90,4 +90,4 @@ Benötigt: Node 22+, ffmpeg, Chrome/Chromium headless (in der Cloud vorhanden). 
 ## Log (neueste unten, max. 3)
 - 2026-12-14 22:15 Teil 10 Immune System im NEUEN Design gebaut (66,7 s, Gemini Zephyr), von Ali abgenommen („10/10“), liegt in body_queue.txt → postet der Lauf am 15.12.
 - 2026-12-15 Arzt-Analyse: Teil 10 korrigiert (dendritic cells, „each … per second“) + neu gerendert; Teil 11 Skin (66,7 s, Zeit-Uhr, Anatomie) gebaut und in body_queue.txt hinter Teil 10. Vorlage = Teil 11.
-- 2026-12-15 19:34 Teil 10 Immune System aus Queue über Buffer gepostet (66,7 s): TikTok 7719600696890297614 sent, IG sending, YouTube abgelehnt („daily posting limit“) → später mit "only": ["youtube"] nachholen, nicht TikTok/IG erneut.
+- 2026-12-15 19:34 Teil 10 Immune System aus Queue über Buffer gepostet (66,7 s): TikTok 7719600696890297614 + IG Dg-r3W8KON8 sent, YouTube abgelehnt („daily posting limit“) → später mit "only": ["youtube"] nachholen, nicht TikTok/IG erneut.
