@@ -51,6 +51,15 @@ Pro Szene zuerst `ST.setLight(...)`, dann zeichnen. Vor dem Rendern Standbilder 
 - Unter dem Abspann alle Szenen-Labels ausblenden (`if (t < S.endCard)`), sonst stapeln sie sich mit der Endkarte.
 - Eine Nahaufnahme unter 1,5 s wirkt wie ein Ruckler: zweiten Schnitt dann weglassen.
 
+## Stolperfallen aus Ep14 in 3D (Chichen Itza, 15.12.2026)
+- Gibt es schon eine fertige 2D-Fassung mit gleicher Stimme: deren fertigen Ton (`out/music.wav`) nehmen und alle Ereigniszeiten aus `score.js` als `events.json` exportieren. Szenen mit `at: <2D-Schnittzeit>` anlegen, Schläge auf dieselben Zeiten legen (Meißel n+0,6 s, Schritte, Klatschen). Spart Gemini-Kontingent und die Pegel sind schon geprüft.
+- `setOpacity` (Gebäude durchsichtig, z. B. Pyramide in der Pyramide): bei Wechsel von `material.transparent` immer `material.needsUpdate = true`, sonst bleibt es undurchsichtig.
+- Dschungelbäume (`jungle()` in ep14/hiwb.js) sind ~4 Einheiten hoch: Maßstab 3,5–6 (= 14–24 m), nicht 6–13.
+- Kamera schaut Richtung +z: Bildschirm-rechts ist Welt −x. Vogel-/Figurenwege daran ausrichten, sonst laufen sie aus dem Bild und das Label wird abgeschnitten.
+- Labels, die zu einem Ereignis aufpoppen (2D-Ton hat dort einen Schlag): `show(sprite, t, t0, t1, cam)` mit kurzem Pop; Listen/Rechnungen als `hud()` (fester Platz im Bild, y 0,3–0,52), nie über y 0,6 (Titel).
+- Kleine Innenräume: Fackel-Licht auf ~0,2 dämpfen, sonst glüht der ganze Raum orange. Figuren, die im Hochformat am Rand angeschnitten wären, weglassen.
+- Lichtdreiecke/Effekte auf Seitenwänden brauchen eine echte Wandfläche (Treppenwange als Extrude), sonst schweben sie.
+
 ## Stolperfallen aus Ep14 (Chichen Itza, 14.12.2026)
 - Gemini setzt Satzgrenzen immer wieder auf die falsche Pause (Ep12, Ep13, Ep14). Neu: `python3 tools/howitwasbuilt/retime.py vo/script.json vo/vo.wav vo/timing.json [--tempo 1.1]` direkt nach vo_gemini.py laufen lassen. Es nimmt die N−1 längsten Pausen als Satzgrenzen (Gemini: ca. 0,8–1,1 s zwischen Sätzen, 0,2–0,45 s an Kommas), legt Komma-Teilsätze auf die kurzen Pausen und rechnet die Wortzeiten neu. Die Ausgabe zeigt Wörter/s pro Satz zum Gegenprüfen. Ersetzt das Korrigieren von Hand.
 - Gemini sprach wieder langsam (80 s für 211 Wörter): wie bei Ep13 `atempo=1.1` im vo_clean-Filter und `--tempo 1.1` bei retime.py.
