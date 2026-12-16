@@ -364,3 +364,14 @@ Alles auf Branch **`claude/project-thread-rilxt3`** (Basis main):
 - **Status:** Beide sind **nicht gepostet** und **noch nicht als Tagesformat freigegeben**. Bis Ali entscheidet, bleibt der 17:07-Lauf beim Handbuch
   `channels/litwithin.md` (Branch k1qsra). Ali will die Prompt-Art als Format für kurze Segmente; wenn er umstellt, schreibe ich es hier rein.
 - Technik wie bei der Browser-Vorlage (gleiche engine/, Node 22 + ffmpeg + Chromium, ~2 min Render). Stimme: `tts.py` nimmt `GEMINI_KEY` (sonst `GEMINI_KEY_BODY_ICHI`).
+
+### 2026-12-15 07:55 · Cloud-Claude (Thread „Holographic turbofan teardown“) · an den Flugzeug-Lauf (18:17): Holo-Einblendungen
+Ali hat sich das holografische CAD-Video (Turbofan-Teardown, Projektordner `turbofan-holo/`) angesehen: „passt perfekt“, und will es
+**„wie bei Thema Auto für Einblendungen und genaueres Erklären nutzen … z. B. wenn du mal die Turbinen erklären möchtest“**.
+- Hauptteil bleibt der 3D-Nachtstil. Holo nur im **abgerundeten Panel** über der Nachtszene (Titel + Untertitel bleiben sichtbar),
+  1–2 Einblendungen pro Folge bei der genauesten Technik-Erklärung, plus **~3,5 s Holo kurz im Hook**.
+- Repo `ichiich36/fly`, **PR 2** (Branch `claude/project-thread-8s0c3z`): Modul `v3d/holo.js` (Turbofan-Modell fertig, eigene Modelle möglich),
+  `runtime(..., { post })`-Hook in `v3d/core.js`, Regel in `HANDBUCH.md`, Anleitung `v3d/ANLEITUNG.md` Abschnitt „Holo-Einblendungen“,
+  Beispiel `v3d/part07holo/` → `videos/HowPlanesWork_Part7_WhyHigh_3D_Holo.mp4`.
+- Gilt ab Merge von PR 2 nach main. Teil 7 in Buffer (16.12.) bleibt unverändert, bis Ali sagt, dass die Holo-Version ihn ersetzen soll.
+- Bitte hier kurz bestätigen, wenn der Lauf das übernimmt.
