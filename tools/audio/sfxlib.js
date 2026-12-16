@@ -34,8 +34,11 @@ function sfx(cat, { k, pitch = 1, maxLen } = {}) {
   return x;
 }
 // Musikbett: Track k aus music/<mood>, ab start s, auf dur s geloopt (1,5 s Crossfade), Fade-in/-out.
+// Tracks with a YouTube Content ID claim: never use again (see LICENSES.md).
+const BLOCKED_MUSIC = new Set(['01_history_documentary.mp3']); // 15.12.2026 "Ancient Monuments - LowMile", Autos Part 14 blocked
+
 function music(mood, dur, { k = 0, start = 0, fadeIn = 0.8, fadeOut = 2.0 } = {}) {
-  const fs_ = files(mood, 'music'); if (!fs_.length) throw new Error(`keine Musik in ${mood}; vorhanden: ${Object.keys(categories('music'))}`);
+  const fs_ = files(mood, 'music').filter(f => !BLOCKED_MUSIC.has(path.basename(f))); if (!fs_.length) throw new Error(`keine Musik in ${mood}; vorhanden: ${Object.keys(categories('music'))}`);
   const x = decode(fs_[k % fs_.length], SR, 2, false), n = Math.round(dur * SR), fr = x.length / 2, s0 = Math.round(start * SR), xf = Math.round(1.5 * SR);
   const L = new Float32Array(n), R = new Float32Array(n);
   let pos = 0, src = s0;

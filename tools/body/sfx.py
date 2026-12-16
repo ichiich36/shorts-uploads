@@ -1,4 +1,4 @@
-"""Sound design for 'How Your Body Works - Part 8: Sleep'.  python3 sfx.py voice.mp3 -> mix.wav
+"""Sound design for 'How Your Body Works - Part 9: Blood'.  python3 sfx.py voice.mp3 -> mix.wav
 Real recordings from tools/audio (sfxlib), no synth sounds."""
 import math, os, subprocess, sys
 import numpy as np
@@ -29,40 +29,48 @@ MU[:, 0] += bed * 0.15; MU[:, 1] += bed * 0.15
 add(FX, thump(130, 60, 0.15), E.PART_S - 0.05, 0.5)
 for ts in (E.T['B'], E.T['C'], E.T['D'], E.T['E'], E.T['F'], E.T['G'], E.T['H'], E.T['K']):
     add(FX, swell(0.5, 3000), ts - 0.4, 0.1)
-# A: sleep hook
-add(FX, S('ui/sparkle', k=0), 0.3, 0.1)
-add(FX, cut(S('cartoon/slide_down', k=0), 1.2), E.ws('A', 'but'), 0.1)
-add(FX, S('cartoon/boing', k=1), E.ws('A', 'so'), 0.16)
-# B: cycles
-for j in range(5):
-    add(FX, ping(900 + 120 * j, 0.25), E.ws('B', 'cycles') + 0.5 * j, 0.05, -0.3 + 0.15 * j)
-add(FX, cut(S('clock', k=1), 1.0), E.ws('B', '90'), 0.1)
-# C: light sleep, heart slows
-add(FX, thump(110, 55, 0.08), E.ws('C', 'heart'), 0.25)
-add(FX, thump(100, 55, 0.08), E.ws('C', 'heart') + 0.8, 0.2)
-add(FX, thump(90, 55, 0.08), E.ws('C', 'heart') + 1.8, 0.15)
-add(FX, whoosh(0.5), E.ws('C', 'cools'), 0.08)
-# D: deep waves, growth
-add(FX, swell(1.5, 500), E.ws('D', 'huge'), 0.12)
-add(FX, chime(), E.ws('D', 'growth'), 0.12)
-# E: clean
-add(FX, whoosh(0.8), E.ws('E', 'fluid'), 0.12)
-add(FX, S('ui/success', k=0), E.ws('E', 'waste'), 0.14)
-# F: REM
+# A: blood hook
+for j in range(6):
+    add(FX, thump(110, 55, 0.08), 0.1 + j * 0.77, 0.22)
+add(FX, S('ui/sparkle', k=0), E.ws('A', 'liters'), 0.1)
+add(FX, whoosh(0.4), E.ws('A', 'so'), 0.1)
+add(FX, click(), E.ws('A', 'cut'), 0.2)
+add(FX, S('cartoon/boing', k=1), E.ws('A', 'drain'), 0.14)
+# B: jug + magnifier
+add(FX, swell(1.2, 800), E.T['B'], 0.1)
+add(FX, pop(), E.ws('B', 'liters'), 0.15)
+add(FX, whoosh(0.5), E.ws('B', 'closer'), 0.1)
+add(FX, S('ui/sparkle', k=1), E.ws('B', 'cells'), 0.12)
+# C: red cells + oxygen
+add(FX, pop(), E.ws('C', 'disc'), 0.15)
+add(FX, chime(), E.ws('C', 'hemoglobin'), 0.1)
+add(FX, ping(1100, 0.3), E.ws('C', 'grabs'), 0.08)
+add(FX, whoosh(0.8), E.ws('C', 'grabs') + 0.3, 0.08)
+add(FX, ping(900, 0.3), E.ws('C', 'drops'), 0.08)
+# D: marrow factory
 for j in range(8):
-    add(FX, click(), E.ws('F', 'dart') + 0.15 * j, 0.06, -0.4 + 0.1 * j)
-add(FX, pop(), E.ws('F', 'rem'), 0.16)
-add(FX, S('ui/sparkle', k=1), E.ws('F', 'dream'), 0.12)
-# G: muscles off
-add(FX, thump(100, 50, 0.1), E.ws('G', 'switches'), 0.3)
-add(FX, pop(), E.ws('G', 'muscles'), 0.15)
-# H: memories
+    add(FX, pop(), E.ws('D', '2') + 0.25 * j, 0.06, -0.4 + 0.1 * j)
+add(FX, S('ui/success', k=0), E.ws('D', 'second'), 0.12)
+# E: white cells
+add(FX, S('cartoon/slide_down', k=0), E.ws('E', 'squeeze'), 0.1)
+add(FX, pop(), E.ws('E', 'germs') + 0.6, 0.15)
+add(FX, pop(), E.ws('E', 'germs') + 0.9, 0.12)
+# F: platelets
+add(FX, click(), E.ws('F', 'cut'), 0.25)
+add(FX, whoosh(0.7), E.ws('F', 'rush'), 0.12)
+add(FX, thump(120, 60, 0.1), E.ws('F', 'plug'), 0.3)
+# G: clot
 for j in range(5):
-    add(FX, ping(1200 + 150 * j, 0.25), E.ws('H', 'replays') + 0.55 * j + 1.2, 0.07)
-add(FX, S('ui/success', k=1), E.ws('H', 'learn'), 0.14)
+    add(FX, pluck(500 + 80 * j), E.ws('G', 'weave') + 0.3 * j, 0.06)
+add(FX, thump(100, 50, 0.1), E.ws('G', 'clot'), 0.3)
+add(FX, S('ui/success', k=1), E.ws('G', 'stops'), 0.14)
+# H: plasma
+add(FX, swell(1.0, 1500), E.T['H'], 0.1)
+for j, key in enumerate(('water', 'salt', 'sugar', 'heat')):
+    add(FX, ping(900 + 150 * j, 0.25), E.ws('H', key), 0.07)
 # K
 add(FX, pluck(520), E.NEXT_K, 0.1)
-add(FX, thump(80, 60, 0.12), E.RIVER_K, 0.25)
+add(FX, thump(80, 60, 0.12), E.ARMY_K, 0.25)
 add(FX, pluck(660), E.FOLLOW_S - 0.45, 0.1, -0.4); add(FX, pluck(880), E.FOLLOW_S - 0.3, 0.1, 0.4)
 add(FX, S('ui/success', k=0), E.FOLLOW_S, 0.18)
 voice = np.zeros(N)
