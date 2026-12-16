@@ -76,3 +76,28 @@ Quellen: tools/howitwasbuilt/v3d/ep15 (Moai), ep16 (Pisa, Branch uxsvjo). Stimme
 - StVO-Kanal: Ali macht ihn nicht (16.12.).
 - IT im Blueprint/PCB-Stil (u. a. Kanal-Stand „IT 05 CPU“): ungültig, IT nur noch RPG.
 - Kanal-Stand „CB #17 Ring Escape“: schon gepostet (Short_26).
+
+
+## Eingeplant in Buffer (16.12.2026 ~07:30, Thread „Vorproduzierte Videos“, Auftrag Ali)
+Alle 15 Videos von main (Raw-URL), Status „scheduled“. Läufe: diese Termine sind belegt, NICHT nochmal posten; nach der Zeit nur --status prüfen und Links eintragen.
+
+| Termin (Berlin) | Nische | Datei | Buffer-IDs |
+|---|---|---|---|
+| 17.12. 10:00 | tech | Short_Zen_12_Guess_The_Song_Ode_To_Joy.mp4 | tiktok 6b222d9f3926306790472176 · youtube 6b222d9f1052e0dcc41fdea6 · instagram 6b222da07015302f3321b9d5 |
+| 17.12. 17:00 | tech | Short_27_Color_Battle_18_Last_One_Inside.mp4 | tiktok 6b222da1ff6a692064737076 · youtube ABGELEHNT (YouTube 1/Tag) · instagram 6b222da21052e0dcc41fdeaa |
+| 17.12. 16:57 | bau | HowItWasBuilt_15_EasterIslandMoai_3D.mp4 | tiktok 6b222da3392630679047218c · youtube 6b222da33bd148c2c9b24d7b · instagram 6b222da415fab30c3c5e1aa8 |
+| 17.12. 17:07 | lit | IT_05_How_WiFi_Carries_Your_Data_RPG.mp4 | tiktok 6b222da5ff6a69206473717c · youtube 6b222da67015302f3321bb2f · instagram 6b222da7ff6a6920647375c7 |
+| 17.12. 18:17 | fly | HowPlanesWork_Part8_Turbulence_3D_Holo.mp4 | tiktok 6b222da81052e0dcc41fe089 · youtube 6b222da8ff6a6920647375cb · instagram 6b222da915fab30c3c5e1ba0 |
+| 17.12. 18:38 | autos | HowCarsWork_Part18_WhyCarsStall.mp4 | tiktok 6b222daa15fab30c3c5e1ba1 · youtube 6b222dabff6a6920647376a2 · instagram 6b222dab15fab30c3c5e1ba4 |
+| 17.12. 19:31 | body | HowBodyWorks_Part12_Ears.mp4 | tiktok 6b222dad3bd148c2c9b251b0 · youtube 6b222dadff6a692064737721 · instagram 6b222dae3bd148c2c9b258fc |
+| 18.12. 10:00 | tech | Short_Zen_13_Guess_The_Song_Jingle_Bells.mp4 | tiktok 6b222daf15fab30c3c5e202d · youtube 6b222db07015302f3321bdda · instagram 6b222db03bd148c2c9b25a32 |
+| 18.12. 17:00 | tech | Short_28_Color_Battle_19_Pass_The_Bomb.mp4 | tiktok 6b222db13bd148c2c9b25a6c · youtube ABGELEHNT (YouTube 1/Tag) · instagram 6b222db27015302f3321bf46 |
+| 18.12. 16:57 | bau | HowItWasBuilt_16_LeaningTowerOfPisa.mp4 | tiktok 6b222db33926306790472c7c · youtube 6b222db37015302f3321c254 · instagram 6b222db47015302f3321c255 |
+| 18.12. 17:07 | lit | IT_06_How_Your_Password_Is_Stored_RPG.mp4 | tiktok 6b222db51052e0dcc41fe6ae · youtube 6b222db61052e0dcc41fe6b0 · instagram 6b222db6ff6a69206473792c |
+| 18.12. 18:17 | fly | HowPlanesWork_Part9_Contrails_3D_Holo.mp4 | tiktok 6b222db73926306790472d56 · youtube 6b222db83926306790472d58 · instagram 6b222db815fab30c3c5e2291 |
+| 18.12. 18:38 | autos | HowCarsWork_Part19_FoggedWindows.mp4 | tiktok 6b222dba3bd148c2c9b25e50 · youtube 6b222dba1052e0dcc41fe81b · instagram 6b222dbbff6a692064737945 |
+| 19.12. 10:00 | tech | Short_Zen_14_Guess_The_Song_Twinkle.mp4 | tiktok 6b222dbb1052e0dcc41fe81c · youtube 6b222dbc7015302f3321c305 · instagram 6b222dbc15fab30c3c5e2379 |
+| 19.12. 18:38 | autos | HowCarsWork_Part20_PullsToOneSide.mp4 | tiktok 6b222dbd3bd148c2c9b25e53 · youtube 6b222dbe7015302f3321c308 · instagram 6b222dbe3926306790472dc6 |
+
+COLOR BATTLE #18/#19: YouTube von Buffer abgelehnt (am selben Tag schon Zen auf YouTube eingeplant, Buffer erlaubt 1 YouTube-Post pro Tag). TikTok + Instagram sind eingeplant.
+Autos 16 (nicht gebaut), Autos 17 Öl und Body 11 Haut (beide fertig auf main, nicht gepostet) sind NICHT eingeplant.

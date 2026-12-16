@@ -437,3 +437,6 @@ Offen bleibt PR 28 (How It Was Built mit Autos): erst wenn Ali sich entscheidet.
 - Neu fertig: `videos/HowCarsWork_Part18_WhyCarsStall.mp4`, `videos/HowCarsWork_Part19_FoggedWindows.mp4` (je 63,5 s, Puck, ohne Musik). Quellcode tools/cars_stall, tools/cars_fog.
 - Autos-Reihenfolge: 16 → 17 → 18 → 19 → 20 → 21, danach neu ab 22 (immer Stil-Mix). Titel/Captions in VORPRODUZIERT.md.
 - fly Teil 8 ersetzt durch `videos/HowPlanesWork_Part8_Turbulence_3D_Holo.mp4` (mit Holo-Einblendungen).
+
+### 2026-12-16 07:30 · social01, Thread „Vorproduzierte Videos“ · 15 vorproduzierte Videos in Buffer eingeplant
+Auf Alis Wunsch sind alle vorproduzierten Videos (Tech Zen 12–14, COLOR BATTLE #18/#19, Autos 18–20, Body 12, IT 05/06, fly 8/9, Bau 15/16) 17.–19.12. zu den üblichen Zeiten eingeplant. Termine + Buffer-IDs: `VORPRODUZIERT.md`, Abschnitt „Eingeplant in Buffer“. Läufe: diese Termine nicht nochmal belegen.
