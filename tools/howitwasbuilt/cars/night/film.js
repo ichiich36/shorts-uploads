@@ -145,7 +145,7 @@ const dLab = { pend: label('PENDULUM', '#FFD34D'), lift: label('LIFT OFF', '#FFF
 Object.values(dLab).forEach(l => dio.add(l));
 const wheelGlows = new Map(); for (const c of [dC, dM]) wheelGlows.set(c, c.userData.wheels.map(w => { const g = glow(0xFFD34D, 1.3, 0); dio.add(g); return g; }));
 // car on the curve: angle phi (rad) along the arc, yaw offset beta (tail out = positive)
-function onArc(c, phi, beta, r = R0) { c.position.set(r * Math.cos(phi), 0, -r * Math.sin(phi)); c.rotation.set(0, phi + beta, 0); spinWheels(c, phi * r); }
+function onArc(c, phi, beta, r = R0) { c.position.set(r * Math.cos(phi), 0, -r * Math.sin(phi)); c.rotation.set(0, phi + Math.PI / 2 + beta, 0); spinWheels(c, phi * r); }
 
 // ================================================================ scenes
 const scenes = [];
@@ -215,7 +215,7 @@ scenes.push({ from: 5, scene: dio, update: (t, lt, u) => {
   dM.visible = false; dC.visible = true; Object.values(dLab).forEach(l => fade(l, 0)); wheelGlows.forEach(a => a.forEach(g => g.material.opacity = 0));
   const tw = wt(5, 'weight'), tp = wt(5, 'pendulum'), tl = wt(5, 'lift'), tt = wt(5, 'tail'), tsw = wt(5, 'swing');
   const phi = 0.12 + lt * 0.17 * (1 - 0.35 * seg(t, tl, tsw + 0.6));
-  const beta = 0.75 * seg(t, tl + 0.1, tsw + 0.5) - 0.0;
+  const beta = 0.42 * seg(t, tl + 0.1, tsw + 0.5) - 0.0;
   onArc(dC, phi, beta, R0 + 0.8 * seg(t, tl, tsw + 0.6)); steer(dC, -0.25 * seg(t, tl, tsw));
   upd(); const ep = dC.userData.engine.getWorldPosition(V3()); ep.y = 1.0; const cg = dC.localToWorld(V3(0.1, 1.0, 0));
   weight.position.copy(ep); wBall.position.copy(ep); const wk = seg(t, tw - 0.2, tw + 0.3); weight.material.opacity = 0.9 * wk; wBall.visible = wk > 0.05; wBall.scale.setScalar(0.4 + 0.6 * wk);

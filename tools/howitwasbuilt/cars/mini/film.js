@@ -352,11 +352,11 @@ scenes.push({ from: 4, mode: 'ts', update: (t, lt, u) => {
 } });
 // curve helpers on the test track
 const arcPos = (phi, r = CR) => V3(CC.x + r * Math.cos(phi), 0, CC.z - r * Math.sin(phi));
-function onArc(c, phi, beta, r = CR) { c.visible = true; c.position.copy(arcPos(phi, r)); c.rotation.set(0, phi + beta, 0); spinWheels(c, phi * r); }
+function onArc(c, phi, beta, r = CR) { c.visible = true; c.position.copy(arcPos(phi, r)); c.rotation.set(0, phi + Math.PI / 2 + beta, 0); spinWheels(c, phi * r); }
 // 5 pendulum: weight lens at the back, lift off, tail swings out, line markers turn red
 scenes.push({ from: 5, mode: 'ts', update: (t, lt, u) => {
   tsReset(); const tw = wt(5, 'weight'), tp = wt(5, 'pendulum'), tl = wt(5, 'lift'), tt = wt(5, 'tail'), tsw = wt(5, 'swing');
-  const phi = -0.25 + lt * 0.2 * (1 - 0.3 * seg(t, tl, tsw + 0.6)); const beta = 0.8 * seg(t, tl + 0.1, tsw + 0.5);
+  const phi = -0.25 + lt * 0.2 * (1 - 0.3 * seg(t, tl, tsw + 0.6)); const beta = 0.42 * seg(t, tl + 0.1, tsw + 0.5);
   onArc(tC, phi, beta, CR + 1.2 * seg(t, tl, tsw + 0.6)); steer(tC, -0.25 * seg(t, tl, tsw));
   tC.updateMatrixWorld(true); const ep = tC.localToWorld(V3(DIMS.classic.eng, 0.86, 0));
   weightL.position.copy(ep); setLens(weightL, seg(t, tw - 0.2, tw + 0.3));
