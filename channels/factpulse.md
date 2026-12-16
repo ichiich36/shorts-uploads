@@ -46,6 +46,19 @@ Zuschauer = Auto-Enthusiast, der weiß, wie ein Motor aussieht. Vorlage: Teil 17
 - Ein-/Ausblenden immer mit echter Transparenz: `fade_draw()` bzw. `chip/counter/readout` mit k (machen das jetzt selbst). Nie Farbe×k auf dunkle Füllung (ergab schwarze Kästen).
 - Stimme: im AUDIO PROFILE „Confident male car enthusiast and mechanic talking to fellow gearheads“, Style „energetic, precise, genuinely fascinated by engines“.
 
+## Stil-Mix: Straße + Technik in 3D (Ali 15.12., PFLICHT in jeder Folge, ohne dass Ali es extra sagt)
+- **Hauptteil bleibt immer der alte Stil** (`tools/cars/render.py`). Einzelne Szenen wechseln den Look:
+  - **Auf der Straße** (Fahrmanöver, Verkehr, Autobahn): Tilt-Shift-Miniatur (Spielzeug-Diorama, Sonne, navy Schatten,
+    schmales Schärfeband, Drauf- und Schrägsicht, Markierungen als Leuchtlinsen im Asphalt, nie Straßenperspektive).
+  - **Komplexe Mechanik** (was im Bauteil passiert): Cel-Shading-Cutaway (heller Grund, Toon-Shading, Konturen,
+    Farbe nach Baugruppe, Flüssigkeit/Kraft fließt sichtbar, ehrliche Zeitlupe).
+- **Nie im Vollbild**, sondern in einem **abgerundeten Rahmen** (x 50–1030, y 455–1395) auf dem **alten Hintergrund**.
+  Kopfzeile, Badge und Untertitel bleiben. Rahmen blendet auf und zu, Draufsicht innen und außen im gleichen Maßstab (48 px/m).
+- **Jede Folge:** Hook = die ersten ~5 s 3D-Szene im Rahmen (Rahmen schließt bei „Part N“) **plus 1–2 Stil-Mix-Szenen**
+  bei der wichtigsten Erklärung. Fehlt das, ist die Folge nicht fertig.
+- Vorlagen + Anleitung: `tools/cars_esp/README.md` (Teil 21 ESP: Tilt-Shift + Cel), `tools/cars_pull/` (Teil 20 Pull).
+  Für eine neue Folge den Ordner kopieren (statt `tools/cars`), Szenen/Wortzeiten tauschen. 3D-Rendern ~10 Min.
+
 ## Ablauf
 0. Log unten: heute schon gepostet → nichts tun, kurz melden.
 1. Liegt in `cars_queue.txt` ein Video: nur das posten (Schritt 7), Zeile danach löschen.
@@ -57,7 +70,7 @@ Zuschauer = Auto-Enthusiast, der weiß, wie ein Motor aussieht. Vorlage: Teil 17
    „Natural short pauses between sentences, no long breaks.“, dann `#### TRANSCRIPT` + alle Segmente als ein Absatz.
    → `ffmpeg -i /tmp/voice.wav -c:a libmp3lame -q:a 2 tools/cars/voice.mp3`. Puck ≈ 15,4 Zeichen/s → ~900 Zeichen = 58 s Stimme (OUTRO füllt auf 63,5 s).
    Prüfen, dass er nur den Text liest (Anfang + Ende anhören/transkribieren).
-4. `tools/cars/render.py` umbauen. NICHT komplett lesen: nur Zeilen 1–130 (Setup, Wortzeiten `ws(seg, key)`, BADGES,
+4. **Stil-Mix-Vorlage** (`tools/cars_esp` oder `tools/cars_pull`, siehe oben) in einen neuen Ordner kopieren und dort `render.py` umbauen (gleicher Aufbau wie `tools/cars/render.py`). NICHT komplett lesen: nur Zeilen 1–130 (Setup, Wortzeiten `ws(seg, key)`, BADGES,
    Titel, Follow) und ab `# ---- engine cutaway` bis Ende (Motor-Schnitt, Kamera, Szenen, render_core, Loop, main). Helfer per `grep -n '^def ' render.py common.py _parts.py`.
    Nur Wortzeiten, Szenen-Funktionen, SCENES, BADGES, LABELS, Titel/Teaser-Texte ersetzen. **Design bleibt.**
    `sfx.py` auf die neuen Wortzeiten anpassen (Struktur bleibt).
