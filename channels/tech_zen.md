@@ -1,3 +1,7 @@
+> **AB 17.12. (Ali 16.12.): Melody Drop / „Guess the song“ ist eingestellt (Ali will keine Musik/Melodien mehr).**
+> Der Zen-Lauf baut stattdessen das **nächste Format der Format-Rotation** aus `channels/tech.md` (Abschnitt „FORMAT-ROTATION“),
+> mit denselben Regeln (leise Geräusche, -20 LUFS, Log in `channels/tech.md`). Alles unten ist Archiv.
+
 # Tech – ZEN (Video 2: ruhiges Musik-/Sound-Video) – Handbuch
 
 Gilt für die geplante Aufgabe „Tech Zen“ (10:00 Berlin, Ali 14.12.). Ein Lauf = genau 1 Zen-Video, englisch, keine Stimme (0 Credits).
