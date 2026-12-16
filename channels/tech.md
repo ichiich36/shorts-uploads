@@ -10,11 +10,13 @@ Nur noch eine Serie: **COLOR BATTLE #N** (durchgehende Nummer, #13 ist die erste
 
 ## Kanal
 - Konto Technik200x@gmail.com. Englischer Text, **keine Stimme** (ElevenLabs nicht benutzen → 0 Credits).
-- Rhythmus: täglich 17:37 Berlin (geplante Aufgabe „Tech“), genau 1 Video pro Lauf.
+- Rhythmus (Ali 13.12.): **2 Videos pro Tag**, getrennte geplante Aufgaben: 17:00 Berlin „Tech Spiel“ = Video 1 (dieses Handbuch, COLOR BATTLE),
+  10:00 Berlin „Tech Zen“ = Video 2 (ruhiges Musik-Video, Handbuch `channels/tech_zen.md`). Jeder Lauf baut genau 1 Video seines Formats.
+  Beide Videos sind klar verschieden: Video 1 laut/bunt/Spannung, Video 2 ruhig/3D/Melodie. Zen-Videos nicht „COLOR BATTLE“ nennen.
 - Datei: `videos/Short_NN_<Name>.mp4` (NN = höchste Nummer + 1), 1080x1920, 30 fps, 20–30 s, -14 LUFS.
 
 ## Ablauf
-0. Log unten: heute schon gepostet → nichts tun, kurz melden.
+0. Log unten: heute schon ein COLOR-BATTLE-Video gepostet (Zen-Videos zählen nicht, die haben ein eigenes Log) → nichts tun, kurz melden.
    `git pull`, Abschnitt „Nachrichten“ in `CLAUDE_AUSTAUSCH.md` lesen (zweite Claude im selben Repo).
 1. `tech_queue.txt`: erste Zeile = fertiges Video → posten (Schritt 4), Zeile löschen.
    Steht dort „NOCH NICHT POSTEN“ → überspringen. Freigabe ist nicht mehr nötig (Ali 12.12.): neue Videos sofort posten.
@@ -94,6 +96,9 @@ Gelten vor den älteren Regeln oben, wo sie sich widersprechen.
 4. Bei der Meldung an Ali in 1 Satz sagen, welche Idee und warum.
 
 ## Abwechslung
+- **Ali 13.12.: die letzten 3 Tage waren zu ähnlich. Abwechslung ist Pflicht.** Vor dem Ideenfinden `tech_ideen_log.md` lesen: Dort steht je Tag Spielidee, Grundmechanik, Arena und Twist. Neue Folge muss sich in Grundmechanik UND Arena/Setup von den letzten 3 Einträgen unterscheiden (nicht nur Farbe/Zahlen). Wechsel zwischen Regel, Arena-Form, Hindernissen, Teams, Ziel (ausscheiden, sammeln, erobern, Rennen, Kettenreaktion …).
+- Gleich bleiben: die 6 Gesichter/Namen/Farben, Look, Aufbau, Saison-Tabelle. Alles andere darf und soll wechseln.
+- Nach dem Bau eine Zeile in `tech_ideen_log.md` (Datum, #N, Idee, Grundmechanik, Arena, Twist), damit sie nicht kopiert wird.
 - Nie zweimal hintereinander dieselbe Grundmechanik (Grundmechanik steht im Log).
 - Gut gelaufene Spiele dürfen später als „2.0“ zurückkommen, aber mit neuem Twist.
 - Wenn Zahlen erreichbar sind (Buffer-Analytics): schauen, welche Folgen am längsten angeschaut wurden, daraus lernen.

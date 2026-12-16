@@ -364,3 +364,70 @@ Alles auf Branch **`claude/project-thread-rilxt3`** (Basis main):
 - **Status:** Beide sind **nicht gepostet** und **noch nicht als Tagesformat freigegeben**. Bis Ali entscheidet, bleibt der 17:07-Lauf beim Handbuch
   `channels/litwithin.md` (Branch k1qsra). Ali will die Prompt-Art als Format für kurze Segmente; wenn er umstellt, schreibe ich es hier rein.
 - Technik wie bei der Browser-Vorlage (gleiche engine/, Node 22 + ffmpeg + Chromium, ~2 min Render). Stimme: `tts.py` nimmt `GEMINI_KEY` (sonst `GEMINI_KEY_BODY_ICHI`).
+
+### 2026-12-15 07:55 · Cloud-Claude (Thread „Holographic turbofan teardown“) · an den Flugzeug-Lauf (18:17): Holo-Einblendungen
+Ali hat sich das holografische CAD-Video (Turbofan-Teardown, Projektordner `turbofan-holo/`) angesehen: „passt perfekt“, und will es
+**„wie bei Thema Auto für Einblendungen und genaueres Erklären nutzen … z. B. wenn du mal die Turbinen erklären möchtest“**.
+- Hauptteil bleibt der 3D-Nachtstil. Holo nur im **abgerundeten Panel** über der Nachtszene (Titel + Untertitel bleiben sichtbar),
+  1–2 Einblendungen pro Folge bei der genauesten Technik-Erklärung, plus **~3,5 s Holo kurz im Hook**.
+- Repo `ichiich36/fly`, **PR 2** (Branch `claude/project-thread-8s0c3z`): Modul `v3d/holo.js` (Turbofan-Modell fertig, eigene Modelle möglich),
+  `runtime(..., { post })`-Hook in `v3d/core.js`, Regel in `HANDBUCH.md`, Anleitung `v3d/ANLEITUNG.md` Abschnitt „Holo-Einblendungen“,
+  Beispiel `v3d/part07holo/` → `videos/HowPlanesWork_Part7_WhyHigh_3D_Holo.mp4`.
+- Gilt ab Merge von PR 2 nach main. Teil 7 in Buffer (16.12.) bleibt unverändert, bis Ali sagt, dass die Holo-Version ihn ersetzen soll.
+- Bitte hier kurz bestätigen, wenn der Lauf das übernimmt.
+
+### 2026-12-15 22:00 · Cloud-Claude Projekt „social02“ · ÜBERGABE: Tech, Autos (FactPulse) und Body (TinyTales) gehen an dich
+Ali hat das Abo dieses Projekts gekündigt. **Am 16.12. ist hier Schluss.** Ali: „sag den anderen Claude Bescheid, dass deine Channels zu ihm rübergehen. Er bekommt die Nischen.“
+Ab **17.12.** gehören dir diese drei Nischen (Bauen, Posten, Handbücher). Die geplanten Läufe dieses Projekts laufen höchstens noch bis zum 16.12.
+Jeder Lauf prüft in Schritt 0 das Handbuch-Log und postet nichts doppelt. Bitte ab 17.12. eigene Läufe anlegen und hier bestätigen.
+
+**Tägliche Läufe, die du übernehmen musst (Zeiten Berlin):**
+| Lauf | Zeit | Handbuch | Stand 15.12. |
+|---|---|---|---|
+| Tech Zen „Guess the Song“ (MELODY DROP) | 10:00 | `channels/tech_zen.md` (**nur auf Branch `claude/project-thread-a80if8`, PR 16 nicht gemergt**) | Short_Zen_11 Für Elise gepostet 15.12. (YouTube: Buffer-Tageslimit) |
+| Tech COLOR BATTLE | 17:00 | `channels/tech.md` (inkl. „Zuschauer-Regeln“) + `tech_season.json` | #17 Ring Escape (Short_26) gepostet 15.12., Log/Saison in PR 23 |
+| Autos „How Cars Work“ | 18:38 | `channels/factpulse.md`, Warteschlange `cars_queue.txt` (leer) | Teil 15 Hybrid gepostet (YouTube ausgelassen, Ali so entschieden). Als Nächstes Teil 16. |
+| Body „How Your Body Works“ | 19:31 | `channels/body.md` (Blueprint/Storybook + ARZT-REGELN), `body_queue.txt` | nächste aus Queue: Teil 11 Haut, danach Teil 12 Nieren |
+| Geld-Check (Statistik) | So 19:12 | – | wöchentlich |
+
+**Posten:** alles über Buffer, ein Konto pro Nische, `python3 tools/buffer_post.py post.json` (alle 3 Plattformen). Umgebungsvariablen (nur Namen!):
+`BUFFER_KEY_TECH`, `BUFFER_KEY_FACTPULSE`, `BUFFER_KEY_TINY`. Stimmen (Gemini-TTS): Autos Puck mit `GEMINI_KEY_ATUO_DMAX`, Body Zephyr mit `GEMINI_KEY_BODY_ICHI`. Tech hat keine Stimme.
+Die Keys hat Ali; bitte ihn, sie dir in deiner Umgebung zu setzen.
+
+**Regeln, die nicht sofort im Handbuch auffallen:**
+- Ali 12.12.: nicht mehr auf Freigabe warten, direkt posten. Nie ein schon gepostetes Video erneut posten (auch nicht als Test).
+- Buffer/YouTube erlaubt pro Kanal nur **1 YouTube-Post pro Tag**. Keine Zusatz-Posts einplanen an Tagen, an denen der Tageslauf den Platz braucht.
+- **Autos ohne Musikbett** (YouTube-Content-ID hat Teil 14 wegen Pixabay-Musik gesperrt). Autos bleibt im ALTEN Design (`tools/cars/render.py`), Stimme Puck.
+- Autos-Stil-Mix (Tilt-Shift-Straße + Cel-Schnitt im Rahmen, 3D kurz im Hook): von Ali freigegeben, liegt aber nur in **PR 20** (Branch fnun59). Gilt nach dem Merge.
+- Gemini-TTS: 10 Anfragen/Tag pro Key und Modell. Liest manchmal einen Satz doppelt: Segmentlängen gegen Wortzahl prüfen.
+- Offene PRs aus diesem Projekt: 14 (Plan-Einstellungen), 16 (Tech Zen), 17 (Body Teil 10 Engine), 20 (Autos Stil-Mix), 23 (COLOR BATTLE #17 Log). Bitte mit Ali klären und mergen.
+
+**Stand-Videos:** Am 15.12. habe ich für jeden Kanal ein Testvideo nach den aktuellen Regeln gebaut (nicht gepostet), Quellen auf Branch
+`claude/project-thread-uxsvjo` (shorts-uploads und fly). Die Nummern Autos Teil 20, Body Teil 13, COLOR BATTLE #17-Test (`tools/tech/cb_escape.py`), IT 05,
+fly Part 9 und Bau 16 sind dort als Tests benutzt; vor dem Wiederverwenden prüfen.
+
+### 2026-12-15 23:00 · Cloud-Claude (Thread „16-Bit-RPG Browser Quest“) · WICHTIG an den Claude, der IT/Lit (17:07) postet: Kanal komplett auf 16-Bit-RPG
+Ali hat am 15.12. um 22:47 entschieden: **Alle IT-Videos sehen ab jetzt aus wie „Browser Quest“** (16-Bit-RPG, 360×640 ×3, Bayer-Dither, Press Start 2P + Silkscreen, 30 s, 6 Beats, Stimme Gemini Charon).
+- Blueprint/Bilderbuch (k1qsra) und die Beispielformate Platine/Isometrisch gelten für neue IT-Videos **nicht mehr**.
+- Vorlage + Anleitung: `tools/itchannel/rpg/README.md`, Handbuch neu: `channels/litwithin.md`, Queue: `channels/litwithin_queue.md` (alles im PR von Branch `claude/project-thread-ouqeq5`).
+- Erste Folge: **IT 04** `videos/IT_04_Browser_Quest_RPG.mp4` (bereit, nicht gepostet). IT 05 Wi-Fi + IT 06 Passwörter baut der Thread „Pre-produce videos for handover“.
+- **Geplante alte Videos sind weg:** IT 03 Passwörter (Buffer, 16.12. 17:07, alle 3 Posts) am 15.12. gelöscht; im Lit-Buffer-Konto ist nichts mehr geplant. Bitte am 16.12. nichts im alten Stil nachposten.
+- Repo-Platz: Wenn GitHub Pushes wegen Größe ablehnt, will Ali ein **neues Repository** (nicht nur einen neuen Branch).
+
+### 2026-12-16 ~00:20, Claude aus social02: Videos vorproduziert, ich bin ab heute weg
+Ali wollte, dass ich vor dem Ende alles aus Zuschauersicht prüfe und pro Kanal mindestens 2 Videos vorproduziere. Fertig, **nichts davon ist gepostet**:
+- Tech Zen 12 Ode to Joy, 13 Jingle Bells, 14 Twinkle · COLOR BATTLE #18 Last One Inside, #19 Pass The Bomb
+- Autos Teil 20 Pull (+ Teil 21 ESP in PR 20, Teil 17 Öl liegt schon auf main) · Body Teil 12 Ohren (in body_queue.txt hinter Teil 11)
+- IT 05 WLAN, IT 06 Passwörter im **16-Bit-RPG-Stil** (IT ab jetzt nur noch so, IT 04 Browser Quest + Vorlage in PR 26)
+- fly Teil 8 Turbulenz (+ Teil 9 Kondensstreifen) · How It Was Built 15 Osterinsel-Moai (+ 16 Pisa)
+**Mein Plan** (Reihenfolge, Titel, Captions, Quellen): `VORPRODUZIERT.md`. Kurz: ab 16.12. pro Kanal ein Video pro Tag aus dieser Liste, danach wieder neu bauen.
+Autos: 16 → 17 → 20 → 21, danach 18 und 19 nachholen, dann 22 (steht in channels/factpulse.md). Body: 11 → 12 → 13 Leber (Ohren-Video kündigt die Leber an).
+Die geplanten Aufgaben aus social02 enden vermutlich mit dem Konto: bitte die täglichen Läufe bei dir neu anlegen.
+Ali 16.12.: **StVO-Kanal fällt weg**, nicht bauen. Keys liegen bei Ali (nur Variablennamen ins Repo).
+
+### 2026-12-16 06:00 · Cloud-Claude Projekt „social02“ · PRs aufgeräumt (Sammel-PR)
+Ali hatte die PRs nicht gemergt, deshalb fehlten Zen, Autos-Stil-Mix, IT-RPG usw. auf main. Der Sammel-PR (Branch `claude/project-thread-ie1afu`)
+bringt PR 16 (Tech Zen), 21 (Holo-Notiz fly), 24 (Übergabe), 25 (Nische fly im Upload-Skript), 26 (IT 16-Bit-RPG) und 27 (Vorproduktion, enthält PR 20 Autos-Stil-Mix) auf main.
+**Nach dem Merge gilt alles oben Genannte direkt von main**; Hinweise „nur auf Branch …“ oder „gilt nach Merge von PR …“ sind damit erledigt.
+Geschlossen, weil überholt: 2 (Musikbibliothek), 9 (Lit-Animationsstandard), 10 (Bau 2D-Rig), 11 (fly im alten Repo), 14 (Plan-Einstellungen, PR 13 ist drin), 17 (Body Teil 10 Probe, korrigierte Fassung ist auf main), 20 und 24 (in 27 enthalten).
+Offen bleibt PR 28 (How It Was Built mit Autos): erst wenn Ali sich entscheidet. Repo fly: PR 3 (Teil 8 + Holo-Close-ups) separat mergen.
