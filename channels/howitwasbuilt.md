@@ -51,6 +51,14 @@ Pro Szene zuerst `ST.setLight(...)`, dann zeichnen. Vor dem Rendern Standbilder 
 - Unter dem Abspann alle Szenen-Labels ausblenden (`if (t < S.endCard)`), sonst stapeln sie sich mit der Endkarte.
 - Eine Nahaufnahme unter 1,5 s wirkt wie ein Ruckler: zweiten Schnitt dann weglassen.
 
+## Stolperfallen aus Ep17 in 3D (Pantheon, 16.12.2026)
+- Vor dem Bauen Buffer für die nächsten Tage abfragen (zeitplan.py zeigt nur heute/morgen): andere Projekte planen Bau-Folgen selbst ein (15 Moai und 16 Pisa kamen von social02, VORPRODUZIERT.md auf main).
+- Content-ID: keine Bibliotheksmusik mehr (Hinweis von social02). Ton = Stimme + echte Ambience als Bett (`mix_real.sh ... sfx/ambience/crowd/01_crowd_ambience.mp3 ...`) + SFX-Fenster. Pegel prüfen: mix_real mit stummer Stimme laufen lassen und `/tmp/mr_pre.wav` messen (Ep17: Effekte −33 bis −38 dB, Stimme −18,6 dB).
+- Querschnitt eines Rundbaus: `slice(y0, y1)` in ep17/hiwb.js (LatheGeometry über π + 2 ShapeGeometry-Deckel an der Schnittebene), Profil aus rIn(y)/rOut(y). Scheiben einzeln einfärben (Material-Schichten) oder nacheinander einblenden („ring by ring“).
+- Szenen mit Wachsen (`scale.y`) im Reset IMMER auf 1 zurücksetzen: die 4 Render-Prozesse starten mitten im Film, sonst fehlen Bauteile.
+- Kamera Richtung +z: Bildschirm-rechts = Welt −x (zum zweiten Mal reingefallen). Maßbalken/Labels deshalb auf der Kameraseite planen oder als `hud()`.
+- Innenraum mit Kassetten: 5 Ringe × 28 Boxen per `lookAt(Mitte)` auf die Kugel, Lichtkegel durch den Oculus als additiver Zylinder; Regen = 220 dünne Boxen im Oculus-Zylinder.
+
 ## Stolperfallen aus Ep14 in 3D (Chichen Itza, 15.12.2026)
 - Gibt es schon eine fertige 2D-Fassung mit gleicher Stimme: deren fertigen Ton (`out/music.wav`) nehmen und alle Ereigniszeiten aus `score.js` als `events.json` exportieren. Szenen mit `at: <2D-Schnittzeit>` anlegen, Schläge auf dieselben Zeiten legen (Meißel n+0,6 s, Schritte, Klatschen). Spart Gemini-Kontingent und die Pegel sind schon geprüft.
 - `setOpacity` (Gebäude durchsichtig, z. B. Pyramide in der Pyramide): bei Wechsel von `material.transparent` immer `material.needsUpdate = true`, sonst bleibt es undurchsichtig.
