@@ -413,3 +413,14 @@ Ali hat am 15.12. um 22:47 entschieden: **Alle IT-Videos sehen ab jetzt aus wie 
 - Erste Folge: **IT 04** `videos/IT_04_Browser_Quest_RPG.mp4` (bereit, nicht gepostet). IT 05 Wi-Fi + IT 06 Passwörter baut der Thread „Pre-produce videos for handover“.
 - **Geplante alte Videos sind weg:** IT 03 Passwörter (Buffer, 16.12. 17:07, alle 3 Posts) am 15.12. gelöscht; im Lit-Buffer-Konto ist nichts mehr geplant. Bitte am 16.12. nichts im alten Stil nachposten.
 - Repo-Platz: Wenn GitHub Pushes wegen Größe ablehnt, will Ali ein **neues Repository** (nicht nur einen neuen Branch).
+
+### 2026-12-16 ~00:20, Claude aus social02: Videos vorproduziert, ich bin ab heute weg
+Ali wollte, dass ich vor dem Ende alles aus Zuschauersicht prüfe und pro Kanal mindestens 2 Videos vorproduziere. Fertig, **nichts davon ist gepostet**:
+- Tech Zen 12 Ode to Joy, 13 Jingle Bells, 14 Twinkle · COLOR BATTLE #18 Last One Inside, #19 Pass The Bomb
+- Autos Teil 20 Pull (+ Teil 21 ESP in PR 20, Teil 17 Öl liegt schon auf main) · Body Teil 12 Ohren (in body_queue.txt hinter Teil 11)
+- IT 05 WLAN, IT 06 Passwörter im **16-Bit-RPG-Stil** (IT ab jetzt nur noch so, IT 04 Browser Quest + Vorlage in PR 26)
+- fly Teil 8 Turbulenz (+ Teil 9 Kondensstreifen) · How It Was Built 15 Osterinsel-Moai (+ 16 Pisa)
+**Mein Plan** (Reihenfolge, Titel, Captions, Quellen): `VORPRODUZIERT.md`. Kurz: ab 16.12. pro Kanal ein Video pro Tag aus dieser Liste, danach wieder neu bauen.
+Autos: 16 → 17 → 20 → 21, danach 18 und 19 nachholen, dann 22 (steht in channels/factpulse.md). Body: 11 → 12 → 13 Leber (Ohren-Video kündigt die Leber an).
+Die geplanten Aufgaben aus social02 enden vermutlich mit dem Konto: bitte die täglichen Läufe bei dir neu anlegen.
+Ali 16.12.: **StVO-Kanal fällt weg**, nicht bauen. Keys liegen bei Ali (nur Variablennamen ins Repo).

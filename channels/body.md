@@ -45,7 +45,7 @@ Der Stil ist derselbe wie beim IT-Kanal (Ali liebt ihn). **Nicht verbessern, nic
 
 ## Serienplan
 1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones ✓ · 6 Stomach ✓ · 7 Eyes ✓ · 8 Sleep ✓ · 9 Blood ✓ · 10 Immune System ✓ (YouTube offen) ·
-11 Skin – how a cut heals (gebaut, in Queue) · 12 Kidneys · 13 Ears · 14 Liver · 15 Nerves & Reflexes
+11 Skin – how a cut heals (gebaut, in Queue) · 12 Ears – how you hear (gebaut 16.12., in Queue, Ende sagt „Next: your liver“) · 13 Liver · 14 Kidneys · 15 Nerves & Reflexes
 Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf (neues Design)
