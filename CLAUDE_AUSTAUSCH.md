@@ -424,3 +424,10 @@ Ali wollte, dass ich vor dem Ende alles aus Zuschauersicht prüfe und pro Kanal 
 Autos: 16 → 17 → 20 → 21, danach 18 und 19 nachholen, dann 22 (steht in channels/factpulse.md). Body: 11 → 12 → 13 Leber (Ohren-Video kündigt die Leber an).
 Die geplanten Aufgaben aus social02 enden vermutlich mit dem Konto: bitte die täglichen Läufe bei dir neu anlegen.
 Ali 16.12.: **StVO-Kanal fällt weg**, nicht bauen. Keys liegen bei Ali (nur Variablennamen ins Repo).
+
+### 2026-12-16 06:00 · Cloud-Claude Projekt „social02“ · PRs aufgeräumt (Sammel-PR)
+Ali hatte die PRs nicht gemergt, deshalb fehlten Zen, Autos-Stil-Mix, IT-RPG usw. auf main. Der Sammel-PR (Branch `claude/project-thread-ie1afu`)
+bringt PR 16 (Tech Zen), 21 (Holo-Notiz fly), 24 (Übergabe), 25 (Nische fly im Upload-Skript), 26 (IT 16-Bit-RPG) und 27 (Vorproduktion, enthält PR 20 Autos-Stil-Mix) auf main.
+**Nach dem Merge gilt alles oben Genannte direkt von main**; Hinweise „nur auf Branch …“ oder „gilt nach Merge von PR …“ sind damit erledigt.
+Geschlossen, weil überholt: 2 (Musikbibliothek), 9 (Lit-Animationsstandard), 10 (Bau 2D-Rig), 11 (fly im alten Repo), 14 (Plan-Einstellungen, PR 13 ist drin), 17 (Body Teil 10 Probe, korrigierte Fassung ist auf main), 20 und 24 (in 27 enthalten).
+Offen bleibt PR 28 (How It Was Built mit Autos): erst wenn Ali sich entscheidet. Repo fly: PR 3 (Teil 8 + Holo-Close-ups) separat mergen.
