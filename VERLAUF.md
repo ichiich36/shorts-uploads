@@ -15,3 +15,6 @@
 2026-12-15 19:36 | Body | Teil 10 Immune System (Queue) | TikTok sent / YouTube Fehler Tageslimit / Instagram sent (Dg-r3W8KON8) | https://tiktok.com/@tinytales.584/video/7719600696890297614
 2026-12-16 11:25 | Tech Zen | Short_Zen_12_Guess_The_Song_Ode_To_Joy | TikTok sending / Instagram ok / YouTube FEHLER daily posting limit | https://www.instagram.com/reel/DhAYNhbSKZd/
 2026-12-16 18:27 | Body | HowBodyWorks_Part11_Skin.mp4 (Queue, Übernahme-Thread) | eingeplant 16.12. 19:31: TikTok 6b22c932c6a93a3258cfb7e7 / YouTube 6b22c9325bcc460092e8bdcc / Instagram 6b22c933c6a93a3258cfb7ea | -
+2026-12-16 19:00 | Autos | HowCarsWork_Part18_WhyCarsStall (vom 17.12. vorgezogen, Ali: sofort posten) | TikTok sending / Instagram sending / YouTube FEHLER daily posting limit | -
+2026-12-16 19:00 | Body | HowBodyWorks_Part11_Skin (von 19:31 vorgezogen) | TikTok sending / Instagram sending / YouTube sent | https://www.youtube.com/watch?v=bQysl-eUHas
+2026-12-16 19:00 | Tech | Short_27 COLOR BATTLE #18 Last One Inside (vom 17.12. vorgezogen) | TikTok sending / Instagram sent / YouTube bleibt am 20.12. | https://www.instagram.com/reel/DhBMfqpzx1L/
