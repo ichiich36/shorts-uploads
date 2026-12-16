@@ -5,6 +5,8 @@ Modellgenerationen, was das neuere Modell besser kann, vor allem Top-Modelle ein
 **gleiches Thema und gleiche Stimme**, damit nur der Stil verglichen wird. **Noch nichts am Kanal ändern** (Handbuch,
 Queue, geplante Läufe bleiben), bis Ali entschieden hat.
 
+Runde 2 (Ali 16.12.): Autos detailtreuer (glatter Loft-Körper in `car911.js`), Motor-/Achsen-Close-ups im Freilauf-Cel-Look (`closeup.js`: Boxer mit laufenden Kolben, Kühlluft, Wassermantel + Kühler, Twin-Turbo + E-Motor, Allrad + Hinterachslenkung) in beiden Videos (Sätze 3, 7, 8, 9).
+
 Thema: Porsche 911, 1964 gegen heute (Turbo S, 711 PS). 13 Sätze, 82 s, Stimme Gemini **Sadachbia** (Bau-Key, `tts_bau.py`).
 Fakten aus Porsche-Pressemappen (Urelfer 1963/64: 901→911 wegen Peugeot, 130 PS, 210 km/h, luftgekühlter Boxer;
 911 Turbo S 2025: 3,6 l Twin-Turbo + E-Motor, 711 PS, 0–100 in 2,5 s, 322 km/h).

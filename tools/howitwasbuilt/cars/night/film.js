@@ -2,6 +2,9 @@
 import { THREE, W, H, PAL, rnd, reseed, clamp, ease, easeOut, seg, lerp, V3, vlerp, glow, textSprite,
   lam, std, basic, mesh, skyDome, stars, moon, nightLights, terrain, mountain, forest, runtime, nightScene } from '../../v3d/core.js';
 import { makeCar, spinWheels, steer, setShell, DIMS } from '../car911.js';
+import { createCloseups } from '../closeup.js';
+import { makeOverlay } from '../../v3d/core.js';
+{ const f = new FontFace('Plex', 'url(../mini/fonts/ibm-plex-mono-latin-600-normal.woff2)'); await f.load(); document.fonts.add(f); await document.fonts.load('600 40px Inter'); }
 
 const timing = await (await fetch('../timing.json')).json();
 const script = await (await fetch('../script.json')).json();
@@ -15,8 +18,8 @@ reseed(21);
 // ---------------------------------------------------------------- materials
 const RED = 0xB8324A, SILVER = 0x6F7F96;
 const MAT = {
-  paint: gen => std(gen === 'classic' ? RED : SILVER, { roughness: 0.38, metalness: gen === 'classic' ? 0.25 : 0.55 }),
-  glass: () => std(0x101826, { roughness: 0.12, metalness: 0.7 }),
+  paint: gen => std(gen === 'classic' ? RED : SILVER, { roughness: 0.38, metalness: gen === 'classic' ? 0.25 : 0.55, flatShading: false }),
+  glass: () => std(0x101826, { roughness: 0.12, metalness: 0.7, flatShading: false }),
   tyre: () => lam(0x141518), rim: () => std(0xB9C0CA, { metalness: 0.75, roughness: 0.35 }),
   trim: () => std(0xCDD2D8, { metalness: 0.85, roughness: 0.25 }), lamp: c => basic(c),
   part: k => ({ engine: std(0x9298A2, { metalness: 0.6, roughness: 0.4 }), engineDark: std(0x3A3F48, { metalness: 0.5 }), gearbox: std(0x667080, { metalness: 0.5 }),
@@ -192,25 +195,8 @@ scenes.push({ from: 2, scene: st, update: (t, lt, u) => {
   fixSize(sLab.iaa, cp, 0.04); fixSize(sLab.peu, cp, 0.04);
   return { pos: cp, tgt: V3(0, 2.0, 0), fov: 48, exposure: 1.3 };
 } });
-// 3 engine behind the rear axle, air-cooled flat six
-scenes.push({ from: 3, scene: st, update: (t, lt, u) => {
-  studioReset(); sC.visible = true; sC.rotation.y = 0;
-  const te = wt(3, 'engine'), tr = wt(3, 'rear'), ta = wt(3, 'air'), th = wt(3, '130');
-  setShell(sC, lerp(1, 0.16, seg(t, te - 0.3, te + 0.4)));
-  upd(); const ep = sC.userData.engine.getWorldPosition(V3());
-  engGlow.position.copy(ep); engGlow.material.opacity = 0.7 * seg(t, te, te + 0.5);
-  const fb = sC.userData.fan.userData.blades; fb.rotation.x = t * 14 * seg(t, ta - 0.3, ta + 0.3);
-  air.forEach((g, i) => { const k = ((t - ta) * 0.9 + i / air.length) % 1; g.visible = t > ta - 0.2; const fp = V3(ep.x, ep.y + 0.27, 0);
-    g.position.set(fp.x + 0.1, fp.y + 1.4 * (1 - k) + 0.1, Math.sin(i * 2.3) * 0.6 * (1 - k)); g.material.opacity = 0.8 * Math.sin(Math.PI * k); });
-  sLab.axle.position.set(DIMS.classic.ra, 2.1, 0); fade(sLab.axle, seg(t, tr - 0.2, tr + 0.3) * (1 - seg(t, ta - 0.1, ta + 0.3)));
-  sLab.air.position.set(ep.x, 2.1, 0); fade(sLab.air, seg(t, ta - 0.1, ta + 0.3) * (1 - seg(t, th - 0.3, th)));
-  sLab.hp.position.set(ep.x, 2.1, 0); fade(sLab.hp, seg(t, th - 0.2, th + 0.3));
-  // axle bar
-  downA[0].visible = t > tr - 0.2 && t < ta; setArrow(downA[0], V3(DIMS.classic.ra, 1.6, 1.2), V3(0, -1, 0), 0.9, 0.12);
-  const cp = V3(lerp(-1.2, -0.4, ease(u)), lerp(3.6, 3.0, u), 9.6);
-  fixSize(sLab.axle, cp, 0.038); fixSize(sLab.air, cp, 0.038); fixSize(sLab.hp, cp, 0.045);
-  return { pos: cp, tgt: V3(lerp(-0.9, -0.7, u), 0.7, 0), fov: 48, exposure: 1.3 };
-} });
+// 3 cel close-up: air-cooled flat six behind the rear axle (Ali 16.12.: close-ups in the freewheel cel look)
+scenes.push({ from: 3, close: 'engineAir' });
 // 4 one tonne, 210 km/h, skinny tyres: classic on the night road
 scenes.push({ from: 4, scene: world, update: (t, lt, u) => {
   worldReset(); wM.visible = false;
@@ -259,60 +245,10 @@ scenes.push({ from: 6, scene: st, update: (t, lt, u) => {
   [sLab.t75, sLab.hp260, sLab.wing].forEach(l => fixSize(l, cp, 0.042));
   return { pos: cp, tgt: V3(0, 0.9, 0), fov: 46, exposure: 1.3 };
 } });
-// 7 late 1990s: water cooling (radiators in the nose, coolant runs to the engine)
-scenes.push({ from: 7, scene: st, update: (t, lt, u) => {
-  studioReset(); sM.visible = true; sM.rotation.y = 0.35;
-  const tl = wt(7, 'late'), twc = wt(7, 'water'), ta = wt(7, 'air'), tpw = wt(7, 'power'), tex = wt(7, 'exhaust');
-  setShell(sM, lerp(1, 0.15, seg(t, S[7].a, tl + 0.6)));
-  sM.userData.radiators.forEach(r => r.visible = t > twc - 0.4);
-  upd(); const ep = sM.userData.engine.getWorldPosition(V3());
-  const fr = sM.localToWorld(V3(1.75, 0.35, 0));
-  pipes.forEach((p, i) => { p.visible = t > twc - 0.2; const z = (i - 0.5) * 0.9; const a = sM.localToWorld(V3(1.7, 0.3, z)), b = sM.localToWorld(V3(DIMS.modern.eng + 0.3, 0.3, z));
-    p.position.copy(a).add(b).multiplyScalar(0.5); p.scale.y = a.distanceTo(b); p.quaternion.setFromUnitVectors(Y, b.clone().sub(a).normalize()); });
-  cool.forEach((g, i) => { g.visible = t > twc; const k = ((t - twc) * 0.5 + i / cool.length) % 1; const z = (i % 2 - 0.5) * 0.9; const dir = i % 2 ? k : 1 - k;
-    g.position.copy(sM.localToWorld(V3(lerp(1.7, DIMS.modern.eng + 0.3, dir), 0.3, z))); });
-  engGlow.position.copy(ep).add(V3(0, 0.3, 0)); engGlow.material.opacity = 0.85 * seg(t, tpw - 0.3, tpw + 0.2);
-  fade(sLab.y98, seg(t, tl - 0.2, tl + 0.3) * (1 - seg(t, twc - 0.3, twc))); sLab.y98.position.set(0, 2.4, 0);
-  fade(sLab.water, seg(t, twc - 0.2, twc + 0.3) * (1 - seg(t, tpw - 0.4, tpw - 0.1))); sLab.water.position.set(0, 2.3, 0);
-  fade(sLab.more, seg(t, tpw - 0.2, tpw + 0.2) * (1 - seg(t, tex - 0.4, tex - 0.1))); sLab.more.position.set(0, 2.3, 0);
-  fade(sLab.exh, seg(t, tex - 0.2, tex + 0.2)); sLab.exh.position.set(0, 2.3, 0);
-  const cp = orbitCam(lerp(0.4, 1.0, ease(u)), lerp(9, 8, u), lerp(5.5, 4.6, u), V3(0, 0, 0));
-  [sLab.y98, sLab.water, sLab.more, sLab.exh].forEach(l => fixSize(l, cp, 0.04));
-  return { pos: cp, tgt: V3(0, 0.5, 0), fov: 46, exposure: 1.3 };
-} });
-// 8 today's Turbo S: twin turbos + electric motor, 711 PS
-scenes.push({ from: 8, scene: st, update: (t, lt, u) => {
-  studioReset(); sM.visible = true; sM.rotation.y = 0.9 - lt * 0.1; sM.userData.wing.visible = true;
-  const tt = wt(8, 'turbo'), t36 = wt(8, '3.6'), tw = wt(8, 'twin'), te = wt(8, 'electric'), t7 = wt(8, '711');
-  st.userData.sp.intensity = 140 * seg(t, S[8].a - 0.1, S[8].a + 0.6);
-  setShell(sM, lerp(1, 0.16, seg(t, t36 - 0.4, t36 + 0.3)));
-  upd(); const ep = sM.userData.engine.getWorldPosition(V3());
-  sM.userData.turbo.forEach((tb, i) => tb.rotation.x = t * 20 * seg(t, tw - 0.2, tw + 0.3));
-  engGlow.position.copy(ep).add(V3(0, 0.3, 0)); engGlow.material.opacity = 0.8 * seg(t, tw - 0.2, tw + 0.3) + 0.4 * seg(t, t7 - 0.2, t7 + 0.2) * (0.6 + 0.4 * Math.sin(t * 25));
-  const mp = sM.userData.emotor.getWorldPosition(V3()); motorGlow.position.copy(mp); motorGlow.material.opacity = 0.9 * seg(t, te - 0.2, te + 0.3);
-  fade(sLab.tS, seg(t, tt - 0.3, tt + 0.2) * (1 - seg(t, t36 - 0.3, t36))); sLab.tS.position.set(0, 2.5, 0);
-  fade(sLab.l36, seg(t, t36 - 0.1, t36 + 0.3) * (1 - seg(t, t7 - 0.4, t7 - 0.1))); sLab.l36.position.copy(ep).add(V3(0, 2.0, 0));
-  fade(sLab.em, seg(t, te - 0.1, te + 0.3) * (1 - seg(t, t7 - 0.4, t7 - 0.1))); sLab.em.position.copy(mp).add(V3(0, 1.3, 0));
-  fade(sLab.ps, seg(t, t7 - 0.1, t7 + 0.25)); sLab.ps.position.set(0, 2.6, 0);
-  const cp = orbitCam(lerp(1.9, 2.5, ease(u)), lerp(9.5, 8.2, u), lerp(3.0, 4.2, u), V3(0, 0, 0));
-  [sLab.tS, sLab.l36, sLab.em].forEach(l => fixSize(l, cp, 0.04)); fixSize(sLab.ps, cp, 0.075 * (1 + 0.15 * Math.max(0, 1 - (t - t7) / 0.3)));
-  return { pos: cp, tgt: V3(-0.5, 0.7, 0), fov: 46, exposure: 1.3 };
-} });
-// 9 the modern car stays on line: AWD, rear-wheel steering, wide rear tyres
-scenes.push({ from: 9, scene: dio, update: (t, lt, u) => {
-  dC.visible = false; dM.visible = true; Object.values(dLab).forEach(l => fade(l, 0)); wBall.visible = false; weight.material.opacity = 0; rod.visible = false; swingA.visible = false;
-  const ta = wt(9, 'all'), tr = wt(9, 'rear'), twd = wt(9, 'wider');
-  const phi = 0.12 + lt * 0.2; onArc(dM, phi, 0.02); steer(dM, 0.12, -0.06 * seg(t, tr - 0.2, tr + 0.2));
-  upd(); const gl = wheelGlows.get(dM);
-  dM.userData.wheels.forEach((w, i) => { const p = w.pivot.getWorldPosition(V3()); p.y = 0.5; gl[i].position.copy(p);
-    gl[i].material.opacity = 0.8 * seg(t, ta - 0.2, ta + 0.2) * (1 - 0.6 * seg(t, tr - 0.2, tr)) + (w.front ? 0 : 0.9 * seg(t, twd - 0.2, twd + 0.2)); });
-  fade(dLab.awd, seg(t, ta - 0.2, ta + 0.2) * (1 - seg(t, tr - 0.3, tr))); dLab.awd.position.copy(dM.position).add(V3(0, 2.4, 0));
-  fade(dLab.rws, seg(t, tr - 0.1, tr + 0.2) * (1 - seg(t, twd - 0.3, twd))); dLab.rws.position.copy(dM.localToWorld(V3(DIMS.modern.ra, 2.4, 0)));
-  fade(dLab.wide, seg(t, twd - 0.1, twd + 0.2)); dLab.wide.position.copy(dM.localToWorld(V3(DIMS.modern.ra, 2.4, 0)));
-  const c = dM.position; const cp = V3(c.x + 3, 13, c.z + 7.5);
-  Object.values(dLab).forEach(l => fixSize(l, cp, 0.04));
-  return { pos: cp, tgt: V3(c.x, 0, c.z), fov: 46, exposure: 1.3 };
-} });
+// 7-9 cel close-ups: water cooling, twin-turbo hybrid, AWD + rear-wheel steering
+scenes.push({ from: 7, close: 'cooling' });
+scenes.push({ from: 8, close: 'turboHybrid' });
+scenes.push({ from: 9, close: 'axles' });
 // 10 0-100 in 2.5 s, 322 km/h: launch on the night road
 scenes.push({ from: 10, scene: world, update: (t, lt, u) => {
   worldReset(); wC.visible = false;
@@ -359,5 +295,37 @@ scenes.push({ from: 12, scene: world, update: (t, lt, u) => {
   return { pos: cp, tgt: V3(x - 0.5, 0.6, 0), fov: 46, exposure: 1.4 };
 } });
 
-runtime(scenes, timing, script, { duration: DUR, exposure: 1.35 });
+// runtime (as v3d core.runtime, plus cel close-up scenes with 2D labels and a cream dip at their cuts)
+{
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(W, H); renderer.setPixelRatio(1); renderer.localClippingEnabled = true;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const out = document.getElementById('out'); const ctx = out.getContext('2d');
+  const overlay = makeOverlay(timing, script); const CU = createCloseups(THREE, makeCar, W, H); const labels = [];
+  const camera = new THREE.PerspectiveCamera(55, W / H, 0.05, 8000);
+  const starts = scenes.map(s => Math.max(0, S[s.from].a - 0.12));
+  const tmp = document.createElement('canvas'); tmp.width = W / 4; tmp.height = H / 4; const tc = tmp.getContext('2d');
+  window.renderFrame = t => {
+    let i = 0; while (i + 1 < scenes.length && t >= starts[i + 1]) i++;
+    const sc = scenes[i]; const t0 = starts[i], t1 = i + 1 < scenes.length ? starts[i + 1] : DUR; const lt = t - t0, u = lt / (t1 - t0);
+    labels.length = 0; let bloom = 0.7;
+    if (sc.close) {
+      CU.shots[sc.close](t, lt, u, camera, wt, S, labels); renderer.toneMapping = THREE.NoToneMapping; renderer.render(CU.scene, camera); bloom = 0;
+    } else {
+      const cam = sc.update(t, lt, u, camera, t1 - t0) || {};
+      camera.position.copy(cam.pos); camera.fov = cam.fov || 55; camera.near = cam.near || 0.1; camera.far = 8000; camera.updateProjectionMatrix(); camera.up.set(0, 1, 0); camera.lookAt(cam.tgt);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = cam.exposure || 1.35; renderer.render(sc.scene, camera); bloom = cam.bloom ?? 0.7;
+    }
+    ctx.drawImage(renderer.domElement, 0, 0);
+    if (bloom > 0) { tc.clearRect(0, 0, W / 4, H / 4); tc.filter = 'brightness(0.9) contrast(3.2) brightness(0.55) blur(3px)'; tc.drawImage(renderer.domElement, 0, 0, W / 4, H / 4); tc.filter = 'none';
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = bloom; ctx.drawImage(tmp, 0, 0, W, H); ctx.restore(); }
+    CU.drawLabels(ctx, camera, labels);
+    const fin = i === 0 ? 1 : clamp(lt / 0.25), fend = i === scenes.length - 1 ? clamp((DUR - t) / 0.6) : 1; const f = Math.min(fin, fend);
+    const cel = sc.close || (scenes[i - 1] && scenes[i - 1].close && lt < 0.3);
+    if (f < 1) { ctx.fillStyle = cel ? `rgba(244,241,234,${1 - f})` : `rgba(0,0,0,${1 - f})`; ctx.fillRect(0, 0, W, H); }
+    overlay(ctx, t);
+    return out.toDataURL('image/jpeg', 0.92);
+  };
+  window.ready = true;
+}
 window.DUR = DUR;

@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makeCar, spinWheels, steer, setShell, DIMS } from '../car911.js';
+import { createCloseups } from '../closeup.js';
 
 const W = 1080, H = 1920;
 const timing = await (await fetch('../timing.json')).json();
@@ -335,20 +336,8 @@ scenes.push({ from: 2, mode: 'ts', update: (t, lt, u) => {
   const tgt = V3(PZ.x, lerp(3.2, 2.6, u), PZ.z - 4.5); camPAD(tgt, lerp(36, 42, u), lerp(-14, 10, ease(u)), 34);
   return { tgt, focus: tC.position, band: 260 };
 } });
-// 3 cel cutaway: engine behind the rear axle, air-cooled flat six
-scenes.push({ from: 3, mode: 'cel', update: (t, lt, u) => {
-  celReset(); cC.visible = true; const te = wt(3, 'engine'), tr = wt(3, 'rear'), ta = wt(3, 'air'), th = wt(3, '130');
-  clip.constant = lerp(2, 0.68, seg(t, te - 0.4, te + 0.4));
-  axleBar.visible = t > tr - 0.2; axleBar.position.set(DIMS.classic.ra, DIMS.classic.rR, 0); axleBar.scale.z = seg(t, tr - 0.2, tr + 0.3) + 0.01;
-  airTube.visible = t > ta - 0.2; airTube.userData.tex.offset.x = -t * 1.2;
-  cC.userData.fan.userData.blades.rotation.x = t * 12 * seg(t, ta - 0.3, ta + 0.2);
-  const ep = V3(DIMS.classic.eng, 0.5, 0.3);
-  L('REAR AXLE', V3(DIMS.classic.ra, 0.35, 1.0), 'cel', seg(t, tr - 0.2, tr + 0.2), { dy: 220, dx: 60, col: '#E54828' });
-  L('AIR-COOLED FLAT SIX', ep, 'cel', seg(t, ta - 0.1, ta + 0.3) * (1 - seg(t, th - 0.3, th)), { dy: -330, col: '#8391CE' });
-  L('2.0 L · 130 HP', ep, 'cel', seg(t, th - 0.1, th + 0.3), { dy: -330, col: '#E6B94E', big: true });
-  camera.fov = 30; camera.near = 0.5; camera.updateProjectionMatrix(); camera.up.set(0, 1, 0);
-  camera.position.set(lerp(-6.5, -5.5, u), lerp(8.5, 7.8, u), lerp(7.5, 8.5, u)); camera.lookAt(-0.6, 0.3, 0);
-} });
+// 3 cel close-up: air-cooled flat six behind the rear axle
+scenes.push({ from: 3, mode: 'close', shot: 'engineAir' });
 // 4 one tonne, 210 km/h, skinny tyres on the country road
 scenes.push({ from: 4, mode: 'ts', update: (t, lt, u) => {
   tsReset(); const tk = wt(4, 'tonne'), t2 = wt(4, '210'), tsk = wt(4, 'skinny');
@@ -393,49 +382,10 @@ scenes.push({ from: 6, mode: 'ts', update: (t, lt, u) => {
   const tgt = V3(PZ.x, 0.8, PZ.z); camPAD(tgt, lerp(52, 46, u), lerp(-160, -140, ease(u)), 30);
   return { tgt, yc: 1000 };
 } });
-// 7 cel: water cooling, coolant dye runs from the nose radiators to the engine
-scenes.push({ from: 7, mode: 'cel', update: (t, lt, u) => {
-  celReset(); cM.visible = true; const tl = wt(7, 'late'), twc = wt(7, 'water'), tpw = wt(7, 'power'), tex = wt(7, 'exhaust');
-  clip.constant = lerp(2, 0.68, seg(t, S[7].a, tl + 0.6));
-  cM.userData.radiators.forEach(r => r.visible = t > twc - 0.4); coolTubes.forEach(tb => { tb.visible = t > twc - 0.2; tb.userData.tex.offset.x = -t * 1.5; });
-  const ep = V3(DIMS.modern.eng, 0.6, 0);
-  puffs.forEach((p, i) => { const k = ((t - tex) * 0.6 + i / puffs.length) % 1; p.visible = t > tex - 0.3; p.position.set(-2.4 - k * 1.6, 0.35 + k * 0.5, (i % 2 - 0.5) * 0.6); p.scale.setScalar(0.6 + k * 1.4);
-    p.children[0].material.color && 0; p.material.color.setHex(t > tex + 0.8 ? 0xDCD7CE : 0x8A857C); });
-  L('LATE 1990s', V3(0, 1.4, 0), 'cel', seg(t, tl - 0.2, tl + 0.3) * (1 - seg(t, twc - 0.3, twc)), { dy: -300, big: true });
-  L('WATER COOLING', V3(1.78, 0.5, 0.6), 'cel', seg(t, twc - 0.2, twc + 0.3), { dy: -360, col: '#74AA9A' });
-  L('MORE POWER', ep, 'cel', seg(t, tpw - 0.2, tpw + 0.2), { dy: -330, dx: -40, col: '#E6B94E' });
-  L('CLEANER EXHAUST', V3(-2.6, 0.5, 0), 'cel', seg(t, tex - 0.2, tex + 0.2), { dy: 260, dx: 60, col: '#9A958C' });
-  camera.fov = 30; camera.near = 0.5; camera.updateProjectionMatrix(); camera.up.set(0, 1, 0);
-  camera.position.set(lerp(6.5, 4.5, u), lerp(9.5, 9, u), lerp(9, 10, u)); camera.lookAt(0, 0.3, 0);
-} });
-// 8 cel: Turbo S, twin turbos + electric motor, 711 PS
-scenes.push({ from: 8, mode: 'cel', update: (t, lt, u) => {
-  celReset(); cM.visible = true; cM.userData.wing.visible = true; const tt = wt(8, 'turbo'), t36 = wt(8, '3.6'), tw = wt(8, 'twin'), te = wt(8, 'electric'), t7 = wt(8, '711');
-  clip.constant = lerp(2, 0.68, seg(t, t36 - 0.4, t36 + 0.3)); cM.rotation.y = -0.2 + lt * 0.05;
-  cM.userData.turbo.forEach(tb => tb.rotation.x = t * 18 * seg(t, tw - 0.2, tw + 0.3));
-  cM.userData.emotor.scale.setScalar(1 + 0.12 * seg(t, te - 0.2, te + 0.2) * Math.abs(Math.sin(t * 6)));
-  cM.updateMatrixWorld(true); const tp = cM.userData.turbo[1].getWorldPosition(V3()), mp = cM.userData.emotor.getWorldPosition(V3());
-  L('TODAY · 911 TURBO S', V3(0, 1.4, 0), 'cel', seg(t, tt - 0.3, tt + 0.2) * (1 - seg(t, t36 - 0.3, t36)), { dy: -300 });
-  L('3.6 L TWIN-TURBO', tp, 'cel', seg(t, t36 - 0.1, t36 + 0.3) * (1 - seg(t, t7 - 0.4, t7 - 0.1)), { dy: 300, dx: -80, col: '#E54828' });
-  L('+ ELECTRIC MOTOR', mp, 'cel', seg(t, te - 0.1, te + 0.3) * (1 - seg(t, t7 - 0.4, t7 - 0.1)), { dy: -330, col: '#8391CE' });
-  L('711 PS', V3(-1.2, 0.8, 0), 'cel', seg(t, t7 - 0.1, t7 + 0.25), { dy: -380, big: true, col: '#E54828' });
-  camera.fov = 30; camera.near = 0.5; camera.updateProjectionMatrix(); camera.up.set(0, 1, 0);
-  camera.position.set(lerp(-7, -8, u), lerp(8.5, 7.5, u), lerp(8.5, 6.5, u)); camera.lookAt(-0.4, 0.3, 0);
-} });
-// 9 modern on the curve: AWD lenses on all wheels, rear steer, wide rear tyres; markers stay teal
-scenes.push({ from: 9, mode: 'ts', update: (t, lt, u) => {
-  tsReset(); const ta = wt(9, 'all'), tr = wt(9, 'rear'), twd = wt(9, 'wider');
-  const phi = -0.25 + lt * 0.22; onArc(tM, phi, 0.02); steer(tM, 0.12, -0.06 * seg(t, tr - 0.2, tr + 0.2)); tM.userData.wing.visible = true;
-  tM.updateMatrixWorld(true);
-  tM.userData.wheels.forEach((w, i) => { const p = w.pivot.getWorldPosition(V3()); p.y = 0.02; p.add(V3(0, 0, 0)); wheelL[i].position.copy(p).add(V3(0, 0.75, 0));
-    setLens(wheelL[i], seg(t, ta - 0.2, ta + 0.2) * (w.front ? 1 - 0.7 * seg(t, twd - 0.3, twd) : 1), C.yellow); });
-  lineL.forEach((l, i) => { const a = -0.2 + i * 0.26; l.position.copy(arcPos(a)); setLens(l, seg(t, S[9].a + i * 0.04, S[9].a + 0.4 + i * 0.04), C.teal); });
-  L('ALL-WHEEL DRIVE', tM.position.clone().add(V3(0, 1.4, 0)), 'sign', seg(t, ta - 0.2, ta + 0.2) * (1 - seg(t, tr - 0.3, tr)), { post: 120 });
-  L('REAR-WHEEL STEERING', tM.localToWorld(V3(DIMS.modern.ra, 0.5, 0)), 'sign', seg(t, tr - 0.1, tr + 0.2) * (1 - seg(t, twd - 0.3, twd)), { post: 120 });
-  L('WIDER REAR TYRES', tM.localToWorld(V3(DIMS.modern.ra, 0.5, 0)), 'sign', seg(t, twd - 0.1, twd + 0.2), { post: 120 });
-  const tgt = tM.position.clone(); camPAD(tgt, 89.5, -40, 46);
-  return { tgt, yc: 960 };
-} });
+// 7-9 cel close-ups: water cooling, twin-turbo hybrid, AWD + rear-wheel steering
+scenes.push({ from: 7, mode: 'close', shot: 'cooling' });
+scenes.push({ from: 8, mode: 'close', shot: 'turboHybrid' });
+scenes.push({ from: 9, mode: 'close', shot: 'axles' });
 // 10 launch: 0-100 in 2.5 s, 322 km/h, red lenses mark the tail-light trail
 scenes.push({ from: 10, mode: 'ts', update: (t, lt, u) => {
   tsReset(); const tz = wt(10, 'zero'), t25 = wt(10, '2.5'), t3 = wt(10, '322');
@@ -473,16 +423,19 @@ scenes.push({ from: 12, mode: 'ts', update: (t, lt, u) => {
 } });
 
 // =============================================================== runtime
+const CU = createCloseups(THREE, makeCar, W, H); const closeLabels = [];
 const starts = scenes.map(s => Math.max(0, S[s.from].a - 0.12));
 window.renderFrame = t => {
   let i = 0; while (i + 1 < scenes.length && t >= starts[i + 1]) i++;
   const sc = scenes[i]; const t0 = starts[i], t1 = i + 1 < scenes.length ? starts[i + 1] : DUR;
   labels.length = 0;
-  const r = sc.update(t, t - t0, (t - t0) / (t1 - t0));
-  if (sc.mode === 'ts') { camera.updateMatrixWorld(); const f = (r.focus || r.tgt).clone().project(camera); blurMat.uniforms.band.value = r.band || 140; renderTS(r.tgt, clamp((1 - f.y) / 2 * H, 500, 1500)); }
+  closeLabels.length = 0;
+  const r = sc.mode === 'close' ? CU.shots[sc.shot](t, t - t0, (t - t0) / (t1 - t0), camera, wt, S, closeLabels) : sc.update(t, t - t0, (t - t0) / (t1 - t0));
+  if (sc.mode === 'close') { renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = false; renderer.setRenderTarget(null); renderer.render(CU.scene, camera); }
+  else if (sc.mode === 'ts') { camera.updateMatrixWorld(); const f = (r.focus || r.tgt).clone().project(camera); blurMat.uniforms.band.value = r.band || 140; renderTS(r.tgt, clamp((1 - f.y) / 2 * H, 500, 1500)); }
   else { renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = false; renderer.setRenderTarget(null); renderer.render(cel, camera); }
   g2.drawImage(renderer.domElement, 0, 0);
-  drawLabels();
+  drawLabels(); CU.drawLabels(g2, camera, closeLabels);
   // dip through cream at cuts (0.2 s in)
   const fin = i === 0 ? 1 : clamp((t - t0) / 0.22), fend = i === scenes.length - 1 ? clamp((DUR - t) / 0.6) : 1;
   if (fin < 1) { g2.fillStyle = `rgba(244,241,234,${1 - fin})`; g2.fillRect(0, 0, W, H); }
