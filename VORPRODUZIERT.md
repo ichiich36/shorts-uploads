@@ -101,3 +101,4 @@ Alle 15 Videos von main (Raw-URL), Status „scheduled“. Läufe: diese Termine
 
 COLOR BATTLE #18/#19: YouTube von Buffer abgelehnt (am selben Tag schon Zen auf YouTube eingeplant, Buffer erlaubt 1 YouTube-Post pro Tag). TikTok + Instagram sind eingeplant.
 Autos 16 (nicht gebaut), Autos 17 Öl und Body 11 Haut (beide fertig auf main, nicht gepostet) sind NICHT eingeplant.
+Nachtrag (Ali 16.12., Karte): COLOR BATTLE YouTube nachgeholt: #18 am 20.12. 17:00 (youtube 6b222e083926306790474240), #19 am 21.12. 17:00 (youtube 6b222e091052e0dcc41ff1a2). Diese Tage haben damit auf techtbe24 schon ihren YouTube-Post.
