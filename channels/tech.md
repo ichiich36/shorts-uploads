@@ -1,10 +1,47 @@
-# Tech – COLOR BATTLE (bunte Ball-Spiele im Neon-Ring) – Kanal-Handbuch
+# Tech – FORMAT-ROTATION (10 Physik-Formate, leise Geräusche) – Kanal-Handbuch
 
 > **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
 
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tech_growth_rules.md und
 tech_growth_log.csv NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 
+## AB 17.12.: FORMAT-ROTATION (Ali 16.12., gilt vor ALLEM weiter unten)
+Ali 16.12.: COLOR BATTLE war zu eintönig (immer Bälle gegeneinander, Physik sah nicht gut aus, immer gleich klingende Töne).
+**Neu: jeden Tag ein anderes der 10 Formate**, nie zweimal hintereinander dasselbe. Bilder + Beschreibung aller Formate:
+Projektordner `tech-kanal/neue-ideen-2026-12-16/` (`IDEEN.md`), Skizzen-Skripte in `tools/tech/formate/i01…i10_*.py`.
+
+| # | Format | Hook (Frage, groß oben) |
+|---|---|---|
+| 1 | Domino-Kettenreaktion (3D, `formate/r3d.py`) | WILL IT REACH THE GOLD? |
+| 2 | Plinko / Nagelbrett (fertiger Generator `formate/plinko.py`) | WHERE DO MOST LAND? |
+| 3 | Formen-Rennen (Kreis, Quadrat, Dreieck, Ei …) | WHICH SHAPE WINS? |
+| 4 | Turm-Abriss (Holz/Glas/Stein, Abrissbirne) | HOW MANY HITS TO FALL? |
+| 5 | Wasser-Rätsel (Rohre, verstopfte Leitungen) | WHICH GLASS FILLS FIRST? |
+| 6 | Weich-o-Meter (5 Härtegrade, Presse) | 0% TO 100% SOFT |
+| 7 | Ecken-Schleifer (Quadrat wird rund) | EVERY HIT CUTS A CORNER |
+| 8 | Laser-Labyrinth (drehende Spiegel) | WHICH GEM LIGHTS UP? |
+| 9 | Murmel-Meisterschaft (die 6 Bälle aus `tech_season.json` auf einer Murmelbahn) | WHO WINS THE CUP? |
+| 10 | Bis es bricht (Boden füllt sich, Zähler) | HOW MANY BALLS UNTIL IT BREAKS? |
+
+**Reihenfolge:** 2 → 5 → 9 → 3 → 6 → 1 → 8 → 4 → 7 → 10, danach von vorn mit neuer Variante (andere Arena, Farben, Twist).
+Welches dran ist, steht im Log unten (letzte Zeile). Gibt es für ein Format noch keinen Generator: aus der Skizze in
+`tools/tech/formate/` einen bauen (Vorbild `plinko.py`: `sim SEED`, `still t…`, `frames a b`, `audio`), dann in `tools/tech/formate/` committen.
+
+**Physik:** echte Simulation (pymunk oder sauber gerechnete Geometrie), nichts „von Hand“ animiert. Bild 0 schon in Bewegung.
+Ausgang per Seed-Suche so wählen, dass der Sieger klar zu sehen ist (kein Gleichstand), aber nicht vorhersehbar.
+
+**Ton (Ali 16.12., wichtig): leise, weich, unauffällig.** Keine Melodie, kein Klimpern, keine Musik. Nur echte Geräusche
+aus `tools/audio/sfx/` passend zum Format (Klicken, Holz, Glas, Wasser …), tiefpassgefiltert und sehr leise gemischt,
+höchstens 2 Geräusche pro 1/60 s. Ein sanfter Ton bei der Auflösung. **Lautheit -20 LUFS** (nicht -14).
+
+**Aufbau:** 18–22 s. Oben die Hook-Frage (max. 5 Wörter), am Ende Auflösung im Bild („MOST LANDED IN BIN 7!“) +
+„Did you guess right?“. Unten 15–20 % frei. Datei `videos/Short_NN_<Format>.mp4` (NN = höchste Nummer + 1).
+Titel: „<Hook> 🤔 #shorts“ (≤ 60 Zeichen). Caption: Hook · „Guess before it ends! 👇“ · 5 Hashtags inkl. #satisfying #physics #fyp (IG + #reels).
+Posten, Queue, Buffer, Log wie unten in „Ablauf“ Schritt 1, 4–6 (statt „COLOR BATTLE #N“ den Formatnamen loggen).
+Die Abschnitte unten zu COLOR BATTLE (Stil, Regeln, Ideen finden, Ideenliste) gelten NICHT mehr, außer für Format 9 (Figuren).
+
+---
+## (Archiv bis 16.12.) COLOR BATTLE
 **Ali 10.12.: Kurswechsel.** Keine Wissens-, Physik- oder What-if-Videos mehr (What if #7 Wasser-Kugel gestrichen).
 Nur noch eine Serie: **COLOR BATTLE #N** (durchgehende Nummer, #13 ist die erste). Zuschauer wählen eine Farbe und fiebern mit.
 
