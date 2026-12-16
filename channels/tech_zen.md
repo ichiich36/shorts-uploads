@@ -3,6 +3,27 @@
 Gilt für die geplante Aufgabe „Tech Zen“ (10:00 Berlin, Ali 14.12.). Ein Lauf = genau 1 Zen-Video, englisch, keine Stimme (0 Credits).
 README/QUALITY/IMPROVEMENTS nicht lesen. `PLAN_EINSTELLUNGEN.md` gilt für an/aus.
 
+## FORMAT AB 15.12.: MELODY DROP „GUESS THE SONG“ (Ali 15.12.: „Nimm das, was du empfiehlst“, gilt vor allem unten)
+Ein Ball fällt eine schwebende Treppe aus Plättchen hinunter. **Jede Landung = die nächste Note eines bekannten, gemeinfreien Lieds**
+im echten Rhythmus (Pause = längerer Flug = höherer Bogen). x-Position = Tonhöhe (links tief, rechts hoch), Plättchen zerspringt nach
+seiner Note, Leuchtspur zeichnet die Melodie. Echte Physik (eine Schwerkraft, jeder Aufprall verliert Energie, Einfall = Ausfall),
+echte Klavier-Samples. Oben „GUESS THE SONG“, Auflösung (Titel + Komponist + „Did you get it?“) erst am Ende. Zen-Farben (dunkles Violett, Pastell).
+Vorlage: `videos/Short_Zen_11_Fur_Elise.mp4`, Generator `tools/tech/melody_drop.py` (auf `main`). Analyse: `channels/tech_zuschauer_analyse.md`.
+
+**Ablauf für ein neues Video (ersetzt Schritt 1–2 unten):**
+1. Lied wählen, das im Log unten noch nicht vorkam. Nur gemeinfrei (Komponist > 70 Jahre tot, keine moderne Bearbeitung):
+   Ode an die Freude, In der Halle des Bergkönigs, Türkischer Marsch (Mozart), Can-Can (Offenbach), Kleine Nachtmusik, Morgenstimmung,
+   Canon in D, Brahms' Wiegenlied, Frühling (Vivaldi), Toreador, Ungarischer Tanz Nr. 5, Badinerie (Bach), Twinkle Twinkle, Jingle Bells (im Dezember).
+   Nur die bekannteste Stelle (8–16 Takte), gern zweimal. Kein Lied zweimal.
+2. In einer Kopie von `melody_drop.py` (`tools/tech/melody_drop_<lied>.py`) nur `BARS`, `END1`, `END2`, `TITLE`, `COMPOSER`, `STEP` ändern
+   (eine Note pro Sechzehntel bzw. Achtel, „X+Y“ = zwei Noten gleichzeitig, „-“ = Pause). Länge der Musik 16–21 s.
+   Noten aus dem Gedächtnis sorgfältig prüfen (bekannte Stelle muss sofort erkennbar sein).
+3. `python3 tools/tech/melody_drop_<lied>.py info` → Pflicht: `energy-gain 0` und `collisions 0`. Sonst `RATE`, `PX` oder `STEP` anpassen.
+4. `stills 0.3 5 12 <ende>` ansehen (Ball sichtbar, nichts abgeschnitten, Text nicht über dem Ball), dann `build videos/Short_Zen_NN_<Lied>.mp4` (~20 s Rendern).
+5. Posten wie unten (Schritt 3–5). Titel: „Guess the song from the bounces 🎶 #shorts“ (Varianten erlaubt, ohne Liedname!).
+   Caption: „Every landing plays the next note. Can you name the song? 🎶👇“ + #guessthesong #satisfying #piano #fyp (+ #reels auf IG).
+   YouTube-Beschreibung zusätzlich: „Piano samples: Salamander Grand Piano (CC BY 3.0)“. Lied nie in Titel/Caption verraten.
+
 ## Look (Vorlage: Alis Screenshots 13.12.)
 Schwarzer Hintergrund, glänzende 3D-Kugeln mit Farbverlauf (Standard gelb → orange → pink → lila), Ringe als Trichter/Schale,
 darunter dunkle Scheibe mit feinen Rillen. Kein Text im Bild, kein Wasserzeichen. Ruhig: langsame Drehung, sanfte Glocken-Töne, Hall.
@@ -40,6 +61,7 @@ Loop-perfekt, 24 s, 1080x1920, ca. -14 LUFS.
 6. Kurze Meldung (Deutsch): Video, Variante, Status je Kanal.
 
 ## Log (neueste unten, max. 6)
+- 2026-12-15 06:05 Short_Zen_11_Fur_Elise (melody_drop.py, Lied: Für Elise) = heutiges Zen-Video. TikTok 7719392192321637665, IG Dg9PIRAxooZ, YouTube efCjqQBv8ck (nachgeholt 15.12. 20:31, morgens Buffer-Tageslimit; auch COLOR BATTLE 17:00 bekam auf YouTube das Limit). Nächstes Lied: nicht Für Elise.
 - 2026-12-14 Short_Zen_10_Cone_Spiral (render_cone.py): Zen_01-Stil, Kegel-Spirale. GEPOSTET 14.12. 18:50: YouTube -RqGL-pX8cg, IG Dg8BpZziYWE, TikTok sending.
 - 2026-12-13 Short_Zen_09_Helix_Stairs (helix.py v2, sunset): Bälle laufen hintereinander die Treppe hinunter. Vorschau, nicht gepostet.
 - 2026-12-13 Short_Zen_08_Helix_Canon (helix.py, sunset): komplett neu, alles im Takt. Vorschau, nicht gepostet.
