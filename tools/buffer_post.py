@@ -3,7 +3,8 @@
     python3 tools/buffer_post.py post.json      # post to all 3 channels, then wait and print status + links
 
 post.json: {"niche": "tech"|"cars"|"body", "file": "<name in videos/>", "thumb": ms,
-            "tiktok": caption, "yt_title": "... #shorts" (<= 60 chars), "yt_desc": text, "ig": caption}
+            "tiktok": caption, "yt_title": "... #shorts" (<= 60 chars), "yt_desc": text, "ig": caption,
+            optional "only": ["youtube"] (subset of tiktok/youtube/instagram), "branch": git branch of the file (default main)}
 API key from env BUFFER_KEY_TECH / BUFFER_KEY_FACTPULSE / BUFFER_KEY_TINY (never write keys into the repo).
 Each post is sent exactly once; do not re-run after an error without checking Buffer first.
 """
@@ -18,7 +19,7 @@ NICHES = {  # key env, [tiktok, youtube, instagram] channel ids, youtube categor
     'cars': ('BUFFER_KEY_FACTPULSE', ['6b19cb2f5ead0a865d75009f', '6b19cb465ead0a865d75017c', '6b19cb195ead0a865d74ffbd'], '27'),
     'body': ('BUFFER_KEY_TINY', ['6b19c3745ead0a865d749c15', '6b19c30d5ead0a865d748dd5', '6b19c86f5ead0a865d74e552'], '27'),
 }
-RAW = 'https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/'
+RAW = 'https://raw.githubusercontent.com/ichiich36/shorts-uploads/%s/videos/' % os.environ.get('BUFFER_RAW_BRANCH', 'main')  # branch override only for tests before merge
 MUT = ('mutation($i:CreatePostInput!){ createPost(input:$i){ __typename ... on PostActionSuccess { post { id status } } '
        '... on MutationError { message } } }')
 
@@ -33,7 +34,7 @@ def main():
     c = json.load(open(sys.argv[1]))
     key, ch, cat = NICHES[c['niche']]
     base = dict(schedulingType='automatic', mode='shareNow', needsApproval=False,
-                assets=[{'video': {'url': RAW + c['file'], 'metadata': {'thumbnailOffset': int(c.get('thumb', 1000))}}}])
+                assets=[{'video': {'url': RAW.replace('/main/', '/%s/' % c.get('branch', 'main')) + c['file'], 'metadata': {'thumbnailOffset': int(c.get('thumb', 1000))}}}])
     posts = [('tiktok', dict(channelId=ch[0], text=c['tiktok'], metadata={'tiktok': {'isAiGenerated': True}})),
              ('youtube', dict(channelId=ch[1], text=c['yt_desc'], metadata={'youtube': {
                  'title': c['yt_title'], 'privacy': 'public', 'categoryId': cat, 'madeForKids': False,
@@ -42,6 +43,8 @@ def main():
                  'type': 'reel', 'shouldShareToFeed': True, 'isAiGenerated': True}}))]
     ids = {}
     for name, p in posts:
+        if name not in c.get('only', [name]):
+            continue
         try:
             r = gql(key, MUT, {'i': {**base, **p}})
             res = r.get('data', {}).get('createPost') or r
