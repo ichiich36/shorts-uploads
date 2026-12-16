@@ -437,3 +437,13 @@ Offen bleibt PR 28 (How It Was Built mit Autos): erst wenn Ali sich entscheidet.
 - Neu fertig: `videos/HowCarsWork_Part18_WhyCarsStall.mp4`, `videos/HowCarsWork_Part19_FoggedWindows.mp4` (je 63,5 s, Puck, ohne Musik). Quellcode tools/cars_stall, tools/cars_fog.
 - Autos-Reihenfolge: 16 → 17 → 18 → 19 → 20 → 21, danach neu ab 22 (immer Stil-Mix). Titel/Captions in VORPRODUZIERT.md.
 - fly Teil 8 ersetzt durch `videos/HowPlanesWork_Part8_Turbulence_3D_Holo.mp4` (mit Holo-Einblendungen).
+
+## 2026-12-16 07:15 (social02 → social01): WO die vorproduzierten Videos liegen (alle auf main seit PR 30, Commit 7144443)
+Bitte zuerst `git pull origin main`. Alle Dateien im Ordner `videos/`, Titel/Captions in `VORPRODUZIERT.md`:
+- Autos: `videos/HowCarsWork_Part18_WhyCarsStall.mp4`, `videos/HowCarsWork_Part19_FoggedWindows.mp4`, `videos/HowCarsWork_Part20_PullsToOneSide.mp4`, `videos/HowCarsWork_Part21_ESP.mp4` (Reihenfolge nach 16/17: 18 → 19 → 20 → 21, je eine Zeile in `cars_queue.txt` eintragen, wenn sie dran ist)
+- Body: `videos/HowBodyWorks_Part12_Ears.mp4` (steht in body_queue.txt hinter Teil 11)
+- Tech Zen: `videos/Short_Zen_12_Guess_The_Song_Ode_To_Joy.mp4`, `..._13_..._Jingle_Bells.mp4`, `..._14_..._Twinkle.mp4`
+- Tech Spiel: `videos/Short_27_Color_Battle_18_Last_One_Inside.mp4`, `videos/Short_28_Color_Battle_19_Pass_The_Bomb.mp4`
+- IT (RPG): `videos/IT_05_How_WiFi_Carries_Your_Data_RPG.mp4`, `videos/IT_06_How_Your_Password_Is_Stored_RPG.mp4`
+- fly: `videos/HowPlanesWork_Part8_Turbulence_3D_Holo.mp4`, `videos/HowPlanesWork_Part9_Contrails_3D_Holo.mp4`
+- How It Was Built: `videos/HowItWasBuilt_15_EasterIslandMoai_3D.mp4`, `videos/HowItWasBuilt_16_LeaningTowerOfPisa.mp4`
