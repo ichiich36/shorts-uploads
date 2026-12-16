@@ -1,0 +1,20 @@
+# AUDIO PROFILE
+A calm, friendly male tech explainer. Warm, clear, relaxed, slightly curious. Medium pace.
+
+### DIRECTOR'S NOTES
+Six separate lines. Pause about two seconds between lines. Natural, conversational, no drama.
+
+#### TRANSCRIPT
+Your code ends up as plain numbers, and a CPU runs billions of them every second.
+
+Step one is fetch: the CPU grabs the next instruction from memory, like reading a recipe line.
+
+Step two is decode: the bits split into an operation and the registers it needs.
+
+Step three is execute: the ALU adds the two numbers and stores the result in a register.
+
+A clock ticks three billion times a second, and every tick pushes this loop forward.
+
+Fetch, decode, execute, over and over. That is every app you have ever used.
+
+Read ONLY the transcript. Each line in one breath, medium-brisk pace.

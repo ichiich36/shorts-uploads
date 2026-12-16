@@ -1,5 +1,7 @@
 # Tech – COLOR BATTLE (bunte Ball-Spiele im Neon-Ring) – Kanal-Handbuch
 
+> **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
+
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tech_growth_rules.md und
 tech_growth_log.csv NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 
@@ -8,14 +10,16 @@ Nur noch eine Serie: **COLOR BATTLE #N** (durchgehende Nummer, #13 ist die erste
 
 ## Kanal
 - Konto Technik200x@gmail.com. Englischer Text, **keine Stimme** (ElevenLabs nicht benutzen → 0 Credits).
-- Rhythmus: täglich 17:37 Berlin (geplante Aufgabe „Tech“), genau 1 Video pro Lauf.
+- Rhythmus (Ali 13.12.): **2 Videos pro Tag**, getrennte geplante Aufgaben: 17:00 Berlin „Tech Spiel“ = Video 1 (dieses Handbuch, COLOR BATTLE),
+  10:00 Berlin „Tech Zen“ = Video 2 (ruhiges Musik-Video, Handbuch `channels/tech_zen.md`). Jeder Lauf baut genau 1 Video seines Formats.
+  Beide Videos sind klar verschieden: Video 1 laut/bunt/Spannung, Video 2 ruhig/3D/Melodie. Zen-Videos nicht „COLOR BATTLE“ nennen.
 - Datei: `videos/Short_NN_<Name>.mp4` (NN = höchste Nummer + 1), 1080x1920, 30 fps, 20–30 s, -14 LUFS.
 
 ## Ablauf
-0. Log unten: heute schon gepostet → nichts tun, kurz melden.
+0. Log unten: heute schon ein COLOR-BATTLE-Video gepostet (Zen-Videos zählen nicht, die haben ein eigenes Log) → nichts tun, kurz melden.
    `git pull`, Abschnitt „Nachrichten“ in `CLAUDE_AUSTAUSCH.md` lesen (zweite Claude im selben Repo).
 1. `tech_queue.txt`: erste Zeile = fertiges Video → posten (Schritt 4), Zeile löschen.
-   Steht dort „NOCH NICHT POSTEN (Nutzer gibt frei)“ → überspringen, nicht posten.
+   Steht dort „NOCH NICHT POSTEN“ → überspringen. Freigabe ist nicht mehr nötig (Ali 12.12.): neue Videos sofort posten.
 2. Sonst NEUES Video **COLOR BATTLE #N** (N = letzte Nummer im Log + 1), Spiel nach „Ideen finden“ unten (eigene Idee,
    NICHT die Ideenliste abarbeiten). Muster: neuester COLOR-BATTLE-Generator in `tools/tech/` (`cb_red.py` = Stil-Vorlage,
    `cb_paint.py` = Flächen-Spiel). Generator kopieren und umbauen, NICHT von Grund auf neu schreiben, Look-Helfer aus
@@ -64,6 +68,17 @@ Ausscheiden und im Finale, Beinahe-Treffer zeigen.
 Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Loop).
 **Ton:** Wandtreffer = Ton aus Pentatonik, Pop beim Ausscheiden, Ticken/Herzschlag im Finale, Jubel beim Sieg.
 
+## Zuschauer-Regeln (Ali 15.12.: „Nimm das, was du empfiehlst“, Analyse `channels/tech_zuschauer_analyse.md`)
+Gelten vor den älteren Regeln oben, wo sie sich widersprechen.
+- **Melodie statt Klimpern:** Wandtreffer spielen nacheinander die Noten eines bekannten, gemeinfreien Lieds (Ode an die Freude,
+  In der Halle des Bergkönigs, Für Elise, Türkischer Marsch, Can-Can …): egal welcher Ball trifft, es kommt die nächste Note.
+  Echte Klavier-Samples aus `tools/audio/piano_samples/` (Laden/Tonhöhe: `melody_drop.piano(midi, dauer)`), Credit in die YouTube-Beschreibung:
+  „Piano samples: Salamander Grand Piano (CC BY 3.0)“.
+- **Physik mit Gewicht:** Schwerkraft nach unten im Ring (Bälle hüpfen, statt zu treiben), Aufprall verliert etwas Energie, Abprallwinkel = Einfallswinkel.
+- **Groß:** Bälle mindestens 7 % der Bildbreite (Radius ≥ 38 px), höchstens 6 Bälle, Gesichter müssen am Handy lesbar sein.
+- **Sieg als Moment, nicht als Tabelle:** keine Prozent- oder Punkte-Leiste. Wer gewinnt, muss man im Bild sehen (letzter im Ring, erster im Ziel, größter …).
+- **Hook als Frage** (max. 4 Wörter), z. B. „WHO ESCAPES FIRST?“, statt nur „PICK YOUR COLOR“. Länge 18–22 s.
+
 ## Selbstprüfung (Standbilder: Hook, Mitte, Finale, Sieg)
 - Gefahr knallrot und sofort verständlich? Kein roter Ball, kein roter Ring?
 - Liegt Text über der Action? Mehr als ~5 Wörter gleichzeitig?
@@ -81,6 +96,9 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
 4. Bei der Meldung an Ali in 1 Satz sagen, welche Idee und warum.
 
 ## Abwechslung
+- **Ali 13.12.: die letzten 3 Tage waren zu ähnlich. Abwechslung ist Pflicht.** Vor dem Ideenfinden `tech_ideen_log.md` lesen: Dort steht je Tag Spielidee, Grundmechanik, Arena und Twist. Neue Folge muss sich in Grundmechanik UND Arena/Setup von den letzten 3 Einträgen unterscheiden (nicht nur Farbe/Zahlen). Wechsel zwischen Regel, Arena-Form, Hindernissen, Teams, Ziel (ausscheiden, sammeln, erobern, Rennen, Kettenreaktion …).
+- Gleich bleiben: die 6 Gesichter/Namen/Farben, Look, Aufbau, Saison-Tabelle. Alles andere darf und soll wechseln.
+- Nach dem Bau eine Zeile in `tech_ideen_log.md` (Datum, #N, Idee, Grundmechanik, Arena, Twist), damit sie nicht kopiert wird.
 - Nie zweimal hintereinander dieselbe Grundmechanik (Grundmechanik steht im Log).
 - Gut gelaufene Spiele dürfen später als „2.0“ zurückkommen, aber mit neuem Twist.
 - Wenn Zahlen erreichbar sind (Buffer-Analytics): schauen, welche Folgen am längsten angeschaut wurden, daraus lernen.
@@ -88,29 +106,19 @@ Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Lo
 
 ## Ideenliste (Vorrat, kein Fahrplan)
 - Alis Beispiele 10.12.: Multiply, Grow & Eat, Ring Escape, Trail Battle, Fire vs Water vs Plant.
-- Bisherige Grundmechaniken: #13 Ausscheiden (rote Zonen), #14 Fläche erobern (Paint War).
+- Bisherige Grundmechaniken: #13 Ausscheiden (rote Zonen), #14 Fläche erobern (Paint War), #15 Wachsen/Sammeln (Grow & Eat), #16 Zone halten, #17 Ausbrechen (Ring Escape).
+- Offene Ideen 15.12.: Plinko-Rennen in Zielfächer, Basketball-Korb (erster 3 Körbe), Heißer Kartoffel-Bombe (wird bei Berührung weitergegeben), Turm-Sprung nach oben, Farbtausch-Infektion (Teams), schrumpfende Plattform mit Schwerkraft.
 
 ## Was funktioniert
 - Ring-Mechaniken („Escape the Rings“, Short_05, 3.688 TikTok-Aufrufe). Jeder Treffer = eigener Ton.
 - „Wachsende Lücke mit Reset“ statt fester Lücke; Mindest-Abprallwinkel 25° gegen „Wand-Reiten“.
 - Viele Aufrufe, kaum Follower → feste Figuren + Saison-Tabelle + Kommentar-Frage statt Nummern-Teaser.
+- **Test ab 14.12. (Geld-Check):** ~20 s statt 26–30 s, erstes Ausscheiden bis Sekunde 3. TikTok-Zuschauer sehen zuletzt
+  Ø nur 4,6–5,5 s (frühe Hits 9–10 s).
 - Ali (08.12.): Synth-Sounds klingen künstlich → echte Aufnahmen aus `tools/audio/` (`sfxlib.py`), sobald der Ordner auf `main` liegt.
 
 ## Log (neueste unten, max. 4)
-- 2026-12-09 Short_20 Gold Cube (What if #6) gepostet. Letztes What if.
-- 2026-12-09 22:59 Short_21 Don't Touch Red (Simulation #12, spikes.py) über Buffer: YouTube GfAX6a17DCQ, TikTok + IG Reel Dgvm03_oXqS.
-- 2026-12-10 Ali: Kurswechsel zu COLOR BATTLE, Besetzung bestätigt. #13 Don't Touch Red 2.0 gebaut (tools/tech/cb_red.py, SEED=20,
-  26,8 s, Gewinner GRAPE), Short_22 in tech_queue.txt, von Ali am 10.12. freigegeben (postet die Aufgabe 10.12. 17:37).
-  #14 Paint War gebaut (tools/tech/cb_paint.py, SEED=9, 26,1 s, Gewinner SKY in der letzten Zehntelsekunde), Short_23, wartet auf Alis Freigabe. Solange ein COLOR-BATTLE-Video in der Queue wartet: KEIN neues Video bauen, kurz melden.
-  Nächstes neues Video: **#15** = eigene Idee nach „Ideen finden“ (nicht Ausscheiden, nicht Fläche erobern).
-
-## Größen und Proportionen – gilt für ALLE Kanäle (Ali, 10.12.2026)
-Alles muss physikalisch und realistisch bleiben, auch bei den Größen.
-1. **Echte Proportionen als Maßstab.** Eine Hand ist etwa 2/3 so lang wie ein Schuh. Der Schuhschaft ist nur so weit wie das
-   Fußgelenk. Ein Wecker passt in eine Hand. Ein Bett ist etwas länger als die Figur. Ein Fenster ist ungefähr so hoch wie die
-   Figur im Sitzen. Tür ≈ 1,1 × Körpergröße, Tisch ≈ Hüfthöhe, Stuhlsitz ≈ Kniehöhe, Kopf ≈ 1/7 bis 1/8 der Körpergröße.
-2. **Nahaufnahme heißt nicht, dass ein Objekt größer wird.** Bei einer Nahaufnahme wird alles im Bild gleich stark vergrößert
-   (Kamera-Zoom, nicht ein einzelnes Objekt hochskalieren). Sind Hand und Schuh im selben Bild, passen sie zueinander wie in echt.
-3. **Prüfschritt vor dem Rendern.** Pro Szene einen Maßstab festlegen (z. B. `PX = Pixel pro cm`) und alle Maße daraus ableiten.
-   An den Standbildern jedes Objekt mit dem Körper der Figur vergleichen (Hand, Kopf, Körpergröße): Wäre das in echt so groß?
-   Wenn nicht, anpassen, bevor gerendert wird.
+- 2026-12-12 20:19 #14 Paint War (Short_23, cb_paint.py, Gewinner SKY) nach Alis Freigabe über Buffer gepostet (YouTube rE3dVmEvpGg). Ali 12.12.: nicht mehr auf Freigabe warten, direkt posten.
+- 2026-12-13 #15 Grow & Eat (Short_24, cb_grow.py SEED=8, Grundmechanik wachsen/sammeln, Gewinner MINTY) gebaut und gepostet.
+- 2026-12-14 18:56 #16 King of the Zone (Short_25, cb_zone.py SEED=47, Grundmechanik Zone halten, Gewinner PINKY) über Buffer: YouTube 1k9jV5seJ_k, IG Reel Dg8CQ4JRs8t, TikTok „sending“. Achtung: "file" in post.json OHNE "videos/" (Script hängt es selbst an).
+- 2026-12-15 17:20 #17 Ring Escape (Short_26, cb_escape.py SEED=22, Grundmechanik Ausbrechen/Wettrennen nach außen, 3 verschachtelte Ringe, Gewinner SUNNY) über Buffer: TikTok + IG „sending“, YouTube abgelehnt (Tageslimit, nicht wiederholt).

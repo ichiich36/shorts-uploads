@@ -1,18 +1,18 @@
-"""Narration script for 'How Cars Work - Part 10: EV battery' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 17: Engine Oil' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "How does an electric car carry enough energy for 300 miles? Part 10 of our car series."),
-    ("B", "Under the floor sits the battery pack: thousands of small lithium-ion cells, wired together."),
-    ("C", "Every cell has 2 sides. The negative anode is made of graphite, the positive cathode of metal oxide."),
-    ("D", "When you charge, lithium ions swim through the liquid electrolyte and park inside the graphite."),
-    ("E", "When you drive, they swim back. Their electrons can't follow inside the cell, so they take the long way: through the motor."),
-    ("F", "One cell gives about 4 volts. Around 100 cells in a row add up to 400 volts."),
-    ("G", "A battery management system watches every cell, balances them, and liquid cooling keeps them from getting too hot."),
-    ("H", "That's also why fast charging slows down after 80 percent: nearly full cells need a gentler current."),
-    ("I", "The whole pack weighs over 1,000 pounds. Flat under the floor, it keeps the car low and stable in corners."),
-    ("K", "Next: ABS, the brakes that refuse to lock. Follow for part 11!"),
+    ("A", "Why does your engine need oil? Part 17 of our car series."),
+    ("B", "At 6000 RPM, every piston stops and turns around 200 times a second, and hits 60 miles per hour in between."),
+    ("C", "Steel rubbing on steel at that speed would get red hot and seize the engine in minutes."),
+    ("D", "So a pump, driven by the crankshaft, pushes oil at about 50 PSI through the filter and tiny drillings in the block."),
+    ("E", "In the main bearings, the crank never touches metal. It floats on an oil film 10 times thinner than a human hair."),
+    ("F", "Oil also cools. Jets spray it under each piston, because the top of a piston can pass 500 degrees."),
+    ("G", "And it cleans. It grabs soot and metal dust, and the filter traps the big bits. That is why old oil turns black."),
+    ("H", "5W-30 means: flows like a thin 5 on a cold morning, and protects like a 30 when hot."),
+    ("I", "What is in your engine? 0W-20 or 5W-30?"),
+    ("K", "Next: why does a manual car stall? Follow for part 18!"),
 ]
 
 
@@ -20,10 +20,10 @@ def norm(w):
     return re.sub(r"[^a-z0-9'-]", "", w.lower())
 
 
-SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3}  # abbreviations are spoken letter by letter
+SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "mph": 3, "psi": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"300": 3, "10": 1, "2": 1, "4": 1, "100": 3, "400": 3, "80": 2, "1000": 3, "11": 3}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"17": 3, "18": 2, "6000": 3, "200": 3, "60": 2, "50": 2, "10": 1, "500": 3, "5w-30": 4, "5": 1, "30": 2, "0w-20": 4}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):

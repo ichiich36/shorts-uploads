@@ -1,0 +1,14 @@
+# AUDIO PROFILE: Charon
+A warm, confident male narrator for a retro fantasy adventure explainer.
+
+### DIRECTOR'S NOTES
+Style: Epic but friendly storyteller, like the opening of a classic adventure game. Clear diction.
+Pace: Brisk and energetic, with a short pause between each sentence.
+
+#### TRANSCRIPT
+Press enter, and your browser begins an instant cross-country quest.
+First stop: the DNS Oracle translates that domain name into numerical server coordinates.
+After a rapid three-way handshake across deep cables, the server grants the raw HTML blueprint.
+Reading the blueprint, your browser summons familiars to fetch stylesheets, images, and script logic.
+The layout engine calculates geometry, painting nested boxes and interactive styling into place.
+From blank void to fully rendered kingdom—all delivered in a single heartbeat.
