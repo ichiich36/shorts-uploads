@@ -61,6 +61,7 @@ Loop-perfekt, 24 s, 1080x1920, ca. -14 LUFS.
 6. Kurze Meldung (Deutsch): Video, Variante, Status je Kanal.
 
 ## Log (neueste unten, max. 6)
+- 2026-12-16 11:25 Short_Zen_12_Guess_The_Song_Ode_To_Joy (vorproduziert, melody_drop_ode.py, Lied: Ode an die Freude) = heutiges Zen-Video. GEPOSTET: IG DhAYNhbSKZd, TikTok sending (Buffer 6b22664878083b44cb2a1a59), YouTube FEHLER Buffer-Tageslimit (nicht wiederholt). Nächste: Zen 13 Jingle Bells, Zen 14 Twinkle.
 - 2026-12-15 06:05 Short_Zen_11_Fur_Elise (melody_drop.py, Lied: Für Elise) = heutiges Zen-Video. TikTok 7719392192321637665, IG Dg9PIRAxooZ, YouTube efCjqQBv8ck (nachgeholt 15.12. 20:31, morgens Buffer-Tageslimit; auch COLOR BATTLE 17:00 bekam auf YouTube das Limit). Nächstes Lied: nicht Für Elise.
 - 2026-12-14 Short_Zen_10_Cone_Spiral (render_cone.py): Zen_01-Stil, Kegel-Spirale. GEPOSTET 14.12. 18:50: YouTube -RqGL-pX8cg, IG Dg8BpZziYWE, TikTok sending.
 - 2026-12-13 Short_Zen_09_Helix_Stairs (helix.py v2, sunset): Bälle laufen hintereinander die Treppe hinunter. Vorschau, nicht gepostet.
