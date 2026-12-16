@@ -1,4 +1,4 @@
-"""How Cars Work - Part 10: EV battery.  python3 render.py stills t... | range a b out.mp4"""
+"""How Cars Work - Part 17: Engine Oil.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -35,67 +35,50 @@ COPPER = (214, 128, 60)
 
 
 
+
 # --- word times (every visual event is keyed to the spoken word)
-ENERGY_S = ws('A', 'energy')
-N300_S = ws('A', '300')
-MILES_S = ws('A', 'miles')
 PART_S = ws('A', 'part')
-FLOOR_B = ws('B', 'floor')
-BATT_B = ws('B', 'battery')
-PACK_B = ws('B', 'pack')
-THOUS_B = ws('B', 'thousands')
-LITH_B = ws('B', 'lithium-ion')
-CELLS_B = ws('B', 'cells')
-WIRED_B = ws('B', 'wired')
-CELL_C = ws('C', 'cell')
-SIDES_C = ws('C', 'sides')
-NEG_C = ws('C', 'negative')
-ANODE_C = ws('C', 'anode')
-GRAPH_C = ws('C', 'graphite')
-POS_C = ws('C', 'positive')
-CATH_C = ws('C', 'cathode')
-METAL_C = ws('C', 'metal')
-CHARGE_D = ws('D', 'charge')
-IONS_D = ws('D', 'ions')
-SWIM_D = ws('D', 'swim')
-ELYTE_D = ws('D', 'electrolyte')
-PARK_D = ws('D', 'park')
-GRAPH_D = ws('D', 'graphite')
-DRIVE_E = ws('E', 'drive')
-SWIM_E = ws('E', 'swim')
-BACK_E = ws('E', 'back')
-ELEC_E = ws('E', 'electrons')
-CANT_E = ws('E', "can't")
-LONG_E = ws('E', 'long')
-MOTOR_E = ws('E', 'motor')
-ONE_F = ws('F', 'one')
-N4_F = ws('F', '4')
-VOLTS_F = ws('F', 'volts')
-N100_F = ws('F', '100')
-ROW_F = ws('F', 'row')
-N400_F = ws('F', '400')
-BMS_G = ws('G', 'battery')
-WATCH_G = ws('G', 'watches')
-BAL_G = ws('G', 'balances')
-LIQ_G = ws('G', 'liquid')
-COOL_G = ws('G', 'cooling')
-HOT_G = ws('G', 'hot')
-FAST_H = ws('H', 'fast')
-SLOWS_H = ws('H', 'slows')
-N80_H = ws('H', '80')
-FULL_H = ws('H', 'full')
-GENTLE_H = ws('H', 'gentler')
-WHOLE_I = ws('I', 'whole')
-WEIGHS_I = ws('I', 'weighs')
-N1000_I = ws('I', '1000')
-FLAT_I = ws('I', 'flat')
-LOW_I = ws('I', 'low')
-STABLE_I = ws('I', 'stable')
-CORNERS_I = ws('I', 'corners')
+OIL_A = ws('A', 'oil')
+RPM_B = ws('B', '6000')
+STOPS_B = ws('B', 'stops')
+TURNS_B = ws('B', 'turns')
+N200_B = ws('B', '200')
+HITS_B = ws('B', 'hits')
+MPH_B = ws('B', '60')
+STEEL_C = ws('C', 'steel')
+RUB_C = ws('C', 'rubbing')
+RED_C = ws('C', 'red')
+SEIZE_C = ws('C', 'seize')
+MIN_C = ws('C', 'minutes')
+PUMP_D = ws('D', 'pump')
+CRANK_D = ws('D', 'crankshaft')
+PUSH_D = ws('D', 'pushes')
+PSI_D = ws('D', '50')
+FILTER_D = ws('D', 'filter')
+DRILL_D = ws('D', 'drillings')
+BEAR_E = ws('E', 'bearings')
+TOUCH_E = ws('E', 'touches')
+FLOAT_E = ws('E', 'floats')
+FILM_E = ws('E', 'film')
+TEN_E = ws('E', '10')
+HAIR_E = ws('E', 'hair')
+COOL_F = ws('F', 'cools')
+JETS_F = ws('F', 'jets')
+TOP_F = ws('F', 'top')
+DEG_F = ws('F', '500')
+CLEAN_G = ws('G', 'cleans')
+SOOT_G = ws('G', 'soot')
+FILTER_G = ws('G', 'filter')
+BLACK_G = ws('G', 'black')
+VISC_H = ws('H', '5w-30')
+COLD_H = ws('H', 'cold')
+HOT_H = ws('H', 'protects')
+FLOWS_H = ws('H', 'flows')
+YOUR_I = ws('I', 'your')
+OW20_I = ws('I', '0w-20')
+W530_I = ws('I', '5w-30')
 NEXT_S = ws('K', 'next')
-ABS_K = ws('K', 'abs')
-BRAKES_K = ws('K', 'brakes')
-LOCK_K = ws('K', 'lock')
+STALL_K = ws('K', 'stall')
 FOLLOW_S = ws('K', 'follow')
 
 
@@ -117,33 +100,28 @@ def pop_k(t, t0, d=0.35):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW CARS WORK', CYAN)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 10: ', WHITE), ('EV BATTERY', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 17: ', WHITE), ('ENGINE OIL', YEL)], font(F_BLACK, 70)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge('HOW DO EVs GO 300 MILES?', YEL)),
-          (PART_S, T['B'], badge('INSIDE THE EV BATTERY')),
-          (T['B'], T['C'], badge('STEP 1: THE PACK', GREEN)),
-          (T['C'], T['D'], badge('STEP 2: ONE CELL', CYAN)),
-          (T['D'], T['E'], badge('STEP 3: CHARGING', GREEN)),
-          (T['E'], T['F'], badge('STEP 4: DRIVING', ORANGE)),
-          (T['F'], T['G'], badge('STEP 5: VOLTAGE', YEL)),
-          (T['G'], T['H'], badge('STEP 6: THE BRAIN + COOLING', BLUE)),
-          (T['H'], T['I'], badge('WHY CHARGING SLOWS AT 80%', ORANGE)),
-          (T['I'], T['K'], badge('BONUS: WEIGHT = GRIP', GREEN)),
-          (T['K'], 1e9, badge('NEXT: ABS', CYAN))]
+BADGES = [(0.0, PART_S, badge('WHAT IF THE OIL IS GONE?', RED)),
+          (PART_S, T['B'], badge('ENGINE OIL', YEL)),
+          (T['B'], T['C'], badge('SLOW MOTION · 1 CYLINDER', CYAN)),
+          (T['C'], T['D'], badge('NO OIL: METAL ON METAL', RED)),
+          (T['D'], T['E'], badge('JOB 1: THE OIL CIRCUIT', YEL)),
+          (T['E'], T['F'], badge('MAIN BEARING · GAP NOT TO SCALE', CYAN)),
+          (T['F'], T['G'], badge('JOB 2: COOLING', ORANGE)),
+          (T['G'], T['H'], badge('JOB 3: CLEANING', GREEN)),
+          (T['H'], T['I'], badge('WHAT 5W-30 MEANS', YEL)),
+          (T['I'], T['K'], badge('YOUR ENGINE?', CYAN)),
+          (T['K'], 1e9, badge('NEXT: WHY CARS STALL', CYAN))]
 BIG = {k: fit(text_sprite([(k, c)], font(F_BLACK, 120), stroke=6, shadow=0.8), 980) for k, c in
-       [('300 MILES?', YEL)]}
-SPR_HEAD1 = fit(text_sprite([('THE', WHITE)], font(F_BLACK, 110), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('EV BATTERY', YEL)], font(F_BLACK, 112), shadow=0.8))
-SPR_PART11 = fit(text_sprite([('PART 11: ', WHITE), ('ABS', YEL)], font(F_BLACK, 74)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 11', (10, 14, 24))], font(F_BLACK, 54), shadow=0), 560)
-LET = {p: text_sprite([(p, WHITE)], font(F_BLACK, 46), shadow=0.4) for p in 'NS'}
-LET_S = {p: text_sprite([(p, WHITE)], font(F_BLACK, 30), shadow=0.3) for p in 'NS'}
-
+       [('ZERO OIL?', RED), ('SEIZED', RED), ('5W-30', YEL)]}
+SPR_NEXT = fit(text_sprite([('PART 18: ', WHITE), ('WHY CARS STALL', YEL)], font(F_BLACK, 66)))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 18', (10, 14, 24))], font(F_BLACK, 54), shadow=0), 560)
 
 
 _tx = {}
@@ -320,11 +298,13 @@ def sparks(img, glow, x, y, t, t0, dur=0.8, seed=3, dirx=1.0, n=26):
         circle(glow, x0, y0, 10, C3(col, 0.7), s=0.5)
 
 
-def counter(img, x, y, v, col, unit, k=1.0, pop=0.0):
+def counter(img, x, y, v, col, unit, k=1.0, pop=0.0, hw=112):
     if k <= 0.01:
         return
-    rrect(img, x - 80, y - 54, x + 80, y + 54, 18, C3(DARK, k))
-    rrect_outline(img, x - 80, y - 54, x + 80, y + 54, 18, C3(col, k), 4)
+    if k < 0.999:
+        return fade_draw(img, k, lambda f: counter(f, x, y, v, col, unit, 1.0, pop, hw))
+    rrect(img, x - hw, y - 54, x + hw, y + 54, 18, C3(DARK, k))
+    rrect_outline(img, x - hw, y - 54, x + hw, y + 54, 18, C3(col, k), 4)
     blit(img, num_sprite(int(round(v)), col), x, y - 10, opacity=k, scale=1 + 0.3 * pop)
     blit(img, UNIT[unit], x, y + 33, opacity=k)
 
@@ -425,6 +405,8 @@ def faded(img, k, fn):
 def chip(img, x, y, spr, col, k=1.0, pop=0.0, h=34, pad=24):
     if k <= 0.01:
         return
+    if k < 0.999:      # real transparency: no black box while fading in
+        return fade_draw(img, k, lambda f: chip(f, x, y, spr, col, 1.0, pop, h, pad))
     sc = 1 + 0.12 * pop
     w = ((spr.shape[1] - 60) / 2 + pad) * sc
     hh = h * sc
@@ -446,6 +428,8 @@ def txf(text, col=WHITE, size=46, maxw=1030):
 def readout(img, x, y, text, col, unit, k=1.0, pop=0.0, hw=110):
     if k <= 0.01:
         return
+    if k < 0.999:
+        return fade_draw(img, k, lambda f: readout(f, x, y, text, col, unit, 1.0, pop, hw))
     rrect(img, x - hw, y - 56, x + hw, y + 56, 18, C3(DARK, k))
     rrect_outline(img, x - hw, y - 56, x + hw, y + 56, 18, C3(col, k), 4)
     blit(img, txf(text, col, 56, 2 * hw - 30), x, y - 12, opacity=k, scale=1 + 0.3 * pop)
@@ -661,363 +645,742 @@ def cg_mark(img, x, y, r, k=1.0):
     circle(img, x, y, r, C3(DARK, k), th=3)
 
 
-# ------------------------------------------------------------------ 1 hook: car driving, range counter to 300 miles
-def scene_intro(img, glow, t):
-    off = 620 * (t + 0.5)
-    lane(img, 1040, 1.0, off)
-    car_side(img, glow, 540, 1040, 1.2, wang=off / (62 * 1.2), body=CYAN)
-    floor_pack(img, glow, 540, 1040, 1.2, t, 1.0, hl=0.6 + 0.4 * math.sin(t * 5))
-    u = ease_io(min(1.0, (t + 0.4) / (N300_S + 0.4)))
-    miles = 300 * u
-    counter(img, 400, 640, miles, YEL, 'MILES', 1.0, pop=pop_k(t, N300_S, 0.45))
-    battery_icon(img, glow, 640, 600, 760, 700, 1 - 0.85 * u, 1.0, GREEN if u < 0.6 else ORANGE, hl=pop_k(t, ENERGY_S, 0.6))
-    if t >= MILES_S - 0.1:
-        k = ease_out3((t - MILES_S + 0.1) / 0.3)
-        blit(img, BIG['300 MILES?'], 540, 1270, opacity=k, scale=1.5 - 0.5 * k)
+# ------------------------------------------------------------------ ABS helpers
+def car_top(img, glow, x, y, ang=0.0, steer=0.0, phase=0.0, brake=0.0, body=CYAN, s=1.0, wcol=None):
+    """Car seen from above, nose up when ang = 0 (ang in radians, + = clockwise)."""
+    ca, sa = math.cos(ang), math.sin(ang)
+
+    def R(px, py):
+        px, py = px * s, py * s
+        return (x + px * ca - py * sa, y + px * sa + py * ca)
+    for i, (px, py) in enumerate(((-78, -100), (78, -100), (-78, 105), (78, 105))):
+        wx, wy = R(px, py)
+        tire_rot(img, wx, wy, 20 * s, 38 * s, ang + (steer if py < 0 else 0.0), wcol[i] if wcol else M_HI, phase)
+    poly(img, [R(px, py) for px, py in rrect_pts(-70, -160, 70, 160, 40)], C3(body))
+    poly(img, [R(-56, -70), R(56, -70), R(46, -28), R(-46, -28)], C3(DARK))
+    poly(img, [R(-48, 92), R(48, 92), R(42, 124), R(-42, 124)], C3(DARK))
+    for sx in (-46, 46):
+        hx, hy = R(sx, -150)
+        circle(img, hx, hy, 9 * s, C3(YEL))
+        bx, by = R(sx, 154)
+        circle(img, bx, by, 9 * s, C3(mixc((110, 30, 34), RED, brake)))
+        if brake > 0.05:
+            circle(glow, bx, by, 30 * s, C3(RED, 0.9 * brake), s=0.5)
 
 
-# ------------------------------------------------------------------ 2 title
-def scene_title(img, glow, t):
-    k = ease_out3((t - PART_S + 0.1) / 0.3)
-    blit(img, SPR_HEAD1, 540, 640, opacity=k, scale=2.0 - k)
-    k2 = ease_out3((t - PART_S - 0.15) / 0.3)
-    blit(img, SPR_HEAD2, 540, 790, opacity=k2, scale=2.0 - k2)
-    lv = 0.15 + 0.85 * ((t - PART_S) * 0.6 % 1.0)
-    battery_icon(img, glow, 450, 960, 630, 1300, lv, 1.0, GREEN, hl=0.7)
+def road_top(img, off, x0=200, x1=880, y0=455, y1=1345, wet=0.0, ice=0.0):
+    poly(img, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], C3(M_DARK))
+    line(img, x0, y0, x0, y1, C3(M_LIGHT), 5)
+    line(img, x1, y0, x1, y1, C3(M_LIGHT), 5)
+    xm = (x0 + x1) / 2
+    o = off % 140
+    for yy in range(int(y0) - 140, int(y1) + 140, 140):
+        a, b = max(y0, yy + o), min(y1, yy + o + 70)
+        if b > a:
+            line(img, xm, a, xm, b, C3(M_LIGHT), 6)
+    for j in range(7):
+        if wet + ice <= 0.01:
+            break
+        yy = y0 + ((j * 211 + off) % (y1 - y0))
+        xx = x0 + 70 + (j * 157) % (x1 - x0 - 140)
+        col = mixc(M_DARK, BLUE if j % 2 == 0 else (200, 230, 255), 0.55 * (wet if j % 2 == 0 else ice))
+        rrect(img, xx - 60, yy - 14, xx + 60, yy + 14, 14, C3(col))
 
 
-# ------------------------------------------------------------------ 3 the pack: under the floor, thousands of cells, wired
-PGY = 900
+def cone(img, x, y, k=1.0):
+    poly(img, [(x - 34, y + 30), (x + 34, y + 30), (x, y - 50)], C3(ORANGE, k))
+    line(img, x - 20, y, x + 20, y, C3(WHITE, k), 8)
+    rrect(img, x - 46, y + 26, x + 46, y + 38, 4, C3(ORANGE, k))
 
 
-def scene_pack(img, glow, t):
-    off = 200 * (t - T['B'])
-    lane(img, PGY, 1.0, off)
-    car_side(img, glow, 540, PGY, 1.5, wang=off / 93, body=CYAN)
-    kp = ease_out3(ramp(t, BATT_B - 0.15, 0.35))
-    floor_pack(img, glow, 540, PGY, 1.5, t, kp, THOUS_B - 0.1, CELLS_B + 0.3, hl=pop_k(t, PACK_B, 1.0) + pop_k(t, FLOOR_B, 0.8))
-    kz = ease_out3(ramp(t, THOUS_B - 0.2, 0.35))
-    if kz > 0.01:
-        wy = PGY - 93
-        dashed(img, 540 - 141, wy - 18, 150, 1000, C3(M_LIGHT, kz), 3)
-        dashed(img, 540 + 141, wy - 18, 930, 1000, C3(M_LIGHT, kz), 3)
-        rrect(img, 140, 1000, 940, 1370, 22, C3(DARK, kz))
-        rrect_outline(img, 140, 1000, 940, 1370, 22, C3(GREEN, kz), 4)
-        cols, rows = 13, 5
-        for r in range(rows):
-            for i in range(cols):
-                x, y = 200 + i * 56.7, 1068 + r * 58
-                lit = ramp(t, THOUS_B + (i + r) * 0.06, 0.2)
-                circle(img, x, y, 24, C3(mixc(M_DARK, GREEN, lit), kz))
-                circle(img, x, y, 10, C3(mixc(M_MID, WHITE, 0.6 * lit), kz))
-        kw = ease_out3(ramp(t, WIRED_B - 0.1, 0.3))
-        if kw > 0.01:
-            for i in range(cols):
-                x = 200 + i * 56.7
-                line(img, x, 1044, x, 1300, C3(YEL, kw), 5)
-            line(img, 200, 1044, 200 + 12 * 56.7, 1044, C3(YEL, kw), 5)
-            circle(glow, 540, 1180, 380, C3(YEL, 0.25 * kw * (0.5 + pop_k(t, WIRED_B, 1.0))), s=0.5)
-        chip(img, 540, 1000, txf('THOUSANDS OF CELLS', GREEN, 38), GREEN, kz, pop_k(t, CELLS_B, 0.4))
+def pedal(img, x, y, press=0.0, shake=0.0, k=1.0, col=M_HI):
+    dy = 36 * press
+    line(img, x, y - 150, x + shake, y + dy - 10, C3(M_MID, k), 14)
+    rrect(img, x - 80 + shake, y + dy - 26, x + 80 + shake, y + dy + 26, 12, C3(col, k))
+    for j in range(4):
+        line(img, x - 60 + shake, y + dy - 12 + j * 8, x + 60 + shake, y + dy - 12 + j * 8, C3(M_DARK, k), 3)
 
 
-# ------------------------------------------------------------------ 4-5 one cell: anode (graphite) | electrolyte | cathode (metal oxide)
-CX0, CY0, CX1, CY1 = 150, 670, 930, 1070
-NI = 12
+def skid(img, x, y0, y1, k=1.0):
+    if k > 0.01 and y1 > y0:
+        line(img, x, y0, x, y1, C3((8, 10, 14), k), 22)
 
 
-def ion_cath(i):
-    return 735 + 68 * (i % 3), 722 + 98 * (i // 3)
+def chip_at(img, x, y, text, col, t, t0, size=36):
+    k = ramp(t, t0 - 0.1, 0.25)
+    if k > 0.01:
+        chip(img, x, y, txf(text, col, size), col, k, pop_k(t, t0))
 
 
-def ion_an(i):
-    return 205 + 82 * (i % 3), 758 + 98 * (i // 3)
+# ------------------------------------------------------------------ crash view (side cutaway: car, dummy, bag, wall)
+GY = 1200
+CS = 1.05
+WALLX = 975
+CXH = WALLX - 266 * CS - 8        # car centre when the nose touches the wall
+BAGC = (100, 120)                  # bag / steering wheel centre in car coords (u, v)
 
 
-def ion_pos(i, p, t):
-    (ax, ay), (bx, by) = ion_cath(i), ion_an(i)
-    u = ease_io(p)
-    x = ax + (bx - ax) * u
-    y = ay + (by - ay) * u - 70 * math.sin(math.pi * u) * (1 if i % 2 else -0.6)
-    return x + 3 * math.sin(t * 7 + i), y + 3 * math.cos(t * 6 + 2 * i)
+def car_x(t, t0, t1, x0=300.0):
+    """car drives from x0 to the wall between t0 and t1, then stays (small crumple)"""
+    if t < t1:
+        return x0 + (CXH - x0) * min(1.0, max(0.0, (t - t0) / max(t1 - t0, 1e-3)))
+    return CXH - 14 * ease_out3(ramp(t, t1, 0.25))
 
 
-def ion(img, glow, x, y, k=1.0, hl=0.0):
-    circle(img, x, y, 17, C3(YEL, k))
-    line(img, x - 8, y, x + 8, y, C3(DARK, k), 4)
-    line(img, x, y - 8, x, y + 8, C3(DARK, k), 4)
-    circle(glow, x, y, 28, C3(YEL, (0.35 + 0.5 * hl) * k), s=0.5)
+def wall(img):
+    rrect(img, WALLX, GY - 400, WALLX + 70, GY + 60, 6, C3(M_MID))
+    for j in range(9):
+        line(img, WALLX + 6, GY - 380 + j * 50, WALLX + 64, GY - 330 + j * 50, C3(M_DARK), 5)
 
 
-def cell_body(img, glow, t, k=1.0, an_hl=0.0, ca_hl=0.0, el_hl=0.0, labels=1.0, pops=None):
-    pops = pops or {}
-    rrect(img, CX0, CY0, CX1, CY1, 26, C3(DARK, k))
-    blend_rect(img, 410, CY0 + 10, 670, CY1 - 10, BLUE, 0.10 + 0.12 * el_hl)
-    for y in np.arange(CY0 + 30, CY1 - 10, 46):             # liquid electrolyte ripples
-        ph = t * 2 + y * 0.05
-        polyline(img, [(x, y + 5 * math.sin(ph + x * 0.03)) for x in range(420, 662, 12)], C3(mixc(DARK, BLUE, 0.35 + 0.4 * el_hl), k), 2)
-    dashed(img, 540, CY0 + 14, 540, CY1 - 14, C3(M_LIGHT, k), 3)
-    for r in range(5):                                       # graphite sheets
-        y = 705 + 98 * r
-        rrect(img, 172, y - 11, 398, y + 11, 6, C3(mixc((70, 74, 84), WHITE, 0.25 * an_hl), k))
-    for r in range(4):                                       # metal oxide lattice
-        for c in range(4):
-            x, y = 700 + 68 * c, 758 + 98 * r
-            circle(img, x, y, 13, C3(mixc((90, 110, 170), WHITE, 0.3 * ca_hl), k))
-    rrect_outline(img, CX0, CY0, CX1, CY1, 26, C3(M_LIGHT, k), 4)
-    if an_hl > 0.01:
-        circle(glow, 285, 870, 170, C3(WHITE, 0.25 * an_hl * k), s=0.5)
-    if ca_hl > 0.01:
-        circle(glow, 805, 870, 170, C3(BLUE, 0.4 * ca_hl * k), s=0.5)
-    kl = labels * k
-    if kl > 0.01:
-        chip(img, 285, 1120, txf('GRAPHITE', M_HI, 34), M_LIGHT, kl * pops.get('g', 1.0), pops.get('gp', 0.0))
-        chip(img, 805, 1120, txf('METAL OXIDE', BLUE, 34), BLUE, kl * pops.get('m', 1.0), pops.get('mp', 0.0))
+def dummy(img, cx, lean, belt=0.0, s=CS):
+    wy = GY - 62 * s
+    hx = cx - 20 * s + 35 * s * min(lean, 1.2)
+    hy = wy - 88 * s
+    rrect(img, cx - 70 * s, hy - 70 * s, cx - 40 * s, hy + 10 * s, 8, C3(mixc(M_DARK, M_MID, 0.5)))   # seat
+    px, py = hx + math.sin(lean) * 58 * s, hy - math.cos(lean) * 58 * s
+    line(img, hx, hy, px, py, C3(ORANGE), 30 * s)
+    line(img, hx, hy, hx + 30 * s, hy + 4 * s, C3(ORANGE), 22 * s)
+    hdx, hdy = px + math.sin(lean) * 26 * s, py - math.cos(lean) * 26 * s
+    circle(img, hdx, hdy, 22 * s, C3(YEL))
+    if belt > 0.01:
+        sx, sy = px - math.cos(lean) * 14 * s - math.sin(lean) * 6 * s, py + 2
+        e = (hx + 14 * s, hy + 6 * s)
+        line(img, sx, sy, sx + (e[0] - sx) * belt, sy + (e[1] - sy) * belt, C3(BLUE), 9)
+    return hdx, hdy
 
 
-def pole(img, x, y, sign, col, k=1.0, pop=0.0):
+def bag_pos(cx, s=CS):
+    wy = GY - 62 * s
+    return cx + BAGC[0] * s, wy - BAGC[1] * s
+
+
+def draw_bag(img, glow, cx, r, s=CS, vents=0.0, t=0.0):
+    if r < 3:
+        return
+    bx, by = bag_pos(cx, s)
+    circle(img, bx, by, r, C3((236, 240, 248)))
+    circle(img, bx, by, r, C3(M_LIGHT), th=6)
+    circle(glow, bx, by, r + 14, C3(WHITE, 0.2), th=26, s=0.5)
+    if vents > 0.01:
+        for a in (-1.0, -0.2):
+            vx, vy = bx + r * math.cos(a), by + r * math.sin(a)
+            circle(img, vx, vy, 7, C3(DARK))
+            for j in range(6):
+                u = ((t * 1.6 + j / 6.0) % 1.0)
+                d = 12 + 120 * u
+                px, py = vx + math.cos(a) * d, vy + math.sin(a) * d - 40 * u * u
+                circle(img, px, py, 8 * (1 - u * 0.6), C3(BLUE, vents * (1 - u)))
+
+
+def crash_view(img, glow, cx, lean, bag_r=0.0, belt=0.0, vents=0.0, t=0.0, with_wall=True, wang=0.0):
+    road_side(img, GY, 0)
+    if with_wall:
+        wall(img)
+    car_side(img, glow, cx, GY, s=CS, wang=wang, body=CYAN)
+    wy = GY - 62 * CS
+    a = (cx + 70 * CS, wy - 98 * CS)
+    b = (cx + 98 * CS, wy - 140 * CS)
+    line(img, a[0], a[1], b[0], b[1], C3(M_HI), 10)       # steering wheel
+    hd = dummy(img, cx, lean, belt)
+    draw_bag(img, glow, cx, bag_r, vents=vents, t=t)
+    return hd
+
+
+def box(img, cx, cy, w, h, col, k=1.0):
+    rrect(img, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 22, C3(DARK, k))
+    rrect_outline(img, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 22, C3(col, k), 5)
+
+
+def ecu(img, glow, cx, cy, act=0.0, k=1.0):
+    box(img, cx, cy, 240, 110, YEL, k)
+    blit(img, txf('COMPUTER', YEL, 34, 220), cx, cy, opacity=k)
+    if act > 0.01:
+        circle(glow, cx, cy, 110, C3(YEL, 0.4 * act), th=30, s=0.5)
+
+
+
+# ------------------------------------------------------------------ engine cutaway (one cylinder, real slider-crank kinematics)
+STEEL = (186, 194, 208)
+STEEL_D = (120, 130, 148)
+BLOCK = (44, 54, 72)
+BLOCK_HI = (92, 104, 126)
+WATER = (22, 70, 96)
+OIL_NEW = (222, 160, 64)
+OIL_OLD = (40, 30, 22)
+SOOT = (20, 20, 24)
+R_CR, L_ROD = 62.0, 200.0          # crank throw, rod length (r/L = 0.31 like a real road engine)
+
+
+def pin_y(a):
+    return -(R_CR * math.cos(a) + math.sqrt(L_ROD ** 2 - (R_CR * math.sin(a)) ** 2))
+
+
+def piston_v(a):
+    """piston speed per unit crank speed (exact slider-crank)"""
+    s = math.sin(a)
+    return R_CR * (s + R_CR * math.sin(2 * a) / (2 * math.sqrt(L_ROD ** 2 - (R_CR * s) ** 2)))
+
+
+V_MAX = max(abs(piston_v(a)) for a in np.linspace(0, 2 * math.pi, 2000))
+
+
+# crank speed (visual revs per second; real 6000 RPM is shown as slow motion)
+def omega(t):
+    if t < T['B']:
+        return 2.2
+    if t < T['C']:
+        return 2.2 + (0.55 - 2.2) * eramp(t, T['B'], 0.6)
+    if t < T['D']:
+        u = min(1.0, max(0.0, (t - T['C']) / max(0.3, SEIZE_C + 0.15 - T['C'])))
+        return 1.4 * (1 - u) ** 1.6
+    if t < T['E']:
+        return 1.6 * eramp(t, T['D'] - 0.1, 0.8)
+    if t < T['F']:
+        return 0.7
+    if t < T['G']:
+        return 1.0
+    return 1.6
+
+
+_tt = np.arange(0, 80, 0.002)
+_ang = np.cumsum([omega(x) * 2 * math.pi * 0.002 for x in _tt])
+
+
+def crank(t):
+    return float(np.interp(t, _tt, _ang))
+
+
+def oil_level(t):
+    if t < T['B']:
+        return 0.0
+    if t < T['C']:
+        return eramp(t, T['B'] - 0.2, 0.6)
+    if t < T['D']:
+        return 1 - eramp(t, T['C'] - 0.1, 0.8)
+    return eramp(t, T['D'] - 0.1, 0.9)
+
+
+def heat(t):
+    if t < T['B']:
+        return 0.75 + 0.15 * math.sin(t * 9)
+    if t < T['C']:
+        return 0.75 * (1 - eramp(t, T['B'] - 0.2, 0.6))
+    if t < T['D']:
+        return eramp(t, RUB_C, max(0.4, RED_C + 0.3 - RUB_C))
+    return 1 - eramp(t, T['D'], 1.2)
+
+
+def oil_col(t):
+    return mixc(OIL_NEW, OIL_OLD, eramp(t, BLACK_G - 0.2, 0.8))
+
+
+def flow_k(t):
+    if t < PUSH_D - 0.1:
+        return 0.0
+    return eramp(t, PUSH_D - 0.1, 0.5)
+
+
+def ecc(t):
+    """journal eccentricity in the bearing: 1 = metal contact, ~0.25 = floating on the film"""
+    e = 1 - oil_level(t) * 0.75
+    if T['E'] - 0.3 <= t < FLOAT_E + 0.6:
+        e = 0.9 - 0.65 * eramp(t, FLOAT_E - 0.05, 0.6)
+    return e
+
+
+# camera: local engine point (lx, ly) shown at screen (sx, sy) with scale s
+CAM_FULL = (0, -135, 1.12, 540, 905)
+CAM_BEAR_C = (0, 0, 2.5, 540, 900)
+CAM_BEAR_E = (0, 0, 3.6, 540, 860)
+CAM_PIST = (0, -190, 1.75, 540, 880)
+CAM_FILT = (250, 40, 2.3, 600, 860)
+CAM_KEYS = [(0.0, CAM_FULL), (STEEL_C - 0.1, CAM_BEAR_C), (T['D'] - 0.3, CAM_FULL), (T['E'] - 0.3, CAM_BEAR_E),
+            (T['F'] - 0.3, CAM_PIST), (T['G'] - 0.3, CAM_FULL), (FILTER_G - 0.35, CAM_FILT), (BLACK_G - 0.45, CAM_FULL)]
+
+
+def cam(t):
+    c = CAM_KEYS[0][1]
+    for t0, k in CAM_KEYS[1:]:
+        if t >= t0:
+            u = eramp(t, t0, 0.7)
+            c = tuple(c[i] + (k[i] - c[i]) * u for i in range(5))
+    return c
+
+
+class V:
+    """drawing in engine coordinates"""
+    def __init__(self, c):
+        self.lx, self.ly, self.s, self.sx, self.sy = c
+
+    def p(self, x, y):
+        return self.sx + (x - self.lx) * self.s, self.sy + (y - self.ly) * self.s
+
+    def pts(self, pts):
+        return [self.p(x, y) for x, y in pts]
+
+    def circle(self, img, x, y, r, c, th=-1):
+        X, Y = self.p(x, y)
+        circle(img, X, Y, r * self.s, c, th if th < 0 else max(1, th * self.s))
+
+    def line(self, img, x0, y0, x1, y1, c, th):
+        X0, Y0 = self.p(x0, y0)
+        X1, Y1 = self.p(x1, y1)
+        line(img, X0, Y0, X1, Y1, c, max(1, th * self.s))
+
+    def poly(self, img, pts, c):
+        poly(img, self.pts(pts), c)
+
+    def pline(self, img, pts, c, th, closed=False):
+        polyline(img, self.pts(pts), c, max(1, th * self.s), closed)
+
+    def rect(self, img, x0, y0, x1, y1, r, c):
+        X0, Y0 = self.p(x0, y0)
+        X1, Y1 = self.p(x1, y1)
+        rrect(img, X0, Y0, X1, Y1, r * self.s, c)
+
+    def rect_o(self, img, x0, y0, x1, y1, r, c, th):
+        X0, Y0 = self.p(x0, y0)
+        X1, Y1 = self.p(x1, y1)
+        rrect_outline(img, X0, Y0, X1, Y1, r * self.s, c, max(1, th * self.s))
+
+
+# oil paths in engine coordinates
+P_FEED = [(95, 238), (95, 172), (140, 160), (232, 160), (262, 118)]               # pickup -> pump -> filter in
+P_MAIN = [(288, -30), (168, -30), (168, -60), (52, -60), (0, -44)]                  # filter out -> gallery -> main bearing
+P_UP = [(168, -60), (168, -420), (150, -470), (60, -470)]                           # riser -> camshafts
+P_JET = [(168, -140), (128, -140)]                                                  # piston cooling jet feed
+P_BACK = [(-150, -470), (-168, -440), (-168, 60), (-120, 150), (-60, 185)]          # drain back to the sump
+
+
+def head_valves(V_, img, glow, a, hot):
+    """pent-roof head with 2 valves, springs and 2 overhead cams (cams turn at half crank speed)"""
+    ca = a / 2
+    for side, x, ph in ((-1, -48, 0.0), (1, 48, math.pi)):
+        cam_a = ca + ph
+        lift = max(0.0, math.cos(cam_a)) ** 3 * 22
+        cx_, cy_ = x * 1.15, -488
+        # cam lobe
+        lobe = [(cx_ + (30 + 16 * max(0.0, math.cos(q)) ** 4) * math.sin(q + cam_a), cy_ + (30 + 16 * max(0.0, math.cos(q)) ** 4) * math.cos(q + cam_a))
+                for q in np.linspace(0, 2 * math.pi, 48)]
+        V_.poly(img, lobe, C3(STEEL_D))
+        V_.circle(img, cx_, cy_, 10, C3(BLOCK))
+        # bucket + spring + stem + valve head
+        top = -452 + lift
+        V_.rect(img, x - 22, top, x + 22, top + 18, 4, C3(STEEL))
+        for j in range(5):
+            yy = top + 22 + j * 10
+            V_.line(img, x - 18, yy, x + 18, yy + 6, C3(BLOCK_HI), 4)
+        V_.line(img, x, top + 18, x, -352 + lift, C3(STEEL), 7)
+        V_.poly(img, [(x - 26, -344 + lift), (x + 26, -344 + lift), (x + 8, -356 + lift), (x - 8, -356 + lift)], C3(STEEL))
+    # ports
+    V_.pline(img, [(-30, -360), (-90, -390), (-160, -400)], C3(INTAKE, 0.8), 14)
+    V_.pline(img, [(30, -360), (90, -390), (160, -400)], C3(EXH, 0.8), 14)
+
+
+def engine(img, glow, t, V_, oil=1.0, hot=0.0, fl=0.0, show_jet=0.0, soot=0.0, pump_hl=0.0, filt_hl=0.0, drill_hl=0.0,
+           crown_hot=0.0, filter_cut=0.0):
+    a = crank(t)
+    oc = oil_col(t)
+    # block + head
+    V_.poly(img, [(-176, -540), (176, -540), (176, -350), (172, -340), (172, -60), (236, -30), (236, 120),
+                  (212, 128), (196, 262), (-196, 262), (-212, 128), (-236, 120), (-236, -30), (-172, -60),
+                  (-172, -340), (-176, -350)], C3(BLOCK))
+    V_.pline(img, [(-176, -540), (176, -540), (176, -350), (172, -340), (172, -60), (236, -30), (236, 120),
+                   (212, 128), (196, 262), (-196, 262), (-212, 128), (-236, 120), (-236, -30), (-172, -60),
+                   (-172, -340), (-176, -350)], C3(BLOCK_HI), 4, closed=True)
+    V_.line(img, -176, -345, 176, -345, C3(BLOCK_HI), 3)          # head gasket
+    V_.line(img, -236, 122, 236, 122, C3(BLOCK_HI), 3)            # sump flange
+    # water jackets
+    for sx in (-1, 1):
+        V_.rect(img, sx * 100 - 8, -330, sx * 100 + 8 + (sx * 24 if False else 0), -150, 6, C3(WATER))
+        V_.rect(img, sx * 118, -330, sx * 140, -150, 6, C3(WATER)) if sx > 0 else V_.rect(img, -140, -330, -118, -150, 6, C3(WATER))
+    # cylinder + crankcase cavity
+    V_.rect(img, -88, -342, 88, -118, 4, C3(CAVITY))
+    V_.poly(img, [(-88, -120), (88, -120), (150, -50), (210, 0), (210, 118), (-210, 118), (-210, 0), (-150, -50)], C3(CAVITY))
+    # head chamber + valves
+    V_.poly(img, [(-170, -530), (170, -530), (170, -362), (88, -342), (60, -370), (-60, -370), (-88, -342), (-170, -362)], C3(BLOCK))
+    V_.poly(img, [(-150, -520), (150, -520), (150, -440), (-150, -440)], C3(CAVITY))
+    head_valves(V_, img, glow, a, hot)
+    # sump oil
+    lvl = 250 - 70 * oil
+    if oil > 0.01:
+        wob = 4 * math.sin(t * 5)
+        V_.poly(img, [(-200 + 6, lvl + wob), (200 - 6, lvl - wob), (190, 258), (-190, 258)], C3(oc))
+        V_.line(img, -194, lvl + wob, 194, lvl - wob, C3(mixc(oc, WHITE, 0.4)), 3)
+    V_.rect(img, -200, 126, 200, 262, 4, C3((0, 0, 0), 0)) if False else None
+    # pump (driven by a chain from the crank sprocket) + pickup
+    pa = a * 1.6
+    V_.circle(img, 0, 0, 30, C3(STEEL_D), th=0) if False else None
+    X0, Y0 = V_.p(0, 0)
+    X1, Y1 = V_.p(140, 172)
+    chain = mixc(BLOCK_HI, YEL, pump_hl)
+    for off in (-1, 1):
+        nx, ny = -(Y1 - Y0), (X1 - X0)
+        L = math.hypot(nx, ny)
+        nx, ny = nx / L, ny / L
+        line(img, X0 + off * nx * 24 * V_.s, Y0 + off * ny * 24 * V_.s, X1 + off * nx * 26 * V_.s, Y1 + off * ny * 26 * V_.s,
+             C3(chain), max(2, 5 * V_.s))
+    for g, (gx, sgn) in enumerate(((124, 1), (156, -1))):
+        Xg, Yg = V_.p(gx, 172)
+        poly(img, gear_pts(Xg, Yg, 16 * V_.s, 8, sgn * pa + g * 0.4, 7 * V_.s), C3(mixc(STEEL_D, YEL, pump_hl)))
+        circle(img, Xg, Yg, 5 * V_.s, C3(BLOCK))
+    if pump_hl > 0.01:
+        Xg, Yg = V_.p(140, 172)
+        circle(glow, Xg, Yg, 60 * V_.s, C3(YEL, 0.5 * pump_hl), s=0.5)
+    V_.pline(img, [(140, 186), (95, 200), (95, 238)], C3(STEEL_D), 10)
+    V_.rect(img, 75, 234, 115, 246, 4, C3(STEEL_D))
+    # filter canister (outside the block)
+    fc = mixc(BLUE, YEL, filt_hl)
+    V_.rect(img, 238, -40, 320, 130, 14, C3((30, 64, 140)))
+    V_.rect_o(img, 238, -40, 320, 130, 14, C3(fc), 4)
+    if filter_cut > 0.01:
+        V_.rect(img, 250, -28, 308, 118, 8, C3(mixc((30, 64, 140), CAVITY, filter_cut)))
+        for j in range(9):
+            y0 = -20 + j * 15
+            V_.pline(img, [(258, y0), (300, y0 + 7), (258, y0 + 14)], C3(mixc(M_HI, oc, 0.3), filter_cut), 3)
+    if filt_hl > 0.01:
+        Xf, Yf = V_.p(279, 45)
+        circle(glow, Xf, Yf, 120 * V_.s, C3(YEL, 0.45 * filt_hl), s=0.5)
+    # drillings (oil galleries) in the block
+    dcol = mixc(mixc(BLOCK_HI, oc, 0.35 + 0.65 * fl), YEL, drill_hl)
+    for p_ in (P_FEED, P_MAIN, P_UP, P_JET):
+        V_.pline(img, p_, C3(CAVITY), 15)
+        V_.pline(img, p_, C3(dcol, 0.55 + 0.45 * max(fl, drill_hl)), 7)
+    if drill_hl > 0.01:
+        for p_ in (P_MAIN, P_UP):
+            for q in np.linspace(0, 1, 7):
+                x, y = path_point(p_, q)
+                Xd, Yd = V_.p(x, y)
+                circle(glow, Xd, Yd, 30 * V_.s, C3(YEL, 0.35 * drill_hl), s=0.5)
+    # piston, rod, crank
+    py = pin_y(a)
+    cpx, cpy = R_CR * math.sin(a), -R_CR * math.cos(a)
+    # counterweight + web
+    cw = [(0, 0)] + [(-112 * math.sin(a + q), 112 * math.cos(a + q)) for q in np.linspace(-0.95, 0.95, 20)]
+    V_.poly(img, cw, C3(mixc(STEEL_D, (255, 90, 40), hot * 0.25)))
+    V_.line(img, 0, 0, cpx, cpy, C3(STEEL_D), 64)
+    # main bearing: shell + oil film + journal (eccentric)
+    e = ecc(t)
+    gap = 9.0
+    V_.circle(img, 0, 0, 50, C3(mixc((176, 120, 70), (255, 80, 40), hot)))      # bearing shell
+    if oil > 0.01:
+        V_.circle(img, 0, 0, 44, C3(mixc(CAVITY, oc, oil)))
+    else:
+        V_.circle(img, 0, 0, 44, C3(CAVITY))
+    jx, jy = 0.0, e * gap * 0.85
+    jcol = mixc(STEEL, (255, 70, 30), hot)
+    V_.circle(img, jx, jy, 44 - gap, C3(jcol))
+    V_.circle(img, jx, jy, 12, C3(STEEL_D))
+    for q in range(3):
+        qa = a + q * 2.094
+        V_.line(img, jx, jy, jx + 26 * math.sin(qa), jy - 26 * math.cos(qa), C3(STEEL_D), 3)
+    if hot > 0.05:
+        Xh, Yh = V_.p(0, 0)
+        circle(glow, Xh, Yh, 90 * V_.s, C3((255, 70, 30), 0.8 * hot), s=0.5)
+    # rod + crank pin
+    V_.line(img, cpx, cpy, 0, py, C3(STEEL), 30)
+    V_.circle(img, cpx, cpy, 42, C3(STEEL))
+    V_.circle(img, cpx, cpy, 28, C3(mixc(STEEL_D, (255, 90, 40), hot)))
+    V_.circle(img, 0, py, 20, C3(STEEL))
+    # piston
+    crown = py - 58
+    pc = mixc(M_LIGHT, (255, 120, 40), crown_hot)
+    V_.poly(img, [(-84, crown + 6), (-78, crown), (78, crown), (84, crown + 6), (84, py + 28), (70, py + 46),
+                  (-70, py + 46), (-84, py + 28)], C3(pc))
+    for j in range(3):
+        V_.line(img, -84, crown + 14 + j * 11, 84, crown + 14 + j * 11, C3(STEEL_D), 4)
+    V_.circle(img, 0, py, 16, C3(STEEL_D))
+    if crown_hot > 0.02:
+        Xc, Yc = V_.p(0, crown + 10)
+        circle(glow, Xc, Yc, 120 * V_.s, C3((255, 110, 40), 0.7 * crown_hot), s=0.5)
+    # cooling jet: nozzle + spray onto the piston underside
+    V_.rect(img, 118, -150, 140, -128, 4, C3(STEEL_D))
+    if show_jet > 0.01:
+        tx_, ty_ = 30, py + 40
+        for j in range(16):
+            u = ((t * 2.4) + j / 16) % 1.0
+            x = 120 + (tx_ - 120) * u
+            y = -140 + (ty_ + 140) * u - 60 * math.sin(math.pi * u)
+            V_.circle(img, x, y, 5.5, C3(oc, show_jet * (0.5 + 0.5 * u)))
+    # oil flow particles
+    if fl > 0.01:
+        for i, p_ in enumerate((P_FEED, P_MAIN, P_UP, P_JET, P_BACK)):
+            pts = V_.pts(p_)
+            n = max(3, int(plen(pts) / (34 * V_.s) * 1.0))
+            flow(img, glow, pts, t, n * fl, 170 * V_.s, oc, r=5 * V_.s, seed=i, spread=1.5 * V_.s, gk=0.25)
+            if soot > 0.01:
+                flow(img, glow, pts, t + 0.31, n * 0.4 * soot, 170 * V_.s, SOOT, r=4.5 * V_.s, seed=i + 7, spread=2 * V_.s)
+    return a, py, crown
+
+
+def clip_top(img):
+    """keep zoomed parts out of the title area"""
+    img[:430] = BG[:430]
+    k = np.linspace(0, 1, 40, dtype=np.float32)[:, None, None]
+    img[430:470] = (BG[430:470] * (1 - k) + img[430:470] * k).astype(np.uint8)
+
+
+def fade_draw(img, k, fn):
+    """real transparency (no black boxes while fading in)"""
     if k <= 0.01:
         return
-    s = 1 + 0.3 * pop
-    circle(img, x, y, 30 * s, C3(col, k))
-    line(img, x - 14 * s, y, x + 14 * s, y, C3(DARK, k), 6)
-    if sign > 0:
-        line(img, x, y - 14 * s, x, y + 14 * s, C3(DARK, k), 6)
-
-
-def scene_cell(img, glow, t):
-    kc = ease_out3(ramp(t, CELL_C - 0.2, 0.35))
-    if kc <= 0.01:
+    if k >= 0.999:
+        fn(img)
         return
-    an = pop_k(t, ANODE_C, 1.2) + pop_k(t, GRAPH_C, 1.0)
-    ca = pop_k(t, CATH_C, 1.2) + pop_k(t, METAL_C, 1.0)
-    cell_body(img, glow, t, kc, min(1, an), min(1, ca), 0.0, 1.0,
-              dict(g=ramp(t, GRAPH_C - 0.1, 0.25), gp=pop_k(t, GRAPH_C), m=ramp(t, METAL_C - 0.1, 0.25), mp=pop_k(t, METAL_C)))
-    ks = ramp(t, SIDES_C - 0.1, 0.25)
-    pole(img, 285, 600, -1, WHITE, ks, pop_k(t, NEG_C))
-    pole(img, 805, 600, 1, ORANGE, ks, pop_k(t, POS_C))
-    kn = ramp(t, ANODE_C - 0.1, 0.25)
-    if kn > 0.01:
-        blit(img, txf('ANODE', WHITE, 40), 285, 535, opacity=kn, scale=1 + 0.25 * pop_k(t, ANODE_C))
-    kp = ramp(t, CATH_C - 0.1, 0.25)
-    if kp > 0.01:
-        blit(img, txf('CATHODE', ORANGE, 40), 805, 535, opacity=kp, scale=1 + 0.25 * pop_k(t, CATH_C))
-    ki = ramp(t, METAL_C + 0.3, 0.4)
-    for i in range(NI):
-        x, y = ion_pos(i, 0.0, t)
-        if ki > 0.01:
-            ion(img, glow, x, y, ki)
+    tmp = img.copy()
+    fn(tmp)
+    img[:] = cv2.addWeighted(img, 1 - k, tmp, k, 0)
 
 
-WIRE = [(285, 630), (285, 560), (540, 560), (805, 560), (805, 630)]
+def lead_chip(img, x, y, tx_, ty_, text, col, k, size=34):
+    def d(f):
+        line(f, x, y, tx_, ty_, C3(col), 3)
+        circle(f, tx_, ty_, 7, C3(col))
+        chip(f, x, y, txf(text, col, size, 520), col)
+    fade_draw(img, k, d)
 
 
-def ion_p_charge(i, t):
-    t0 = SWIM_D - 0.25 + i * (PARK_D + 0.3 - SWIM_D) / NI
-    return ramp(t, t0, 0.9)
+def oil_light(img, glow, x, y, on):
+    col = RED if on else M_DARK
+    poly(img, [(x - 60, y + 22), (x + 30, y + 22), (x + 52, y - 8), (x + 92, y - 22), (x + 50, y + 4),
+               (x + 30, y - 18), (x - 30, y - 18), (x - 30, y - 30), (x - 50, y - 30), (x - 60, y - 6)], C3(col))
+    circle(img, x + 96, y + 8, 9, C3(col))
+    if on:
+        circle(glow, x + 10, y, 70, C3(RED, 0.45), s=0.5)
 
 
-def ion_p_drive(i, t):
-    t0 = SWIM_E - 0.25 + i * (BACK_E + 1.6 - SWIM_E) / NI
-    return 1 - ramp(t, t0, 0.9)
+# ------------------------------------------------------------------ main scene: the engine (segments A-G)
+def scene_engine(img, glow, t):
+    c = cam(t)
+    V_ = V(c)
+    oil = oil_level(t)
+    hot = heat(t)
+    pump_hl = pop_k(t, PUMP_D, 1.2) if t >= PUMP_D else 0.0
+    pump_hl = max(pump_hl, 0.8 * pop_k(t, CRANK_D, 1.0)) if t >= CRANK_D else pump_hl
+    filt_hl = max(pop_k(t, FILTER_D, 1.2) if t >= FILTER_D else 0, pop_k(t, FILTER_G, 1.6) if t >= FILTER_G else 0)
+    drill_hl = pop_k(t, DRILL_D, 1.4) if t >= DRILL_D else 0.0
+    jet = eramp(t, JETS_F - 0.1, 0.3) * (1 - eramp(t, T['G'] + 0.5, 0.5)) if t >= JETS_F - 0.1 else 0.0
+    crown_hot = eramp(t, TOP_F - 0.1, 0.5) * (1 - eramp(t, T['G'], 0.5)) * (0.85 + 0.15 * math.sin(t * 7)) if t >= TOP_F - 0.1 else 0.0
+    soot = eramp(t, SOOT_G - 0.1, 0.5) if t >= SOOT_G - 0.1 else 0.0
+    fcut = eramp(t, FILTER_G - 0.2, 0.5) * (1 - eramp(t, BLACK_G - 0.3, 0.4)) if t >= FILTER_G - 0.2 else 0.0
+    shake = 0.0
+    if T['C'] <= t < T['D']:
+        shake = 6 * pop_k(t, SEIZE_C, 0.5) if t >= SEIZE_C else 0.0
+    if t < T['B']:
+        shake = 2.5 * abs(math.sin(crank(t)))              # rod knock
+    if shake:
+        c = (c[0], c[1], c[2], c[3] + shake * math.sin(t * 90), c[4] + shake * math.cos(t * 77))
+        V_ = V(c)
+    a, py, crown = engine(img, glow, t, V_, oil, hot, flow_k(t), jet, soot, pump_hl, filt_hl, drill_hl, crown_hot, fcut)
+    # sparks at the bearing when metal touches metal
+    if hot > 0.4 and (t < T['B'] or T['C'] <= t < SEIZE_C + 0.2):
+        Xb, Yb = V_.p(30, 40)
+        sparks(img, glow, Xb, Yb, t, max(0.0, t - 0.5), 0.5, seed=int(t * 4), n=10)
+    clip_top(img)
+    _overlays(img, glow, t, V_, a, py, crown)
 
 
-def scene_charge(img, glow, t):
-    cell_body(img, glow, t, 1.0, pop_k(t, PARK_D, 1.0) + pop_k(t, GRAPH_D, 1.0), 0.0, pop_k(t, ELYTE_D, 1.2) + 0.4 * ramp(t, SWIM_D, 0.3))
-    pole(img, 285, 600, -1, WHITE)
-    pole(img, 805, 600, 1, ORANGE)
-    on = ramp(t, CHARGE_D - 0.1, 0.3)
-    polyline(img, WIRE, C3(mixc(M_MID, GREEN, on)), 8)
-    rrect(img, 450, 505, 630, 615, 20, C3(DARK))
-    rrect_outline(img, 450, 505, 630, 615, 20, C3(GREEN), 4)
-    bolt(img, 540, 560, 36, YEL)
-    if on > 0.01:
-        circle(glow, 540, 560, 90, C3(GREEN, 0.5 * on * (0.6 + 0.4 * math.sin(t * 8))), s=0.5)
-        flow(img, glow, WIRE[::-1], t, 9 * on, 260, CYAN, 7, on, seed=2, spread=3, gk=0.5)
-    for i in range(NI):
-        x, y = ion_pos(i, ion_p_charge(i, t), t)
-        ion(img, glow, x, y, 1.0, pop_k(t, PARK_D, 0.6))
-    lv = 5 + 95 * ease_io(ramp(t, SWIM_D - 0.2, PARK_D + 1.0 - SWIM_D))
-    readout(img, 540, 1200, f'{int(lv)}%', GREEN, 'CHARGED', 1.0, pop_k(t, PARK_D, 0.4))
+def _overlays(img, glow, t, V_, a, py, crown):
+    # A: hook
+    if t < T['B'] + 0.2:
+        k = 1 - eramp(t, T['B'] - 0.2, 0.3)
+        blink = (t * 3) % 1.0 < 0.6
+        fade_draw(img, k, lambda f: oil_light(f, glow, 880, 600, blink))
+        fade_draw(img, k, lambda f: counter(f, 150, 560, 0, RED, 'OIL PSI'))
+        fade_draw(img, k, lambda f: counter(f, 150, 700, 220 + 95 * t * t, RED, 'BEARING °F'))
+        if t >= OIL_A - 0.1:
+            kk = ease_out3((t - OIL_A + 0.1) / 0.3) * k
+            blit(img, BIG['ZERO OIL?'], 540, 1340, opacity=kk, scale=1.5 - 0.5 * min(1, kk + 1e-9))
+    # B: 6000 rpm, 200 stops a second, 60 mph peak piston speed
+    if T['B'] - 0.2 <= t < T['C'] + 0.2:
+        k = eramp(t, T['B'] - 0.2, 0.3) * (1 - eramp(t, T['C'] - 0.1, 0.3))
+        rpm = 6000 * eramp(t, RPM_B - 0.4, 0.6)
+        fade_draw(img, k, lambda f: counter(f, 150, 600, rpm, ORANGE, 'RPM', pop=pop_k(t, RPM_B)))
+        if t >= N200_B - 0.1:
+            fade_draw(img, k * eramp(t, N200_B - 0.1, 0.25), lambda f: counter(f, 150, 760, 200, YEL, 'STOPS / SEC', pop=pop_k(t, N200_B)))
+        if t >= HITS_B - 0.1:
+            mph = 61 * abs(piston_v(a)) / V_MAX
+            fade_draw(img, k * eramp(t, HITS_B - 0.1, 0.25),
+                      lambda f: counter(f, 930, 600, mph, GREEN if mph > 55 else WHITE, 'PISTON MPH', pop=pop_k(t, MPH_B)))
+        # TDC / BDC marks: the piston really stops there
+        if t >= STOPS_B - 0.1:
+            kk = k * eramp(t, STOPS_B - 0.1, 0.3)
+            for yy, lbl in ((pin_y(0) - 58, 'TDC'), (pin_y(math.pi) - 58, 'BDC')):
+                X0, Y0 = V_.p(-110, yy)
+                X1, Y1 = V_.p(110, yy)
+                fade_draw(img, kk, lambda f: dashed(f, X0, Y0, X1, Y1, C3(CYAN), 4))
+                fade_draw(img, kk, lambda f: blit(f, txf(lbl, CYAN, 30), X1 + 50, Y1))
+            ca = a % (2 * math.pi)
+            for c0 in (0.0, math.pi, 2 * math.pi):
+                if abs(ca - c0) < 0.35:
+                    Xs, Ys = V_.p(0, pin_y(c0) - 58)
+                    fade_draw(img, kk, lambda f: chip(f, Xs - 240, Ys, txf('STOP', RED, 34), RED))
+    # C: no oil -> red hot -> seized
+    if T['C'] - 0.1 <= t < T['D'] + 0.1:
+        k = eramp(t, T['C'] - 0.1, 0.3) * (1 - eramp(t, T['D'] - 0.2, 0.3))
+        temp = 220 + 1180 * heat(t)
+        fade_draw(img, k, lambda f: counter(f, 900, 1250, temp, RED if temp > 600 else ORANGE, 'BEARING °F', pop=pop_k(t, RED_C)))
+        if t >= RUB_C - 0.1:
+            Xb, Yb = V_.p(0, 44)
+            lead_chip(img, 330, 1250, Xb, Yb, 'STEEL ON STEEL', RED, k * eramp(t, RUB_C - 0.1, 0.3))
+        if t >= SEIZE_C - 0.1:
+            kk = ease_out3((t - SEIZE_C + 0.1) / 0.25) * k
+            blit(img, BIG['SEIZED'], 540, 560, opacity=kk, scale=1.6 - 0.6 * min(1, kk + 1e-9))
+    # D: oil circuit
+    if T['D'] - 0.1 <= t < T['E']:
+        k = eramp(t, T['D'] - 0.1, 0.3) * (1 - eramp(t, T['E'] - 0.3, 0.3))
+        if t >= PUMP_D - 0.1:
+            X, Y = V_.p(140, 172)
+            lead_chip(img, 300, 1330, X, Y, 'OIL PUMP', YEL, k * eramp(t, PUMP_D - 0.1, 0.3))
+        if t >= CRANK_D - 0.1:
+            X, Y = V_.p(20, 20)
+            lead_chip(img, 250, 1180, X, Y, 'DRIVEN BY CRANK', ORANGE, k * eramp(t, CRANK_D - 0.1, 0.3))
+        if t >= PSI_D - 0.4:
+            psi = 50 * eramp(t, PSI_D - 0.4, 0.5)
+            fade_draw(img, k, lambda f: counter(f, 930, 580, psi, GREEN, 'OIL PSI', pop=pop_k(t, PSI_D)))
+        if t >= FILTER_D - 0.1:
+            X, Y = V_.p(320, 20)
+            lead_chip(img, 900, 760, X, Y, 'FILTER', BLUE, k * eramp(t, FILTER_D - 0.1, 0.3))
+        if t >= DRILL_D - 0.1:
+            X, Y = V_.p(168, -250)
+            lead_chip(img, 860, 900, X, Y, 'DRILLINGS', YEL, k * eramp(t, DRILL_D - 0.1, 0.3))
+    # E: oil film vs human hair
+    if T['E'] - 0.2 <= t < T['F'] + 0.1:
+        k = eramp(t, T['E'] - 0.2, 0.3) * (1 - eramp(t, T['F'] - 0.2, 0.3))
+        if t >= TOUCH_E - 0.1:
+            X, Y = V_.p(0, 46)
+            lead_chip(img, 290, 1170, X, Y, 'NO METAL CONTACT', GREEN, k * eramp(t, TOUCH_E - 0.1, 0.3))
+        if t >= FILM_E - 0.1:
+            X, Y = V_.p(32, -32)
+            lead_chip(img, 820, 560, X, Y, 'OIL FILM', YEL, k * eramp(t, FILM_E - 0.1, 0.3))
+        if t >= TEN_E - 0.1:
+            kk = k * eramp(t, TEN_E - 0.1, 0.35)
+
+            def cmp_(f):
+                rrect(f, 120, 1210, 960, 1380, 24, C3(DARK))
+                rrect_outline(f, 120, 1210, 960, 1380, 24, C3(M_MID), 4)
+                circle(f, 250, 1295, 62, C3((120, 84, 52)))
+                circle(f, 250, 1295, 62, C3((170, 120, 80)), th=4)
+                blit(f, txf('HAIR 0.07 MM', M_HI, 34, 300), 430, 1270)
+                rrect(f, 600, 1291, 606, 1299, 2, C3(oil_col(t)))
+                blit(f, txf('OIL FILM ~0.007 MM', YEL, 34, 330), 780, 1270)
+                blit(f, txf('10× THINNER', GREEN, 40, 360), 680, 1335)
+            fade_draw(img, kk, cmp_)
+    # F: cooling jets + hot crown
+    if T['F'] - 0.2 <= t < T['G'] + 0.1:
+        k = eramp(t, T['F'] - 0.2, 0.3) * (1 - eramp(t, T['G'] - 0.2, 0.3))
+        if t >= JETS_F - 0.1:
+            X, Y = V_.p(130, -140)
+            lead_chip(img, 860, 1240, X, Y, 'OIL JET', YEL, k * eramp(t, JETS_F - 0.1, 0.3))
+        if t >= TOP_F - 0.4:
+            deg = 200 + 320 * eramp(t, TOP_F - 0.4, max(0.4, DEG_F - TOP_F + 0.4))
+            fade_draw(img, k, lambda f: counter(f, 160, 620, deg, RED if deg > 480 else ORANGE, 'CROWN °F', pop=pop_k(t, DEG_F)))
+    # G: cleaning
+    if T['G'] - 0.2 <= t < T['H']:
+        k = eramp(t, T['G'] - 0.2, 0.3)
+        if SOOT_G - 0.1 <= t < FILTER_G - 0.3:
+            fade_draw(img, k * eramp(t, SOOT_G - 0.1, 0.3) * (1 - eramp(t, FILTER_G - 0.6, 0.3)),
+                      lambda f: chip(f, 290, 1330, txf('SOOT + METAL DUST', M_HI, 34, 520), M_LIGHT))
+        if FILTER_G - 0.2 <= t < BLACK_G - 0.3:
+            fade_draw(img, eramp(t, FILTER_G, 0.3) * (1 - eramp(t, BLACK_G - 0.6, 0.3)),
+                      lambda f: chip(f, 540, 1330, txf('PAPER PLEATS TRAP THE BIG BITS', BLUE, 34, 760), BLUE))
+        if t >= BLACK_G - 0.2:
+            kk = eramp(t, BLACK_G - 0.2, 0.3)
+
+            def jars(f):
+                for x, lbl, col in ((170, 'NEW', OIL_NEW), (910, 'OLD', OIL_OLD)):
+                    rrect(f, x - 70, 1180, x + 70, 1360, 20, C3(DARK))
+                    rrect(f, x - 58, 1240, x + 58, 1348, 14, C3(col))
+                    rrect_outline(f, x - 70, 1180, x + 70, 1360, 20, C3(M_HI), 4)
+                    blit(f, txf(lbl, WHITE, 34), x, 1210)
+            fade_draw(img, kk, jars)
 
 
-def scene_drive(img, glow, t):
-    cell_body(img, glow, t, 1.0, 0.0, 0.0, 0.4 * ramp(t, SWIM_E, 0.3))
-    pole(img, 285, 600, -1, WHITE)
-    pole(img, 805, 600, 1, ORANGE)
-    on = ramp(t, LONG_E - 0.2, 0.3)
-    polyline(img, WIRE, C3(mixc(M_MID, CYAN, on)), 8)
-    ra = 9.0 * max(0.0, t - LONG_E)
-    motor(img, glow, 540, 560, 58, ra, coil_en(ra + math.pi / 4, on), ring_hl=pop_k(t, MOTOR_E, 1.0))
-    if on > 0.01:
-        flow(img, glow, WIRE, t, 9 * on, 300, CYAN, 7, on, seed=4, spread=3, gk=0.6)
-    for i in range(NI):
-        x, y = ion_pos(i, ion_p_drive(i, t), t)
-        ion(img, glow, x, y)
-    kb = ramp(t, ELEC_E - 0.1, 0.25) * (1 - ramp(t, LONG_E, 0.3))
-    if kb > 0.01:                                            # an electron tries the short way and is blocked
-        ex = 470 + min(60.0, 120 * max(0.0, t - ELEC_E))
-        circle(img, ex, 930, 11, C3(CYAN, kb))
-        circle(glow, ex, 930, 22, C3(CYAN, 0.7 * kb), s=0.5)
-        if t >= CANT_E - 0.05:
-            red_x(img, 540, 930, 44, kb * ramp(t, CANT_E - 0.05, 0.15))
-    chip(img, 540, 1300, txf('ELECTRONS: THE LONG WAY', CYAN, 34), CYAN, ramp(t, LONG_E - 0.1, 0.25), pop_k(t, LONG_E))
-    lv = 100 - 15 * ease_io(ramp(t, SWIM_E, T['F'] - SWIM_E))
-    readout(img, 540, 1200, f'{int(round(lv))}%', ORANGE, 'CHARGED', 1.0)
+# ------------------------------------------------------------------ H: what 5W-30 means
+def scene_visc(img, glow, t):
+    k0 = ease_out3(ramp(t, VISC_H - 0.15, 0.3))
+    blit(img, BIG['5W-30'], 540, 560, opacity=k0, scale=1.4 - 0.4 * k0)
+    for side, x, key, col, word in ((0, 290, '5W = COLD', CYAN, FLOWS_H), (1, 790, '30 = HOT', ORANGE, HOT_H)):
+        k = eramp(t, word - 0.25, 0.35)
+        if k <= 0.01:
+            continue
 
-
-# ------------------------------------------------------------------ 6 voltage: 1 cell = 4 V, 100 in a row = 400 V
-def scene_volts(img, glow, t):
-    cyl_cell(img, glow, 230, 800, 120, 250, 1.0, GREEN, pop_k(t, N4_F, 0.8))
-    readout(img, 230, 1030, '4 V', YEL, 'ONE CELL', ramp(t, N4_F - 0.1, 0.25), pop_k(t, N4_F, 0.4))
-    n = 9
-    for j in range(n):
-        kj = ease_out3(ramp(t, N100_F - 0.1 + j * 0.07, 0.25))
-        x = 430 + j * 62
-        cyl_cell(img, glow, x, 800 + 30 * (1 - kj), 48, 170, kj, GREEN, pop_k(t, ROW_F + j * 0.05, 0.5))
-        if j < n - 1 and kj > 0.5:
-            line(img, x + 20, 715, x + 42, 715, C3(YEL, kj), 5)
-    kx = ramp(t, N100_F - 0.1, 0.25)
-    chip(img, 680, 610, txf('× 100 IN A ROW', GREEN, 36), GREEN, kx, pop_k(t, ROW_F))
-    if kx > 0.01:
-        u = ease_io(ramp(t, N100_F, N400_F - N100_F))
-        v = 4 + 396 * u
-        readout(img, 680, 1030, f'{int(round(v))} V', YEL, 'WHOLE PACK', kx, pop_k(t, N400_F, 0.5), hw=150)
-        if t >= N400_F - 0.1:
-            circle(glow, 680, 1030, 220, C3(YEL, 0.5 * pop_k(t, N400_F, 1.2)), s=0.5)
-            bolt(img, 680, 1240, 60 * (1 + 0.3 * pop_k(t, N400_F, 0.5)), YEL, ramp(t, N400_F - 0.1, 0.2))
-
-
-# ------------------------------------------------------------------ 7 BMS + cooling
-GR_X = [215 + j * 130 for j in range(6)]
-GR_Y = [760, 905, 1050]
-LV0 = [0.62, 0.9, 0.74, 0.55, 0.85, 0.68, 0.8, 0.58, 0.93, 0.7, 0.64, 0.88, 0.75, 0.6, 0.82, 0.92, 0.57, 0.71]
-
-
-def heat_at(t):
-    return 1.0 - ease_io(ramp(t, COOL_G, HOT_G + 0.6 - COOL_G))
-
-
-def scene_bms(img, glow, t):
-    kb = ease_out3(ramp(t, BMS_G - 0.2, 0.3))
-    rrect(img, 420, 500, 660, 600, 18, C3(DARK, kb))
-    rrect_outline(img, 420, 500, 660, 600, 18, C3(CYAN, kb), 4 + 2 * pop_k(t, WATCH_G, 0.6))
-    blit(img, txf('BMS', CYAN, 52), 540, 552, opacity=kb)
-    for x in GR_X:
-        line(img, 540, 600, x, 680, C3(mixc(M_DARK, CYAN, 0.6), kb), 2)
-    kc = ramp(t, COOL_G - 0.2, 0.3)
-    if kc > 0.01:                                             # coolant loop snaking between the rows
-        path = [(130, 832), (950, 832), (950, 977), (130, 977), (130, 1122), (950, 1122)]
-        polyline(img, path, C3(mixc(DARK, BLUE, 0.8), kc), 18)
-        flow(img, glow, path, t, 22 * kc, 420, (150, 210, 255), 6, kc, seed=7, spread=2, gk=0.5)
-    bal = ease_io(ramp(t, BAL_G - 0.1, 1.2))
-    h = heat_at(t) * ramp(t, WATCH_G, 0.6)
-    scan = int((t - WATCH_G) * 9) % 18 if WATCH_G <= t < BAL_G + 0.3 else -1
-    for r, y in enumerate(GR_Y):
-        for j, x in enumerate(GR_X):
-            q = r * 6 + j
-            lv = LV0[q] + (0.8 - LV0[q]) * bal
-            hc = h * (0.4 + 0.6 * ((q * 7) % 5) / 4)
-            col = mixc(GREEN, RED, hc)
-            cyl_cell(img, glow, x, y, 70, 110, 1.0, col, 1.0 if q == scan else 0.0, lv)
-    temp = 140 - 55 * (1 - heat_at(t))
-    readout(img, 540, 1250, f'{int(round(temp))}°F', mixc(GREEN, RED, heat_at(t)), 'CELL TEMP', ramp(t, LIQ_G - 0.2, 0.3), pop_k(t, HOT_G, 0.4))
-    chip(img, 540, 650, txf('BALANCED', GREEN, 32), GREEN, ramp(t, BAL_G + 0.3, 0.3) * (1 - ramp(t, COOL_G - 0.4, 0.2)), pop_k(t, BAL_G + 0.3))
-
-
-# ------------------------------------------------------------------ 8 fast charging curve
-GX0, GY0, GX1, GY1 = 190, 1180, 910, 690
-
-
-def pw(x):
-    return 235 - 0.45 * x if x <= 80 else 199 - (x - 80) * 7.9
-
-
-def gpt2(x, p):
-    return GX0 + (GX1 - GX0) * x / 100, GY0 - (GY0 - GY1) * p / 250
-
-
-def soc(t):
-    return float(np.interp(t, [FAST_H - 0.2, N80_H, GENTLE_H + 0.6], [10, 80, 100]))
-
-
-def scene_curve(img, glow, t):
-    line(img, GX0, GY0, GX1 + 20, GY0, C3(M_LIGHT), 4)
-    line(img, GX0, GY0, GX0, GY1 - 30, C3(M_LIGHT), 4)
-    blit(img, UNIT['CHARGE %'], (GX0 + GX1) / 2, GY0 + 34)
-    blit(img, UNIT['POWER'], GX0 + 60, GY1 - 50)
-    x = soc(t)
-    pts = [gpt2(v, pw(v)) for v in np.arange(10, x + 0.01, 1.0)] or [gpt2(10, pw(10))]
-    if len(pts) > 1:
-        polyline(img, pts, C3(mixc(GREEN, ORANGE, ramp(t, N80_H, 0.4))), 10)
-    k8 = ramp(t, N80_H - 0.15, 0.25)
-    if k8 > 0.01:
-        ax, _ = gpt2(80, 0)
-        dashed(img, ax, GY0, ax, GY1, C3(ORANGE, k8), 4)
-        chip(img, ax, GY1 - 20, txf('80%', ORANGE, 40), ORANGE, k8, pop_k(t, N80_H))
-    px, py = pts[-1]
-    circle(img, px, py, 18, C3(WHITE))
-    circle(glow, px, py, 40, C3(YEL, 0.7), s=0.5)
-    readout(img, 330, 560, f'{int(x)}%', GREEN, 'CHARGED', 1.0)
-    readout(img, 750, 560, f'{int(pw(x))}', ORANGE if x > 80 else YEL, 'KW', 1.0, pop_k(t, SLOWS_H, 0.4))
-    chip(img, 560, 1290, txf('NEARLY FULL = GENTLER', ORANGE, 36), ORANGE, ramp(t, FULL_H - 0.2, 0.3), pop_k(t, GENTLE_H))
-
-
-# ------------------------------------------------------------------ 9 weight: 1,000+ lb low in the floor
-def scene_weight(img, glow, t):
-    off = 260 * (t - T['I'])
-    lane(img, 1000, 1.0, off)
-    tilt = 0.035 * math.sin(2.2 * (t - CORNERS_I)) * ramp(t, CORNERS_I - 0.2, 0.4)
-    car_side(img, glow, 540, 1000, 1.5, wang=off / 93, pitch=tilt, body=CYAN)
-    floor_pack(img, glow, 540, 1000, 1.5, t, 1.0, hl=pop_k(t, WHOLE_I, 1.0) + pop_k(t, FLAT_I, 1.0))
-    kw = ramp(t, WEIGHS_I - 0.1, 0.25)
-    readout(img, 540, 600, '1,000+', YEL, 'POUNDS', kw, pop_k(t, N1000_I, 0.5), hw=150)
-    if kw > 0.01:
-        for j, x in enumerate((420, 540, 660)):
-            yy = 690 + 14 * ((t * 2 + j * 0.3) % 1.0)
-            arrow(img, x, yy, x, yy + 70, C3(YEL, kw), 8, 22)
-    kl = ease_out3(ramp(t, LOW_I - 0.15, 0.3))
-    if kl > 0.01:
-        cy = 1000 - 93 - 30
-        cg_mark(img, 540, cy - 60 * (1 - kl), 26, kl)
-        circle(glow, 540, cy, 60, C3(WHITE, 0.4 * kl), s=0.5)
-        chip(img, 540, 1140, txf('LOW CENTER OF GRAVITY', WHITE, 34), GREEN, kl, pop_k(t, LOW_I))
-    ks = ramp(t, STABLE_I - 0.1, 0.25)
-    if ks > 0.01:
-        chip(img, 540, 1250, txf('STABLE IN CORNERS', GREEN, 36), GREEN, ks, pop_k(t, CORNERS_I))
-
-
-# ------------------------------------------------------------------ 10 teaser: ABS
-def scene_teaser(img, glow, t):
-    ang = 7.0 * (t - T['K']) * (1 - 0.6 * ramp(t, BRAKES_K, 0.4))
-    pul = 0.5 + 0.5 * math.copysign(1.0, math.sin(t * 28)) if t >= BRAKES_K else 0.0
-    brake_disc(img, glow, 540, 900, 160, ang, heat=0.3 * ramp(t, BRAKES_K, 0.5), clamp=pul)
-    ka = ramp(t, ABS_K - 0.1, 0.25)
-    chip(img, 540, 1080, txf('ABS', YEL, 48), YEL, ka, pop_k(t, ABS_K))
-    kl = ramp(t, LOCK_K - 0.1, 0.25)
-    if kl > 0.01:
-        chip(img, 860, 760, txf('NO LOCK', GREEN, 32), GREEN, kl, pop_k(t, LOCK_K))
-    if t >= NEXT_S - 0.1:
-        blit(img, SPR_PART11, W / 2, 1185, opacity=ease_out3((t - NEXT_S + 0.1) / 0.3))
-    kc = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
-    if kc > 0.01:
-        blit(img, txf('WOULD YOU BUY AN EV?', WHITE, 46, 980), 540, 512, opacity=kc)
-        for x, key, col in ((298, 'YES', GREEN), (782, 'NOT YET', ORANGE)):
-            rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
-            rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
-            if key == 'YES':
-                bolt(img, x - 170, 605, 28, YEL, kc)
+        def panel(f, x=x, key=key, col=col, side=side):
+            rrect(f, x - 220, 680, x + 220, 1340, 28, C3(DARK))
+            rrect_outline(f, x - 220, 680, x + 220, 1340, 28, C3(col), 5)
+            blit(f, txf(key, col, 50, 400), x, 740)
+            # thermometer
+            tx0 = x - 150
+            rrect(f, tx0 - 14, 820, tx0 + 14, 1080, 14, C3(M_DARK))
+            circle(f, tx0, 1100, 30, C3(col))
+            lvl = 1040 if side == 0 else 850
+            rrect(f, tx0 - 8, lvl, tx0 + 8, 1090, 8, C3(col))
+            blit(f, txf('-4°F' if side == 0 else '212°F', col, 34, 160), tx0 + 4, 1170)
+            if side == 0:
+                # thin oil rushes into the engine at a cold start
+                for j in range(14):
+                    u = ((t - word) * 1.8 + j / 14) % 1.0
+                    circle(f, x + 40 + 30 * math.sin(j), 830 + 420 * u, 11, C3(OIL_NEW))
+                blit(f, txf('FLOWS FAST', WHITE, 36, 280), x + 40, 1290)
             else:
-                circle(img, x - 170, 605, 26, C3(M_LIGHT, kc), th=5)
-                line(img, x - 170, 605, x - 170, 589, C3(M_LIGHT, kc), 5)
-                line(img, x - 170, 605, x - 158, 612, C3(M_LIGHT, kc), 5)
-            blit(img, txf(key, WHITE, 46, 300), x + 30, 607, opacity=kc)
-        blit(img, txf('COMMENT BELOW', M_LIGHT, 36), 540, 690, opacity=kc)
+                # thick film keeps metal apart at operating temp
+                circle(f, x + 40, 1010, 120, C3((176, 120, 70)))
+                circle(f, x + 40, 1010, 106, C3(OIL_NEW))
+                circle(f, x + 40, 1010 + 4, 88, C3(STEEL))
+                circle(f, x + 40, 1014, 20, C3(STEEL_D))
+                blit(f, txf('STAYS THICK', WHITE, 36, 280), x + 40, 1290)
+        fade_draw(img, k, panel)
 
 
-SCENES = [(0.0, scene_intro), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_pack),
-          (T['C'] - 0.15, scene_cell), (T['D'] - 0.15, scene_charge), (T['E'] - 0.15, scene_drive),
-          (T['F'] - 0.15, scene_volts), (T['G'] - 0.15, scene_bms), (T['H'] - 0.15, scene_curve),
-          (T['I'] - 0.15, scene_weight), (T['K'] - 0.15, scene_teaser)]
+# ------------------------------------------------------------------ I + K: comment question + teaser (stall)
+def scene_teaser(img, glow, t):
+    kc = ease_out3(ramp(t, T['I'] - 0.1, 0.35))
+    if kc > 0.01:
+        def cards(f):
+            blit(f, txf("WHAT'S IN YOUR ENGINE?", WHITE, 46, 980), 540, 512)
+            for x, key, col, wt in ((298, '0W-20', CYAN, OW20_I), (782, '5W-30', ORANGE, W530_I)):
+                hl = pop_k(t, wt, 0.6) if t >= wt else 0.0
+                rrect(f, x - 228, 560, x + 228, 650, 22, C3(DARK))
+                rrect_outline(f, x - 228, 560, x + 228, 650, 22, C3(mixc(col, WHITE, hl)), 4 + 4 * hl)
+                rrect(f, x - 190, 578, x - 150, 632, 8, C3(OIL_NEW))
+                blit(f, txf(key, WHITE, 46, 300), x + 30, 607, scale=1 + 0.15 * hl)
+            blit(f, txf('COMMENT BELOW', M_LIGHT, 36), 540, 690)
+        fade_draw(img, kc, cards)
+    if t < T['K'] - 0.2:
+        # the engine keeps idling under the question
+        V_ = V((0, -120, 0.62, 540, 1060))
+        engine(img, glow, t, V_, 1.0, 0.0, 1.0, 0.0, 0.0)
+        return
+    # teaser: clutch released too fast -> rpm needle falls to 0 -> stall
+    k = ease_out3(ramp(t, T['K'] - 0.2, 0.35))
+    rpm = 900 * (1 - eramp(t, STALL_K - 0.3, 0.5)) + 40 * math.sin(t * 30) * (1 - ramp(t, STALL_K, 0.4))
+
+    def tk(f):
+        cx, cy, R = 380, 960, 170
+        circle(f, cx, cy, R + 14, C3(DARK))
+        circle(f, cx, cy, R + 14, C3(M_MID), th=5)
+        a0, a1 = math.radians(140), math.radians(400)
+        for v in range(0, 9):
+            aa = a0 + (a1 - a0) * v / 8
+            line(f, cx + (R - 30) * math.cos(aa), cy + (R - 30) * math.sin(aa), cx + (R - 4) * math.cos(aa),
+                 cy + (R - 4) * math.sin(aa), C3(RED if v >= 6 else M_HI), 5)
+        aa = a0 + (a1 - a0) * rpm / 8000
+        line(f, cx, cy, cx + (R - 30) * math.cos(aa), cy + (R - 30) * math.sin(aa), C3(RED if rpm < 300 else WHITE), 9)
+        circle(f, cx, cy, 18, C3(M_HI))
+        blit(f, UNIT['RPM'], cx, cy + 80)
+        pedal(f, 760, 900, press=1 - eramp(t, STALL_K - 0.5, 0.25), k=1.0)
+        blit(f, txf('CLUTCH', M_LIGHT, 32), 760, 1080)
+        if t >= STALL_K:
+            chip(f, 380, 1065, txf('STALL!', RED, 40), RED, pop=pop_k(t, STALL_K))
+    fade_draw(img, k, tk)
+    if t >= NEXT_S - 0.1:
+        blit(img, SPR_NEXT, W / 2, 1200, opacity=ease_out3((t - NEXT_S + 0.1) / 0.3))
+
+
+SCENES = [(0.0, scene_engine), (T['H'] - 0.15, scene_visc), (T['I'] - 0.15, scene_teaser)]
+
+
 FADE = 0.25
 LABELS = []
 CH_WIN = []
@@ -1118,3 +1481,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

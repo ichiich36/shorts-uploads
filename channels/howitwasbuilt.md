@@ -1,7 +1,16 @@
 # How It Was Built – Kanal-Handbuch (Bau-Kanal)
 
-> **⚙️ Wie oft und wann gepostet wird, stellt Ali in `PLAN_EINSTELLUNGEN.md` ein (Variablen `BAU_AKTIV`, `BAU_POSTS_PRO_TAG`, `BAU_UHR`).
-> Schritt 0 jedes Laufs: `python3 tools/zeitplan.py bau` und danach richten (`SOFORT` posten bzw. mit `--due-at`/`"due_at"` einplanen). Gilt vor jeder Zeitangabe unten.**
+> **AB 15.12.2026 NEUES FORMAT: 3D mit TAG-NACHT-VERLAUF** (Ali: „Die 2 Channels müssen ab jetzt in dem Stil bauen“, dann für Bau:
+> „Tag-Nacht-Verlauf, dass es nicht konstant schwarz ist“). Gilt für alle neuen Folgen.
+> **Vorbild und Vorlage: Folge 09 Notre-Dame** `tools/howitwasbuilt/v3d/ep09/` → `videos/HowItWasBuilt_09_NotreDame.mp4` (82 s, Ali: gut, direkt in Buffer).
+> Anleitung: `tools/howitwasbuilt/v3d/ANLEITUNG.md` (Abschnitt „Bau-Kanal ab Folge 09“). Kurz:
+> - Low-Poly-3D in three.js, **kein 2D-Cartoon und kein Karim** (Arbeiter = Low-Poly-Figuren mit Fackeln/Werkzeug).
+> - **Tag-Nacht-Verlauf mit `daynight.js`**: Außenszenen wechseln über das Video zwischen Abendrot, Tag, Nacht und Morgen
+>   (z. B. Aufhänger im Abendrot, Bauzeit als Zeitraffer mit mehreren Tagen, Baustelle am Tag, Fenster/Fackeln bei Nacht, Schluss im Sonnenaufgang). Nie das ganze Video schwarz.
+> - Stimme Sadachbia, nur reiner Text: `tts_bau.py` → `trim_tts_tail.py` → **`align_pauses.py`** (Satzgrenzen aus Sprechpausen; Gemini-Zeitstempel lagen bis 3 s daneben).
+> - Ton nur echte Aufnahmen: `mix_real.sh` (Musik aus tools/audio/music, Geräusche aus tools/audio/sfx auf die passenden Sätze, −14 LUFS). Kein Sinus-Bett aus build.sh.
+> - Weiter gültig: Englisch, 190–215 Wörter, > 62 s, Untertitel unten (y 1745), Titel ohne Kasten, Text synchron (Ereignisse auf `wt(satz, wort)`),
+>   echte Maße, „alles steht auf etwas und ergibt Sinn“, erst Standbilder prüfen. Die 2D-Engine (stil-v2, epNN/film.js) ist nur noch Archiv.
 
 Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem Nutzer (Ali), kurz.
 
@@ -13,7 +22,7 @@ Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem
 - Video-URL: `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/HowItWasBuilt_NN_<Thema>.mp4`.
 
 ## Format (vom Nutzer festgelegt – NICHT ändern)
-- 2D-Cartoon, 1080x1920, 30 fps, **190–215 Wörter, Video > 62 s** (TikTok zahlt erst ab 1 Minute).
+- ~~2D-Cartoon~~ 3D-Nachtstil (ab 15.12., siehe oben), 1080x1920, 30 fps, **190–215 Wörter, Video > 62 s** (TikTok zahlt erst ab 1 Minute).
 - Stimme: **AB 08.12.2026 Gemini-TTS, Stimme Sadachbia** (jüngere, lockere Variante, Probe `jung_sadachbia.mp3` in /mnt/project-files/bau-kanal/stimmproben/), nur mit dem Bau-Key (nie den Lit-From-Within-Key, Key nie ausgeben). Aufruf: `cd tools/howitwasbuilt/epNN && python3 ../vo_gemini.py vo/script.json vo` → vo/vo.wav + vo/timing.json (gleiches Format wie vo.py). Key-Env: `Bau_Gemini_API_Key`. Vorher `pip install soundfile` (fehlt im frischen Container). Getestet 09.12.: ~73 s Audio bei ~194 Wörtern, ca. 1 s Pause zwischen Sätzen. Nur reinen Text schicken, keine Regie. Free Tier: 10 Requests/Tag, Reset ~9 Uhr Berlin, eine Folge = 1 Request. Wortzeiten sind aus Pausen geschätzt: vor dem Rendern Standbilder/Lip-Sync prüfen. Danach wie gewohnt vo_clean + timing.js. Kokoro `bm_fable` (vo.py) nur noch als Notfall-Rückfall, falls Gemini ausfällt. Fertige Folgen 07/08 bleiben mit Kokoro.
   (GitHub-Release thewh1teagle/kokoro-onnx „model-files-v1.0“) nach `$KOKORO_DIR` (Standard /tmp/kok).
 - Hauptfigur **Karim**: immer gleich (runder weißer Kopf, Seil-Arme/-Beine, einfache Cartoon-Hände in Kopffarbe (seit 09.12., `hand2` in stil-v2/karim.js; keine schwarzen Gabel-Hände mehr), Kopf schattiert, Hals+Ausschnitt ein Teil,
@@ -51,8 +60,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 7. Eine Zeile in IMPROVEMENTS.md: was diesmal besser wurde.
 
 ## Serie
-01 Pyramids ✓ (gepostet 06.12.) · 02 Colosseum ✓ (gebaut 06.12.) · 03 Great Wall ✓ (gebaut 06.12., Animation-Studio-Skill, tools/howitwasbuilt/ep03) · 04 Stonehenge ✓ (gebaut 06.12., v4: Stimme am Stück erzeugt, wartet auf Alis Feedback, tools/howitwasbuilt/ep04) · 05 Parthenon ✓ (gepostet 07.12.) · 06 Machu Picchu ✓ (gebaut 07.12., tools/howitwasbuilt/ep06) ·
-07 Hagia Sophia ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep07) · 08 Petra ✓ (vorproduziert 08.12., tools/howitwasbuilt/ep08) · 09 Notre-Dame · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat
+01 Pyramids · 02 Colosseum (gebaut, nicht freigegeben) · 03 Great Wall (gebaut, nicht freigegeben) · 04 Stonehenge · 05 Parthenon · 06 Machu Picchu · 07 Hagia Sophia · 08 Petra · 09 Notre-Dame (2D gepostet 10.12., 3D eingeplant 15.12.) · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat · 13 Taj Mahal (01, 04–13 gepostet bis 14.12.) · 14 Chichen Itza (2D gebaut 14.12. als Rückfall, wird für 16.12. in 3D neu gebaut) · 15 Easter Island (Moai)
 Posten-Hinweis: Instagram-Posts lassen sich zusätzlich mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen. Nie doppelt posten.
 
 ## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)

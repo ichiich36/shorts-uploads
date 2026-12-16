@@ -1,4 +1,4 @@
-"""How Your Body Works - Part 6: The Stomach.  python3 render.py stills t... | range a b out.mp4"""
+"""How Your Body Works - Part 9: Blood.  python3 render.py stills t... | range a b out.mp4"""
 import math
 import os
 import subprocess
@@ -14,7 +14,7 @@ from organs import *
 
 _tl = S.load_timeline('timeline.json')
 TL = S.Timeline(_tl['words'], _tl['duration'])
-OUTRO = 0.4                                   # comment cards stay a moment after the last word
+OUTRO = 1.8                                   # comment cards stay a moment after the last word
 DUR = TL.duration + OUTRO
 N_FRAMES = int(math.ceil(DUR * FPS))
 LOOP = 0.6                                    # last 0.6 s blend into frame 0 -> seamless loop
@@ -54,37 +54,9 @@ MARROW = (204, 58, 78)
 CART = (130, 196, 230)
 
 
-# --- word times (every visual event is keyed to the spoken word)
-STOM_A, DIG_A, MEAT_A, MADE_A, MEAT2_A, WHY_A, ITSELF_A, PART_S = (ws('A', 'stomach'), ws('A', 'digests'), ws('A', 'meat'),
-                                                                   ws('A', 'made'), ws('A', 'meat', 2), ws('A', 'why'),
-                                                                   ws('A', 'itself'), ws('A', 'part'))
-STRETCH_B, BAG_B, MUSC_B, EMPTY_B, CUP_B, AFTER_B, MEAL_B, N1_B, LITER_B = (ws('B', 'stretchy'), ws('B', 'bag'), ws('B', 'muscle'),
-                                                                            ws('B', 'empty'), ws('B', 'cup'), ws('B', 'after'),
-                                                                            ws('B', 'meal'), ws('B', '1'), ws('B', 'liter'))
-WALL_C, SQZ_C, WAVES_C, N3_C, MIN_C, CHURN_C, FOOD_C, WASH_C = (ws('C', 'wall'), ws('C', 'squeezes'), ws('C', 'waves'), ws('C', '3'),
-                                                                ws('C', 'minute'), ws('C', 'churning'), ws('C', 'food'),
-                                                                ws('C', 'washing'))
-LINING_D, MAKES_D, N15_D, LITERS_D, GASTRIC_D, DAY_D, HCL_D, ACIDW_D, PH_D, N2_D, KILLS_D, GERMS_D = (
-    ws('D', 'lining'), ws('D', 'makes'), ws('D', '15'), ws('D', 'liters'), ws('D', 'gastric'), ws('D', 'day'),
-    ws('D', 'hydrochloric'), ws('D', 'acid'), ws('D', 'ph'), ws('D', '2'), ws('D', 'kills'), ws('D', 'germs'))
-PEPSIN_E, ENZYME_E, CUTS_E, PROT_E, APART_E, MEAL_E, BECOMES_E, THICK_E, SOUP_E, CHYME_E = (
-    ws('E', 'pepsin'), ws('E', 'enzyme'), ws('E', 'cuts'), ws('E', 'proteins'), ws('E', 'apart'), ws('E', 'meal'),
-    ws('E', 'becomes'), ws('E', 'thick'), ws('E', 'soup'), ws('E', 'chyme'))
-SAFE_F, FIRST_F, PEPSIN_F, MADE_F, SWITCH_F, OFF_F, TURNS_F, ON_F, ACIDW_F, AWAY_F, CELLS_F = (
-    ws('F', 'safe'), ws('F', 'first'), ws('F', 'pepsin'), ws('F', 'made'), ws('F', 'switched'), ws('F', 'off'), ws('F', 'turns'),
-    ws('F', 'on'), ws('F', 'acid'), ws('F', 'away'), ws('F', 'cells'))
-SECOND_G, THICK_G, MUCUS_G, COATS_G, WALL_G, CELLS_G, PUMP_G, BICARB_G, NEUT_G, ACIDW_G, SURF_G = (
-    ws('G', 'second'), ws('G', 'thick'), ws('G', 'mucus'), ws('G', 'coats'), ws('G', 'wall'), ws('G', 'cells'), ws('G', 'pump'),
-    ws('G', 'bicarbonate'), ws('G', 'neutralizing'), ws('G', 'acid'), ws('G', 'surface'))
-THIRD_H, LINING_H, RENEW_H, SURF_H, CELLS_H, REPL_H, FEW_H, DAYS_H = (ws('H', 'third'), ws('H', 'lining'), ws('H', 'renewing'),
-                                                                      ws('H', 'surface'), ws('H', 'cells'), ws('H', 'replaced'),
-                                                                      ws('H', 'few'), ws('H', 'days'))
-RING_I, MUSC_I, EXIT_I, OPENS_I, LITTLE_I, TIME_I, SQUIRT_I, CHYME_I, SMALL_I, INTEST_I = (
-    ws('I', 'ring'), ws('I', 'muscle'), ws('I', 'exit'), ws('I', 'opens'), ws('I', 'little'), ws('I', 'time'), ws('I', 'squirting'),
-    ws('I', 'chyme'), ws('I', 'small'), ws('I', 'intestine'))
-NEXT_K, EYES_K, IMAGE_K, UPSIDE_K, DOWN_K, FOLLOW_S = (ws('K', 'next'), ws('K', 'eyes'), ws('K', 'image'), ws('K', 'upside'),
-                                                       ws('K', 'down'), ws('K', 'follow'))
-OPENS = [OPENS_I, LITTLE_I + 0.15, TIME_I + 0.05, SQUIRT_I + 0.25, CHYME_I + 0.45, INTEST_I + 0.35]
+
+PART_S = ws('A', 'part')
+NEXT_K, ARMY_K, FOLLOW_S = ws('K', 'next'), ws('K', 'army'), ws('K', 'follow')
 
 def ramp(t, t0, d=0.3):
     return min(1.0, max(0.0, (t - t0) / d))
@@ -120,42 +92,29 @@ def win(t, t0, t1, d=0.25):
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_parts.py')).read())
 
 SPR_SERIES = text_sprite([('HOW YOUR BODY WORKS', ROSE)], font(F_XBOLD, 34), tracking=7, shadow=0.4)
-SPR_TITLE = fit(text_sprite([('PART 6: ', WHITE), ('THE STOMACH', YEL)], font(F_BLACK, 76)))
+SPR_TITLE = fit(text_sprite([('PART 9: ', WHITE), ('BLOOD', YEL)], font(F_BLACK, 76)))
 
 
 def badge(text, col=WHITE):
     return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
 
 
-BADGES = [(0.0, PART_S, badge("WHY DOESN'T IT DIGEST ITSELF?", YEL)),
-          (PART_S, T['B'], badge('YOUR ACID TANK', ACID)),
-          (T['B'], T['C'], badge('A STRETCHY MUSCLE BAG', ROSE)),
-          (T['C'], T['D'], badge('IT CHURNS YOUR FOOD', YEL)),
-          (T['D'], T['E'], badge('GASTRIC JUICE', ACID)),
-          (T['E'], T['F'], badge('PEPSIN CUTS PROTEIN', YEL)),
-          (T['F'], T['G'], badge('DEFENSE #1: SWITCHED OFF', GREEN)),
-          (T['G'], T['H'], badge('DEFENSE #2: MUCUS SHIELD', BLUE_T)),
-          (T['H'], T['I'], badge('DEFENSE #3: NEW LINING', ROSE)),
-          (T['I'], T['K'], badge('THE EXIT VALVE', YEL)),
-          (T['K'], 1e9, badge('NEXT: YOUR EYES', ROSE))]
-
-_tx2 = {}
-
-
-def tx2(parts, size=52):
-    key = (tuple(parts), size)
-    if key not in _tx2:
-        _tx2[key] = fit(text_sprite(list(parts), font(F_BLACK, size), shadow=0.6), 990)
-    return _tx2[key]
-
+BADGES = [(0.0, PART_S, badge('WHY DOESN\'T A CUT DRAIN YOU?', YEL)),
+          (PART_S, T['B'], badge('THE RIVER INSIDE YOU', CYAN)),
+          (T['B'], T['C'], badge('5 LITERS OF BLOOD', YEL)),
+          (T['C'], T['D'], badge('RED BLOOD CELLS', RED_B)),
+          (T['D'], T['E'], badge('A CELL FACTORY IN YOUR BONES', YEL)),
+          (T['E'], T['F'], badge('WHITE BLOOD CELLS', CYAN)),
+          (T['F'], T['G'], badge('PLATELETS', YEL)),
+          (T['G'], T['H'], badge('HOW A CLOT FORMS', RED_B)),
+          (T['H'], T['K'], badge('PLASMA', YEL)),
+          (T['K'], 1e9, badge('NEXT: IMMUNE SYSTEM', ROSE))]
 
 SPR_HEAD1 = fit(text_sprite([('YOUR', WHITE)], font(F_BLACK, 110), shadow=0.8))
-SPR_HEAD2 = fit(text_sprite([('STOMACH', YEL)], font(F_BLACK, 150), shadow=0.8))
-SPR_PART7 = fit(text_sprite([('PART 7: ', WHITE), ('THE EYES', YEL)], font(F_BLACK, 74)))
-SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 7', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
-TX_DIG = fit(text_sprite([('IT DIGESTS ', WHITE), ('MEAT', ROSE)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
-TX_MADE = fit(text_sprite([("IT'S MADE OF ", WHITE), ('MEAT!', ROSE)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
-BIG_WHY = fit(text_sprite([('WHY?', YEL)], font(F_BLACK, 130), stroke=6, shadow=0.8), 990)
+SPR_HEAD2 = fit(text_sprite([('BLOOD', RED_B)], font(F_BLACK, 150), shadow=0.8))
+SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 10', (10, 14, 24))], font(F_BLACK, 54), shadow=0))
+TX_7000 = fit(text_sprite([('7,000 LITERS ', RED_B), ('A DAY', WHITE)], font(F_BLACK, 76), stroke=5, shadow=0.7), 990)
+BIG_WHY = fit(text_sprite([('SO WHY DOESN\'T A CUT ', WHITE), ('DRAIN YOU?', YEL)], font(F_BLACK, 80), stroke=6, shadow=0.8), 990)
 
 _tx = {}
 
@@ -333,544 +292,355 @@ def beaker(img, glow, cx, cy, vol, k=1.0, col=ACID, vmax=1.5, h=300, w=180):
         blit(img, sm(f'{v:g} L', M_HI, 24), x0 + 92, yy, opacity=k)
 
 
-# ------------------------------------------------------------------ A: hook - acid churns a steak; the stomach is meat too
-MEAT_C = (176, 60, 64)
-FAT_C = (246, 226, 214)
-STEAK = chaikin([(-62, -28), (-14, -46), (46, -38), (68, -6), (54, 30), (2, 44), (-48, 36), (-70, 6)], 3)
-FAT1 = smooth_open([(-44, -8), (-10, 2), (30, -10), (50, 6)], 2)
-FAT2 = smooth_open([(-30, 22), (0, 14), (26, 24)], 2)
+
+SCL = (236, 240, 246)
+IRIS = (70, 150, 226)
+# ================================================================== SLEEP SCENES
+BRAIN_X = lambda cx, cy, s: Xf(cx, cy, s)
+WAVE_C = (130, 200, 255)
+MOONC = YEL
+FLUID = (96, 190, 255)
+WASTE = (176, 120, 70)
 
 
-def steak(img, x, y, s, ang, k=1.0, bite=0.0):
-    ca, sa = math.cos(ang), math.sin(ang)
-    sc = s * (1 - 0.4 * bite)
-
-    def R(arr):
-        a = np.asarray(arr, np.float64)
-        return np.stack([x + (a[:, 0] * ca - a[:, 1] * sa) * sc, y + (a[:, 0] * sa + a[:, 1] * ca) * sc], 1)
-    st = STEAK * (1 + 0.08 * bite * np.sin(np.arange(len(STEAK)) * 2.3 + bite * 9))[:, None]
-    fpoly(img, R(st * 1.08), C3(mixc(MEAT_C, (0, 0, 0), 0.4), k))
-    fpoly(img, R(st), C3(MEAT_C, k))
-    fline(img, R(FAT1), C3(FAT_C, k), max(2, 6 * sc))
-    fline(img, R(FAT2), C3(FAT_C, 0.8 * k), max(2, 4 * sc))
+def eeg(img, glow, x0, x1, y, amp, freq, t, col, th=7, k=1.0, noise=0.0):
+    xs = np.linspace(x0, x1, 150)
+    ph = (xs - x0) / (x1 - x0)
+    ys = y + amp * np.sin(ph * freq * 2 * math.pi - t * 5) * (0.5 + 0.5 * np.sin(ph * math.pi)) \
+        + noise * amp * np.sin(ph * freq * 7.3 * 2 * math.pi + t * 9) * 0.35
+    pts = np.stack([xs, ys], 1)
+    polyline(img, pts, C3(col, k), th)
+    polyline(glow, pts / 2, C3(col, 0.5 * k), 5, s=1.0) if False else None
+    return pts
 
 
+def stars(img, t, k=1.0):
+    rng = np.random.default_rng(3)
+    for i in range(26):
+        x, y = rng.uniform(70, 1010), rng.uniform(430, 1240)
+        tw = 0.5 + 0.5 * math.sin(t * 2 + i)
+        circle(img, x, y, 2 + 2 * rng.random(), C3(WHITE, 0.35 * k * (0.5 + 0.5 * tw)))
+
+
+def sparks_on_brain(img, glow, X, t, k=1.0, n=7, speed=1.0):
+    pass
+
+
+# ------------------------------------------------------------------ blood parts
+RBC_D = (150, 24, 40)
+WBC = (232, 234, 246)
+WBC_N = (150, 120, 220)
+PLT = (250, 204, 90)
+GERM = (110, 210, 90)
+PLASMA = (246, 206, 92)
+VES_IN = (52, 16, 28)
+VES_W = (226, 110, 128)
+_rr = np.random.default_rng(9)
+FLOW = _rr.uniform(0, 1, (26, 3))
+
+
+def rbc(img, glow, x, y, r, k=1.0, tilt=1.0, col=RED_B):
+    """red blood cell: disc with a pale dimple; tilt<1 squashes it to show the flat disc"""
+    if k <= 0.01:
+        return
+    ax, ay = max(2, int(r * SC)), max(2, int(r * max(0.18, tilt) * SC))
+    cv2.ellipse(img, P(x, y), (ax, ay), 0, 0, 360, C3(col, k), -1, cv2.LINE_AA, SH)
+    cv2.ellipse(img, P(x, y), (int(ax * 0.5), int(ay * 0.5)), 0, 0, 360, C3(mixc(col, RBC_D, 0.6), k), -1, cv2.LINE_AA, SH)
+    cv2.ellipse(img, P(x - r * 0.3, y - r * 0.3 * tilt), (int(ax * 0.22), int(ay * 0.16)), -30, 0, 360, C3(mixc(col, WHITE, 0.5), k), -1, cv2.LINE_AA, SH)
+
+
+def wbc(img, glow, x, y, r, k=1.0, t=0.0):
+    if k <= 0.01:
+        return
+    pts = [(x + r * (1 + 0.07 * math.sin(5 * a + t * 4)) * math.cos(a), y + r * (1 + 0.07 * math.sin(5 * a + t * 4)) * math.sin(a))
+           for a in np.linspace(0, 2 * math.pi, 40, endpoint=False)]
+    poly(img, pts, C3(WBC, k))
+    for dx, dy in ((-0.3, -0.15), (0.12, -0.3), (0.25, 0.15), (-0.1, 0.25)):
+        circle(img, x + dx * r, y + dy * r, r * 0.26, C3(WBC_N, k))
+    circle(glow, x / 2, y / 2, r * 0.6, C3(WBC, 0.25 * k), s=1.0)
+
+
+def platelet(img, x, y, r, k=1.0, ang=0.0):
+    if k <= 0.01:
+        return
+    cv2.ellipse(img, P(x, y), (int(r * SC), int(r * 0.6 * SC)), math.degrees(ang), 0, 360, C3(PLT, k), -1, cv2.LINE_AA, SH)
+
+
+def germ(img, glow, x, y, r, k=1.0, t=0.0):
+    if k <= 0.01 or r < 1:
+        return
+    for i in range(10):
+        a = i * math.pi / 5 + t
+        line(img, x + r * math.cos(a), y + r * math.sin(a), x + 1.45 * r * math.cos(a), y + 1.45 * r * math.sin(a), C3(GERM, k), 5)
+    circle(img, x, y, r, C3(GERM, k))
+    circle(img, x - r * 0.3, y - r * 0.2, r * 0.22, C3(mixc(GERM, DARK, 0.5), k))
+    circle(glow, x / 2, y / 2, r * 0.7, C3(GERM, 0.35 * k), s=1.0)
+
+
+VY0, VY1 = 600, 880          # vessel walls
+
+
+def vessel(img, glow, t, k=1.0, hole=0.0, n=22, speed=260, gap=None):
+    rrect(img, -40, VY0, W + 40, VY1, 10, C3(VES_IN, k))
+    for y in (VY0, VY1):
+        if gap is not None and y == VY1 and hole > 0:
+            line(img, -20, y, gap[0], y, C3(VES_W, k), 22)
+            line(img, gap[1], y, W + 20, y, C3(VES_W, k), 22)
+        else:
+            line(img, -20, y, W + 20, y, C3(VES_W, k), 22)
+    for i, (fx, fy, ph) in enumerate(FLOW[:n]):
+        x = ((fx * (W + 200)) + t * speed) % (W + 200) - 100
+        y = VY0 + 50 + (VY1 - VY0 - 100) * fy + 10 * math.sin(t * 2 + ph * 6)
+        rbc(img, glow, x, y, 34, k, 0.55 + 0.4 * abs(math.sin(t * 1.5 + ph * 7)))
+
+
+def finger(img, glow, cx, cy, k=1.0, cut=0.0, bleed=0.0, t=0.0):
+    rrect(img, cx - 120, cy - 300, cx + 120, cy + 420, 120, C3(SKIN, k))
+    rrect(img, cx - 70, cy - 270, cx + 70, cy - 120, 50, C3(mixc(SKIN, WHITE, 0.35), k))
+    if cut > 0:
+        line(img, cx - 80 * cut, cy + 40, cx + 80 * cut, cy + 70, C3(RED_V, k), 9)
+    if bleed > 0:
+        r = 26 * bleed
+        yy = cy + 60 + 80 * bleed
+        poly(img, [(cx - r, yy), (cx + r, yy), (cx, yy - 2.2 * r)], C3(RED_B, k))
+        circle(img, cx, yy, r, C3(RED_B, k))
+
+
+def drop(img, glow, cx, cy, r, k=1.0):
+    c = np.array([(cx + r * math.cos(a), cy + r * 0.25 + r * math.sin(a)) for a in np.linspace(math.radians(-35), math.radians(215), 50)])
+    fpoly(img, np.concatenate([c, [(cx, cy - r * 1.7)]]), C3(RED_B, k))
+    circle(glow, cx / 2, (cy + r * 0.25) / 2, r * 0.7, C3(RED_B, 0.45 * k), s=1.0)
+    circle(img, cx - r * 0.4, cy - r * 0.1, r * 0.16, C3(mixc(RED_B, WHITE, 0.5), k))
+
+
+LOOP_P = Path(chaikin([(540, 520), (860, 600), (900, 900), (700, 1080), (380, 1080), (180, 900), (220, 600)] + [(540, 520)], 3))
+
+
+# ------------------------------------------------------------------ scenes
 def scene_hook(img, glow, t):
-    X = Xf(500 + 5 * math.sin(t * 1.3), 900, 1.15)
-    bite = ease_io(min(1.0, t / 6.5))
+    t_so = ws('A', 'so')
+    a = 1 - eramp(t, t_so - 0.1, 0.35)
 
-    kw = pop_k(t, MADE_A, 1.2) + 0.5 * ramp(t, MADE_A, 0.3) * (1 - ramp(t, WHY_A, 0.4))
-    O, Cv = draw_stomach(img, glow, X, t, 1.0, 0.8, 0.0, 1.0, kw, ACID, 0.55, 0.6, 0.78)
-    bubbles(img, Cv, t, ACID, 1.0, 1.0, liq_y(Cv, 0.55))
-    cx, cy = X.pt(75 + 12 * math.sin(t * 1.3), 20 + 8 * math.sin(t * 2.1))
-    for j in range(9):
-        age = (t * 0.7 + j / 9) % 1.0
-        a = j * 0.7 + 0.4
-        rr = (55 + 70 * age) * X.s
-        circle(img, cx + rr * math.cos(a), cy + rr * math.sin(a) * 0.7, (8 - 5 * age) * X.s, C3(MEAT_C, 1 - age))
-    steak(img, cx, cy, X.s * 1.5, 0.3 * math.sin(t * 1.1), 1.0, bite)
-    circle(glow, cx / 2, cy / 2, 50, C3(ACID, 0.35), s=1.0)
-    ph = 7.0 - 5.0 * ease_io(min(1.0, t / 1.8))
-    counter_box(img, 220, 600, f'{ph:.1f}', ACID, 'ACID  pH', 1.0, pop_k(t, 1.8, 0.4), hw=120)
-    seq_text(img, t, [(-1.0, MADE_A, TX_DIG), (MADE_A, WHY_A, TX_MADE), (WHY_A, 99.0, BIG_WHY)], 540, 1300)
+    def heart_part(im):
+        beat = max(0.0, math.sin(t * 2 * math.pi * 1.3)) ** 8
+        dots_along(im, glow, LOOP_P, t, 520, 16, RED_B, a, r=14)
+        mini_heart(im, glow, 540, 780, 150, RED_B, a, beat)
+        litres = int(min(7000, 140 + 7000 * ramp(t, 0.0, max(0.5, ws('A', 'liters')))))
+        counter_box(im, 540, 1180, f'{litres:,} L', RED_B, 'BLOOD PUMPED PER DAY', 1.0, pop_k(t, ws('A', 'liters'), 0.4), hw=260)
+
+    def finger_part(im):
+        finger(im, glow, 540, 820, 1.0, ramp(t, ws('A', 'cut') - 0.1, 0.3), ramp(t, ws('A', 'cut') + 0.2, 0.8) * (0.7 + 0.1 * math.sin(t * 3)), t)
+        blit(im, tx('?', YEL, 170), 800, 640, opacity=ramp(t, ws('A', 'drain'), 0.25), scale=1 + 0.3 * pop_k(t, ws('A', 'drain')))
+    blend_draw(img, a, heart_part)
+    blend_draw(img, 1 - a, finger_part)
+    seq_text(img, t, [(-1.0, t_so, TX_7000), (t_so, 99.0, BIG_WHY)], 540, 1330)
 
 
 def scene_title(img, glow, t):
     k = ease_out3((t - PART_S + 0.1) / 0.3)
     blit(img, SPR_HEAD1, 540, 600, opacity=k, scale=2.0 - k)
     k2 = ease_out3((t - PART_S - 0.15) / 0.3)
-    blit(img, SPR_HEAD2, 540, 760, opacity=k2, scale=2.0 - k2)
-    X = Xf(560, 1090, 0.55 + 0.03 * math.sin(t * 3))
-    O, Cv = draw_stomach(img, glow, X, t, 1.0, 0.9, 0.0, 1.0, 0.3, ACID, 0.5, 0.7, 0.8, eso_top=-330)
-    bubbles(img, Cv, t, ACID, 1.0, 1.4, liq_y(Cv, 0.5))
+    blit(img, SPR_HEAD2, 540, 780, opacity=k2, scale=2.0 - k2)
+    drop(img, glow, 540, 1040, 120 + 6 * math.sin(t * 3), k2)
 
 
-# ------------------------------------------------------------------ B: stretchy muscle bag, empty (< 1 cup) -> full (1 litre)
-DROPS_B = [(-20, 0.0, FOOD), (30, 0.18, (120, 190, 90)), (-5, 0.36, (230, 120, 70)), (25, 0.54, FOOD)]
+JUG_L = [None] + [text_sprite([(f'{i} L', M_HI)], font(F_XBOLD, 30)) for i in range(1, 6)]
 
 
-def food_ball(img, x, y, r, col, k=1.0):
-    circle(img, x, y, r + 3, C3(mixc(col, (0, 0, 0), 0.4), k))
-    circle(img, x, y, r, C3(col, k))
-    circle(img, x - r * 0.3, y - r * 0.3, r * 0.3, C3(mixc(col, WHITE, 0.4), k))
+def scene_amount(img, glow, t):
+    t0 = T['B']
+    draw_jug(img, glow, 300, 820, eramp(t, t0, max(0.4, ws('B', 'liters') - t0)), 1.0, JUG_L)
+    chip(img, 300, 1100, tx('5 LITERS', RED_B, 40), RED_B, ramp(t, ws('B', 'liters'), 0.25), pop_k(t, ws('B', 'liters')))
+    km = eramp(t, ws('B', 'closer') - 0.1, 0.4)
+    if km > 0.01:
+        cx, cy, R = 760, 800, 210 * (0.6 + 0.4 * km)
+        line(img, 380, 760, cx - R * 0.8, cy - R * 0.5, C3(M_HI, km), 4)
+        circle(img, cx, cy, R, C3((40, 12, 22), km))
+        for i, (fx, fy, ph) in enumerate(FLOW[:14]):
+            x = cx + R * 0.8 * (2 * fx - 1) + 10 * math.sin(t + ph * 5)
+            y = cy + R * 0.8 * (2 * fy - 1) + 10 * math.cos(t * 1.2 + ph * 5)
+            if math.hypot(x - cx, y - cy) < R - 30:
+                rbc(img, glow, x, y, 26 * km, km, 0.6 + 0.4 * abs(math.sin(t + ph * 4)))
+        wbc(img, glow, cx + 40, cy + 70, 34 * km, km * ramp(t, ws('B', 'cells'), 0.3), t)
+        platelet(img, cx - 80, cy - 40, 12 * km, km * ramp(t, ws('B', 'cells'), 0.3), t)
+        platelet(img, cx + 90, cy - 110, 12 * km, km * ramp(t, ws('B', 'cells'), 0.3), 1 + t)
+        circle(img, cx, cy, R, C3(M_HI, km), th=10)
+        chip(img, 760, 1100, tx('PACKED WITH CELLS', YEL, 34), YEL, ramp(t, ws('B', 'cells'), 0.25), pop_k(t, ws('B', 'cells')))
 
 
-def scene_bag(img, glow, t):
-    e = eramp(t, STRETCH_B - 0.05, 0.3) * (1 - eramp(t, BAG_B + 0.15, 0.4))
-    grow = eramp(t, AFTER_B + 0.2, LITER_B - AFTER_B)
-    fill = 1.0 - eramp(t, EMPTY_B - 0.1, 0.6) + grow
-    folds = eramp(t, EMPTY_B, 0.5) * (1 - grow)
-    X = Xf(470, 910, 1.0 + 0.12 * e)
-    lvl = 0.45 * (1 - eramp(t, EMPTY_B - 0.1, 0.5)) + 0.6 * grow
-
-    def inside(im, gl, Cv):
-        for j, (dx, d0, col) in enumerate(DROPS_B):
-            t0 = AFTER_B + d0
-            if t < t0:
-                continue
-            f = min(1.0, (t - t0) / 0.7)
-            x = 84 + (40 + dx - 84) * f
-            y = -360 + (20 + 30 * j + 360) * f * f + (3 * math.sin(t * 3 + j) if f >= 1 else 0)
-            px, py = X.pt(x, y)
-            food_ball(im, px, py, 26 * X.s, col)
-    kw = pop_k(t, MUSC_B, 1.0) + 0.4 * win(t, BAG_B, EMPTY_B)
-    O, Cv = draw_stomach(img, glow, X, t, fill, 0.0, folds, 1.0, kw, mixc(ACID, CHYME, 0.5 * grow), lvl, 0.3, 0.8, inside=inside)
-    if e > 0.01:
-        for (ax, ay, bx, by) in ((-305, 40, -350, 40), (240, -40, 310, -40), (20, 225, 20, 295), (150, -285, 180, -345)):
-            p, q = X.pt(ax, ay), X.pt(bx, by)
-            arrow(img, p[0], p[1], q[0], q[1], C3(YEL, e), 9, 26)
-    kb = ramp(t, EMPTY_B - 0.2, 0.3)
-    vol = 0.06 + 0.94 * eramp(t, MEAL_B, LITER_B - MEAL_B + 0.1)
-    beaker(img, glow, 850, 900, vol * kb, kb, mixc(ACID, CHYME, 0.5))
-    chip(img, 850, 1130, tx('< 1 CUP', ROSE, 40), ROSE, ramp(t, CUP_B - 0.1, 0.25) * (1 - ramp(t, N1_B - 0.15, 0.2)), pop_k(t, CUP_B))
-    chip(img, 850, 1130, tx('ABOUT 1 LITER', YEL, 40), YEL, ramp(t, N1_B - 0.1, 0.25), pop_k(t, N1_B))
-
-
-# ------------------------------------------------------------------ C: peristaltic waves churn the food
-FOODS_C = [(26, FOOD, 0.0), (22, (120, 190, 90), 1.05), (24, (230, 120, 70), 2.1), (20, FOOD, 3.15), (22, (230, 200, 120), 4.2),
-           (18, (120, 190, 90), 5.25)]
+def scene_red(img, glow, t):
+    kb = 1 - eramp(t, ws('C', 'grabs') - 0.3, 0.4)
+    if kb > 0.01:
+        tilt = 0.25 + 0.75 * abs(math.cos(t * 0.9))
+        rbc(img, glow, 540, 800, 190, kb, tilt)
+        chip(img, 540, 1110, tx('TINY DISC', RED_B, 38), RED_B, kb * ramp(t, ws('C', 'disc'), 0.25), pop_k(t, ws('C', 'disc')))
+        if t > ws('C', 'hemoglobin') - 0.1:
+            for i in range(10):
+                a = i * 2 * math.pi / 10 + t
+                circle(img, 540 + 110 * math.cos(a), 800 + 110 * math.sin(a) * tilt, 16, C3(mixc(RED_B, WHITE, 0.5), kb * ramp(t, ws('C', 'hemoglobin'), 0.3)))
+            chip(img, 540, 560, tx('HEMOGLOBIN', YEL, 38), YEL, kb * ramp(t, ws('C', 'hemoglobin'), 0.25), pop_k(t, ws('C', 'hemoglobin')))
+    kt = eramp(t, ws('C', 'grabs') - 0.3, 0.4)
+    if kt > 0.01:
+        lx, bx, y = 190, 890, 820
+        chip(img, lx, 620, tx('LUNGS', CYAN, 36), CYAN, kt)
+        chip(img, bx, 620, tx('BODY', ROSE, 36), ROSE, kt)
+        line(img, lx, y, bx, y, C3(M_DARK, kt), 12)
+        u = min(1.0, max(0.0, (t - ws('C', 'grabs')) / max(0.8, ws('C', 'everywhere') - ws('C', 'grabs'))))
+        x = lx + (bx - lx) * ease_io(u)
+        oxy = ramp(t, ws('C', 'grabs') - 0.1, 0.4) * (1 - ramp(t, ws('C', 'drops'), 0.6))
+        col = mixc(BLUE_B, RED_B, ramp(t, ws('C', 'grabs') - 0.1, 0.4) * (1 - 0.5 * ramp(t, ws('C', 'drops'), 0.6)))
+        rbc(img, glow, x, y, 90, kt, 0.6, col)
+        for i in range(4):
+            a = i * math.pi / 2 + t * 2
+            ox, oy = x + 120 * math.cos(a), y + 60 * math.sin(a)
+            if t > ws('C', 'drops'):
+                ox, oy = ox + 60 * ramp(t, ws('C', 'drops'), 0.8), oy + 260 * ramp(t, ws('C', 'drops'), 0.8)
+            circle(img, ox, oy, 22, C3(CYAN, kt * max(oxy, ramp(t, ws('C', 'drops'), 0.3) * (1 - ramp(t, ws('C', 'drops') + 1.0, 0.5)))))
+        blit(img, sm('O2', CYAN, 34), x, y - 150, opacity=kt * oxy)
 
 
-def washer(img, glow, cx, cy, s, ang, k=1.0, pop=0.0):
-    if k <= 0.01:
-        return
-    s = s * (1 + 0.12 * pop)
-    rrect(img, cx - 82 * s, cy - 98 * s, cx + 82 * s, cy + 98 * s, 18 * s, C3(M_HI, k))
-    rrect(img, cx - 82 * s, cy - 98 * s, cx + 82 * s, cy - 62 * s, 18 * s, C3(M_LIGHT, k))
-    circle(img, cx + 52 * s, cy - 80 * s, 8 * s, C3(DARK, k))
-    circle(img, cx, cy + 14 * s, 60 * s, C3(DARK, k))
-    circle(img, cx, cy + 14 * s, 60 * s, C3(M_MID, k), th=9 * s)
-    for j in range(6):
-        a = ang + j * math.pi / 3
-        circle(img, cx + 32 * s * math.cos(a), cy + 14 * s + 32 * s * math.sin(a), 11 * s, C3(CHYME if j % 2 else ACID, k))
-
-
-def scene_churn(img, glow, t):
-    X = Xf(520, 900, 1.15)
-    wv = 0.5 + 0.9 * eramp(t, SQZ_C - 0.1, 0.5)
-    ph_ = t * 1.1 + 2.0 * ramp_int(t, CHURN_C - 0.1, 0.4)
-
-    def inside(im, gl, Cv):
-        cvf = Cv.astype(np.float32)
-        for (r, col, p) in FOODS_C:
-            a = ph_ + p
-            px, py = X.pt(112 + 50 * math.cos(a), 25 + 62 * math.sin(a))
-            if cv2.pointPolygonTest(cvf, (float(px), float(py)), True) > r * X.s:
-                food_ball(im, px, py, r * X.s, col)
-    O, Cv = draw_stomach(img, glow, X, t, 1.0, wv, 0.0, 1.0, pop_k(t, WALL_C, 1.0), mixc(ACID, CHYME, 0.45), 0.62, 0.9, 0.8,
-                         inside=inside)
-    a_ = float(st_wave(np.array([0.8]), t, wv)[0]) / 0.35
-    ka = min(1.0, a_) * ramp(t, SQZ_C - 0.2, 0.3)
-    if ka > 0.05:
-        for (ax, ay, bx, by) in ((-185, 240, -180, 175), (-200, -80, -196, -22)):
-            p, q = X.pt(ax, ay), X.pt(bx, by)
-            arrow(img, p[0], p[1], q[0], q[1], C3(ROSE, ka), 9, 26)
-    kc = ramp(t, CHURN_C - 0.15, 0.3)
-    if kc > 0.01:
-        pts = np.array([X.pt(112 + 95 * math.cos(ph_ * 1.4 + a), 25 + 105 * math.sin(ph_ * 1.4 + a)) for a in np.linspace(0, 4.2, 28)])
-        fline(img, pts, C3(WHITE, 0.7 * kc), 6)
-        arrow(img, pts[-3][0], pts[-3][1], pts[-1][0], pts[-1][1], C3(WHITE, 0.7 * kc), 6, 24)
-    k3 = ramp(t, N3_C - 0.1, 0.25)
-    chip(img, 300, 560, tx('3 WAVES A MINUTE', YEL, 38), YEL, k3, pop_k(t, N3_C))
-    if k3 > 0.01:
-        blit(img, sm('(SHOWN SPED UP)', M_LIGHT, 24), 300, 622, opacity=k3)
-    washer(img, glow, 900, 650, 1.0, ph_ * 3, ramp(t, WASH_C - 0.15, 0.25), pop_k(t, WASH_C))
-
-
-# ------------------------------------------------------------------ D: the lining makes 1.5 L of gastric juice a day (acid, pH 2, kills germs)
-PITS = [160, 345, 540, 735, 920]
-SURF_D = 1080
-_rg = np.random.default_rng(5)
-DROPS_D = _rg.uniform(0, 1, (40, 3))
-GERMS = [(510, 0.0), (600, 0.25), (690, 0.5)]
-
-
-def lining_strip(img, glow, t, k=1.0, act=0.0):
-    rrect(img, 40, SURF_D, 1040, 1255, 30, C3(mixc(MUCOSA, MUSCLE, 0.55), k))
-    for x in range(40, 1040, 42):
-        rrect(img, x + 3, SURF_D, x + 39, SURF_D + 52, 10, C3(MUCOSA, k))
-        circle(img, x + 21, SURF_D + 36, 7, C3(mixc(MUSCLE_D, VIOLET, 0.4), k))
-    for px in PITS:
-        pit = smooth_open([(px - 34, SURF_D - 2), (px - 30, SURF_D + 90), (px - 18, SURF_D + 145), (px, SURF_D + 155),
-                           (px + 18, SURF_D + 145), (px + 30, SURF_D + 90), (px + 34, SURF_D - 2)], 2)
-        fpoly(img, pit, C3((30, 44, 26), k))
-        for j, u in enumerate(np.linspace(0.12, 0.88, 7)):
-            i = int(u * (len(pit) - 1))
-            q = act * (0.5 + 0.5 * math.sin(t * 8 + j + px))
-            circle(img, pit[i][0], pit[i][1], 12, C3(mixc(MUCOSA, ACID, 0.6 * q), k))
-        fline(img, pit, C3(MUCOSA, k), 4)
-
-
-def scene_juice(img, glow, t):
-    act = eramp(t, MAKES_D - 0.2, 0.4)
-    lvl = SURF_D - 300 * eramp(t, MAKES_D, LITERS_D + 1.2 - MAKES_D)
-    poly_ = np.array([(40, 470), (1040, 470), (1040, SURF_D + 4), (40, SURF_D + 4)], np.float64)
-    fill_below(img, poly_, ACID, lambda x: lvl + 7 * np.sin(x * 0.02 + t * 3), 0.3)
-    lining_strip(img, glow, t, 1.0, act)
-    if act > 0.01:
-        for fx, ph, sz in DROPS_D:
-            age = (t * 0.8 + ph) % 1.0
-            px = PITS[int(fx * 5) % 5] + 50 * (fx * 5 % 1 - 0.5) * age
-            y = SURF_D - 10 - 250 * age
-            q = act * (1 - age)
-            circle(img, px, y, (7 + 8 * sz) * (1 - 0.4 * age), C3(mixc(ACID, WHITE, 0.25), q))
-            circle(glow, px / 2, y / 2, 6 + 4 * sz, C3(ACID, 0.5 * q), s=1.0)
-    kz = 1 - ramp(t, PH_D - 0.4, 0.3)
-    Xs = Xf(170, 605, 0.26)
-    rx, ry = Xs.pt(80, 200)
-
-    def icon(im):
-        draw_stomach(im, glow, Xs, t, 1.0, 0.6, 0.0, 1.0, 0.0, ACID, 0.5, 0.4, 0.8, eso_top=-340)
-        circle(im, rx, ry, 22, C3(YEL), th=5)
-    blend_draw(img, kz, icon)
-    blit(img, sm('STOMACH LINING, ZOOMED IN', M_LIGHT, 26), 540, 1295, opacity=ramp(t, LINING_D - 0.1, 0.3))
-    kb = ramp(t, N15_D - 0.15, 0.25) * (1 - ramp(t, HCL_D - 0.1, 0.3))
-    beaker(img, glow, 860, 615, 1.5 * eramp(t, N15_D - 0.1, LITERS_D - N15_D + 0.4) * (kb > 0), kb, ACID, h=280, w=170)
-    chip(img, 860, 815, tx('PER DAY', YEL, 36), YEL, ramp(t, DAY_D - 0.1, 0.25) * (1 - ramp(t, HCL_D - 0.1, 0.3)), pop_k(t, DAY_D))
-    kp = ramp(t, PH_D - 0.15, 0.25)
-    counter_box(img, 860, 615, '2', ACID, 'ACID  pH', kp, pop_k(t, N2_D, 0.45), hw=130)
-    for gx, d0 in GERMS:
-        t0 = N2_D - 0.6
-        if t < t0:
-            continue
-        f = min(1.0, (t - t0) / (KILLS_D + 0.1 + d0 - t0))
-        gy = 560 + (lvl + 40 - 560) * ease_io(f)
-        tk = KILLS_D + d0
-        kg = ramp(t, t0, 0.3)
-        if t < tk:
-            circle(img, gx, gy, 30, C3(VIOLET, kg))
-            for j in range(8):
-                a = j * math.pi / 4 + t
-                line(img, gx + 30 * math.cos(a), gy + 30 * math.sin(a), gx + 44 * math.cos(a), gy + 44 * math.sin(a), C3(VIOLET, kg), 6)
-            circle(img, gx - 9, gy - 6, 5, C3(DARK, kg))
-            circle(img, gx + 9, gy - 6, 5, C3(DARK, kg))
+def scene_marrow(img, glow, t):
+    cx, cy = 540, 760
+    rrect(img, 90, cy - 130, 990, cy + 130, 90, C3(BONE))
+    rrect(img, 150, cy - 80, 930, cy + 80, 60, C3(MARROW))
+    blit(img, sm('BONE MARROW', WHITE, 32), cx, cy - 175, opacity=ramp(t, ws('D', 'marrow') - 0.1, 0.25))
+    for i, (fx, fy, ph) in enumerate(FLOW[:18]):
+        age = (t * 0.55 + ph) % 1.0
+        x = 170 + 740 * fx
+        y = cy + 40 * (fy - 0.5) - 250 * ease_io(age) * ramp(t, T['D'], 0.3) + 20
+        if y > cy - 60:
+            rbc(img, glow, x, y, 22 * min(1, age * 6), 1.0, 0.7)
         else:
-            q = min(1.0, (t - tk) / 0.45)
-            circle(img, gx, gy, 30 + 50 * q, C3(ACID, 1 - q), th=6)
-            for j in range(6):
-                a = j * math.pi / 3 + 0.4
-                circle(img, gx + 60 * q * math.cos(a), gy + 60 * q * math.sin(a), 8 * (1 - q), C3(VIOLET, 1 - q))
-            if q < 1:
-                spark(img, glow, gx, gy, 14 * (1 - q), YEL, 1 - q)
+            rbc(img, glow, x, y, 30 * min(1.0, (1 - age) * 4), 1.0, 0.4 + 0.5 * abs(math.sin(t + ph * 5)))
+    t_m = ws('D', 'million')
+    n = int(2_000_000 * max(0.0, t - ws('D', '2') + 1.0))
+    counter_box(img, 540, 1110, f'{n:,}', RED_B, 'NEW RED CELLS', ramp(t, ws('D', '2') - 0.1, 0.25), pop_k(t, t_m, 0.4), hw=330)
+    chip(img, 540, 1260, tx('EVERY SECOND', YEL, 38), YEL, ramp(t, ws('D', 'second'), 0.25), pop_k(t, ws('D', 'second')))
 
 
-# ------------------------------------------------------------------ E: pepsin cuts proteins; the meal becomes chyme
-BEADS = [(110 + 57.3 * i, 845 + 32 * math.sin(i * 0.95)) for i in range(16)]
-BEAD_C = [ROSE, ORANGE, BLUE_T, GREEN, YEL, VIOLET]
-CUTS = [4, 9, 13]                     # bond i -> i+1 is cut
+def scene_white(img, glow, t):
+    vessel(img, glow, t)
+    t_sq = ws('E', 'squeeze')
+    u = eramp(t, t_sq - 0.1, 1.2)
+    gx, gy = 700, 1130
+    hunt = ramp(t, ws('E', 'germs') - 0.2, 0.9)
+    x = 420 + (gx - 60 - 420) * hunt
+    y = 740 + (1100 - 740) * u
+    squash = 1 - 0.45 * bump(y, VY1, 40)
+    if squash < 0.99:
+        cv2.ellipse(img, P(x, y), (int(70 * (2 - squash) * SC), int(70 * squash * SC)), 0, 0, 360, C3(WBC), -1, cv2.LINE_AA, SH)
+    else:
+        wbc(img, glow, x, y, 70, 1.0, t)
+    eat = ramp(t, ws('E', 'germs') + 0.6, 0.6)
+    for j, (dx, dy) in enumerate(((0, 0), (110, 90), (150, -40))):
+        germ(img, glow, gx + dx - eat * dx * 0.6, gy + dy + 6 * math.sin(t * 3 + j), 30 * (1 - eat), ramp(t, ws('E', 'hunt') - 0.4, 0.3), t)
+    chip(img, 260, 500, tx('WHITE BLOOD CELL', WBC, 32), WBC, ramp(t, T['E'], 0.25))
+    chip(img, 540, 1330, tx('HUNTING GERMS', GERM, 38), GERM, ramp(t, ws('E', 'germs'), 0.25), pop_k(t, ws('E', 'germs')))
 
 
-def pepsin_shape(img, glow, x, y, r, mouth, col, k=1.0, face=math.pi / 2):
-    m = max(0.02, mouth)
-    a = np.linspace(face + m, face + 2 * math.pi - m, 30)
-    pts = [(x, y)] + [(x + r * math.cos(v), y + r * math.sin(v)) for v in a]
-    poly(img, pts, C3(mixc(col, (0, 0, 0), 0.35), k))
-    poly(img, [(x, y)] + [(x + (r - 4) * math.cos(v), y + (r - 4) * math.sin(v)) for v in a], C3(col, k))
-    ex, ey = x + r * 0.45 * math.cos(face - 1.6), y + r * 0.45 * math.sin(face - 1.6)
-    circle(img, ex, ey, r * 0.13, C3(DARK, k))
+GAP = (470, 610)
 
 
-def chain_pos(i, t):
-    g = sum(1 for c in CUTS if i > c)            # which piece the bead belongs to
-    sp = eramp(t, APART_E - 0.25, 0.6)
-    return BEADS[i][0] + (g - 1.5) * 34 * sp, BEADS[i][1] + (22 if g % 2 else -22) * sp
+def scene_platelets(img, glow, t):
+    hole = ramp(t, ws('F', 'cut') - 0.1, 0.25)
+    vessel(img, glow, t, 1.0, hole, gap=GAP if hole > 0 else None)
+    t_r = ws('F', 'rush')
+    plug = ramp(t, ws('F', 'plug') - 0.4, 0.6)
+    if hole > 0:
+        for i in range(7):
+            age = (t * 0.9 + i / 7) % 1.0
+            rbc(img, glow, 540 + 40 * math.sin(i * 2.3), VY1 + 20 + 380 * age, 28 * min(1.0, (1 - age) * 3) * (1 - plug), 1.0, 0.6)
+    for i in range(12):
+        sx, sy = -60 - 90 * i, VY0 + 60 + (i * 37) % 160
+        tx_, ty_ = GAP[0] + 15 + (i % 6) * 22, VY1 - 6 + 18 * (i // 6)
+        u = eramp(t, t_r - 0.2 + 0.08 * i, 0.9)
+        fx_ = ((i / 12) * (W + 200) + t * 260) % (W + 200) - 100
+        x = fx_ + (tx_ - fx_) * u
+        y = sy + (ty_ - sy) * u
+        platelet(img, x, y, 22, ramp(t, T['F'], 0.3), i + t * (1 - u) * 3)
+    if hole > 0:
+        blit(img, tx('CUT!', RED, 60), 540, 1150, opacity=hole * (1 - ramp(t, t_r, 0.3)), scale=1 + 0.3 * pop_k(t, ws('F', 'cut')))
+    chip(img, 540, 500, tx('PLATELETS = REPAIR CREW', PLT, 34), PLT, ramp(t, ws('F', 'platelets'), 0.25), pop_k(t, ws('F', 'platelets')))
+    chip(img, 540, 1250, tx('PLUG', PLT, 42), PLT, plug, pop_k(t, ws('F', 'plug')))
 
 
-def phase_chain(img, glow, t):
-    kc = ramp(t, T['E'] - 0.1, 0.3)
-    for i in range(15):
-        cut_t = CUTS_E + 0.12 * CUTS.index(i) if i in CUTS else None
-        if cut_t is not None and t >= cut_t:
-            continue
-        a, b = chain_pos(i, t), chain_pos(i + 1, t)
-        line(img, a[0], a[1], b[0], b[1], C3(M_HI, kc), 7)
-    for i in range(16):
-        x, y = chain_pos(i, t)
-        circle(img, x, y, 24, C3(mixc(BEAD_C[i % 6], (0, 0, 0), 0.35), kc))
-        circle(img, x, y, 20, C3(BEAD_C[i % 6], kc))
-    for j, c in enumerate(CUTS):
-        t0 = PEPSIN_E - 0.1 + 0.15 * j
-        if t < t0:
-            continue
-        cx = (BEADS[c][0] + BEADS[c + 1][0]) / 2
-        cy = (BEADS[c][1] + BEADS[c + 1][1]) / 2
-        f = eramp(t, t0, CUTS_E - t0 - 0.05)
-        y = 620 + (cy - 52 - 620) * f
-        tc = CUTS_E + 0.12 * j
-        chomp = abs(math.sin((t - tc) * 14)) if tc - 0.3 < t < tc + 0.3 else 0.35
-        y -= 50 * eramp(t, tc + 0.2, 0.4)
-        pepsin_shape(img, glow, cx, y, 40, 0.15 + 0.5 * chomp, YEL, ramp(t, t0, 0.25))
-        if tc <= t < tc + 0.4:
-            spark(img, glow, cx, cy, 16 * (1 - (t - tc) / 0.4), WHITE, 1 - (t - tc) / 0.4)
-    chip(img, 540, 520, tx('PEPSIN', YEL, 40), YEL, ramp(t, PEPSIN_E - 0.1, 0.25), pop_k(t, PEPSIN_E))
-    blit(img, sm('AN ENZYME', M_LIGHT, 26), 540, 572, opacity=ramp(t, ENZYME_E - 0.1, 0.25))
-    chip(img, 540, 1010, tx('PROTEIN', ROSE, 40), ROSE, ramp(t, PROT_E - 0.1, 0.25), pop_k(t, PROT_E))
+_rn = np.random.default_rng(4)
+NET = [(_rn.uniform(-1, 1, 2), _rn.uniform(-1, 1, 2)) for _ in range(16)]
+TRAP = _rn.uniform(-1, 1, (9, 2))
 
 
-def phase_chyme(img, glow, t):
-    X = Xf(530, 900, 1.12)
-    d = eramp(t, BECOMES_E - 0.1, 1.2)
-
-    def inside(im, gl, Cv):
-        for (r, col, p) in FOODS_C:
-            a = t * 1.2 + p
-            px, py = X.pt(112 + 50 * math.cos(a), 25 + 62 * math.sin(a))
-            if r * (1 - d) > 2:
-                food_ball(im, px, py, r * (1 - d) * X.s, col)
-    O, Cv = draw_stomach(img, glow, X, t, 1.0, 0.7, 0.0, 1.0, 0.0, mixc(mixc(ACID, CHYME, 0.45), CHYME, d), 0.62 + 0.1 * d,
-                         0.5 + 0.4 * pop_k(t, THICK_E, 1.0), 0.8 + 0.15 * d, inside=inside)
-    bubbles(img, Cv, t, CHYME, 0.6 * d, 0.6, liq_y(Cv, 0.62 + 0.1 * d))
-
-
-def scene_pepsin(img, glow, t):
-    k2 = ramp(t, MEAL_E - 0.35, 0.3)
-    blend_draw(img, 1 - k2, lambda im: phase_chain(im, glow, t))
-    blend_draw(img, k2, lambda im: phase_chyme(im, glow, t))
-
-
-# ------------------------------------------------------------------ F: defense 1 - pepsin is made switched off, turns on only in the acid
-def shield(img, glow, cx, cy, s, k=1.0):
-    pts = [(cx, cy - 120 * s), (cx + 100 * s, cy - 80 * s), (cx + 90 * s, cy + 30 * s), (cx, cy + 125 * s), (cx - 90 * s, cy + 30 * s),
-           (cx - 100 * s, cy - 80 * s)]
-    sp = chaikin(pts, 2)
-    fpoly(img, sp, C3(mixc(GREEN, DARK, 0.65), k))
-    fline(img, sp, C3(GREEN, k), 10 * s, closed=True)
-    fline(img, [(cx - 45 * s, cy), (cx - 10 * s, cy + 38 * s), (cx + 50 * s, cy - 40 * s)], C3(GREEN, k), 16 * s)
-    circle(glow, cx / 2, cy / 2, 70 * s, C3(GREEN, 0.5 * k), s=1.0)
+def scene_clot(img, glow, t):
+    cx, cy, R = 540, 820, 300
+    circle(img, cx, cy, R + 30, C3(VES_IN))
+    circle(img, cx, cy, R + 30, C3(VES_W), th=14)
+    for i in range(22):
+        a = i * 2.4
+        platelet(img, cx + R * 0.7 * math.cos(a) * ((i % 5) / 5 + 0.2), cy + R * 0.7 * math.sin(a) * ((i % 4) / 4 + 0.2), 30, 1.0, a)
+    tw = ws('G', 'weave')
+    for i, (p, q) in enumerate(NET):
+        f = eramp(t, tw - 0.3 + 0.12 * i, 0.5)
+        if f > 0.01:
+            x0, y0 = cx + p[0] * R, cy + p[1] * R
+            x1, y1 = x0 + (q[0] * R - p[0] * R) * f, y0 + (q[1] * R - p[1] * R) * f
+            line(img, x0, y0, x1, y1, C3(WHITE), 6)
+            line(glow, x0 / 2, y0 / 2, x1 / 2, y1 / 2, C3(WHITE, 0.4), 3)
+    tt = ws('G', 'trapped')
+    for i, (fx, fy) in enumerate(TRAP):
+        u = eramp(t, tt - 0.8 + 0.1 * i, 0.7)
+        x = cx + fx * R * 0.7 - (1 - u) * 600
+        rbc(img, glow, x, cy + fy * R * 0.7, 40, ramp(t, tt - 0.8 + 0.1 * i, 0.2), 0.6 + 0.3 * math.sin(i + t))
+    chip(img, 540, 470, tx('FIBRIN NET', WHITE, 38), WHITE, ramp(t, ws('G', 'fibrin'), 0.25), pop_k(t, ws('G', 'fibrin')))
+    chip(img, 540, 1210, tx('CLOT', RED_B, 46), RED_B, ramp(t, ws('G', 'clot'), 0.25), pop_k(t, ws('G', 'clot')))
+    chip(img, 540, 1330, tx('BLEEDING STOPS', GREEN, 40), GREEN, ramp(t, ws('G', 'stops'), 0.25), pop_k(t, ws('G', 'stops')))
 
 
-PEP_F = [(-120, -20), (-50, 15), (20, -25), (90, 10), (150, -15)]
-
-
-def power_icon(img, x, y, r, col, k=1.0):
-    fline(img, arc(x, y, r, -math.pi / 2 + 0.7, 1.5 * math.pi - 0.7, 16), C3(col, k), 4)
-    line(img, x, y - r - 2, x, y - 2, C3(col, k), 4)
-
-
-def phase_safe(img, glow, t):
-    X = Xf(540, 860, 0.95)
-    draw_stomach(img, glow, X, t, 1.0, 0.6, 0.0, 1.0, 0.0, mixc(ACID, CHYME, 0.6), 0.6, 0.5, 0.8)
-    ks = ramp(t, SAFE_F - 0.15, 0.3)
-    if ks > 0.01:
-        shield(img, glow, 600, 900, 1.0 + 0.15 * pop_k(t, SAFE_F, 0.5), ks)
-    for j in range(3):
-        num_badge(img, glow, 380 + 160 * j, 1260, j + 1, GREEN if j == 0 and t > FIRST_F - 0.1 else M_LIGHT,
-                  ramp(t, SAFE_F + 0.1 + 0.12 * j, 0.25), pop_k(t, SAFE_F + 0.1 + 0.12 * j))
-
-
-def phase_cell(img, glow, t):
-    fill_below(img, np.array([(40, 470), (1040, 470), (1040, 880), (40, 880)], np.float64), ACID, lambda x: 470 + 0 * x, 0.28)
-    blit(img, sm('ACID', ACID, 30), 330, 520, opacity=1.0)
-    rrect(img, 40, 880, 1040, 950, 20, C3(mixc(MUCOSA, MUSCLE, 0.55)))
-    rrect(img, 470, 860, 610, 960, 30, C3((30, 44, 26)))
-    cg = pop_k(t, CELLS_F, 1.0) + 0.6 * ramp(t, CELLS_F - 0.1, 0.3)
-    cell = ell(540, 1090, 240, 140)
-    fpoly(img, cell, C3(MUCOSA))
-    fline(img, cell, C3(mixc(MUSCLE_D, GREEN, min(1.0, cg))), 8, closed=True)
-    if cg > 0.01:
-        fline(glow, cell / 2, C3(GREEN, 0.6 * min(1.0, cg)), 8, closed=True)
-    fpoly(img, ell(540, 1150, 60, 40), C3(mixc(VIOLET, MUSCLE_D, 0.4)))
-    blit(img, sm('CELL', MUSCLE_D, 26), 540, 1210, opacity=1.0)
-    for j, (dx, dy) in enumerate(PEP_F):
-        t0 = MADE_F - 0.1 + 0.1 * j
-        if t < t0:
-            continue
-        tr = TURNS_F - 0.1 + 0.16 * j
-        f = eramp(t, tr, 0.9)
-        x = 540 + dx * (1 - 0.6 * f) + 260 * f * (j - 2) * 0.55
-        y = 1070 + dy - (1070 + dy - 700 - 25 * (j % 2)) * f
-        on = ramp(t, tr + 0.55, 0.2)
-        kk = ramp(t, t0, 0.25)
-        if on < 0.5:
-            pepsin_shape(img, glow, x, y, 30, 0.02, M_LIGHT, kk)
-            if t > SWITCH_F - 0.1:
-                power_icon(img, x - 2, y + 4, 11, DARK, kk * ramp(t, SWITCH_F - 0.1, 0.2))
-        else:
-            pepsin_shape(img, glow, x, y, 32, 0.15 + 0.4 * abs(math.sin(t * 9 + j)), YEL, 1.0, face=math.pi / 2 + 0.3 * math.sin(t * 2 + j))
-        if tr + 0.55 <= t < tr + 0.9:
-            spark(img, glow, x, y, 18 * (1 - (t - tr - 0.55) / 0.35), YEL, 1 - (t - tr - 0.55) / 0.35)
-    chip(img, 860, 1010, tx('OFF', M_LIGHT, 40), M_LIGHT, ramp(t, OFF_F - 0.15, 0.25) * (1 - ramp(t, ON_F + 0.6, 0.3)), pop_k(t, OFF_F))
-    chip(img, 860, 600, tx('ON', YEL, 40), YEL, ramp(t, ON_F - 0.05, 0.25), pop_k(t, ON_F + 0.1))
-    ka = ramp(t, AWAY_F - 0.1, 0.25)
-    if ka > 0.01:
-        arrow(img, 150, 820, 150, 715, C3(GREEN, ka), 8, 24)
-        arrow(img, 150, 840, 150, 1000, C3(GREEN, ka), 8, 24)
-        blit(img, sm('FAR FROM', GREEN, 24), 150, 1040, opacity=ka)
-        blit(img, sm('THE CELLS', GREEN, 24), 150, 1072, opacity=ka)
-    num_badge(img, glow, 120, 560, 1, GREEN, ramp(t, FIRST_F - 0.1, 0.25) * (1 - ramp(t, AWAY_F - 0.4, 0.3)), pop_k(t, FIRST_F))
-
-
-def scene_off(img, glow, t):
-    k2 = ramp(t, FIRST_F + 0.25, 0.3)
-    blend_draw(img, 1 - k2, lambda im: phase_safe(im, glow, t))
-    blend_draw(img, k2, lambda im: phase_cell(im, glow, t))
-
-
-# ------------------------------------------------------------------ G: defense 2 - mucus + bicarbonate neutralize the acid at the wall
-CELL_Y = 1120
-
-
-def cell_row(img, t, k=1.0, shift=0.0, new_k=0.0):
-    for i in range(10):
-        p = (i * 112 + shift) % 1120
-        x = p - 72
-        age = p / 1120
-        lift = min(1.0, max(0.0, (x - 860) / 75)) * new_k
-        if lift > 0.01:
-            def old_cell(im, x=x, lift=lift, col=col):
-                y0 = CELL_Y - 70 * lift
-                rrect(im, x + 4, y0, x + 108, y0 + 130, 18, C3(col))
-                rrect_outline(im, x + 4, y0, x + 108, y0 + 130, 18, C3(MUSCLE_D), 3)
-                circle(im, x + 56, y0 + 88, 17, C3(mixc(VIOLET, MUSCLE_D, 0.4)))
-            blend_draw(img, k * (1 - lift), old_cell)
-            continue
-        col = mixc(mixc(MUCOSA, WHITE, 0.3), mixc(MUCOSA, M_MID, 0.55), age * new_k)
-        kk = k * (1 - lift) * min(1.0, max(0.0, (x - 40) / 50 + 1) if new_k > 0 else (1.0 if 40 <= x <= 940 else 0.0))
-        if kk <= 0.01:
-            continue
-        y0 = CELL_Y - 70 * lift
-        rrect(img, x + 4, y0, x + 108, y0 + 130, 18, C3(col, kk))
-        rrect_outline(img, x + 4, y0, x + 108, y0 + 130, 18, C3(MUSCLE_D, kk), 3)
-        circle(img, x + 56, y0 + 88, 17, C3(mixc(VIOLET, MUSCLE_D, 0.4), kk))
-
-
-ACID_IONS = _rg.uniform(0, 1, (14, 2))
-
-
-def acid_zone(img, glow, t, ytop_mucus, neut, bic):
-    fill_below(img, np.array([(40, 470), (1040, 470), (1040, CELL_Y), (40, CELL_Y)], np.float64), ACID, lambda x: 470 + 0 * x, 0.22)
-    fill_below(img, np.array([(40, 600), (1040, 600), (1040, CELL_Y + 6), (40, CELL_Y + 6)], np.float64), MUCUS,
-               lambda x: ytop_mucus + 10 * np.sin(x * 0.015 + t * 1.5), 0.6)
-    for fx, ph in ACID_IONS:
-        per = 2.2
-        age = ((t + ph * per) % per) / per
-        x = 80 + 920 * fx
-        y_meet = ytop_mucus + 40 + 30 * fx
-        y = 500 + (y_meet - 500) * age
-        q = 1.0 if y < ytop_mucus else max(0.0, 1 - (y - ytop_mucus) / 40)
-        if neut < 0.5:
-            ion(img, x, y, (248, 110, 90), +1, q)
-        else:
-            if age < 0.97:
-                ion(img, x, y, (248, 110, 90), +1, 1.0)
-            if bic > 0.01:
-                yb = CELL_Y - 10 - (CELL_Y - 10 - y_meet) * age
-                if age < 0.97:
-                    ion(img, x + 8, yb, (110, 170, 255), -1, bic)
-            if age > 0.93:
-                spark(img, glow, x, y_meet, 9, WHITE, 1.0)
-    if bic > 0.01 and neut < 0.5:
-        for fx, ph in ACID_IONS[:9]:
-            age = ((t * 0.7 + ph) % 1.0)
-            x = 100 + 880 * ph
-            yb = CELL_Y - 10 - (CELL_Y - 10 - ytop_mucus - 60) * age
-            ion(img, x, yb, (110, 170, 255), -1, bic * (1 - 0.6 * age))
-
-
-def scene_mucus(img, glow, t):
-    ym = CELL_Y - 230 * eramp(t, THICK_G - 0.1, COATS_G - THICK_G + 0.5) - 4
-    neut = ramp(t, NEUT_G - 0.1, 0.2)
-    bic = ramp(t, PUMP_G - 0.1, 0.3)
-    acid_zone(img, glow, t, ym, neut, bic)
-    cell_row(img, t, 1.0, 0.0, 0.0)
-    num_badge(img, glow, 120, 560, 2, BLUE_T, ramp(t, T['G'] - 0.1, 0.25), pop_k(t, SECOND_G))
-    chip(img, 200, 1010, tx('MUCUS', MUCUS, 38), MUCUS, ramp(t, MUCUS_G - 0.1, 0.25), pop_k(t, MUCUS_G))
-    chip(img, 540, 1310, tx('BICARBONATE', BLUE_T, 40), BLUE_T, ramp(t, BICARB_G - 0.1, 0.25), pop_k(t, BICARB_G))
-    chip(img, 880, 600, tx('pH 2', ACID, 40), ACID, ramp(t, ACIDW_G - 0.6, 0.25), pop_k(t, ACIDW_G - 0.5))
-    chip(img, 860, 1010, tx('NEUTRAL', BLUE_T, 38), BLUE_T, ramp(t, SURF_G - 0.15, 0.25), pop_k(t, SURF_G))
-
-
-# ------------------------------------------------------------------ H: defense 3 - the lining renews itself every few days
-def scene_renew(img, glow, t):
-    acid_zone(img, glow, t, CELL_Y - 230, 0.0, 0.0)
-    v = 95 * eramp(t, T['H'] - 0.3, 0.6)
-    shift = ramp_int(t, T['H'] - 0.3, 0.6) * 95 * 1.0
-    cell_row(img, t, 1.0, shift, ramp(t, RENEW_H - 0.3, 0.3))
-    num_badge(img, glow, 120, 560, 3, ROSE, ramp(t, T['H'] - 0.1, 0.25), pop_k(t, THIRD_H))
-    day = 1 + int(2.999 * ramp(t, REPL_H - 0.2, DAYS_H - REPL_H + 0.1))
-    kd = ramp(t, CELLS_H - 0.2, 0.3)
-    counter_box(img, 540, 640, str(day), ROSE, 'DAYS', kd, pop_k(t, REPL_H) + pop_k(t, FEW_H) + pop_k(t, DAYS_H), hw=110)
-    chip(img, 540, 800, tx('ALL NEW!', GREEN, 40), GREEN, ramp(t, DAYS_H - 0.05, 0.25), pop_k(t, DAYS_H + 0.1))
-
-
-# ------------------------------------------------------------------ I: the pylorus squirts chyme into the small intestine
-XI = Xf(620, 790, 1.0)
-
-
-def scene_exit(img, glow, t):
-    po = sum(math.exp(-((t - (o + 0.18)) / 0.17) ** 2) for o in OPENS)
-    kg = ramp(t, RING_I - 0.1, 0.25)
-    draw_stomach(img, glow, XI, t, 1.0, 0.8, 0.0, 1.0, 0.0, CHYME, 0.62, 0.5, 0.85, pyl_open=min(1.0, po),
-                 pyl_glow=kg * (0.6 + 0.4 * math.sin(t * 6)), intestine=True)
-    for o in OPENS:
-        u = (t - o - 0.1) / 2.6
-        if 0 <= u <= 1:
-            for d in (0.0, 0.015, 0.03):
-                x, y = XI(SI_PATH.at(max(0.0, u - d)))[0]
-                circle(img, x, y, 15 - 3 * d / 0.015, C3(CHYME, 1.0))
-    ke = win(t, EXIT_I, OPENS_I + 0.6)
-    if ke > 0.01:
-        p, q = XI.pt(-140, 40), XI.pt(-255, 28)
-        arrow(img, p[0], p[1], q[0], q[1], C3(WHITE, ke), 9, 26)
-
-
-# ------------------------------------------------------------------ K: teaser eyes + comment cards
-EYE_C, EYE_R = (630, 860), 140
-LENS = (EYE_C[0] - EYE_R + 48, EYE_C[1])
-
-
-def draw_eye(img, glow, k=1.0):
-    cx, cy, R = EYE_C[0], EYE_C[1], EYE_R
-    tube(img, [(cx + R - 20, cy + 10), (cx + R + 40, cy + 34), (cx + R + 95, cy + 26)], 30, (240, 200, 120), k)
-    circle(img, cx, cy, R + 6, C3((150, 160, 178), k))
-    circle(img, cx, cy, R, C3((236, 240, 246), k))
-    fline(img, arc(cx, cy, R - 12, -1.15, 1.15, 30), C3(ROSE, k), 10)
-    cv2.ellipse(img, P(cx - R + 8, cy), (int(36 * SC), int(74 * SC)), 0, 90, 270, C3((190, 226, 250), k), 6, cv2.LINE_AA, SH)
-    line(img, cx - R + 30, cy - 66, cx - R + 30, cy - 22, C3((80, 130, 200), k), 14)
-    line(img, cx - R + 30, cy + 22, cx - R + 30, cy + 66, C3((80, 130, 200), k), 14)
-    cv2.ellipse(img, P(*LENS), (int(20 * SC), int(48 * SC)), 0, 0, 360, C3((170, 210, 240), k), -1, cv2.LINE_AA, SH)
+def scene_plasma(img, glow, t):
+    x0, x1, y0, y1 = 220, 440, 520, 1240
+    rrect(img, x0 - 10, y0 - 10, x1 + 10, y1 + 10, 40, C3((22, 32, 54)))
+    sep = eramp(t, T['H'], 1.0)
+    split = y1 - (y1 - y0 - 20) * 0.45
+    mixcol = mixc(RED_B, PLASMA, 0.0)
+    rrect(img, x0 + 6, y0 + 20, x1 - 6, y1 - 6, 34, C3(mixc(mixcol, PLASMA, sep)))
+    rrect(img, x0 + 6, split, x1 - 6, y1 - 6, 34, C3(RED_B))
+    poly(img, [(x0 + 8, split), (x1 - 8, split), (x1 - 8, split + 10 * sep), (x0 + 8, split + 10 * sep)], C3(WBC, sep))
+    rrect_outline(img, x0, y0, x1, y1, 36, C3(M_HI), 6)
+    blit(img, sm('PLASMA', DARK, 30), 330, (y0 + split) / 2, opacity=sep * ramp(t, ws('H', 'plasma'), 0.3))
+    blit(img, sm('CELLS', WHITE, 30), 330, (split + y1) / 2, opacity=sep)
+    chip(img, 760, 520, tx('PLASMA', PLASMA, 42), PLASMA, ramp(t, ws('H', 'plasma'), 0.25), pop_k(t, ws('H', 'plasma')))
+    for j, (key, lab, col) in enumerate((('water', 'MOSTLY WATER', CYAN), ('salt', 'SALT', WHITE), ('sugar', 'SUGAR', YEL), ('heat', 'HEAT', ORANGE))):
+        t0 = ws('H', key)
+        k = ramp(t, t0 - 0.1, 0.25)
+        x = 760 + 20 * math.sin(t * 2 + j)
+        chip(img, x, 680 + 140 * j, tx(lab, col, 36), col, k, pop_k(t, t0))
+        dots_along(img, glow, Path([(470, 600 + 140 * j), (600, 680 + 140 * j)]), t, 120, 3, col, k * 0.8, r=7)
 
 
 def scene_teaser(img, glow, t):
     ke = ease_out3(ramp(t, NEXT_K - 0.1, 0.35))
     if ke > 0.01:
-        draw_eye(img, glow, ke)
-        draw_tree_icon(img, 200, EYE_C[1], 1.0, 0.0, ke)
-        kr = ramp(t, IMAGE_K - 0.1, 0.3)
-        if kr > 0.01:
-            for (sx, sy) in ((200, EYE_C[1] - 82), (200, EYE_C[1] + 78)):
-                lam = (EYE_C[0] + EYE_R - 22 - sx) / (LENS[0] - sx)
-                ex, ey = sx + (LENS[0] - sx) * lam, sy + (LENS[1] - sy) * lam
-                line(img, sx, sy, sx + (ex - sx) * kr, sy + (ey - sy) * kr, C3(YEL, 0.8 * ke), 4)
-            draw_tree_icon(img, EYE_C[0] + EYE_R - 52, EYE_C[1], 0.42, math.pi, kr)
-            if t > UPSIDE_K - 0.1:
-                circle(glow, (EYE_C[0] + EYE_R - 52) / 2, EYE_C[1] / 2, 40, C3(YEL, 0.6 * pop_k(t, UPSIDE_K, 1.0)), s=1.0)
-        chip(img, EYE_C[0] - 60, EYE_C[1] + EYE_R + 70, tx('UPSIDE DOWN!', YEL, 40), YEL, ramp(t, UPSIDE_K - 0.1, 0.25) * ke,
-             pop_k(t, UPSIDE_K))
-    if t >= NEXT_K - 0.1:
-        blit(img, SPR_PART7, W / 2, 1180, opacity=ease_out3((t - NEXT_K + 0.1) / 0.3))
+        for i in range(5):
+            x = 180 + 180 * i
+            wbc(img, glow, x, 980 + 12 * math.sin(t * 6 + i), 60 * ke, ke, t + i)
+        germ(img, glow, 540, 800, 40, ke * (1 - ramp(t, ARMY_K + 0.6, 0.6)), t)
+        chip(img, 540, 1130, tx('THE ARMY INSIDE YOU', CYAN, 36), CYAN, ramp(t, ARMY_K - 0.1, 0.25) * ke, pop_k(t, ARMY_K))
     kc = ease_out3(ramp(t, FOLLOW_S - 0.45, 0.35))
     if kc > 0.01:
-        blit(img, tx('IS YOUR STOMACH GROWLING NOW?', WHITE, 44), 540, 512, opacity=kc)
-        for x, key, col in ((298, 'YES', ROSE), (782, 'NOT YET', GREEN)):
-            rrect(img, x - 228, 560, x + 228, 650, 22, C3(DARK, kc))
-            rrect_outline(img, x - 228, 560, x + 228, 650, 22, C3(col, kc), 4)
-            blit(img, tx(key, WHITE, 46), x, 607, opacity=kc)
+        blit(img, tx('WHAT IS YOUR BLOOD TYPE?', WHITE, 42), 540, 512, opacity=kc)
+        for j, key in enumerate(('A', 'B', 'AB', 'O')):
+            x = 195 + 230 * j
+            rrect(img, x - 100, 560, x + 100, 650, 22, C3(DARK, kc))
+            rrect_outline(img, x - 100, 560, x + 100, 650, 22, C3(RED_B, kc), 4)
+            blit(img, tx(key, WHITE, 52), x, 607, opacity=kc)
         blit(img, sm('COMMENT BELOW', M_LIGHT, 32), 540, 690, opacity=kc)
 
 
-LABELS = [('MUSCLE WALL', ROSE, 850, 1165, lambda t: (690, 1072), MADE_A - 0.05, PART_S - 0.3),
-          ('MUSCLE', ROSE, 230, 1225, lambda t: (460, 1118), MUSC_B - 0.05, EMPTY_B - 0.1),
-          ('HYDROCHLORIC ACID', ACID, 300, 700, lambda t: (330, 960), HCL_D - 0.05, T['E'] - 0.3),
-          ('CHYME', CHYME, 860, 1160, lambda t: (640, 990), CHYME_E - 0.1, T['F'] - 0.3),
-          ('NEW CELLS', GREEN, 190, 990, lambda t: (90, 1150), RENEW_H - 0.1, T['I'] - 0.3),
-          ('OLD CELLS', M_LIGHT, 870, 990, lambda t: (990, 1110), SURF_H - 0.1, T['I'] - 0.3),
-          ('PYLORUS', YEL, 260, 640, lambda t: XI.pt(-300, 24), RING_I - 0.05, T['K'] - 0.3),
-          ('SMALL INTESTINE', SI_COL, 800, 1290, lambda t: XI.pt(20, 385), SMALL_I - 0.05, T['K'] - 0.2)]
+LABELS = []
 
-SCENES = [(0.0, scene_hook), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_bag), (T['C'] - 0.15, scene_churn),
-          (T['D'] - 0.15, scene_juice), (T['E'] - 0.15, scene_pepsin), (T['F'] - 0.15, scene_off), (T['G'] - 0.15, scene_mucus),
-          (T['H'] - 0.15, scene_renew), (T['I'] - 0.15, scene_exit), (T['K'] - 0.15, scene_teaser)]
+SCENES = [(0.0, scene_hook), (PART_S - 0.15, scene_title), (T['B'] - 0.15, scene_amount), (T['C'] - 0.15, scene_red),
+          (T['D'] - 0.15, scene_marrow), (T['E'] - 0.15, scene_white), (T['F'] - 0.15, scene_platelets), (T['G'] - 0.15, scene_clot),
+          (T['H'] - 0.15, scene_plasma), (T['K'] - 0.15, scene_teaser)]
+
+
 
 FADE = 0.25
 
@@ -954,4 +724,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
