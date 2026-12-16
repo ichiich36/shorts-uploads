@@ -1,0 +1,9 @@
+frames_ts/
+frames_cel/
+node_modules
+part*.mp4
+mix.wav
+still_*.png
+__pycache__/
+render_*.log
+parts.txt
