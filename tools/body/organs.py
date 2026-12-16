@@ -716,3 +716,110 @@ def draw_meter(img, glow, x, y0, y1, w, v, col, k=1.0, thr=None):
         for j in range(5):
             xa = x - w / 2 - 14 + j * (w + 28) / 5
             line(img, xa, yy, xa + (w + 28) / 10, yy, C3(YEL, k), 4)
+
+
+# ================================================================== Part 6: stomach (front cut-away; viewer's left = YOUR right)
+ACID = (190, 232, 92)
+ACID_D = (112, 152, 52)
+CHYME = (214, 172, 112)
+MUCUS = (176, 218, 246)
+MUCOSA = (250, 184, 194)
+ST_CAV = (86, 30, 46)
+SI_COL = (240, 158, 150)
+ST_IN = [(70, -228), (66, -150), (52, -70), (18, -8), (-38, 22), (-110, 26), (-178, 4), (-232, -16), (-268, -16), (-298, -8)]
+ST_OUT = [(-298, 56), (-268, 66), (-232, 96), (-170, 150), (-90, 190), (0, 210), (90, 196), (165, 150), (212, 80), (232, -10),
+          (230, -100), (214, -180), (180, -240), (140, -270), (104, -268), (86, -250)]
+ST_OUTLINE = chaikin(ST_IN + ST_OUT, 3)
+ST_CL = smooth_open([(150, -200), (145, -100), (128, -10), (85, 70), (10, 112), (-80, 115), (-160, 72), (-225, 40), (-280, 24),
+                     (-300, 24)], 3)
+_dd = np.linalg.norm(ST_OUTLINE[:, None, :] - ST_CL[None, :, :], axis=2)
+ST_U = _dd.argmin(1) / (len(ST_CL) - 1)          # 0 = top (fundus) .. 1 = exit (pylorus)
+ST_C = ST_CL[_dd.argmin(1)]
+ST_V = ST_OUTLINE - ST_C
+ST_R = np.linalg.norm(ST_V, axis=1) + 1e-6
+ESO_I = int(np.argmin(np.linalg.norm(ST_OUTLINE - np.array([80.0, -242.0]), axis=1)))
+PYL = np.array([-300.0, 24.0])
+SI_PATH = Path(smooth_open([(-300, 24), (-345, 34), (-370, 110), (-352, 200), (-290, 250), (-200, 262), (-140, 300), (-190, 346),
+                            (-280, 362), (-250, 412), (-150, 405), (-60, 365), (20, 385), (-20, 430), (60, 452)], 3))
+
+
+def st_wave(u, t, amp=1.0, per=1.35, speed=0.45, u0=0.3):
+    """peristaltic squeeze (0..0.5) along the stomach: rings start mid-body and get stronger towards the exit"""
+    a = np.zeros_like(np.asarray(u, np.float64))
+    if amp <= 0.001:
+        return a
+    life = (1.05 - u0) / speed
+    for n in range(int(math.floor((t - life) / per)), int(math.floor(t / per)) + 1):
+        age = t - n * per
+        if 0 <= age <= life:
+            uw = u0 + speed * age
+            a = a + np.exp(-((u - uw) / 0.07) ** 2) * (0.10 + 0.32 * min(1.0, (uw - u0) / 0.55)) * min(1.0, age / 0.35)
+    return np.clip(a * amp, 0, 0.5)
+
+
+def st_shape(t, fill=1.0, waves=0.0, folds=0.0):
+    A = st_wave(ST_U, t, waves)
+    w = (0.66 + 0.34 * fill) * (1 - A)
+    outer = ST_C + ST_V * w[:, None]
+    wall = 24 + 12 * (1 - fill)
+    s_in = np.clip((ST_R * w - wall) / ST_R, 0.04, 1.0)
+    cav = ST_C + ST_V * s_in[:, None]
+    if folds > 0.01:
+        cav = cav + (ST_V / ST_R[:, None]) * (folds * 9 * np.sin(np.arange(len(cav)) * 0.85))[:, None]
+    return outer, cav, s_in
+
+
+def fill_below(img, poly_xy, col, surf, alpha=1.0):
+    """fill the part of polygon poly_xy (frame coords) that lies below the line y = surf(x)"""
+    lo, hi = np.floor(poly_xy.min(0)).astype(int), np.ceil(poly_xy.max(0)).astype(int)
+    x0, y0, x1, y1 = max(0, lo[0]), max(0, lo[1]), min(W - 1, hi[0]), min(H - 1, hi[1])
+    if x1 <= x0 or y1 <= y0 or alpha <= 0.01:
+        return
+    m = np.zeros((y1 - y0 + 1, x1 - x0 + 1), np.uint8)
+    cv2.fillPoly(m, [np.round((poly_xy - [x0, y0]) * SC).astype(np.int32)], 255, cv2.LINE_AA, SH)
+    sy = surf(np.arange(x0, x1 + 1, dtype=np.float64))
+    lm = np.clip(np.arange(y0, y1 + 1, dtype=np.float64)[:, None] - sy[None, :] + 0.5, 0, 1)
+    a = (m.astype(np.float32) / 255.0 * lm.astype(np.float32) * alpha)[..., None]
+    reg = img[y0:y1 + 1, x0:x1 + 1].astype(np.float32)
+    img[y0:y1 + 1, x0:x1 + 1] = (reg * (1 - a) + np.array(col, np.float32) * a).astype(np.uint8)
+
+
+def draw_stomach(img, glow, X, t, fill=1.0, waves=0.0, folds=0.0, k=1.0, wall_glow=0.0, liquid=None, level=0.5, slosh=0.3,
+                 liq_a=0.85, pyl_open=0.0, pyl_glow=0.0, eso_top=-360, intestine=False, inside=None):
+    """returns (outer wall, cavity) in frame coords; inside(img, glow, cavity) draws the contents behind the liquid"""
+    s = X.s
+    outer, cav, s_in = st_shape(t, fill, waves, folds)
+    O, Cv = X(outer), X(cav)
+    if intestine:
+        tube(img, X(SI_PATH.p), 46 * s, SI_COL, k)
+    j = outer[ESO_I]
+    tube(img, X([(j[0] + 6, eso_top), (j[0] + 4, (eso_top + j[1]) / 2), (j[0], j[1] + 16)]), 42 * s, MUSCLE, k)
+    fpoly(img, O, C3(MUSCLE, k))
+    fline(img, X(ST_C + ST_V * (0.5 * (s_in + (0.66 + 0.34 * fill)))[:, None]), C3(MUSCLE_HI, 0.55 * k), max(1.5, 3 * s), closed=True)
+    fline(img, O, C3(MUSCLE_D, k), max(2, 6 * s), closed=True)
+    fpoly(img, Cv, C3(ST_CAV, k))
+    if inside is not None:
+        inside(img, glow, Cv)
+    if liquid is not None and level > 0.01:
+        ytop, ybot = Cv[:, 1].min(), Cv[:, 1].max()
+        ys = ybot - (ybot - ytop) * level
+        xc = Cv[:, 0].mean()
+        tilt = 0.10 * slosh * math.sin(t * 1.7)
+        surf = lambda x: ys + tilt * (x - xc) + slosh * 9 * s * np.sin(x * 0.03 / max(s, 0.3) + t * 3.1)
+        fill_below(img, Cv, C3(liquid, k), surf, liq_a)
+    fline(img, Cv, C3(MUCOSA, k), max(2, 6 * s), closed=True)
+    if folds > 0.01:
+        for f in (0.38, 0.7):
+            q = X(ST_C + ST_V * (s_in * f)[:, None] + (ST_V / ST_R[:, None]) * (6 * np.sin(np.arange(len(ST_V)) * 1.3))[:, None])
+            fline(img, q, C3(mixc(MUCOSA, ST_CAV, 0.35), folds * k), max(2, 5 * s), closed=True)
+    gap = 13 * pyl_open
+    lipc = mixc(MUSCLE_D, YEL, pyl_glow)
+    for sg in (-1, 1):
+        px, py = X.pt(PYL[0] + 4, PYL[1] + sg * (14 + gap))
+        cv2.ellipse(img, P(px, py), (int(17 * s * SC), int(15 * s * SC)), 0, 0, 360, C3(lipc, k), -1, cv2.LINE_AA, SH)
+    if pyl_glow > 0.01:
+        px, py = X.pt(*PYL)
+        circle(glow, px / 2, py / 2, 26 * s, C3(YEL, 0.8 * pyl_glow * k), s=1.0)
+    if wall_glow > 0.01:
+        fline(glow, O / 2, C3(ROSE, wall_glow * k), 9, closed=True)
+    return O, Cv

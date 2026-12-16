@@ -108,3 +108,22 @@
 - Alis Feedback zu v1 (alles im Kritik-Handbuch channels/howitwasbuilt_kritik.md): Stampfer rechts bewegte sich nicht; Hände beim Ziegel und bei
   der Schüssel sahen komisch aus (beide Hände gespreizt, Objekt schwebte); Feuerstelle unter dem Kessel fehlte; Hintergrundfigur hielt den
   Stab mit zwei Händen, ohne dass er durch die Hände ging. v2/v3 behoben, Helfer `held()` zeichnet Stäbe durch beide Handpunkte.
+
+## 2026-12-07 – How It Was Built: Ep 05 Parthenon (63,4 s, 192 Wörter, tägliche Aufgabe)
+- Neu: tools/howitwasbuilt/lib/INDEX.md (Helfer mit Zeilennummern + Kurzablauf), damit die nächste Folge nur gezielte Zeilen liest statt die ganze film.js. Handbuch-Ablauf auf die Animation-Studio-Version umgestellt; Nahaufnahme-Labels überlappen nicht mehr (PUNCH.used); Randregel für Karim im Kritik-Handbuch.
+
+## 2026-12-07 – How It Was Built: Ep 06 Machu Picchu (64,3 s, 192 Wörter, tägliche Aufgabe)
+- Schneller dank lib/INDEX.md: nur gezielte Zeilen gelesen. verify diesmal fast komplett grün (5 von 6 Markern exakt), weil alle Schläge über den gemeinsamen Zyklus `cyc()` in score.js laufen. Neue Anden-Bausteine im Index; Musik mit selbstgebauter Panflöte (panFlute in ep06/song.js).
+
+## 2026-12-08 – How It Was Built: Ep 07 Hagia Sophia (65,0 s) + Ep 08 Petra (63,3 s), vorproduziert
+- Zwei Folgen in einem Lauf: Vorlage ep06 kopiert, nur den Shot-Teil neu geschrieben (Kopf mit Helfern 1:1 übernommen, OUTFIT-Konstante). Standbild-Raster (Weit + Ende je Szene) zuerst als 8er-Gitter geprüft, dann nur die Nahaufnahmen nachgeprüft: fast alle Fehler waren Karim am linken Rand in Nahaufnahmen → Faustregel: Fokus-x so wählen, dass 540 + (kx − fx) · z ≥ 160.
+- Stimme mit SPEED 0.84 (207 Wörter → 63–65 s, ca. 3,2 Wörter/s).
+- 09.12.: Ep07 gepostet ohne Bau. TikTok-Video direkt per URL in assets (upload_asset ohne Rechte). YouTube erstmals über Metricool; bleibt nach dem Termin 5–25 Min. auf PUBLISHING, dann PUBLISHED.
+- 09.12.: Posten auf ein Skript umgestellt (tools/upload/buffer_post.py --niche bau, eigenes Bau-Buffer-Konto, alle 3 Netzwerke in einem Aufruf), keine Windsor-Timeouts mehr.
+
+## 2026-12-13 – Geld-Check: Empfehlungen für die Video-Aufgaben (Woche ab 14.12.)
+- Stand: keine Monetarisierungs-Bedingung erfüllt (Details in monetization_log.md). Nächste Schwelle: Instagram fact.pulse90 500 Follower = Geschenke (121, +64 in einer Woche → ~6–8 Wochen). Autos hat deshalb Vorrang.
+- 1. Autos: Themen als Alltagsfrage, die jeder Fahrer kennt („Why does your car …?“). YouTube-Abos je 1.000 Aufrufe: Vorderräder 10,3 · Turbo 7,5 · Federung 6,6 · Bremsen 5,2 gegenüber EV-Akku 2,9 · E-Motor 2,0 (EV-Folgen erst 1–2 Tage in der Statistik, also vorläufig). Der Turbo ist auch auf Instagram das beste Video (4.011 Aufrufe, 141 Likes). Themen gibt es nur bis Teil 15 → Vorschlag ab Teil 16 steht in channels/factpulse.md.
+- 2. Body: wie Teil 4 bauen (Widerspruch + Alltagshandlung: „not one muscle can push – so how do you push a door open?“): Instagram 1.660 statt 4–143 Aufrufe, Wegwischen in den ersten 3 s 30 % statt 40–86 %, TikTok Ø 20,8 s statt 11–17 s. Bisher ein Ausreißer → in den nächsten Folgen gezielt wiederholen.
+- 3. Tech (Test): Color Battle ~20 s statt 26–30 s, erstes Ausscheiden bis Sekunde 3. TikTok-Zuschauer sehen zuletzt im Schnitt nur 4,6–5,5 s (frühe Hits 9–10 s). Kein Video zweimal hochladen.
+- Die drei Punkte stehen auch in den Kanal-Handbüchern, weil die Video-Aufgaben diese Datei nicht lesen.

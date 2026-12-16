@@ -1,17 +1,17 @@
-"""Narration script for 'How Your Body Works - Part 3: The Brain' and timing helpers."""
+"""Narration script for 'How Your Body Works - Part 9: Blood' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "Your brain is only 2% of your body weight, but it burns 20% of your energy. What is it doing with all that power? Part 3 of How Your Body Works."),
-    ("B", "It's packed with about 86 billion nerve cells called neurons, and they never stop talking."),
-    ("C", "Each has short branches that pick up signals, and one long wire, the axon, that sends them on."),
-    ("D", "A signal is a tiny electrical pulse, racing down the axon at up to 270 miles per hour."),
-    ("E", "At the end is a gap called a synapse. The pulse can't jump it, so chemical messengers carry the signal across."),
-    ("F", "Each neuron links to thousands of others, over 100 trillion connections. All that signaling uses most of that energy."),
-    ("G", "Different areas have different jobs. The front plans and decides. The back handles what you see. The cerebellum keeps your balance, and the brainstem controls breathing and heart rate."),
-    ("H", "And the wiring crosses over: the left side of your brain moves the right side of your body."),
-    ("K", "Next: your muscles, and how a thought becomes a move. Follow for part 4!"),
+    ("A", "Your heart pumps about 7,000 liters of blood every day. So why doesn't a tiny paper cut drain you? Part 9 of How Your Body Works."),
+    ("B", "You carry about 5 liters of blood. Look closer, and it's not just red liquid. It's packed with cells."),
+    ("C", "Red blood cells carry oxygen. Each one is a tiny disc full of hemoglobin, a protein that grabs oxygen in your lungs and drops it off everywhere else."),
+    ("D", "You make about 2 million new red blood cells every second, deep inside your bone marrow."),
+    ("E", "White blood cells are the guards. They squeeze out of your blood vessels to hunt down germs."),
+    ("F", "And platelets are the repair crew. When you cut yourself, they rush to the hole and stick together like a plug."),
+    ("G", "Then fibers called fibrin weave a net over the plug. Red cells get trapped in it, a clot forms, and the bleeding stops."),
+    ("H", "The yellow liquid carrying all of this is plasma. It's mostly water, and it moves salt, sugar, and heat around your body."),
+    ("K", "Next: the immune system, the army inside you. Follow for part 10!"),
 ]
 
 
@@ -23,9 +23,9 @@ def norm(w):
 SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "atria": 3, "sinoatrial": 5, "aorta": 3, "dioxide": 3,
                 "pacemaker": 3, "valves": 1, "called": 1, "makes": 1, "ones": 1, "moves": 1, "times": 1, "comes": 1,
                 "diaphragm": 3, "alveoli": 4, "shaped": 1, "wrapped": 1, "lungs": 1,
-                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2}
+                "decides": 2, "becomes": 2, "packed": 1, "areas": 3, "doing": 2, "miles": 1, "trillion": 2, "bones": 1, "collagen": 3, "marrow": 2, "cartilage": 3, "stirrup": 2, "skeleton": 3, "honeycomb": 3, "switched": 1, "replaced": 2, "doesn't": 2, "doesnt": 2, "ph": 2, "cornea": 3, "retina": 3, "pupil": 2, "optic": 2, "upright": 2, "fills": 1, "leaves": 1, "squeeze": 1, "shrinks": 1, "widens": 2, "flexible": 3, "focuses": 3, "holds": 1, "turns": 1, "carry": 2, "fibers": 2, "million": 2, "electric": 3, "signal": 2, "cycles": 2, "minutes": 2, "hormone": 2, "dreams": 1, "eyelids": 2, "muscles": 2, "flushes": 2, "washes": 2, "rolls": 1, "waves": 1, "replays": 2, "stores": 1, "matters": 2, "rem": 1, "liters": 2, "hemoglobin": 4, "platelets": 2, "fibrin": 2, "plasma": 2, "germs": 1, "guards": 1, "vessels": 2, "squeeze": 1, "trapped": 1, "forms": 1, "stops": 1, "moves": 1, "sugar": 2, "drain": 1, "liquid": 2, "everywhere": 3, "memories": 3, "cleans": 1, "darts": 1, "dart": 1}
 # numerals: spoken syllables keyed by the raw token without punctuation
-NUM_SYL = {"2": 3, "20": 4, "86": 3, "270": 6, "100": 3}
+NUM_SYL = {"6": 1, "1": 1, "3": 1, "15": 4, "2": 1, "7": 2, "120": 4, "8": 1, "90": 3, "4": 1, "5": 1, "9": 1, "7000": 4, "10": 1}
 
 
 def syllables(word):

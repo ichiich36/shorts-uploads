@@ -1,0 +1,14 @@
+# AUDIO PROFILE: Charon
+A warm, confident male narrator for a retro fantasy adventure explainer.
+
+### DIRECTOR'S NOTES
+Style: Epic but friendly storyteller, like the opening of a classic adventure game. Clear diction.
+Pace: Brisk and energetic, with a short pause between each sentence.
+
+#### TRANSCRIPT
+You type your password, but a good website never actually stores it.
+Instead, the server adds a pinch of random salt, unique to you.
+A hash function stirs both into a fixed scramble that can never be turned back.
+Only salt and scramble go into the database, so stolen data holds no passwords.
+Next login, your typed password gets the same salt and hash, and the two scrambles are compared.
+Same scramble, the gate opens, and nobody ever saw your secret.

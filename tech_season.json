@@ -1,0 +1,105 @@
+{
+  "season": 1,
+  "confirmed": true,
+  "note": "Feste Besetzung COLOR BATTLE. Von Ali am 10.12. best\u00e4tigt. Kein roter Ball (Rot = Gefahr).",
+  "cast": [
+    {
+      "name": "SUNNY",
+      "color": [
+        255,
+        222,
+        40
+      ],
+      "wins": 1
+    },
+    {
+      "name": "PINKY",
+      "color": [
+        255,
+        95,
+        200
+      ],
+      "wins": 1
+    },
+    {
+      "name": "MINTY",
+      "color": [
+        70,
+        235,
+        140
+      ],
+      "wins": 1
+    },
+    {
+      "name": "SKY",
+      "color": [
+        70,
+        150,
+        255
+      ],
+      "wins": 1
+    },
+    {
+      "name": "GRAPE",
+      "color": [
+        170,
+        90,
+        255
+      ],
+      "wins": 1
+    },
+    {
+      "name": "TANGY",
+      "color": [
+        255,
+        150,
+        30
+      ],
+      "wins": 0
+    }
+  ],
+  "episodes": [
+    {
+      "episode": 13,
+      "game": "Don't Touch Red 2.0",
+      "file": "Short_22_Color_Battle_13_Dont_Touch_Red.mp4",
+      "generator": "tools/tech/cb_red.py SEED=20",
+      "winner": "GRAPE"
+    },
+    {
+      "episode": 14,
+      "game": "Paint War",
+      "file": "Short_23_Color_Battle_14_Paint_War.mp4",
+      "generator": "tools/tech/cb_paint.py SEED=9",
+      "winner": "SKY"
+    },
+    {
+      "episode": 15,
+      "game": "Grow & Eat",
+      "file": "Short_24_Color_Battle_15_Grow_And_Eat.mp4",
+      "generator": "tools/tech/cb_grow.py SEED=8",
+      "winner": "MINTY"
+    },
+    {
+      "episode": 16,
+      "game": "King of the Zone",
+      "file": "Short_25_Color_Battle_16_King_Of_The_Zone.mp4",
+      "generator": "tools/tech/cb_zone.py SEED=47",
+      "winner": "PINKY"
+    },
+    {
+      "episode": 17,
+      "game": "Ring Escape",
+      "file": "Short_26_Color_Battle_17_Ring_Escape.mp4",
+      "generator": "tools/tech/cb_escape.py SEED=22",
+      "winner": "SUNNY"
+    }
+  ],
+  "lore": {
+    "note": "Eigenheiten, Running Gags, Rivalit\u00e4ten der Figuren \u2013 pro Folge erg\u00e4nzen",
+    "rivalries": [],
+    "gags": [
+      "#17: SUNNY sass 14 s im innersten Ring fest, dann Comeback durch 2 Luecken in 2,5 s und erster Sieg"
+    ]
+  }
+}

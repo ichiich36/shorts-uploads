@@ -65,17 +65,29 @@
     if (walk) { const a = [], b = []; for (let x = x0; x <= x1; x += 12) { a.push([x, f(x) - h - wk]); b.push([x, f(x) - h]); } poly(ctx, [...a, ...b.reverse()], '#D6CFBF', lw); }
     if (!crumble) for (let x = x0 + step / 2; x < x1 - step / 2; x += step * 2) { const y = f(x) - h - wk; rect(ctx, x - step / 2, y - h * 0.32, step, h * 0.34, col, lw * 0.8); }
   }
-  function tower(ctx, x, y, w, h, { col = '#ADA595', roof = false, lw = 6, door = true, glow = 0 } = {}) {
+  function tower(ctx, x, y, w, h, { col = '#ADA595', roof = false, lw = 6, door = true, glow = 0, gate = null } = {}) {
+    // gate = y of the wall walkway: the wall runs THROUGH the tower, so the walkway enters through an arched doorway at that level
+    if (gate != null) door = false;
     shadow(ctx, x, y + 6, w * 0.7, 0.2);
     rect(ctx, x - w / 2, y - h, w, h, col, lw);
     ctx.save(); ctx.globalAlpha = 0.25; for (let r = 1; r < 6; r++) ln(ctx, [[x - w / 2 + 4, y - h + (r * h) / 6], [x + w / 2 - 4, y - h + (r * h) / 6]], Math.max(1.5, w / 90), '#6E6658'); ctx.restore();
     const cw = w / 7; for (let i = 0; i < 4; i++) rect(ctx, x - w / 2 + i * 2 * cw, y - h - cw * 0.8, cw, cw * 0.8, col, lw * 0.8);
-    for (const dx of [-w * 0.22, w * 0.22]) { ctx.beginPath(); ctx.roundRect(x + dx - w * 0.07, y - h * 0.72, w * 0.14, h * 0.2, [w * 0.07, w * 0.07, 0, 0]); ctx.fillStyle = glow ? `rgba(255,170,60,${glow})` : '#3B3630'; ctx.fill(); ctx.lineWidth = lw * 0.7; ctx.strokeStyle = OL; ctx.stroke(); }
+    const gH = gate != null ? Math.min((gate - (y - h)) * 0.5, w * 0.62) : 0, gW = gH * 0.56, gTop = gate != null ? gate - gH : 0;
+    const winH = gate != null ? Math.min(h * 0.2, (gTop - (y - h)) * 0.42) : h * 0.2, winY = gate != null ? (y - h) + ((gTop - (y - h)) - winH) * 0.5 : y - h * 0.72;
+    if (gate != null) {
+      ctx.beginPath(); ctx.roundRect(x - gW / 2, gTop, gW, gH, [gW / 2, gW / 2, 0, 0]); ctx.fillStyle = '#2E2A26'; ctx.fill();
+      ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(214,207,191,0.55)'; ctx.fillRect(x - gW / 2, gate - gH * 0.14, gW, gH * 0.14); ctx.restore();
+      ctx.lineWidth = lw * 0.7; ctx.strokeStyle = OL; ctx.stroke();
+      ctx.save(); ctx.globalAlpha = 0.35; ln(ctx, [[x - gW / 2 - gW * 0.18, gTop + gW * 0.5], [x - gW / 2 - gW * 0.18, gate]], Math.max(1.5, lw * 0.5), '#6E6658'); ln(ctx, [[x + gW / 2 + gW * 0.18, gTop + gW * 0.5], [x + gW / 2 + gW * 0.18, gate]], Math.max(1.5, lw * 0.5), '#6E6658'); ctx.restore();
+    }
+    for (const dx of [-w * 0.22, w * 0.22]) { ctx.beginPath(); ctx.roundRect(x + dx - w * 0.07, winY, w * 0.14, winH, [w * 0.07, w * 0.07, 0, 0]); ctx.fillStyle = glow ? `rgba(255,170,60,${glow})` : '#3B3630'; ctx.fill(); ctx.lineWidth = lw * 0.7; ctx.strokeStyle = OL; ctx.stroke(); }
     if (door) { ctx.beginPath(); ctx.roundRect(x - w * 0.12, y - h * 0.32, w * 0.24, h * 0.32, [w * 0.12, w * 0.12, 0, 0]); ctx.fillStyle = '#3B3630'; ctx.fill(); ctx.lineWidth = lw * 0.7; ctx.strokeStyle = OL; ctx.stroke(); }
     if (roof) { poly(ctx, [[x - w * 0.62, y - h - cw * 0.8], [x + w * 0.62, y - h - cw * 0.8], [x + w * 0.4, y - h - w * 0.38], [x - w * 0.4, y - h - w * 0.38]], '#7A3B2E', lw); }
   }
   // RULE: towers stand on the same base as the wall (wall bottom), never floating or in front of it
-  const towerOnWall = (ctx, f, x, wallH, w, h, o = {}) => tower(ctx, x, f(x) + wallH * 0.25, w, h, o);
+  const towerOnWall = (ctx, f, x, wallH, w, h, o = {}) => { const by = Math.max(f(x), f(x - w * 0.6), f(x + w * 0.6)) + wallH * 0.25; return tower(ctx, x, by, w, h + (by - f(x) - wallH * 0.25), Object.assign({ gate: f(x) - wallH - (wallH >= 60 ? wallH * 0.12 : 0) }, o)); };
+  // towers stand on a level spot: flatten a wall path around each tower so the walkway meets the gate on both sides
+  const flatAt = (f, xs, half, blend = 110) => (x) => { let y = f(x); for (const tx of xs) { const d = Math.abs(x - tx), k = d <= half ? 1 : d >= half + blend ? 0 : 1 - eio((d - half) / blend); y = lerp(y, f(tx), k); } return y; };
   // feet of someone standing on a wall's walkway
   const onWall = (f, x, h) => f(x) - h - h * 0.12;
   function brick(ctx, x, y, s = 1, rot = 0, col = '#B5654A') {
@@ -182,15 +194,15 @@
 
   SH.hook = (ctx, t, lt, d) => {
     const u = eio(lt / (d * 0.85));
-    const near = (x) => ridgeY(x, 11, 1430, 140, 1 / 520);
+    const near = flatAt((x) => ridgeY(x, 11, 1430, 140, 1 / 520), [140], 95);
     const kx = 560, ky = onWall((x) => near(x) + 10, kx, 80) - 12;
     const c = { x: lerp(kx + 20, 540, u), y: lerp(ky - 270, 960, u), z: lerp(2.1, 1.0, u) };
     sky(ctx, '#7FB6E0', '#F6DDB3', '#BFD9EC'); sun(ctx, 820, 520, 70, '#FFF1C8');
     cam(ctx, c, () => clouds(ctx, t, 260, 3), 0.15);
     cam(ctx, c, () => { mountains(ctx, 5, 980, 120, '#A9C2A0', { lw: 4 }); wall(ctx, (x) => ridgeY(x, 5, 980, 120) + 4, -400, 1500, { h: 14, step: 7, lw: 2.5, bricks: false });
-      for (const x of [-60, 300, 760, 1180]) tower(ctx, x, ridgeY(x, 5, 980, 120) + 4, 26, 30, { lw: 2.5, door: false }); }, 0.35);
+      for (const x of [-60, 300, 760, 1180]) towerOnWall(ctx, (x) => ridgeY(x, 5, 980, 120) + 4, x, 14, 26, 30, { lw: 2.5 }); }, 0.35);
     cam(ctx, c, () => { mountains(ctx, 8, 1180, 150, '#7FA77A', { lw: 5 }); wall(ctx, (x) => ridgeY(x, 8, 1180, 150) + 6, -800, 1900, { h: 30, step: 12, lw: 3.5 });
-      for (const x of [-250, 160, 620, 1050]) tower(ctx, x, ridgeY(x, 8, 1180, 150) + 6, 52, 62, { lw: 3.5, door: false }); }, 0.65);
+      for (const x of [-250, 160, 620, 1050]) towerOnWall(ctx, (x) => ridgeY(x, 8, 1180, 150) + 6, x, 30, 52, 62, { lw: 3.5 }); }, 0.65);
     cam(ctx, c, () => {
       mountains(ctx, 11, 1430, 140, '#5E8C55', { f: 1 / 520, hatch: '#2E4A2A' });
       wall(ctx, (x) => near(x) + 10, -900, 2000, { h: 80, step: 26 });
@@ -200,17 +212,30 @@
   };
 
   SH.kingdoms = (ctx, t, lt, d) => {
-    const kx = 230 + 470 * eio(lt / d), G0 = 1500;
+    // Three rival kingdoms, each behind ITS OWN rammed-earth wall: separate pieces with open gaps between them
+    // (later joined by Qin). Every wall stands on the plain, its town sits behind it, its flag is planted on top.
+    const kx = 230 + 470 * eio(lt / d), G0 = 1500, GM = 1330;
     const c = { x: 540 + (kx - 460) * 0.6, y: 1000, z: 1.05 };
     sky(ctx, '#E9C98F', '#F3E3C2'); sun(ctx, 300, 600, 60, '#FFF0C9');
-    cam(ctx, c, () => mountains(ctx, 21, 1080, 70, '#C9A779', { lw: 4 }), 0.3);
+    cam(ctx, c, () => mountains(ctx, 21, 1120, 70, '#C9A779', { lw: 4 }), 0.3);
     cam(ctx, c, () => {
-      mountains(ctx, 22, 1230, 50, '#D8B984', { lw: 5 });
-      const segs = [[-200, 120, 1230, '#C93A30'], [380, 620, 1250, '#3C7D4A'], [900, 1250, 1225, '#6B4C9A']];
-      for (const [a, b, y, flag] of segs) {
-        wall(ctx, () => y, a, b, { h: 110, col: '#C9A06A', dark: '#8B6A3E', bricks: true, crumble: (x) => 1 });
-        const fx = (a + b) / 2; ln(ctx, [[fx, y - 70], [fx, y - 230]], 6, '#5A3B22');
-        const wv = Math.sin(t * 4 + a) * 8; poly(ctx, [[fx, y - 228], [fx + 90, y - 214 + wv], [fx + 80, y - 176 + wv], [fx, y - 186]], flag, 4);
+      poly(ctx, [[-1400, GM - 8], [2600, GM - 8], [2600, 3000], [-1400, 3000]], '#D8B984', 5); // the plain
+      const K3 = [[-330, 130, '#C93A30'], [330, 720, '#3C7D4A'], [930, 1330, '#6B4C9A']];
+      for (const [a, b, flag] of K3) {
+        // the town behind the wall: houses with roofs in the kingdom's colour
+        for (let i = 0; i < 4; i++) {
+          const hx = a + 60 + i * ((b - a - 120) / 3), hw = 70 + hash(a, i) * 30, hh = 165 + hash(a, i, 2) * 45, hy = GM - 14;
+          rect(ctx, hx - hw / 2, hy - hh, hw, hh, '#E7D2A8', 4);
+          poly(ctx, [[hx - hw / 2 - 14, hy - hh], [hx + hw / 2 + 14, hy - hh], [hx, hy - hh - 42]], flag, 4);
+        }
+        // rammed-earth wall: sloped ends, visible pounded layers, standing on the plain
+        const y = GM + 6, h = 125;
+        poly(ctx, [[a, y], [a + 34, y - h], [b - 34, y - h], [b, y]], '#C9A06A', 5);
+        ctx.save(); ctx.globalAlpha = 0.35; for (let r = 1; r < 6; r++) { const yy = y - (r * h) / 6, inset = 34 * (r / 6); ln(ctx, [[a + inset + 4, yy], [b - inset - 4, yy]], 3, '#8B6A3E'); } ctx.restore();
+        // flag planted on top of the wall
+        const fx = (a + b) / 2; ln(ctx, [[fx, y - h + 2], [fx, y - h - 170]], 6, '#5A3B22');
+        const wv = Math.sin(t * 4 + a) * 8; poly(ctx, [[fx, y - h - 168], [fx + 90, y - h - 154 + wv], [fx + 80, y - h - 116 + wv], [fx, y - h - 126]], flag, 4);
+        shadow(ctx, (a + b) / 2, y + 4, (b - a) * 0.5, 0.18);
       }
     }, 0.6);
     cam(ctx, c, () => {
@@ -299,13 +324,13 @@
 
   SH.ming = (ctx, t, lt, d) => {
     const c = { x: lerp(540, 600, eio(lt / d)), y: lerp(980, 900, eio(lt / d)), z: lerp(1.0, 1.15, eio(lt / d)) };
-    const near = (x) => 1380 - 0.25 * (x - 540) + 40 * Math.sin(x / 260);
+    const near = flatAt((x) => 1380 - 0.25 * (x - 540) + 40 * Math.sin(x / 260), [900], 125);
     sky(ctx, '#7DB3DD', '#F2DFB8', '#B9D6EA'); clouds(ctx, t, 240, 21);
     cam(ctx, c, () => { mountains(ctx, 51, 1000, 130, '#A9C2A0', { lw: 4 }); wall(ctx, (x) => ridgeY(x, 51, 1000, 130) + 4, -400, 1600, { h: 16, step: 7, lw: 2.5, bricks: false }); }, 0.3);
     cam(ctx, c, () => {
       mountains(ctx, 52, 1250, 160, '#6E9A63', { lw: 5, f: 1 / 380 });
       const mid = (x) => ridgeY(x, 52, 1250, 160, 1 / 380) + 8;
-      wall(ctx, mid, -500, 1700, { h: 40, step: 14, lw: 4 }); for (const x of [-100, 420, 980]) towerOnWall(ctx, mid, x, 40, 70, 96, { lw: 4, door: false, roof: x === 420 });
+      wall(ctx, mid, -500, 1700, { h: 40, step: 14, lw: 4 }); for (const x of [-100, 420, 980]) towerOnWall(ctx, mid, x, 40, 70, 96, { lw: 4, roof: x === 420 });
     }, 0.6);
     cam(ctx, c, () => {
       mountains(ctx, 53, 1500, 90, '#4F7B48', { hatch: '#2A4426' });
@@ -373,10 +398,25 @@
       fire(ctx, PX, G0 - 30, 1.15, t, 1);
       for (const [dx, sz] of [[-205, 1], [205, 1], [-120, 0.8], [120, 0.8]]) { rect(ctx, PX + dx - 44 * sz, G0 - 140 * sz - 10, 88 * sz, 140 * sz, '#8E8B86', 6, 26 * sz); ln(ctx, [[PX + dx - 20 * sz, G0 - 110 * sz], [PX + dx + 10 * sz, G0 - 120 * sz]], 4, 'rgba(255,255,255,0.3)'); }
       for (let i = 0; i < 10; i++) ell(ctx, PX - 220 + i * 49, G0 - 6 + (i % 2) * 8, 26, 16, i % 2 ? '#8E8B86' : '#7A776F', 4);
-      K(ctx, { x: 170, y: G0 + 20, t, pose: 'stir', prop: (k, hands) => ln(k, [[hands[1][0] - 40, hands[1][1] - 120], [hands[1][0] + 380, hands[1][1] + 300]], 22, '#8A5A33') });
+      // the paddle goes INTO the pot: entry point on the soup surface, the blade below it hidden by the pot wall
+      const M = ctx.getTransform(), SURF = M.transformPoint(new DOMPoint(PX - 70, PY + 6)); let HAND = null;
+      K(ctx, { x: 170, y: G0 + 20, t, pose: 'stir', prop: (k, hands) => { HAND = k.getTransform().transformPoint(new DOMPoint(hands[1][0], hands[1][1])); } });
+      const paddle = (deep) => {
+        const dx = SURF.x - HAND.x, dy = SURF.y - HAND.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, z = M.a;
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        const end = deep ? [SURF.x + ux * 150 * z, SURF.y + uy * 150 * z] : [SURF.x, SURF.y];
+        ln(ctx, [[HAND.x - ux * 90 * z, HAND.y - uy * 90 * z], end], 22 * z, OL); ln(ctx, [[HAND.x - ux * 90 * z, HAND.y - uy * 90 * z], end], 14 * z, '#8A5A33');
+        if (deep) { ctx.save(); ctx.translate(end[0], end[1]); ctx.rotate(Math.atan2(uy, ux)); rect(ctx, -10 * z, -24 * z, 90 * z, 48 * z, '#8A5A33', 5 * z, 12 * z); ctx.restore(); }
+        ctx.restore();
+      };
+      paddle(true);   // whole paddle with blade, behind the pot's front wall
       ctx.beginPath(); ctx.ellipse(PX, PY, 200, 150, 0, 0, Math.PI); ctx.lineTo(PX - 200, PY); ctx.closePath(); ctx.fillStyle = '#2E2C2A'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = OL; ctx.stroke();
       ell(ctx, PX, PY, 200, 40, '#3A3734', 7); ell(ctx, PX, PY + 4, 178, 30, '#F4EFE2', 0);
       for (let i = 0; i < 9; i++) ell(ctx, PX - 140 + hash(2, i) * 280, PY + hash(3, i) * 18 - 4, 10, 6, '#FFFFFF');
+      paddle(false);  // the handle above the soup, drawn over the rim, ending at the surface
+      ctx.save(); ctx.globalAlpha = 0.8; ell(ctx, PX - 70, PY + 8, 34 + 6 * Math.sin(t * 9), 8, '#E2DAC6', 0); ctx.restore();
+      // re-draw Karim's hand over the handle so he clearly grips it
+      { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ell(ctx, HAND.x, HAND.y, 15 * M.a, 15 * M.a, OL); ctx.restore(); }
       smoke(ctx, PX, PY - 20, t, 7, { s: 0.8, rise: 520, col: '255,255,255', a: 0.6, rate: 0.5 });
       label(ctx, 'LIME + STICKY RICE', 540, 560, { size: 56, t, t0: S.shot('mortar').t0 + 2.2, rot: -0.03 });
     });
@@ -412,7 +452,7 @@
   SH.tower = (ctx, t, lt, d) => {
     const G0 = 1520, c = { x: 560, y: lerp(1040, 930, eio(lt / d)), z: lerp(1.0, 1.05, eio(lt / d)) };
     sky(ctx, '#86BCE3', '#F0DFBF'); clouds(ctx, t, 260, 51);
-    cam(ctx, c, () => { mountains(ctx, 91, 1050, 120, '#A9C2A0', { lw: 4 }); const f = (x) => ridgeY(x, 91, 1050, 120) + 4; wall(ctx, f, -400, 1600, { h: 14, step: 7, lw: 2.5, bricks: false }); for (const x of [-80, 330, 1250]) tower(ctx, x, f(x), 24, 30, { lw: 2.5, door: false }); }, 0.3);
+    cam(ctx, c, () => { mountains(ctx, 91, 1050, 120, '#A9C2A0', { lw: 4 }); const f = (x) => ridgeY(x, 91, 1050, 120) + 4; wall(ctx, f, -400, 1600, { h: 14, step: 7, lw: 2.5, bricks: false }); for (const x of [-80, 330, 1250]) towerOnWall(ctx, f, x, 14, 24, 30, { lw: 2.5 }); }, 0.3);
     cam(ctx, c, () => {
       mountains(ctx, 92, 1320, 70, '#6E9A63', { lw: 5 });
       poly(ctx, [[-800, G0], [2200, G0], [2200, 3000], [-800, 3000]], '#5E8C55', 6);
@@ -422,7 +462,7 @@
       const TX = 700, TH = 600, base = f() + 110 * 0.25, top = base - TH;
       worker(ctx, TX + 100, top + 4, 0.75, { t, pose: 'pass', i: 2, front: (k, hl, hr) => brick(k, hr[0] + 10, hr[1] - 20, 1.3, -0.2) });
       worker(ctx, TX - 110, top + 4, 0.75, { t: t + 1, pose: 'spear', i: 5, hatCol: '#C8372D', front: (k, hl, hr) => { ln(k, [[hr[0], hr[1] + 120], [hr[0], hr[1] - 260]], 6, '#6B4A2A'); poly(k, [[hr[0] - 12, hr[1] - 260], [hr[0], hr[1] - 310], [hr[0] + 12, hr[1] - 260]], '#AEB6C0', 3); } });
-      tower(ctx, TX, base, 360, TH, { roof: false });
+      tower(ctx, TX, base, 360, TH, { roof: false, gate: f() - 110 - 110 * 0.12 });
       // bamboo scaffolding standing on the ground
       for (const dx of [-210, 210]) ln(ctx, [[TX + dx, G0 + 30], [TX + dx, top - 90]], 9, '#B89A5A');
       for (const yy of [base - TH * 0.35, base - TH * 0.7]) ln(ctx, [[TX - 220, yy], [TX + 220, yy]], 8, '#B89A5A');
@@ -432,24 +472,44 @@
   };
 
   SH.signal = (ctx, t, lt, d) => {
-    const c = { x: lerp(560, 600, eio(lt / d)), y: lerp(1000, 940, eio(lt / d)), z: lerp(1.0, 1.08, eio(lt / d)) };
+    // Night. The wall climbs a mountain ridge from far (upper left) to near (right). The wall sits ON the ridge,
+    // the towers are built into the wall (same base, wall runs into their sides), each beacon burns in a brazier on the tower roof.
+    const c = { x: lerp(560, 600, eio(lt / d)), y: lerp(1000, 960, eio(lt / d)), z: lerp(1.0, 1.06, eio(lt / d)) };
     sky(ctx, '#1F2350', '#E98A55', '#7A4A78');
-    ctx.fillStyle = 'rgba(255,255,255,0.8)'; for (let i = 0; i < 40; i++) { const x = hash(1, i) * W, y = hash(2, i) * 700; ell(ctx, x, y, 2.5, 2.5, 'rgba(255,255,240,' + (0.4 + 0.4 * Math.sin(t * 2 + i)) + ')'); }
-    const towers = [[860, 1360, 1.0], [640, 1190, 0.72], [450, 1060, 0.52], [300, 960, 0.38], [170, 890, 0.28]];
+    for (let i = 0; i < 40; i++) { const x = hash(1, i) * W, y = hash(2, i) * 700; ell(ctx, x, y, 2.5, 2.5, 'rgba(255,255,240,' + (0.4 + 0.4 * Math.sin(t * 2 + i)) + ')'); }
+    const sc = (x) => lerp(0.3, 1.1, clamp((x - 420) / 660));          // perspective: further left = further away
+    const R0 = (x) => lerp(860, 1420, clamp((x - 380) / 820)) + 22 * Math.sin(x / 70) * sc(x) + (x < 440 ? -40 * Math.sin((440 - x) / 300) : 0); // ridge top
+    const towersX = [1010, 815, 670, 565, 490];
+    // each tower stands on a level spot of the ridge, so the walkway meets its gate on both sides
+    const R = (x) => { let y = R0(x); for (const tx of towersX) { const hw = 70 * sc(tx), bl = 55 * sc(tx), dd = Math.abs(x - tx); const k = dd <= hw ? 1 : dd >= hw + bl ? 0 : 1 - eio((dd - hw) / bl); y = lerp(y, R0(tx), k); } return y; };
+    const WH = (x) => 58 * sc(x);                                         // wall height
     cam(ctx, c, () => {
-      mountains(ctx, 101, 1000, 110, '#3B2F4F', { lw: 3 });
-      mountains(ctx, 102, 1150, 120, '#2E2640', { lw: 4 });
-      const path = (x) => x < 170 ? 890 : lerp(890, 1360, clamp((x - 170) / 690)) + 18 * Math.sin(x / 90);
-      wall(ctx, path, -300, 1400, { h: 30, step: 12, col: '#4A4058', dark: '#2A2236', lw: 3, bricks: false });
-      towers.forEach(([x, y, s], i) => {
-        tower(ctx, x, y + 30 * 0.25, 130 * s, 160 * s, { col: '#4A4058', lw: 4 * s, door: false, glow: t >= S.fires[i] ? 0.9 : 0 });
+      mountains(ctx, 101, 900, 90, '#2A2140', { lw: 3 });
+      // the ridge the wall stands on: solid land down to the bottom
+      { const pts = []; for (let x = -700; x <= 1800; x += 10) pts.push([x, R(x) + 4]); pts.push([1800, 3000], [-700, 3000]); poly(ctx, pts, '#40365A', 4); }
+      ctx.save(); ctx.globalAlpha = 0.16; for (let x = -600; x < 1700; x += 70) { const y = R(x); ln(ctx, [[x, y + 40 * sc(x)], [x + 30 * sc(x), y + 110 * sc(x)]], 4, '#120E1C'); } ctx.restore();
+      // wall body on the ridge (variable height), walkway, crenellations
+      const top = [], bot = []; for (let x = -700; x <= 1800; x += 8) { top.push([x, R(x) - WH(x)]); bot.push([x, R(x) + 6]); }
+      poly(ctx, [...top, ...bot.reverse()], '#6A5F80', 3);
+      ctx.save(); ctx.globalAlpha = 0.3; ln(ctx, top.map(([x, y]) => [x, y + 0.35 * WH(x)]), 2, '#2A2236'); ctx.restore();
+      for (let x = -690; x < 1800;) { const s = sc(x), cw = 12 * s; rect(ctx, x, R(x) - WH(x) - cw * 0.9, cw, cw * 0.9, '#6A5F80', 2.5 * s); x += cw * 2.2; }
+      // towers, nearest drawn last
+      towersX.map((x, i) => [x, i]).reverse().forEach(([x, i]) => {
+        const s = sc(x), w = 125 * s, h = 165 * s;
+        const base = Math.max(R(x - w / 2), R(x + w / 2)) + 8 * s;       // reaches the lower side of the slope
+        tower(ctx, x, base, w, Math.max(h, base - (R(x) - WH(x)) + 70 * s), { col: '#74688E', lw: 4 * s, gate: R(x) - WH(x), glow: t >= S.fires[i] ? 0.9 : 0 });
+        const roof = base - Math.max(h, base - (R(x) - WH(x)) + 70 * s);
+        // brazier on the roof platform
+        rect(ctx, x - 26 * s, roof - 22 * s, 52 * s, 22 * s, '#2A2236', 3 * s, 4 * s);
         const k = clamp((t - S.fires[i]) / 0.15);
-        if (k > 0) { smoke(ctx, x, y - 200 * s, t, 50 + i, { s, rise: 600, col: '120,110,130', a: 0.45 }); fire(ctx, x, y - 175 * s, s * 1.1, t, k); }
-        if (t >= S.fires[i] && t < S.fires[i] + 0.25) { ctx.save(); ctx.globalAlpha = 0.6 * (1 - (t - S.fires[i]) / 0.25); ell(ctx, x, y - 220 * s, 220 * s, 220 * s, '#FFE6A8'); ctx.restore(); }
+        if (k > 0) { smoke(ctx, x, roof - 120 * s, t, 50 + i, { s, rise: 600, col: '120,110,130', a: 0.4 }); fire(ctx, x, roof - 20 * s, s * 0.9, t, k); }
+        if (t >= S.fires[i] && t < S.fires[i] + 0.25) { ctx.save(); ctx.globalAlpha = 0.6 * (1 - (t - S.fires[i]) / 0.25); ell(ctx, x, roof - 60 * s, 200 * s, 200 * s, '#FFE6A8'); ctx.restore(); }
       });
-      poly(ctx, [[-800, 1620], [2200, 1580], [2200, 3000], [-800, 3000]], '#221C30', 6);
-      wall(ctx, (x) => 1600 - 0.02 * x, -600, 2000, { h: 90, step: 28, col: '#57506A', dark: '#2A2236' });
-      K(ctx, { x: 300, y: onWall((x) => 1600 - 0.02 * x, 300, 90), t, pose: 'down', pose2: 'point', k: clamp((t - S.fires[0] - 0.2) / 0.4), look: 1 });
+      // near hill in the foreground with Karim's stretch of wall standing on it
+      const nf = (x) => 1600 - 0.02 * x;
+      { const pts = []; for (let x = -800; x <= 2200; x += 20) pts.push([x, nf(x) + 22 + 6 * Math.sin(x / 140)]); pts.push([2200, 3000], [-800, 3000]); poly(ctx, pts, '#241E33', 6); }
+      wall(ctx, nf, -600, 2000, { h: 90, step: 28, col: '#57506A', dark: '#2A2236' });
+      K(ctx, { x: 300, y: onWall(nf, 300, 90), t, pose: 'down', pose2: 'point', k: clamp((t - S.fires[0] - 0.2) / 0.4), look: 1 });
     });
     ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#10122E'; ctx.fillRect(0, 0, W, H); ctx.restore();
   };

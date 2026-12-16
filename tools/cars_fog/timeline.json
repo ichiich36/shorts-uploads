@@ -1,0 +1,1806 @@
+{
+ "duration": 59.26,
+ "audio_len": 58.292,
+ "words": [
+  {
+   "seg": "A",
+   "text": "Four",
+   "key": "four",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.08,
+   "end": 0.301
+  },
+  {
+   "seg": "A",
+   "text": "people",
+   "key": "people",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.301,
+   "end": 0.659
+  },
+  {
+   "seg": "A",
+   "text": "get",
+   "key": "get",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.659,
+   "end": 0.88
+  },
+  {
+   "seg": "A",
+   "text": "in",
+   "key": "in",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.88,
+   "end": 1.101
+  },
+  {
+   "seg": "A",
+   "text": "on",
+   "key": "on",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.101,
+   "end": 1.321
+  },
+  {
+   "seg": "A",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.321,
+   "end": 1.542
+  },
+  {
+   "seg": "A",
+   "text": "cold",
+   "key": "cold",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.542,
+   "end": 1.762
+  },
+  {
+   "seg": "A",
+   "text": "morning,",
+   "key": "morning",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 1.762,
+   "end": 2.121
+  },
+  {
+   "seg": "A",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.121,
+   "end": 2.342
+  },
+  {
+   "seg": "A",
+   "text": "within",
+   "key": "within",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.342,
+   "end": 2.7
+  },
+  {
+   "seg": "A",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.7,
+   "end": 2.921
+  },
+  {
+   "seg": "A",
+   "text": "minute",
+   "key": "minute",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.921,
+   "end": 3.279
+  },
+  {
+   "seg": "A",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 3.279,
+   "end": 3.5
+  },
+  {
+   "seg": "A",
+   "text": "windshield",
+   "key": "windshield",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 3.5,
+   "end": 3.859
+  },
+  {
+   "seg": "A",
+   "text": "goes",
+   "key": "goes",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 3.859,
+   "end": 4.079
+  },
+  {
+   "seg": "A",
+   "text": "white.",
+   "key": "white",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 4.079,
+   "end": 4.3
+  },
+  {
+   "seg": "A",
+   "text": "Part",
+   "key": "part",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 4.71,
+   "end": 4.929
+  },
+  {
+   "seg": "A",
+   "text": "19",
+   "key": "19",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 4.929,
+   "end": 5.286
+  },
+  {
+   "seg": "A",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.286,
+   "end": 5.505
+  },
+  {
+   "seg": "A",
+   "text": "our",
+   "key": "our",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.505,
+   "end": 5.724
+  },
+  {
+   "seg": "A",
+   "text": "car",
+   "key": "car",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.724,
+   "end": 5.944
+  },
+  {
+   "seg": "A",
+   "text": "series.",
+   "key": "series",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 5.944,
+   "end": 6.3
+  },
+  {
+   "seg": "B",
+   "text": "Every",
+   "key": "every",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 6.82,
+   "end": 7.33
+  },
+  {
+   "seg": "B",
+   "text": "breath",
+   "key": "breath",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 7.33,
+   "end": 7.557
+  },
+  {
+   "seg": "B",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 7.557,
+   "end": 7.784
+  },
+  {
+   "seg": "B",
+   "text": "warm",
+   "key": "warm",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 7.784,
+   "end": 8.011
+  },
+  {
+   "seg": "B",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.011,
+   "end": 8.238
+  },
+  {
+   "seg": "B",
+   "text": "full",
+   "key": "full",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.238,
+   "end": 8.465
+  },
+  {
+   "seg": "B",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.465,
+   "end": 8.691
+  },
+  {
+   "seg": "B",
+   "text": "water.",
+   "key": "water",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 8.691,
+   "end": 9.06
+  },
+  {
+   "seg": "B",
+   "text": "Four",
+   "key": "four",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 9.32,
+   "end": 9.538
+  },
+  {
+   "seg": "B",
+   "text": "passengers",
+   "key": "passengers",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 9.538,
+   "end": 10.03
+  },
+  {
+   "seg": "B",
+   "text": "breathe",
+   "key": "breathe",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.03,
+   "end": 10.248
+  },
+  {
+   "seg": "B",
+   "text": "out",
+   "key": "out",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.248,
+   "end": 10.467
+  },
+  {
+   "seg": "B",
+   "text": "about",
+   "key": "about",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.467,
+   "end": 10.822
+  },
+  {
+   "seg": "B",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.822,
+   "end": 11.04
+  },
+  {
+   "seg": "B",
+   "text": "glass",
+   "key": "glass",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.04,
+   "end": 11.258
+  },
+  {
+   "seg": "B",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.258,
+   "end": 11.477
+  },
+  {
+   "seg": "B",
+   "text": "water",
+   "key": "water",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.477,
+   "end": 11.832
+  },
+  {
+   "seg": "B",
+   "text": "every",
+   "key": "every",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.832,
+   "end": 12.323
+  },
+  {
+   "seg": "B",
+   "text": "four",
+   "key": "four",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 12.323,
+   "end": 12.542
+  },
+  {
+   "seg": "B",
+   "text": "hours.",
+   "key": "hours",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 12.542,
+   "end": 12.76
+  },
+  {
+   "seg": "C",
+   "text": "Warm",
+   "key": "warm",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 13.28,
+   "end": 13.508
+  },
+  {
+   "seg": "C",
+   "text": "air",
+   "key": "air",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 13.508,
+   "end": 13.736
+  },
+  {
+   "seg": "C",
+   "text": "carries",
+   "key": "carries",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 13.736,
+   "end": 14.107
+  },
+  {
+   "seg": "C",
+   "text": "that",
+   "key": "that",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 14.107,
+   "end": 14.335
+  },
+  {
+   "seg": "C",
+   "text": "water",
+   "key": "water",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 14.335,
+   "end": 14.706
+  },
+  {
+   "seg": "C",
+   "text": "as",
+   "key": "as",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 14.706,
+   "end": 14.934
+  },
+  {
+   "seg": "C",
+   "text": "invisible",
+   "key": "invisible",
+   "syl": 4,
+   "brk": 0.0,
+   "last": false,
+   "start": 14.934,
+   "end": 15.589
+  },
+  {
+   "seg": "C",
+   "text": "vapor.",
+   "key": "vapor",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 15.589,
+   "end": 15.96
+  },
+  {
+   "seg": "C",
+   "text": "But",
+   "key": "but",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 16.33,
+   "end": 16.674
+  },
+  {
+   "seg": "C",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 16.674,
+   "end": 17.018
+  },
+  {
+   "seg": "C",
+   "text": "glass",
+   "key": "glass",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 17.018,
+   "end": 17.362
+  },
+  {
+   "seg": "C",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 17.362,
+   "end": 17.706
+  },
+  {
+   "seg": "C",
+   "text": "cold,",
+   "key": "cold",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 17.706,
+   "end": 18.05
+  },
+  {
+   "seg": "C",
+   "text": "maybe",
+   "key": "maybe",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.19,
+   "end": 18.415
+  },
+  {
+   "seg": "C",
+   "text": "5",
+   "key": "5",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.415,
+   "end": 18.64
+  },
+  {
+   "seg": "C",
+   "text": "degrees",
+   "key": "degrees",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.64,
+   "end": 19.005
+  },
+  {
+   "seg": "C",
+   "text": "Celsius.",
+   "key": "celsius",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 19.005,
+   "end": 19.37
+  },
+  {
+   "seg": "D",
+   "text": "Air",
+   "key": "air",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 19.89,
+   "end": 20.124
+  },
+  {
+   "seg": "D",
+   "text": "touching",
+   "key": "touching",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 20.124,
+   "end": 20.503
+  },
+  {
+   "seg": "D",
+   "text": "it",
+   "key": "it",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 20.503,
+   "end": 20.736
+  },
+  {
+   "seg": "D",
+   "text": "cools",
+   "key": "cools",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 20.736,
+   "end": 20.97
+  },
+  {
+   "seg": "D",
+   "text": "below",
+   "key": "below",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 20.97,
+   "end": 21.349
+  },
+  {
+   "seg": "D",
+   "text": "its",
+   "key": "its",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 21.349,
+   "end": 21.583
+  },
+  {
+   "seg": "D",
+   "text": "dew",
+   "key": "dew",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 21.583,
+   "end": 21.816
+  },
+  {
+   "seg": "D",
+   "text": "point,",
+   "key": "point",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 21.816,
+   "end": 22.05
+  },
+  {
+   "seg": "D",
+   "text": "about",
+   "key": "about",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.24,
+   "end": 22.615
+  },
+  {
+   "seg": "D",
+   "text": "12",
+   "key": "12",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.615,
+   "end": 22.845
+  },
+  {
+   "seg": "D",
+   "text": "degrees",
+   "key": "degrees",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.845,
+   "end": 23.22
+  },
+  {
+   "seg": "D",
+   "text": "here,",
+   "key": "here",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 23.22,
+   "end": 23.45
+  },
+  {
+   "seg": "D",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 23.58,
+   "end": 23.848
+  },
+  {
+   "seg": "D",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 23.848,
+   "end": 24.116
+  },
+  {
+   "seg": "D",
+   "text": "vapor",
+   "key": "vapor",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.116,
+   "end": 24.552
+  },
+  {
+   "seg": "D",
+   "text": "turns",
+   "key": "turns",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.552,
+   "end": 24.82
+  },
+  {
+   "seg": "D",
+   "text": "into",
+   "key": "into",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.82,
+   "end": 25.255
+  },
+  {
+   "seg": "D",
+   "text": "millions",
+   "key": "millions",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.255,
+   "end": 25.691
+  },
+  {
+   "seg": "D",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.691,
+   "end": 25.959
+  },
+  {
+   "seg": "D",
+   "text": "tiny",
+   "key": "tiny",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.959,
+   "end": 26.394
+  },
+  {
+   "seg": "D",
+   "text": "droplets.",
+   "key": "droplets",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 26.394,
+   "end": 26.83
+  },
+  {
+   "seg": "E",
+   "text": "Those",
+   "key": "those",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.26,
+   "end": 27.515
+  },
+  {
+   "seg": "E",
+   "text": "droplets",
+   "key": "droplets",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.515,
+   "end": 27.93
+  },
+  {
+   "seg": "E",
+   "text": "scatter",
+   "key": "scatter",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.93,
+   "end": 28.345
+  },
+  {
+   "seg": "E",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.345,
+   "end": 28.6
+  },
+  {
+   "seg": "E",
+   "text": "light",
+   "key": "light",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.6,
+   "end": 28.855
+  },
+  {
+   "seg": "E",
+   "text": "like",
+   "key": "like",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.855,
+   "end": 29.11
+  },
+  {
+   "seg": "E",
+   "text": "frosted",
+   "key": "frosted",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.11,
+   "end": 29.525
+  },
+  {
+   "seg": "E",
+   "text": "glass.",
+   "key": "glass",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 29.525,
+   "end": 29.78
+  },
+  {
+   "seg": "E",
+   "text": "That",
+   "key": "that",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.07,
+   "end": 30.333
+  },
+  {
+   "seg": "E",
+   "text": "white",
+   "key": "white",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.333,
+   "end": 30.596
+  },
+  {
+   "seg": "E",
+   "text": "haze",
+   "key": "haze",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.596,
+   "end": 30.859
+  },
+  {
+   "seg": "E",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.859,
+   "end": 31.122
+  },
+  {
+   "seg": "E",
+   "text": "water,",
+   "key": "water",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 31.122,
+   "end": 31.55
+  },
+  {
+   "seg": "E",
+   "text": "on",
+   "key": "on",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 31.83,
+   "end": 32.056
+  },
+  {
+   "seg": "E",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.056,
+   "end": 32.282
+  },
+  {
+   "seg": "E",
+   "text": "inside,",
+   "key": "inside",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 32.282,
+   "end": 32.65
+  },
+  {
+   "seg": "E",
+   "text": "not",
+   "key": "not",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.65,
+   "end": 32.876
+  },
+  {
+   "seg": "E",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.876,
+   "end": 33.102
+  },
+  {
+   "seg": "E",
+   "text": "outside.",
+   "key": "outside",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 33.102,
+   "end": 33.47
+  },
+  {
+   "seg": "F",
+   "text": "The",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.96,
+   "end": 34.23
+  },
+  {
+   "seg": "F",
+   "text": "fastest",
+   "key": "fastest",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 34.23,
+   "end": 34.669
+  },
+  {
+   "seg": "F",
+   "text": "fix",
+   "key": "fix",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 34.669,
+   "end": 34.939
+  },
+  {
+   "seg": "F",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 34.939,
+   "end": 35.21
+  },
+  {
+   "seg": "F",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.21,
+   "end": 35.48
+  },
+  {
+   "seg": "F",
+   "text": "AC,",
+   "key": "ac",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 35.48,
+   "end": 35.75
+  },
+  {
+   "seg": "F",
+   "text": "even",
+   "key": "even",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.95,
+   "end": 36.218
+  },
+  {
+   "seg": "F",
+   "text": "in",
+   "key": "in",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 36.218,
+   "end": 36.382
+  },
+  {
+   "seg": "F",
+   "text": "winter.",
+   "key": "winter",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 36.382,
+   "end": 36.65
+  },
+  {
+   "seg": "F",
+   "text": "Its",
+   "key": "its",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.05,
+   "end": 37.224
+  },
+  {
+   "seg": "F",
+   "text": "cold",
+   "key": "cold",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.224,
+   "end": 37.397
+  },
+  {
+   "seg": "F",
+   "text": "evaporator",
+   "key": "evaporator",
+   "syl": 5,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.397,
+   "end": 38.005
+  },
+  {
+   "seg": "F",
+   "text": "pulls",
+   "key": "pulls",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.005,
+   "end": 38.179
+  },
+  {
+   "seg": "F",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.179,
+   "end": 38.353
+  },
+  {
+   "seg": "F",
+   "text": "water",
+   "key": "water",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.353,
+   "end": 38.635
+  },
+  {
+   "seg": "F",
+   "text": "out",
+   "key": "out",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.635,
+   "end": 38.809
+  },
+  {
+   "seg": "F",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.809,
+   "end": 38.983
+  },
+  {
+   "seg": "F",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.983,
+   "end": 39.156
+  },
+  {
+   "seg": "F",
+   "text": "air.",
+   "key": "air",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 39.156,
+   "end": 39.33
+  },
+  {
+   "seg": "G",
+   "text": "Then",
+   "key": "then",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.76,
+   "end": 40.026
+  },
+  {
+   "seg": "G",
+   "text": "heat",
+   "key": "heat",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.026,
+   "end": 40.292
+  },
+  {
+   "seg": "G",
+   "text": "that",
+   "key": "that",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.292,
+   "end": 40.558
+  },
+  {
+   "seg": "G",
+   "text": "dry",
+   "key": "dry",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.558,
+   "end": 40.824
+  },
+  {
+   "seg": "G",
+   "text": "air,",
+   "key": "air",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 40.824,
+   "end": 41.09
+  },
+  {
+   "seg": "G",
+   "text": "aim",
+   "key": "aim",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.25,
+   "end": 41.49
+  },
+  {
+   "seg": "G",
+   "text": "it",
+   "key": "it",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.49,
+   "end": 41.73
+  },
+  {
+   "seg": "G",
+   "text": "at",
+   "key": "at",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.73,
+   "end": 41.97
+  },
+  {
+   "seg": "G",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.97,
+   "end": 42.21
+  },
+  {
+   "seg": "G",
+   "text": "glass,",
+   "key": "glass",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 42.21,
+   "end": 42.45
+  },
+  {
+   "seg": "G",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 42.45,
+   "end": 42.69
+  },
+  {
+   "seg": "G",
+   "text": "switch",
+   "key": "switch",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 42.69,
+   "end": 42.93
+  },
+  {
+   "seg": "G",
+   "text": "recirculation",
+   "key": "recirculation",
+   "syl": 5,
+   "brk": 0.0,
+   "last": false,
+   "start": 42.93,
+   "end": 43.77
+  },
+  {
+   "seg": "G",
+   "text": "off,",
+   "key": "off",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 43.77,
+   "end": 44.01
+  },
+  {
+   "seg": "G",
+   "text": "so",
+   "key": "so",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.16,
+   "end": 44.408
+  },
+  {
+   "seg": "G",
+   "text": "damp",
+   "key": "damp",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.408,
+   "end": 44.657
+  },
+  {
+   "seg": "G",
+   "text": "cabin",
+   "key": "cabin",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.657,
+   "end": 45.061
+  },
+  {
+   "seg": "G",
+   "text": "air",
+   "key": "air",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 45.061,
+   "end": 45.309
+  },
+  {
+   "seg": "G",
+   "text": "gets",
+   "key": "gets",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 45.309,
+   "end": 45.557
+  },
+  {
+   "seg": "G",
+   "text": "swapped",
+   "key": "swapped",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 45.557,
+   "end": 45.961
+  },
+  {
+   "seg": "G",
+   "text": "for",
+   "key": "for",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 45.961,
+   "end": 46.209
+  },
+  {
+   "seg": "G",
+   "text": "dry",
+   "key": "dry",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.209,
+   "end": 46.458
+  },
+  {
+   "seg": "G",
+   "text": "outside",
+   "key": "outside",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.458,
+   "end": 46.862
+  },
+  {
+   "seg": "G",
+   "text": "air.",
+   "key": "air",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 46.862,
+   "end": 47.11
+  },
+  {
+   "seg": "H",
+   "text": "Under",
+   "key": "under",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 47.7,
+   "end": 47.989
+  },
+  {
+   "seg": "H",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 47.989,
+   "end": 48.167
+  },
+  {
+   "seg": "H",
+   "text": "minute",
+   "key": "minute",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.167,
+   "end": 48.457
+  },
+  {
+   "seg": "H",
+   "text": "later",
+   "key": "later",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.457,
+   "end": 48.746
+  },
+  {
+   "seg": "H",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.746,
+   "end": 48.924
+  },
+  {
+   "seg": "H",
+   "text": "screen",
+   "key": "screen",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.924,
+   "end": 49.102
+  },
+  {
+   "seg": "H",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.102,
+   "end": 49.28
+  },
+  {
+   "seg": "H",
+   "text": "clear,",
+   "key": "clear",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 49.28,
+   "end": 49.458
+  },
+  {
+   "seg": "H",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.458,
+   "end": 49.636
+  },
+  {
+   "seg": "H",
+   "text": "you",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.636,
+   "end": 49.814
+  },
+  {
+   "seg": "H",
+   "text": "can",
+   "key": "can",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.814,
+   "end": 49.992
+  },
+  {
+   "seg": "H",
+   "text": "go.",
+   "key": "go",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 49.992,
+   "end": 50.17
+  },
+  {
+   "seg": "H",
+   "text": "Bonus:",
+   "key": "bonus",
+   "syl": 2,
+   "brk": 0.7,
+   "last": false,
+   "start": 50.64,
+   "end": 51.06
+  },
+  {
+   "seg": "H",
+   "text": "clean",
+   "key": "clean",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.24,
+   "end": 51.543
+  },
+  {
+   "seg": "H",
+   "text": "glass",
+   "key": "glass",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.543,
+   "end": 51.845
+  },
+  {
+   "seg": "H",
+   "text": "fogs",
+   "key": "fogs",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.845,
+   "end": 52.148
+  },
+  {
+   "seg": "H",
+   "text": "slower,",
+   "key": "slower",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 52.148,
+   "end": 52.64
+  },
+  {
+   "seg": "H",
+   "text": "because",
+   "key": "because",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.77,
+   "end": 53.085
+  },
+  {
+   "seg": "H",
+   "text": "dirt",
+   "key": "dirt",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.085,
+   "end": 53.278
+  },
+  {
+   "seg": "H",
+   "text": "gives",
+   "key": "gives",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.278,
+   "end": 53.593
+  },
+  {
+   "seg": "H",
+   "text": "droplets",
+   "key": "droplets",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.593,
+   "end": 53.907
+  },
+  {
+   "seg": "H",
+   "text": "something",
+   "key": "something",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.907,
+   "end": 54.343
+  },
+  {
+   "seg": "H",
+   "text": "to",
+   "key": "to",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 54.343,
+   "end": 54.536
+  },
+  {
+   "seg": "H",
+   "text": "grab.",
+   "key": "grab",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 54.536,
+   "end": 54.73
+  },
+  {
+   "seg": "I",
+   "text": "Wipe",
+   "key": "wipe",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 55.29,
+   "end": 55.459
+  },
+  {
+   "seg": "I",
+   "text": "it",
+   "key": "it",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 55.459,
+   "end": 55.628
+  },
+  {
+   "seg": "I",
+   "text": "with",
+   "key": "with",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 55.628,
+   "end": 55.797
+  },
+  {
+   "seg": "I",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 55.797,
+   "end": 55.966
+  },
+  {
+   "seg": "I",
+   "text": "hand,",
+   "key": "hand",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 55.966,
+   "end": 56.135
+  },
+  {
+   "seg": "I",
+   "text": "or",
+   "key": "or",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.135,
+   "end": 56.304
+  },
+  {
+   "seg": "I",
+   "text": "wait",
+   "key": "wait",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.304,
+   "end": 56.473
+  },
+  {
+   "seg": "I",
+   "text": "for",
+   "key": "for",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.473,
+   "end": 56.642
+  },
+  {
+   "seg": "I",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.642,
+   "end": 56.811
+  },
+  {
+   "seg": "I",
+   "text": "fan?",
+   "key": "fan",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 56.811,
+   "end": 56.98
+  },
+  {
+   "seg": "K",
+   "text": "Follow",
+   "key": "follow",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.33,
+   "end": 57.618
+  },
+  {
+   "seg": "K",
+   "text": "for",
+   "key": "for",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.618,
+   "end": 57.795
+  },
+  {
+   "seg": "K",
+   "text": "part",
+   "key": "part",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.795,
+   "end": 57.972
+  },
+  {
+   "seg": "K",
+   "text": "20!",
+   "key": "20",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 57.972,
+   "end": 58.26
+  }
+ ]
+}

@@ -28,5 +28,5 @@ for k,c in enumerate(chunks):
     if k+1<len(chunks): n=chunks[k+1][0]['a']-0.04; b=n if n-c[-1]['b']<0.5 else b
     txt=' '.join(w['w'] for w in c)
     col="\\c&H3FD2FF&" if any(x in txt.lower() for x in KEY) else ""
-    ev+="Dialogue: 0,%s,%s,Big,,0,0,0,,{\\q2\\pos(540,1745)%s\\fscx70\\fscy70\\t(0,80,\\fscx108\\fscy108)\\t(80,150,\\fscx100\\fscy100)}%s\n"%(ts(a),ts(b),col,txt)
+    ev+="Dialogue: 0,%s,%s,Big,,0,0,0,,{\\q2\\pos(540,1260)%s\\fscx70\\fscy70\\t(0,80,\\fscx108\\fscy108)\\t(80,150,\\fscx100\\fscy100)}%s\n"%(ts(a),ts(b),col,txt)
 open(os.path.join(ep,'subs.ass'),'w').write(hdr+ev); print(len(chunks),'chunks')

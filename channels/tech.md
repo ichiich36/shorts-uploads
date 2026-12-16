@@ -1,58 +1,124 @@
-# Tech – Satisfying-Simulationen & „What if“ (Kanal-Handbuch)
+# Tech – COLOR BATTLE (bunte Ball-Spiele im Neon-Ring) – Kanal-Handbuch
+
+> **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
 
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tech_growth_rules.md und
-tech_growth_log.csv NICHT lesen (Archiv; der 2-Stunden-Wächter ist abgeschaltet). Sparsam arbeiten (Claude-Limit).
+tech_growth_log.csv NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
+
+**Ali 10.12.: Kurswechsel.** Keine Wissens-, Physik- oder What-if-Videos mehr (What if #7 Wasser-Kugel gestrichen).
+Nur noch eine Serie: **COLOR BATTLE #N** (durchgehende Nummer, #13 ist die erste). Zuschauer wählen eine Farbe und fiebern mit.
 
 ## Kanal
 - Konto Technik200x@gmail.com. Englischer Text, **keine Stimme** (ElevenLabs nicht benutzen → 0 Credits).
-- Rhythmus: täglich 17:37 Berlin (geplante Aufgabe „Tech“), genau 1 Video pro Lauf.
-- Datei: `videos/Short_NN_<Name>.mp4` (NN = höchste Nummer + 1), 1080x1920, 30 fps, 25–40 s, -14 LUFS, Look beibehalten.
+- Rhythmus (Ali 13.12.): **2 Videos pro Tag**, getrennte geplante Aufgaben: 17:00 Berlin „Tech Spiel“ = Video 1 (dieses Handbuch, COLOR BATTLE),
+  10:00 Berlin „Tech Zen“ = Video 2 (ruhiges Musik-Video, Handbuch `channels/tech_zen.md`). Jeder Lauf baut genau 1 Video seines Formats.
+  Beide Videos sind klar verschieden: Video 1 laut/bunt/Spannung, Video 2 ruhig/3D/Melodie. Zen-Videos nicht „COLOR BATTLE“ nennen.
+- Datei: `videos/Short_NN_<Name>.mp4` (NN = höchste Nummer + 1), 1080x1920, 30 fps, 20–30 s, -14 LUFS.
 
 ## Ablauf
+0. Log unten: heute schon ein COLOR-BATTLE-Video gepostet (Zen-Videos zählen nicht, die haben ein eigenes Log) → nichts tun, kurz melden.
+   `git pull`, Abschnitt „Nachrichten“ in `CLAUDE_AUSTAUSCH.md` lesen (zweite Claude im selben Repo).
 1. `tech_queue.txt`: erste Zeile = fertiges Video → posten (Schritt 4), Zeile löschen.
-   Steht dort „NOCH NICHT POSTEN (Nutzer gibt frei)“ → überspringen, nicht posten.
-2. Sonst NEUES Video, abwechselnd (Typ des letzten Videos steht unten im Log):
-   - **What if:** Frage, die noch nicht in `whatif_done.md` steht. Muster `tools/tech/jump.py` (neuestes) bzw. `stack.py`, `sunball.py`.
-     Zahlen per Python nachrechnen (`info`-Befehl im Generator), Schätzungen kennzeichnen. Vergleiche immer **bildlich** als
-     Neon-Illustration, ~2,4 s Pause pro Vergleich zum Lesen. Danach Eintrag in whatif_done.md.
-   - **Simulation:** Muster `tools/tech/colorwar.py` (neuestes) bzw. `lastball.py`, `breaker.py`.
-     Neue Mechanik im Look von „Escape the Rings“ (Regenbogen-Neon-Ring). Seeds/Parameter per `scan` suchen, bis die
-     Ereignisse gleichmäßig verteilt sind und der Höhepunkt in den letzten 15 % liegt.
-   Generator nach `tools/tech/<name>.py` kopieren und umbauen, NICHT von Grund auf neu schreiben. Nur den Kopf
-   (Docstring, Parameter) und die Teile lesen, die geändert werden. Diese Muster haben `info`, `stills t…` und `build out.mp4`
-   (paralleles Rendern + Ton + 2-Pass-Loudnorm).
-3. 3–4 Standbilder prüfen (Checkliste), dann `python3 tools/tech/<name>.py build videos/Short_NN_<Name>.mp4`.
-   Committen, pushen (Konflikt: `git pull --rebase`).
-4. Posten mit `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<Datei>` – je genau 1×, bei Fehler 1× wiederholen:
-   - **YouTube techtbe24:** Make `scenarios_run` 8829688, responsive true, data {channel "tech", video_url, title (englisch,
-     Neugier + Emoji + #shorts, ≤ 60 Zeichen, ohne < >), description (Frage, Hashtags, ohne < >), privacy "public"}.
-   - **TikTok tech.nik4:** Buffer `create_post`, channelId 6b080aac8541f09ecbadb10f, schedulingType automatic, mode shareNow,
-     englische Caption: Hook · Mitmach-Frage · 5 Hashtags inkl. #fyp.
-   - **Instagram technik96:** Windsor `execute_action`, connector instagram, account 17841466978824968, action create_video_post,
-     share_to_feed true, Caption mit Frage + Hashtags inkl. #reels.
-5. Hier 1 Eintrag unter „Log“ (max. 2 Zeilen, Typ What if/Simulation angeben), nur die letzten 4 behalten. Committen, pushen.
-6. Meldung an den Nutzer (Deutsch, kurz): welches Video, Status pro Kanal.
+   Steht dort „NOCH NICHT POSTEN“ → überspringen. Freigabe ist nicht mehr nötig (Ali 12.12.): neue Videos sofort posten.
+2. Sonst NEUES Video **COLOR BATTLE #N** (N = letzte Nummer im Log + 1), Spiel nach „Ideen finden“ unten (eigene Idee,
+   NICHT die Ideenliste abarbeiten). Muster: neuester COLOR-BATTLE-Generator in `tools/tech/` (`cb_red.py` = Stil-Vorlage,
+   `cb_paint.py` = Flächen-Spiel). Generator kopieren und umbauen, NICHT von Grund auf neu schreiben, Look-Helfer aus
+   `cb_red.py` importieren. Nur Kopf und geänderte Teile lesen.
+   Generatoren haben `scan SEED…`, `info`, `stills t…` und `build out.mp4` (paralleles Rendern + Ton + 2-Pass-Loudnorm).
+   **Vor dem Rendern** kurzer Plan im Docstring: Hook, Steigerungen (alle 4–6 s), Finale, Gewinner.
+   Seeds per `scan`: Ereignisse gleichmäßig, Ausgang nicht vorhersehbar (mal fliegt der Favorit früh raus, mal Comeback),
+   Höhepunkt in den letzten 15 %. Möglichst einen Ball gewinnen lassen, der in der Saison-Tabelle hinten liegt.
+3. 4 Standbilder prüfen (Selbstprüfung unten), dann `python3 tools/tech/<name>.py build videos/Short_NN_<Name>.mp4`.
+   Sieg in `tech_season.json` eintragen. Committen, pushen (Konflikt: `git pull --rebase`).
+4. Posten (Ali 09.12.: **alles über Buffer**, Key aus Env `BUFFER_KEY_TECH`; kein Make, kein Windsor):
+   `post.json` in /tmp schreiben: {"niche": "tech", "file": "<Datei>", "thumb": <ms stärkstes Bild>, "tiktok": "<Caption>",
+   "yt_title": "<Hook + Emoji + #shorts, ≤ 60 Zeichen, ohne < >>", "yt_desc": "<Text + Hashtags, ohne < >>", "ig": "<Caption + #reels>"}
+   → `python3 tools/buffer_post.py /tmp/post.json` (postet TikTok + YouTube + Instagram je genau 1× öffentlich, zeigt Status + Links).
+   Bei Fehler nicht blind wiederholen, erst Status prüfen. Nie ein schon gepostetes Video erneut posten (auch nicht als Test).
+   Titel: „COLOR BATTLE #N: <Spiel> 🔴 Pick your color! #shorts“. Captions: Hook · „Which color did you pick? 👇“ ·
+   5 Hashtags inkl. #fyp; IG dieselbe Frage + Hashtags inkl. #reels.
+5. Hier 1 Eintrag unter „Log“ (max. 2 Zeilen: #N, Spiel, Generator, Gewinner), nur die letzten 4 behalten. Committen, pushen.
+6. Meldung an den Nutzer (Deutsch, kurz): welches Video, Gewinner, Status pro Kanal.
 
-## Checkliste Standbilder
-- Frame 0: Bewegung + Hook-Text + Mitmach-Zeile („Pick a color 👇“, „Guess the time 👇“, „Guess how high it goes 👇“).
-- Sichtbarer Fortschritt (Zähler, „RINGS LEFT 3“, HP), alle 3–5 s ein Ereignis, Höhepunkt in den letzten 15 %.
-- Zähler/Text im sicheren Bereich (nicht obere 11 % / untere 22 %), dunkel hinterlegt, nichts verdeckt.
-- Ende: Ergebnis + 1 s Teaser des nächsten Videos + „Follow for #N+1“, letzte 0,5 s blenden in Bild 0 (Loop).
+## Stil (fest, Vorlage = Short_22 / COLOR BATTLE #13, Ali 10.12.)
+Pro Folge darf sich ändern: Spielregel, Form der Arena, Hindernisse, Effekte. Immer gleich: Look, Besetzung, Aufbau.
+- Dunkler, fast schwarzer Hintergrund mit leichter Vignette (`cb_red.BG`).
+- Alles leuchtet (Neon-Glow): weißer Ring/Arena, knallrote Gefahr, farbige Bälle mit Leuchtschweif, Funken beim Abprallen.
+- Flaches 2D: keine Texturen, kein 3D, keine Fotos.
+- Feste Besetzung Sunny, Pinky, Minty, Sky, Grape, Tangy: runde Gesichter mit Punktaugen, die reagieren
+  (Augen groß bei Gefahr, Jubel beim Sieg, X-Augen wenn raus) – `cb_red.draw_face`.
+- Schrift: dicke, fette Großbuchstaben in Weiß (Inter Display Black), oben kleine gelbe Kopfzeile „COLOR BATTLE #N“.
+- Unten die Leiste mit allen 6 Gesichtern und Namen in ihrer Farbe.
+
+## Regeln für jedes Video (Ali 10.12.)
+**Besetzung:** immer dieselben 6 Bälle mit Namen und kleinen Gesichtern (Augen werden bei Gefahr groß, Jubel beim Sieg),
+Namen/Farben/Siege in `tech_season.json`. Kein roter Ball: Rot heißt immer nur Gefahr.
+**Hook:** Bild 0 schon in Bewegung, Beinahe-Treffer in den ersten 2 s. Groß oben „PICK YOUR COLOR“ (max. 4 Wörter).
+Regel ohne Lesen verständlich: Gefahr knallrot, glüht, pulsiert, passiert in den ersten 3 s einmal sichtbar.
+**Layout 9:16:** Ring ≈ 90 % der Bildbreite, etwas über der Mitte. Darunter große Leiste mit allen 6 Bällen + Namen,
+Ausgeschiedene grau/zerbrochen. Unten 15–20 % frei (TikTok/Shorts-UI), rechter Rand ohne Wichtiges.
+**Text:** max. ~5 Wörter gleichzeitig, groß, nie über den Bällen. Ausscheiden: kurzes Label am Ball („SKY OUT“) 1 s oder
+oben in der Statuszeile.
+**Look:** Ring neutral weiß/silbern leuchtend (oder eine Farbe, die kein Ball hat), nie Regenbogen in Ballfarben.
+Viel Glow, Leuchtspuren hinter den Bällen, Partikel beim Abprallen. Satisfying.
+**Spannung:** alle 4–6 s Steigerung (schneller, Ring schrumpft, neue Gefahr). Slow-Motion + leichter Zoom bei jedem
+Ausscheiden und im Finale, Beinahe-Treffer zeigen.
+**Ende:** letzte 2–3 s nur der Gewinner: groß im Ring, Name, „SUNNY WINS!“, Konfetti. Danach ~1 s Saison-Tabelle
+(„SEASON 1: Sunny 3 · Pinky 2 …“) + „Which color did you pick? 👇“. KEIN Teaser im Ring, kein Teaser für andere
+Formate, kein „Follow for #N“. Letztes Bild geht nahtlos in Bild 0 über (Loop).
+**Ton:** Wandtreffer = Ton aus Pentatonik, Pop beim Ausscheiden, Ticken/Herzschlag im Finale, Jubel beim Sieg.
+
+## Zuschauer-Regeln (Ali 15.12.: „Nimm das, was du empfiehlst“, Analyse `channels/tech_zuschauer_analyse.md`)
+Gelten vor den älteren Regeln oben, wo sie sich widersprechen.
+- **Melodie statt Klimpern:** Wandtreffer spielen nacheinander die Noten eines bekannten, gemeinfreien Lieds (Ode an die Freude,
+  In der Halle des Bergkönigs, Für Elise, Türkischer Marsch, Can-Can …): egal welcher Ball trifft, es kommt die nächste Note.
+  Echte Klavier-Samples aus `tools/audio/piano_samples/` (Laden/Tonhöhe: `melody_drop.piano(midi, dauer)`), Credit in die YouTube-Beschreibung:
+  „Piano samples: Salamander Grand Piano (CC BY 3.0)“.
+- **Physik mit Gewicht:** Schwerkraft nach unten im Ring (Bälle hüpfen, statt zu treiben), Aufprall verliert etwas Energie, Abprallwinkel = Einfallswinkel.
+- **Groß:** Bälle mindestens 7 % der Bildbreite (Radius ≥ 38 px), höchstens 6 Bälle, Gesichter müssen am Handy lesbar sein.
+- **Sieg als Moment, nicht als Tabelle:** keine Prozent- oder Punkte-Leiste. Wer gewinnt, muss man im Bild sehen (letzter im Ring, erster im Ziel, größter …).
+- **Hook als Frage** (max. 4 Wörter), z. B. „WHO ESCAPES FIRST?“, statt nur „PICK YOUR COLOR“. Länge 18–22 s.
+
+## Selbstprüfung (Standbilder: Hook, Mitte, Finale, Sieg)
+- Gefahr knallrot und sofort verständlich? Kein roter Ball, kein roter Ring?
+- Liegt Text über der Action? Mehr als ~5 Wörter gleichzeitig?
+- Gewinner klar zu sehen, mit Namen? Ring ≈ 90 % breit? Unten 15–20 % frei? Loop sauber?
+
+## Ideen finden (Ali 10.12., bei JEDER neuen Folge)
+1. Mindestens 8 eigene Spielideen ausdenken (Denkanstöße: Kinder-/Pausenhofspiele, Sport, Brett- und Partyspiele auf Bälle
+   übertragen; Prinzipien kombinieren: ausscheiden, sammeln, Fläche erobern, Wettrennen, wachsen, verwandeln, Teams,
+   Kettenreaktionen; Arena ändern: Formen, mehrere Ringe, Lücken, drehende Teile, schrumpfend/wachsend; Twists: Power-ups,
+   Schild, Schwerkraft dreht sich, Farbtausch, Regel ändert sich mitten im Spiel; Figuren: Rivalitäten, Teams, Außenseiter, Revanche).
+2. Jede kurz bewerten: Regel in 2 s ohne Text verständlich und in ≤ 6 Wörtern beschreibbar? Farbe wählen + mitfiebern?
+   Beinahe-Momente, Steigerung, Wendungen? Schön (Muster, Farben, Leuchten, Partikel) und gut hörbar? Klarer Gewinner?
+   Deutlich anders als die letzten 3 Folgen (nicht schon wieder „berührt X = raus“)?
+3. Die beste nehmen, die übrigen guten unten in die Ideenliste schreiben.
+4. Bei der Meldung an Ali in 1 Satz sagen, welche Idee und warum.
+
+## Abwechslung
+- **Ali 13.12.: die letzten 3 Tage waren zu ähnlich. Abwechslung ist Pflicht.** Vor dem Ideenfinden `tech_ideen_log.md` lesen: Dort steht je Tag Spielidee, Grundmechanik, Arena und Twist. Neue Folge muss sich in Grundmechanik UND Arena/Setup von den letzten 3 Einträgen unterscheiden (nicht nur Farbe/Zahlen). Wechsel zwischen Regel, Arena-Form, Hindernissen, Teams, Ziel (ausscheiden, sammeln, erobern, Rennen, Kettenreaktion …).
+- Gleich bleiben: die 6 Gesichter/Namen/Farben, Look, Aufbau, Saison-Tabelle. Alles andere darf und soll wechseln.
+- Nach dem Bau eine Zeile in `tech_ideen_log.md` (Datum, #N, Idee, Grundmechanik, Arena, Twist), damit sie nicht kopiert wird.
+- Nie zweimal hintereinander dieselbe Grundmechanik (Grundmechanik steht im Log).
+- Gut gelaufene Spiele dürfen später als „2.0“ zurückkommen, aber mit neuem Twist.
+- Wenn Zahlen erreichbar sind (Buffer-Analytics): schauen, welche Folgen am längsten angeschaut wurden, daraus lernen.
+- Figuren weiterentwickeln: kleine Eigenheiten, Running Gags, Rivalitäten (in `tech_season.json` unter "lore" notieren).
+
+## Ideenliste (Vorrat, kein Fahrplan)
+- Alis Beispiele 10.12.: Multiply, Grow & Eat, Ring Escape, Trail Battle, Fire vs Water vs Plant.
+- Bisherige Grundmechaniken: #13 Ausscheiden (rote Zonen), #14 Fläche erobern (Paint War), #15 Wachsen/Sammeln (Grow & Eat), #16 Zone halten, #17 Ausbrechen (Ring Escape).
+- Offene Ideen 15.12.: Plinko-Rennen in Zielfächer, Basketball-Korb (erster 3 Körbe), Heißer Kartoffel-Bombe (wird bei Berührung weitergegeben), Turm-Sprung nach oben, Farbtausch-Infektion (Teams), schrumpfende Plattform mit Schwerkraft.
 
 ## Was funktioniert
-- Bestes Video mit Abstand: „Escape the Rings“ (Short_05, 3.688 TikTok-Aufrufe) → Ring-Mechaniken bevorzugen.
-- Jeder Treffer = eigener Ton (Pentatonik oder gemeinfreie Melodie, z. B. Grieg) → Musik entsteht aus der Simulation.
-- „Wachsende Lücke mit Reset“ statt fester Lücke → gleichmäßiges Tempo statt langer Pausen.
-- Mindest-Abprallwinkel 25° verhindert „Wand-Reiten“. Regel in den ersten 2 s mit Popups erklären („+2“, „−1“).
-- Stimme nur als kurzes Wort-Meme (z. B. „Egg.“ 1× generieren, Rest lokal pitchen) – nur auf Wunsch des Nutzers.
-- **Ab 07.12. (Geld-Check):** viele Aufrufe, kaum Follower (0,04 %; Autos-Serie 0,63 %) → Folgen-Format: „What if #N“ bzw.
-  „Simulation #N“ in Titel + Bild 0 (nächste: What if #6 = Gold-Würfel, Simulation #11), Ende mit Teaser + „Follow for #N+1“. Das
-  angekündigte Thema im Log als „Nächstes: …“ notieren und im nächsten Lauf so umsetzen. Zweiter Hit: What if Erdloch (3.770).
+- Ring-Mechaniken („Escape the Rings“, Short_05, 3.688 TikTok-Aufrufe). Jeder Treffer = eigener Ton.
+- „Wachsende Lücke mit Reset“ statt fester Lücke; Mindest-Abprallwinkel 25° gegen „Wand-Reiten“.
+- Viele Aufrufe, kaum Follower → feste Figuren + Saison-Tabelle + Kommentar-Frage statt Nummern-Teaser.
+- **Test ab 14.12. (Geld-Check):** ~20 s statt 26–30 s, erstes Ausscheiden bis Sekunde 3. TikTok-Zuschauer sehen zuletzt
+  Ø nur 4,6–5,5 s (frühe Hits 9–10 s).
+- Ali (08.12.): Synth-Sounds klingen künstlich → echte Aufnahmen aus `tools/audio/` (`sfxlib.py`), sobald der Ordner auf `main` liegt.
 
 ## Log (neueste unten, max. 4)
-- 2026-12-05 Short_16 Trillion Dollar Stack (What if, stack.py). Short_14 Huss Chaos + Short_15 Egg Breaker warten auf Freigabe.
-- 2026-12-05 Handbuch eingeführt. Nächstes neues Video: **Simulation**.
-- 2026-12-06 Short_17 Color War (Simulation, colorwar.py, SEED=7, 29 s): YouTube Make success, TikTok Buffer sending,
-  Instagram Reel 17982742007979376. Nächstes neues Video: **What if**.
-- 2026-12-07 Short_18 Jump on Other Worlds (What if #5, jump.py, 32 s): YouTube Make success, TikTok Buffer sending,
-  Instagram Reel 18357177676284942. Nächstes neues Video: **Simulation #11**; nächstes What if: **#6 alles Gold als Würfel** (im Video angekündigt).
+- 2026-12-12 20:19 #14 Paint War (Short_23, cb_paint.py, Gewinner SKY) nach Alis Freigabe über Buffer gepostet (YouTube rE3dVmEvpGg). Ali 12.12.: nicht mehr auf Freigabe warten, direkt posten.
+- 2026-12-13 #15 Grow & Eat (Short_24, cb_grow.py SEED=8, Grundmechanik wachsen/sammeln, Gewinner MINTY) gebaut und gepostet.
+- 2026-12-14 18:56 #16 King of the Zone (Short_25, cb_zone.py SEED=47, Grundmechanik Zone halten, Gewinner PINKY) über Buffer: YouTube 1k9jV5seJ_k, IG Reel Dg8CQ4JRs8t, TikTok „sending“. Achtung: "file" in post.json OHNE "videos/" (Script hängt es selbst an).
+- 2026-12-15 17:20 #17 Ring Escape (Short_26, cb_escape.py SEED=22, Grundmechanik Ausbrechen/Wettrennen nach außen, 3 verschachtelte Ringe, Gewinner SUNNY) über Buffer: TikTok + IG „sending“, YouTube abgelehnt (Tageslimit, nicht wiederholt).

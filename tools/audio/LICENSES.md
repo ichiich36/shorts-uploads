@@ -7,6 +7,13 @@ Falls YouTube trotzdem einen Content-ID-Anspruch auf ein Musikstück meldet: Pix
 
 Geladen am 08.12.2026.
 
+<<<<<<< HEAD
+=======
+**GESPERRT (Content ID):** `music/documentary/01_history_documentary.mp3` (leberch) – am 14./15.12.2026 von YouTube als
+„Ancient Monuments – LowMile“ (We Are Era Music AB) erkannt, Autos Teil 14 weltweit blockiert. `sfxlib` (py + js) überspringt die Datei.
+Jeder Pixabay-Musiktrack kann so von Dritten registriert sein: Musik nur leise und wo nötig; Autos nutzt keine Musik mehr.
+
+>>>>>>> origin/main
 | Datei | Titel | Urheber | Quelle | Lizenz |
 |---|---|---|---|---|
 | sfx/whoosh/01_whoosh_bright_panning_6.mp3 | Whoosh Bright Panning 6 | SoundReality | https://pixabay.com/sound-effects/film-special-effects-whoosh-bright-panning-6-620360/ | Pixabay Content License |
@@ -154,3 +161,11 @@ Geladen am 08.12.2026.
 | music/space/02_space_ambient.mp3 | Space Ambient | APALONBeats | https://pixabay.com/music/ambient-space-ambient-633758/ | Pixabay Content License |
 | music/lofi/01_chill_lofi.mp3 | Chill Lofi | ZephiraMusic | https://pixabay.com/music/lofi-chill-lofi-585360/ | Pixabay Content License |
 | music/lofi/02_lofi_chill.mp3 | Lofi Chill | ZephiraMusic | https://pixabay.com/music/lofi-lofi-chill-612445/ | Pixabay Content License |
+<<<<<<< HEAD
+=======
+
+## piano_samples/ (tools/tech/melody_drop.py)
+| Dateien | Quelle | Lizenz |
+|---|---|---|
+| piano_samples/*.mp3 (A1 … A5) | Salamander Grand Piano, via https://github.com/nbrosowsky/tonejs-instruments (samples/piano) | CC BY 3.0 – Credit in der Beschreibung: "Piano samples: Salamander Grand Piano (CC BY 3.0)" |
+>>>>>>> origin/main

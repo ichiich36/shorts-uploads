@@ -1,44 +1,90 @@
 # FactPulse – „How Cars Work“ (Kanal-Handbuch)
 
+> **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
+
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md und
-render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten: Claude-Wochenlimit und ElevenLabs-Credits sind knapp.
+render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
+
+> **14.12. Ali:** Der neue Blueprint/Bilderbuch-Stil passt bei Autos NICHT („scheint nicht so gut zu sein“). Autos bleibt im **alten Design** (`tools/cars/render.py`).
+> Stimme aber **Gemini TTS Puck** mit Key `GEMINI_KEY_ATUO_DMAX`, **kein ElevenLabs mehr**. `tools/cars_explainer/` ist nur Archiv (Probe).
 
 ## Kanal
 - Konto dmax04105@gmail.com. Englisch, professionell, keine Gags. Serie, jede Folge alleine verständlich.
-- Rhythmus: Mo/Mi/Fr 18:38 Berlin (geplante Aufgabe „Autos“). Pro Tag höchstens 1 Teil.
-- Stimme Todd `g14YnDYCsy3k7XLlcKlO`, `eleven_v4`, generations_count 1, Flow `xot9linTH2GumUUt2pV3`. Nie ein zweiter Take.
+- Rhythmus: **täglich** 18:38 Berlin (geplante Aufgabe „Autos“, Ali 11.12.: jeder Kanal postet jeden Tag). Genau 1 Teil pro Tag.
+- Stimme: **Gemini TTS, Stimme Puck**, Modell `gemini-3.8-flash-tts` (Kontingent leer → `gemini-3.1-flash-tts-preview`), Key `GEMINI_KEY_ATUO_DMAX` (nie ausgeben). Max. 2 Aufrufe pro Video. ElevenLabs/Todd nicht mehr benutzen.
 - Datei: `videos/HowCarsWork_PartN_<Topic>.mp4`, 1080x1920, 30 fps, 65–70 s (TikTok zahlt nur > 1 min).
 
 ## Serienplan
 1 Engine ✓ · 2 Manual gearbox ✓ · 3 Automatic ✓ · 4 Differential ✓ · 5 Brakes ✓ · 6 Steering ✓ · 7 Suspension ✓ ·
-8 Turbocharger ✓ · 9 Electric motor · 10 EV battery · 11 ABS · 12 Airbags · 13 Cooling system · 14 Fuel injection · 15 Hybrid
-Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier das ✓ setzen.
+8 Turbocharger ✓ · 9 Electric motor ✓ · 10 EV battery ✓ · 11 ABS ✓ · 12 Airbags ✓ · 13 Cooling system ✓ · 14 Fuel injection ✓ · 15 Hybrid ✓ (YouTube fehlt)
+**17 Engine oil ist schon FERTIG** (`videos/HowCarsWork_Part17_EngineOil.mp4`, Vorlage für den neuen Enthusiasten-Stil, Ali 15.12. abgenommen).
+**Ab Teil 16 (Vorschlag Geld-Check 13.12., Ali kann ändern):** 16 Why do brakes squeal? · 17 Why does your engine need oil? ·
+18 Why does a manual car stall? (clutch) · 19 Why do your windows fog up? · 20 Why does your car pull to one side?
+Teil N = höchste Nummer **mit ✓ im Serienplan** + 1 (nicht nach Dateien in videos/ zählen, Teil 17 liegt dort schon).
+Nach dem Posten hier das ✓ setzen. **Nach dem Posten von Teil 16:** Zeile `HowCarsWork_Part17_EngineOil.mp4` in `cars_queue.txt` eintragen (postet der nächste Lauf), Teil 17 dann ✓.
+**Vorproduziert 16.12. (Übergabe):** Teil 18 Abwürgen (`videos/HowCarsWork_Part18_WhyCarsStall.mp4`, Stil-Mix, Quellcode tools/cars_stall/), Teil 19 Beschlagene Scheiben (`videos/HowCarsWork_Part19_FoggedWindows.mp4`, Stil-Mix, tools/cars_fog/), Teil 20 Pull (`videos/HowCarsWork_Part20_PullsToOneSide.mp4`) und Teil 21 ESP (`videos/HowCarsWork_Part21_ESP.mp4`, Stil-Mix) sind fertig.
+Reihenfolge: 16 (Lauf baut) → 17 → 18 → 19 → 20 → 21 (je aus `cars_queue.txt`, ein Teil pro Tag, nach dem Posten die nächste Datei eintragen). Danach neu bauen ab 22 (immer im Stil-Mix, siehe unten).
+Die Regel „höchste ✓ + 1“ gilt wieder ab 22.
+
+## Musik: KEINE (15.12.)
+Teil 14 wurde auf YouTube **weltweit gesperrt**: Content-ID-Anspruch „Ancient Monuments – LowMile“ (We Are Era Music AB) auf das Musikbett
+`tools/audio/music/documentary/01_history_documentary.mp3` (Pixabay, lief seit Teil 11 unter jeder Folge). Darum:
+- Autos hat **kein Musikbett** mehr: nur Stimme + echte Effekte + Motorgeräusch (`tools/cars/sfx.py` setzt `MU` auf 0, nicht ändern).
+- Keine Bibliotheks-Musik und keine Buffer-/TikTok-/Instagram-Musik zufügen. Der gesperrte Track ist in `sfxlib` blockiert (`BLOCKED_MUSIC`).
+- Teil 15 und 17 in `videos/` sind schon ohne Musik neu gemischt (Bild unverändert).
+
+## Stil für Auto-Fans (Ali 15.12., gilt ab Teil 16)
+Zuschauer = Auto-Enthusiast, der weiß, wie ein Motor aussieht. Vorlage: Teil 17 (`tools/cars/render.py`).
+- **Echte Bauteile statt Symbolkästen.** Motor = Schnitt mit Kolben + Ringen, Pleuel, Kurbelwelle + Gegengewicht, Nocken, Ventilen + Federn, Ölwanne
+  (`engine()` + Kamera `V`/`cam()` in render.py wiederverwenden). Bremse = Scheibe, Sattel, Beläge, Kolben; Kupplung = Schwungrad, Scheibe, Druckplatte usw.
+  Bewegung physikalisch richtig (Kurbeltrieb, Übersetzungen); Zeitlupe/Übertreibung ehrlich beschriften („SLOW MOTION“, „NOT TO SCALE“).
+- **Bild füllen:** Hauptbauteil ~80 % der Breite, Kamera zoomt per `CAM_KEYS` auf das Detail, über das gerade gesprochen wird (`clip_top()` hält die Titelzone frei).
+- **Fachzahlen pro Folge (mind. 4)**, auf dem Wort: RPM, PSI/bar, °F, MPH, mm, ms; live gerechnet wo möglich. Fakten prüfen, Fans merken Fehler.
+- **Hook = Problem/Schaden** (Motor frisst sich fest, Bremse glüht, Motor würgt ab) mit Ton, nicht nur eine Frage.
+- Fachbegriffe benutzen und kurz erklären (TDC, Wastegate, Lambda …), keine Kinder-Bilder („two hearts“).
+- **Kommentar-Frage = Fan-Streitfrage** (0W-20 vs 5W-30, Handschalter vs Automatik, Keramik vs Stahl), nicht „Ever …?“.
+- Ein-/Ausblenden immer mit echter Transparenz: `fade_draw()` bzw. `chip/counter/readout` mit k (machen das jetzt selbst). Nie Farbe×k auf dunkle Füllung (ergab schwarze Kästen).
+- Stimme: im AUDIO PROFILE „Confident male car enthusiast and mechanic talking to fellow gearheads“, Style „energetic, precise, genuinely fascinated by engines“.
+
+## Stil-Mix: Straße + Technik in 3D (Ali 15.12., PFLICHT in jeder Folge, ohne dass Ali es extra sagt)
+- **Hauptteil bleibt immer der alte Stil** (`tools/cars/render.py`). Einzelne Szenen wechseln den Look:
+  - **Auf der Straße** (Fahrmanöver, Verkehr, Autobahn): Tilt-Shift-Miniatur (Spielzeug-Diorama, Sonne, navy Schatten,
+    schmales Schärfeband, Drauf- und Schrägsicht, Markierungen als Leuchtlinsen im Asphalt, nie Straßenperspektive).
+  - **Komplexe Mechanik** (was im Bauteil passiert): Cel-Shading-Cutaway (heller Grund, Toon-Shading, Konturen,
+    Farbe nach Baugruppe, Flüssigkeit/Kraft fließt sichtbar, ehrliche Zeitlupe).
+- **Nie im Vollbild**, sondern in einem **abgerundeten Rahmen** (x 50–1030, y 455–1395) auf dem **alten Hintergrund**.
+  Kopfzeile, Badge und Untertitel bleiben. Rahmen blendet auf und zu, Draufsicht innen und außen im gleichen Maßstab (48 px/m).
+- **Jede Folge:** Hook = die ersten ~5 s 3D-Szene im Rahmen (Rahmen schließt bei „Part N“) **plus 1–2 Stil-Mix-Szenen**
+  bei der wichtigsten Erklärung. Fehlt das, ist die Folge nicht fertig.
+- Vorlagen + Anleitung: `tools/cars_esp/README.md` (Teil 21 ESP: Tilt-Shift + Cel), `tools/cars_pull/` (Teil 20 Pull).
+  Für eine neue Folge den Ordner kopieren (statt `tools/cars`), Szenen/Wortzeiten tauschen. 3D-Rendern ~10 Min.
 
 ## Ablauf
-0. Buffer `list_posts` (Kanal 6b0812458541f09ecbadfdb0, status sent, ab heute 00:00 Berlin): heute schon gepostet → nichts tun, melden.
-1. Credits: ElevenLabs `account_get_usage`. Übrig < (Voice-Videos bis Reset × 1.000) → auslassen und melden.
+0. Log unten: heute schon gepostet → nichts tun, kurz melden.
+1. Liegt in `cars_queue.txt` ein Video: nur das posten (Schritt 7), Zeile danach löschen.
 2. `tools/cars/script.py`: nur SEGMENTS ersetzen (+ NUM_SYL für Zahlen, SYL_OVERRIDE für Abkürzungen).
    A Hook-Frage + „Part N of our car series.“ … K Teaser Teil N+1 + „Follow for part N+1!“.
    **~1.000 Zeichen** (≈ 165–180 Wörter). Zahlen als Ziffern. `python3 script.py x` zeigt Zeichen + Text. Fakten kurz prüfen.
-3. ElevenLabs `creative_generate_speech` (Werte oben, prompt = Text aus Schritt 2) → `creative_get_generations`
-   → full_res_url mit curl nach `tools/cars/voice.mp3`.
-4. `tools/cars/render.py` umbauen. NICHT komplett lesen: nur Zeilen 1–160 (Setup, Wortzeiten `ws(seg, key)`, BADGES,
-   Titel, Follow) und ab `SCENES = ` bis Ende (render_core, Labels, Loop, main). Helfer per `grep -n '^def ' render.py common.py _parts.py`.
+3. Stimme: `python3 tools/cars_explainer/vorlage/tts.py /tmp/prompt.txt /tmp/voice.wav gemini-3.8-flash-tts Puck`.
+   prompt.txt = Kopf aus `tools/cars_explainer/vorlage/prompt.txt` (AUDIO PROFILE / DIRECTOR'S NOTES), aber statt „two-second pause“:
+   „Natural short pauses between sentences, no long breaks.“, dann `#### TRANSCRIPT` + alle Segmente als ein Absatz.
+   → `ffmpeg -i /tmp/voice.wav -c:a libmp3lame -q:a 2 tools/cars/voice.mp3`. Puck ≈ 15,4 Zeichen/s → ~900 Zeichen = 58 s Stimme (OUTRO füllt auf 63,5 s).
+   Prüfen, dass er nur den Text liest (Anfang + Ende anhören/transkribieren).
+4. **Stil-Mix-Vorlage** (`tools/cars_esp` oder `tools/cars_pull`, siehe oben) in einen neuen Ordner kopieren und dort `render.py` umbauen (gleicher Aufbau wie `tools/cars/render.py`). NICHT komplett lesen: nur Zeilen 1–130 (Setup, Wortzeiten `ws(seg, key)`, BADGES,
+   Titel, Follow) und ab `# ---- engine cutaway` bis Ende (Motor-Schnitt, Kamera, Szenen, render_core, Loop, main). Helfer per `grep -n '^def ' render.py common.py _parts.py`.
    Nur Wortzeiten, Szenen-Funktionen, SCENES, BADGES, LABELS, Titel/Teaser-Texte ersetzen. **Design bleibt.**
    `sfx.py` auf die neuen Wortzeiten anpassen (Struktur bleibt).
 5. `cd tools/cars && python3 align.py voice.mp3 && python3 render.py stills <6–8 Zeitpunkte>` → Standbilder prüfen (Checkliste).
 6. `python3 tools/build.py tools/cars videos/HowCarsWork_PartN_<Topic>.mp4` (rendert parallel, Ton, -14 LUFS, prüft > 62 s;
    zu kurz → OUTRO in render.py erhöhen, nicht mehr Text). Committen, pushen (Konflikt: `git pull --rebase`).
-7. Posten mit `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<Datei>` – je genau 1×, bei Fehler 1× wiederholen:
-   - **TikTok factpulse084:** Buffer `create_post`, channelId 6b0812458541f09ecbadfdb0, schedulingType automatic, mode shareNow,
-     metadata.tiktok {title, isAiGenerated true}. Caption: Hook-Frage · „Part N of How Cars Work 🚗“ · Erlebnis-Frage · ~9 Hashtags inkl. #howcarswork #cars #fyp.
-   - **YouTube FactPulse90:** Make `scenarios_run` 8829633, responsive true, data {video_url, title (Hook + Emoji + #shorts, ≤ 60 Zeichen, ohne < >),
-     description (Part N, Teaser, Frage, Hashtags, ohne < >), privacy "public"}. Fallback: 8829688 mit channel "autos".
-   - **Instagram fact.pulse90:** Windsor `execute_action`, connector instagram, account 17841438794736046, action create_video_post,
-     share_to_feed true, thumb_offset ≈ 14000–15500 (stärkstes Bild). Caption mit Hook, „Part N of How Cars Work 🚗“, „Follow for part N+1!“, #reels.
-     Danach Zeile „N <Datum>“ an `posted_instagram_cars.txt`.
+7. Posten (Ali 09.12.: **alles über Buffer**, ein Buffer-Konto pro Nische, Key aus Env `BUFFER_KEY_FACTPULSE`; kein Make, kein Windsor mehr):
+   `post.json` in /tmp schreiben: {"niche": "cars", "file": "<Datei>", "thumb": <ms stärkstes Bild>, "tiktok": "<Caption>",
+   "yt_title": "<Hook + Emoji + #shorts, ≤ 60 Zeichen, ohne < >>", "yt_desc": "<Text + Hashtags, ohne < >>", "ig": "<Caption + #reels>"}
+   → `python3 tools/buffer_post.py /tmp/post.json` (postet TikTok + YouTube + Instagram je genau 1× öffentlich, zeigt danach Status + Links).
+   Bei Fehler nicht blind wiederholen, erst Status prüfen. Nie ein schon gepostetes Video erneut posten (auch nicht als Test).
+   Captions: Hook-Frage · „Part N of How Cars Work 🚗“ · Fan-Streitfrage · ~9 Hashtags inkl. #howcarswork #cars #fyp; IG mit „Follow for part N+1!“ + #reels.
 8. Hier: ✓ im Serienplan + 1 Eintrag unter „Log“ (max. 3 Zeilen), nur die letzten 3 Einträge behalten. Committen, pushen.
-9. Meldung an den Nutzer (Deutsch, kurz): Thema, Dauer, Status pro Kanal, Credits.
+9. Meldung an den Nutzer (Deutsch, kurz): Thema, Dauer, Status pro Kanal.
 
 ## Checkliste Standbilder
 - Frame 0: sofort Bewegung + Hook-Badge + laufender Zähler (kein leerer Start, kein Logo).
@@ -49,13 +95,15 @@ Teil N = höchste Nummer in `videos/HowCarsWork_Part*` + 1. Nach dem Posten hier
 ## Was funktioniert (aus den Zahlen, Teil 1–7)
 - Jede Folge wächst; Ø-Wiedergabe steigt mit stärkerem Frame-0-Hook + Live-Zählern (RPM, MPH, LB).
 - Fortschrittszeile, die eine Geschichte erzählt (Werte poppen auf dem Wort), + ein Aha-Moment (Gleichung/Vergleich).
-- Kommentar-Frage als 2 Karten im Outro (z. B. ONE HAND / BOTH HANDS) – Caption-Frage = Erlebnis-, keine Wissensfrage.
+- Kommentar-Frage als 2 Karten im Outro (ab 15.12. als Fan-Streitfrage, z. B. 0W-20 / 5W-30).
 - Loop-Ende (letzte 0,6 s blenden in Bild 0). Teaser zeigt das nächste Thema schon bildlich.
-- Todd ≈ 15,7–16,9 Zeichen/s → ~1.000 Zeichen = 62–64 s Stimme + 2 s Outro.
 - IG-Erstkommentar wird blockiert → nicht versuchen, Frage steht im Video.
+- **Ab 14.12. (Geld-Check):** Titel + Hook als Alltagsfrage „Why does your car …?“. Vorderräder/Turbo/Federung brachten
+  6,6–10,3 YouTube-Abos je 1.000 Aufrufe, die EV-Folgen bisher 2–3.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-04 Teil 7 Federung, 66,3 s, 990 Credits: Fortschrittszeile mit wechselnden Werten, Zeitlupe an der Schwelle. Danach 17.154 Credits übrig.
-- 2026-12-05 Handbuch + tools/build.py eingeführt (ein Befehl statt Einzelschritte).
-- 2026-12-07 Teil 8 Turbolader, 68,5 s, 1.005 Credits: wachsendes System-Schaubild (Turbo, Ladeluftkühler, Wastegate),
-  Lag-Graph, Auflösung 1,0 L + Turbo = 1,6 L. Cover 16,5 s (Turbo + Label). Danach 15.144 Credits übrig.
+- 2026-12-14 18:50 Teil 14 Fuel injection, 68,6 s, 498 Credits, über Buffer, echte Sounds: Hook Injektor sprüht in Zylinder, Gemisch-Balken, Vergaser vs. Einspritzung,
+  Pumpe + Rail (PSI), Spulenventil + Nebel, Computer 2 MS vs. Blinzeln, Sensoren, Pedal = längere Pulse. YouTube 4Cs2V1Kf5MU, TikTok + IG sending. ~7.320 Credits übrig.
+- 2026-12-14 22:50 Teil 15 Hybrid im ALTEN Design neu gebaut (63,5 s, erstmals Gemini Puck statt Todd), liegt in cars_queue.txt → postet der Lauf am 15.12.
+- 2026-12-15 18:45 Teil 15 Hybrid aus Warteschlange gepostet (63,5 s, Gemini Puck, ohne Musik). TikTok 7719586884275539239 ✓, IG Dg-lfbJOk7y ✓,
+  YouTube NICHT gepostet: Buffer LimitReached (1 YouTube-Post/Tag, heute schon belegt durch Teil-14-Neu-Upload 21:30). Ali 15.12.: Teil 15 auf YouTube auslassen, Teil 16 normal.

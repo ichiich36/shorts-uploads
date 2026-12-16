@@ -72,9 +72,21 @@ def sfx(cat, k=None, sr=SR, pitch=1.0):
     return x
 
 
+<<<<<<< HEAD
 def music(mood, dur, sr=SR, k=0, fade_in=0.8, fade_out=2.0, start=0.0):
     """Musikbett: Track `k` aus music/<mood>/, ab `start` s, auf `dur` s geloopt (Crossfade), mit Fades."""
     fs = files(mood, 'music')
+=======
+# Tracks with a YouTube Content ID claim: never use again (see LICENSES.md).
+BLOCKED_MUSIC = {
+    '01_history_documentary.mp3',  # 15.12.2026 claimed as "Ancient Monuments - LowMile" (We Are Era Music AB), Autos Part 14 blocked worldwide
+}
+
+
+def music(mood, dur, sr=SR, k=0, fade_in=0.8, fade_out=2.0, start=0.0):
+    """Musikbett: Track `k` aus music/<mood>/, ab `start` s, auf `dur` s geloopt (Crossfade), mit Fades."""
+    fs = [f for f in files(mood, 'music') if os.path.basename(f) not in BLOCKED_MUSIC]
+>>>>>>> origin/main
     if not fs:
         raise FileNotFoundError(f'keine Musik in {mood!r}; vorhanden: {list(categories("music"))}')
     x = _decode(fs[k % len(fs)], sr)[int(start * sr):]

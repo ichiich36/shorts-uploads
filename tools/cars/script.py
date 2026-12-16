@@ -1,18 +1,18 @@
-"""Narration script for 'How Cars Work - Part 8: Turbocharger' and timing helpers."""
+"""Narration script for 'How Cars Work - Part 17: Engine Oil' and timing helpers."""
 import json
 import re
 
 SEGMENTS = [
-    ("A", "How does a tiny engine make big-engine power? Part 8 of our car series."),
-    ("B", "Engines burn fuel, and every gram of gasoline needs about 15 grams of air. So more air means more power."),
-    ("C", "Normally, the pistons just suck air in. A turbocharger forces more in, using wasted energy: hot exhaust gas."),
-    ("D", "The exhaust spins a turbine, over 100,000 times a minute. A shaft links it to a second wheel on the intake side, the compressor."),
-    ("E", "The compressor squeezes fresh air into the cylinders. At 1 bar of boost, almost twice as much air fits inside."),
-    ("F", "But squeezing heats the air, and hot air is thin. So an intercooler cools it first, packing in even more oxygen."),
-    ("G", "Too much boost could damage the engine, so a valve called the wastegate lets extra exhaust bypass the turbine."),
-    ("H", "The catch: turbo lag. At low revs there's little exhaust, so the turbo needs a moment to spool up."),
-    ("I", "Still, that's how a 1-liter turbo can match a 1.6-liter engine without one."),
-    ("K", "Next: the electric motor, with full torque from a standstill. Follow for part 9!"),
+    ("A", "Why does your engine need oil? Part 17 of our car series."),
+    ("B", "At 6000 RPM, every piston stops and turns around 200 times a second, and hits 60 miles per hour in between."),
+    ("C", "Steel rubbing on steel at that speed would get red hot and seize the engine in minutes."),
+    ("D", "So a pump, driven by the crankshaft, pushes oil at about 50 PSI through the filter and tiny drillings in the block."),
+    ("E", "In the main bearings, the crank never touches metal. It floats on an oil film 10 times thinner than a human hair."),
+    ("F", "Oil also cools. Jets spray it under each piston, because the top of a piston can pass 500 degrees."),
+    ("G", "And it cleans. It grabs soot and metal dust, and the filter traps the big bits. That is why old oil turns black."),
+    ("H", "5W-30 means: flows like a thin 5 on a cold morning, and protects like a 30 when hot."),
+    ("I", "What is in your engine? 0W-20 or 5W-30?"),
+    ("K", "Next: why does a manual car stall? Follow for part 18!"),
 ]
 
 
@@ -20,10 +20,10 @@ def norm(w):
     return re.sub(r"[^a-z0-9'-]", "", w.lower())
 
 
-SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3}  # abbreviations are spoken letter by letter
+SYL_OVERRIDE = {"rpm": 3, "ev": 2, "abs": 3, "ecu": 3, "mph": 3, "psi": 3}  # abbreviations are spoken letter by letter
 
 
-NUM_SYL = {"8": 1, "9": 1, "15": 2, "100000": 5, "1": 1, "16": 3}  # numbers written as digits (saves credits) -> spoken syllables
+NUM_SYL = {"17": 3, "18": 2, "6000": 3, "200": 3, "60": 2, "50": 2, "10": 1, "500": 3, "5w-30": 4, "5": 1, "30": 2, "0w-20": 4}  # numbers written as digits (saves credits) -> spoken syllables
 
 
 def syllables(word):
