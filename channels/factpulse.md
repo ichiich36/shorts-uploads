@@ -22,9 +22,9 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 18 Why does a manual car stall? (clutch) · 19 Why do your windows fog up? · 20 Why does your car pull to one side?
 Teil N = höchste Nummer **mit ✓ im Serienplan** + 1 (nicht nach Dateien in videos/ zählen, Teil 17 liegt dort schon).
 Nach dem Posten hier das ✓ setzen. **Nach dem Posten von Teil 16:** Zeile `HowCarsWork_Part17_EngineOil.mp4` in `cars_queue.txt` eintragen (postet der nächste Lauf), Teil 17 dann ✓.
-**Vorproduziert 16.12. (Übergabe):** Teil 20 Pull (`videos/HowCarsWork_Part20_PullsToOneSide.mp4`) und Teil 21 ESP (PR 20, `videos/HowCarsWork_Part21_ESP.mp4` nach Merge) sind fertig.
-Reihenfolge: 16 (Lauf baut) → 17 → 20 → 21 (je aus `cars_queue.txt`, ein Teil pro Tag). Danach Teil 18, dann 19 bauen, danach weiter mit 22.
-Die Regel „höchste ✓ + 1“ gilt erst wieder ab 22; 18/19 vorher nachholen.
+**Vorproduziert 16.12. (Übergabe):** Teil 18 Abwürgen (`videos/HowCarsWork_Part18_WhyCarsStall.mp4`, Stil-Mix, Quellcode tools/cars_stall/), Teil 19 Beschlagene Scheiben (`videos/HowCarsWork_Part19_FoggedWindows.mp4`, Stil-Mix, tools/cars_fog/), Teil 20 Pull (`videos/HowCarsWork_Part20_PullsToOneSide.mp4`) und Teil 21 ESP (`videos/HowCarsWork_Part21_ESP.mp4`, Stil-Mix) sind fertig.
+Reihenfolge: 16 (Lauf baut) → 17 → 18 → 19 → 20 → 21 (je aus `cars_queue.txt`, ein Teil pro Tag, nach dem Posten die nächste Datei eintragen). Danach neu bauen ab 22 (immer im Stil-Mix, siehe unten).
+Die Regel „höchste ✓ + 1“ gilt wieder ab 22.
 
 ## Musik: KEINE (15.12.)
 Teil 14 wurde auf YouTube **weltweit gesperrt**: Content-ID-Anspruch „Ancient Monuments – LowMile“ (We Are Era Music AB) auf das Musikbett

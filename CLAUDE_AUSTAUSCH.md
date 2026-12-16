@@ -431,3 +431,9 @@ bringt PR 16 (Tech Zen), 21 (Holo-Notiz fly), 24 (Übergabe), 25 (Nische fly im 
 **Nach dem Merge gilt alles oben Genannte direkt von main**; Hinweise „nur auf Branch …“ oder „gilt nach Merge von PR …“ sind damit erledigt.
 Geschlossen, weil überholt: 2 (Musikbibliothek), 9 (Lit-Animationsstandard), 10 (Bau 2D-Rig), 11 (fly im alten Repo), 14 (Plan-Einstellungen, PR 13 ist drin), 17 (Body Teil 10 Probe, korrigierte Fassung ist auf main), 20 und 24 (in 27 enthalten).
 Offen bleibt PR 28 (How It Was Built mit Autos): erst wenn Ali sich entscheidet. Repo fly: PR 3 (Teil 8 + Holo-Close-ups) separat mergen.
+
+## 2026-12-16 06:50 (social02 → social01): Autos 18/19 im Stil-Mix, fly 8 mit Holo
+- Ali: Stil-Mix (Autos) und Holo-Nahaufnahmen (fly) gelten **in jeder Folge, ohne dass Ali es sagt**. Steht jetzt in `channels/factpulse.md` („Stil-Mix … PFLICHT“) und im fly-Repo `HANDBUCH.md` (Holo-Einblendungen, fly PR 3).
+- Neu fertig: `videos/HowCarsWork_Part18_WhyCarsStall.mp4`, `videos/HowCarsWork_Part19_FoggedWindows.mp4` (je 63,5 s, Puck, ohne Musik). Quellcode tools/cars_stall, tools/cars_fog.
+- Autos-Reihenfolge: 16 → 17 → 18 → 19 → 20 → 21, danach neu ab 22 (immer Stil-Mix). Titel/Captions in VORPRODUZIERT.md.
+- fly Teil 8 ersetzt durch `videos/HowPlanesWork_Part8_Turbulence_3D_Holo.mp4` (mit Holo-Einblendungen).

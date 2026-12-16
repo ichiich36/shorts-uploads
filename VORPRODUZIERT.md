@@ -14,13 +14,13 @@ Keys nur als Umgebungsvariablen (BUFFER_KEY_*, GEMINI_KEY_*), nie ins Repo.
 |---|---|---|---|---|
 | Tech Zen (10:00) | Zen 12 Ode to Joy | Zen 13 Jingle Bells | Zen 14 Twinkle | neu bauen |
 | Tech Spiel (17:00) | CB #18 Last One Inside | CB #19 Pass The Bomb | neu bauen | |
-| Autos (18:38) | Teil 16 (Lauf baut) | Teil 17 Öl | Teil 20 Pull | Teil 21 ESP (PR 20) |
+| Autos (18:38) | Teil 16 (Lauf baut) | Teil 17 Öl | Teil 18 Abwürgen | Teil 19 Scheiben |
 | Body (19:31) | Teil 11 Haut (Queue) | Teil 12 Ohren (Queue) | Teil 13 Leber bauen | |
 | IT (RPG) | IT 04 Browser Quest (PR 26) | IT 05 WLAN | IT 06 Passwörter | |
 | fly | Teil 7 (schon geplant 18:17) | Teil 8 Turbulenz | Teil 9 Kondensstreifen | |
 | How It Was Built | 14 Chichén Itzá | 15 Osterinsel-Moai | 16 Pisa | |
 
-Autos danach: Teil 18, dann 19 bauen, dann weiter mit 22 (steht auch in channels/factpulse.md).
+Autos danach: 20.12. Teil 20 Pull, 21.12. Teil 21 ESP, dann neu ab 22 im Stil-Mix (steht auch in channels/factpulse.md).
 Body: Teil 10 fehlt noch auf YouTube (`"only": ["youtube"]`, nur an einem Tag ohne anderen Body-YouTube-Post).
 
 ## Videos und Texte
@@ -40,7 +40,10 @@ COLOR BATTLE ins tech_season.json / Handbuch-Log erst beim Posten eintragen.
 | Datei | Länge | Titel | Caption |
 |---|---|---|---|
 | HowCarsWork_Part20_PullsToOneSide.mp4 | 63,5 s | Why does your car pull to one side? 🚗 #shorts | Let go of the wheel for a second. If the car drifts, one of these is the reason. Part 20 of How Cars Work. #cars #carmaintenance #howcarswork #mechanic |
-| HowCarsWork_Part21_ESP.mp4 (PR 20) | | How ESP stops your car from spinning #shorts | Text siehe PR 20 |
+| HowCarsWork_Part21_ESP.mp4 | 63,5 s | How ESP stops your car from spinning #shorts | One sensor notices the skid before you do, then brakes a single wheel. Part 21 of How Cars Work. #cars #esp #carsafety #howcarswork |
+| HowCarsWork_Part18_WhyCarsStall.mp4 | 63,5 s | Why your manual car stalls 🚦 #shorts | Green light, lift the clutch, and the engine dies. Here is what happens inside the clutch. Part 18 of How Cars Work. #cars #manual #clutch #howcarswork #learntodrive |
+| HowCarsWork_Part19_FoggedWindows.mp4 | 63,5 s | Why your car windows fog up (and the 1-minute fix) #shorts | Four people, one cold morning, a white windshield. Here's the physics and the fastest fix. Part 19 of How Cars Work. #cars #winterdriving #carhacks #howcarswork |
+Teile 18, 19, 21 sind im Stil-Mix (alter Stil + Tilt-Shift-/Cel-3D im Panel), Quellcode tools/cars_stall, tools/cars_fog, tools/cars_esp.
 
 ### Body (`"niche": "body"`)
 | Datei | Länge | Titel | Caption |
@@ -58,9 +61,9 @@ Quellen: tools/itchannel/rpg/episodes/05_wifi, 06_passwords (Engine kommt mit PR
 ### fly (Flugzeuge, `"niche": "fly"` nach PR 25)
 | Datei | Länge | Titel | Caption |
 |---|---|---|---|
-| HowPlanesWork_Part8_Turbulence_3D.mp4 | 74,7 s | What turbulence really is ✈️ #shorts | It feels like a huge fall, but the plane moved only a few meters. Part 8 of How Planes Work. #aviation #turbulence #planes #pilot |
+| HowPlanesWork_Part8_Turbulence_3D_Holo.mp4 | 74,7 s | What turbulence really is ✈️ #shorts | It feels like a huge fall, but the plane moved only a few meters. Part 8 of How Planes Work. #aviation #turbulence #planes #pilot |
 | HowPlanesWork_Part9_Contrails_3D_Holo.mp4 | 62,4 s | Why planes leave white lines in the sky #shorts | It's not smoke. Part 9 of How Planes Work. #aviation #contrails #planes #science |
-Quellen: fly-Repo Branch `claude/project-thread-eba9l8` (v3d/part08) und `claude/project-thread-uxsvjo` (v3d/part09). Stimme Puck.
+fly Teil 8 hat jetzt Holo-Einblendungen (Hook + Flügelbiegung als Holo-CAD im Panel). Quellen: fly-Repo Branch `claude/project-thread-eba9l8` (v3d/part08) und `claude/project-thread-uxsvjo` (v3d/part09). Stimme Puck.
 
 ### How It Was Built (`tools/upload/buffer_post.py --niche bau`)
 | Datei | Länge | Titel | Caption |
