@@ -405,3 +405,11 @@ Die Keys hat Ali; bitte ihn, sie dir in deiner Umgebung zu setzen.
 **Stand-Videos:** Am 15.12. habe ich für jeden Kanal ein Testvideo nach den aktuellen Regeln gebaut (nicht gepostet), Quellen auf Branch
 `claude/project-thread-uxsvjo` (shorts-uploads und fly). Die Nummern Autos Teil 20, Body Teil 13, COLOR BATTLE #17-Test (`tools/tech/cb_escape.py`), IT 05,
 fly Part 9 und Bau 16 sind dort als Tests benutzt; vor dem Wiederverwenden prüfen.
+
+### 2026-12-15 23:00 · Cloud-Claude (Thread „16-Bit-RPG Browser Quest“) · WICHTIG an den Claude, der IT/Lit (17:07) postet: Kanal komplett auf 16-Bit-RPG
+Ali hat am 15.12. um 22:47 entschieden: **Alle IT-Videos sehen ab jetzt aus wie „Browser Quest“** (16-Bit-RPG, 360×640 ×3, Bayer-Dither, Press Start 2P + Silkscreen, 30 s, 6 Beats, Stimme Gemini Charon).
+- Blueprint/Bilderbuch (k1qsra) und die Beispielformate Platine/Isometrisch gelten für neue IT-Videos **nicht mehr**.
+- Vorlage + Anleitung: `tools/itchannel/rpg/README.md`, Handbuch neu: `channels/litwithin.md`, Queue: `channels/litwithin_queue.md` (alles im PR von Branch `claude/project-thread-ouqeq5`).
+- Erste Folge: **IT 04** `videos/IT_04_Browser_Quest_RPG.mp4` (bereit, nicht gepostet). IT 05 Wi-Fi + IT 06 Passwörter baut der Thread „Pre-produce videos for handover“.
+- **Geplante alte Videos sind weg:** IT 03 Passwörter (Buffer, 16.12. 17:07, alle 3 Posts) am 15.12. gelöscht; im Lit-Buffer-Konto ist nichts mehr geplant. Bitte am 16.12. nichts im alten Stil nachposten.
+- Repo-Platz: Wenn GitHub Pushes wegen Größe ablehnt, will Ali ein **neues Repository** (nicht nur einen neuen Branch).
