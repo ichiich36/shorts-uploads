@@ -55,3 +55,4 @@ Hinweis: 01 (URL/Browser) gibt es jetzt zusätzlich als RPG-Folge IT 04. 02 HTTP
 - 15.12. 22:47 Ali: **ganzer Kanal auf 16-Bit-RPG** (Vorbild Browser Quest). Geplante alte Videos sollen weg: IT 03 (3 Buffer-Posts für 16.12. 17:07) gelöscht, im Buffer-Lit-Konto ist nichts mehr geplant.
   IT 04 Browser Quest = erste RPG-Folge (nicht gepostet). IT 05 Wi-Fi + IT 06 Passwörter baut der Thread „Pre-produce videos for handover“.
   Repo-Platz: shorts-uploads ist ~2,2 GB; wenn GitHub Pushes ablehnt, Ali-Vorgabe: **neues Repository anlegen** (nicht nur neuen Branch) und Videos dort ablegen.
+- 17.12. IT 05: YouTube wieder „daily posting limit“ – YouTube zählt offenbar volle 24 h ab dem letzten Upload. Wer einen Termin SOFORT nachholt (z. B. 17:11), blockiert den nächsten 17:07-Termin. Nachgeholte Posts also nie später als die Planzeit auf YouTube, oder YouTube dann weglassen.
