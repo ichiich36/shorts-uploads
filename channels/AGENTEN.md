@@ -13,8 +13,10 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 | IT | grün | Lit Within (16-Bit-RPG) | täglich 17:07 | channels/litwithin.md |
 
 ## Aufgaben (gleich für alle Agenten)
-- **Aktiv:** täglich bauen und posten; Handbuch nach jeder Folge verbessern.
-- **Vorschläge, warten auf Alis OK:** Post-Kontrolle am nächsten Morgen · Wochen-Auswertung (Zahlen, Top/Flop) · Kommentare auswerten → Ideen · Ideen-Vorrat (10 Themen voraus) · Titel/Hooks testen · Wochenbericht an Ali mit 3 Vorschlägen.
+Alle aktiv seit Ali 17.12.2026 („übernimm alle Aufgaben“):
+- **Täglich (geplante Aufgabe „Agent <Name> – …“):** bauen und posten, Handbuch verbessern, Thema bevorzugt aus dem Ideen-Vorrat, Titel nach Titel-Test (A/B) – beides im Arbeitsblatt `channels/agenten/<name>.md` (Branch claude/project-thread-dpnauw).
+- **Jeden Morgen 08:23 („Agenten – Post-Kontrolle“):** `python3 tools/agenten/post_kontrolle.py` prüft die Posts von gestern auf allen Plattformen, meldet Fehler an Ali.
+- **Sonntags 11:17 („Agenten – Wochenrunde“):** Zahlen der Woche (Windsor: Instagram, TikTok, YouTube), Top 3 / Flop 3, Kommentare auswerten, Ideen-Vorrat auf 10 auffüllen, Titel-Test auswerten, Wochenbericht an Ali mit 3 Vorschlägen pro Kanal.
 
 ## Regeln für alle
 - Größere Stilwechsel (Look, Stimme, Format, Länge, Zeiten) nur nach Alis OK.
