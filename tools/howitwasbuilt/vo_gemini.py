@@ -28,6 +28,34 @@ def tts(text):
     pcm = base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
     return np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
 
+def cut_noise_tail(a, sr):
+    """Gemini-TTS haengt oft ein lautes Rauschen (weisses Rauschen, 0,2-2 s) ans Ende (Ali 10.12.2026: "kich"-Geraeusch).
+    Von hinten 10-ms-Frames entfernen, solange sie rauschartig (spektral flach) und laut sind, dann leise Reste weg und kurz ausblenden."""
+    fr = int(0.01 * sr); n = len(a) // fr
+    if n < 20: return a
+    rms = np.array([np.sqrt(np.mean(a[i*fr:(i+1)*fr]**2)) + 1e-9 for i in range(n)])
+    def flat(i):
+        sp = np.abs(np.fft.rfft(a[i*fr:(i+1)*fr] * np.hanning(fr))) + 1e-9
+        return np.exp(np.mean(np.log(sp))) / np.mean(sp)
+    speech = rms[rms > 0.01]; med = np.median(speech) if len(speech) else 0.05
+    k = n
+    while k > 0 and ((flat(k-1) > 0.55 and rms[k-1] > 0.5 * med) or rms[k-1] < 0.01): k -= 1
+    # Ep13 (13.12.): leiseres Rauschen nach einer kurzen Stille (unter 0,5 x Median) blieb stehen.
+    # Liegt in der letzten Sekunde eine Stille >= 60 ms und ist danach fast alles spektral flach, ab der Stille schneiden.
+    q = k; quiet = 0
+    while q > max(0, k - 100):
+        q -= 1
+        if rms[q] < 0.002: quiet += 1
+        else:
+            if quiet >= 6:
+                tail = [flat(i) for i in range(q + quiet + 1, k)]
+                if tail and np.mean(np.array(tail) > 0.4) > 0.7: k = q + 1 + 2
+                break
+            quiet = 0
+    a = a[:k*fr + 0].copy(); f = min(len(a), int(0.06 * sr))
+    if f: a[-f:] *= np.linspace(1, 0, f)
+    return a
+
 def syl(w):
     w = re.sub(r'[^a-z0-9]', '', w.lower())
     if w.isdigit(): return max(2, len(w) + 1)
@@ -36,6 +64,7 @@ def syl(w):
     return max(1, n)
 
 a = tts("\n".join(lines))
+a = cut_noise_tail(a, SR)
 env = np.abs(a) > 0.01; idx = np.where(env)[0]; a = a[max(0, idx[0]-240):idx[-1]+480]
 fr = int(0.01*SR); e = np.array([np.sqrt(np.mean(a[i:i+fr]**2)) for i in range(0, len(a)-fr, fr)])
 quiet = e < max(0.004, 0.06*np.percentile(e, 90))

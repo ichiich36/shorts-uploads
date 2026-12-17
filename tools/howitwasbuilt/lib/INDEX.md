@@ -64,3 +64,100 @@ Karim-Outfits neu: `byz` (Tunika mit Clavi-Streifen), `nabat` (Wüstengewand mit
 ## stil-v2/ (Mindeststandard ab Folge 09, Ali 09./10.12.2026)
 Stil-Kit `style.js` (`globalThis.ST`) + Beispielszene. Funktionsliste: `tools/howitwasbuilt/stil-v2/README.md`, Regeln: `channels/howitwasbuilt_stil.md`.
 Neue Bausteine in stil-v2/film.js: worker (perch, face, nod, point), wHand2, llama2, hut2, peak2, ridgeCity2, SUB_Y. karim.js: hand2, headShade.
+
+## ep09b/film.js (Notre-Dame, zweite Fassung vom Tageslauf 10.12., Stil v2 + echter Ton, neueste Vorlage)
+Kopf (Zeilen 1–300) = stil-v2-Helfer (worker, wHand2, workerFace, held, cam, mouthAt, K, label/PUNCH, chips, rope, poundY, kHand, redX, title, subs SUB_Y 1260).
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| kL(kx,ky,wx,wy) | 303 | Weltpunkt → Karims Arm-Ziel (Reichweite ca. 250 Einheiten ab Schulter 110,−668) |
+| setDay(o) | 304 | Tageslicht für T2.setLight (Sonne links oben); für Gegenlicht `{back:true, sun:[…]}` |
+| daySky / groundV2 | 305 / 311 | Stil-v2-Himmel mit Wolken, Wiese mit Grasbüscheln und Steinchen |
+| house / town | 324 / 338 | Fachwerkhaus, Häuserzeile mit Tiefe (Paris 1163) |
+| block | 340 | Kalksteinquader (LIME) |
+| lancet / facade | 342 / 344 | Spitzbogen; Notre-Dame-Westfassade, stage 0..1 = Bauhöhe, scaff = Gerüst, glow = Feuerlicht |
+| river / barge / pole | 391 / 397 / 409 | Seine mit Wellen, Lastkahn mit Quadern, Stake des Bootsmanns |
+| treadwheel | 411 | Tretrad mit Speichen und Trommel, ang dreht (Arbeiter im Rad läuft) |
+| board / chalk / arrow / section | 424 / 435 / 441 / 443 | Holztafel, Kreidelinie p 0..1, Kreidepfeil, Mauerquerschnitt (tall/lean/butt/cracks) für Erklärszenen |
+| truss / axe / skull | 460 / 469 / 480 | Dachstuhl-Gebinde in Perspektive, Breitbeil (Griff in Hand), Katakomben-Schädel (freundlich) |
+| MARK / masonMark | 482 / 483 | Steinmetzzeichen, ein Strich pro Schlag (n = Anzahl fertiger Striche) |
+Karim-Outfit neu: `medieval` (Kittel mit Falten, Leinenkragen, Ledergürtel, Tasche, Winkeleisen, Filzkappe).
+song.js: komplett aus tools/audio (Musik documentary, Ambience-Fenster Feuer/Menge/Wasser/Baustelle, Effekte chisel/impact/rope/boom). Start mit `SFXLIB=<repo>/tools/audio/sfxlib`.
+
+## ep10/film.js (Eiffelturm, 11.12.2026, neueste Vorlage: Eisen, Paris 1880er, Werkstatt)
+Kopf Zeilen 1–358 = ep09b-Kopf (Helfer, setDay, daySky, groundV2, house/town, block, board/chalk/arrow). Karim-Outfit neu: `belle` (blaues Arbeitshemd, Weste, rotes Halstuch, Schiebermütze).
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| TWf / TIf | 364 / 365 | Eiffelturm-Profil: halbe Außenbreite und Bein-Innenkante je Höhe u (0 Boden … 1 Spitze), in Anteilen von h |
+| eiffel(ctx,cx,yb,h,o) | 366 | Turm in Frontansicht, Gitterwerk durchsichtig; build 0..1 (Bauhöhe), plat 0/1/2, rails (Aufzugschienen), col; gibt {Y,Xo,Xi} zurück |
+| woodTower | 409 | Holz-Stützturm (Fachwerk), steht auf dem Boden |
+| creeper | 419 | kleiner Kletterkran mit Ausleger, Seil, Haken |
+| girder | 430 | Gitterträger (Gurte, Zickzack, Nieten) in beliebigem Winkel |
+| hauss / city / cobbles | 441 / 460 / 462 | Pariser Mietshaus mit Mansarddach, Häuserzeile, Kopfsteinpflaster |
+| horse2 / wagon | 469 / 494 | Zugpferd im Stil v2 (Schritt-Animation), Pritschenwagen mit Speichenrädern und Träger |
+| __CAP | 505 | Schiebermütze für alle worker() (cap:false = ohne) |
+| step01 / sparks / champ | 511 / 513 / 517 | Zähler „wie viele Treffer schon“, Funken (heißes Eisen), Marsfeld = Stadt + Wiese |
+| uAtInner | 691 | Höhe u, in der eine senkrechte Stütze bei x die Bein-Innenkante trifft |
+Szenen-Muster: Zeichenbüro (Blatt zeichnet sich selbst), Werkstatt mit Säulenbohrmaschine (Hebel + Bohrer auf Treffer), Schnitt-Baugrube, Hydraulikheber + Sandkasten, Nietkolonne (Schmiede, Fangtrichter, Gegenhalter, Zuschläger), Maler am Bootsmannsstuhl, Funkwellen.
+
+## ep14/film.js (Chichen Itza, 14.12.2026, neueste Vorlage: Maya-Pyramide, Steinbruch, Kalkofen, Tagundnachtgleiche, Tafel-Rechnung)
+Kopf Zeilen 1–615 = ep13-Kopf (alle Mogul-/Römer-Bausteine bleiben nutzbar). K() trägt Outfit `maya` (weiße Baumwolltunika, türkis-rotes Stufenmuster-Band an Taille und Saum, rote Schärpe, weißes Stirnband mit Jadeperle). Maya-Arbeiter: `YW()` = worker mit hellen Tuniken YT + farbigem Stirnband YB.
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| palm (aus ep12) | 616 | Palme |
+| light / dusk | 633 / 634 | Tageslicht Yucatán / Abendlicht von Westen (Sonne tief links) |
+| castillo(ctx,cx,yb,s,o) | 638 | El Castillo, Nordseite, echte Proportionen (s 1 = 900 px Basis, 24 m + 6 m Tempel); `build` 0..9 Terrassen, `temple` 0..1, `stepHi` = Stufen von unten gelb, `west` + `serp` 0..1 = Licht-Dreiecke der Schattenschlange auf der Westbrüstung |
+| serpentHead | 700 | Kukulcan-Steinkopf im Profil (s 1 = 470 px ≈ 1,5 m), `face:true` = kleine Frontansicht am Treppenfuß |
+| jaguarThrone | 730 | roter Jaguar-Thron mit Jadescheiben, `glint` = Funkeln |
+| quetzal | 754 | Quetzal mit langen Schwanzfedern, `flap`, `flip` |
+| chiselStone / stonePick | 766 / 798 | Obsidian-/Jade-Meißel an einem Handpunkt, Steinhacke |
+| jar | 774 | Tonkrug (kippt mit rot) |
+| backBlock / tumpStrap | 780 / 781 | Block auf dem Rücken (VOR der Figur zeichnen) + Stirnband-Gurt (NACH der Figur) |
+| flatJungle / ySky / plaza / stoneGround | 787–793 | flacher Dschungelrand (Yucatán hat keine Berge), Himmel, Grasplatz, Kalkstein-Boden |
+| cu(name) | 797 | Startzeit der ersten Nahaufnahme einer Szene: frühere Labels mit `if (t < cu('szene'))` ausblenden, damit sie sich in der Nahaufnahme nicht stapeln |
+| chalkText / stepOutline | 799 / 806 | Kreide-Schrift, die sich von links schreibt; Stufenpyramiden-Umriss für die Tafel |
+Szenen-Muster: Steinbruch mit Rille, die pro Schlag tiefer wird (quarry), Arbeiter HINTER dem Block mit Meißel + Schlagstein (chisel), Träger mit Tumpline laufen, Kamera folgt einem mit `fx` als Funktion von t (tumpline), Kalkofen + Mörtelgrube mit Paddel und Wasserkrug (lime), Tafel: Pyramide in der Pyramide (inner), dunkle Kraggewölbe-Kammer mit Fackellicht (jaguar), Terrassen fallen auf Schläge ein (terraces), Stufen zählen hoch (stairs), Tafel-Rechnung 4 × 91 + 1 (math), Licht-Dreiecke kriechen die Brüstung herunter (equinox), Klatschen über dem Kopf + Echo-Ringe + Vogel landet (clap).
+
+## ep13/film.js (Taj Mahal, 13.12.2026, Vorlage: Mogul-Bauten, Marmor, Elefant/Ochse, Nacht → Morgen)
+Kopf Zeilen 1–481 = ep12-Kopf (ep11-Bausteine bleiben nutzbar). K() trägt Outfit `mughal` (cremefarbene Jama, safranfarbene Patka-Schärpe, Turban). Mogul-Arbeiter: `MW()` mit Tuniken MT.
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| parch(k,x,yb,w,h) | 488 | Spitzbogen-Pfad (offen unten), für Nischen, Tore, Arkaden |
+| minaret / chhatri | 492 / 503 | Minarett mit 3 Balkonen + Kuppelkappe (`tilt` in rad), Pavillon mit Säulen und Kuppel |
+| taj(ctx,cx,yb,s,o) | 513 | Taj Mahal von Süden in echten Proportionen (s 1 = 900 px Plinthe), Optionen `build`, `lean` (Minarette kippen), `brick` (Kuppel noch Ziegel), `scaf` (Ziegelgerüst), `col` (Abendlicht/Nacht); gibt {top, dome, roof, plinth} zurück |
+| tajScaffold | 550 | Ziegelgerüst (Pfeiler + Bretter) entlang der Gebäudeform, wird von oben abgebaut |
+| cypress | 559 | Zypresse (Mogulgarten) |
+| elephant / ox / cart | 565 / 585 / 598 | Asiatischer Elefant (Schulterhöhe h px, `walk`, `flip`), Zebu-Ochse, Karren mit Marmorblock und drehendem Rad |
+| brickLoad / headHands | 609 / 610 | Ziegelstapel AUF dem Kopf + beide Hände oben (nicht `carry`, das liegt vor dem Gesicht) |
+| fortWall | 612 | rote Sandsteinmauer mit Spitzbogen-Nischen (Palast, Fort) |
+| flower | 790 | Pietra-dura-Blume: Umriss wird gemeißelt (`carved`), Blätter füllen sich mit Farbsteinen (`inlay`) |
+Szenen-Muster: Schnitt durch den Boden mit Brunnen, die sich mit Steinen füllen (wells), Plattform wächst auf Schläge mit Hochwasserlinie (platform), Elefant zieht Karren (marble), Erdrampe mit Ochsen + Karim stampft (ramp), Kuppel erst Ziegel dann Marmor (dome), Tafel mit Sichtlinien (letters), Erdbeben-Wackeln mit Geister-Minaretten (minarets), Abend → Nacht → Morgen in einer Szene (outro).
+
+## ep12/film.js (Angkor Wat, 12.12.2026, neueste Vorlage: Khmer-Tempel, Dschungel, Reliefs, Morgengrauen im Gegenlicht)
+Kopf Zeilen 1–484 = ep11-Kopf komplett (masonry, pont, riverBand, pick/mallet usw. bleiben nutzbar). K() trägt Outfit `khmer` (pflaumenfarbene Tunika, Goldschärpe, rot-weiß karierter Krama-Schal). Khmer-Arbeiter: `KW()` = worker mit Tuniken KT.
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| lotusTower(ctx,cx,yb,w,h,o) | 487 | Lotusknospen-Turm (Prasat) mit Stufenringen; `build` 0..1 = wie hoch er schon steht |
+| gallery(ctx,x0,x1,yb,h,o) | 502 | Galerie: Wand mit Säulenöffnungen, geschwungenes Dach |
+| angkor(ctx,cx,yb,s,o) | 513 | Angkor Wat von Westen: 3 Galerie-Ebenen, Mitteltreppe, 5 Türme; `col` dunkel = Silhouette im Gegenlicht; gibt {top, tb} zurück |
+| palm / jungle / crown | 528 / 536 / 540 | Zuckerpalme, Dschungelkante mit Bergen, Königskrone |
+| relief(ctx,x0,y0,w,h,prog,o) | 542 | Reliefwand: Apsaras oben, Soldaten unten, `prog` legt von links nach rechts frei, `sketch` = Kreidevorzeichnung für den Rest |
+| raft | 558 | Bambusfloß (optional mit Block) |
+| carveWall | 794 | gemeinsame Reliefwand mit Gerüstplanke (carve + unfinished) |
+Szenen-Muster: Floß mit Stakstange durch beide Handpunkte (canal), Stäbe in Bohrlöchern als Griffe zum Heben (rods), Schnitt-Ansicht Kern/Verkleidung, bei der ein Rest Kern sichtbar bleibt (laterite), Bau wächst auf Schläge (towers), Grundriss mit Kompass (west), Sonne steigt im Gegenlicht über die Turmspitze mit Spiegelung im Becken (outro).
+
+## ep11/film.js (Römische Aquädukte / Pont du Gard, 12.12.2026, neueste Vorlage: Stein-Bögen, Römer, Wasser)
+Kopf Zeilen 1–360 = ep10-Kopf ohne Eiffel-Teile (K() trägt jetzt Outfit `roman`: rostrote Tunika mit Clavi-Streifen, Ledergürtel). Römische Arbeiter: `RW()` = worker mit Erdton-Tuniken (RT).
+| Helfer | Zeile | Wofür |
+|---|---|---|
+| masonry(ctx,pathFn,x,y,w,h,o) | 370 | beliebigen Pfad mit Quadermauerwerk füllen (Lagen, versetzte Fugen, Tonflecken, Licht, Kontur), evenodd = Öffnungen bleiben frei |
+| tier(...) | 387 | eine Bogenreihe: Wand mit Rundbögen (Laibung schattiert, Keilsteine, Kragsteine am Kämpfer, `knobs` = Gerüst-Haltesteine) |
+| pont(ctx,cx,yb,H,o) | 418 | Pont du Gard, 3 Etagen in echten Proportionen (22 + 20 + 7 m bei 48,8 m), gibt {k, y1, y2, y3} zurück |
+| riverBand / garrigue | 434 / 441 | Fluss mit Wellen; Hügel + Buschwerk der Provence |
+| specus / waterIn | 447 / 460 | Wasserkanal im Querschnitt (Wände, Putz `lining` 0..1, Deckplatte), Wasser mit Wellenlinie |
+| pick / mallet / trowel | 466–468 | Spitzhacke, Vorschlaghammer, Kelle an einem Handpunkt |
+| treadwheel | 470 | Tretradkran (aus ep09b) |
+| chorobates | 528 | 6-m-Nivelliertisch mit Wasserrille und Loten |
+| topChannel | 773 | Kanal oben auf der Brücke im Querschnitt, Himmel daneben |
+| rhouse / temple | 811 / 819 | römisches Stadthaus mit Ziegeldach, Tempel (Maison Carrée) |
+| trevi | 910 | Trevi-Brunnen in der Dämmerung (Fassade, Nische mit Statue, Felsen, Kaskaden, Becken) |
+Szenen-Muster: Kamera-Schwenk an einem langen Objekt entlang (level: cam x 540→1790), Schnitt im Erdreich (ground), Steinbruch mit Bank und Keilen (quarry), Kran mit Figuren in Tiefe (crane), Lehrgerüst + Schlussstein fällt (keystone), zwei Phasen in einer Szene per Zeit-Umschaltung (plaster, crust, outro Pont du Gard → Rom).

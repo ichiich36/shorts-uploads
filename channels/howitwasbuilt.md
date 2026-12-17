@@ -21,6 +21,8 @@ Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem
   Kanäle: TikTok howitwasbuilt.tv, YouTube howitwasbuilt, Instagram howit_wasbuilt. Metricool, Windsor-Posting und Make für Bau nicht mehr nutzen (altes MCP-Buffer-Konto auch nicht).
 - Video-URL: `https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/HowItWasBuilt_NN_<Thema>.mp4`.
 
+- **Zeitplan (Ali 11.12.):** Wie oft und wann gepostet wird, steht in `PLAN_EINSTELLUNGEN.md` auf main (Abschnitt Bau, fehlt er: 1 Post um 16:57). Zuerst `python3 tools/zeitplan.py bau` (aus main bzw. Branch claude/project-thread-mvfo9t holen): „FREI … SOFORT“ = jetzt posten, „FREI … --due-at <Zeit>“ = mit `--due-at` einplanen, danach `--status` muss „scheduled“ zeigen.
+
 ## Format (vom Nutzer festgelegt – NICHT ändern)
 - ~~2D-Cartoon~~ 3D-Nachtstil (ab 15.12., siehe oben), 1080x1920, 30 fps, **190–215 Wörter, Video > 62 s** (TikTok zahlt erst ab 1 Minute).
 - Stimme: **AB 08.12.2026 Gemini-TTS, Stimme Sadachbia** (jüngere, lockere Variante, Probe `jung_sadachbia.mp3` in /mnt/project-files/bau-kanal/stimmproben/), nur mit dem Bau-Key (nie den Lit-From-Within-Key, Key nie ausgeben). Aufruf: `cd tools/howitwasbuilt/epNN && python3 ../vo_gemini.py vo/script.json vo` → vo/vo.wav + vo/timing.json (gleiches Format wie vo.py). Key-Env: `Bau_Gemini_API_Key`. Vorher `pip install soundfile` (fehlt im frischen Container). Getestet 09.12.: ~73 s Audio bei ~194 Wörtern, ca. 1 s Pause zwischen Sätzen. Nur reinen Text schicken, keine Regie. Free Tier: 10 Requests/Tag, Reset ~9 Uhr Berlin, eine Folge = 1 Request. Wortzeiten sind aus Pausen geschätzt: vor dem Rendern Standbilder/Lip-Sync prüfen. Danach wie gewohnt vo_clean + timing.js. Kokoro `bm_fable` (vo.py) nur noch als Notfall-Rückfall, falls Gemini ausfällt. Fertige Folgen 07/08 bleiben mit Kokoro.
@@ -39,10 +41,84 @@ Diese Datei reicht für einen kompletten Lauf. Englische Videos, Deutsch mit dem
 
 ## Stil v2 + Logik-Check (seit 09.12.2026, Mindeststandard)
 **Pflichtlektüre vor jedem Video: `channels/howitwasbuilt_stil.md`** (Licht, Verläufe, Formen, Texturen, Tiefe, Figuren, Logik-Check, Untertitel).
+Zusätzlich vor jedem Rendern: **Größen-Check** aus `channels/howitwasbuilt_kritik.md` (Abschnitt „Größen und Proportionen“): Werkzeuge, Steine, Seile, Tiere und Türen mit Hand und Körpergröße der Figur vergleichen. Nahaufnahme = Kamera-Zoom, nie ein Objekt einzeln hochskalieren. Karims Cartoon-Kopf bleibt wie er ist, der Maßstab gilt für alles, was er anfasst oder neben ihm steht.
 Neue Folge so aufsetzen: Ordner `tools/howitwasbuilt/epNN/` anlegen und `style.js`, `karim.js` und `index.html` aus `tools/howitwasbuilt/stil-v2/`
 kopieren (index.html lädt style.js vor karim.js). `engine/` aus dem Animation-Studio-Skill dazu. Bausteine (Helfer, `worker` mit
 `perch`/`face`/`nod`/`point`, `wHand2`, `llama2`, `hut2`, `peak2`, `ridgeCity2`, `SUB_Y`, `subs`) aus `stil-v2/film.js` übernehmen.
 Pro Szene zuerst `ST.setLight(...)`, dann zeichnen. Vor dem Rendern Standbilder (Totale + Nahaufnahmen) gegen Abschnitt 8–10 der Stil-Datei prüfen.
+
+## Stolperfallen aus Ep10 (Eiffelturm, 11.12.2026)
+- Proportionen: Bühne/Tisch/Werkbank für Karim auf G0 höchstens 0,9 m = 280 px über dem Boden (312 px/m bei KS 0.42). Die erste Bohrmaschine stand 1,8 m hoch, Karim kam nicht ran.
+- Karims Arm reicht ca. 250 Einheiten = 105 px ab Schulter (x+46, G0−330): Werkzeugpunkte dicht an ihn legen, sonst wird der Seil-Arm zur langen Linie.
+- Nahaufnahmen: vorher ausrechnen, welcher x-Bereich sichtbar ist (fx ± 540/z). Liegt eine Figur auf der Kante, fx verschieben oder z erhöhen, bis sie ganz drin oder ganz draußen ist. Figuren über dem Ziel: z ≥ 2 und fy klein (Turmspitze, Kräne).
+- Pferd/Wagen: mit Karim im Vordergrund Gespann auf y 1420 mit s 0.9–0.95, langsam (≤ 30 px/s) fahren lassen, damit das Pferd nie aus dem Bild läuft.
+- Arbeiter mit Kappe: `worker()` zeichnet für Folgen ab 1850 eine Schirmmütze (`globalThis.__CAP`), `cap:false` schaltet sie aus.
+
+## Stolperfallen aus Ep11 (Aquädukte, 12.12.2026)
+- Gemini-Satzgrenzen nachprüfen: `ffmpeg -af silencedetect=noise=-38dB:d=0.18` listet die Pausen; Silbenzahl pro Satz grob gegen die Pausen halten. Die Grenzen von vo_gemini.py passten hier, auch wenn ein Satz mit 4,4 Wörtern/s auffällig schnell wirkte.
+- Lange Dinge in echter Größe (6-m-Tisch = 1870 px) nicht verkleinern: Kamera daran entlang schwenken (cam x animieren), Figuren an beiden Enden.
+- Große Bauwerke (Kran, Bogen 4,8 m) in die Tiefe stellen (Maßstab 0,45–0,5, Bodenlinie höher) und Karim groß in den Vordergrund: so stimmen die Proportionen und Karim bleibt Hauptfigur.
+- Nahaufnahme-Rand: auch Werkzeuge rechnen. Eine Figur außerhalb, deren Hacke ins Bild ragt, wirkt wie ein schwebendes Werkzeug: Figur spiegeln (flip), damit das Werkzeug von der Kante weg zeigt.
+- Labels kollidieren mit Köpfen, wenn Figuren hoch stehen (auf Mauer/Deckplatte, Kopf bei y≈500): dann Labels unter die Untertitel (y≈1440) oder nur in der passenden Phase zeigen.
+- Unter dem Abspann alle Szenen-Labels ausblenden (`if (t < S.endCard)`), sonst stapeln sie sich mit der Endkarte.
+- Eine Nahaufnahme unter 1,5 s wirkt wie ein Ruckler: zweiten Schnitt dann weglassen.
+
+## NEUER LOOK ab Ep18 (Borobudur, 17.12.2026) – Alis Wunsch, gilt für alle weiteren 3D-Folgen
+Vorlage: `tools/howitwasbuilt/v3d/ep18/hiwb.js` kopieren und nur Bauwerk/Szenen tauschen.
+- Welt im Toon-Look: `MeshToonMaterial` mit 3-Stufen-Rampe (105/185/255) + Konturen (Inverted Hull, 2,2 px, Teilfarbe ×0,45, Normalen per `mergeVertices` glätten). Bunte Palette (Gras #5DAA4A, Reis #9BD35A, Kleidung bunt), `NeutralToneMapping`, 2D-Filter `saturate(1.12) contrast(1.05)`.
+- Nahaufnahmen im Kupplungs-Look des Autos-Kanals (Teil 18): eigener Renderer 980×940 im abgerundeten Rahmen (x 50, y 455, Radius 34), Hintergrund #F4F1EA, 2-Stufen-Toon [150,255], Kontur 2,6 px, Schnittflächen schraffiert, Farben Stein #A9B2C4 / Grün #74AA9A / Blau #8391CE / Gelb #E6B94E / Akzent #E54828, IBM Plex Mono 600 („FIG. 18-1 … HALF SECTION“, „SLOW MOTION · NOT TO SCALE“), Labels mit Führungslinien. Die Welt dahinter wird unscharf und dunkler (`blur(7px) brightness(0.62)`). Kamera FOV 30: vorher Breite rechnen (2·d·tan15° muss das Teil + Rand fassen), sonst wird abgeschnitten.
+- Alis Farb-Prompt (17.12.) steckt in `toon()`/`grade()`: Schatten kühl Richtung Navy (#2E3E66), Lichtseiten wärmer, weiches AO am Fuß (0,68 → 1 bis 2,4 m Höhe), Höhennebel + Talnebel nachts. Nachts feste Palette pro Material: Stein #6E7380/#4A4E58, Wald #3A6B55/#1F4A3F, Dächer #B8324A → #7A2A4A, Himmel #2E3E66 (Horizont) → #1B2638 (Zenit) mit Dithering, Mond #9DB4E8 als kühles Randlicht von HINTER dem Bauwerk (sonst keine Licht-/Schattenseite). Warme Fenster #F5D9A0 mit Lichtfleck am Boden, Orange #F26A1B nur auf dem Fokus (Fackeln). Bloom NUR aus Ebene 1 (Fenster, Mond, Fackeln): `obj.layers.enable(1)`.
+- Tag-Nacht laut Alis Wahl: Bau vom Morgen bis Abend, Schluss in der Nacht (Regen/Abend → Nacht).
+- **Alis Design-Spezifikation (17.12., gilt verbindlich)**, umgesetzt in ep18 Version 2: Exposure 1.0; Tagespaletten als feste sRGB-Stufen (Stein #9A9182/#6F6A62/#3F4048, Dschungel #5C9A4E/#24523E, Palmen #8DBF5A, Lehm #B9774A, Holz #A86F3D, Vulkane #6C7A92 zum Horizont aufgehellt), Himmel-Presets `PRE.sunrise/day/golden/dusk/night` (Tag #BFD9EC→#4A86C8, Gold #FFC778→#6E92C9, Sonnenaufgang #F6B98F→#5A78B0 mit Nebel #E9D6C4), Verteilung ~60 % Tag / ~30 % Gold+Aufgang / ≤10 % Nacht. Konturen #2A2622, 1,8 px vorne → 1,0 px hinten, fern weg. Echte Sonnen-Schatten (Shadow-Map 2048, nur nahe Objekte werfen). Wolkenschatten im Shader. Bloom nur Sonne, Fackeln (#FFB75A), Akzent #F26A1B (nur Leitfackel), nachts Fenster und Mond. Jede Szene bewegt sich (Vögel, Rauch, Seilzug-Dreibein, Treppen-Arbeiter). Harte Schnitte, Abblende 6–7 Frames nur bei Kapitelwechsel (Szenen 2, 7, 11), Nahaufnahme als Schnitt ohne Aufzoomen. Untertitel 78 px, max. 3 Wörter, 6-px-Kontur #1A1A1A, Mitte bei 65 % Höhe, x-Mitte 470 (rechts 140 px, unten 380 px frei), in Nahaufnahmen im dunklen Kasten (`makeSubs` in ep18/hiwb.js statt core makeOverlay). Panel-Texte nie rechts von x 930.
+- **Karten-Einblendung „Wo steht das?“ (Alis Wunsch 17.12., in JEDER Folge)**: Stil nach Alis Prompt (gealterte Papierkarte, warme gedämpfte Töne, rote Markierung, fette Serifen-Labels, Gebirge/Meere nur leicht kursiv, langsame ruhige Kamerafahrt, keine Deko, keine anderen Texte). Code `ep18/map.js` (`makeMap`), Küsten aus Natural Earth: `node mkmap.mjs node_modules/world-atlas/land-10m.json epXX/map_land.json lonMin lonMax latMin latMax` (Ausschnitt ~40° größer als die Weitansicht, sonst sieht man die Schnittkante). Platz: die Szene mit dem Satz, der den Ort nennt („on the island of Java“), Karte von Weit (Region, k≈20 px/Grad) auf Nah (k≈150) zoomen, roter Kreis zeichnet sich bei der Ortsnennung, Bauwerksname als Label, danach harter Schnitt in die 3D-Welt. Einbindung in hiwb.js: Szene liefert `{ map: u }`, renderFrame zeichnet dann `MAP.draw(ctx, u, t)` + Untertitel. npm: `world-atlas topojson-client @fontsource/playfair-display @fontsource/eb-garamond`. Fonts liegen in ep18/fonts. Fallen: Ringe pro Ring entwickeln (nicht pro Punkt), Pol-Ringe weglassen; Radialverläufe immer mit gleichem Mittelpunkt (sonst Dreiecke im Papier).
+- Vögel-/Dschungel-Geräusche gibt es noch nicht in tools/audio/sfx; Pixabay-Seiten blocken curl, der Cloud-Browser zeigt die CDN-Adresse nicht. Bei Gelegenheit Ali/Desktop-Sitzung bitten, 1–2 Pixabay-Dschungel-Atmos zu laden.
+- Material-`clone()` verliert `onBeforeCompile` (Farbregeln): immer neu mit `toon()` bauen. Weiße Texturmaterialien (Relief, Stupa) brauchen `night: STONE_N`, sonst leuchten sie nachts.
+- Sonne/Kamera: die Seite, die die Kamera zeigt, muss zur Sonne zeigen (orbit a≈0 = Kamera auf −z). Gegenlicht macht Stein braungrau und matschig.
+- Zähl-Animationen über Instanzen (432 Buddhas): Instanzen nach Position entlang der Wand sortieren, dann läuft das Aufploppen sichtbar die Wand entlang.
+- Ton Ep18: Bett `ambience/wind/02_soft_wind.mp3` auf 0,55 vorgedämpft (Böen sonst −30 dB), SFX-Fenster in `/tmp/sfx18.sh`-Stil; lautestes Effekt-Sekundenfenster −32 dB bei Stimme −18,6 dB.
+
+## Stolperfallen aus Ep17 in 3D (Pantheon, 16.12.2026)
+- Vor dem Bauen Buffer für die nächsten Tage abfragen (zeitplan.py zeigt nur heute/morgen): andere Projekte planen Bau-Folgen selbst ein (15 Moai und 16 Pisa kamen von social02, VORPRODUZIERT.md auf main).
+- Content-ID: keine Bibliotheksmusik mehr (Hinweis von social02). Ton = Stimme + echte Ambience als Bett (`mix_real.sh ... sfx/ambience/crowd/01_crowd_ambience.mp3 ...`) + SFX-Fenster. Pegel prüfen: mix_real mit stummer Stimme laufen lassen und `/tmp/mr_pre.wav` messen (Ep17: Effekte −33 bis −38 dB, Stimme −18,6 dB).
+- Querschnitt eines Rundbaus: `slice(y0, y1)` in ep17/hiwb.js (LatheGeometry über π + 2 ShapeGeometry-Deckel an der Schnittebene), Profil aus rIn(y)/rOut(y). Scheiben einzeln einfärben (Material-Schichten) oder nacheinander einblenden („ring by ring“).
+- Szenen mit Wachsen (`scale.y`) im Reset IMMER auf 1 zurücksetzen: die 4 Render-Prozesse starten mitten im Film, sonst fehlen Bauteile.
+- Kamera Richtung +z: Bildschirm-rechts = Welt −x (zum zweiten Mal reingefallen). Maßbalken/Labels deshalb auf der Kameraseite planen oder als `hud()`.
+- Innenraum mit Kassetten: 5 Ringe × 28 Boxen per `lookAt(Mitte)` auf die Kugel, Lichtkegel durch den Oculus als additiver Zylinder; Regen = 220 dünne Boxen im Oculus-Zylinder.
+
+## Stolperfallen aus Ep14 in 3D (Chichen Itza, 15.12.2026)
+- Gibt es schon eine fertige 2D-Fassung mit gleicher Stimme: deren fertigen Ton (`out/music.wav`) nehmen und alle Ereigniszeiten aus `score.js` als `events.json` exportieren. Szenen mit `at: <2D-Schnittzeit>` anlegen, Schläge auf dieselben Zeiten legen (Meißel n+0,6 s, Schritte, Klatschen). Spart Gemini-Kontingent und die Pegel sind schon geprüft.
+- `setOpacity` (Gebäude durchsichtig, z. B. Pyramide in der Pyramide): bei Wechsel von `material.transparent` immer `material.needsUpdate = true`, sonst bleibt es undurchsichtig.
+- Dschungelbäume (`jungle()` in ep14/hiwb.js) sind ~4 Einheiten hoch: Maßstab 3,5–6 (= 14–24 m), nicht 6–13.
+- Kamera schaut Richtung +z: Bildschirm-rechts ist Welt −x. Vogel-/Figurenwege daran ausrichten, sonst laufen sie aus dem Bild und das Label wird abgeschnitten.
+- Labels, die zu einem Ereignis aufpoppen (2D-Ton hat dort einen Schlag): `show(sprite, t, t0, t1, cam)` mit kurzem Pop; Listen/Rechnungen als `hud()` (fester Platz im Bild, y 0,3–0,52), nie über y 0,6 (Titel).
+- Kleine Innenräume: Fackel-Licht auf ~0,2 dämpfen, sonst glüht der ganze Raum orange. Figuren, die im Hochformat am Rand angeschnitten wären, weglassen.
+- Lichtdreiecke/Effekte auf Seitenwänden brauchen eine echte Wandfläche (Treppenwange als Extrude), sonst schweben sie.
+
+## Stolperfallen aus Ep14 (Chichen Itza, 14.12.2026)
+- Gemini setzt Satzgrenzen immer wieder auf die falsche Pause (Ep12, Ep13, Ep14). Neu: `python3 tools/howitwasbuilt/retime.py vo/script.json vo/vo.wav vo/timing.json [--tempo 1.1]` direkt nach vo_gemini.py laufen lassen. Es nimmt die N−1 längsten Pausen als Satzgrenzen (Gemini: ca. 0,8–1,1 s zwischen Sätzen, 0,2–0,45 s an Kommas), legt Komma-Teilsätze auf die kurzen Pausen und rechnet die Wortzeiten neu. Die Ausgabe zeigt Wörter/s pro Satz zum Gegenprüfen. Ersetzt das Korrigieren von Hand.
+- Gemini sprach wieder langsam (80 s für 211 Wörter): wie bei Ep13 `atempo=1.1` im vo_clean-Filter und `--tempo 1.1` bei retime.py.
+- Labels stapeln sich in der Nahaufnahme, wenn vorher schon zwei oder drei stehen: frühere Labels mit `if (t < cu('szene'))` nur bis zum Schnitt zeigen.
+- Kleine Dinge in Karims Hand (Meißel) wirken bei KS 0,42 wie Striche: im prop mit `k2.scale(2.4)` zeichnen (Länge ca. 60 px ≈ 20 cm).
+- Pose `pointlow` legt die Hand auf y ≈ 1240, genau hinter die Untertitel. Dann `point` nehmen.
+- Eine Nebenfigur außerhalb der Nahaufnahme, die zeigt, schiebt ihren Arm ins Bild (schwebende Hand). Nebenfiguren am Rand der Nahaufnahme nicht zeigen lassen, nur staunen/nicken.
+- Nahaufnahme kurz vor der Endkarte (unter 1,5 s) weglassen, stattdessen das Motiv in der Totalen größer zeichnen (Quetzal s 1,7).
+- Sync-Marker auf einen Schlag in der Nahaufnahme legen: in der Totalen lag der Schlagstein hinter den Untertiteln, verify maß −8 Frames (Fehlalarm). In der Nahaufnahme −2 Frames = Abwärtsschwung, Kontakt-Frame stimmt, Ton-Transient auf der fx-Spur ±0 ms.
+- `ANG`-Fokus fx darf eine Funktion von t sein (`(t) => tumpX(1, t)`): so bleibt eine laufende Figur in der Nahaufnahme mittig.
+
+## Stolperfallen aus Ep13 (Taj Mahal, 13.12.2026)
+- Gemini sprach diesmal langsam (2,6 Wörter/s, 82 s): mit `atempo=1.1` beim Säubern beschleunigen und alle Zeiten in timing.json durch 1,1 teilen (ergibt ca. 2,9 Wörter/s).
+- Rauschen nach einer kurzen Stille am Ende blieb leiser als die alte Schwelle: vo_gemini.py schneidet jetzt auch ab einer Stille ≥ 60 ms in der letzten Sekunde, wenn danach fast nur spektral flaches Rauschen kommt. Trotzdem das Ende mit `python3`-Fensteranalyse (RMS + Nulldurchgänge) prüfen.
+- Lasten auf dem Kopf: `carry` legt die Hände auf Gesichtshöhe, Ziegel verdecken dann das Gesicht. Für Kopflasten `hands: headHands` + `brickLoad` nehmen.
+- Nahaufnahme von Figuren, die auf einer hohen Bodenlinie stehen (Brunnen-Schnitt, Bodenlinie 1150): die Köpfe landen unter dem Titel oder werden oben abgeschnitten. Dann keine Nahaufnahme.
+- Figuren nicht vor Minarette/Türme stellen (Kopf überlappt): Gebäude-Maßstab kleiner (0,8) und Karim/Arbeiter weiter an den Rand (120 / 970–990).
+- Hofstaat neben dem Kaiser stand in der Nahaufnahme halb im Bild: Nebenfiguren weglassen, wenn sie den Ausschnitt nicht ganz schaffen.
+
+## Stolperfallen aus Ep12 (Angkor Wat, 12.12.2026)
+- vo_gemini.py hat eine Satzgrenze (Satz 6/7) falsch gesetzt: Schnitte und Labels lagen 1 s daneben. Immer `silencedetect` gegen die Satzgrenzen halten und timing.json von Hand korrigieren, bevor score.js geschrieben wird.
+- Labels in Nahaufnahmen: PUNCH rechnet die Label-Position mit der Kamera um (Bildschirm-x = (x − fx)·z + 540). Labels, die während der Nahaufnahme erscheinen, an Welt-x ≈ fx setzen, sonst landen sie abgeschnitten am Rand.
+- Nahaufnahme-Rand schließt oft beide Arbeiter halb ein, wenn beide am gleichen Objekt arbeiten (Block, Relief): dann den Ausschnitt auf eine Figur ganz legen (carve: fx 760 mit Arbeiter auf der Planke) oder die Szene weit lassen.
+- Breiter Wassergraben hinter den Figuren verschwindet unter den Untertiteln (y 1210–1310): Wasser höher legen (y 1000–1200).
+- Die „ancient“-Musik ist ca. 8 dB heißer als „rome“: bed-Gain auf 0,45 senken, bis die Musik ca. 14 dB unter der Stimme liegt.
 
 ## Alis Kritik – Pflichtlektüre
 **Vor jedem Video `channels/howitwasbuilt_kritik.md` komplett lesen** und vor dem Rendern jeden Punkt an den Standbildern prüfen.
@@ -51,16 +127,17 @@ Neue Kritik von Ali sofort dort ergänzen.
 ## Ablauf
 1. Repo pullen, `channels/howitwasbuilt_kritik.md` lesen. Thema wählen (nicht wiederholen, siehe „Serie“ unten). Skript in `tools/howitwasbuilt/epNN/script.json`
    (`title`, `lines` = 12 Sätze ≈ 12 Szenen, `keys` = gelbe Wörter). Fakten kurz prüfen.
-2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep06` kopieren. **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
-   (Helfer mit Zeilennummern + Ablauf in Kurzform), nicht die ganze film.js. Stimme: `vo/script.json` → vo_gemini.py (Sadachbia) → vo_clean → timing.js.
+2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep14` kopieren (Stil v2, echter Ton, leise Effekte; Bauteile Maya/Stufenpyramide/Steinbruch/Tafel-Rechnung in ep14, Mogul/Marmor/Elefant in ep13, Khmer/Tempel/Reliefs/Dschungel in ep12, Römer/Bögen/Wasser in ep11, Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
+   (Helfer mit Zeilennummern + Ablauf in Kurzform), nicht die ganze film.js. Stimme: `vo/script.json` → vo_gemini.py (Sadachbia) → retime.py (Satzgrenzen aus den Pausen) → vo_clean → timing.js.
 3. score.js (Ereignisse aus Wort-Zeiten), song.js, film.js (eine Funktion pro Szene + ANG-Nahaufnahme).
-4. Standbilder jeder Szene (Weit + Nah) ansehen, gegen das Kritik-Handbuch prüfen, korrigieren.
+4. Standbilder jeder Szene (Weit + Nah) ansehen. ANG-Nahaufnahme: fy wird auf ≥ 1000/z begrenzt, wer weit oben fokussiert (Fenster, Turm) und keine abgeschnittenen Figuren unten will, braucht z ≥ 2 und fy ≈ 500. Karim steht auf G0 = 1560 (Kopf über den Untertiteln), Arbeiter s 1.0 auf derselben Linie. Dann gegen das Kritik-Handbuch prüfen, korrigieren.
 5. video → mux → verify → 40er-Raster; Video nach `videos/HowItWasBuilt_NN_<Thema>.mp4`, Quellen nach `tools/howitwasbuilt/epNN`, Warteschlange „bereit“.
 6. Committen, pushen, dann auf allen 3 Kanälen posten (siehe oben), `buffer_post.py --status <ids>` → alle „sent“ prüfen.
 7. Eine Zeile in IMPROVEMENTS.md: was diesmal besser wurde.
 
 ## Serie
-01 Pyramids · 02 Colosseum (gebaut, nicht freigegeben) · 03 Great Wall (gebaut, nicht freigegeben) · 04 Stonehenge · 05 Parthenon · 06 Machu Picchu · 07 Hagia Sophia · 08 Petra · 09 Notre-Dame (2D gepostet 10.12., 3D eingeplant 15.12.) · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat · 13 Taj Mahal (01, 04–13 gepostet bis 14.12.) · 14 Chichen Itza (2D gebaut 14.12. als Rückfall, wird für 16.12. in 3D neu gebaut) · 15 Easter Island (Moai)
+01 Pyramids · 02 Colosseum (gebaut, nicht freigegeben) · 03 Great Wall (gebaut, nicht freigegeben) · 04 Stonehenge · 05 Parthenon · 06 Machu Picchu · 07 Hagia Sophia · 08 Petra · 09 Notre-Dame (2D gepostet 10.12., 3D 15.12.) · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat · 13 Taj Mahal · 14 Chichen Itza (3D, gepostet 16.12.) · 15 Easter Island Moai (17.12.) · 16 Leaning Tower of Pisa (18.12.) · 17 Pantheon (19.12.) · 18 Borobudur (20.12., neuer Look mit Karte) · als Nächstes 19 Forbidden City
+Hinweis: videos/HowItWasBuilt_09/_11 auf main sind andere Fassungen als die auf claude/project-thread-ggqfu4 (dort liegt die gepostete Ep11). Der Branch ggqfu4 bleibt stehen, weil eingeplante Buffer-Posts seine Raw-Adressen nutzen (17 Pantheon 19.12., 18 Borobudur 20.12.). Ab 17.12. wird direkt auf main gearbeitet (Ali).
 Posten-Hinweis: Instagram-Posts lassen sich zusätzlich mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen. Nie doppelt posten.
 
 ## Ton: echte Sounds statt Synth (Ali, 08.12.2026, gilt für alle Kanäle)
@@ -69,3 +146,8 @@ Keine Sinus/Rauschen-Effekte und kein selbst gebautes Musikbett mehr. Node/anima
 `const A = require('../../audio/sfxlib'); const IR = A.realInstruments(I);` Effekte über `IR.*` oder `A.sfx('chisel'|'impact/stone'|'rocks'|'rope'|'boom'|'whoosh'…)`,
 Musik `A.music('egypt'|'rome'|'china'|'middle_east'|'ancient'|'documentary'|'epic', DURATION)` in einen Bus, dann wie bisher `MIX.duck`.
 Beispiel: `tools/audio/beispiel_song_real_petra.js`. Ab Folge 09; fertige Videos (bis 08) bleiben wie sie sind.
+Fertiges Beispiel ganz ohne Synth: `tools/howitwasbuilt/ep09b/song.js` (Busse bed/amb/fx/verb, Ambience-Fenster mit Fade je Szene, z. B. Feuer + Menge, Wasser).
+Sync mit echten Aufnahmen: viele Dateien sind lange Mitschnitte mit vielen Schlägen (chisel 0 = 30 s!) oder haben Vorlauf-Stille. Nie `A.sfx()` ungekürzt auf einen Schlag legen, sondern einen Einzelschlag ausschneiden (`one(cat, k, len)` in ep09b/song.js: erster starker Transient, kurz, ausgeblendet) und so platzieren, dass der Transient auf t liegt (`at()` mit onset). verify misst im Mix die steilste Pegelkante: liegt ein Schlag mitten in einem gesprochenen Wort, gewinnt die Stimme. Für `sync: 'av'` Schläge in einer Sprechpause wählen, Bild-Marker nicht direkt neben einen Schnitt oder Kamerawechsel legen.
+Pfad zur Bibliothek beim Bauen außerhalb des Repos: `SFXLIB=<repo>/tools/audio/sfxlib LUFS=-14 node song.js`.
+**RAUSCHEN AM ENDE DER STIMME (Ali 10.12.2026, „lautes Rauschen“ am Schluss):** Gemini-TTS hängt ans Ende einen lauten Rauschstoß (Breitband, ca. 0,2 s, lauter als die Stimme). `vo_gemini.py` schneidet ihn seit 10.12. automatisch ab (`cut_noise_tail`: von hinten flache, laute 10-ms-Frames weg, 60 ms Ausblendung), die Wortzeiten werden danach berechnet. Alte vo.wav nachträglich: Funktion aus vo_gemini.py anwenden oder `tools/upload/trim_tts_tail.py` (Flugzeug-Thread), dann vo_clean + song.js neu. Kontrolle: letzte 0,5 s des fertigen Videos messen, kein Block lauter als die Stimme.
+**GERÄUSCHE LEISE (Ali 10.12.2026: „du musst unbedingt die Sounds leiser machen … Stimme passt“):** Pegel mit `STEMS=1` + `engine/tools/levels.js` messen. Ziel: Stimme rms ca. −18,5 (bleibt), Effekte (fx) ca. −32 rms, also mind. 13 dB unter der Stimme, Spitzen mind. 10 dB unter der Stimmspitze; Ambience ca. −54; Musik ca. 11 dB unter der Stimme. Vorlage ep09b/song.js: `GAIN = { bed: 1.1, amb: 1.0, fx: 0.35, voice: 1.8, verb: 0.4 }`. Nie lauter mischen, nur leiser. Folge davon: verify hört die leisen Schläge im Mix nicht mehr heraus, also Ton-Sync auf der Effekt-Spur messen (stem-fx, Transient auf ±10 ms) und im Mix nur Bild-Marker (`sync: 'v'`) prüfen.

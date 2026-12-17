@@ -1,0 +1,158 @@
+{
+ "offset": 0.2,
+ "segments": [
+  {
+   "key": "cage",
+   "text": "Your comfort zone is a cage.",
+   "v0": 0.08,
+   "v1": 2.06,
+   "red": [
+    "cage."
+   ],
+   "size": 104,
+   "lines": [
+    3,
+    3
+   ],
+   "sfx": [
+    {
+     "cat": "impact/metal",
+     "dt": 1.2,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "key": "safe",
+   "text": "It feels safe. It feels warm. It feels like home.",
+   "v0": 2.32,
+   "v1": 5.47,
+   "red": [
+    "safe.",
+    "warm.",
+    "home."
+   ],
+   "style": "soft",
+   "size": 92,
+   "lines": [
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "key": "stay",
+   "text": "So you stay one more day, and one more, and one more.",
+   "v0": 5.74,
+   "v1": 9.18,
+   "red": [
+    "more.",
+    "more,"
+   ],
+   "style": "soft",
+   "size": 92,
+   "lines": [
+    4,
+    3,
+    3
+   ]
+  },
+  {
+   "key": "door",
+   "text": "But look closer. The door was never locked.",
+   "v0": 9.61,
+   "v1": 12.6,
+   "red": [
+    "never",
+    "locked."
+   ],
+   "size": 96,
+   "lines": [
+    3,
+    4
+   ],
+   "sfx": [
+    {
+     "cat": "impact/metal",
+     "dt": 2.0,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "key": "bars",
+   "text": "Every day you wait, the bars get thicker.",
+   "v0": 13.06,
+   "v1": 15.11,
+   "red": [
+    "thicker."
+   ],
+   "size": 96,
+   "lines": [
+    4,
+    3
+   ]
+  },
+  {
+   "key": "step",
+   "text": "Growth lives one step outside.",
+   "v0": 15.58,
+   "v1": 17.37,
+   "red": [
+    "outside."
+   ],
+   "size": 100,
+   "lines": [
+    3,
+    2
+   ],
+   "sfx": [
+    {
+     "cat": "footsteps",
+     "dt": 0.9,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "key": "scary",
+   "text": "Yes, it will feel scary. Do it anyway.",
+   "v0": 17.74,
+   "v1": 20.3,
+   "red": [
+    "scary.",
+    "anyway."
+   ],
+   "size": 96,
+   "lines": [
+    3,
+    2,
+    3
+   ],
+   "sfx": [
+    {
+     "cat": "heartbeat",
+     "dt": 0.0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "key": "out",
+   "text": "Walk out.",
+   "v0": 21.13,
+   "v1": 21.8,
+   "red": [
+    "out."
+   ],
+   "size": 130,
+   "sfx": [
+    {
+     "cat": "ui/sparkle",
+     "dt": 0.1,
+     "gain": 0.5
+    }
+   ]
+  }
+ ]
+}

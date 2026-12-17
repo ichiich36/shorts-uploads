@@ -1,1 +1,11 @@
-{ "name": "v3d", "private": true, "dependencies": { "three": "0.170.0" } }
+{
+  "name": "v3d",
+  "private": true,
+  "dependencies": {
+    "three": "0.170.0",
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}
