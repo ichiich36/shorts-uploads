@@ -7,9 +7,9 @@
 :root{color-scheme:dark;--navy:#0d1321;--slate:#3e5c76;--cream:#f0ebd8;--cyan:#00f0ff;--amber:#f4a261;--em:#2d6a4f;--ink:#050508}
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--navy)}
-:root[data-pal=lila]{--navy:#1e0f33;--slate:#6b4c9a}
-:root[data-pal=lila] body{background:linear-gradient(180deg,#7d5bb5 0,#4a2f73 420px,#1e0f33 1100px) no-repeat,#1e0f33}
-:root[data-pal=lila] .lead{color:#efe6ff}
+:root[data-pal=lila]{--navy:#140a24;--slate:#4a2f78}
+:root[data-pal=lila] body{background:linear-gradient(180deg,#3d2468 0,#24143f 420px,#140a24 1100px) no-repeat,#140a24}
+:root[data-pal=lila] .lead{color:#d9cdee}
 body{margin:0;color:var(--cream);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;margin:0;line-height:1.25}
 h1{font-size:clamp(26px,3.5vw,38px)}h2{font-size:clamp(20px,2.4vw,26px);margin-bottom:12px}h3{font-size:17px;color:var(--amber);margin-bottom:6px}
@@ -65,7 +65,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.setTransform(2,0,0,2,0,0);x.imageSmoothingEnabled=false;
 const W=384,H=216;
 const P={navy:'#0d1321',navyL:'#16203a',slate:'#3e5c76',slateD:'#2a3f52',slateL:'#748cab',cream:'#f0ebd8',creamD:'#c9c2a8',cyan:'#00f0ff',cyanD:'#0096a8',amber:'#f4a261',amberD:'#c47a3a',amberL:'#f9c784',em:'#2d6a4f',emD:'#1b4332',emL:'#52b788',ink:'#050508',wood:'#9c6644',woodD:'#6b4429',woodL:'#c08552',skin:'#f4c7a1',skinD:'#c98f6b',red:'#d1495b',redD:'#8f2d3c',redL:'#ef7d8b',vio:'#8e5cf0',vioD:'#5b3aa6',vioL:'#b79af7',white:'#ffffff'};
-const BASE={...P};const THEMES={blau:{},lila:{navy:'#1e0f33',navyL:'#2c1a4a',slate:'#6b4c9a',slateD:'#4a2f73',slateL:'#a98bd6',wall:'#5b3a8f'}};let TH={};
+const BASE={...P};const THEMES={blau:{},lila:{navy:'#140a24',navyL:'#1f1238',slate:'#3f2766',slateD:'#2a1747',slateL:'#6f4fa3',wall:'#2e1a50'}};let TH={};
 function setTheme(k){TH=THEMES[k]||{};Object.assign(P,BASE,TH);document.documentElement.dataset.pal=k;try{localStorage.setItem('agenten-farbe',k)}catch(e){}scache.clear();if(typeof buildBg==='function')buildBg();document.querySelectorAll('#pal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
 const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
 const R=(c,a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a|0,b|0,w|0,h|0)};
