@@ -30,7 +30,7 @@ def posts(key, s, e):
     orgs = gql(key, "query { account { organizations { id } } }")["account"]["organizations"]
     q = """query($o: OrganizationId!, $s: DateTime!, $e: DateTime!) { posts(first: 100, input: {organizationId: $o,
       filter: {status: [scheduled, sending, sent, error], dueAt: {start: $s, end: $e}}}) {
-      edges { node { id status dueAt channelService externalLink error { message } } } } }"""
+      edges { node { id status dueAt channelService externalLink text error { message } } } } }"""
     out = []
     for o in orgs:
         out += [x["node"] for x in gql(key, q, {"o": o["id"], "s": s.isoformat(), "e": e.isoformat()})["posts"]["edges"]]

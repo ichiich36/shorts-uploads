@@ -197,16 +197,48 @@ function screens(f,n){const today=ymd(),cur=n.h*60+n.m;
  order.forEach((id,i)=>{const sx=SCR(id),sy=28,a=A[id];R(x,sx-1,sy-1,58,64,P.ink);R(x,sx,sy,56,62,P.slateD);R(x,sx+1,sy+1,54,1,P.slateL);R(x,sx+2,sy+2,52,57,P.ink);
   R(x,sx+3,sy+3,50,9,a.hex);dI(txt(a.name.toUpperCase(),SK,P.ink),sx+5,sy+2);
   R(x,sx+3,sy+12,50,46,P.navy);for(let j=0;j<46;j+=2)R(x,sx+3,sy+12+j,50,1,P.navyL);
-  const list=(PL.plan[id]||[]).filter(e=>e.t.slice(0,10)>=today).slice(0,5);
+  const list=(PL.plan[id]||[]).filter(e=>e.t.slice(0,10)>=today).slice(0,4);
   if(!list.length)dI(txt('NICHTS GEPLANT',SK,P.amber),sx+4,sy+14);
   list.forEach((e,k)=>{const yy=sy+12+k*9,d=new Date(e.t.slice(0,10)+'T12:00:00Z'),isT=e.t.slice(0,10)===today,mm=+e.t.slice(11,13)*60+ +e.t.slice(14,16);
    let st=e.s;if(st==='scheduled'&&isT&&mm<=cur)st='sending';
-   const lbl=WD[d.getUTCDay()]+' '+e.t.slice(11,16);if(isT)R(x,sx+3,yy+1,50,8,P.slateD);
-   const col=st==='sent'?P.emL:st==='error'?P.red:isT?P.cream:P.creamD;
-   dI(txt(lbl,SK,col),sx+5,yy);
-   const dc=st==='sent'?P.emL:st==='error'?P.red:st==='sending'?(f%4<2?P.amber:P.navy):(isT&&mm-cur<=45&&mm>cur?(f%4<2?P.vio:P.cyan):P.cyan);R(x,sx+47,yy+3,3,3,dc)});
+   const lbl=String(k+1).padStart(2,'0')+' '+WD[d.getUTCDay()]+(e.p?' T'+e.p:'');if(isT)R(x,sx+3,yy+1,50,8,P.slateD);
+   const col=st==='sent'?P.emL:st==='error'?P.red:st==='sending'?(f%4<2?P.amber:P.cream):(isT&&mm-cur<=45&&mm>cur?(f%4<2?P.vio:P.cyan):isT?P.cream:P.creamD);
+   dI(txt(lbl,SK,col),sx+4,yy)});
+  const nx=list.find(e=>e.s!=='sent'&&e.s!=='error');R(x,sx+3,sy+48,50,1,P.slateL);
+  if(nx)dI(txt('UM '+nx.t.slice(11,16),SK,P.cyan),sx+4,sy+49);
   if(f%16<8)R(x,sx+50,sy+55,2,1,P.cyan)})}
-function deskDraw(id,f){const[cx,by]=ST[id];const a=A[id];R(x,cx-24,by-15,52,5,P.ink);R(x,cx-23,by-14,50,3,P.woodL);R(x,cx-23,by-11,50,1,P.wood);R(x,cx-24,by-10,52,10,P.ink);R(x,cx-23,by-10,50,9,P.wood);R(x,cx-23,by-10,1,9,P.woodL);R(x,cx+26,by-10,1,9,P.woodD);R(x,cx-23,by-2,50,1,P.woodD);
+const DESK={
+bau:(cx,by,f)=>{
+ R(x,cx-24,by-15,52,5,P.ink);R(x,cx-23,by-14,50,3,P.woodL);R(x,cx-23,by-11,50,1,P.wood);
+ [cx-20,cx+18].forEach(lx=>{R(x,lx-1,by-10,8,2,P.ink);R(x,lx,by-10,6,1,P.amberD);for(let i=0;i<9;i++){R(x,lx+(i>>1),by-9+i,1,1,P.ink);R(x,lx+5-(i>>1),by-9+i,1,1,P.ink)}});
+ R(x,cx-11,by-8,36,8,P.ink);R(x,cx-10,by-7,34,7,P.amberD);for(let i=0;i<34;i+=6){R(x,cx-10+i,by-7,3,7,P.ink);R(x,cx-9+i,by-7,2,7,P.amber)}
+ R(x,cx+44,by-9,7,10,P.ink);R(x,cx+45,by-8,5,8,P.amber);R(x,cx+46,by-5,3,2,P.white);R(x,cx+43,by,9,1,P.ink);
+ R(x,cx-34,by-4,10,5,P.ink);R(x,cx-33,by-3,8,3,P.redD);R(x,cx-30,by-6,6,3,P.ink);R(x,cx-29,by-5,4,1,P.red)},
+autos:(cx,by,f)=>{
+ R(x,cx-24,by-15,52,5,P.ink);R(x,cx-23,by-14,50,3,P.slateL);R(x,cx-23,by-11,50,1,P.slate);
+ R(x,cx-24,by-10,52,10,P.ink);R(x,cx-23,by-10,50,9,P.red);for(let i=0;i<3;i++){R(x,cx-21,by-8+i*3,46,1,P.redD);R(x,cx+1,by-9+i*3,4,1,P.slateL)}
+ for(let k=0;k<3;k++){R(x,cx-38,by-4-k*4,12,5,P.ink);R(x,cx-37,by-3-k*4,10,3,'#2a2a2e');R(x,cx-34,by-3-k*4,4,3,P.slate)}},
+flugzeug:(cx,by,f)=>{
+ R(x,cx-24,by-15,52,15,P.ink);R(x,cx-23,by-14,50,4,P.slateD);R(x,cx-23,by-10,50,9,P.navy);
+ for(let i=0;i<8;i++){const on=((f>>1)+i)%5;R(x,cx-21+i*6,by-8,3,2,on===0?P.amber:on===2?P.cyan:P.slate)}R(x,cx-21,by-4,46,1,P.cyanD);
+ for(let i=0;i<5;i++)R(x,cx-21+i*10,by-13,6,2,i%2?P.emL:P.amberL);
+ for(let i=0;i<8;i++)R(x,cx-30+i*10,by+2,6,1,P.cream)},
+tech:(cx,by,f)=>{
+ R(x,cx-24,by-15,52,5,P.ink);R(x,cx-23,by-14,50,3,'#1a1a22');R(x,cx-23,by-11,50,1,[P.vio,P.cyan,P.red,P.emL][(f>>2)%4]);
+ R(x,cx-22,by-10,4,10,P.ink);R(x,cx+22,by-10,4,10,P.ink);R(x,cx-21,by-10,2,9,P.vioD);R(x,cx+23,by-10,2,9,P.vioD);
+ R(x,cx,by-10,14,9,P.ink);R(x,cx+1,by-9,12,7,'#1a1a22');R(x,cx+3,by-7,2,2,P.cyan);R(x,cx+8,by-7,2,2,(f%4<2)?P.vio:P.vioD)},
+body:(cx,by,f)=>{
+ R(x,cx-24,by-15,52,5,P.ink);R(x,cx-23,by-14,50,3,P.white);R(x,cx-23,by-11,50,1,P.creamD);
+ R(x,cx-22,by-10,2,7,P.slateL);R(x,cx+24,by-10,2,7,P.slateL);R(x,cx-22,by-6,48,1,P.slateL);
+ R(x,cx-10,by-5,24,4,P.ink);R(x,cx-9,by-4,22,2,P.cream);R(x,cx,by-5,2,4,P.red);R(x,cx-1,by-4,4,2,P.red);
+ [cx-22,cx+24].forEach(wx=>{R(x,wx-1,by-3,4,4,P.ink);R(x,wx,by-2,2,2,P.slate)})},
+it:(cx,by,f)=>{
+ R(x,cx-24,by-15,52,5,P.ink);R(x,cx-23,by-14,50,3,P.creamD);R(x,cx-23,by-11,50,1,P.wood);
+ R(x,cx-24,by-10,20,10,P.ink);R(x,cx-23,by-10,18,9,P.creamD);for(let i=0;i<3;i++)R(x,cx-21,by-8+i*3,14,1,P.wood);R(x,cx+24,by-10,4,10,P.ink);R(x,cx+25,by-10,2,9,P.creamD);
+ R(x,cx-40,by-30,13,30,P.ink);R(x,cx-39,by-29,11,28,'#1a1a22');for(let i=0;i<6;i++){R(x,cx-38,by-27+i*4,9,3,P.slateD);R(x,cx-37,by-26+i*4,1,1,((f+i)%3===0)?P.emL:P.em);R(x,cx-35,by-26+i*4,1,1,((f+i*2)%5===0)?P.amber:P.slate)}}};
+function deskDraw(id,f){const[cx,by]=ST[id];const a=A[id];
+ for(let j=-4;j<8;j++)for(let i=-30;i<56;i++)if(BAY[(by+j)&3][(cx+i)&3]<6)R(x,cx+i,by+j,1,1,a.hex);
+ DESK[id](cx,by,f);
  const typing=ags.find(g=>g.id===id&&g.mode==='sit');PROP[id](cx-22,by-15,typing?f:0);
  label(a.name.toUpperCase(),cx+2,by-8,P.cream,id===sel?P.slate:P.navy)}
 function frame(){T++;const f=(T/3|0);const n=now();
@@ -234,8 +266,9 @@ function frame(){T++;const f=(T/3|0);const n=now();
  if(f%2===0&&(T%3===0))R(x,0,0,0,0,P.ink)}
 // ---------- UI ----------
 const dlg=document.getElementById('dlg');let typer=0;
+function planTxt(id){const t=ymd(),l=(PL.plan[id]||[]).filter(e=>e.t.slice(0,10)>=t);if(!l.length)return 'nichts geplant';return l.map((e,k)=>{const d=new Date(e.t.slice(0,10)+'T12:00:00Z');return `<b>${String(k+1).padStart(2,'0')}</b> ${WD[d.getUTCDay()][0]+WD[d.getUTCDay()][1].toLowerCase()} ${e.t.slice(8,10)}.${e.t.slice(5,7)}. ${e.t.slice(11,16)}${e.p?' · Teil '+e.p:''}${e.s==='sent'?' ✓':e.s==='error'?' ✗':''}`}).join('<br>')}
 function show(id){sel=id;const a=A[id],st=status(a,now());document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
- dlg.innerHTML=`<div><div class="who" style="color:${a.hex}">Agent ${esc(a.name)}</div><p style="margin:8px 0 0;color:var(--amber)">${esc(st.txt)}</p><p id="say" style="margin:8px 0 0"></p></div><div><dl><dt>Kanal</dt><dd>${esc(a.show)}</dd><dt>Konten</dt><dd>${esc(a.konten)}</dd><dt>Stimme</dt><dd>${esc(a.stimme)}</dd><dt>Posting</dt><dd>${esc(a.uhr)}</dd><dt>Handbuch</dt><dd>${esc(a.hb[0])}</dd></dl><ul>${a.ideen.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><span class="arrow">▼</span>`;
+ dlg.innerHTML=`<div><div class="who" style="color:${a.hex}">Agent ${esc(a.name)}</div><p style="margin:8px 0 0;color:var(--amber)">${esc(st.txt)}</p><p id="say" style="margin:8px 0 0"></p></div><div><dl><dt>Kanal</dt><dd>${esc(a.show)}</dd><dt>Konten</dt><dd>${esc(a.konten)}</dd><dt>Stimme</dt><dd>${esc(a.stimme)}</dd><dt>Posting</dt><dd>${esc(a.uhr)}</dd><dt>Geplant</dt><dd>${planTxt(id)}</dd><dt>Handbuch</dt><dd>${esc(a.hb[0])}</dd></dl><ul>${a.ideen.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><span class="arrow">▼</span>`;
  const say=dlg.querySelector('#say'),full=a.inhalt;let i=0;clearInterval(typer);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){say.textContent=full;return}
  typer=setInterval(()=>{i+=2;say.textContent=full.slice(0,i);if(i>=full.length)clearInterval(typer)},30)}
 document.getElementById('pick').innerHTML=order.map(id=>`<button data-id="${id}" aria-pressed="false"><i style="background:${A[id].hex}"></i>${esc(A[id].name)}</button>`).join('');
