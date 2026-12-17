@@ -41,11 +41,19 @@ td:first-child{color:var(--amber);font-weight:600;width:28%}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .rules p{margin:0}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;width:auto}.stack tr{border-bottom:2px dashed var(--slate)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sr:focus{position:static;width:auto;height:auto;clip-path:none;margin-top:8px}
+.room{padding-block:max(2vw,10px)}
 </style></head><body>
-<section class="band"><div class="in">
-<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><h1>Studio 1 · Kanal-Agenten</h1><div class="pick" id="pal" style="margin:0" role="group" aria-label="Farbe"><button data-k="lila" aria-pressed="false"><i style="background:#8e5cf0"></i>Lila</button><button data-k="blau" aria-pressed="false"><i style="background:#3e5c76"></i>Blau</button></div></div>
+<h1 class="sr">Studio 1 · Kanal-Agenten</h1>
+<section class="band room"><div class="in">
+<div id="wrap"><canvas id="c" width="768" height="432" aria-label="Pixel-Filmset mit sechs Agenten. Der Briefkasten rechts öffnet die Infos."></canvas></div>
+<button id="mbox" class="sr" aria-expanded="false" aria-controls="post">Postfach öffnen</button>
+</div></section>
+<div id="post" hidden>
+<section class="band" style="padding-top:0"><div class="in">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><h2 style="margin:0">Postfach</h2><div class="pick" id="pal" style="margin:0" role="group" aria-label="Farbe"><button data-k="lila" aria-pressed="false"><i style="background:#8e5cf0"></i>Lila</button><button data-k="blau" aria-pressed="false"><i style="background:#3e5c76"></i>Blau</button><button id="zu">Schließen</button></div></div>
 <p class="lead">Live-Set nach Berliner Zeit. Vor ihrer Posting-Zeit rendern die Agenten am Platz, zum Posten gehen sie vor die Kamera, sonntags um 11:17 treffen sich alle zur Wochenrunde. Tippe auf eine Figur. Die Bildschirme hinten zeigen die geplanten Posts aus Buffer (Stand: <span id="stand"></span>, jeden Morgen aktualisiert).</p>
-<div id="wrap"><canvas id="c" width="768" height="432" aria-label="Pixel-Filmset mit sechs Agenten"></canvas></div>
 <div class="pick" id="pick"></div>
 <div class="win" id="dlg" aria-live="polite"></div>
 </div></section>
@@ -59,6 +67,7 @@ td:first-child{color:var(--amber);font-weight:600;width:28%}
 <div><h3>Nie doppelt</h3><p>Vor jedem Post prüft der Agent Warteschlange und Buffer, pro Netzwerk ein Versuch.</p></div>
 <div><h3>Direkt auf main</h3><p>Die Agenten arbeiten ohne PRs direkt auf main. Keys landen nie im Repo.</p></div>
 </div></div></div></section>
+</div>
 <script>{
 const D=__DATA__;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -66,7 +75,7 @@ const cv=document.getElementById('c'),x=cv.getContext('2d');x.setTransform(2,0,0
 const W=384,H=216;
 const P={navy:'#0d1321',navyL:'#16203a',slate:'#3e5c76',slateD:'#2a3f52',slateL:'#748cab',cream:'#f0ebd8',creamD:'#c9c2a8',cyan:'#00f0ff',cyanD:'#0096a8',amber:'#f4a261',amberD:'#c47a3a',amberL:'#f9c784',em:'#2d6a4f',emD:'#1b4332',emL:'#52b788',ink:'#050508',wood:'#9c6644',woodD:'#6b4429',woodL:'#c08552',skin:'#f4c7a1',skinD:'#c98f6b',red:'#d1495b',redD:'#8f2d3c',redL:'#ef7d8b',vio:'#8e5cf0',vioD:'#5b3aa6',vioL:'#b79af7',white:'#ffffff'};
 const BASE={...P};const THEMES={blau:{},lila:{navy:'#140a24',navyL:'#1f1238',slate:'#3f2766',slateD:'#2a1747',slateL:'#6f4fa3',wall:'#2e1a50'}};let TH={};
-function setTheme(k){TH=THEMES[k]||{};Object.assign(P,BASE,TH);document.documentElement.dataset.pal=k;try{localStorage.setItem('agenten-farbe',k)}catch(e){}scache.clear();if(typeof buildBg==='function')buildBg();document.querySelectorAll('#pal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+function setTheme(k){TH=THEMES[k]||{};Object.assign(P,BASE,TH);document.documentElement.dataset.pal=k;try{localStorage.setItem('agenten-farbe',k)}catch(e){}scache.clear();if(typeof buildBg==='function')buildBg();document.querySelectorAll('#pal button[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
 const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
 const R=(c,a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a|0,b|0,w|0,h|0)};
 // ---------- crisp pixel text ----------
@@ -189,7 +198,14 @@ function think(g,n){const s=status(g.a,n);const prev=g.st.k;g.st=s;
 function step(g){if(g.mode!=='walk')return;const t=g.path[0];if(!t){g.mode=g.goal==='seat'?'sit':'stand';if(g.mode==='sit'){g.wait=240+Math.random()*480|0}g.dir='f';return}
  const dx=Math.sign(t[0]-g.x),dy=Math.sign(t[1]-g.y);if(dx)g.dir=dx<0?'l':'r';else if(dy)g.dir=dy<0?'up':'f';g.x+=dx;if(!dx)g.y+=dy;if(g.x===t[0]&&g.y===t[1])g.path.shift()}
 // ---------- render ----------
-let sel='bau',T=0;
+let sel='bau',T=0;const MB=[375,160];let open=false,picked=false;
+function mailbox(f){const[cx,gy]=MB;R(x,cx-2,gy-14,4,14,P.ink);R(x,cx-1,gy-14,2,14,P.slateD);R(x,cx-5,gy,10,1,P.ink);
+ R(x,cx-8,gy-31,16,18,P.ink);R(x,cx-7,gy-32,14,1,P.ink);R(x,cx-7,gy-30,14,16,P.red);R(x,cx-6,gy-31,12,1,P.red);R(x,cx-6,gy-30,12,1,P.white);R(x,cx+5,gy-29,1,14,P.redD);R(x,cx-7,gy-15,14,1,P.redD);
+ R(x,cx-5,gy-26,10,2,P.ink);R(x,cx-4,gy-21,8,4,P.cream);R(x,cx-4,gy-21,8,1,P.creamD);R(x,cx-3,gy-19,6,1,P.ink);
+ if(!open){R(x,cx-10,gy-36,2,13,P.ink);R(x,cx-9,gy-35,1,11,P.creamD);R(x,cx-14,gy-37,5,5,P.ink);R(x,cx-13,gy-36,4,3,P.amber);
+  const fy=gy-50+(f%4<2?0:2),fx=cx-3;R(x,fx,fy,7,6,P.ink);R(x,fx+1,fy+1,5,4,P.cream);R(x,fx+2,fy+6,3,4,P.ink);R(x,fx+3,fy+6,1,3,P.cream)}
+ else{R(x,cx-17,gy-24,11,2,P.ink);R(x,cx-16,gy-23,9,1,P.creamD);R(x,cx-18,gy-25,4,4,P.ink);R(x,cx-17,gy-24,2,2,P.amber)}}
+function setOpen(v,scroll){open=v;const el=document.getElementById('post');el.hidden=!v;const mb=document.getElementById('mbox');mb.setAttribute('aria-expanded',v);mb.textContent=v?'Postfach schließen':'Postfach öffnen';if(v&&scroll)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 const PL=__PLAN__;const SCR=id=>9+order.indexOf(id)*62;
 const WD=['SO','MO','DI','MI','DO','FR','SA'];
 const ymd=n=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(o=>[o.type,o.value]));return p.year+'-'+p.month+'-'+p.day};
@@ -240,7 +256,7 @@ function deskDraw(id,f){const[cx,by]=ST[id];const a=A[id];
  for(let j=-4;j<8;j++)for(let i=-30;i<56;i++)if(BAY[(by+j)&3][(cx+i)&3]<6)R(x,cx+i,by+j,1,1,a.hex);
  DESK[id](cx,by,f);
  const typing=ags.find(g=>g.id===id&&g.mode==='sit');PROP[id](cx-22,by-15,typing?f:0);
- label(a.name.toUpperCase(),cx+2,by-8,P.cream,id===sel?P.slate:P.navy)}
+ label(a.name.toUpperCase(),cx+2,by-8,P.cream,picked&&id===sel?P.slate:P.navy)}
 function frame(){T++;const f=(T/3|0);const n=now();
  if(T%12===0)ags.forEach(g=>think(g,n));ags.forEach(step);
  x.drawImage(bg,0,0);
@@ -251,12 +267,13 @@ function frame(){T++;const f=(T/3|0);const n=now();
  ags.forEach(g=>ents.push({y:g.y+(g.mode==='sit'?-1:0)+0.5,d:()=>{const pose=g.mode==='walk'?'walk':g.mode==='sit'?'type':(g.st.k==='air'?'wave':'stand');const fr=pose==='type'&&g.st.k!=='render'?(f>>1):f;x.drawImage(sprite(g.id,pose,fr,g.dir),g.x-9,g.y-24)}}));
  if(ags.some(g=>g.st.k==='meet'))ents.push({y:TABLE[1],d:tableDraw});
  ents.push({y:CAM[1],d:()=>{const[cx,cy]=CAM;R(x,cx-1,cy-12,2,12,P.ink);R(x,cx-6,cy-1,12,1,P.ink);R(x,cx-10,cy-22,20,11,P.ink);R(x,cx-9,cy-21,18,9,P.slateD);R(x,cx+9,cy-19,5,6,P.ink);R(x,cx+10,cy-18,3,4,P.slateL);R(x,cx-7,cy-28,7,7,P.ink);R(x,cx+1,cy-28,7,7,P.ink);R(x,cx-6,cy-27,5,5,P.slate);R(x,cx+2,cy-27,5,5,P.slate);R(x,cx+6,cy-20,2,2,air&&f%4<2?P.amber:P.ink)}});
+ ents.push({y:MB[1],d:()=>mailbox(f)});
  ents.sort((p,q)=>p.y-q.y).forEach(e=>e.d());
  // bubbles
- ags.forEach(g=>{const k=g.st.k;if((k==='idle'&&g.id!==sel)||k==='meet')return;const t=txt(g.st.txt,SK,k==='air'?P.ink:P.cream),w=t.w+6;let bx=Math.max(1,Math.min(W-w-1,g.x-w/2|0)),by=g.y-37-(k==='render'&&f%8<4?1:0);
+ ags.forEach(g=>{const k=g.st.k;if((k==='idle'&&(!picked||g.id!==sel))||k==='meet')return;const t=txt(g.st.txt,SK,k==='air'?P.ink:P.cream),w=t.w+6;let bx=Math.max(1,Math.min(W-w-1,g.x-w/2|0)),by=g.y-37-(k==='render'&&f%8<4?1:0);
   R(x,bx-1,by-1,w+2,12,P.ink);R(x,bx,by,w,10,k==='air'?P.amber:k==='render'?P.vioD:k==='done'?P.emD:P.navy);R(x,bx,by,w,1,P.slateL);dI(t,bx+3,by);R(x,g.x-1,by+11,3,1,P.ink);R(x,g.x,by+12,1,1,P.ink)});
  // finger cursor
- const s=ags.find(g=>g.id===sel);if(s){const hasB=!(s.st.k==='meet');const fy=s.y-(hasB?52:36)+(f%4<2?0:2);const fx=s.x-3;R(x,fx,fy,7,6,P.ink);R(x,fx+1,fy+1,5,4,P.cream);R(x,fx+2,fy+6,3,4,P.ink);R(x,fx+3,fy+6,1,3,P.cream)}
+ const s=picked&&ags.find(g=>g.id===sel);if(s){const hasB=!(s.st.k==='meet');const fy=s.y-(hasB?52:36)+(f%4<2?0:2);const fx=s.x-3;R(x,fx,fy,7,6,P.ink);R(x,fx+1,fy+1,5,4,P.cream);R(x,fx+2,fy+6,3,4,P.ink);R(x,fx+3,fy+6,1,3,P.cream)}
  // status bar
  R(x,0,205,W,11,P.ink);R(x,1,206,W-2,9,P.navy);R(x,1,206,W-2,1,P.slate);
  const cur=n.h*60+n.m;let nx=null;D.agents.forEach(a=>a.times.forEach(t=>{const v=tm(t);if(v>cur&&(!nx||v<nx.v))nx={v,a,t}}));
@@ -271,14 +288,15 @@ function show(id){sel=id;const a=A[id],st=status(a,now());document.querySelector
  dlg.innerHTML=`<div><div class="who" style="color:${a.hex}">Agent ${esc(a.name)}</div><p style="margin:8px 0 0;color:var(--amber)">${esc(st.txt)}</p><p id="say" style="margin:8px 0 0"></p></div><div><dl><dt>Kanal</dt><dd>${esc(a.show)}</dd><dt>Konten</dt><dd>${esc(a.konten)}</dd><dt>Stimme</dt><dd>${esc(a.stimme)}</dd><dt>Posting</dt><dd>${esc(a.uhr)}</dd><dt>Geplant</dt><dd>${planTxt(id)}</dd><dt>Handbuch</dt><dd>${esc(a.hb[0])}</dd></dl><ul>${a.ideen.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><span class="arrow">▼</span>`;
  const say=dlg.querySelector('#say'),full=a.inhalt;let i=0;clearInterval(typer);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){say.textContent=full;return}
  typer=setInterval(()=>{i+=2;say.textContent=full.slice(0,i);if(i>=full.length)clearInterval(typer)},30)}
+document.getElementById('mbox').addEventListener('click',()=>setOpen(!open,true));document.getElementById('zu').addEventListener('click',()=>{setOpen(false);cv.scrollIntoView({block:'nearest'})});
 document.getElementById('pick').innerHTML=order.map(id=>`<button data-id="${id}" aria-pressed="false"><i style="background:${A[id].hex}"></i>${esc(A[id].name)}</button>`).join('');
-document.querySelectorAll('#pick button').forEach(bt=>bt.addEventListener('click',()=>show(bt.dataset.id)));
-cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width*W,my=(e.clientY-r.top)/r.height*H;let best=null,bd=900;
- ags.forEach(g=>{const d=(g.x-mx)**2+(g.y-10-my)**2;if(d<bd){bd=d;best=g.id}});order.forEach(id=>{const[cx,cy]=ST[id];const d=(cx-mx)**2+(cy-8-my)**2;if(d<bd){bd=d;best=id}});if(best)show(best)});
+document.querySelectorAll('#pick button').forEach(bt=>bt.addEventListener('click',()=>{picked=true;show(bt.dataset.id)}));
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width*W,my=(e.clientY-r.top)/r.height*H;if(mx>MB[0]-18&&mx<W&&my>MB[1]-56&&my<MB[1]+4){setOpen(!open,true);return}let best=null,bd=200;
+ ags.forEach(g=>{const d=(g.x-mx)**2+(g.y-10-my)**2;if(d<bd){bd=d;best=g.id}});order.forEach(id=>{const[cx,cy]=ST[id];const d=(cx-mx)**2+(cy-8-my)**2;if(d<bd){bd=d;best=id}});if(best){picked=true;show(best)}else{picked=false;sel=null;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',false))}});
 function fit(){const w=document.getElementById('wrap').clientWidth-12;cv.style.width=Math.min(w,W*4)+'px';cv.style.height='auto'}
 const ro=new ResizeObserver(fit);ro.observe(document.getElementById('wrap'));
 document.getElementById('tasks').innerHTML=D.aufgaben.map(([t,s,d])=>`<tr><td>${esc(t)}</td><td><span class="ok">Läuft</span></td><td>${esc(d)}</td></tr>`).join('');
-document.querySelectorAll('#pal button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.k)));setTheme(startPal);show('bau');{const st=PL.stand;document.getElementById('stand').textContent=st.slice(8,10)+'.'+st.slice(5,7)+'. '+st.slice(11,16)+' Uhr';}
+document.querySelectorAll('#pal button[data-k]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.k)));setTheme(startPal);show('bau');{const st=PL.stand;document.getElementById('stand').textContent=st.slice(8,10)+'.'+st.slice(5,7)+'. '+st.slice(11,16)+' Uhr';}
 const go=()=>{let last=0;const loop=ts=>{if(ts-last>=1000/24){last=ts;frame()}requestAnimationFrame(loop)};requestAnimationFrame(loop)};
 Promise.all([document.fonts.load('16px Silkscreen'),document.fonts.load('16px "Press Start 2P"')]).catch(()=>{}).then(()=>{tcache.clear();go()});
 }</script></body></html>
