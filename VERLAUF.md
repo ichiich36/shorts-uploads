@@ -18,3 +18,4 @@
 2026-12-16 19:00 | Autos | HowCarsWork_Part18_WhyCarsStall (vom 17.12. vorgezogen, Ali: sofort posten) | TikTok sending / Instagram sending / YouTube FEHLER daily posting limit | -
 2026-12-16 19:00 | Body | HowBodyWorks_Part11_Skin (von 19:31 vorgezogen) | TikTok sending / Instagram sending / YouTube sent | https://www.youtube.com/watch?v=bQysl-eUHas
 2026-12-16 19:00 | Tech | Short_27 COLOR BATTLE #18 Last One Inside (vom 17.12. vorgezogen) | TikTok sending / Instagram sent / YouTube bleibt am 20.12. | https://www.instagram.com/reel/DhBMfqpzx1L/
+2026-12-17 12:35 | Autos | HowCarsWork_Part23_BrakeSqueal (neu gebaut) | eingeplant 17.12. 18:38: TikTok 6b23c8234e080d02477840a9 / YouTube 6b23c823ef9a4ad72be3711e / Instagram 6b23c8244e080d02477840aa | -
