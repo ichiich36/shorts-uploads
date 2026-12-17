@@ -1,6 +1,6 @@
 # Agent IT – Arbeitsblatt (Lit Within (IT-Kanal))
 
-Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei von Branch `claude/project-thread-dpnauw`.
+Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei von main.
 
 ## Titel-Test (aktiv seit 17.12.2026)
 - **Variante A (gerade Kalendertage):** Frage-Hook, z. B. „Why does …?“ / „How did they …?“

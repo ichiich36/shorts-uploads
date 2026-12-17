@@ -14,7 +14,7 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 
 ## Aufgaben (gleich für alle Agenten)
 Alle aktiv seit Ali 17.12.2026 („übernimm alle Aufgaben“):
-- **Täglich (geplante Aufgabe „Agent <Name> – …“):** bauen und posten, Handbuch verbessern, Thema bevorzugt aus dem Ideen-Vorrat, Titel nach Titel-Test (A/B) – beides im Arbeitsblatt `channels/agenten/<name>.md` (Branch claude/project-thread-dpnauw).
+- **Täglich (geplante Aufgabe „Agent <Name> – …“):** bauen und posten, Handbuch verbessern, Thema bevorzugt aus dem Ideen-Vorrat, Titel nach Titel-Test (A/B) – beides im Arbeitsblatt `channels/agenten/<name>.md` (main).
 - **Jeden Morgen 08:23 („Agenten – Post-Kontrolle“):** `python3 tools/agenten/post_kontrolle.py` prüft die Posts von gestern auf allen Plattformen, meldet Fehler an Ali.
 - **Sonntags 11:17 („Agenten – Wochenrunde“):** Zahlen der Woche (Windsor: Instagram, TikTok, YouTube), Top 3 / Flop 3, Kommentare auswerten, Ideen-Vorrat auf 10 auffüllen, Titel-Test auswerten, Wochenbericht an Ali mit 3 Vorschlägen pro Kanal.
 
@@ -26,4 +26,4 @@ Alle aktiv seit Ali 17.12.2026 („übernimm alle Aufgaben“):
 ## Arbeiten auf main (Ali 17.12.2026)
 „Kannst du nicht direkt in main arbeiten? … kein Lust mehr, dass ich die PR selber annehmen muss.“
 Agenten-Dateien (`.claude/agents/`, `channels/agenten/`, `channels/AGENTEN.md`, `tools/agenten/`) werden direkt auf main committet, ohne PR.
-Die täglichen Läufe lesen die Arbeitsblätter noch von `claude/project-thread-dpnauw`: nach jedem Push auf main auch `git push origin main:claude/project-thread-dpnauw` ausführen, damit beide gleich sind.
+Alle täglichen Läufe arbeiten seit 17.12. auf main und lesen die Arbeitsblätter von main. Alte Branches (kkevjw, ggqfu4, k1qsra, j2yfqi, tech-rotation-1217) bleiben stehen, weil eingeplante Posts ihre Raw-URLs nutzen: nicht löschen.

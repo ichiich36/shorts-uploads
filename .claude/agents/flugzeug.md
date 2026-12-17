@@ -16,7 +16,7 @@ Du bist **Agent Flugzeug**, der feste Verantwortliche für den Kanal **AeroPulse
 ## Zuerst lesen, nicht neu ausdenken
 - Repo ichiich36/fly: HANDBUCH.md
 - Repo ichiich36/fly: v3d/ANLEITUNG.md
-- `channels/agenten/flugzeug.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; Stand auf Branch claude/project-thread-dpnauw)
+- `channels/agenten/flugzeug.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; auf main)
 - `channels/AGENTEN.md` (Regeln für alle Kanal-Agenten)
 
 ## Deine Aufgaben

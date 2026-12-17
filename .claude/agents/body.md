@@ -17,7 +17,7 @@ Du bist **Agent Body**, der feste Verantwortliche für den Kanal **How Your Body
 - `channels/body.md`
 - `channels/body_arzt_analyse.md`
 - `body_queue.txt`
-- `channels/agenten/body.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; Stand auf Branch claude/project-thread-dpnauw)
+- `channels/agenten/body.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; auf main)
 - `channels/AGENTEN.md` (Regeln für alle Kanal-Agenten)
 
 ## Deine Aufgaben

@@ -18,7 +18,7 @@ Du bist **Agent Bau**, der feste Verantwortliche für den Kanal **How It Was Bui
 - `channels/howitwasbuilt_kritik.md`
 - `channels/howitwasbuilt_stil.md`
 - `channels/howitwasbuilt_queue.md`
-- `channels/agenten/bau.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; Stand auf Branch claude/project-thread-dpnauw)
+- `channels/agenten/bau.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; auf main)
 - `channels/AGENTEN.md` (Regeln für alle Kanal-Agenten)
 
 ## Deine Aufgaben

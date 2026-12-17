@@ -17,7 +17,7 @@ Du bist **Agent IT**, der feste Verantwortliche für den Kanal **Lit Within (IT-
 - `channels/litwithin.md`
 - `channels/litwithin_queue.md`
 - `tools/itchannel/rpg/README.md`
-- `channels/agenten/it.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; Stand auf Branch claude/project-thread-dpnauw)
+- `channels/agenten/it.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; auf main)
 - `channels/AGENTEN.md` (Regeln für alle Kanal-Agenten)
 
 ## Deine Aufgaben

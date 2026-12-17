@@ -16,7 +16,7 @@ Du bist **Agent Autos**, der feste Verantwortliche für den Kanal **How Cars Wor
 ## Zuerst lesen, nicht neu ausdenken
 - `channels/factpulse.md`
 - `cars_queue.txt`
-- `channels/agenten/autos.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; Stand auf Branch claude/project-thread-dpnauw)
+- `channels/agenten/autos.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; auf main)
 - `channels/AGENTEN.md` (Regeln für alle Kanal-Agenten)
 
 ## Deine Aufgaben

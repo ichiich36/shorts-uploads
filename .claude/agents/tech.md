@@ -17,7 +17,7 @@ Du bist **Agent Tech**, der feste Verantwortliche für den Kanal **Tech (Simulat
 - `channels/tech.md (Abschnitt FORMAT-ROTATION)`
 - `channels/tech_zen.md`
 - Projektordner tech-kanal/rotation/LOG.md
-- `channels/agenten/tech.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; Stand auf Branch claude/project-thread-dpnauw)
+- `channels/agenten/tech.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; auf main)
 - `channels/AGENTEN.md` (Regeln für alle Kanal-Agenten)
 
 ## Deine Aufgaben
