@@ -25,7 +25,8 @@ Nach dem Posten hier das ✓ setzen. **Nach dem Posten von Teil 16:** Zeile `How
 **Vorproduziert 16.12. (Übergabe):** Teil 18 Abwürgen (`videos/HowCarsWork_Part18_WhyCarsStall.mp4`, Stil-Mix, Quellcode tools/cars_stall/), Teil 19 Beschlagene Scheiben (`videos/HowCarsWork_Part19_FoggedWindows.mp4`, Stil-Mix, tools/cars_fog/), Teil 20 Pull (`videos/HowCarsWork_Part20_PullsToOneSide.mp4`) und Teil 21 ESP (`videos/HowCarsWork_Part21_ESP.mp4`, Stil-Mix) sind fertig.
 Reihenfolge: 16 (Lauf baut) → 17 → 18 → 19 → 20 → 21 (je aus `cars_queue.txt`, ein Teil pro Tag, nach dem Posten die nächste Datei eintragen). Danach neu bauen ab 22 (immer im Stil-Mix, siehe unten).
 **Teil 22 Hydroplaning ist FERTIG** (16.12., `videos/HowCarsWork_Part22_Hydroplaning.mp4`, Stil-Mix, Quellcode tools/cars_aqua/) und in Buffer für **20.12. 18:38** eingeplant, dazu Teil 17 Öl am **21.12.** und Teil 21 ESP am **22.12.** (je 18:38, IDs in VORPRODUZIERT.md). Nicht nochmal posten.
-Die Regel „höchste ✓ + 1“ gilt wieder ab 23.
+Die Regel „höchste ✓ + 1“ gilt wieder ab 23. Teil 18 lief am 16.12. (TikTok/IG, YouTube Tageslimit) vorgezogen.
+**Teil 23 Why brakes squeal** gebaut 17.12. (`tools/cars_squeal/`, Stil-Mix: Ampel-Szene + Sattel-Schnitt), eingeplant **17.12. 18:38**. Nächster neuer Teil = 24 (Vorschlag: Why do tires lose pressure in winter?). Teil 16 entfällt (Thema = Teil 23).
 
 ## Musik: KEINE (15.12.)
 Teil 14 wurde auf YouTube **weltweit gesperrt**: Content-ID-Anspruch „Ancient Monuments – LowMile“ (We Are Era Music AB) auf das Musikbett
@@ -103,8 +104,6 @@ Zuschauer = Auto-Enthusiast, der weiß, wie ein Motor aussieht. Vorlage: Teil 17
   6,6–10,3 YouTube-Abos je 1.000 Aufrufe, die EV-Folgen bisher 2–3.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-14 18:50 Teil 14 Fuel injection, 68,6 s, 498 Credits, über Buffer, echte Sounds: Hook Injektor sprüht in Zylinder, Gemisch-Balken, Vergaser vs. Einspritzung,
-  Pumpe + Rail (PSI), Spulenventil + Nebel, Computer 2 MS vs. Blinzeln, Sensoren, Pedal = längere Pulse. YouTube 4Cs2V1Kf5MU, TikTok + IG sending. ~7.320 Credits übrig.
 - 2026-12-14 22:50 Teil 15 Hybrid im ALTEN Design neu gebaut (63,5 s, erstmals Gemini Puck statt Todd), liegt in cars_queue.txt → postet der Lauf am 15.12.
 - 2026-12-15 18:45 Teil 15 Hybrid aus Warteschlange gepostet (63,5 s, Gemini Puck, ohne Musik). TikTok 7719586884275539239 ✓, IG Dg-lfbJOk7y ✓,
-  YouTube NICHT gepostet: Buffer LimitReached (1 YouTube-Post/Tag, heute schon belegt durch Teil-14-Neu-Upload 21:30). Ali 15.12.: Teil 15 auf YouTube auslassen, Teil 16 normal.
+- 2026-12-17 12:35 Teil 23 Why brakes squeal (69,9 s, Gemini Puck 1 Aufruf, ohne Musik, Stil-Mix nach cars_aqua) gebaut und für 17.12. 18:38 eingeplant: TikTok 6b23c8234e080d02477840a9, YouTube 6b23c823ef9a4ad72be3711e, IG 6b23c8244e080d02477840aa.

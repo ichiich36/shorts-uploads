@@ -45,7 +45,7 @@ Der Stil ist derselbe wie beim IT-Kanal (Ali liebt ihn). **Nicht verbessern, nic
 
 ## Serienplan
 1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones ✓ · 6 Stomach ✓ · 7 Eyes ✓ · 8 Sleep ✓ · 9 Blood ✓ · 10 Immune System ✓ (YouTube offen) ·
-11 Skin – how a cut heals (gebaut, in Queue) · 12 Ears – how you hear (gebaut 16.12., in Queue, Ende sagt „Next: your liver“) · 13 Liver · 14 Kidneys · 15 Nerves & Reflexes
+11 Skin ✓ (16.12.) · 12 Ears (eingeplant 17.12. 19:31) · 13 Liver (gebaut 17.12., eingeplant 18.12. 19:31, Ende sagt „Next: your kidneys“) · 14 Kidneys · 15 Nerves & Reflexes
 Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf (neues Design)
@@ -88,6 +88,6 @@ Benötigt: Node 22+, ffmpeg, Chrome/Chromium headless (in der Cloud vorhanden). 
   aber inaktiv (Free-Plan: max. 2 aktive Szenarien) → nur auf Wunsch des Nutzers ausführen.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-14 22:15 Teil 10 Immune System im NEUEN Design gebaut (66,7 s, Gemini Zephyr), von Ali abgenommen („10/10“), liegt in body_queue.txt → postet der Lauf am 15.12.
 - 2026-12-15 Arzt-Analyse: Teil 10 korrigiert (dendritic cells, „each … per second“) + neu gerendert; Teil 11 Skin (66,7 s, Zeit-Uhr, Anatomie) gebaut und in body_queue.txt hinter Teil 10. Vorlage = Teil 11.
 - 2026-12-15 19:34 Teil 10 Immune System aus Queue über Buffer gepostet (66,7 s): TikTok 7719600696890297614 + IG Dg-r3W8KON8 sent, YouTube abgelehnt („daily posting limit“) → später mit "only": ["youtube"] nachholen, nicht TikTok/IG erneut.
+- 2026-12-17 13:55 Teil 13 Liver gebaut (66,7 s, Zephyr, Titel A) und über Buffer eingeplant 18.12. 19:31: TikTok 6b23da8a2e1d148599497508 / YouTube 6b23da8b3d798ec344dedff1 / IG 6b23da8be2b8af1fb08fab8f. Vorlage = tools/body_explainer/part13_liver. Nächster neuer Teil = 14 Kidneys.
