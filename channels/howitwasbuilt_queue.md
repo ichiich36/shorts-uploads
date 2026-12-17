@@ -4,7 +4,7 @@ Tägliche Aufgaben (seit 07.12.2026, Ali hat „Komplett automatisch“ gewählt
   danach die nächste Folge bauen (Handbuch + Kritik-Handbuch + tools/howitwasbuilt/lib/INDEX.md) und hier als „bereit“ eintragen.
 Sagt Ali „stopp“ oder hat Einwände zu einem Video, dieses nicht posten.
 Colosseum (02) und Great Wall (03) nur nach Alis Freigabe aufnehmen.
-Video-URL: https://raw.githubusercontent.com/ichiich36/shorts-uploads/claude/project-thread-ggqfu4/videos/<Datei>
+Video-URL ab Ep19: https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<Datei> (bis Ep18: Branch claude/project-thread-ggqfu4)
 
 | Nr | Datei | Status | Titel | Beschreibung / Hashtags |
 |----|-------|--------|-------|--------------------------|
@@ -25,3 +25,4 @@ Video-URL: https://raw.githubusercontent.com/ichiich36/shorts-uploads/claude/pro
 | 16 | HowItWasBuilt_16_LeaningTowerOfPisa.mp4 (auf main, social02) | eingeplant 18.12. 16:57 (nicht von diesem Thread): tiktok 6b222db33926306790472c7c, youtube 6b222db37015302f3321c254, instagram 6b222db47015302f3321c255 | 🏗️ Why the Leaning Tower of Pisa Didn't Fall #shorts | It started leaning after 3 floors, and a 100-year pause saved it. #pisa #italy #history #howitwasbuilt #engineering |
 | 17 | HowItWasBuilt_17_Pantheon_3D.mp4 (3D, Tag-Nacht-Verlauf, ohne Bibliotheksmusik) | eingeplant 19.12. 16:57: tiktok 6b22b99402c5bea5ba0eb194, youtube 6b22b99513922264870062f5, instagram 6b22b996035811b39f9475ab | 🏛️ How the Pantheon Was Built #shorts | A 43 m concrete dome, 1,900 years old, still the biggest ever built without steel. And it has a hole in the roof. #pantheon #rome #ancientrome #history #howitwasbuilt #engineering |
 | 18 | HowItWasBuilt_18_Borobudur_3D.mp4 (NEUER LOOK nach Alis Spezifikation 17.12., Version 2) | eingeplant 20.12. 16:57: tiktok 6b2380faf2e4ce8c6e65a8b9, youtube 6b2380fadf101201b0daaed5, instagram 6b2380fbb22d0a9fb25066db | 🛕 How Borobudur Was Built #shorts | 55,000 m³ of volcanic stone, no mortar, and still standing after 1,200 years. #borobudur #indonesia #java #history #howitwasbuilt #engineering
+| 19 | HowItWasBuilt_19_ForbiddenCity_3D.mp4 (neuer Look mit Karte, main) | eingeplant 21.12. 16:57 (Raw-URL main): tiktok 6b240e48b6c2c48aacdf8638, youtube 6b240e48419e5fc94184257d, instagram 6b240e49b6c2c48aacdf8639 · **Titel B** | 🏯 980 Buildings in 14 Years: The Forbidden City #shorts | Up to a million workers, logs that floated for years and stones dragged over roads of ice. #forbiddencity #beijing #china #history #howitwasbuilt #engineering |
