@@ -143,3 +143,4 @@
 
 - 17.12.2026 Bau: Ep18 Borobudur im neuen Look (Toon + Kupplungs-Nahaufnahmen) nach Alis Nacht-Prompt und kompletter Design-Spezifikation; Handbuch-Abschnitt „NEUER LOOK ab Ep18“.
 - 17.12.2026 Bau: Karten-Einblendung im Papierkarten-Stil (Alis Prompt) in Ep18 eingebaut und als fester Bestandteil jeder Folge ins Handbuch aufgenommen (map.js, mkmap.mjs).
+- 17.12.2026 Bau: Ep19 Forbidden City im neuen Look mit Karte (Beijing), erste Bau-Folge direkt auf main; neue Bausteine Walmdach/Halle/Terrasse, Dschungel- und Winterwelt, Label-Überblend-Fix in show(); 3 Standbild-Runden, Render 11 min.

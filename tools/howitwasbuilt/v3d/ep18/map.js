@@ -36,7 +36,7 @@ export async function makeMap(o) {
       ctx.font = `italic 500 ${L.size || 40}px MapItalic`; const sp = L.spacing ?? 6; drawSpaced(ctx, L.text, x + (L.tx || 0), y + (L.ty ?? (L.peak ? 40 : 0)), sp); }
     ctx.globalAlpha = 1;
     // fette Serifen-Namen (Insel/Region)
-    for (const L of o.big || []) { const a = fade(L.at, 0.4); if (a <= 0) continue; const [x, y] = P(L.lon, L.lat); ctx.globalAlpha = a; ctx.font = `900 ${L.size || 64}px MapSerif`; ctx.fillStyle = '#4A3A28'; drawSpaced(ctx, L.text, x, y, L.spacing ?? 10); }
+    for (const L of o.big || []) { const a = fade(L.at, 0.4) * (L.zmax ? cl((L.zmax - k) / (L.zmax * 0.3)) : 1); if (a <= 0) continue; const [x, y] = P(L.lon, L.lat); ctx.globalAlpha = a; ctx.font = `900 ${L.size || 64}px MapSerif`; ctx.fillStyle = '#4A3A28'; drawSpaced(ctx, L.text, x, y, L.spacing ?? 10); }
     ctx.globalAlpha = 1;
     // Ort: roter Punkt, Kreis zeichnet sich, Label mit Linie
     const s = o.site; if (s && t > s.at) { const [x, y] = P(s.lon, s.lat); const a = cl((t - s.at) / 0.6);

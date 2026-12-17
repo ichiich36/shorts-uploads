@@ -77,6 +77,14 @@ Vorlage: `tools/howitwasbuilt/v3d/ep18/hiwb.js` kopieren und nur Bauwerk/Szenen 
 - Zähl-Animationen über Instanzen (432 Buddhas): Instanzen nach Position entlang der Wand sortieren, dann läuft das Aufploppen sichtbar die Wand entlang.
 - Ton Ep18: Bett `ambience/wind/02_soft_wind.mp3` auf 0,55 vorgedämpft (Böen sonst −30 dB), SFX-Fenster in `/tmp/sfx18.sh`-Stil; lautestes Effekt-Sekundenfenster −32 dB bei Stimme −18,6 dB.
 
+## Stolperfallen aus Ep19 in 3D (Forbidden City, 17.12.2026, erste Folge direkt auf main)
+- Riesige Anlagen (Palast ~1 km): Nebel der Presets ist für ~100-m-Bauten gemacht, bei Luftbildern alles orange/grau. Pro Welt `scene.fog.density *= 0.22` nach `env.set` (envW in ep19).
+- Hochformat ist schmal (horizontal nur ~28°): Objekte, die neben dem Blickziel stehen, fallen raus (Brunnen, Steinblock). Ziel immer zwischen die zwei wichtigsten Dinge legen und den Winkel nachrechnen.
+- Weiße/helle Steine im Schnee werden zu weißen Kästen: Granit-Palette `DP(0xB4B0A8, 0x8E8A84, 0x55545C)`.
+- Labels im selben hud-Platz dürfen sich nicht überblenden: `show()` blendet jetzt 0,15 s VOR t1 aus (ep19). Nachträgliche Korrektur nur über die Übergangsfenster neu rendern (Liste der Wortzeiten ±0,5 s).
+- Effekte: Sub-Drop/Erdbeben-Rumpeln braucht Pegel ~0,01 (sonst −16 dB!), Bett × 0,8, dann −32,6 dB bei Stimme −19,4 dB.
+- Unterschied zu ep18: Szenen können `birds: birdsJ` zurückgeben (Vögel pro Welt), `flash: 0..1` blitzt das Bild weiß (Blitz).
+
 ## Stolperfallen aus Ep17 in 3D (Pantheon, 16.12.2026)
 - Vor dem Bauen Buffer für die nächsten Tage abfragen (zeitplan.py zeigt nur heute/morgen): andere Projekte planen Bau-Folgen selbst ein (15 Moai und 16 Pisa kamen von social02, VORPRODUZIERT.md auf main).
 - Content-ID: keine Bibliotheksmusik mehr (Hinweis von social02). Ton = Stimme + echte Ambience als Bett (`mix_real.sh ... sfx/ambience/crowd/01_crowd_ambience.mp3 ...`) + SFX-Fenster. Pegel prüfen: mix_real mit stummer Stimme laufen lassen und `/tmp/mr_pre.wav` messen (Ep17: Effekte −33 bis −38 dB, Stimme −18,6 dB).
