@@ -42,7 +42,7 @@ td:first-child{color:var(--amber);font-weight:600;width:28%}
 <section class="band"><div class="in">
 <h1>Studio 1 · Kanal-Agenten</h1>
 <p class="lead">Live-Set nach Berliner Zeit. Vor ihrer Posting-Zeit rendern die Agenten am Platz, zum Posten gehen sie vor die Kamera, sonntags um 11:17 treffen sich alle zur Wochenrunde. Tippe auf eine Figur. Die Bildschirme hinten zeigen die geplanten Posts aus Buffer (Stand: <span id="stand"></span>, jeden Morgen aktualisiert).</p>
-<div id="wrap"><canvas id="c" width="384" height="216" aria-label="Pixel-Filmset mit sechs Agenten"></canvas></div>
+<div id="wrap"><canvas id="c" width="768" height="432" aria-label="Pixel-Filmset mit sechs Agenten"></canvas></div>
 <div class="pick" id="pick"></div>
 <div class="win" id="dlg" aria-live="polite"></div>
 </div></section>
@@ -59,7 +59,7 @@ td:first-child{color:var(--amber);font-weight:600;width:28%}
 <script>{
 const D=__DATA__;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
+const cv=document.getElementById('c'),x=cv.getContext('2d');x.setTransform(2,0,0,2,0,0);x.imageSmoothingEnabled=false;
 const W=384,H=216;
 const P={navy:'#0d1321',navyL:'#16203a',slate:'#3e5c76',slateD:'#2a3f52',slateL:'#748cab',cream:'#f0ebd8',creamD:'#c9c2a8',cyan:'#00f0ff',cyanD:'#0096a8',amber:'#f4a261',amberD:'#c47a3a',amberL:'#f9c784',em:'#2d6a4f',emD:'#1b4332',emL:'#52b788',ink:'#050508',wood:'#9c6644',woodD:'#6b4429',woodL:'#c08552',skin:'#f4c7a1',skinD:'#c98f6b',red:'#d1495b',redD:'#8f2d3c',redL:'#ef7d8b',vio:'#8e5cf0',vioD:'#5b3aa6',vioL:'#b79af7',white:'#ffffff'};
 const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
@@ -67,13 +67,13 @@ const R=(c,a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a|0,b|0,w|0,h|0)};
 // ---------- crisp pixel text ----------
 const tcache=new Map(),tmp=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
 function txt(s,font,col){const k=s+'|'+font+'|'+col;if(tcache.has(k))return tcache.get(k);
-tmp.font=font;const w=Math.ceil(tmp.measureText(s).width)+2,h=12;tmp.canvas.width=w;tmp.canvas.height=h;tmp.font=font;tmp.textBaseline='top';tmp.fillStyle='#fff';tmp.fillText(s,1,1);
+tmp.font=font;const w=Math.ceil(tmp.measureText(s).width)+4,h=24;tmp.canvas.width=w;tmp.canvas.height=h;tmp.font=font;tmp.textBaseline='top';tmp.fillStyle='#fff';tmp.fillText(s,2,2);
 const d=tmp.getImageData(0,0,w,h),o=document.createElement('canvas');o.width=w;o.height=h;const oc=o.getContext('2d'),od=oc.createImageData(w,h);
 const [r,g,b]=[1,3,5].map(i=>parseInt(col.slice(i,i+2),16));let maxx=0;
 for(let i=0;i<w*h;i++)if(d.data[i*4+3]>110){od.data[i*4]=r;od.data[i*4+1]=g;od.data[i*4+2]=b;od.data[i*4+3]=255;maxx=Math.max(maxx,i%w)}
-oc.putImageData(od,0,0);const res={c:o,w:maxx+1};tcache.set(k,res);return res}
-const SK='8px Silkscreen',PS='8px "Press Start 2P"';
-function label(s,cx,y,col,bg){const t=txt(s,SK,col),w=t.w+5;const lx=(cx-w/2)|0;R(x,lx-1,y-1,w+2,11,P.ink);R(x,lx,y,w,9,bg||P.navy);x.drawImage(t.c,lx+2,y-1)}
+oc.putImageData(od,0,0);const res={c:o,w:Math.ceil((maxx+1)/2)};tcache.set(k,res);return res}
+const SK='16px Silkscreen',PS='16px "Press Start 2P"';const dI=(t,X,Y)=>x.drawImage(t.c,X,Y,t.c.width/2,t.c.height/2);
+function label(s,cx,y,col,bg){const t=txt(s,SK,col),w=t.w+5;const lx=(cx-w/2)|0;R(x,lx-1,y-1,w+2,11,P.ink);R(x,lx,y,w,9,bg||P.navy);dI(t,lx+2,y-1)}
 // ---------- sprites ----------
 const AG={
 bau:{t:[P.amber,P.amberD,P.amberL],hat:'hard',hair:P.woodD},
@@ -187,15 +187,15 @@ const WD=['SO','MO','DI','MI','DO','FR','SA'];
 const ymd=n=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(o=>[o.type,o.value]));return p.year+'-'+p.month+'-'+p.day};
 function screens(f,n){const today=ymd(),cur=n.h*60+n.m;
  order.forEach((id,i)=>{const sx=SCR(id),sy=28,a=A[id];R(x,sx-1,sy-1,58,64,P.ink);R(x,sx,sy,56,62,P.slateD);R(x,sx+1,sy+1,54,1,P.slateL);R(x,sx+2,sy+2,52,57,P.ink);
-  R(x,sx+3,sy+3,50,9,a.hex);x.drawImage(txt(a.name.toUpperCase(),SK,P.ink).c,sx+5,sy+2);
+  R(x,sx+3,sy+3,50,9,a.hex);dI(txt(a.name.toUpperCase(),SK,P.ink),sx+5,sy+2);
   R(x,sx+3,sy+12,50,46,P.navy);for(let j=0;j<46;j+=2)R(x,sx+3,sy+12+j,50,1,P.navyL);
   const list=(PL.plan[id]||[]).filter(e=>e.t.slice(0,10)>=today).slice(0,5);
-  if(!list.length)x.drawImage(txt('NICHTS GEPLANT',SK,P.amber).c,sx+4,sy+14);
+  if(!list.length)dI(txt('NICHTS GEPLANT',SK,P.amber),sx+4,sy+14);
   list.forEach((e,k)=>{const yy=sy+12+k*9,d=new Date(e.t.slice(0,10)+'T12:00:00Z'),isT=e.t.slice(0,10)===today,mm=+e.t.slice(11,13)*60+ +e.t.slice(14,16);
    let st=e.s;if(st==='scheduled'&&isT&&mm<=cur)st='sending';
    const lbl=WD[d.getUTCDay()]+' '+e.t.slice(11,16);if(isT)R(x,sx+3,yy+1,50,8,P.slateD);
    const col=st==='sent'?P.emL:st==='error'?P.red:isT?P.cream:P.creamD;
-   x.drawImage(txt(lbl,SK,col).c,sx+5,yy);
+   dI(txt(lbl,SK,col),sx+5,yy);
    const dc=st==='sent'?P.emL:st==='error'?P.red:st==='sending'?(f%4<2?P.amber:P.navy):(isT&&mm-cur<=45&&mm>cur?(f%4<2?P.vio:P.cyan):P.cyan);R(x,sx+47,yy+3,3,3,dc)});
   if(f%16<8)R(x,sx+50,sy+55,2,1,P.cyan)})}
 function deskDraw(id,f){const[cx,by]=ST[id];const a=A[id];R(x,cx-24,by-15,52,5,P.ink);R(x,cx-23,by-14,50,3,P.woodL);R(x,cx-23,by-11,50,1,P.wood);R(x,cx-24,by-10,52,10,P.ink);R(x,cx-23,by-10,50,9,P.wood);R(x,cx-23,by-10,1,9,P.woodL);R(x,cx+26,by-10,1,9,P.woodD);R(x,cx-23,by-2,50,1,P.woodD);
@@ -205,8 +205,8 @@ function frame(){T++;const f=(T/3|0);const n=now();
  if(T%12===0)ags.forEach(g=>think(g,n));ags.forEach(step);
  x.drawImage(bg,0,0);
  screens(f,n);
- const air=ags.some(g=>g.st.k==='air');const meet=ags.some(g=>g.st.k==='meet');const sg=meet?'WOCHENRUNDE':'ON AIR',lit=air||meet,tw=txt(sg,SK,P.ink).w+8;const sx0=131;R(x,sx0-tw/2-1,14,tw+2,11,P.ink);R(x,sx0-tw/2,15,tw,9,lit&&f%4<3?P.amber:P.slateD);x.drawImage(txt(sg,SK,lit?P.ink:P.slate).c,sx0-tw/2+4,14);
- x.drawImage(txt('STUDIO 1',SK,P.slateL).c,236,14);
+ const air=ags.some(g=>g.st.k==='air');const meet=ags.some(g=>g.st.k==='meet');const sg=meet?'WOCHENRUNDE':'ON AIR',lit=air||meet,tw=txt(sg,SK,P.ink).w+8;const sx0=131;R(x,sx0-tw/2-1,14,tw+2,11,P.ink);R(x,sx0-tw/2,15,tw,9,lit&&f%4<3?P.amber:P.slateD);dI(txt(sg,SK,lit?P.ink:P.slate),sx0-tw/2+4,14);
+ dI(txt('STUDIO 1',SK,P.slateL),236,14);
  const ents=[];order.forEach(id=>ents.push({y:ST[id][1],d:()=>deskDraw(id,f)}));
  ags.forEach(g=>ents.push({y:g.y+(g.mode==='sit'?-1:0)+0.5,d:()=>{const pose=g.mode==='walk'?'walk':g.mode==='sit'?'type':(g.st.k==='air'?'wave':'stand');const fr=pose==='type'&&g.st.k!=='render'?(f>>1):f;x.drawImage(sprite(g.id,pose,fr,g.dir),g.x-9,g.y-24)}}));
  if(ags.some(g=>g.st.k==='meet'))ents.push({y:TABLE[1],d:tableDraw});
@@ -214,15 +214,15 @@ function frame(){T++;const f=(T/3|0);const n=now();
  ents.sort((p,q)=>p.y-q.y).forEach(e=>e.d());
  // bubbles
  ags.forEach(g=>{const k=g.st.k;if((k==='idle'&&g.id!==sel)||k==='meet')return;const t=txt(g.st.txt,SK,k==='air'?P.ink:P.cream),w=t.w+6;let bx=Math.max(1,Math.min(W-w-1,g.x-w/2|0)),by=g.y-37-(k==='render'&&f%8<4?1:0);
-  R(x,bx-1,by-1,w+2,12,P.ink);R(x,bx,by,w,10,k==='air'?P.amber:k==='render'?P.vioD:k==='done'?P.emD:P.navy);R(x,bx,by,w,1,P.slateL);x.drawImage(t.c,bx+3,by);R(x,g.x-1,by+11,3,1,P.ink);R(x,g.x,by+12,1,1,P.ink)});
+  R(x,bx-1,by-1,w+2,12,P.ink);R(x,bx,by,w,10,k==='air'?P.amber:k==='render'?P.vioD:k==='done'?P.emD:P.navy);R(x,bx,by,w,1,P.slateL);dI(t,bx+3,by);R(x,g.x-1,by+11,3,1,P.ink);R(x,g.x,by+12,1,1,P.ink)});
  // finger cursor
  const s=ags.find(g=>g.id===sel);if(s){const hasB=!(s.st.k==='meet');const fy=s.y-(hasB?52:36)+(f%4<2?0:2);const fx=s.x-3;R(x,fx,fy,7,6,P.ink);R(x,fx+1,fy+1,5,4,P.cream);R(x,fx+2,fy+6,3,4,P.ink);R(x,fx+3,fy+6,1,3,P.cream)}
  // status bar
  R(x,0,205,W,11,P.ink);R(x,1,206,W-2,9,P.navy);R(x,1,206,W-2,1,P.slate);
  const cur=n.h*60+n.m;let nx=null;D.agents.forEach(a=>a.times.forEach(t=>{const v=tm(t);if(v>cur&&(!nx||v<nx.v))nx={v,a,t}}));
  const clock=String(n.h).padStart(2,'0')+':'+String(n.m).padStart(2,'0');
- x.drawImage(txt('LIVE '+n.wd.toUpperCase()+' '+clock+' BERLIN',SK,P.cyan).c,4,205);
- const msg=nx?'NÄCHSTER POST: '+nx.a.name.toUpperCase()+' '+nx.t:'ALLE POSTS FÜR HEUTE DRAUSSEN';x.drawImage(txt(msg,SK,P.amber).c,W-txt(msg,SK,P.amber).w-4,205);
+ dI(txt('LIVE '+n.wd.toUpperCase()+' '+clock+' BERLIN',SK,P.cyan),4,205);
+ const msg=nx?'NÄCHSTER POST: '+nx.a.name.toUpperCase()+' '+nx.t:'ALLE POSTS FÜR HEUTE DRAUSSEN';dI(txt(msg,SK,P.amber),W-txt(msg,SK,P.amber).w-4,205);
  if(f%2===0&&(T%3===0))R(x,0,0,0,0,P.ink)}
 // ---------- UI ----------
 const dlg=document.getElementById('dlg');let typer=0;
@@ -234,10 +234,10 @@ document.getElementById('pick').innerHTML=order.map(id=>`<button data-id="${id}"
 document.querySelectorAll('#pick button').forEach(bt=>bt.addEventListener('click',()=>show(bt.dataset.id)));
 cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width*W,my=(e.clientY-r.top)/r.height*H;let best=null,bd=900;
  ags.forEach(g=>{const d=(g.x-mx)**2+(g.y-10-my)**2;if(d<bd){bd=d;best=g.id}});order.forEach(id=>{const[cx,cy]=ST[id];const d=(cx-mx)**2+(cy-8-my)**2;if(d<bd){bd=d;best=id}});if(best)show(best)});
-function fit(){const w=document.getElementById('wrap').clientWidth-12;const k=Math.max(1,Math.floor(w/W));cv.style.width=(W*k>w?w:W*k)+'px';cv.style.height='auto'}
+function fit(){const w=document.getElementById('wrap').clientWidth-12;cv.style.width=Math.min(w,W*4)+'px';cv.style.height='auto'}
 const ro=new ResizeObserver(fit);ro.observe(document.getElementById('wrap'));
 document.getElementById('tasks').innerHTML=D.aufgaben.map(([t,s,d])=>`<tr><td>${esc(t)}</td><td><span class="ok">Läuft</span></td><td>${esc(d)}</td></tr>`).join('');
 show('bau');{const st=PL.stand;document.getElementById('stand').textContent=st.slice(8,10)+'.'+st.slice(5,7)+'. '+st.slice(11,16)+' Uhr';}
 const go=()=>{let last=0;const loop=ts=>{if(ts-last>=1000/24){last=ts;frame()}requestAnimationFrame(loop)};requestAnimationFrame(loop)};
-Promise.all([document.fonts.load('8px Silkscreen'),document.fonts.load('8px "Press Start 2P"')]).catch(()=>{}).then(()=>{tcache.clear();go()});
+Promise.all([document.fonts.load('16px Silkscreen'),document.fonts.load('16px "Press Start 2P"')]).catch(()=>{}).then(()=>{tcache.clear();go()});
 }</script></body></html>
