@@ -7,6 +7,9 @@
 :root{color-scheme:dark;--navy:#0d1321;--slate:#3e5c76;--cream:#f0ebd8;--cyan:#00f0ff;--amber:#f4a261;--em:#2d6a4f;--ink:#050508}
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--navy)}
+:root[data-pal=lila]{--navy:#1e0f33;--slate:#6b4c9a}
+:root[data-pal=lila] body{background:linear-gradient(180deg,#7d5bb5 0,#4a2f73 420px,#1e0f33 1100px) no-repeat,#1e0f33}
+:root[data-pal=lila] .lead{color:#efe6ff}
 body{margin:0;color:var(--cream);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;margin:0;line-height:1.25}
 h1{font-size:clamp(26px,3.5vw,38px)}h2{font-size:clamp(20px,2.4vw,26px);margin-bottom:12px}h3{font-size:17px;color:var(--amber);margin-bottom:6px}
@@ -40,7 +43,7 @@ td:first-child{color:var(--amber);font-weight:600;width:28%}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;width:auto}.stack tr{border-bottom:2px dashed var(--slate)}}
 </style></head><body>
 <section class="band"><div class="in">
-<h1>Studio 1 · Kanal-Agenten</h1>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><h1>Studio 1 · Kanal-Agenten</h1><div class="pick" id="pal" style="margin:0" role="group" aria-label="Farbe"><button data-k="lila" aria-pressed="false"><i style="background:#8e5cf0"></i>Lila</button><button data-k="blau" aria-pressed="false"><i style="background:#3e5c76"></i>Blau</button></div></div>
 <p class="lead">Live-Set nach Berliner Zeit. Vor ihrer Posting-Zeit rendern die Agenten am Platz, zum Posten gehen sie vor die Kamera, sonntags um 11:17 treffen sich alle zur Wochenrunde. Tippe auf eine Figur. Die Bildschirme hinten zeigen die geplanten Posts aus Buffer (Stand: <span id="stand"></span>, jeden Morgen aktualisiert).</p>
 <div id="wrap"><canvas id="c" width="768" height="432" aria-label="Pixel-Filmset mit sechs Agenten"></canvas></div>
 <div class="pick" id="pick"></div>
@@ -62,6 +65,8 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.setTransform(2,0,0,2,0,0);x.imageSmoothingEnabled=false;
 const W=384,H=216;
 const P={navy:'#0d1321',navyL:'#16203a',slate:'#3e5c76',slateD:'#2a3f52',slateL:'#748cab',cream:'#f0ebd8',creamD:'#c9c2a8',cyan:'#00f0ff',cyanD:'#0096a8',amber:'#f4a261',amberD:'#c47a3a',amberL:'#f9c784',em:'#2d6a4f',emD:'#1b4332',emL:'#52b788',ink:'#050508',wood:'#9c6644',woodD:'#6b4429',woodL:'#c08552',skin:'#f4c7a1',skinD:'#c98f6b',red:'#d1495b',redD:'#8f2d3c',redL:'#ef7d8b',vio:'#8e5cf0',vioD:'#5b3aa6',vioL:'#b79af7',white:'#ffffff'};
+const BASE={...P};const THEMES={blau:{},lila:{navy:'#1e0f33',navyL:'#2c1a4a',slate:'#6b4c9a',slateD:'#4a2f73',slateL:'#a98bd6',wall:'#5b3a8f'}};let TH={};
+function setTheme(k){TH=THEMES[k]||{};Object.assign(P,BASE,TH);document.documentElement.dataset.pal=k;try{localStorage.setItem('agenten-farbe',k)}catch(e){}scache.clear();if(typeof buildBg==='function')buildBg();document.querySelectorAll('#pal button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
 const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
 const R=(c,a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a|0,b|0,w|0,h|0)};
 // ---------- crisp pixel text ----------
@@ -82,7 +87,7 @@ flugzeug:{t:[P.cyan,P.cyanD,'#9ef8ff'],hat:'pilot',hair:P.amberD},
 tech:{t:[P.vio,P.vioD,P.vioL],hat:'phones',hair:P.slateD},
 body:{t:[P.cream,P.creamD,P.white],hat:'mirror',hair:P.woodD},
 it:{t:[P.em,P.emD,P.emL],hat:'hood',hair:P.ink}};
-const scache=new Map();
+const scache=new Map();let startPal='lila';try{startPal=localStorage.getItem('agenten-farbe')||'lila'}catch(e){};TH=THEMES[startPal]||{};Object.assign(P,TH);
 function sprite(id,pose,f,dir){const k=[id,pose,f,dir].join();if(scache.has(k))return scache.get(k);
 const g=AG[id],Wd=17,Hd=23,px=[];const Q=(a,b,c)=>{if(a>=0&&a<Wd&&b>=0&&b<Hd)px[b*Wd+a]=c};const S=(a,b,c)=>Q(a+1,b+3,c);const TF=(a,b,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)Q(a+i,b+j,c)};const F=(a,b,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)S(a+i,b+j,c)};
 const [tb,td,tl]=g.t;
@@ -142,8 +147,9 @@ const CAM=[24,200],CAMSPOT=[46,201],COFFEE=[22,132],BOARD=[262,104],TABLE=[253,1
 const BOARDX=[244,284];
 // ---------- background (static, dithered light) ----------
 const bg=document.createElement('canvas');bg.width=W;bg.height=H;const b=bg.getContext('2d');
+function buildBg(){b.clearRect(0,0,W,H);
 R(b,0,0,W,94,P.navy);
-for(let j=14;j<94;j++)for(let i=0;i<W;i++)if(((j-14)/80)*0.45>BAY[j%4][i%4]/16)R(b,i,j,1,1,P.navyL);
+for(let j=0;j<94;j++)for(let i=0;i<W;i++){const v=TH.wall?(1-j/94):((j-14)/80)*0.45;if(v>BAY[j%4][i%4]/16)R(b,i,j,1,1,TH.wall?TH.wall:P.navyL)}
 // truss
 R(b,0,6,W,6,P.ink);R(b,0,7,W,4,P.slate);for(let i=0;i<W;i+=8){R(b,i,7,1,4,P.slateL);R(b,i+1,8,1,1,P.slateL)}
 // whiteboard IDEEN
@@ -155,8 +161,10 @@ R(b,13,108,20,22,P.ink);R(b,14,109,18,20,P.slateL);R(b,15,110,16,6,P.slateD);R(b
 // spotlights + dithered cones (no alpha)
 const lamps=[70,192,314];
 for(let y=14;y<H;y++)for(let X=0;X<W;X++){let I=0;for(const lx of lamps){const hw=6+(y-14)*0.34,dx=Math.abs(X-lx);if(dx<hw){I=Math.max(I,(1-dx/hw)*(y<94?0.22:0.42)*(0.5+0.5*(y-14)/(H-14)))}}
- if(I>0&&I>BAY[y%4][X%4]/16+0.06){const d=b.getImageData(X,y,1,1).data;const base=(d[0]<40)?P.slateD:(d[0]<70?P.slateL:null);if(base)R(b,X,y,1,1,base);else if(d[0]<130)R(b,X,y,1,1,P.slateL)}}
+ if(I>0&&I>BAY[y%4][X%4]/16+0.06){R(b,X,y,1,1,y<94?P.slateD:P.slateL)}}
 lamps.forEach(lx=>{R(b,lx-1,11,2,3,P.ink);R(b,lx-5,13,10,5,P.ink);R(b,lx-4,14,8,3,P.slateD);R(b,lx-3,17,6,1,P.cream)});
+}
+buildBg();
 // meeting table
 const tableDraw=()=>{R(x,TABLE[0]-22,TABLE[1]-6,44,8,P.ink);R(x,TABLE[0]-21,TABLE[1]-5,42,4,P.woodL);R(x,TABLE[0]-21,TABLE[1]-1,42,2,P.woodD);R(x,TABLE[0]-12,TABLE[1]-4,6,2,P.cream);R(x,TABLE[0]+4,TABLE[1]-4,4,3,P.amber)};
 // ---------- time (Berlin) ----------
@@ -237,7 +245,7 @@ cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX
 function fit(){const w=document.getElementById('wrap').clientWidth-12;cv.style.width=Math.min(w,W*4)+'px';cv.style.height='auto'}
 const ro=new ResizeObserver(fit);ro.observe(document.getElementById('wrap'));
 document.getElementById('tasks').innerHTML=D.aufgaben.map(([t,s,d])=>`<tr><td>${esc(t)}</td><td><span class="ok">Läuft</span></td><td>${esc(d)}</td></tr>`).join('');
-show('bau');{const st=PL.stand;document.getElementById('stand').textContent=st.slice(8,10)+'.'+st.slice(5,7)+'. '+st.slice(11,16)+' Uhr';}
+document.querySelectorAll('#pal button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.k)));setTheme(startPal);show('bau');{const st=PL.stand;document.getElementById('stand').textContent=st.slice(8,10)+'.'+st.slice(5,7)+'. '+st.slice(11,16)+' Uhr';}
 const go=()=>{let last=0;const loop=ts=>{if(ts-last>=1000/24){last=ts;frame()}requestAnimationFrame(loop)};requestAnimationFrame(loop)};
 Promise.all([document.fonts.load('16px Silkscreen'),document.fonts.load('16px "Press Start 2P"')]).catch(()=>{}).then(()=>{tcache.clear();go()});
 }</script></body></html>
