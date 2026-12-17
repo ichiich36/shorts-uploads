@@ -6,6 +6,7 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 import { W, H, rnd, reseed, clamp, ease, seg, lerp, V3, glow, textSprite, canvasTex, skyDome, stars, moon, terrain,
   person, walkPose, torch, flicker, makeOverlay } from '../core.js';
 
+import { makeMap } from './map.js';
 const timing = await (await fetch('timing.json')).json();
 const script = await (await fetch('script.json')).json();
 const DUR = timing.words[timing.words.length - 1].b + 1.4;
@@ -516,12 +517,18 @@ scenes.push({ from: 1, update: (t, lt, u) => {
   return { world, cam: { pos: cp, tgt: V3(0, lerp(14, 16, ease(u)), 0), fov: 50 }, exposure: envW(t) };
 } });
 // 2 AD 800, Java: the natural hill, crews arrive
+const M0 = S[2].a - 0.15, M1 = wt(2, 'builders') - 0.25;   // Karte: „Around the year 800, on the island of Java,“
+const MAP = await makeMap({ land: 'map_land.json', from: [111.5, -2.5, 20], to: [110.25, -7.45, 150],
+  light: [{ text: 'INDIAN OCEAN', lon: 104.5, lat: -10.5, at: M0 + 0.2, size: 46, zmax: 70 }, { text: 'JAVA SEA', lon: 111.5, lat: -5.0, at: M0 + 0.3, size: 42 },
+    { text: 'Mt Merapi', lon: 110.446, lat: -7.541, at: M0 + 1.4, peak: true, size: 38, spacing: 1, zmin: 70, tx: 110, ty: 8 }],
+  big: [{ text: 'JAVA', lon: 108.3, lat: -6.85, at: wt(2, 'java') - 0.15, size: 70, spacing: 16 }],
+  site: { lon: 110.2038, lat: -7.6079, name: 'BOROBUDUR', at: wt(2, 'java') + 0.25, dx: -20, dy: 190 } });
 scenes.push({ from: 2, update: (t, lt, u) => {
+  if (t < M1) return { map: (t - M0) / (M1 - M0) };
   worldReset(t); B.visible = false; plaza.visible = false; hill.visible = true; const th = wt(2, 'hill'); hill.scale.y = 1;
-  crew.forEach((p, i) => { p.visible = true; const a = i / crew.length * 6.283 + 0.3; const r = lerp(90, 57, ease(clamp((t - S[2].a - i * 0.15) / 4))); p.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); p.rotation.y = -a + Math.PI; walkPose(p, t * 6 + i, r > 58 ? 0.45 : 0.05); });
+  crew.forEach((p, i) => { p.visible = true; const a = i / crew.length * 6.283 + 0.3; const r = lerp(80, 57, ease(clamp((t - M1 - i * 0.12) / 3))); p.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); p.rotation.y = -a + Math.PI; walkPose(p, t * 6 + i, r > 58 ? 0.45 : 0.05); });
   const cp = orbit(lerp(-0.4, -0.15, ease(u)), lerp(125, 105, ease(u)), lerp(30, 24, u)), tgt = V3(0, 9, 0);
-  hud(WL.ad, cp, tgt, 50, 0, 0.48); show(WL.ad, t, wt(2, '800'), th - 0.05, cp, 0.03);
-  WL.hill.position.set(0, 34, 0); show(WL.hill, t, th, 99, cp, 0.033);
+    WL.hill.position.set(0, 34, 0); show(WL.hill, t, th, 99, cp, 0.033);
   return { world, cam: { pos: cp, tgt, fov: 50 }, exposure: envW(t) };
 } });
 // 3 PANEL FIG 18-1: stone shell over an earth core
@@ -710,6 +717,7 @@ window.renderFrame = t => {
   let i = 0; while (i + 1 < scenes.length && t >= starts[i + 1]) i++;
   const sc = scenes[i]; const t0 = starts[i], t1 = i + 1 < scenes.length ? starts[i + 1] : DUR; const lt = t - t0, u = (t - t0) / (t1 - t0);
   const r = sc.update(t, lt, u);
+  if (r.map !== undefined) { MAP.draw(ctx, r.map, t); const f = Math.min(CHAP.has(i) ? clamp(lt / 0.22) : 1, 1); if (f < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - f})`; ctx.fillRect(0, 0, W, H); } overlay(ctx, t, false); return out.toDataURL('image/jpeg', 0.92); }
   placeCam(camera, r.cam, W, H); renderer.toneMappingExposure = 1.0; camera.updateMatrixWorld();
   const env = r.world === world ? envWorld : envRiver; env.uniforms(camera); GU.uTime.value = t; const nt = GU.uNight.value;
   VOLCM.forEach(m => m.material.color.set(0x6C7A92).lerp(env.cur.hor, m.userData.far).lerp(new THREE.Color(0x2A3858), nt * 0.7));

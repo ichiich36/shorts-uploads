@@ -133,3 +133,4 @@
 - 16.12. Bau Ep17 Pantheon in 3D: ep14-Helfer (show/hud/fixSize) direkt übernommen, neuer Querschnitt-Baustein slice() für Rundbauten, Stimme in einem Gemini-Aufruf (71,9 s, 3,0 W/s), 3 Standbild-Runden, Ton ohne Bibliotheksmusik. Doppelbau von 15/16 vermieden, weil vorher Buffer für die nächsten Tage abgefragt.
 
 - 17.12.2026 Bau: Ep18 Borobudur im neuen Look (Toon + Kupplungs-Nahaufnahmen) nach Alis Nacht-Prompt und kompletter Design-Spezifikation; Handbuch-Abschnitt „NEUER LOOK ab Ep18“.
+- 17.12.2026 Bau: Karten-Einblendung im Papierkarten-Stil (Alis Prompt) in Ep18 eingebaut und als fester Bestandteil jeder Folge ins Handbuch aufgenommen (map.js, mkmap.mjs).
