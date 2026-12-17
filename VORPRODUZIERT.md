@@ -76,3 +76,11 @@ Quellen: tools/howitwasbuilt/v3d/ep15 (Moai), ep16 (Pisa, Branch uxsvjo). Stimme
 - StVO-Kanal: Ali macht ihn nicht (16.12.).
 - IT im Blueprint/PCB-Stil (u. a. Kanal-Stand „IT 05 CPU“): ungültig, IT nur noch RPG.
 - Kanal-Stand „CB #17 Ring Escape“: schon gepostet (Short_26).
+
+## Nachtrag 16.12. (Thread „Neues Autos-Video“, Auftrag Ali: neu produzieren, ganz hinten einplanen)
+| Termin (Berlin) | Nische | Datei | Buffer-IDs |
+|---|---|---|---|
+| 20.12. 18:38 | autos | HowCarsWork_Part22_Hydroplaning.mp4 (Stil-Mix, 63,5 s, Quellcode tools/cars_aqua) | tiktok 6b2238b3ad98db79675b3b31 · youtube 6b2238b4db649da37ed9863b · instagram 6b2238b439263067904b44db |
+| 21.12. 18:38 | autos | HowCarsWork_Part17_EngineOil.mp4 (main) | tiktok 6b22c81ca76f756d91e8ed3e · youtube 6b22c81cf904783f6676f98f · instagram 6b22c81da76f756d91e8ed41 |
+| 22.12. 18:38 | autos | HowCarsWork_Part21_ESP.mp4 (main) | tiktok 6b22c81ea76f756d91e8ef1c · youtube 6b22c81ff904783f6676f9ea · instagram 6b22c820a76f756d91e8ef1f |
+Teil 22 Video-URL zeigt auf Branch `claude/project-thread-wjreoj` (Raw). Teil 17 + 21 eingeplant auf Alis „Ja“ (16.12. 18:18). Letzter Autos-Termin jetzt 22.12.

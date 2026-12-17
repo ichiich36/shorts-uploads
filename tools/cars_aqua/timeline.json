@@ -1,0 +1,2036 @@
+{
+ "duration": 58.91,
+ "audio_len": 57.95,
+ "words": [
+  {
+   "seg": "A",
+   "text": "At",
+   "key": "at",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.0,
+   "end": 0.217
+  },
+  {
+   "seg": "A",
+   "text": "55",
+   "key": "55",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.217,
+   "end": 0.704
+  },
+  {
+   "seg": "A",
+   "text": "miles",
+   "key": "miles",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.704,
+   "end": 1.057
+  },
+  {
+   "seg": "A",
+   "text": "per",
+   "key": "per",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.057,
+   "end": 1.273
+  },
+  {
+   "seg": "A",
+   "text": "hour,",
+   "key": "hour",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 1.273,
+   "end": 1.49
+  },
+  {
+   "seg": "A",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.59,
+   "end": 1.788
+  },
+  {
+   "seg": "A",
+   "text": "tenth",
+   "key": "tenth",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.788,
+   "end": 1.987
+  },
+  {
+   "seg": "A",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.987,
+   "end": 2.185
+  },
+  {
+   "seg": "A",
+   "text": "an",
+   "key": "an",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.185,
+   "end": 2.383
+  },
+  {
+   "seg": "A",
+   "text": "inch",
+   "key": "inch",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.383,
+   "end": 2.581
+  },
+  {
+   "seg": "A",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.581,
+   "end": 2.78
+  },
+  {
+   "seg": "A",
+   "text": "water",
+   "key": "water",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.78,
+   "end": 3.102
+  },
+  {
+   "seg": "A",
+   "text": "can",
+   "key": "can",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 3.102,
+   "end": 3.3
+  },
+  {
+   "seg": "A",
+   "text": "lift",
+   "key": "lift",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 3.3,
+   "end": 3.498
+  },
+  {
+   "seg": "A",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 3.498,
+   "end": 3.697
+  },
+  {
+   "seg": "A",
+   "text": "front",
+   "key": "front",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 3.697,
+   "end": 3.895
+  },
+  {
+   "seg": "A",
+   "text": "tires",
+   "key": "tires",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 3.895,
+   "end": 4.217
+  },
+  {
+   "seg": "A",
+   "text": "right",
+   "key": "right",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 4.217,
+   "end": 4.415
+  },
+  {
+   "seg": "A",
+   "text": "off",
+   "key": "off",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 4.415,
+   "end": 4.613
+  },
+  {
+   "seg": "A",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 4.613,
+   "end": 4.812
+  },
+  {
+   "seg": "A",
+   "text": "road.",
+   "key": "road",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 4.812,
+   "end": 5.01
+  },
+  {
+   "seg": "A",
+   "text": "Part",
+   "key": "part",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.24,
+   "end": 5.41
+  },
+  {
+   "seg": "A",
+   "text": "22",
+   "key": "22",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.41,
+   "end": 5.793
+  },
+  {
+   "seg": "A",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.793,
+   "end": 5.963
+  },
+  {
+   "seg": "A",
+   "text": "our",
+   "key": "our",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.963,
+   "end": 6.133
+  },
+  {
+   "seg": "A",
+   "text": "car",
+   "key": "car",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 6.133,
+   "end": 6.303
+  },
+  {
+   "seg": "A",
+   "text": "series.",
+   "key": "series",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 6.303,
+   "end": 6.58
+  },
+  {
+   "seg": "B",
+   "text": "That",
+   "key": "that",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 6.69,
+   "end": 6.934
+  },
+  {
+   "seg": "B",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 6.934,
+   "end": 7.178
+  },
+  {
+   "seg": "B",
+   "text": "hydroplaning.",
+   "key": "hydroplaning",
+   "syl": 4,
+   "brk": 1.0,
+   "last": false,
+   "start": 7.178,
+   "end": 7.88
+  },
+  {
+   "seg": "B",
+   "text": "Each",
+   "key": "each",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.12,
+   "end": 8.331
+  },
+  {
+   "seg": "B",
+   "text": "tire",
+   "key": "tire",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.331,
+   "end": 8.542
+  },
+  {
+   "seg": "B",
+   "text": "has",
+   "key": "has",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.542,
+   "end": 8.752
+  },
+  {
+   "seg": "B",
+   "text": "to",
+   "key": "to",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.752,
+   "end": 8.963
+  },
+  {
+   "seg": "B",
+   "text": "push",
+   "key": "push",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.963,
+   "end": 9.174
+  },
+  {
+   "seg": "B",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 9.174,
+   "end": 9.385
+  },
+  {
+   "seg": "B",
+   "text": "water",
+   "key": "water",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 9.385,
+   "end": 9.727
+  },
+  {
+   "seg": "B",
+   "text": "out",
+   "key": "out",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 9.727,
+   "end": 9.938
+  },
+  {
+   "seg": "B",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 9.938,
+   "end": 10.149
+  },
+  {
+   "seg": "B",
+   "text": "its",
+   "key": "its",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.149,
+   "end": 10.36
+  },
+  {
+   "seg": "B",
+   "text": "way,",
+   "key": "way",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 10.36,
+   "end": 10.57
+  },
+  {
+   "seg": "B",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.57,
+   "end": 10.781
+  },
+  {
+   "seg": "B",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.781,
+   "end": 10.992
+  },
+  {
+   "seg": "B",
+   "text": "tread",
+   "key": "tread",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.992,
+   "end": 11.203
+  },
+  {
+   "seg": "B",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.203,
+   "end": 11.413
+  },
+  {
+   "seg": "B",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.413,
+   "end": 11.624
+  },
+  {
+   "seg": "B",
+   "text": "only",
+   "key": "only",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.624,
+   "end": 11.967
+  },
+  {
+   "seg": "B",
+   "text": "escape",
+   "key": "escape",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 11.967,
+   "end": 12.309
+  },
+  {
+   "seg": "B",
+   "text": "route.",
+   "key": "route",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 12.309,
+   "end": 12.52
+  },
+  {
+   "seg": "C",
+   "text": "At",
+   "key": "at",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 12.87,
+   "end": 13.112
+  },
+  {
+   "seg": "C",
+   "text": "50",
+   "key": "50",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 13.112,
+   "end": 13.506
+  },
+  {
+   "seg": "C",
+   "text": "miles",
+   "key": "miles",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 13.506,
+   "end": 13.899
+  },
+  {
+   "seg": "C",
+   "text": "per",
+   "key": "per",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 13.899,
+   "end": 14.141
+  },
+  {
+   "seg": "C",
+   "text": "hour,",
+   "key": "hour",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 14.141,
+   "end": 14.383
+  },
+  {
+   "seg": "C",
+   "text": "one",
+   "key": "one",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 14.383,
+   "end": 14.625
+  },
+  {
+   "seg": "C",
+   "text": "tire",
+   "key": "tire",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 14.625,
+   "end": 14.868
+  },
+  {
+   "seg": "C",
+   "text": "clears",
+   "key": "clears",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 14.868,
+   "end": 15.11
+  },
+  {
+   "seg": "C",
+   "text": "around",
+   "key": "around",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 15.11,
+   "end": 15.503
+  },
+  {
+   "seg": "C",
+   "text": "30",
+   "key": "30",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 15.503,
+   "end": 15.897
+  },
+  {
+   "seg": "C",
+   "text": "liters,",
+   "key": "liters",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 15.897,
+   "end": 16.29
+  },
+  {
+   "seg": "C",
+   "text": "almost",
+   "key": "almost",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 16.41,
+   "end": 16.819
+  },
+  {
+   "seg": "C",
+   "text": "8",
+   "key": "8",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 16.819,
+   "end": 17.071
+  },
+  {
+   "seg": "C",
+   "text": "gallons,",
+   "key": "gallons",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 17.071,
+   "end": 17.48
+  },
+  {
+   "seg": "C",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 17.75,
+   "end": 17.928
+  },
+  {
+   "seg": "C",
+   "text": "water",
+   "key": "water",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 17.928,
+   "end": 18.218
+  },
+  {
+   "seg": "C",
+   "text": "every",
+   "key": "every",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.218,
+   "end": 18.62
+  },
+  {
+   "seg": "C",
+   "text": "single",
+   "key": "single",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.62,
+   "end": 18.91
+  },
+  {
+   "seg": "C",
+   "text": "second.",
+   "key": "second",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 18.91,
+   "end": 19.2
+  },
+  {
+   "seg": "C",
+   "text": "That's",
+   "key": "that's",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 19.52,
+   "end": 19.695
+  },
+  {
+   "seg": "C",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 19.695,
+   "end": 19.87
+  },
+  {
+   "seg": "C",
+   "text": "full",
+   "key": "full",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 19.87,
+   "end": 20.045
+  },
+  {
+   "seg": "C",
+   "text": "bucket,",
+   "key": "bucket",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 20.045,
+   "end": 20.33
+  },
+  {
+   "seg": "C",
+   "text": "every",
+   "key": "every",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 20.48,
+   "end": 20.892
+  },
+  {
+   "seg": "C",
+   "text": "second,",
+   "key": "second",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 20.892,
+   "end": 21.19
+  },
+  {
+   "seg": "C",
+   "text": "per",
+   "key": "per",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 21.44,
+   "end": 21.77
+  },
+  {
+   "seg": "C",
+   "text": "tire.",
+   "key": "tire",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 21.77,
+   "end": 22.1
+  },
+  {
+   "seg": "D",
+   "text": "Now",
+   "key": "now",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.62,
+   "end": 22.801
+  },
+  {
+   "seg": "D",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.801,
+   "end": 22.982
+  },
+  {
+   "seg": "D",
+   "text": "wet",
+   "key": "wet",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.982,
+   "end": 23.163
+  },
+  {
+   "seg": "D",
+   "text": "Autobahn.",
+   "key": "autobahn",
+   "syl": 3,
+   "brk": 1.0,
+   "last": false,
+   "start": 23.163,
+   "end": 23.57
+  },
+  {
+   "seg": "D",
+   "text": "The",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 23.8,
+   "end": 24.018
+  },
+  {
+   "seg": "D",
+   "text": "water",
+   "key": "water",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.018,
+   "end": 24.374
+  },
+  {
+   "seg": "D",
+   "text": "piles",
+   "key": "piles",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.374,
+   "end": 24.729
+  },
+  {
+   "seg": "D",
+   "text": "up",
+   "key": "up",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.729,
+   "end": 24.947
+  },
+  {
+   "seg": "D",
+   "text": "into",
+   "key": "into",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.947,
+   "end": 25.302
+  },
+  {
+   "seg": "D",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.302,
+   "end": 25.521
+  },
+  {
+   "seg": "D",
+   "text": "wedge",
+   "key": "wedge",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.521,
+   "end": 25.739
+  },
+  {
+   "seg": "D",
+   "text": "in",
+   "key": "in",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.739,
+   "end": 25.958
+  },
+  {
+   "seg": "D",
+   "text": "front",
+   "key": "front",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.958,
+   "end": 26.176
+  },
+  {
+   "seg": "D",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 26.176,
+   "end": 26.395
+  },
+  {
+   "seg": "D",
+   "text": "each",
+   "key": "each",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 26.395,
+   "end": 26.613
+  },
+  {
+   "seg": "D",
+   "text": "front",
+   "key": "front",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 26.613,
+   "end": 26.832
+  },
+  {
+   "seg": "D",
+   "text": "tire.",
+   "key": "tire",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 26.832,
+   "end": 27.05
+  },
+  {
+   "seg": "E",
+   "text": "Go",
+   "key": "go",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.34,
+   "end": 27.595
+  },
+  {
+   "seg": "E",
+   "text": "faster,",
+   "key": "faster",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 27.595,
+   "end": 28.01
+  },
+  {
+   "seg": "E",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.12,
+   "end": 28.315
+  },
+  {
+   "seg": "E",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.315,
+   "end": 28.51
+  },
+  {
+   "seg": "E",
+   "text": "wedge",
+   "key": "wedge",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.51,
+   "end": 28.705
+  },
+  {
+   "seg": "E",
+   "text": "slides",
+   "key": "slides",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.705,
+   "end": 29.023
+  },
+  {
+   "seg": "E",
+   "text": "under",
+   "key": "under",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.023,
+   "end": 29.34
+  },
+  {
+   "seg": "E",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.34,
+   "end": 29.535
+  },
+  {
+   "seg": "E",
+   "text": "tread.",
+   "key": "tread",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 29.535,
+   "end": 29.73
+  },
+  {
+   "seg": "E",
+   "text": "The",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.98,
+   "end": 30.23
+  },
+  {
+   "seg": "E",
+   "text": "contact",
+   "key": "contact",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.23,
+   "end": 30.635
+  },
+  {
+   "seg": "E",
+   "text": "patch",
+   "key": "patch",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.635,
+   "end": 30.885
+  },
+  {
+   "seg": "E",
+   "text": "shrinks",
+   "key": "shrinks",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.885,
+   "end": 31.135
+  },
+  {
+   "seg": "E",
+   "text": "to",
+   "key": "to",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 31.135,
+   "end": 31.384
+  },
+  {
+   "seg": "E",
+   "text": "zero.",
+   "key": "zero",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 31.384,
+   "end": 31.79
+  },
+  {
+   "seg": "E",
+   "text": "Steering",
+   "key": "steering",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.06,
+   "end": 32.44
+  },
+  {
+   "seg": "E",
+   "text": "goes",
+   "key": "goes",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.44,
+   "end": 32.675
+  },
+  {
+   "seg": "E",
+   "text": "light,",
+   "key": "light",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 32.675,
+   "end": 32.909
+  },
+  {
+   "seg": "E",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.909,
+   "end": 33.143
+  },
+  {
+   "seg": "E",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.143,
+   "end": 33.377
+  },
+  {
+   "seg": "E",
+   "text": "car",
+   "key": "car",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.377,
+   "end": 33.611
+  },
+  {
+   "seg": "E",
+   "text": "keeps",
+   "key": "keeps",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.611,
+   "end": 33.845
+  },
+  {
+   "seg": "E",
+   "text": "sliding",
+   "key": "sliding",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.845,
+   "end": 34.226
+  },
+  {
+   "seg": "E",
+   "text": "straight.",
+   "key": "straight",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 34.226,
+   "end": 34.46
+  },
+  {
+   "seg": "F",
+   "text": "Inside",
+   "key": "inside",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 34.93,
+   "end": 35.287
+  },
+  {
+   "seg": "F",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.287,
+   "end": 35.506
+  },
+  {
+   "seg": "F",
+   "text": "tread,",
+   "key": "tread",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 35.506,
+   "end": 35.726
+  },
+  {
+   "seg": "F",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.726,
+   "end": 35.945
+  },
+  {
+   "seg": "F",
+   "text": "grooves",
+   "key": "grooves",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.945,
+   "end": 36.302
+  },
+  {
+   "seg": "F",
+   "text": "work",
+   "key": "work",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 36.302,
+   "end": 36.521
+  },
+  {
+   "seg": "F",
+   "text": "like",
+   "key": "like",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 36.521,
+   "end": 36.741
+  },
+  {
+   "seg": "F",
+   "text": "pumps.",
+   "key": "pumps",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 36.741,
+   "end": 36.96
+  },
+  {
+   "seg": "F",
+   "text": "A",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.08,
+   "end": 37.265
+  },
+  {
+   "seg": "F",
+   "text": "new",
+   "key": "new",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.265,
+   "end": 37.449
+  },
+  {
+   "seg": "F",
+   "text": "tire",
+   "key": "tire",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.449,
+   "end": 37.634
+  },
+  {
+   "seg": "F",
+   "text": "has",
+   "key": "has",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.634,
+   "end": 37.818
+  },
+  {
+   "seg": "F",
+   "text": "8",
+   "key": "8",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.818,
+   "end": 38.003
+  },
+  {
+   "seg": "F",
+   "text": "millimeters",
+   "key": "millimeters",
+   "syl": 4,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.003,
+   "end": 38.534
+  },
+  {
+   "seg": "F",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.534,
+   "end": 38.718
+  },
+  {
+   "seg": "F",
+   "text": "depth,",
+   "key": "depth",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 38.718,
+   "end": 38.903
+  },
+  {
+   "seg": "F",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.903,
+   "end": 39.087
+  },
+  {
+   "seg": "F",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.087,
+   "end": 39.272
+  },
+  {
+   "seg": "F",
+   "text": "water",
+   "key": "water",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.272,
+   "end": 39.572
+  },
+  {
+   "seg": "F",
+   "text": "shoots",
+   "key": "shoots",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.572,
+   "end": 39.756
+  },
+  {
+   "seg": "F",
+   "text": "out",
+   "key": "out",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.756,
+   "end": 39.941
+  },
+  {
+   "seg": "F",
+   "text": "to",
+   "key": "to",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.941,
+   "end": 40.125
+  },
+  {
+   "seg": "F",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.125,
+   "end": 40.31
+  },
+  {
+   "seg": "F",
+   "text": "sides.",
+   "key": "sides",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 40.31,
+   "end": 40.61
+  },
+  {
+   "seg": "G",
+   "text": "At",
+   "key": "at",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.92,
+   "end": 41.125
+  },
+  {
+   "seg": "G",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.125,
+   "end": 41.331
+  },
+  {
+   "seg": "G",
+   "text": "legal",
+   "key": "legal",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.331,
+   "end": 41.665
+  },
+  {
+   "seg": "G",
+   "text": "1.6",
+   "key": "16",
+   "syl": 4,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.665,
+   "end": 42.256
+  },
+  {
+   "seg": "G",
+   "text": "millimeters,",
+   "key": "millimeters",
+   "syl": 4,
+   "brk": 0.45,
+   "last": false,
+   "start": 42.256,
+   "end": 42.846
+  },
+  {
+   "seg": "G",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 42.846,
+   "end": 43.052
+  },
+  {
+   "seg": "G",
+   "text": "grooves",
+   "key": "grooves",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 43.052,
+   "end": 43.386
+  },
+  {
+   "seg": "G",
+   "text": "fill",
+   "key": "fill",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 43.386,
+   "end": 43.591
+  },
+  {
+   "seg": "G",
+   "text": "up",
+   "key": "up",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 43.591,
+   "end": 43.797
+  },
+  {
+   "seg": "G",
+   "text": "instantly,",
+   "key": "instantly",
+   "syl": 3,
+   "brk": 0.45,
+   "last": false,
+   "start": 43.797,
+   "end": 44.259
+  },
+  {
+   "seg": "G",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.259,
+   "end": 44.464
+  },
+  {
+   "seg": "G",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.464,
+   "end": 44.67
+  },
+  {
+   "seg": "G",
+   "text": "tire",
+   "key": "tire",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.67,
+   "end": 44.875
+  },
+  {
+   "seg": "G",
+   "text": "floats",
+   "key": "floats",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.875,
+   "end": 45.081
+  },
+  {
+   "seg": "G",
+   "text": "much",
+   "key": "much",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 45.081,
+   "end": 45.286
+  },
+  {
+   "seg": "G",
+   "text": "earlier.",
+   "key": "earlier",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 45.286,
+   "end": 45.62
+  },
+  {
+   "seg": "G",
+   "text": "Many",
+   "key": "many",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 45.73,
+   "end": 46.078
+  },
+  {
+   "seg": "G",
+   "text": "experts",
+   "key": "experts",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.078,
+   "end": 46.427
+  },
+  {
+   "seg": "G",
+   "text": "say",
+   "key": "say",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.427,
+   "end": 46.641
+  },
+  {
+   "seg": "G",
+   "text": "swap",
+   "key": "swap",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.641,
+   "end": 46.855
+  },
+  {
+   "seg": "G",
+   "text": "at",
+   "key": "at",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.855,
+   "end": 47.07
+  },
+  {
+   "seg": "G",
+   "text": "3",
+   "key": "3",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 47.07,
+   "end": 47.284
+  },
+  {
+   "seg": "G",
+   "text": "millimeters.",
+   "key": "millimeters",
+   "syl": 4,
+   "brk": 1.0,
+   "last": true,
+   "start": 47.284,
+   "end": 47.9
+  },
+  {
+   "seg": "H",
+   "text": "If",
+   "key": "if",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.14,
+   "end": 48.365
+  },
+  {
+   "seg": "H",
+   "text": "it",
+   "key": "it",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.365,
+   "end": 48.59
+  },
+  {
+   "seg": "H",
+   "text": "happens,",
+   "key": "happens",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 48.59,
+   "end": 48.955
+  },
+  {
+   "seg": "H",
+   "text": "don't",
+   "key": "don't",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.955,
+   "end": 49.18
+  },
+  {
+   "seg": "H",
+   "text": "brake",
+   "key": "brake",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.18,
+   "end": 49.405
+  },
+  {
+   "seg": "H",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.405,
+   "end": 49.63
+  },
+  {
+   "seg": "H",
+   "text": "don't",
+   "key": "don't",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.63,
+   "end": 49.855
+  },
+  {
+   "seg": "H",
+   "text": "yank",
+   "key": "yank",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.855,
+   "end": 50.08
+  },
+  {
+   "seg": "H",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.08,
+   "end": 50.305
+  },
+  {
+   "seg": "H",
+   "text": "wheel.",
+   "key": "wheel",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 50.305,
+   "end": 50.53
+  },
+  {
+   "seg": "H",
+   "text": "Ease",
+   "key": "ease",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.79,
+   "end": 50.983
+  },
+  {
+   "seg": "H",
+   "text": "off",
+   "key": "off",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.983,
+   "end": 51.177
+  },
+  {
+   "seg": "H",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.177,
+   "end": 51.37
+  },
+  {
+   "seg": "H",
+   "text": "gas,",
+   "key": "gas",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 51.37,
+   "end": 51.563
+  },
+  {
+   "seg": "H",
+   "text": "keep",
+   "key": "keep",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.563,
+   "end": 51.757
+  },
+  {
+   "seg": "H",
+   "text": "it",
+   "key": "it",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.757,
+   "end": 51.95
+  },
+  {
+   "seg": "H",
+   "text": "straight,",
+   "key": "straight",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 51.95,
+   "end": 52.143
+  },
+  {
+   "seg": "H",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.143,
+   "end": 52.337
+  },
+  {
+   "seg": "H",
+   "text": "wait",
+   "key": "wait",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.337,
+   "end": 52.53
+  },
+  {
+   "seg": "H",
+   "text": "for",
+   "key": "for",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.53,
+   "end": 52.723
+  },
+  {
+   "seg": "H",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.723,
+   "end": 52.917
+  },
+  {
+   "seg": "H",
+   "text": "grip",
+   "key": "grip",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.917,
+   "end": 53.11
+  },
+  {
+   "seg": "H",
+   "text": "to",
+   "key": "to",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.11,
+   "end": 53.303
+  },
+  {
+   "seg": "H",
+   "text": "come",
+   "key": "come",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.303,
+   "end": 53.497
+  },
+  {
+   "seg": "H",
+   "text": "back.",
+   "key": "back",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 53.497,
+   "end": 53.69
+  },
+  {
+   "seg": "I",
+   "text": "Heavy",
+   "key": "heavy",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 54.09,
+   "end": 54.418
+  },
+  {
+   "seg": "I",
+   "text": "rain:",
+   "key": "rain",
+   "syl": 1,
+   "brk": 0.7,
+   "last": false,
+   "start": 54.418,
+   "end": 54.62
+  },
+  {
+   "seg": "I",
+   "text": "wide",
+   "key": "wide",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 54.76,
+   "end": 54.953
+  },
+  {
+   "seg": "I",
+   "text": "tires",
+   "key": "tires",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 54.953,
+   "end": 55.268
+  },
+  {
+   "seg": "I",
+   "text": "or",
+   "key": "or",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 55.268,
+   "end": 55.461
+  },
+  {
+   "seg": "I",
+   "text": "narrow",
+   "key": "narrow",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 55.461,
+   "end": 55.776
+  },
+  {
+   "seg": "I",
+   "text": "tires?",
+   "key": "tires",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 55.776,
+   "end": 56.09
+  },
+  {
+   "seg": "I",
+   "text": "Tell",
+   "key": "tell",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.24,
+   "end": 56.37
+  },
+  {
+   "seg": "I",
+   "text": "me",
+   "key": "me",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.37,
+   "end": 56.499
+  },
+  {
+   "seg": "I",
+   "text": "below.",
+   "key": "below",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 56.499,
+   "end": 56.71
+  },
+  {
+   "seg": "K",
+   "text": "Follow",
+   "key": "follow",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.99,
+   "end": 57.244
+  },
+  {
+   "seg": "K",
+   "text": "for",
+   "key": "for",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.244,
+   "end": 57.401
+  },
+  {
+   "seg": "K",
+   "text": "part",
+   "key": "part",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.401,
+   "end": 57.558
+  },
+  {
+   "seg": "K",
+   "text": "23!",
+   "key": "23",
+   "syl": 3,
+   "brk": 1.0,
+   "last": true,
+   "start": 57.558,
+   "end": 57.91
+  }
+ ]
+}

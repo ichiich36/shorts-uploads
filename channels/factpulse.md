@@ -24,7 +24,8 @@ Teil N = höchste Nummer **mit ✓ im Serienplan** + 1 (nicht nach Dateien in vi
 Nach dem Posten hier das ✓ setzen. **Nach dem Posten von Teil 16:** Zeile `HowCarsWork_Part17_EngineOil.mp4` in `cars_queue.txt` eintragen (postet der nächste Lauf), Teil 17 dann ✓.
 **Vorproduziert 16.12. (Übergabe):** Teil 18 Abwürgen (`videos/HowCarsWork_Part18_WhyCarsStall.mp4`, Stil-Mix, Quellcode tools/cars_stall/), Teil 19 Beschlagene Scheiben (`videos/HowCarsWork_Part19_FoggedWindows.mp4`, Stil-Mix, tools/cars_fog/), Teil 20 Pull (`videos/HowCarsWork_Part20_PullsToOneSide.mp4`) und Teil 21 ESP (`videos/HowCarsWork_Part21_ESP.mp4`, Stil-Mix) sind fertig.
 Reihenfolge: 16 (Lauf baut) → 17 → 18 → 19 → 20 → 21 (je aus `cars_queue.txt`, ein Teil pro Tag, nach dem Posten die nächste Datei eintragen). Danach neu bauen ab 22 (immer im Stil-Mix, siehe unten).
-Die Regel „höchste ✓ + 1“ gilt wieder ab 22.
+**Teil 22 Hydroplaning ist FERTIG** (16.12., `videos/HowCarsWork_Part22_Hydroplaning.mp4`, Stil-Mix, Quellcode tools/cars_aqua/) und in Buffer für **20.12. 18:38** eingeplant, dazu Teil 17 Öl am **21.12.** und Teil 21 ESP am **22.12.** (je 18:38, IDs in VORPRODUZIERT.md). Nicht nochmal posten.
+Die Regel „höchste ✓ + 1“ gilt wieder ab 23.
 
 ## Musik: KEINE (15.12.)
 Teil 14 wurde auf YouTube **weltweit gesperrt**: Content-ID-Anspruch „Ancient Monuments – LowMile“ (We Are Era Music AB) auf das Musikbett
