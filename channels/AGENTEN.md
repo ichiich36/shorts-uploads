@@ -22,3 +22,8 @@ Alle aktiv seit Ali 17.12.2026 („übernimm alle Aufgaben“):
 - Größere Stilwechsel (Look, Stimme, Format, Länge, Zeiten) nur nach Alis OK.
 - Nie doppelt posten, pro Netzwerk ein Versuch, Keys nie ausgeben.
 - Kanäle aus dem Projekt „social02“ werden dort betreut, nicht hier doppelt.
+
+## Arbeiten auf main (Ali 17.12.2026)
+„Kannst du nicht direkt in main arbeiten? … kein Lust mehr, dass ich die PR selber annehmen muss.“
+Agenten-Dateien (`.claude/agents/`, `channels/agenten/`, `channels/AGENTEN.md`, `tools/agenten/`) werden direkt auf main committet, ohne PR.
+Die täglichen Läufe lesen die Arbeitsblätter noch von `claude/project-thread-dpnauw`: nach jedem Push auf main auch `git push origin main:claude/project-thread-dpnauw` ausführen, damit beide gleich sind.
