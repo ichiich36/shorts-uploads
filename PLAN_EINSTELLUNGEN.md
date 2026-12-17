@@ -29,3 +29,7 @@ BODY_UHR=19:31
 ## Verlauf (gilt für jeden Lauf, ganz am Ende)
 - Eine Zeile in `VERLAUF.md` anhängen: `Datum Uhrzeit | Kanal | Video | Status je Kanal (TikTok/YouTube/Instagram) | Link`. Auch bei „nichts getan“ oder Fehler (mit Grund). Committen und pushen.
 - Den Thread des Laufs NICHT als erledigt markieren (nicht resolven), damit er im Projekt sichtbar bleibt.
+
+## Tägliche Läufe Zen / Spiel / Autos / Body (ab 16.12. abends, Übernahme-Thread)
+- Jeder Lauf ruft `python3 tools/naechster_termin.py zen|spiel|autos|body` auf (liest die Werte oben, fragt Buffer nach den nächsten 14 Tagen) und baut genau 1 Video für den ersten FREI-Termin, wenn der höchstens 3 Tage entfernt ist. Es wird mit `--due-at` in Buffer eingeplant.
+- YouTube nimmt pro Kanal nur 1 Post pro Tag: ist der Tag schon belegt, geht das Video nur auf TikTok + Instagram.
