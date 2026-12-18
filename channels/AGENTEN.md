@@ -6,10 +6,10 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 | Agent | Farbe | Kanal | Posting | Handbuch |
 |---|---|---|---|---|
 | Bau | orange | How It Was Built | täglich 16:57 | channels/howitwasbuilt.md |
-| Autos | rot | How Cars Work (FactPulse) | täglich 18:38 | channels/factpulse.md |
-| Flugzeug | cyan | AeroPulse – How Planes Work | täglich 18:17 | Repo fly: HANDBUCH.md |
+| Autos | rot | How Cars Work (FactPulse) | täglich 18:38 (YouTube 18:58) | channels/factpulse.md |
+| Flugzeug | cyan | AeroPulse – How Planes Work | täglich 18:17 (YouTube 18:37) | Repo fly: HANDBUCH.md |
 | Tech | lila | Tech (Simulationen, Spiele) | täglich 10:00 + 17:00 | channels/tech.md |
-| Body | pink | How Your Body Works (Tiny Tales) | täglich 19:31 | channels/body.md |
+| Body | pink | How Your Body Works (Tiny Tales) | täglich 19:31 (YouTube 19:51) | channels/body.md |
 | IT | grün | Lit Within (16-Bit-RPG) | täglich 17:07 | channels/litwithin.md |
 
 ## Aufgaben (gleich für alle Agenten)
@@ -20,6 +20,9 @@ Alle aktiv seit Ali 17.12.2026 („übernimm alle Aufgaben“):
 
 ## Qualitäts-Standard (Ali 18.12.2026: „Mache alles 100x besser“)
 Jedes Video geht vor dem Hochladen durch `channels/agenten/QUALITAET.md` (Hook, Tempo, Ton, Fakten, Titel/Teil-Nummer, Selbst-Check, YouTube-Abstand, Ideen-Qualität). Jedes Arbeitsblatt hat dafür „Offene Mängel“ und „Letzte Videos – was war besser“.
+
+## YouTube +20 Min (Ali 18.12.2026, Entscheidungskarte „Ja, dauerhaft +20 Min“)
+YouTube erlaubt nur 1 Upload in 24 Stunden. Bei Autos, Flugzeug und Body wird YouTube deshalb dauerhaft 20 Minuten nach TikTok und Instagram eingeplant.
 
 ## Regeln für alle
 - Größere Stilwechsel (Look, Stimme, Format, Länge, Zeiten) nur nach Alis OK.
