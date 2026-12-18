@@ -1,0 +1,14 @@
+# AUDIO PROFILE: Charon
+A warm, confident male narrator for a retro fantasy adventure explainer.
+
+### DIRECTOR'S NOTES
+Style: Epic but friendly storyteller, like the opening of a classic adventure game. Clear diction.
+Pace: Fast and energetic, like a speedrun narrator. Only a very short pause between sentences.
+
+#### TRANSCRIPT
+Every Git save gets a forty character fingerprint, so your code never gets lost.
+First you stage your changed files, packing the bag for the next save.
+A commit seals the bag and remembers the save that came before.
+Those links form a chain, so you can jump back to any version.
+A branch is just a label, so risky ideas get their own side path.
+When it works, merge it back into main. What should we save next?
