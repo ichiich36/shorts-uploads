@@ -72,17 +72,23 @@ td:first-child{color:var(--amber);font-weight:600;width:28%}
 const D=__DATA__;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cv=document.getElementById('c'),xm=cv.getContext('2d');xm.imageSmoothingEnabled=false;
-const lo=document.createElement('canvas');lo.width=384;lo.height=216;const x=lo.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;
+const lo=document.createElement('canvas');lo.width=384;lo.height=216;const xl=lo.getContext('2d',{willReadFrequently:true});xl.imageSmoothingEnabled=false;let x=xl;
 let TQ=[];const OUT=xm.createImageData(768,432),O32=new Uint32Array(OUT.data.buffer);
-function up(){const src=new Uint32Array(x.getImageData(0,0,384,216).data.buffer),w=384,h=216,W2=768;
+function sx2(c){const s2=c.getContext('2d').getImageData(0,0,c.width,c.height),w=c.width,h=c.height,src=new Uint32Array(s2.data.buffer),o=document.createElement('canvas');o.width=w*2;o.height=h*2;const oc=o.getContext('2d'),od=oc.createImageData(w*2,h*2),O=new Uint32Array(od.data.buffer),W2=w*2;
+ for(let yy=0;yy<h;yy++){const yu=yy?yy-1:0,yd=yy<h-1?yy+1:yy;for(let xx=0;xx<w;xx++){const p=src[yy*w+xx],A=src[yu*w+xx],D=src[yd*w+xx],C=src[yy*w+(xx?xx-1:0)],B=src[yy*w+(xx<w-1?xx+1:xx)];
+  let e0=p,e1=p,e2=p,e3=p;if(A!==D&&C!==B){if(C===A)e0=A;if(A===B)e1=B;if(D===C)e2=C;if(B===D)e3=D}
+  const q=yy*2*W2+xx*2;O[q]=e0;O[q+1]=e1;O[q+W2]=e2;O[q+W2+1]=e3}}
+ oc.putImageData(od,0,0);return o}
+let LAST=null;function up(){const src=new Uint32Array(xl.getImageData(0,0,384,216).data.buffer),w=384,h=216,W2=768;LAST=src;
  for(let yy=0;yy<h;yy++){const yu=yy?yy-1:0,yd=yy<h-1?yy+1:yy;for(let xx=0;xx<w;xx++){const p=src[yy*w+xx],A=src[yu*w+xx],D=src[yd*w+xx],C=src[yy*w+(xx?xx-1:0)],B=src[yy*w+(xx<w-1?xx+1:xx)];
   let e0=p,e1=p,e2=p,e3=p;if(A!==D&&C!==B){if(C===A)e0=A;if(A===B)e1=B;if(D===C)e2=C;if(B===D)e3=D}
   const o=yy*2*W2+xx*2;O32[o]=e0;O32[o+1]=e1;O32[o+W2]=e2;O32[o+W2+1]=e3}}
- xm.putImageData(OUT,0,0);xm.setTransform(2,0,0,2,0,0);xm.imageSmoothingEnabled=false;TQ.forEach(([c,X,Y,w,h])=>xm.drawImage(c,X,Y,w,h));xm.setTransform(1,0,0,1,0,0);TQ=[]}
+ xm.putImageData(OUT,0,0);xm.setTransform(2,0,0,2,0,0);xm.imageSmoothingEnabled=false;x=xm}
+function flush(){TQ.forEach(([c,X,Y,w,h])=>xm.drawImage(c,X,Y,w,h));xm.setTransform(1,0,0,1,0,0);TQ=[];x=xl}
 const W=384,H=216;
 const P={navy:'#0d1321',navyL:'#16203a',slate:'#3e5c76',slateD:'#2a3f52',slateL:'#748cab',cream:'#f0ebd8',creamD:'#c9c2a8',cyan:'#00f0ff',cyanD:'#0096a8',amber:'#f4a261',amberD:'#c47a3a',amberL:'#f9c784',em:'#2d6a4f',emD:'#1b4332',emL:'#52b788',ink:'#050508',wood:'#9c6644',woodD:'#6b4429',woodL:'#c08552',skin:'#f4c7a1',skinD:'#c98f6b',red:'#d1495b',redD:'#8f2d3c',redL:'#ef7d8b',vio:'#8e5cf0',vioD:'#5b3aa6',vioL:'#b79af7',white:'#ffffff'};
 const BASE={...P};const THEMES={blau:{},lila:{navy:'#140a24',navyL:'#1f1238',slate:'#3f2766',slateD:'#2a1747',slateL:'#6f4fa3',wall:'#2e1a50'}};let TH={};
-function setTheme(k){TH=THEMES[k]||{};Object.assign(P,BASE,TH);document.documentElement.dataset.pal=k;try{localStorage.setItem('agenten-farbe',k)}catch(e){}scache.clear();if(typeof buildBg==='function')buildBg();document.querySelectorAll('#pal button[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+function setTheme(k){TH=THEMES[k]||{};Object.assign(P,BASE,TH);document.documentElement.dataset.pal=k;try{localStorage.setItem('agenten-farbe',k)}catch(e){}scache.clear();if(typeof hcache!=='undefined'&&hcache){hcache.clear();pcache.clear()}if(typeof buildBg==='function')buildBg();document.querySelectorAll('#pal button[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
 const BAY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
 const R=(c,a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(a|0,b|0,w|0,h|0)};
 // ---------- crisp pixel text ----------
@@ -141,6 +147,37 @@ if(id==='it'){TF(hx+1,0,1,10,P.cyan);TF(hx+1,0,1,1,P.white);TF(hx+2,1,1,8,P.cyan
 const o=document.createElement('canvas');o.width=Wd+2;o.height=Hd+2;const c=o.getContext('2d');
 for(let b=-1;b<=Hd;b++)for(let a=-1;a<=Wd;a++){const on=(i,j)=>i>=0&&j>=0&&i<Wd&&j<Hd&&px[j*Wd+i];if(on(a,b)){R(c,a+1,b+1,1,1,px[b*Wd+a])}else if(on(a-1,b)||on(a+1,b)||on(a,b-1)||on(a,b+1))R(c,a+1,b+1,1,1,P.ink)}
 scache.set(k,o);return o}
+// hi-res: Scale2x of the 1x sprite plus details on the fine grid
+var hcache=new Map(),pcache=new Map();
+function spx(id,pose,f,dir){const k=[id,pose,f,dir].join();if(pcache.has(k))return pcache.get(k);const c=sprite(id,pose,f,dir),d=new Uint32Array(c.getContext('2d').getImageData(0,0,c.width,c.height).data.buffer);pcache.set(k,d);return d}
+function hsprite(id,pose,f,dir){const k=[id,pose,f,dir].join();if(hcache.has(k))return hcache.get(k);
+ const o=sx2(sprite(id,pose,f,dir)),c=o.getContext('2d');const H=(a,b,dx,dy,col,w=1,h=1)=>R(c,2*a+4+dx,2*b+8+dy,w,h,col);const g=AG[id],[tb,td,tl]=g.t;
+ if(dir!=='up'){const e=dir==='l'?-1:dir==='r'?1:0;
+  // face: eyes with glint, brows, nose, mouth, cheeks
+  [4+e,7+e].forEach(ex=>{H(ex,4,0,0,P.white,2,2);H(ex,4,0,1,P.ink,2,1);H(ex,4,1,0,P.ink,1,2);H(ex,4,0,-1,g.hair===P.ink?P.slateD:g.hair,2,1)});
+  H(5+e,5,1,1,P.skinD,1,1);
+  if(pose==='wave'){H(5+e,6,1,-1,P.ink,2,1);H(5+e,6,1,0,P.redD,2,1)}else H(5+e,6,1,-1,P.redD,2,1);
+  H(3,5,1,1,P.redL,1,1);H(8,5,0,1,P.redL,1,1);
+  // hair strands
+  H(5,1,0,0,g.hair===P.ink?P.slateD:P.woodL,2,1);
+  // collar and buttons
+  H(5,8,0,0,P.skin,1,1);H(6,8,1,0,P.skin,1,1);H(5,8,1,1,P.skinD,2,1);
+  if(id!=='body'&&id!=='tech'){H(5,10,1,0,td,1,1);H(5,11,1,1,td,1,1)}
+  // belt + buckle, pocket
+  H(3,13,0,0,P.ink,12,1);H(5,13,1,0,P.amberL,2,1);H(7,10,0,0,td,3,1);
+  // shoes shine
+  if(pose!=='walk'){H(4,18,0,0,P.slateL,1,1);H(6,18,0,0,P.slateL,1,1)}
+ }
+ // fabric shading: soft fold lines
+ H(3,9,1,1,tl,1,4);H(8,9,0,2,td,1,3);
+ // per-agent extras
+ if(id==='bau'){H(3,10,0,0,P.cream,12,1);H(3,10,0,1,P.amberD,12,1)}
+ if(id==='autos'){H(4,9,0,0,P.white,1,1);H(4,9,1,0,P.redL,2,1)}
+ if(id==='flugzeug'){H(4,9,0,0,P.amber,4,1);H(4,9,0,1,P.amberL,4,1)}
+ if(id==='tech'&&dir!=='up'){H(2,4,0,0,P.cyan,1,2)}
+ if(id==='body'){H(5,9,1,0,P.cyan,1,1);H(6,12,0,0,P.red,2,2)}
+ if(id==='it'){H(3,8,1,0,P.emL,10,1)}
+ hcache.set(k,o);return o}
 // ---------- props ----------
 const PROP={
 bau:(px,py,f)=>{R(x,px,py-7,16,7,P.ink);R(x,px+1,py-6,14,5,P.cream);R(x,px+2,py-5,5,1,P.cyanD);R(x,px+3,py-4,3,1,P.cyanD);R(x,px+9,py-5,5,1,P.cyanD);R(x,px+9,py-3,4,1,P.cyanD);
@@ -270,12 +307,20 @@ function frame(){T++;const f=(T/3|0);const n=now();
  screens(f,n);
  const air=ags.some(g=>g.st.k==='air');const meet=ags.some(g=>g.st.k==='meet');const sg=meet?'WOCHENRUNDE':'ON AIR',lit=air||meet,tw=txt(sg,SK,P.ink).w+8;const sx0=131;R(x,sx0-tw/2-1,14,tw+2,11,P.ink);R(x,sx0-tw/2,15,tw,9,lit&&f%4<3?P.amber:P.slateD);dI(txt(sg,SK,lit?P.ink:P.slate),sx0-tw/2+4,14);
  dI(txt('STUDIO 1',SK,P.slateL),236,14);
- const ents=[];order.forEach(id=>ents.push({y:ST[id][1],d:()=>deskDraw(id,f)}));
- ags.forEach(g=>ents.push({y:g.y+(g.mode==='sit'?-1:0)+0.5,d:()=>{const pose=g.mode==='walk'?'walk':g.mode==='sit'?'type':(g.st.k==='air'?'wave':'stand');const fr=pose==='type'&&g.st.k!=='render'?(f>>1):f;x.drawImage(sprite(g.id,pose,fr,g.dir),g.x-9,g.y-24)}}));
- if(ags.some(g=>g.st.k==='meet'))ents.push({y:TABLE[1],d:tableDraw});
- ents.push({y:CAM[1],d:()=>{const[cx,cy]=CAM;R(x,cx-1,cy-12,2,12,P.ink);R(x,cx-6,cy-1,12,1,P.ink);R(x,cx-10,cy-22,20,11,P.ink);R(x,cx-9,cy-21,18,9,P.slateD);R(x,cx+9,cy-19,5,6,P.ink);R(x,cx+10,cy-18,3,4,P.slateL);R(x,cx-7,cy-28,7,7,P.ink);R(x,cx+1,cy-28,7,7,P.ink);R(x,cx-6,cy-27,5,5,P.slate);R(x,cx+2,cy-27,5,5,P.slate);R(x,cx+6,cy-20,2,2,air&&f%4<2?P.amber:P.ink)}});
- ents.push({y:MB[1],d:()=>mailbox(f)});
- ents.sort((p,q)=>p.y-q.y).forEach(e=>e.d());
+ const ents=[];order.forEach(id=>{const[cx,by]=ST[id];ents.push({y:by,d:()=>deskDraw(id,f),bb:[cx-36,by-24,cx+58,by+8]})});
+ ags.forEach(g=>ents.push({y:g.y+(g.mode==='sit'?-1:0)+0.5,d:()=>{const pose=g.mode==='walk'?'walk':g.mode==='sit'?'type':(g.st.k==='air'?'wave':'stand');const fr=pose==='type'&&g.st.k!=='render'?(f>>1):f;const gx=Math.round(g.x)-9,gy=Math.round(g.y)-24;x.drawImage(sprite(g.id,pose,fr,g.dir),gx,gy);HI.push({g,pose,fr,gx,gy,n:DRAWN.length});DRAWN.push(null)},ag:1}));
+ if(ags.some(g=>g.st.k==='meet'))ents.push({y:TABLE[1],d:tableDraw,bb:[TABLE[0]-32,TABLE[1]-18,TABLE[0]+32,TABLE[1]+6]});
+ ents.push({y:CAM[1],bb:[CAM[0]-15,CAM[1]-30,CAM[0]+15,CAM[1]+1],d:()=>{const[cx,cy]=CAM;R(x,cx-1,cy-12,2,12,P.ink);R(x,cx-6,cy-1,12,1,P.ink);R(x,cx-10,cy-22,20,11,P.ink);R(x,cx-9,cy-21,18,9,P.slateD);R(x,cx+9,cy-19,5,6,P.ink);R(x,cx+10,cy-18,3,4,P.slateL);R(x,cx-7,cy-28,7,7,P.ink);R(x,cx+1,cy-28,7,7,P.ink);R(x,cx-6,cy-27,5,5,P.slate);R(x,cx+2,cy-27,5,5,P.slate);R(x,cx+6,cy-20,2,2,air&&f%4<2?P.amber:P.ink)}});
+ ents.push({y:MB[1],d:()=>mailbox(f),bb:[MB[0]-18,MB[1]-52,MB[0]+9,MB[1]+1]});
+ const HI=[],DRAWN=[];
+ ents.sort((p,q)=>p.y-q.y).forEach(e=>{e.d();if(!e.ag)DRAWN.push(e.bb||null)});
+ up();
+ HI.forEach(h=>{const sp=spx(h.g.id,h.pose,h.fr,h.g.dir),hs=hsprite(h.g.id,h.pose,h.fr,h.g.dir),sw=19,sh=25,miss=[];
+  for(let j=0;j<sh;j++)for(let i=0;i<sw;i++){const v=sp[j*sw+i];if(!(v>>>24))continue;const X=h.gx+i,Y=h.gy+j;if(X<0||Y<0||X>=384||Y>=216||LAST[Y*384+X]!==v)miss.push(i,j)}
+  if(!miss.length){xm.drawImage(hs,h.gx,h.gy,sw,sh);return}
+  if(miss.length>sw*sh)return;const t=document.createElement('canvas');t.width=hs.width;t.height=hs.height;const tc=t.getContext('2d');tc.drawImage(hs,0,0);for(let m=0;m<miss.length;m+=2)tc.clearRect(miss[m]*2,miss[m+1]*2,2,2);
+  // also drop hi-res pixels that fall outside the 1x silhouette
+  xm.drawImage(t,h.gx,h.gy,sw,sh)});
  // bubbles
  ags.forEach(g=>{const k=g.st.k;if((k==='idle'&&(!picked||g.id!==sel))||k==='meet')return;const t=txt(g.st.txt,SK,k==='air'?P.ink:P.cream),w=t.w+6;let bx=Math.max(1,Math.min(W-w-1,g.x-w/2|0)),by=g.y-37-(k==='render'&&f%8<4?1:0);
   R(x,bx-1,by-1,w+2,12,P.ink);R(x,bx,by,w,10,k==='air'?P.amber:k==='render'?P.vioD:k==='done'?P.emD:P.navy);R(x,bx,by,w,1,P.slateL);dI(t,bx+3,by);R(x,g.x-1,by+11,3,1,P.ink);R(x,g.x,by+12,1,1,P.ink)});
@@ -287,7 +332,7 @@ function frame(){T++;const f=(T/3|0);const n=now();
  const clock=String(n.h).padStart(2,'0')+':'+String(n.m).padStart(2,'0');
  dI(txt('LIVE '+n.wd.toUpperCase()+' '+clock+' BERLIN',SK,P.cyan),4,205);
  const msg=nx?'NÄCHSTER POST: '+nx.a.name.toUpperCase()+' '+nx.t:'ALLE POSTS FÜR HEUTE DRAUSSEN';dI(txt(msg,SK,P.amber),W-txt(msg,SK,P.amber).w-4,205);
- if(f%2===0&&(T%3===0))R(x,0,0,0,0,P.ink);up()}
+ flush()}
 // ---------- UI ----------
 const dlg=document.getElementById('dlg');let typer=0;
 function planTxt(id){const t=ymd(),l=(PL.plan[id]||[]).filter(e=>e.t.slice(0,10)>=t);if(!l.length)return 'nichts geplant';return l.map((e,k)=>{const d=new Date(e.t.slice(0,10)+'T12:00:00Z');return `<b>${String(k+1).padStart(2,'0')}</b> ${WD[d.getUTCDay()][0]+WD[d.getUTCDay()][1].toLowerCase()} ${e.t.slice(8,10)}.${e.t.slice(5,7)}. ${e.t.slice(11,16)}${e.p?' · Teil '+e.p:''}${e.s==='sent'?' ✓':e.s==='error'?' ✗':''}`}).join('<br>')}
