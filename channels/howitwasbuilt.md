@@ -77,6 +77,16 @@ Vorlage: `tools/howitwasbuilt/v3d/ep18/hiwb.js` kopieren und nur Bauwerk/Szenen 
 - Zähl-Animationen über Instanzen (432 Buddhas): Instanzen nach Position entlang der Wand sortieren, dann läuft das Aufploppen sichtbar die Wand entlang.
 - Ton Ep18: Bett `ambience/wind/02_soft_wind.mp3` auf 0,55 vorgedämpft (Böen sonst −30 dB), SFX-Fenster in `/tmp/sfx18.sh`-Stil; lautestes Effekt-Sekundenfenster −32 dB bei Stimme −18,6 dB.
 
+## Stolperfallen aus Ep20 in 3D (Hadrian's Wall, 18.12.2026)
+- Lange Bauwerke (Mauer, Aquädukt): `ribbon()` aus ep20 nehmen (Band entlang einer Linie, 20-m-Abschnitte mit Ursprung am Fuß → Wachsen per `scale.y`). Nie einzelne Boxen pro Meter.
+- Hochformat + lange Mauer: nie quer davor filmen, sondern schräg die Linie entlang (Fluchtlinie), sonst ist die Mauer ein dünner Strich. Hook: Kamera 45 m hoch auf dem Kamm, Blick 260 m die Mauer entlang.
+- Truppen/Marschkolonnen: höchstens 8 Reihen, Kamera ~58 m seitlich, sonst Figuren am Bildrand angeschnitten. Bautrupps nicht in die Nähe der Kamera stellen.
+- Flache Bänder (Vallum-Wälle) im Vordergrund wirken wie Platten: in Szenen, wo sie nicht Thema sind, ausblenden. Teile mit `scale.y ≈ 0` unsichtbar schalten (Kontur bleibt sonst als Strich).
+- Kleine Dinge über weite Strecken (fliegende Steine) sieht man nicht: lieber zeigen, wie etwas schrumpft/wächst (Mauer wird Ruine, Hof und Kirche wachsen).
+- Labels zu weit auseinanderliegenden Dingen in Fluchtlinie (2 Türme hintereinander) überlappen: dann ein hud-Label („+ 2 TURRETS IN BETWEEN“).
+- QUALITAET.md: Hook-Text ab Bild 0 (Zähler „1 MILE → 73 MILES“), keine Schwarzblenden, Ende mit Frage an die Zuschauer.
+- YouTube nimmt nur 1 Upload in 24 h: Buffer-Posts im festen 24-h-Takt scheitern jeden 2. Tag (15.12., 17.12.). `tools/zeitplan.py` (main) gibt pro Termin „YOUTUBE: getrennt posten … --due-at <Zeit>“ aus: dann zweimal buffer_post.py aufrufen (`--networks tiktok,instagram` und `--networks youtube`).
+
 ## Stolperfallen aus Ep19 in 3D (Forbidden City, 17.12.2026, erste Folge direkt auf main)
 - Riesige Anlagen (Palast ~1 km): Nebel der Presets ist für ~100-m-Bauten gemacht, bei Luftbildern alles orange/grau. Pro Welt `scene.fog.density *= 0.22` nach `env.set` (envW in ep19).
 - Hochformat ist schmal (horizontal nur ~28°): Objekte, die neben dem Blickziel stehen, fallen raus (Brunnen, Steinblock). Ziel immer zwischen die zwei wichtigsten Dinge legen und den Winkel nachrechnen.
