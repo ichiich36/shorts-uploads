@@ -1,0 +1,43 @@
+# Qualitäts-Standard für alle Kanal-Agenten (Ali 18.12.2026: „Mache alles 100x besser. Du hast die Erlaubnis, alles zu machen.“)
+
+Gilt für jedes Video, jeden Titel und jede Idee. Der tägliche Lauf arbeitet diese Liste **vor dem Hochladen** ab. Wenn ein Punkt nicht erfüllt ist, wird nachgebessert, höchstens 2 Runden. Danach wird trotzdem gepostet und der Mangel im Arbeitsblatt unter „Offene Mängel“ notiert.
+Der Look, die Stimme und das Format jedes Kanals bleiben wie im Handbuch. Diese Liste macht nur die Ausführung besser.
+
+## 1. Hook (0 bis 1,5 s)
+- Das erste Bild zeigt sofort das Spannendste: das Ergebnis, das Rätsel oder den Moment, kurz bevor es schiefgeht. Kein Logo-Intro, kein langsamer Einstieg.
+- Der Text auf dem Bild sagt in höchstens 6 Wörtern, warum man bleiben soll.
+- Der erste gesprochene Satz ist eine Frage oder eine überraschende Zahl. Er passt zur Titel-Variante A oder B.
+
+## 2. Tempo und Bild
+- Spätestens alle 2 bis 3 Sekunden passiert etwas Neues: ein Schnitt, ein Zoom, ein neues Element oder eine Bewegung. Kein Standbild länger als 3 s.
+- Text liegt in der sicheren Zone: oben 15 % frei, unten 20 % frei, rechts 15 % frei, weil dort die Knöpfe der Apps liegen.
+- Untertitel sind groß (mindestens 6 % der Bildhöhe) und haben Kontur oder Schatten. Pro Einblendung stehen höchstens 2 Zeilen.
+- Das Video ist 1080×1920, gestochen scharf und hat keine leeren oder schwarzen Frames.
+
+## 3. Ton
+- Die Stimme ist klar. Die Musik liegt deutlich darunter, etwa 15 bis 18 dB leiser als die Stimme.
+- Übergänge haben Soundeffekte. Am Anfang und am Ende gibt es keine Stille.
+
+## 4. Inhalt
+- Jede Zahl und jeder Fakt ist geprüft. Die Quelle steht in VERLAUF.md, mit einer Zeile pro Video.
+- Jedes Video hat genau eine Kernaussage. Was nicht dazu passt, fliegt raus.
+- Länge 20 bis 45 s. Das Ende führt in den Anfang zurück (Loop) oder endet mit einer Frage an die Zuschauer.
+
+## 5. Titel, Text, Teil-Nummer
+- Der Titel hat höchstens 60 Zeichen und folgt dem Titel-Test im Arbeitsblatt (A an geraden Tagen, B an ungeraden).
+- Der Post-Text besteht aus 1 Satz Neugier, 1 Frage an die Zuschauer, „Part N of <Serie>“ bei Serien und 3 bis 5 Hashtags.
+- Die Teil-Nummern laufen der Reihe nach. Vor dem Einplanen wird geprüft, dass in Buffer keine Nummer übersprungen oder vertauscht ist.
+
+## 6. Selbst-Check vor dem Hochladen
+- Mit ffmpeg werden Standbilder bei 0 s, 1 s, in der Mitte und am Ende gezogen und angesehen. Sie werden gegen die Punkte 1, 2 und 5 geprüft.
+- Mit `ffprobe` werden Auflösung, Länge und Tonspur geprüft.
+- Im Arbeitsblatt kommt in die Zeile „Letzte Videos“ ein Satz: was diesmal besser war als beim letzten Video.
+
+## 7. YouTube-Limit
+- YouTube lässt derzeit nur 1 Upload in 24 Stunden pro Kanal zu. Vor dem Einplanen werden deshalb die Konten geprüft: `python3 tools/agenten/post_kontrolle.py --tage 2`.
+- Der neue YouTube-Post muss mindestens 24 h + 10 min nach dem letzten erfolgreichen YouTube-Upload liegen. Wenn nicht, wird nur YouTube entsprechend später eingeplant.
+
+## 8. Ideen
+- Jede Idee im Vorrat hat einen Hook-Satz, einen Titelvorschlag und ein „Warum jetzt“, also Kommentar, Trend oder eigene Zahlen.
+- Was in der Wochenrunde unter den Top 3 war, wird als Serie fortgesetzt, mit mindestens 2 Folge-Ideen im Vorrat.
+- Was unter den Flop 3 war, bekommt eine Zeile „Warum geflopt“ in den Wochen-Erkenntnissen.

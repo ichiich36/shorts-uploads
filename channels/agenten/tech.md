@@ -2,6 +2,15 @@
 
 Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei von main.
 
+
+**Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
+
+## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
+- keine
+
+## Letzte Videos – was war besser
+- (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+
 ## Titel-Test (aktiv seit 17.12.2026)
 - **Variante A (gerade Kalendertage):** Frage-Hook, z. B. „Why does …?“ / „How did they …?“
 - **Variante B (ungerade Kalendertage):** Zahl- oder Fakt-Hook, z. B. „3,000 tons, no cranes“ / „This part stops a 2-ton car“

@@ -18,6 +18,9 @@ Alle aktiv seit Ali 17.12.2026 („übernimm alle Aufgaben“):
 - **Jeden Morgen 08:23 („Agenten – Post-Kontrolle“):** `python3 tools/agenten/post_kontrolle.py` prüft die Posts von gestern auf allen Plattformen, meldet Fehler an Ali.
 - **Sonntags 11:17 („Agenten – Wochenrunde“):** Zahlen der Woche (Windsor: Instagram, TikTok, YouTube), Top 3 / Flop 3, Kommentare auswerten, Ideen-Vorrat auf 10 auffüllen, Titel-Test auswerten, Wochenbericht an Ali mit 3 Vorschlägen pro Kanal.
 
+## Qualitäts-Standard (Ali 18.12.2026: „Mache alles 100x besser“)
+Jedes Video geht vor dem Hochladen durch `channels/agenten/QUALITAET.md` (Hook, Tempo, Ton, Fakten, Titel/Teil-Nummer, Selbst-Check, YouTube-Abstand, Ideen-Qualität). Jedes Arbeitsblatt hat dafür „Offene Mängel“ und „Letzte Videos – was war besser“.
+
 ## Regeln für alle
 - Größere Stilwechsel (Look, Stimme, Format, Länge, Zeiten) nur nach Alis OK.
 - Nie doppelt posten, pro Netzwerk ein Versuch, Keys nie ausgeben.

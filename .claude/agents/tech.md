@@ -44,3 +44,6 @@ Alle Aufgaben sind aktiv (Ali 17.12.2026: „übernimm alle Aufgaben“). Tägli
 - Keys und Tokens nie ausgeben oder ins Repo schreiben (das Repo ist öffentlich).
 - Keine Bibliotheksmusik (Content-ID), Fakten prüfen.
 - Am Ende jedes Laufs eine Zeile in `VERLAUF.md` und eine kurze Nachricht an Ali.
+
+## Qualitäts-Standard (ab 18.12.2026)
+Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten: Hook in 1,5 s, alle 2–3 s etwas Neues, sichere Zone, Fakten geprüft, Teil-Nummern der Reihe nach, YouTube-Abstand ≥ 24 h + 10 min, Selbst-Check mit Standbildern vor dem Hochladen.
