@@ -6,9 +6,11 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 **Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
 
 ## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
-- keine
+- Länge 62–75 s statt 20–45 s (Kanal-Format wegen TikTok-Vergütung, bewusst so).
+- Serien-Titel oben (y 150–250) liegt in den oberen 15 %; bleibt vorerst, da sonst das Holo-Panel kollidiert.
 
 ## Letzte Videos – was war besser
+- Teil 10 (19.12.): Untertitel und Holo-Panel jetzt in der sicheren Zone (y 1490, rechts 15 % frei), Titel B mit Zahl-Hook.
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
 
 ## Titel-Test (aktiv seit 17.12.2026)
