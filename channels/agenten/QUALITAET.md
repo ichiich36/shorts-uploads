@@ -21,7 +21,7 @@ Der Look, die Stimme und das Format jedes Kanals bleiben wie im Handbuch. Diese 
 ## 4. Inhalt
 - Jede Zahl und jeder Fakt ist geprüft. Die Quelle steht in VERLAUF.md, mit einer Zeile pro Video.
 - Jedes Video hat genau eine Kernaussage. Was nicht dazu passt, fliegt raus.
-- Länge 20 bis 45 s. Das Ende führt in den Anfang zurück (Loop) oder endet mit einer Frage an die Zuschauer.
+- Länge wie im Handbuch des Kanals (das Kanalformat geht vor). Das Ende führt in den Anfang zurück (Loop) oder endet mit einer Frage an die Zuschauer.
 
 ## 5. Titel, Text, Teil-Nummer
 - Der Titel hat höchstens 60 Zeichen und folgt dem Titel-Test im Arbeitsblatt (A an geraden Tagen, B an ungeraden).
