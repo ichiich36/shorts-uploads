@@ -1,10 +1,13 @@
 # Tech Format-Rotation – Log (maßgeblich für „welches Format ist dran“)
 Reihenfolge: 2 Plinko → 5 Wasser → 9 Murmel → 3 Formen → 6 Weich → 1 Domino → 8 Laser → 4 Turm → 7 Ecken → 10 Bruch → von vorn (neue Variante).
-Generatoren: tools/tech/formate/ (plinko.py, wasser.py, …). Videos liegen auf dem jeweiligen Branch claude/tech-rotation-MMDD.
+Generatoren: tools/tech/formate/ (plinko.py, wasser.py, …). Videos liegen ab 18.12. auf main (17.12. noch auf claude/tech-rotation-1217).
 
 Datum | Termin | Format | Datei (Branch) | Buffer-IDs
 ---|---|---|---|---
 2026-12-17 | 10:00 alle 3 | 2 Plinko (Sieger Fach 7) | Short_29_Plinko_Where_Do_Most_Land.mp4 (claude/tech-rotation-1217) | TT 6b238476b22d0a9fb2515208, YT 6b2384774de1011d29022cf2, IG 6b238477b22d0a9fb2515209
 2026-12-17 | 17:00 TT+IG | 5 Wasser-Rätsel (Sieger Glas 5) | Short_30_Which_Glass_Fills_First.mp4 (claude/tech-rotation-1217) | TT 6b23851bf2e4ce8c6e66ec94, IG 6b23851bdf101201b0dbe6b2
 
-Nächstes: 9 Murmel-Meisterschaft (10:00), 3 Formen-Rennen (17:00).
+2026-12-18 | 10:00 alle 3 | 9 Murmel-Meisterschaft (Sieger TANGY) | Short_31_Marble_Cup.mp4 (main) | TT 6b24d6b787fe2d6a4471fb5d, YT 6b24d6b787fe2d6a4471fb5e, IG 6b24d6b8081fd37b14aa45ef
+2026-12-18 | 17:00 TT+IG | 3 Formen-Rennen (Sieger PENTAGON, Seed 2) | Short_32_Which_Shape_Wins.mp4 (main) | TT 6b24d8194242b7afb632793b, IG 6b24d81987fe2d6a44725b4e
+
+Nächstes: 6 Weich-o-Meter (10:00), 1 Domino (17:00).
