@@ -76,7 +76,7 @@ put(I.ting(84), next.follow, 0.18, 0, 0.5);
 // ---------- voiceover (female, Gemini TTS Zephyr) with the music ducked under it ----------
 const voice = bus();
 for (const l of sc.VO) { const x = MIX.loadAudio(path.join(__dirname, l.file), { at: l.at, length: DURATION }); for (let i = 0; i < N; i++) { voice.L[i] += x.L[i] || 0; voice.R[i] += x.R[i] || 0; } }
-MIX.duck([drums, bass, pad, keys, sfx], voice, { depth: 0.45 });
+MIX.duck([drums, bass, pad, keys], voice, { depth: 0.7 }); // v2: music ~10 dB under the voice, clicks stay crisp
 
 // ---------- mix ----------
 const stems = { voice, drums, bass, pad, keys, sfx, verb: reverb(verb, { room: 0.8, damp: 0.4 }), dly: pingpong(dly, BEAT * 0.75, 0.35, 3000) };

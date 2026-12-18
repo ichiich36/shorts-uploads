@@ -5,6 +5,15 @@
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tools/story*/ und
 story_queue.txt NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 
+## v2 AB 18.12.2026 (Ali: „Mach die Videos 100-mal besser“) – gilt für jeden neuen Teil
+Die Vorlage `tools/body_explainer/vorlage/` ist jetzt v2 (Look, Farben, Takt bleiben gleich, nur die Ausführung ist besser):
+- **Auto-Zoom:** jede Szene wird vermessen und füllt automatisch die freie Handyfläche (y 478–1262). Szenen einfach normal zeichnen.
+- **Text in Szenen nie unter 32 px** auf dem Handy, größerer Kopf (Titel 54 px, Badge, Uhr), Titel passt immer neben das Badge.
+- **Große Wort-für-Wort-Untertitel** der Stimme (Karte unten, aktives Wort farbig). Vor dem Rendern `node engine/tools/caps.js` laufen lassen (schreibt `caps.js` aus `vo/*.wav`), `caps.js` mit ins Repo.
+- Maskottchen bleibt unten rechts außerhalb des Zooms. Musik stärker unter der Stimme (duck 0.7).
+- Alten Teil auf v2 heben: `python3 tools/body_explainer/v2/upgrade.py <ordner>`.
+- Szenen-Inhalte daher nicht in y > 1262 legen wollen; der Zoom verschiebt sie sowieso. Platz für die Untertitel: y 1300–1460.
+
 ## NEUES DESIGN AB TEIL 10 (Ali, 14.12.2026: „10/10 geworden. Ab jetzt Design ändern und immer in dem Stil.“)
 ## ARZT-REGELN (ab Teil 11, Pflicht)
 1. **Faktencheck:** jede Zahl und jede Aussage „Zelle X macht Y“ vor dem Rendern prüfen (Lehrbuch-Wissen, StatPearls/NCBI, Kenhub). Im Zweifel weglassen oder „about“. Zahlen mit Bezug sagen („per cell“, „per day“).
@@ -65,8 +74,8 @@ Benötigt: Node 22+, ffmpeg, Chrome/Chromium headless (in der Cloud vorhanden). 
    (`silenceremove` + `areverse`). Satz > 6,1 s: Pause im Satz kürzen, dann `atempo` (max. 1,1). Max. 2 Aufrufe pro Video (Free Tier ~10/Tag). Achtung: Gemini liest manchmal eine Zeile doppelt → Abschnittslängen mit der Wortzahl vergleichen (≈ 3 Wörter/s) und Doppler weglassen.
    Satz 10 immer: „That was part N of How Your Body Works. Next: <Thema>. Follow for part N+1!“
 7. Prüfen: `node engine/render.js sheet 0 66.6 30 6 --draft` → Blatt ansehen (nichts abgeschnitten, nichts überlappt, Text lesbar).
-8. Rendern: `node song.js && node engine/render.js video && node engine/render.js mux && node engine/render.js verify`
-   → `out/bodyN.mp4` nach `videos/HowBodyWorks_PartN_<Topic>.mp4` kopieren (unter ~40 MB). Ins Repo nur `score.js`, `song.js`, `film.js`, `vo/`
+8. Rendern: `node engine/tools/caps.js && node song.js && node engine/render.js video && node engine/render.js mux && node engine/render.js verify`
+   → `out/bodyN.mp4` nach `videos/HowBodyWorks_PartN_<Topic>.mp4` kopieren (unter ~40 MB). Ins Repo nur `score.js`, `song.js`, `film.js`, `caps.js`, `vo/`
    nach `tools/body_explainer/partN_<topic>/` (nicht `engine/`, das liegt in der Vorlage). Committen, pushen.
 9. Posten (Ali 09.12.: **alles über Buffer**, Key `BUFFER_KEY_TINY`; kein Make, kein Windsor):
    `post.json` in /tmp: {"niche": "body", "file": "<Datei>", "thumb": <ms stärkstes Bild>, "tiktok": "<Caption>",
