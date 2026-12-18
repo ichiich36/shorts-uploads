@@ -12,6 +12,33 @@ keine nackten Grundformen und keine schwebenden Dinge. Alis Urteil zu v2: „gen
 
 ---
 
+## Stil v3 (ab 18.12.2026, Pflicht ab Ep21): zurück zu 2D, aber besser
+Ali 18.12.: wieder der 2D-Stil von vor dem 3D-Wechsel (Basis `tools/howitwasbuilt/ep14/`, Look wie Ep11 Aquädukte),
+„nicht zu alt, sondern wo alles nochmal verbessert wurde, Schattierung, mehr Details“. Alles aus v2 (Abschnitte 1–10) gilt weiter, dazu:
+
+**Schattierung (sichtbar stärker als in ep14)**
+- Jede Fläche hat **drei Töne**: Lichtseite (warm), Mittelton, Schattenseite (kühl lila/blau), nicht nur einen weichen Verlauf.
+- **Schlagschatten des Bauwerks** auf Boden, Wasser und auf sich selbst: Bögen werfen Schatten in die Laibung,
+  vorstehende Gesimse und Steine werfen eine dunkle Kante darunter, Pfeiler einen Schatten auf den Boden (Richtung aus `LIGHT.sun`).
+- **Umgebungsschatten (AO)** überall, wo sich Dinge berühren: Fuß von Mauern und Pfeilern, Ecken, Fugen, unter Figuren und Werkzeug.
+- **Reflexlicht**: Unterseiten von Bögen und Gesimsen bekommen einen schwachen warmen Aufhellstreifen vom Boden (nicht schwarz).
+
+**Details**
+- Steine/Ziegel: jeder Block leicht andere Farbe und Größe, Fugen mit Tiefe (dunkle Linie + helle Lippe darunter), abgerundete,
+  abgestoßene Kanten, Witterungsstreifen unter Vorsprüngen, Moos/Flechten unten. Bögen mit sichtbaren Keilsteinen und Schlussstein.
+- Holz (Gerüste, Lehrbögen, Kräne): Maserung, Seil-Bindungen an jedem Knoten, Seile mit leichtem Durchhang.
+- Vordergrund pro Szene mindestens 2–3 Requisiten passend zur Epoche (Werkzeugkorb, Seilrolle, Steinsplitter, Eimer, Holzkeile).
+- Mittel-/Hintergrund lebt: Arbeiter bei verschiedenen Tätigkeiten, Vögel, Rauch, Staubwolken bei Schlägen, ziehende Wolken.
+- Wasser: Verlauf, Spiegelung des Bauwerks (gestaucht, blasser), bewegte Glanzlinien. Gras/Büsche wie v2, im Vordergrund größer und dichter.
+- Atmosphäre: Dunst in 3+ Tiefenebenen, weiche Lichtstrahlen bei tiefer Sonne, leichte Staubpartikel im Licht.
+- Kamera: in jeder Szene leichte Bewegung mit Parallaxe (Vordergrund schneller als Hintergrund), nie ein starres Bild.
+
+**Nicht ändern:** Karims Design (runder weißer Kopf, Seil-Arme, neutrales Gesicht, nur Kleidung je Epoche), Figuren-Stil der Arbeiter,
+Untertitel-Stil und -Höhe, Farbwelt von Ep11/ep14 (warmer Sandstein, Himmelblau, sattes Grün). Nicht in Richtung 3D/Realismus kippen.
+
+**Prüfen vor dem Rendern:** Standbild jeder Szene neben das entsprechende ep14-Standbild legen. Die neue Fassung muss auf den
+ersten Blick mehr Schatten-Tiefe und mehr Details zeigen, ohne unruhig zu wirken. Erste v3-Folge: Vorher/Nachher-Bild an Ali.
+
 ## 1. Licht (eine Sonne pro Szene, alles passt dazu)
 - Pro Szene **eine feste Lichtquelle** festlegen, bevor gezeichnet wird: `ST.setLight({ dir, sun, back, warm, cool, haze, rim })`.
   - `dir` = Richtung **zur** Sonne als Einheitsvektor (z. B. `[-0.75, -0.66]` = Sonne links oben).

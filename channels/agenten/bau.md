@@ -6,7 +6,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 **Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
 
 ## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
-- keine
+- **Stilwechsel (Ali 18.12. 20:53): ab Ep21 wieder 2D-Cartoon, Stil v3** (Basis ep14, mehr Schattierung und Details, Karte bleibt). Siehe Kopf von channels/howitwasbuilt.md und Abschnitt „Stil v3“ in channels/howitwasbuilt_stil.md. Erste v3-Folge mit Vorher/Nachher-Bild an Ali.
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
