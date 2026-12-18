@@ -145,3 +145,4 @@
 - 17.12.2026 Bau: Karten-Einblendung im Papierkarten-Stil (Alis Prompt) in Ep18 eingebaut und als fester Bestandteil jeder Folge ins Handbuch aufgenommen (map.js, mkmap.mjs).
 - 17.12.2026 Bau: Ep19 Forbidden City im neuen Look mit Karte (Beijing), erste Bau-Folge direkt auf main; neue Bausteine Walmdach/Halle/Terrasse, Dschungel- und Winterwelt, Label-Überblend-Fix in show(); 3 Standbild-Runden, Render 11 min.
 - 2026-12-18 Body v2 (Ali: 100x besser): Auto-Zoom füllt das Bild, Text ≥ 32 px, große Wort-Untertitel, größerer Kopf, Musik stärker geduckt. Teil 13 + 14 neu gerendert (gleiche Datei-URL, Buffer-Posts holen die neue Version). Werkzeug tools/body_explainer/v2/.
+- 18.12.2026 Bau: Ep20 Hadrian's Wall nach QUALITAET.md (Hook-Text ab Bild 0, keine Schwarzblenden, Schluss-Frage); neue Bausteine ribbon() für lange Mauern, Karten-Route in map.js; YouTube-24-h-Abstand in tools/zeitplan.py (main), YouTube 19.–21.12. verschoben.

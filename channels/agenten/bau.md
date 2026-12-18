@@ -10,6 +10,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 18.12. Ep20 Hadrian's Wall: Hook-Text ab Bild 0 (Zähler bis 73 MILES), keine Schwarzblenden mehr, Ende mit Frage an die Zuschauer, Karte zeigt die Mauer als rote Linie von Küste zu Küste.
 
 ## Titel-Test (aktiv seit 17.12.2026)
 - **Variante A (gerade Kalendertage):** Frage-Hook, z. B. „Why does …?“ / „How did they …?“
