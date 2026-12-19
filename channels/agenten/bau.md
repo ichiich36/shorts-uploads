@@ -6,10 +6,11 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 **Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
 
 ## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
-- **Stilwechsel (Ali 18.12. 20:53): ab Ep21 wieder 2D-Cartoon, Stil v3** (Basis ep14, mehr Schattierung und Details, Karte bleibt). Siehe Kopf von channels/howitwasbuilt.md und Abschnitt „Stil v3“ in channels/howitwasbuilt_stil.md. Erste v3-Folge mit Vorher/Nachher-Bild an Ali.
+- (keine offenen Mängel; Stilwechsel auf 2D Stil v3 erledigt mit Ep21, 19.12.)
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 19.12. Ep21 Mont-Saint-Michel: erste Folge wieder in 2D (Stil v3) mit mehr Schattierung und Details, Karte aus dem 3D-Look übernommen, Effekte 14 dB unter der Stimme, kein Abblenden am Ende.
 - 18.12. Ep20 Hadrian's Wall: Hook-Text ab Bild 0 (Zähler bis 73 MILES), keine Schwarzblenden mehr, Ende mit Frage an die Zuschauer, Karte zeigt die Mauer als rote Linie von Küste zu Küste.
 
 ## Titel-Test (aktiv seit 17.12.2026)
