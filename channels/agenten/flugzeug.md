@@ -10,6 +10,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 - Serien-Titel oben (y 150–250) liegt in den oberen 15 %; bleibt vorerst, da sonst das Holo-Panel kollidiert.
 
 ## Letzte Videos – was war besser
+- Teil 11 (20.12.): Close-ups abgedunkelt (kein Überstrahlen mehr), Hook mit Jahreszahl 1954 im Holo, Titel A als Frage.
 - Teil 10 (19.12.): Untertitel und Holo-Panel jetzt in der sicheren Zone (y 1490, rechts 15 % frei), Titel B mit Zahl-Hook.
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
 
@@ -23,7 +24,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Zahlen)`. Erledigte mit [x] markieren.
 - [ ] Folgen zu Flugangst-Fragen („Ist Turbulenz gefährlich?“) – viele Kommentare
 - [ ] Berühmte Flugzeugtypen im Vergleich (A380 vs. 747)
-- [ ] Was Passagiere nie sehen: Frachtraum, Crew-Ruheräume
+- [x] Was Passagiere nie sehen: Frachtraum, Crew-Ruheräume (Teil 12, Teaser in Teil 11)
 
 ## Wochen-Erkenntnisse (neueste oben)
 - 17.12.2026: Agent angelegt. Erste Wochenrunde am 20.12.
