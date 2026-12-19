@@ -1,0 +1,14 @@
+# AUDIO PROFILE: Charon
+A warm, confident male narrator for a retro fantasy adventure explainer.
+
+### DIRECTOR'S NOTES
+Style: Epic but friendly storyteller, like the opening of a classic adventure game. Clear diction.
+Pace: Brisk and energetic, with a short pause between each sentence.
+
+#### TRANSCRIPT
+Your CPU takes billions of tiny steps every second, so how does it actually run your code?
+First it fetches the next instruction from memory, like grabbing a scroll from the library.
+Then it decodes it, working out which part of the chip should do the job.
+The arithmetic unit executes it, adding or comparing numbers in a single tick.
+The result lands in a register, and the counter moves on to the next line.
+Fetch, decode, execute, billions of times a second. Which chip should we explore next?
