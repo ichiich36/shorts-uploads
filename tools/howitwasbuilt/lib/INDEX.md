@@ -161,3 +161,18 @@ Kopf Zeilen 1–360 = ep10-Kopf ohne Eiffel-Teile (K() trägt jetzt Outfit `roma
 | rhouse / temple | 811 / 819 | römisches Stadthaus mit Ziegeldach, Tempel (Maison Carrée) |
 | trevi | 910 | Trevi-Brunnen in der Dämmerung (Fassade, Nische mit Statue, Felsen, Kaskaden, Becken) |
 Szenen-Muster: Kamera-Schwenk an einem langen Objekt entlang (level: cam x 540→1790), Schnitt im Erdreich (ground), Steinbruch mit Bank und Keilen (quarry), Kran mit Figuren in Tiefe (crane), Lehrgerüst + Schlussstein fällt (keystone), zwei Phasen in einer Szene per Zeit-Umschaltung (plaster, crust, outro Pont du Gard → Rom).
+
+## ep21/film.js (Mont-Saint-Michel, 19.12.2026, NEUESTE VORLAGE, erste Folge in 2D Stil v3) – per `grep -n "function <name>"` finden
+Kopf = ep14 Zeilen 1–486. Karim-Outfit `medieval`. Arbeiter `MW2` (mittelalterliche Farben), `monk` (schwarze Kutte, Kapuze, Strickgürtel).
+| Helfer | Wofür |
+|---|---|
+| bigSky / coast / seaBand / sandBand / shore | Himmel mit Sonnenstrahlen, ferne Küste (2 Dunst-Ebenen), Meer mit Glanzlinien, Watt mit Prielen, Granit-Ufer im Vordergrund |
+| rockTop / rock | Granitfelsen (s 1: 1000 px breit, 330 px = 92 m), drei Töne, Felskanten, Wäldchen; `capped` kappt die Spitze |
+| mbox / roofTri / windows | Mauerblock im Mont-Maßstab, Dach mit Schieferstrichen + Traufschatten, Rund-/Spitzbogenfenster (glow) |
+| mont(ctx,cx,yb,s,o) | ganzer Mont: crypts 0..4, church, choir 'rom'/'goth', spire, merv 0..3, cloister, village, walls, lodgings, glow, depth |
+| reflect | Spiegelung eines mont() im Wasser (gestaucht, blass, Glanzstreifen) |
+| granite / sledge / boat / islet / basket / ropeCoil / gull(s) | Granitblock, Holzschlitten mit Seilbindungen, Lastkahn mit Rahsegel (o.inside = Figuren im Rumpf), Inselchen, Requisiten, Möwen |
+| merv / scaffold | Merveille-Fassade (3 Geschosse, Strebepfeiler mit Schlagschatten, Kreuzgang + Garten), Gerüst mit Seilbindungen |
+| wheelRoom | Tretrad-Raum: Rad (≈ 5 m), Seil zum Fenster, draußen Schlitten „2 T“ auf der Rampe; walkers, today |
+| plaque / bigText / chalkText | Holzschild mit Jahreszahl, große Konturschrift, Kreideschrift |
+Szenen-Muster: Hook-Text ab Bild 0 + Maßlinie, Karte (makeMap in init), Felsspitze mit gestrichelter Wunsch-Kirche, Tafel Querschnitt + Draufsicht + Tisch, Boot mit Distanzpfeil, Flut steigt am Pegel, Schlitten am Hang, Geschosse fallen auf Schläge ein, Jahreszähler, Einsturz + gotischer Neubau mit Gerüst, Abend-Gefängnis, Tretrad mit Gefangenen.
