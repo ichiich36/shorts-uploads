@@ -26,3 +26,5 @@
 2026-12-18 07:55 | Tech | Short_32_Which_Shape_Wins (Rotation 3 Formen-Rennen, Titel A) | eingeplant 18.12. 17:00: TikTok 6b24d8194242b7afb632793b / Instagram 6b24d81987fe2d6a44725b4e | -
 2026-12-18 13:55 | Body | HowBodyWorks_Part14_Kidneys (neu gebaut) | Titel B | eingeplant 19.12. 19:31: TikTok 6b252c4c860507697de874c5 / YouTube 6b252c4c18f908a548d3c825 / Instagram 6b252c4c170ef80f0f21c839 | -
 2026-12-18 17:35 | Bau | HowItWasBuilt_20_HadriansWall_3D (neu gebaut, Titel A; Quellen: English Heritage „History of Hadrian's Wall“ + FAQ, Wikipedia „Hadrian's Wall“) | eingeplant 22.12. 16:57: TikTok 6b255f4ea03edf1240c62433 / Instagram 6b255f4fa03edf1240c6243d, YouTube 17:37 6b255f4fa836adf36fa8ebf3; YouTube 19.–21.12. auf 17:07/17:17/17:27 verschoben (24-h-Limit) | -
+2026-12-19 07:50 | Tech | Short_33_Zero_To_100_Soft (Rotation 6 Weich-o-Meter, Titel B) | eingeplant 19.12. 10:00: TikTok 6b262850a35e6e409da67aac / YouTube 6b262851a35e6e409da67aad / Instagram 6b262851d0c4ec9f2a412676 | -
+2026-12-19 08:15 | Tech | Short_34_Domino_Gold (Rotation 1 Domino, Titel B) | eingeplant 19.12. 17:00: TikTok 6b26299f87352906be06d46e / Instagram 6b26299fd0c4ec9f2a419a70 | -

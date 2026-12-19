@@ -10,4 +10,7 @@ Datum | Termin | Format | Datei (Branch) | Buffer-IDs
 2026-12-18 | 10:00 alle 3 | 9 Murmel-Meisterschaft (Sieger TANGY) | Short_31_Marble_Cup.mp4 (main) | TT 6b24d6b787fe2d6a4471fb5d, YT 6b24d6b787fe2d6a4471fb5e, IG 6b24d6b8081fd37b14aa45ef
 2026-12-18 | 17:00 TT+IG | 3 Formen-Rennen (Sieger PENTAGON, Seed 2) | Short_32_Which_Shape_Wins.mp4 (main) | TT 6b24d8194242b7afb632793b, IG 6b24d81987fe2d6a44725b4e
 
-Nächstes: 6 Weich-o-Meter (10:00), 1 Domino (17:00).
+2026-12-19 | 10:00 alle 3 | 6 Weich-o-Meter (0 % splittert, 100 % bleibt platt) | Short_33_Zero_To_100_Soft.mp4 (main) | TT 6b262850a35e6e409da67aac, YT 6b262851a35e6e409da67aad, IG 6b262851d0c4ec9f2a412676
+2026-12-19 | 17:00 TT+IG | 1 Domino (202 Steine, Lücke knapp geschafft, Zeitlupe) | Short_34_Domino_Gold.mp4 (main) | TT 6b26299f87352906be06d46e, IG 6b26299fd0c4ec9f2a419a70
+
+Nächstes: 8 Laser-Labyrinth (10:00), 4 Turm-Abriss (17:00).
