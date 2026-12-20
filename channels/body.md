@@ -54,7 +54,7 @@ Der Stil ist derselbe wie beim IT-Kanal (Ali liebt ihn). **Nicht verbessern, nic
 
 ## Serienplan
 1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones ✓ · 6 Stomach ✓ · 7 Eyes ✓ · 8 Sleep ✓ · 9 Blood ✓ · 10 Immune System ✓ (YouTube offen) ·
-11 Skin ✓ (16.12.) · 12 Ears ✓ (17.12.) · 13 Liver ✓ (18.12.) · 14 Kidneys (eingeplant 19.12.) · 15 Nerves & Reflexes (gebaut 19.12., eingeplant 20.12., Ende sagt „Next: how you taste“) · 16 Taste
+11 Skin ✓ (16.12.) · 12 Ears ✓ (17.12.) · 13 Liver ✓ (18.12.) · 14 Kidneys ✓ (19.12.) · 15 Nerves & Reflexes (eingeplant 20.12.) · 16 Taste (gebaut 20.12., v2, eingeplant 21.12., Ende sagt „Next: why you get goosebumps“) · 17 Goosebumps
 Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf (neues Design)
@@ -100,3 +100,4 @@ Benötigt: Node 22+, ffmpeg, Chrome/Chromium headless (in der Cloud vorhanden). 
 - 2026-12-17 13:55 Teil 13 Liver gebaut (66,7 s, Zephyr, Titel A) und über Buffer eingeplant 18.12. 19:31: TikTok 6b23da8a2e1d148599497508 / YouTube 6b23da8b3d798ec344dedff1 / IG 6b23da8be2b8af1fb08fab8f. Vorlage = tools/body_explainer/part13_liver. Nächster neuer Teil = 14 Kidneys.
 - 2026-12-18 13:55 Teil 14 Kidneys gebaut (66,7 s, Zephyr, Titel B) und über Buffer eingeplant 19.12. 19:31: TikTok 6b252c4c860507697de874c5 / YouTube 6b252c4c18f908a548d3c825 / IG 6b252c4c170ef80f0f21c839. Vorlage = tools/body_explainer/part14_kidneys. Nächster neuer Teil = 15 Nerves & Reflexes.
 - 2026-12-19 13:55 Teil 15 Nerves & Reflexes gebaut (66,7 s, Zephyr, Titel A), eingeplant 20.12.: TikTok 6b267d1587352906be23fbf3 / IG 6b267d16d0c4ec9f2a5f0f14 um 19:31, YouTube 6b267d16a35e6e409dc4636f um 20:11 (24 h 10 min nach YT 19.12. 19:51). Vorlage = tools/body_explainer/part15_nerves. Nächster neuer Teil = 16 Taste.
+- 2026-12-20 14:40 Teil 16 Taste gebaut (66,7 s, Zephyr, v2 mit Auto-Zoom + Untertiteln, Titel B), eingeplant 21.12.: TikTok 6b27cfaecdca2b4c2a8577c9 / IG 6b27cfaf544619e1600ac150 um 19:31, YouTube 6b27cfb0544619e1600ac152 um 20:21. Vorlage = tools/body_explainer/part16_taste (schon v2). Nächster neuer Teil = 17 Goosebumps.
