@@ -21,9 +21,21 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Ideen-Vorrat (Ziel: immer 10, beste oben)
 Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Zahlen)`. Erledigte mit [x] markieren.
+- [ ] Ellora-Höhlen (34 Tempel im Fels, Kailasa war nur einer) – „34 temples, one cliff, no bricks“ – How the Ellora Caves Were Carved (Quelle: IG-Kommentar unter Pisa 18.12.: „Make a video on Kailash Temple, Ellora Caves“ – Kailasa lief schon am 09.12.)
 - [ ] Bauwerke nach Kommentar-Wünschen priorisieren (z. B. „Mach Burj Khalifa“)
 - [ ] Mini-Serie „Unfertige Bauwerke“ oder „Bauwerke, die eingestürzt sind“
 - [ ] Karten-Einblendung als wiederkehrendes Markenzeichen im Thumbnail testen
+- [ ] Burj Khalifa – „828 m, and the top sways 1.5 m in the wind“ – How the Burj Khalifa Was Built (Quelle: Kommentar-Wunsch-Beispiel, Top-Bauwerk weltweit)
+- [ ] Panamakanal – „Ships climb 26 m over a mountain, using only rain“ – How the Panama Canal Was Built (Quelle: Megaprojekt, passt zu Aquädukt-Erfolg)
+- [ ] Golden Gate Bridge – „The paint job never ends“ – How the Golden Gate Bridge Was Built (Quelle: Trend Brücken, Eiffel-Erfolg Stahlbau)
+- [ ] Hoover Dam – „The concrete would still be cooling today without pipes“ – How the Hoover Dam Was Built (Quelle: Pantheon-Beton-Thema)
+- [ ] Neuschwanstein – „A fairy-tale castle with a steel skeleton“ – How Neuschwanstein Was Built (Quelle: Saison Winter/Weihnachten)
+- [ ] Kolosseum – „50,000 people out in 15 minutes“ – How the Colosseum Was Built (Quelle: Rom-Themen laufen, Pantheon/Aquädukt)
+- [ ] Sagrada Família – „Started in 1882, still not finished“ – Mini-Serie Unfertige Bauwerke Teil 1 (Quelle: Ideen-Vorrat)
 
 ## Wochen-Erkenntnisse (neueste oben)
+- Kommentare: 1 Wunsch auf IG (Kailasa/Ellora) – Kailasa gibt es schon, Ellora als Folge-Idee oben im Vorrat.
+- 20.12.2026 (Woche 14.–20.12.): Instagram ~4.850 Views, YouTube ~2.300. Top: Pisa (IG 1.458), Angkor Wat (IG 1.319, YT 884, 75 % Retention), Notre-Dame (IG 1.299), Aquädukte (YT 1.028, 81 % Retention). Flop: Taj Mahal (IG 134), Chichen Itza (IG 158), Moai (IG 164).
+- Muster: Tops haben eine überraschende Wendung im ersten Satz (Pisa: „100-year pause saved it“, Angkor: „faces west on purpose“). TikTok-Wiedergabe nur 4–14 s – Hook im Bild muss stärker werden (QUALITAET.md Punkt 1).
+- YouTube 15. und 17.12. am Tageslimit gescheitert, seit 18.12. mit Versatz ok.
 - 17.12.2026: Agent angelegt. Erste Wochenrunde am 20.12.

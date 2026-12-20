@@ -22,6 +22,16 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [ ] „Was passiert, wenn …“-Folgen (… du nicht schläfst, … du Gänsehaut bekommst)
 - [ ] Körper-Rekorde und Kuriositäten als Zwischenformat
 - [ ] Quellen-Liste im Kommentar anpinnen, stärkt Vertrauen
+- [ ] Gänsehaut – „A leftover from when we had fur“ – Why Do You Get Goosebumps? (Quelle: Was-passiert-wenn-Reihe)
+- [ ] Schluckauf – „Your diaphragm glitches“ – Why Do You Get Hiccups? (Quelle: Alltagsfrage)
+- [ ] Gähnen – „Contagious even in dogs“ – Why Is Yawning Contagious? (Quelle: Kuriosität)
+- [ ] Kälte-Zittern – „Shivering burns energy like a workout“ – Why Do You Shiver? (Quelle: Saison Winter)
+- [ ] Kein Schlaf – „After 24 h you act drunk“ – What Happens If You Don't Sleep? (Quelle: Ideen-Vorrat)
+- [ ] Zunge – „No two tongue prints are the same“ – How Your Tongue Tastes (Quelle: Sinne-Serie nach Teil 12 Ohr)
+- [ ] Nase – „You can smell a trillion scents“ – How Your Nose Works (Quelle: Sinne-Serie)
 
 ## Wochen-Erkenntnisse (neueste oben)
+- 20.12.2026: Instagram nur ~740 Views (jedes Reel ~120, wirkt gedrosselt), YouTube ~690. TikTok stark bei Likes: Leber Teil 13 (97), Papierschnitt Teil 9 (89), Splitter Teil 10 (74). Top YT: Papierschnitt (208), Schlaf (176), Augen (138). Flop: Narbe Teil 11 (IG 1 View).
+- Muster: Frage mit Zahl im ersten Satz („180 litres a day…“) bringt Likes; die Wiedergabe liegt aber nur bei 10–16 s von ~67 s – mehr Bildwechsel im Mittelteil (QUALITAET.md Punkt 2).
+- Instagram: Cover-Bild und ersten Frame testen, Reels erreichen fast nur Follower.
 - 17.12.2026: Agent angelegt. Erste Wochenrunde am 20.12.

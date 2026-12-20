@@ -25,6 +25,16 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [ ] Folgen zu Flugangst-Fragen („Ist Turbulenz gefährlich?“) – viele Kommentare
 - [ ] Berühmte Flugzeugtypen im Vergleich (A380 vs. 747)
 - [x] Was Passagiere nie sehen: Frachtraum, Crew-Ruheräume (Teil 12, Teaser in Teil 11)
+- [ ] Turbulenz – „The wing can bend 8 m up, and that's fine“ – Is Turbulence Dangerous? (Quelle: Flugangst-Fragen)
+- [ ] A380 vs 747 – „Two giants, two strategies“ – A380 vs 747: Why One Lost (Quelle: Ideen-Vorrat)
+- [ ] Ohrendruck – „Why your ears pop at 8,000 ft cabin altitude“ – Why Your Ears Pop on a Plane (Quelle: Passagier-Alltag)
+- [ ] Kabinenluft – „Half the air is fresh every 3 minutes“ – Is Plane Air Clean? (Quelle: Flugangst/Alltag)
+- [ ] Handy-Flugmodus – „What really happens if you don't switch“ – Why Airplane Mode Exists (Quelle: Alltagsfrage)
+- [ ] Treibstoff ablassen – „Planes dump fuel to land lighter“ – Why Planes Dump Fuel (Quelle: Kuriosum)
+- [ ] Gefrierende Flügel – „De-icing fluid in four colors“ – Why Planes Get Sprayed Before Takeoff (Quelle: Saison Winter)
+- [ ] Chemtrails-Mythos vertiefen – „Why some trails last hours“ – Contrails Part 2 (Quelle: Teil 9 Kondensstreifen)
 
 ## Wochen-Erkenntnisse (neueste oben)
+- 20.12.2026: Kein Windsor-Zugang für die Flugzeug-Konten, daher keine Zahlen. Alle Posts 14.–20.12. laut Buffer online, YouTube nur am 15.12. am Tageslimit gescheitert.
+- Vorschlag: Flugzeug-Konten bei Windsor verbinden (ab 25.12. nur 1 Konto frei – dann lieber Buffer-Statistik nutzen).
 - 17.12.2026: Agent angelegt. Erste Wochenrunde am 20.12.

@@ -22,6 +22,16 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [ ] „Warum macht mein Auto dieses Geräusch?“-Reihe aus Zuschauerfragen
 - [ ] Mythos-Check-Folgen (z. B. „Warmlaufen lassen im Winter?“)
 - [ ] Saisonthemen vorziehen: Winterreifen, Batterie bei Kälte
+- [ ] Batterie bei Kälte – „Your battery loses a third of its power at -18 °C“ – Why Cars Won't Start in the Cold (Quelle: Saison Winter)
+- [ ] Warmlaufen-Mythos – „Idling for 10 minutes does more harm than good“ – Should You Warm Up Your Car? (Quelle: Mythos-Check)
+- [ ] Winterreifen – „Same car, half the braking distance on snow“ – Why Winter Tires Matter (Quelle: Saison)
+- [ ] ABS-Rattern – „That buzzing pedal means it's working“ – Why Your Brake Pedal Shakes (Quelle: Geräusch-Reihe, Teil 23 Bremsen-Quietschen)
+- [ ] Zündkerze – „A spark 50 times a second per cylinder“ – How a Spark Plug Works (Quelle: Motor-Grundlagen-Lücke)
+- [ ] Klimaanlage im Winter – „Your AC clears fog faster than heat“ – Why AC Defogs Windows (Quelle: Teil 19 beschlagene Scheibe)
+- [ ] Reifendruck-Licht – „Cold air drops 1 psi per 10 °F“ – Why the Tire Light Comes On in Winter (Quelle: Saison, Zuschauerfrage-typisch)
 
 ## Wochen-Erkenntnisse (neueste oben)
+- 20.12.2026: Instagram ~8.960 Views (sehr gleichmäßig ~1.250 pro Video, 142 Follower), YouTube ~2.230. Top: Bremsen-Quietschen Teil 23 (YT 1.183), Motor schmilzt nicht Teil 13 (IG 1.408, YT 448), Einspritzung Teil 14 (YT 514). Flop: Lenkrad zieht Teil 20 (IG-Likes nur 7), Bremsen-Lenken Teil 11 (YT 1).
+- Muster: Alltagsproblem, das jeder kennt (Quietschen, beschlagene Scheibe), schlägt reine Technik. TikTok: Hybrid Teil 15 mit 23 s Wiedergabe am besten – Frage + Kaufentscheidung im Text.
+- Teil-Nummern in Buffer vertauscht (19, 20, 22, 17, 21): ab Teil 24 der Reihe nach.
 - 17.12.2026: Agent angelegt. Erste Wochenrunde am 20.12.

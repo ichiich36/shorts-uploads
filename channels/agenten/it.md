@@ -22,6 +22,16 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [ ] „Boss-Kampf“-Folgen zu großen Begriffen (Hacker, Virus, Ransomware)
 - [ ] Wiederkehrende Heldenfigur mit Level-Anzeige über die Folgen
 - [ ] Kommentar-Quest: Zuschauer wählen das nächste Level-Thema
+- [ ] Ransomware-Boss – „Your files, locked for ransom“ – Boss Fight: Ransomware (Quelle: Ideen-Vorrat)
+- [ ] Cookies – „Why every site asks you“ – What Cookies Really Do (Quelle: Alltagsfrage)
+- [ ] RAM vs Speicher – „Your desk vs your shelf“ – RAM vs Storage (Quelle: CPU-Folge 20.12.)
+- [ ] Phishing – „Spot the fake in 3 seconds“ – Boss Fight: Phishing (Quelle: Passwort-Folge 18.12.)
+- [ ] VPN – „A secret tunnel through the kingdom“ – What a VPN Does (Quelle: HTTPS-Folge)
+- [ ] QR-Code – „A pixel maze your phone reads“ – How QR Codes Work (Quelle: Alltag)
+- [ ] Cloud – „It's just someone else's computer“ – What the Cloud Really Is (Quelle: Grundlagen-Lücke)
 
 ## Wochen-Erkenntnisse (neueste oben)
+- 20.12.2026: YouTube ~2.740 Views, Instagram ~830. Top YT: alte Motivations-Shorts „Two kinds of pain“ (1.288) und „Monday never comes“ (815); bestes Tech-Video: Browser lädt Seite (249). IG-Top: Passwörter (165). Flop: HTTPS (TikTok 2 s Wiedergabe), URL (IG 22).
+- Muster: Die kurzen Motivations-Sätze erreichen auf YouTube 3–5× mehr als die Tech-Quests. Bei Tech-Quests hält Passwörter (10 s TikTok, 6 % bis Ende) am besten – ein konkretes Alltagsthema statt Protokoll-Begriffen.
+- YouTube 15. und 17.12. am Tageslimit gescheitert, seit 18.12. mit Versatz ok.
 - 17.12.2026: Agent angelegt. Erste Wochenrunde am 20.12.
