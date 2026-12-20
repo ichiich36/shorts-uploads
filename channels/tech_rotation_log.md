@@ -2,6 +2,8 @@
 Reihenfolge: 2 Plinko → 5 Wasser → 9 Murmel → 3 Formen → 6 Weich → 1 Domino → 8 Laser → 4 Turm → 7 Ecken → 10 Bruch → von vorn (neue Variante).
 Generatoren: tools/tech/formate/ (plinko.py, wasser.py, …). Videos liegen ab 18.12. auf main (17.12. noch auf claude/tech-rotation-1217).
 
+**YouTube-Regel (ab 20.12., QUALITAET.md Punkt 7):** vor dem Einplanen `python3 tools/agenten/post_kontrolle.py --tage 2`; YouTube frühestens 24 h + 10 min nach dem letzten erfolgreichen YouTube-Upload (dann nur YouTube separat später einplanen, TikTok/IG bleiben 10:00/17:00). Am 18.12. ist YouTube (Murmel) am Tageslimit gescheitert.
+
 Datum | Termin | Format | Datei (Branch) | Buffer-IDs
 ---|---|---|---|---
 2026-12-17 | 10:00 alle 3 | 2 Plinko (Sieger Fach 7) | Short_29_Plinko_Where_Do_Most_Land.mp4 (claude/tech-rotation-1217) | TT 6b238476b22d0a9fb2515208, YT 6b2384774de1011d29022cf2, IG 6b238477b22d0a9fb2515209
