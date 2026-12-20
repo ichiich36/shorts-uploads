@@ -1,0 +1,1906 @@
+{
+ "duration": 60.6,
+ "audio_len": 59.635,
+ "words": [
+  {
+   "seg": "A",
+   "text": "It",
+   "key": "it",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.0,
+   "end": 0.205
+  },
+  {
+   "seg": "A",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.205,
+   "end": 0.41
+  },
+  {
+   "seg": "A",
+   "text": "0",
+   "key": "0",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.41,
+   "end": 0.743
+  },
+  {
+   "seg": "A",
+   "text": "degrees",
+   "key": "degrees",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 0.743,
+   "end": 1.077
+  },
+  {
+   "seg": "A",
+   "text": "outside.",
+   "key": "outside",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 1.077,
+   "end": 1.41
+  },
+  {
+   "seg": "A",
+   "text": "You",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.63,
+   "end": 1.813
+  },
+  {
+   "seg": "A",
+   "text": "turn",
+   "key": "turn",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.813,
+   "end": 1.996
+  },
+  {
+   "seg": "A",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 1.996,
+   "end": 2.179
+  },
+  {
+   "seg": "A",
+   "text": "key,",
+   "key": "key",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 2.179,
+   "end": 2.362
+  },
+  {
+   "seg": "A",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.362,
+   "end": 2.545
+  },
+  {
+   "seg": "A",
+   "text": "all",
+   "key": "all",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.545,
+   "end": 2.728
+  },
+  {
+   "seg": "A",
+   "text": "you",
+   "key": "you",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.728,
+   "end": 2.911
+  },
+  {
+   "seg": "A",
+   "text": "get",
+   "key": "get",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 2.911,
+   "end": 3.094
+  },
+  {
+   "seg": "A",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 3.094,
+   "end": 3.277
+  },
+  {
+   "seg": "A",
+   "text": "click,",
+   "key": "click",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 3.277,
+   "end": 3.46
+  },
+  {
+   "seg": "A",
+   "text": "click,",
+   "key": "click",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 3.59,
+   "end": 3.96
+  },
+  {
+   "seg": "A",
+   "text": "click.",
+   "key": "click",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 4.18,
+   "end": 4.45
+  },
+  {
+   "seg": "A",
+   "text": "Part",
+   "key": "part",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 4.76,
+   "end": 4.999
+  },
+  {
+   "seg": "A",
+   "text": "24",
+   "key": "24",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 4.999,
+   "end": 5.536
+  },
+  {
+   "seg": "A",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.536,
+   "end": 5.775
+  },
+  {
+   "seg": "A",
+   "text": "our",
+   "key": "our",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 5.775,
+   "end": 6.013
+  },
+  {
+   "seg": "A",
+   "text": "car",
+   "key": "car",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 6.013,
+   "end": 6.252
+  },
+  {
+   "seg": "A",
+   "text": "series.",
+   "key": "series",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 6.252,
+   "end": 6.64
+  },
+  {
+   "seg": "B",
+   "text": "Under",
+   "key": "under",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 7.27,
+   "end": 7.625
+  },
+  {
+   "seg": "B",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 7.625,
+   "end": 7.843
+  },
+  {
+   "seg": "B",
+   "text": "hood",
+   "key": "hood",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 7.843,
+   "end": 8.062
+  },
+  {
+   "seg": "B",
+   "text": "sits",
+   "key": "sits",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.062,
+   "end": 8.28
+  },
+  {
+   "seg": "B",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.28,
+   "end": 8.498
+  },
+  {
+   "seg": "B",
+   "text": "12",
+   "key": "12",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.498,
+   "end": 8.717
+  },
+  {
+   "seg": "B",
+   "text": "volt",
+   "key": "volt",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.717,
+   "end": 8.935
+  },
+  {
+   "seg": "B",
+   "text": "lead",
+   "key": "lead",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 8.935,
+   "end": 9.154
+  },
+  {
+   "seg": "B",
+   "text": "acid",
+   "key": "acid",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 9.154,
+   "end": 9.509
+  },
+  {
+   "seg": "B",
+   "text": "battery:",
+   "key": "battery",
+   "syl": 3,
+   "brk": 0.7,
+   "last": false,
+   "start": 9.509,
+   "end": 10.0
+  },
+  {
+   "seg": "B",
+   "text": "six",
+   "key": "six",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.2,
+   "end": 10.456
+  },
+  {
+   "seg": "B",
+   "text": "cells",
+   "key": "cells",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.456,
+   "end": 10.712
+  },
+  {
+   "seg": "B",
+   "text": "of",
+   "key": "of",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.712,
+   "end": 10.968
+  },
+  {
+   "seg": "B",
+   "text": "2.1",
+   "key": "21",
+   "syl": 4,
+   "brk": 0.0,
+   "last": false,
+   "start": 10.968,
+   "end": 11.704
+  },
+  {
+   "seg": "B",
+   "text": "volts,",
+   "key": "volts",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 11.704,
+   "end": 11.96
+  },
+  {
+   "seg": "B",
+   "text": "lead",
+   "key": "lead",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 12.23,
+   "end": 12.449
+  },
+  {
+   "seg": "B",
+   "text": "plates",
+   "key": "plates",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 12.449,
+   "end": 12.804
+  },
+  {
+   "seg": "B",
+   "text": "in",
+   "key": "in",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 12.804,
+   "end": 13.023
+  },
+  {
+   "seg": "B",
+   "text": "sulfuric",
+   "key": "sulfuric",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 13.023,
+   "end": 13.515
+  },
+  {
+   "seg": "B",
+   "text": "acid.",
+   "key": "acid",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 13.515,
+   "end": 13.87
+  },
+  {
+   "seg": "C",
+   "text": "The",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 13.98,
+   "end": 14.187
+  },
+  {
+   "seg": "C",
+   "text": "current",
+   "key": "current",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 14.187,
+   "end": 14.524
+  },
+  {
+   "seg": "C",
+   "text": "comes",
+   "key": "comes",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 14.524,
+   "end": 14.861
+  },
+  {
+   "seg": "C",
+   "text": "from",
+   "key": "from",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 14.861,
+   "end": 15.068
+  },
+  {
+   "seg": "C",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 15.068,
+   "end": 15.275
+  },
+  {
+   "seg": "C",
+   "text": "chemical",
+   "key": "chemical",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 15.275,
+   "end": 15.741
+  },
+  {
+   "seg": "C",
+   "text": "reaction",
+   "key": "reaction",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 15.741,
+   "end": 16.078
+  },
+  {
+   "seg": "C",
+   "text": "between",
+   "key": "between",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 16.078,
+   "end": 16.415
+  },
+  {
+   "seg": "C",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 16.415,
+   "end": 16.622
+  },
+  {
+   "seg": "C",
+   "text": "plates",
+   "key": "plates",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 16.622,
+   "end": 16.959
+  },
+  {
+   "seg": "C",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 16.959,
+   "end": 17.166
+  },
+  {
+   "seg": "C",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 17.166,
+   "end": 17.373
+  },
+  {
+   "seg": "C",
+   "text": "acid.",
+   "key": "acid",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 17.373,
+   "end": 17.71
+  },
+  {
+   "seg": "C",
+   "text": "And",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 17.84,
+   "end": 18.176
+  },
+  {
+   "seg": "C",
+   "text": "cold",
+   "key": "cold",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.176,
+   "end": 18.511
+  },
+  {
+   "seg": "C",
+   "text": "slows",
+   "key": "slows",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.511,
+   "end": 18.847
+  },
+  {
+   "seg": "C",
+   "text": "that",
+   "key": "that",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 18.847,
+   "end": 19.183
+  },
+  {
+   "seg": "C",
+   "text": "reaction",
+   "key": "reaction",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 19.183,
+   "end": 19.729
+  },
+  {
+   "seg": "C",
+   "text": "way",
+   "key": "way",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 19.729,
+   "end": 20.064
+  },
+  {
+   "seg": "C",
+   "text": "down.",
+   "key": "down",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 20.064,
+   "end": 20.4
+  },
+  {
+   "seg": "D",
+   "text": "At",
+   "key": "at",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 20.76,
+   "end": 20.951
+  },
+  {
+   "seg": "D",
+   "text": "0",
+   "key": "0",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 20.951,
+   "end": 21.26
+  },
+  {
+   "seg": "D",
+   "text": "degrees",
+   "key": "degrees",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 21.26,
+   "end": 21.57
+  },
+  {
+   "seg": "D",
+   "text": "Fahrenheit,",
+   "key": "fahrenheit",
+   "syl": 3,
+   "brk": 0.45,
+   "last": false,
+   "start": 21.57,
+   "end": 21.999
+  },
+  {
+   "seg": "D",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 21.999,
+   "end": 22.189
+  },
+  {
+   "seg": "D",
+   "text": "battery",
+   "key": "battery",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.189,
+   "end": 22.618
+  },
+  {
+   "seg": "D",
+   "text": "delivers",
+   "key": "delivers",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 22.618,
+   "end": 23.047
+  },
+  {
+   "seg": "D",
+   "text": "only",
+   "key": "only",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 23.047,
+   "end": 23.356
+  },
+  {
+   "seg": "D",
+   "text": "about",
+   "key": "about",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 23.356,
+   "end": 23.666
+  },
+  {
+   "seg": "D",
+   "text": "half",
+   "key": "half",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 23.666,
+   "end": 23.857
+  },
+  {
+   "seg": "D",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 23.857,
+   "end": 24.047
+  },
+  {
+   "seg": "D",
+   "text": "cranking",
+   "key": "cranking",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.047,
+   "end": 24.357
+  },
+  {
+   "seg": "D",
+   "text": "power",
+   "key": "power",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.357,
+   "end": 24.667
+  },
+  {
+   "seg": "D",
+   "text": "it",
+   "key": "it",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.667,
+   "end": 24.857
+  },
+  {
+   "seg": "D",
+   "text": "has",
+   "key": "has",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 24.857,
+   "end": 25.048
+  },
+  {
+   "seg": "D",
+   "text": "on",
+   "key": "on",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.048,
+   "end": 25.238
+  },
+  {
+   "seg": "D",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.238,
+   "end": 25.429
+  },
+  {
+   "seg": "D",
+   "text": "warm",
+   "key": "warm",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 25.429,
+   "end": 25.619
+  },
+  {
+   "seg": "D",
+   "text": "day.",
+   "key": "day",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 25.619,
+   "end": 25.81
+  },
+  {
+   "seg": "E",
+   "text": "At",
+   "key": "at",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 26.32,
+   "end": 26.54
+  },
+  {
+   "seg": "E",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 26.54,
+   "end": 26.76
+  },
+  {
+   "seg": "E",
+   "text": "same",
+   "key": "same",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 26.76,
+   "end": 26.98
+  },
+  {
+   "seg": "E",
+   "text": "time,",
+   "key": "time",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 26.98,
+   "end": 27.2
+  },
+  {
+   "seg": "E",
+   "text": "cold",
+   "key": "cold",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.2,
+   "end": 27.42
+  },
+  {
+   "seg": "E",
+   "text": "engine",
+   "key": "engine",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.42,
+   "end": 27.778
+  },
+  {
+   "seg": "E",
+   "text": "oil",
+   "key": "oil",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.778,
+   "end": 27.998
+  },
+  {
+   "seg": "E",
+   "text": "gets",
+   "key": "gets",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 27.998,
+   "end": 28.218
+  },
+  {
+   "seg": "E",
+   "text": "thick",
+   "key": "thick",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.218,
+   "end": 28.438
+  },
+  {
+   "seg": "E",
+   "text": "like",
+   "key": "like",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 28.438,
+   "end": 28.658
+  },
+  {
+   "seg": "E",
+   "text": "honey,",
+   "key": "honey",
+   "syl": 2,
+   "brk": 0.45,
+   "last": false,
+   "start": 28.658,
+   "end": 29.015
+  },
+  {
+   "seg": "E",
+   "text": "so",
+   "key": "so",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.015,
+   "end": 29.235
+  },
+  {
+   "seg": "E",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.235,
+   "end": 29.455
+  },
+  {
+   "seg": "E",
+   "text": "engine",
+   "key": "engine",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.455,
+   "end": 29.812
+  },
+  {
+   "seg": "E",
+   "text": "needs",
+   "key": "needs",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 29.812,
+   "end": 30.033
+  },
+  {
+   "seg": "E",
+   "text": "up",
+   "key": "up",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.033,
+   "end": 30.252
+  },
+  {
+   "seg": "E",
+   "text": "to",
+   "key": "to",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.252,
+   "end": 30.472
+  },
+  {
+   "seg": "E",
+   "text": "twice",
+   "key": "twice",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.472,
+   "end": 30.693
+  },
+  {
+   "seg": "E",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.693,
+   "end": 30.912
+  },
+  {
+   "seg": "E",
+   "text": "power",
+   "key": "power",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 30.912,
+   "end": 31.27
+  },
+  {
+   "seg": "E",
+   "text": "to",
+   "key": "to",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 31.27,
+   "end": 31.49
+  },
+  {
+   "seg": "E",
+   "text": "crank.",
+   "key": "crank",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 31.49,
+   "end": 31.71
+  },
+  {
+   "seg": "F",
+   "text": "The",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.25,
+   "end": 32.482
+  },
+  {
+   "seg": "F",
+   "text": "starter",
+   "key": "starter",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.482,
+   "end": 32.859
+  },
+  {
+   "seg": "F",
+   "text": "motor",
+   "key": "motor",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 32.859,
+   "end": 33.236
+  },
+  {
+   "seg": "F",
+   "text": "pulls",
+   "key": "pulls",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.236,
+   "end": 33.469
+  },
+  {
+   "seg": "F",
+   "text": "around",
+   "key": "around",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.469,
+   "end": 33.846
+  },
+  {
+   "seg": "F",
+   "text": "200",
+   "key": "200",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 33.846,
+   "end": 34.368
+  },
+  {
+   "seg": "F",
+   "text": "amps.",
+   "key": "amps",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 34.368,
+   "end": 34.6
+  },
+  {
+   "seg": "F",
+   "text": "The",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 34.9,
+   "end": 35.127
+  },
+  {
+   "seg": "F",
+   "text": "voltage",
+   "key": "voltage",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.127,
+   "end": 35.495
+  },
+  {
+   "seg": "F",
+   "text": "sags,",
+   "key": "sags",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 35.495,
+   "end": 35.722
+  },
+  {
+   "seg": "F",
+   "text": "and",
+   "key": "and",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.722,
+   "end": 35.948
+  },
+  {
+   "seg": "F",
+   "text": "below",
+   "key": "below",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 35.948,
+   "end": 36.317
+  },
+  {
+   "seg": "F",
+   "text": "about",
+   "key": "about",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 36.317,
+   "end": 36.685
+  },
+  {
+   "seg": "F",
+   "text": "9.6",
+   "key": "96",
+   "syl": 4,
+   "brk": 0.0,
+   "last": false,
+   "start": 36.685,
+   "end": 37.337
+  },
+  {
+   "seg": "F",
+   "text": "volts",
+   "key": "volts",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.337,
+   "end": 37.563
+  },
+  {
+   "seg": "F",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.563,
+   "end": 37.79
+  },
+  {
+   "seg": "F",
+   "text": "battery",
+   "key": "battery",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 37.79,
+   "end": 38.3
+  },
+  {
+   "seg": "F",
+   "text": "counts",
+   "key": "counts",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.3,
+   "end": 38.527
+  },
+  {
+   "seg": "F",
+   "text": "as",
+   "key": "as",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 38.527,
+   "end": 38.753
+  },
+  {
+   "seg": "F",
+   "text": "weak.",
+   "key": "weak",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 38.753,
+   "end": 38.98
+  },
+  {
+   "seg": "G",
+   "text": "That",
+   "key": "that",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.5,
+   "end": 39.691
+  },
+  {
+   "seg": "G",
+   "text": "is",
+   "key": "is",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.691,
+   "end": 39.883
+  },
+  {
+   "seg": "G",
+   "text": "why",
+   "key": "why",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 39.883,
+   "end": 40.074
+  },
+  {
+   "seg": "G",
+   "text": "batteries",
+   "key": "batteries",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.074,
+   "end": 40.505
+  },
+  {
+   "seg": "G",
+   "text": "carry",
+   "key": "carry",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.505,
+   "end": 40.816
+  },
+  {
+   "seg": "G",
+   "text": "a",
+   "key": "a",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 40.816,
+   "end": 41.008
+  },
+  {
+   "seg": "G",
+   "text": "CCA",
+   "key": "cca",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.008,
+   "end": 41.439
+  },
+  {
+   "seg": "G",
+   "text": "rating:",
+   "key": "rating",
+   "syl": 2,
+   "brk": 0.7,
+   "last": false,
+   "start": 41.439,
+   "end": 41.75
+  },
+  {
+   "seg": "G",
+   "text": "cold",
+   "key": "cold",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 41.87,
+   "end": 42.162
+  },
+  {
+   "seg": "G",
+   "text": "cranking",
+   "key": "cranking",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 42.162,
+   "end": 42.638
+  },
+  {
+   "seg": "G",
+   "text": "amps,",
+   "key": "amps",
+   "syl": 1,
+   "brk": 0.45,
+   "last": false,
+   "start": 42.638,
+   "end": 42.93
+  },
+  {
+   "seg": "G",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 43.16,
+   "end": 43.343
+  },
+  {
+   "seg": "G",
+   "text": "current",
+   "key": "current",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 43.343,
+   "end": 43.641
+  },
+  {
+   "seg": "G",
+   "text": "it",
+   "key": "it",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 43.641,
+   "end": 43.825
+  },
+  {
+   "seg": "G",
+   "text": "can",
+   "key": "can",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 43.825,
+   "end": 44.008
+  },
+  {
+   "seg": "G",
+   "text": "hold",
+   "key": "hold",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.008,
+   "end": 44.191
+  },
+  {
+   "seg": "G",
+   "text": "for",
+   "key": "for",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.191,
+   "end": 44.375
+  },
+  {
+   "seg": "G",
+   "text": "30",
+   "key": "30",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.375,
+   "end": 44.673
+  },
+  {
+   "seg": "G",
+   "text": "seconds",
+   "key": "seconds",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.673,
+   "end": 44.971
+  },
+  {
+   "seg": "G",
+   "text": "at",
+   "key": "at",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 44.971,
+   "end": 45.154
+  },
+  {
+   "seg": "G",
+   "text": "0",
+   "key": "0",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 45.154,
+   "end": 45.452
+  },
+  {
+   "seg": "G",
+   "text": "degrees.",
+   "key": "degrees",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 45.452,
+   "end": 45.75
+  },
+  {
+   "seg": "H",
+   "text": "Short",
+   "key": "short",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.45,
+   "end": 46.717
+  },
+  {
+   "seg": "H",
+   "text": "winter",
+   "key": "winter",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 46.717,
+   "end": 47.151
+  },
+  {
+   "seg": "H",
+   "text": "trips",
+   "key": "trips",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 47.151,
+   "end": 47.418
+  },
+  {
+   "seg": "H",
+   "text": "make",
+   "key": "make",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 47.418,
+   "end": 47.686
+  },
+  {
+   "seg": "H",
+   "text": "it",
+   "key": "it",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 47.686,
+   "end": 47.953
+  },
+  {
+   "seg": "H",
+   "text": "worse.",
+   "key": "worse",
+   "syl": 1,
+   "brk": 1.0,
+   "last": false,
+   "start": 47.953,
+   "end": 48.22
+  },
+  {
+   "seg": "H",
+   "text": "The",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.34,
+   "end": 48.506
+  },
+  {
+   "seg": "H",
+   "text": "alternator",
+   "key": "alternator",
+   "syl": 4,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.506,
+   "end": 48.985
+  },
+  {
+   "seg": "H",
+   "text": "never",
+   "key": "never",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 48.985,
+   "end": 49.255
+  },
+  {
+   "seg": "H",
+   "text": "gets",
+   "key": "gets",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.255,
+   "end": 49.422
+  },
+  {
+   "seg": "H",
+   "text": "enough",
+   "key": "enough",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.422,
+   "end": 49.692
+  },
+  {
+   "seg": "H",
+   "text": "time",
+   "key": "time",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.692,
+   "end": 49.859
+  },
+  {
+   "seg": "H",
+   "text": "to",
+   "key": "to",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 49.859,
+   "end": 50.025
+  },
+  {
+   "seg": "H",
+   "text": "put",
+   "key": "put",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.025,
+   "end": 50.191
+  },
+  {
+   "seg": "H",
+   "text": "back",
+   "key": "back",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.191,
+   "end": 50.358
+  },
+  {
+   "seg": "H",
+   "text": "what",
+   "key": "what",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.358,
+   "end": 50.524
+  },
+  {
+   "seg": "H",
+   "text": "the",
+   "key": "the",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.524,
+   "end": 50.691
+  },
+  {
+   "seg": "H",
+   "text": "start",
+   "key": "start",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.691,
+   "end": 50.857
+  },
+  {
+   "seg": "H",
+   "text": "took",
+   "key": "took",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 50.857,
+   "end": 51.024
+  },
+  {
+   "seg": "H",
+   "text": "out.",
+   "key": "out",
+   "syl": 1,
+   "brk": 1.0,
+   "last": true,
+   "start": 51.024,
+   "end": 51.19
+  },
+  {
+   "seg": "I",
+   "text": "Winter",
+   "key": "winter",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 51.96,
+   "end": 52.191
+  },
+  {
+   "seg": "I",
+   "text": "battery:",
+   "key": "battery",
+   "syl": 3,
+   "brk": 0.7,
+   "last": false,
+   "start": 52.191,
+   "end": 52.51
+  },
+  {
+   "seg": "I",
+   "text": "AGM",
+   "key": "agm",
+   "syl": 3,
+   "brk": 0.0,
+   "last": false,
+   "start": 52.72,
+   "end": 53.213
+  },
+  {
+   "seg": "I",
+   "text": "or",
+   "key": "or",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.213,
+   "end": 53.432
+  },
+  {
+   "seg": "I",
+   "text": "classic",
+   "key": "classic",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.432,
+   "end": 53.788
+  },
+  {
+   "seg": "I",
+   "text": "flooded",
+   "key": "flooded",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 53.788,
+   "end": 54.145
+  },
+  {
+   "seg": "I",
+   "text": "lead",
+   "key": "lead",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 54.145,
+   "end": 54.364
+  },
+  {
+   "seg": "I",
+   "text": "acid?",
+   "key": "acid",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 54.364,
+   "end": 54.72
+  },
+  {
+   "seg": "I",
+   "text": "Tell",
+   "key": "tell",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 54.98,
+   "end": 55.242
+  },
+  {
+   "seg": "I",
+   "text": "me",
+   "key": "me",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 55.242,
+   "end": 55.504
+  },
+  {
+   "seg": "I",
+   "text": "below.",
+   "key": "below",
+   "syl": 2,
+   "brk": 1.0,
+   "last": true,
+   "start": 55.504,
+   "end": 55.93
+  },
+  {
+   "seg": "K",
+   "text": "Next:",
+   "key": "next",
+   "syl": 1,
+   "brk": 0.7,
+   "last": false,
+   "start": 56.11,
+   "end": 56.46
+  },
+  {
+   "seg": "K",
+   "text": "why",
+   "key": "why",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.59,
+   "end": 56.761
+  },
+  {
+   "seg": "K",
+   "text": "your",
+   "key": "your",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.761,
+   "end": 56.932
+  },
+  {
+   "seg": "K",
+   "text": "tire",
+   "key": "tire",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 56.932,
+   "end": 57.102
+  },
+  {
+   "seg": "K",
+   "text": "light",
+   "key": "light",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.102,
+   "end": 57.273
+  },
+  {
+   "seg": "K",
+   "text": "comes",
+   "key": "comes",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.273,
+   "end": 57.551
+  },
+  {
+   "seg": "K",
+   "text": "on",
+   "key": "on",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.551,
+   "end": 57.722
+  },
+  {
+   "seg": "K",
+   "text": "in",
+   "key": "in",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 57.722,
+   "end": 57.892
+  },
+  {
+   "seg": "K",
+   "text": "winter.",
+   "key": "winter",
+   "syl": 2,
+   "brk": 1.0,
+   "last": false,
+   "start": 57.892,
+   "end": 58.17
+  },
+  {
+   "seg": "K",
+   "text": "Follow",
+   "key": "follow",
+   "syl": 2,
+   "brk": 0.0,
+   "last": false,
+   "start": 58.56,
+   "end": 58.848
+  },
+  {
+   "seg": "K",
+   "text": "for",
+   "key": "for",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 58.848,
+   "end": 59.025
+  },
+  {
+   "seg": "K",
+   "text": "part",
+   "key": "part",
+   "syl": 1,
+   "brk": 0.0,
+   "last": false,
+   "start": 59.025,
+   "end": 59.202
+  },
+  {
+   "seg": "K",
+   "text": "25!",
+   "key": "25",
+   "syl": 3,
+   "brk": 1.0,
+   "last": true,
+   "start": 59.202,
+   "end": 59.6
+  }
+ ]
+}
