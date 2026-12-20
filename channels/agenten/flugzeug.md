@@ -11,6 +11,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Letzte Videos – was war besser
 - Teil 11 (20.12.): Close-ups abgedunkelt (kein Überstrahlen mehr), Hook mit Jahreszahl 1954 im Holo, Titel A als Frage.
+- Teil 12 (21.12.): Echte 777-Maße (62 m, LD3-Container), Schnittbild mit drei Ebenen, Titel B mit Zahl „10 people sleep above your seat“. 74,7 s.
 - Teil 10 (19.12.): Untertitel und Holo-Panel jetzt in der sicheren Zone (y 1490, rechts 15 % frei), Titel B mit Zahl-Hook.
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
 
