@@ -1,0 +1,14 @@
+# AUDIO PROFILE: Charon
+A warm, confident male narrator for a retro fantasy adventure explainer.
+
+### DIRECTOR'S NOTES
+Style: Epic but friendly storyteller, like the opening of a classic adventure game. Clear diction.
+Pace: Brisk and energetic, with a short pause between each sentence.
+
+#### TRANSCRIPT
+Your RAM answers about a thousand times faster than your SSD, so why do you need both?
+Think of RAM as your desk: everything you are working on right now lies open, within reach.
+Your SSD is the big shelf in the library: slower to reach, but it holds all your stuff.
+When you open an app, it is carried from the shelf to the desk, so the CPU can work fast.
+But the desk is wiped the moment the power goes off, while the shelf keeps everything.
+Desk for speed, shelf for keeping. What happens when your desk gets full?
