@@ -162,7 +162,14 @@ Kopf Zeilen 1–360 = ep10-Kopf ohne Eiffel-Teile (K() trägt jetzt Outfit `roma
 | trevi | 910 | Trevi-Brunnen in der Dämmerung (Fassade, Nische mit Statue, Felsen, Kaskaden, Becken) |
 Szenen-Muster: Kamera-Schwenk an einem langen Objekt entlang (level: cam x 540→1790), Schnitt im Erdreich (ground), Steinbruch mit Bank und Keilen (quarry), Kran mit Figuren in Tiefe (crane), Lehrgerüst + Schlussstein fällt (keystone), zwei Phasen in einer Szene per Zeit-Umschaltung (plaster, crust, outro Pont du Gard → Rom).
 
-## ep21/film.js (Mont-Saint-Michel, 19.12.2026, NEUESTE VORLAGE, erste Folge in 2D Stil v3) – per `grep -n "function <name>"` finden
+## ep22/film_scenes.js (Terracotta Army, 20.12.2026, NEUESTE VORLAGE) – film.js = film_head.js + film_scenes.js
+- `warrior(ctx,x,yb,s,{parts,raw,paint|pk,seed,coils,hollow,det,weapon:'spear',wk,front})` Terrakotta-Krieger auf Sockel (~470 Einheiten)
+- `head(ctx,x,y,s,{C,det,seed,bald,forceBeard})` Kriegerkopf, jedes seed ein eigenes Gesicht; `HEADC({raw,paint})` Farbfunktion dazu
+- `rammed(ctx,pts,seed,col)` Stampflehm mit Schichtlinien; `pitView(ctx,t,{high})` Grube mit Korridoren in Fluchtperspektive
+- `section(ctx,t,{bricks,beams[],mats,earth,fill,broken,spears,paint})` Querschnitt durch die Grube (GS/FL/WALLX)
+- `shed(ctx,t,{floor,wx,window,props})` Werkstatt (Fachwerk, Ziegeldach, Fenster mit Rauch); `kiln(ctx,cx,yb,glow,t)` Brennofen im Schnitt; `thermo`, `stopwatch`, `bundle` (Pfeilspitzen), `pot`, `jar`, `claypile`, `rArrow`
+
+## ep21/film.js (Mont-Saint-Michel, 19.12.2026, erste Folge in 2D Stil v3) – per `grep -n "function <name>"` finden
 Kopf = ep14 Zeilen 1–486. Karim-Outfit `medieval`. Arbeiter `MW2` (mittelalterliche Farben), `monk` (schwarze Kutte, Kapuze, Strickgürtel).
 | Helfer | Wofür |
 |---|---|
