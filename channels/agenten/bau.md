@@ -10,6 +10,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 20.12. Ep22 Terracotta Army: Hook mit Frage + Zahl („8,000 soldiers. No twins.“), eigene Statuen-Figur mit Querschnitt (Beine massiv, Rumpf aus Tonwülsten), Grube in Fluchtperspektive, Brennofen im Schnitt; Ende fragt „Körper bauen oder 8.000 Gesichter?“.
 - 19.12. Ep21 Mont-Saint-Michel: erste Folge wieder in 2D (Stil v3) mit mehr Schattierung und Details, Karte aus dem 3D-Look übernommen, Effekte 14 dB unter der Stimme, kein Abblenden am Ende.
 - 18.12. Ep20 Hadrian's Wall: Hook-Text ab Bild 0 (Zähler bis 73 MILES), keine Schwarzblenden mehr, Ende mit Frage an die Zuschauer, Karte zeigt die Mauer als rote Linie von Küste zu Küste.
 
@@ -21,7 +22,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Ideen-Vorrat (Ziel: immer 10, beste oben)
 Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Zahlen)`. Erledigte mit [x] markieren.
-- [ ] Ellora-Höhlen (34 Tempel im Fels, Kailasa war nur einer) – „34 temples, one cliff, no bricks“ – How the Ellora Caves Were Carved (Quelle: IG-Kommentar unter Pisa 18.12.: „Make a video on Kailash Temple, Ellora Caves“ – Kailasa lief schon am 09.12.)
+- [ ] (als Nächstes, Ep23) Ellora-Höhlen (34 Tempel im Fels, Kailasa war nur einer) – „34 temples, one cliff, no bricks“ – How the Ellora Caves Were Carved (Quelle: IG-Kommentar unter Pisa 18.12.: „Make a video on Kailash Temple, Ellora Caves“ – Kailasa lief schon am 09.12.)
 - [ ] Bauwerke nach Kommentar-Wünschen priorisieren (z. B. „Mach Burj Khalifa“)
 - [ ] Mini-Serie „Unfertige Bauwerke“ oder „Bauwerke, die eingestürzt sind“
 - [ ] Karten-Einblendung als wiederkehrendes Markenzeichen im Thumbnail testen
