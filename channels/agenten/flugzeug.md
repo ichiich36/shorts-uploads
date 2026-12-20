@@ -28,7 +28,7 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [x] Was Passagiere nie sehen: Frachtraum, Crew-Ruheräume (Teil 12, Teaser in Teil 11)
 - [ ] Turbulenz – „The wing can bend 8 m up, and that's fine“ – Is Turbulence Dangerous? (Quelle: Flugangst-Fragen)
 - [ ] A380 vs 747 – „Two giants, two strategies“ – A380 vs 747: Why One Lost (Quelle: Ideen-Vorrat)
-- [ ] Ohrendruck – „Why your ears pop at 8,000 ft cabin altitude“ – Why Your Ears Pop on a Plane (Quelle: Passagier-Alltag)
+- [x] Ohrendruck (Teil 13, Teaser in Teil 12) – „Why your ears pop at 8,000 ft cabin altitude“ – Why Your Ears Pop on a Plane (Quelle: Passagier-Alltag)
 - [ ] Kabinenluft – „Half the air is fresh every 3 minutes“ – Is Plane Air Clean? (Quelle: Flugangst/Alltag)
 - [ ] Handy-Flugmodus – „What really happens if you don't switch“ – Why Airplane Mode Exists (Quelle: Alltagsfrage)
 - [ ] Treibstoff ablassen – „Planes dump fuel to land lighter“ – Why Planes Dump Fuel (Quelle: Kuriosum)
