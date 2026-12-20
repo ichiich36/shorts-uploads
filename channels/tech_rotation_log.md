@@ -13,4 +13,7 @@ Datum | Termin | Format | Datei (Branch) | Buffer-IDs
 2026-12-19 | 10:00 alle 3 | 6 Weich-o-Meter (0 % splittert, 100 % bleibt platt) | Short_33_Zero_To_100_Soft.mp4 (main) | TT 6b262850a35e6e409da67aac, YT 6b262851a35e6e409da67aad, IG 6b262851d0c4ec9f2a412676
 2026-12-19 | 17:00 TT+IG | 1 Domino (202 Steine, Lücke knapp geschafft, Zeitlupe) | Short_34_Domino_Gold.mp4 (main) | TT 6b26299f87352906be06d46e, IG 6b26299fd0c4ec9f2a419a70
 
-Nächstes: 8 Laser-Labyrinth (10:00), 4 Turm-Abriss (17:00).
+2026-12-20 | 10:00 alle 3 | 8 Laser-Labyrinth (Edelstein D, 7 Spiegel) | Short_35_Which_Gem_Lights_Up.mp4 (main) | TT 6b2779ce8853afb10b124ae5, YT 6b2779cf425e7504c4880cdc, IG 6b2779cfcdca2b4c2a6697f2
+2026-12-20 | 17:00 TT+IG | 4 Turm-Abriss (fällt nach 6 Treffern) | Short_36_How_Many_Hits.mp4 (main) | TT 6b277b42425e7504c4889ebe, IG 6b277b42c7a6e541bd17df58
+
+Nächstes: 7 Ecken-Schleifer (10:00), 10 Bis es bricht (17:00).
