@@ -28,6 +28,8 @@ Reihenfolge: 16 (Lauf baut) → 17 → 18 → 19 → 20 → 21 (je aus `cars_que
 Die Regel „höchste ✓ + 1“ gilt wieder ab 23. Teil 18 lief am 16.12. (TikTok/IG, YouTube Tageslimit) vorgezogen.
 **Teil 23 Why brakes squeal** gebaut 17.12. (`tools/cars_squeal/`, Stil-Mix: Ampel-Szene + Sattel-Schnitt), eingeplant **17.12. 18:38**. Nächster neuer Teil = 24 (Vorschlag: Why do tires lose pressure in winter?). Teil 16 entfällt (Thema = Teil 23).
 
+**Teil 24 Why cars won't start in the cold** gebaut 20.12. (`tools/cars_cold/`, Stil-Mix: verschneites Tilt-Shift-Auto + Batterie-Schnitt), Titel B, eingeplant **23.12.** TT/IG 18:38, YT 19:48. Nächster neuer Teil = 25 (Why your tire light comes on in winter, im Video angekündigt), Vorlage tools/cars_cold.
+
 ## Musik: KEINE (15.12.)
 Teil 14 wurde auf YouTube **weltweit gesperrt**: Content-ID-Anspruch „Ancient Monuments – LowMile“ (We Are Era Music AB) auf das Musikbett
 `tools/audio/music/documentary/01_history_documentary.mp3` (Pixabay, lief seit Teil 11 unter jeder Folge). Darum:
@@ -107,3 +109,4 @@ Zuschauer = Auto-Enthusiast, der weiß, wie ein Motor aussieht. Vorlage: Teil 17
 - 2026-12-14 22:50 Teil 15 Hybrid im ALTEN Design neu gebaut (63,5 s, erstmals Gemini Puck statt Todd), liegt in cars_queue.txt → postet der Lauf am 15.12.
 - 2026-12-15 18:45 Teil 15 Hybrid aus Warteschlange gepostet (63,5 s, Gemini Puck, ohne Musik). TikTok 7719586884275539239 ✓, IG Dg-lfbJOk7y ✓,
 - 2026-12-17 12:35 Teil 23 Why brakes squeal (69,9 s, Gemini Puck 1 Aufruf, ohne Musik, Stil-Mix nach cars_aqua) gebaut und für 17.12. 18:38 eingeplant: TikTok 6b23c8234e080d02477840a9, YouTube 6b23c823ef9a4ad72be3711e, IG 6b23c8244e080d02477840aa.
+- 2026-12-20 12:50 Teil 24 Kalte Batterie (63,5 s, Gemini Puck, ohne Musik, Stil-Mix nach cars_squeal, Titel B) für 23.12. eingeplant: TikTok 6b27bbc2cdca2b4c2a7d62e8, IG 6b27bbc2425e7504c49e9e03 (18:38), YouTube 6b27bbc3c7a6e541bd2f2b50 (19:48).
