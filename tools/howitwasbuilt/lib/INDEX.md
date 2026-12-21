@@ -162,7 +162,12 @@ Kopf Zeilen 1–360 = ep10-Kopf ohne Eiffel-Teile (K() trägt jetzt Outfit `roma
 | trevi | 910 | Trevi-Brunnen in der Dämmerung (Fassade, Nische mit Statue, Felsen, Kaskaden, Becken) |
 Szenen-Muster: Kamera-Schwenk an einem langen Objekt entlang (level: cam x 540→1790), Schnitt im Erdreich (ground), Steinbruch mit Bank und Keilen (quarry), Kran mit Figuren in Tiefe (crane), Lehrgerüst + Schlussstein fällt (keystone), zwei Phasen in einer Szene per Zeit-Umschaltung (plaster, crust, outro Pont du Gard → Rom).
 
-## ep22/film_scenes.js (Terracotta Army, 20.12.2026, NEUESTE VORLAGE) – film.js = film_head.js + film_scenes.js
+## ep23/film_scenes.js (Ellora Caves, 21.12.2026, NEUESTE VORLAGE) – film.js = film_head.js + film_scenes.js
+- `cliff(ctx,y0,y1,seed,{amp,layers,depth})` Basaltklippe mit Lavaschichten, gibt Kammlinie f(x) zurück; `panorama(ctx,y,h,t,{zone})` lange Klippe mit 34 Höhlen, Zonen einfärbbar
+- `facade(ctx,x,yb,w,h,{k,storeys,pillars,chaitya})` Höhlenfront (Stockwerke von oben frei), `buddha(ctx,x,yb,s)`, `court(ctx,y)` Vorhof, `rubble(ctx,x,y,k)`, `basketOnHead`, `IW` indische Arbeiter
+- Szenen: Gewölbehalle mit Steinrippen (SH.wood), Tafel Bauen vs. Hauen (SH.carve), Tafel Einsturz (SH.nofall), Plateau mit 3 Gräben (`plateau`), Wasserfall + Regen (SH.monsoon), Relief bemalen (SH.paint)
+
+## ep22/film_scenes.js (Terracotta Army, 20.12.2026) – film.js = film_head.js + film_scenes.js
 - `warrior(ctx,x,yb,s,{parts,raw,paint|pk,seed,coils,hollow,det,weapon:'spear',wk,front})` Terrakotta-Krieger auf Sockel (~470 Einheiten)
 - `head(ctx,x,y,s,{C,det,seed,bald,forceBeard})` Kriegerkopf, jedes seed ein eigenes Gesicht; `HEADC({raw,paint})` Farbfunktion dazu
 - `rammed(ctx,pts,seed,col)` Stampflehm mit Schichtlinien; `pitView(ctx,t,{high})` Grube mit Korridoren in Fluchtperspektive

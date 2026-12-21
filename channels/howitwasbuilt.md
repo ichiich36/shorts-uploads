@@ -91,6 +91,12 @@ Vorlage: `tools/howitwasbuilt/v3d/ep18/hiwb.js` kopieren und nur Bauwerk/Szenen 
 - Zähl-Animationen über Instanzen (432 Buddhas): Instanzen nach Position entlang der Wand sortieren, dann läuft das Aufploppen sichtbar die Wand entlang.
 - Ton Ep18: Bett `ambience/wind/02_soft_wind.mp3` auf 0,55 vorgedämpft (Böen sonst −30 dB), SFX-Fenster in `/tmp/sfx18.sh`-Stil; lautestes Effekt-Sekundenfenster −32 dB bei Stimme −18,6 dB.
 
+## Stolperfallen aus Ep23 (Ellora Caves, 21.12.2026, 2D Stil v3)
+- **Ausgehöhlte Bauwerke** (Höhlen, Felsentempel): `cliff()` (Basalt mit Lavaschichten) + `facade()` (dunkle Nische, Pfeiler mit Kissenkapitell, Stockwerke werden von oben nach unten frei) aus `ep23/film_scenes.js`. Pfeiler mindestens 0,45 × Abstand breit, sonst sieht die Front aus wie ein Gitter/Käfig.
+- **„Wegnehmen statt Bauen“** erklärt die Tafel (`board` + `chalk`) am besten: links Ziegel stapeln (+), rechts Block mit Halle (−), dann ein Splitter, der zurückfliegt, mit rotem X.
+- **YouTube-Versatz**: Der 24-h-Abstand schiebt YouTube jeden Tag 10 min später; am 25.12. lag er über 60 min → yt_hint „aussetzen“, nur TikTok/Instagram. Danach ist YouTube wieder frei.
+- **Ton**: Regen + Donner in der Monsun-Szene sind laut; fx-GAIN 0,11 → lautestes Effektfenster −32,8 dB bei Stimme −18,8 dB.
+
 ## Stolperfallen aus Ep22 (Terracotta Army, 20.12.2026, 2D Stil v3)
 - **Aufbau film.js**: `film_head.js` (= ep21 bis vor „the scenes“) + `film_scenes.js` (neue Teile) → `cat film_head.js film_scenes.js > film.js`. Spart das Herumschneiden in einer 1100-Zeilen-Datei; nach jeder Änderung neu zusammenfügen.
 - **Satzgrenzen**: diesmal lagen die geschätzten Grenzen von vo_gemini.py fast richtig; trotzdem Satzenden auf `silence_start` setzen und `vo/fix_timing.py` laufen lassen (B-Liste).
@@ -178,7 +184,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 ## Ablauf
 1. Repo pullen, `channels/howitwasbuilt_kritik.md` lesen. Thema wählen (nicht wiederholen, siehe „Serie“ unten). Skript in `tools/howitwasbuilt/epNN/script.json`
    (`title`, `lines` = 12 Sätze ≈ 12 Szenen, `keys` = gelbe Wörter). Fakten kurz prüfen.
-2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep14` kopieren (ab Ep23: `tools/howitwasbuilt/ep22` (Terracotta Army, film_head.js + film_scenes.js), davor ep21; immer die jeweils neueste 2D-Folge; Stil v2 + Stil v3-Pflichtliste, echter Ton, leise Effekte; Bauteile Maya/Stufenpyramide/Steinbruch/Tafel-Rechnung in ep14, Mogul/Marmor/Elefant in ep13, Khmer/Tempel/Reliefs/Dschungel in ep12, Römer/Bögen/Wasser in ep11, Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
+2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep14` kopieren (ab Ep24: `tools/howitwasbuilt/ep23` (Ellora, film_head.js + film_scenes.js), davor ep22/ep21; immer die jeweils neueste 2D-Folge; Stil v2 + Stil v3-Pflichtliste, echter Ton, leise Effekte; Bauteile Maya/Stufenpyramide/Steinbruch/Tafel-Rechnung in ep14, Mogul/Marmor/Elefant in ep13, Khmer/Tempel/Reliefs/Dschungel in ep12, Römer/Bögen/Wasser in ep11, Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
    (Helfer mit Zeilennummern + Ablauf in Kurzform), nicht die ganze film.js. Stimme: `vo/script.json` → vo_gemini.py (Sadachbia) → retime.py (Satzgrenzen aus den Pausen) → vo_clean → timing.js.
 3. score.js (Ereignisse aus Wort-Zeiten), song.js, film.js (eine Funktion pro Szene + ANG-Nahaufnahme).
 4. Standbilder jeder Szene (Weit + Nah) ansehen. ANG-Nahaufnahme: fy wird auf ≥ 1000/z begrenzt, wer weit oben fokussiert (Fenster, Turm) und keine abgeschnittenen Figuren unten will, braucht z ≥ 2 und fy ≈ 500. Karim steht auf G0 = 1560 (Kopf über den Untertiteln), Arbeiter s 1.0 auf derselben Linie. Dann gegen das Kritik-Handbuch prüfen, korrigieren.
@@ -187,7 +193,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 7. Eine Zeile in IMPROVEMENTS.md: was diesmal besser wurde.
 
 ## Serie
-01 Pyramids · 02 Colosseum (gebaut, nicht freigegeben) · 03 Great Wall (gebaut, nicht freigegeben) · 04 Stonehenge · 05 Parthenon · 06 Machu Picchu · 07 Hagia Sophia · 08 Petra · 09 Notre-Dame (2D gepostet 10.12., 3D 15.12.) · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat · 13 Taj Mahal · 14 Chichen Itza (3D, gepostet 16.12.) · 15 Easter Island Moai (17.12.) · 16 Leaning Tower of Pisa (18.12.) · 17 Pantheon (19.12.) · 18 Borobudur (20.12., neuer Look mit Karte) · 19 Forbidden City (21.12.) · 20 Hadrian's Wall (22.12.) · 21 Mont-Saint-Michel (23.12., erste 2D-v3-Folge) · 22 Terracotta Army (24.12.) · als Nächstes 23 Ellora Caves (Zuschauerwunsch)
+01 Pyramids · 02 Colosseum (gebaut, nicht freigegeben) · 03 Great Wall (gebaut, nicht freigegeben) · 04 Stonehenge · 05 Parthenon · 06 Machu Picchu · 07 Hagia Sophia · 08 Petra · 09 Notre-Dame (2D gepostet 10.12., 3D 15.12.) · 10 Eiffel Tower · 11 Roman Aqueducts · 12 Angkor Wat · 13 Taj Mahal · 14 Chichen Itza (3D, gepostet 16.12.) · 15 Easter Island Moai (17.12.) · 16 Leaning Tower of Pisa (18.12.) · 17 Pantheon (19.12.) · 18 Borobudur (20.12., neuer Look mit Karte) · 19 Forbidden City (21.12.) · 20 Hadrian's Wall (22.12.) · 21 Mont-Saint-Michel (23.12., erste 2D-v3-Folge) · 22 Terracotta Army (24.12.) · 23 Ellora Caves (25.12., Zuschauerwunsch) · als Nächstes 24 Neuschwanstein
 Hinweis: videos/HowItWasBuilt_09/_11 auf main sind andere Fassungen als die auf claude/project-thread-ggqfu4 (dort liegt die gepostete Ep11). Der Branch ggqfu4 bleibt stehen, weil eingeplante Buffer-Posts seine Raw-Adressen nutzen (17 Pantheon 19.12., 18 Borobudur 20.12.). Ab 17.12. wird direkt auf main gearbeitet (Ali).
 Posten-Hinweis: Instagram-Posts lassen sich zusätzlich mit Windsor get_data (instagram, media_caption/media_permalink, last_3dT, ohne force_refresh) prüfen. Nie doppelt posten.
 
