@@ -18,4 +18,8 @@ Datum | Termin | Format | Datei (Branch) | Buffer-IDs
 2026-12-20 | 10:00 alle 3 | 8 Laser-Labyrinth (Edelstein D, 7 Spiegel) | Short_35_Which_Gem_Lights_Up.mp4 (main) | TT 6b2779ce8853afb10b124ae5, YT 6b2779cf425e7504c4880cdc, IG 6b2779cfcdca2b4c2a6697f2
 2026-12-20 | 17:00 TT+IG | 4 Turm-Abriss (fällt nach 6 Treffern) | Short_36_How_Many_Hits.mp4 (main) | TT 6b277b42425e7504c4889ebe, IG 6b277b42c7a6e541bd17df58
 
-Nächstes: 7 Ecken-Schleifer (10:00), 10 Bis es bricht (17:00).
+2026-12-21 | 10:00 TT+IG, 10:20 YT | 7 Ecken-Schleifer (rund nach 36 Treffern) | Short_37_Every_Hit_Cuts_A_Corner.mp4 (main) | TT 6b28cb1af2c012c1b7ae0b78, IG 6b28cb1af2c012c1b7ae0c64, YT 6b28cb1b69ca630ae27c5b15
+2026-12-21 | 17:00 TT+IG | 10 Bis es bricht (Glasboden reißt bei 425 Bällen) | Short_38_Until_It_Breaks.mp4 (main) | TT 6b28cbc61ade8fa540effdce, IG 6b28cbc71ade8fa540effdcf
+
+Runde 1 der Rotation ist komplett. Ab jetzt von vorn mit neuen Varianten (andere Bahn, andere Zahl, anderes Material).
+Nächstes: 2 Plinko, neue Variante (10:00), 5 Wasser-Rätsel, neue Variante (17:00). YouTube frühestens 22.12. 10:30.
