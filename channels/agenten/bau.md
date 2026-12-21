@@ -10,6 +10,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 21.12. Ep23 Ellora Caves: Zuschauerwunsch umgesetzt, Hook „34 TEMPLES. ZERO BRICKS.“ ab Bild 0, Felswand mit Fassaden statt gebauter Mauern, Tafel „Bauen fügt hinzu, Meißeln nimmt weg“, Kailasa als drei Gräben von oben; 3 Fehler im 40-Bild-Raster gefunden und per Clip-Splice behoben (Kartenlabel, schwebende Mönche, Zahlen unter Untertiteln).
 - 20.12. Ep22 Terracotta Army: Hook mit Frage + Zahl („8,000 soldiers. No twins.“), eigene Statuen-Figur mit Querschnitt (Beine massiv, Rumpf aus Tonwülsten), Grube in Fluchtperspektive, Brennofen im Schnitt; Ende fragt „Körper bauen oder 8.000 Gesichter?“.
 - 19.12. Ep21 Mont-Saint-Michel: erste Folge wieder in 2D (Stil v3) mit mehr Schattierung und Details, Karte aus dem 3D-Look übernommen, Effekte 14 dB unter der Stimme, kein Abblenden am Ende.
 - 18.12. Ep20 Hadrian's Wall: Hook-Text ab Bild 0 (Zähler bis 73 MILES), keine Schwarzblenden mehr, Ende mit Frage an die Zuschauer, Karte zeigt die Mauer als rote Linie von Küste zu Küste.
@@ -22,7 +23,8 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Ideen-Vorrat (Ziel: immer 10, beste oben)
 Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Zahlen)`. Erledigte mit [x] markieren.
-- [ ] (als Nächstes, Ep23) Ellora-Höhlen (34 Tempel im Fels, Kailasa war nur einer) – „34 temples, one cliff, no bricks“ – How the Ellora Caves Were Carved (Quelle: IG-Kommentar unter Pisa 18.12.: „Make a video on Kailash Temple, Ellora Caves“ – Kailasa lief schon am 09.12.)
+- [ ] (als Nächstes, Ep24) Neuschwanstein – „A fairy-tale castle with a steel skeleton“ – How Neuschwanstein Was Built (Quelle: Saison Winter/Weihnachten)
+- [x] (Ep23, 25.12.) Ellora-Höhlen (34 Tempel im Fels, Kailasa war nur einer) – „34 temples, one cliff, no bricks“ – How the Ellora Caves Were Carved (Quelle: IG-Kommentar unter Pisa 18.12.: „Make a video on Kailash Temple, Ellora Caves“ – Kailasa lief schon am 09.12.)
 - [ ] Bauwerke nach Kommentar-Wünschen priorisieren (z. B. „Mach Burj Khalifa“)
 - [ ] Mini-Serie „Unfertige Bauwerke“ oder „Bauwerke, die eingestürzt sind“
 - [ ] Karten-Einblendung als wiederkehrendes Markenzeichen im Thumbnail testen
@@ -30,7 +32,6 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [ ] Panamakanal – „Ships climb 26 m over a mountain, using only rain“ – How the Panama Canal Was Built (Quelle: Megaprojekt, passt zu Aquädukt-Erfolg)
 - [ ] Golden Gate Bridge – „The paint job never ends“ – How the Golden Gate Bridge Was Built (Quelle: Trend Brücken, Eiffel-Erfolg Stahlbau)
 - [ ] Hoover Dam – „The concrete would still be cooling today without pipes“ – How the Hoover Dam Was Built (Quelle: Pantheon-Beton-Thema)
-- [ ] Neuschwanstein – „A fairy-tale castle with a steel skeleton“ – How Neuschwanstein Was Built (Quelle: Saison Winter/Weihnachten)
 - [ ] Kolosseum – „50,000 people out in 15 minutes“ – How the Colosseum Was Built (Quelle: Rom-Themen laufen, Pantheon/Aquädukt)
 - [ ] Sagrada Família – „Started in 1882, still not finished“ – Mini-Serie Unfertige Bauwerke Teil 1 (Quelle: Ideen-Vorrat)
 
