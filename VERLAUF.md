@@ -64,3 +64,4 @@
 2026-12-22 17:55 | IT | IT_10_When_Your_RAM_Is_Full (HD-Fassung, Titel A) | gepostet 22.12. 17:07: TikTok 7722161239077506343 / Instagram DhQdFU6z2gp / YouTube 17:47 yK2WmJ9pRnQ | -
 2026-12-22 18:15 | Bau | HowItWasBuilt_27_GoldenGateBridge (3D, 78,3 s) | TT/IG 26.12. 16:57, YT 28.12. 18:37 | Titel A | TT 6b2aaf366fe4b730c8e3e87c / IG 6b2aaf378172c626b19bf45f / YT 6b2aaf3ffa9d6c9e04932bb9 | Quellen: goldengate.org (Facts and Figures, A Bathtub for the South Tower, Spinning the Main Cables, Painting the Bridge), PBS American Experience (Golden Gate workers)
 2026-12-22 20:50 | Autos | Crashtest-Dummy als beweglicher 3D-Baustein (tools/cars_look/dummy.js), Sitzplätze und drehbares Lenkrad im SUV, Pflicht ab Teil 27 (Wunsch Ali)
+2026-12-22 20:30 | Tech | Mustang vorgezogen: TT 6b2acdd7686d599fa871698b / IG 6b2acdd897b6cc5521517bfd heute 20:30, YT 6b2acddd8eb991d9297179f5 23.12. 10:40; Golf 23.12. 17:00 TT 6b2acee832ae528f0019cfe4 / IG 6b2acee897b6cc552151d44e | -
