@@ -1,42 +1,68 @@
 #!/usr/bin/env python3
 """Baut die Live-Seite „Kanal-Agenten“ (Artifact 3fbee72e-11ac-49b1-8151-e4defff28f0b) neu.
-  python3 tools/agenten/seite/build.py /home/user/agenten-seite/index.html
-Look „C“ (Ali 22.12.2026: „ja, ist super, ich nehme das“): echte Video-Bilder, Kanalfarben, Handy zuerst.
-Holt den Buffer-Plan (ein Eintrag pro Video), schneidet je ein Standbild aus dem Video und setzt alles in tpl.html ein.
-Texte, Farben, Titel-Korrekturen („titel“), Bild-Sekunden („bild_sek“) und Pausen („pause“) stehen in agenten.json.
-Danach mit publish_files (slug oben, base_version von get_artifact) hochladen; Datei muss unter /home/user liegen.
+  python3 tools/agenten/seite/build.py /home/user/agenten-seite
+Aufbau (Ali 22.12.2026): 1. Kanäle ganz oben mit laufenden Videos, 2. Heute, 3. Nächste Tage + letzte 7 Tage.
+Holt Plan, Status, Views und Links aus Buffer, rechnet die Videos klein und schreibt index.html + v/*.mp4:
+  v/<name>-k.mp4 = 8 s stumme Vorschau, v/<name>-v.mp4 = ganzes Video mit Ton (360 px breit).
+Fertige Dateien werden wiederverwendet (Name enthält die Größe des Originals, neue Fassung = neue Datei).
+Texte, Farben, Titel-Korrekturen („titel“) und Bild-Sekunden („bild_sek“) stehen in agenten.json.
+Am Ende stehen in dateien.json alle Dateien für publish_files (mode "replace", base_version von get_artifact).
 """
-import base64, datetime as dt, json, os, re, subprocess, sys
+import base64, datetime as dt, hashlib, json, os, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 D = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(D, "..", "..", ".."))
 sys.path.insert(0, os.path.dirname(D))
 from post_kontrolle import AGENTEN, TZ, gql  # noqa: E402
 
+OUT = os.path.abspath(sys.argv[1])
+VD = os.path.join(OUT, "v")
+os.makedirs(VD, exist_ok=True)
+GRENZE = 60 * 2**20  # publish_files nimmt höchstens 64 MiB pro Aufruf
 CFG = json.load(open(os.path.join(D, "agenten.json")))
 Q = """query($o: OrganizationId!, $s: DateTime!, $e: DateTime!) { posts(first: 100, input: {organizationId: $o,
   filter: {status: [scheduled, sending, sent, error], dueAt: {start: $s, end: $e}}}) {
-  edges { node { status dueAt channelService text assets { source } } } } }"""
+  edges { node { status dueAt channelService text externalLink metrics { name value } assets { source } } } } }"""
 
 
 def titel(datei):
     """HowCarsWork_Part24_ColdBattery.mp4 -> Cold Battery"""
     s = re.sub(r"\.mp4$", "", datei)
-    s = re.sub(r"^(HowItWasBuilt|HowCarsWork|HowPlanesWork|HowBodyWorks|IT|Short|Vergleich)_(Part)?\d+_", "", s)
-    s = re.sub(r"(_(3D|2D|Holo|Day|RPG|HD|v\d+))+$", "", s)
+    s = re.sub(r"^(HowItWasBuilt|HowCarsWork|HowPlanesWork|HowBodyWorks|IT|Short_Zen|Short|Vergleich)_(Part)?\d+_(Color_Battle_\d+_)?", "", s)
+    s = re.sub(r"(_(3D|2D|Holo|Day|RPG|HD|nomusic|v\d+))+$", "", s)
     if s in CFG["titel"]:
         return CFG["titel"][s]
     return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", s.replace("_", " "))
 
 
-def bild(datei, url, kanal):
-    sek = CFG["bild_sek"].get(datei, CFG["bild_sek"].get(kanal, CFG["bild_sek"]["_"]))
+def ff(*args):
+    return subprocess.run(["ffmpeg", "-v", "error", "-y", *args], capture_output=True)
+
+
+def medien(auftrag):
+    datei, url, kanal = auftrag
     lokal = os.path.join(ROOT, "videos", datei)
-    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(sek), "-i", lokal if os.path.exists(lokal) else url, "-frames:v", "1",
-                        "-vf", "scale=360:-2", "-q:v", "4", "-f", "mjpeg", "-"], capture_output=True)
-    if not r.stdout:
-        print(f"kein Bild: {datei}", file=sys.stderr)
-        return ""
-    return "data:image/jpeg;base64," + base64.b64encode(r.stdout).decode()
+    if not os.path.exists(lokal):
+        lokal = os.path.join("/tmp", datei)
+        if subprocess.run(["curl", "-sSfL", "-o", lokal, url]).returncode:
+            return datei, {}
+    name = re.sub(r"\W+", "_", datei[:-4]) + "-" + hashlib.md5(open(lokal, "rb").read()).hexdigest()[:6]
+    sek = CFG["bild_sek"].get(datei, CFG["bild_sek"].get(kanal, CFG["bild_sek"]["_"]))
+    out = {}
+    r = ff("-ss", str(sek), "-i", lokal, "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "4", "-f", "mjpeg", "-")
+    if r.stdout:
+        out["b"] = "data:image/jpeg;base64," + base64.b64encode(r.stdout).decode()
+    enc = ["-c:v", "libx264", "-preset", "fast", "-pix_fmt", "yuv420p", "-vf", "scale=360:-2,fps=24", "-movflags", "+faststart", "-f", "mp4"]
+    for art, vor, nach in (("k", ["-t", "8"], ["-an", "-crf", "31"]), ("v", [], ["-crf", "31", "-c:a", "aac", "-ac", "1", "-b:a", "48k"])):
+        ziel = os.path.join(VD, f"{name}-{art}.mp4")
+        if not os.path.exists(ziel):
+            r = ff(*vor, "-i", lokal, *enc, *nach, ziel + ".teil")
+            if r.returncode:
+                print(f"{datei}: {r.stderr.decode()[:200]}", file=sys.stderr)
+                continue
+            os.replace(ziel + ".teil", ziel)
+        out[art] = f"v/{name}-{art}.mp4"
+    return datei, out
 
 
 def ideen(kanal):
@@ -50,7 +76,8 @@ def ideen(kanal):
 
 jetzt = dt.datetime.now(TZ)
 heute = jetzt.replace(hour=0, minute=0, second=0, microsecond=0)
-bilder, fehler = {}, []
+H = heute.strftime("%Y-%m-%dT%H:%M")
+auftraege, fehler = {}, []
 for a in CFG["agents"]:
     keys = next(k for n, k in AGENTEN if n.lower() == a["id"])
     key = next((os.environ[k] for k in keys if os.environ.get(k)), None)
@@ -59,38 +86,56 @@ for a in CFG["agents"]:
         if not key:
             raise RuntimeError("kein Buffer-Key")
         for o in gql(key, "query { account { organizations { id } } }")["account"]["organizations"]:
-            v = {"o": o["id"], "s": (heute - dt.timedelta(days=4)).isoformat(), "e": (heute + dt.timedelta(days=8)).isoformat()}
+            v = {"o": o["id"], "s": (heute - dt.timedelta(days=7)).isoformat(), "e": (heute + dt.timedelta(days=8)).isoformat()}
             for x in gql(key, Q, v)["posts"]["edges"]:
                 p = x["node"]
                 url = (p["assets"] or [{}])[0].get("source") or ""
                 datei = url.split("?")[0].rsplit("/", 1)[-1]
                 m = re.search(r"\b(?:Part|Teil)\s+(\d+)", p["text"] or "", re.I)
-                e = vids.setdefault(datei or p["text"], {"h": titel(datei) if datei else (p["text"] or "")[:40], "p": m and int(m[1]), "i": datei, "n": {}, "_u": url})
+                # nach dem Text gruppieren: nach dem Senden liefert Buffer eigene Dateinamen statt der GitHub-URL
+                e = vids.setdefault(re.sub(r"\W+", "", p["text"] or "")[:60] or datei, {"p": m and int(m[1]), "n": {}, "i": "", "_u": ""})
+                if not e["i"] or "githubusercontent" in url:
+                    e.update(i=datei, _u=url, h=titel(datei) if "githubusercontent" in url else re.split(r"[.!?#]", p["text"] or "")[0][:60])
                 t = dt.datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TZ).strftime("%Y-%m-%dT%H:%M")
-                e["n"][p["channelService"]] = [t, p["status"]]
+                views = next((int(z["value"]) for z in p["metrics"] or [] if z["name"] in ("Views", "Video Views")), None)
+                link = p["externalLink"] if (p["externalLink"] or "").startswith("https://") else None
+                e["n"][p["channelService"]] = [t, p["status"], views, link]
     except Exception as ex:  # noqa: BLE001
         fehler.append(a["name"])
-        a["fehler"] = True
         print(f"{a['name']}: {ex}", file=sys.stderr)
-    liste = []
     for e in vids.values():
         zeiten = [z[0] for z in e["n"].values()]
-        if max(zeiten) < heute.strftime("%Y-%m-%dT%H:%M"):
-            continue
         e["t"] = min([z[0] for n, z in e["n"].items() if n != "youtube"] or zeiten)
-        bilder[e["i"]] = bilder.get(e["i"]) or bild(e["i"], e.pop("_u"), a["id"])
-        e.pop("_u", None)
-        liste.append(e)
-    a["v"] = sorted(liste, key=lambda e: e["t"])
+        e["_z"] = max(zeiten)
+    a["v"] = sorted(vids.values(), key=lambda e: e["t"])
+    for e in [e for e in a["v"] if e["_z"] >= H] or a["v"][-1:]:
+        if e["i"]:
+            auftraege[e["i"]] = (e["i"], e["_u"], a["id"])
+    for e in a["v"]:
+        del e["_u"], e["_z"]
     a["ideen"] = [] if a.get("ideen_aus") else ideen(a["id"])
-    if a.get("pausenbild"):
-        bilder[a["pausenbild"]] = bild(a["pausenbild"], "", a["id"])
+
+if fehler:  # lieber die alte Seite stehen lassen als eine halbe zeigen
+    sys.exit("FEHLER: " + ", ".join(fehler))
+with ThreadPoolExecutor(2) as ex:
+    med = dict(ex.map(medien, auftraege.values()))
+groesse = lambda f: os.path.getsize(os.path.join(OUT, f))  # noqa: E731
+summe = sum(groesse(m["k"]) for m in med.values() if "k" in m)
+for datei in sorted(med, key=lambda d: min(e["t"] for a in CFG["agents"] for e in a["v"] if e["i"] == d)):
+    m = med[datei]
+    if "v" in m and summe + groesse(m["v"]) > GRENZE:
+        print(f"ohne ganzes Video (Platz): {datei}", file=sys.stderr)
+        del m["v"]
+    elif "v" in m:
+        summe += groesse(m["v"])
 
 js = lambda o: json.dumps(o, ensure_ascii=False).replace("<", "\\u003c")  # noqa: E731
 s = open(os.path.join(D, "tpl.html")).read()
-s = s.replace("__DATA__", js({"stand": jetzt.strftime("%Y-%m-%dT%H:%M"), "agents": CFG["agents"], "aufgaben": CFG["aufgaben"]})).replace("__BILDER__", js(bilder))
-out = sys.argv[1]
-os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-open(out, "w").write(s)
-print("ok", out, f"{len(s) // 1024} KB,", sum(len(a["v"]) for a in CFG["agents"]), "Videos", "FEHLER: " + ", ".join(fehler) if fehler else "")
-sys.exit(1 if fehler else 0)
+s = s.replace("__DATA__", js({"stand": jetzt.strftime("%Y-%m-%dT%H:%M"), "agents": CFG["agents"], "aufgaben": CFG["aufgaben"]})).replace("__MEDIEN__", js(med))
+open(os.path.join(OUT, "index.html"), "w").write(s)
+nutzt = ["index.html"] + sorted(m[k] for m in med.values() for k in "kv" if k in m)
+for f in os.listdir(VD):
+    if "v/" + f not in nutzt:
+        os.remove(os.path.join(VD, f))
+json.dump([{"as": f, "path": os.path.join(OUT, f)} for f in nutzt], open(os.path.join(OUT, "dateien.json"), "w"), indent=0)
+print("ok", OUT, len(nutzt), "Dateien,", summe // 2**20, "MiB Videos")

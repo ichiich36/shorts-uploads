@@ -54,15 +54,13 @@
    "konten": "YouTube techtbe24, TikTok tech.nik4, Instagram technik96",
    "inhalt": "Autovergleiche früher und heute (seit 22.12., vorher Simulationen und Spiele).",
    "stimme": "Gemini Charon",
-   "uhr": "täglich 10:00 und 17:00",
+   "uhr": "1 Video pro Tag, die feste Uhrzeit steht noch nicht",
    "hb": [
     "channels/tech.md",
     "tools/cars_compare/README.md"
    ],
    "hex": "#6b3fc4",
    "look": "3D-Autovergleich wie Land Cruiser 1960 und heute",
-   "pause": "Der Land-Cruiser-Vergleich wird gerade verbessert. Danach geht es weiter.",
-   "pausenbild": "Vergleich_01_Land_Cruiser_1960_vs_Today.mp4",
    "ideen_aus": "Vorrat in channels/agenten/tech.md stammt noch von den alten Simulationen; Zeile löschen, sobald dort Autovergleiche stehen."
   },
   {
@@ -145,7 +143,9 @@
   "MontSaintMichel": "Mont-Saint-Michel",
   "EarsPop": "Why Your Ears Pop",
   "DeIcing": "Why Planes Get Sprayed",
-  "FuelDump": "Why Planes Dump Fuel"
+  "FuelDump": "Why Planes Dump Fuel",
+  "How_Wi_Fi_Carries_Your_Data": "How Wi-Fi Carries Your Data",
+  "Fur_Elise": "Für Elise"
  },
  "bild_sek": {
   "HowCarsWork_Part21_ESP.mp4": 8,

@@ -1,119 +1,146 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanal-Agenten</title>
-<meta name="claude:search" content="Sendeplan für sechs Video-Kanäle. Oben steht das nächste Video mit Uhrzeit und Bild, darunter alle Videos von heute und sechs farbige Kanal-Kacheln. Antippen zeigt Plan, Aufgaben und Handbuch eines Kanals. Auch: Agenten-Seite, Content-Kalender, Posting-Plan.">
+<meta name="claude:search" content="Übersicht für sechs Video-Kanäle. Oben zeigt jede farbige Kanal-Karte das nächste Video als laufende Vorschau, Uhrzeit, Stand für morgen und Views. Darunter alle Videos von heute, die nächsten Tage und die Zahlen der letzten 7 Tage. Antippen spielt ein Video ab oder öffnet Plan, Aufgaben und Handbuch. Auch: Agenten-Seite, Content-Kalender, Posting-Plan.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#141518,#f3f3f1);--mut:light-dark(#5d6067,#a9acb3);--line:light-dark(#e3e4e6,#2c2e33);--soft:light-dark(#f1f2f3,#1d1f23)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#141518,#f3f3f1);--mut:light-dark(#5d6067,#a9acb3);--line:light-dark(#e3e4e6,#2c2e33);--soft:light-dark(#f1f2f3,#1d1f23);--bad:light-dark(#b3151b,#ff8b8b);--g:max(16px,3vw)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-h1,h2,h3,p,ol{margin:0;padding:0}img{display:block;object-fit:cover}
-.in{max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}
-/* Nächster Post */
-.hero{background:var(--c);color:#fff;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;position:relative}
-.top{grid-column:1/-1;display:flex;justify-content:space-between;padding-top:18px;font-size:15px}.top b{font-weight:700}
-.big{padding:8px 0 26px}.big .t{font-size:clamp(68px,16.5vw,236px);line-height:.92;font-weight:800;letter-spacing:-.045em;margin:4px 0 12px;margin-left:-.04em}
-.big h1{font-size:clamp(22px,3vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.015em}.big p{margin-top:8px;font-size:15px}
-.hero img{width:clamp(118px,18vw,250px);aspect-ratio:9/13.4;object-position:top;border-radius:14px 14px 0 0;box-shadow:0 0 0 4px #fff}
-/* Heute */
-.h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:28px 0 14px}.h h2{font-size:24px;font-weight:800;letter-spacing:-.02em}.h span{color:var(--mut);font-size:15px}
-.day{display:grid;grid-auto-flow:column;grid-auto-columns:112px;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw);scroll-padding-left:16px;padding-block:3px}
-.day button{display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:start}.day img{flex:none;width:100%;aspect-ratio:9/16;border-radius:10px}
-.day b{display:block;font-size:19px;font-weight:800;margin-bottom:6px}.day i{display:block;flex:none;height:6px;border-radius:3px;background:var(--c);margin:8px 0 6px}
-.day span{display:block;font-size:14px;line-height:1.25;font-weight:600}.day small{font-size:13px;color:var(--mut)}
-/* Kanäle */
-.cols{padding-bottom:40px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{position:relative;height:158px;border-radius:16px;background:var(--c);color:#fff;overflow:hidden;padding:14px}
-.tile h3{position:absolute;left:14px;top:13px;font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.1}.tile .n{position:absolute;left:14px;bottom:13px;font-size:14px;line-height:1.25;width:50%}.tile .n b{display:block;font-size:25px;font-weight:800;letter-spacing:-.02em}
-.tile img{position:absolute;right:-8px;bottom:-22px;width:74px;aspect-ratio:9/16;border-radius:9px;transform:rotate(6deg);box-shadow:0 0 0 3px #fff;transition:transform .2s}
-.tile:hover img{transform:rotate(3deg) translateY(-8px)}.tile.off{background:#5b5e66}.tile.off img{filter:grayscale(1)}
-/* Detail */
-.panel{background:var(--bg)}
-.ph{background:var(--c);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:start}.ph h2{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.05}.ph p{font-size:15px;margin-top:3px}
-.x{width:44px;height:44px;flex:none;border-radius:50%;background:#0003;display:grid;place-items:center;margin:-4px -6px 0 0}.x svg{width:20px}
-.pb{padding:6px 20px 20px}.pb li{display:grid;grid-template-columns:26px 48px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.pb ol{list-style:none}
-.pb li>b{font-size:17px;font-weight:800;color:var(--mut)}.pb li img{width:48px;height:76px;border-radius:7px}
-.pb h3{font-size:17px;font-weight:700;line-height:1.2}.pb li p{font-size:14.5px;color:var(--mut);margin-top:3px}.pb li p b{color:var(--ink);font-weight:700}
-.mor{padding:14px 0 16px;font-size:15.5px}.mor b{display:block;font-weight:700}.mor span{color:var(--mut)}
-.bt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bt button{min-height:52px;border-radius:12px;background:var(--soft);font-weight:700;text-align:center}.bt button.on{background:var(--ink);color:var(--bg)}
-@media(max-width:999px){
- .panel{position:fixed;inset:auto 0 0;z-index:5;border-radius:20px 20px 0 0;overflow:auto;max-height:88dvh;transform:translateY(101%);visibility:hidden;transition:transform .25s,visibility .25s}
- .open .panel{transform:none;visibility:visible}.shade{position:fixed;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s;z-index:4}.open .shade{opacity:1;pointer-events:auto}
-}
-@media(min-width:600px) and (max-width:999px){.tiles{grid-template-columns:repeat(3,1fr)}.panel{max-width:560px;margin:auto}}
-@media(min-width:1000px){
- .day{grid-auto-columns:minmax(98px,1fr);gap:14px}
- .cols{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px;align-items:start}
- .tiles{grid-template-columns:repeat(3,1fr);gap:14px}.tile{height:336px}.tile h3{font-size:32px;left:20px;top:18px}.tile .n{left:20px;top:58px;bottom:auto;font-size:16px;width:auto}.tile .n b{font-size:32px}.tile img{width:142px;right:14px;bottom:-66px}
- .tile[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 7px var(--c)}
- .panel{border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);margin-top:70px}.x{display:none}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* Aufgaben, Handbuch, Status */
-.pb ul{list-style:none;margin:0;padding:0}.pb ul li{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mut)}.pb ul li b,.pb dt{display:block;font-size:16px;font-weight:700;color:var(--ink)}
-.pb h4{font-size:19px;font-weight:800;margin:18px 0 4px}.pb dl{margin:0}.pb dt{padding-top:12px}.pb dd{margin:2px 0 0;font-size:15px;color:var(--mut);overflow-wrap:anywhere}
-.pb a{display:flex;align-items:center;min-height:48px;color:var(--ink);font-weight:600;text-underline-offset:3px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.pb .bt{margin-top:16px}.bad{color:light-dark(#b3151b,#ff8b8b)!important}.day .past img{opacity:.45}.warn{padding:14px 0 0;font-weight:600}
-.day button{min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,h4,p,ol,ul,dl{margin:0;padding:0;list-style:none}img,video{display:block;object-fit:cover}
+.in{max-width:1360px;margin:auto;padding:0 var(--g) 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 20px;flex-wrap:wrap;padding:18px 0 14px}
+h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}header p{font-size:15px;color:var(--mut)}header .off{color:var(--ink);font-weight:700}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:40px 0 14px}.h h2,.wo h2{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.h span{color:var(--mut);font-size:15px;text-align:right}
+/* 1 Kanäle */
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.k{position:relative;background:var(--c);color:#fff;border-radius:18px;padding:14px;display:grid;grid-template-columns:clamp(116px,34%,150px) minmax(0,1fr);gap:12px 16px;cursor:pointer;align-content:space-between}
+.k.off{background:#5b5e66}
+.film{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:11px;overflow:hidden;background:#0003}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%}
+.film::after{content:"";position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:#000a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M14 10.5v15l12-7.5z' fill='%23fff'/%3E%3C/svg%3E")}
+.k .film:focus-visible,.k .mehr:focus-visible{outline-color:#fff}
+.i{display:flex;flex-direction:column}.i h3{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.i .t{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:10px 0 4px}.i .t small{font-size:15px;font-weight:600;letter-spacing:0;margin-left:7px}
+.i .v{overflow-wrap:anywhere;font-size:16px;font-weight:700;line-height:1.2}
+.i dl{margin-top:auto;padding-top:12px;font-size:14.5px;line-height:1.3}.i dl div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;padding:4px 0;border-top:1px solid #ffffff40}.i dd{margin:0;font-weight:700}.i dt{font-weight:500}
+.mehr{grid-column:1/-1;min-height:44px;border-radius:10px;background:#fff;color:#141518;font-weight:700;text-align:center}
+/* 2 Heute */
+.day{display:grid;grid-auto-flow:column;grid-auto-columns:132px;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;margin-inline:calc(-1*var(--g));padding:3px var(--g) 10px;scroll-padding-left:var(--g)}
+.day button{display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:start}.day b{font-size:21px;font-weight:800;line-height:1.1}.day em{font-style:normal;font-size:14px;color:var(--mut);margin:1px 0 7px;white-space:nowrap}
+.day .film{flex:none}.day i{flex:none;height:6px;border-radius:3px;background:var(--c);margin:8px 0 6px}.day span:not(.film){font-size:15px;line-height:1.25;font-weight:700}.day small{font-size:14px;color:var(--mut);line-height:1.3;margin-top:2px}
+.bad{color:var(--bad)!important;font-weight:700!important}
+/* 3 Tage und Zahlen */
+.wo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;padding-top:40px}.wo h2{padding-bottom:6px}
+.tg h4{font-size:17px;font-weight:800;padding:14px 0 4px}
+.z{display:grid;grid-template-columns:40px 86px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.z .m{width:40px;height:48px;border-radius:7px;background:var(--c);overflow:hidden}.z .m img{width:100%;height:100%}.z b{font-weight:700}.z span{line-height:1.25}.z>small{max-width:76px;text-align:right}.z small{display:block;font-size:14px;color:var(--mut)}.z .u{font-size:18px;font-weight:800}
+.z.leer .m{background:none;border:2px dashed var(--c)}
+.st{padding:14px 0;border-top:1px solid var(--line)}.st:first-of-type{border:0}.st .o{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.st .o b{font-size:17px;font-weight:700}.st .o strong{font-size:22px;font-weight:800}
+.st .bk{height:12px;border-radius:4px;background:var(--soft);margin:5px 0 7px}.st .bk i{display:block;height:100%;border-radius:4px;background:var(--c)}.st p{font-size:14.5px;color:var(--mut)}
+a{color:inherit;font-weight:700;text-underline-offset:3px}
+.note{font-size:14px;color:var(--mut);padding-bottom:6px}
+/* Detail und Player */
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;max-height:none}dialog::backdrop{background:#000b}
+#det{margin:0 0 0 auto;width:min(480px,100%);height:100dvh;overflow:auto}
+.ph{position:sticky;top:0;z-index:1;background:var(--c);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:start}.ph h2{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.05}.ph p{font-size:15px;margin-top:3px}
+.x{width:44px;height:44px;flex:none;border-radius:50%;background:#0004;display:grid;place-items:center}.x svg{width:20px}
+.pb{padding:16px 20px 28px}.bt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bt button{min-height:48px;border-radius:12px;background:var(--soft);font-weight:700;text-align:center}.bt .on{background:var(--ink);color:var(--bg)}
+.pb h4{font-size:19px;font-weight:800;margin:22px 0 2px}.pl li{display:grid;grid-template-columns:26px 62px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pl li>b{font-size:17px;font-weight:800;color:var(--mut)}.pl .film{border-radius:8px}.pl .film::after{right:13px;bottom:37px;scale:.8}.pl h3{font-size:17px;font-weight:700;line-height:1.2}.pl p{font-size:14.5px;color:var(--mut);margin-top:3px}.pl p b{color:var(--ink)}
+.pl.alt li{grid-template-columns:26px minmax(0,1fr)}
+.tx li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mut)}.tx b,.pb dt{display:block;font-size:16px;font-weight:700;color:var(--ink)}.pb dt{padding-top:12px}.pb dd{margin:2px 0 0;font-size:15px;color:var(--mut);overflow-wrap:anywhere}
+.gh a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#pl{margin:auto;background:#0b0c0e;color:#fff;border-radius:16px;width:min(420px,100vw);max-height:100dvh;overflow:auto}
+#pl .bild{position:relative;width:min(100%,calc((100dvh - 150px)*9/16));margin:auto;aspect-ratio:9/16;background:#000}#pl .bild>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#pl .lad{display:grid;place-items:end center;padding-bottom:24px;font-weight:700;text-shadow:0 1px 6px #000;text-align:center}
+#pl .fu{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}#pl h2{font-size:18px;font-weight:800;line-height:1.2}#pl .fu p{font-size:14.5px;color:#c9cbd0}#pl .x{background:#ffffff26}
+@media(max-width:1099px){.kan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.kan{grid-template-columns:minmax(0,1fr);gap:12px}.wo{grid-template-columns:minmax(0,1fr);gap:36px}
+#det{width:100%;height:auto;max-height:92dvh;margin:auto 0 0;border-radius:20px 20px 0 0}.z{grid-template-columns:40px 56px minmax(0,1fr) auto;gap:10px}}
+@media(min-width:1100px){.day{grid-auto-columns:minmax(118px,140px)}}
 </style></head><body>
-<section class="hero" id="hero"></section>
-<div class="in"><p class="warn" id="warn" hidden></p><div class="h"><h2>Heute</h2><span id="cnt"></span></div><div class="day" id="day"></div>
-<div class="cols"><div><div class="h"><h2>Kanäle</h2><span>Tippen für den ganzen Plan</span></div><div class="tiles" id="tiles"></div></div><aside class="panel" id="panel" aria-label="Kanal"></aside></div></div>
-<div class="shade" id="shade"></div>
+<div class="in"><header><h1>Kanäle</h1><p id="stand"></p></header>
+<div class="kan" id="kan"></div>
+<div class="h"><h2>Heute</h2><span id="cnt"></span></div><div class="day" id="day"></div>
+<div class="wo"><section><h2>Nächste Tage</h2><div class="tg" id="tage"></div></section><section><h2>Letzte 7 Tage</h2><p class="note">Views aller Videos seit <span id="seit"></span>, laut Buffer</p><div id="zahl"></div></section></div></div>
+<dialog id="det" aria-label="Kanal"></dialog><dialog id="pl" aria-label="Video"></dialog>
 <script>{
-const D=__DATA__,IMG=__BILDER__,A=D.agents;
-const $=i=>document.getElementById(i),esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=__DATA__,MED=__MEDIEN__,A=D.agents;
+const $=i=>document.getElementById(i),esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),zf=n=>n.toLocaleString('de');
 const jetzt=()=>new Date().toLocaleString('sv',{timeZone:'Europe/Berlin'}).slice(0,16).replace(' ','T');
-let NOW=jetzt();
+let NOW=jetzt();const H=()=>NOW.slice(0,10);
 const plus=(d,n)=>{const x=new Date(d+'T12:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
-const tag=t=>{const d=t.slice(0,10),h=NOW.slice(0,10);return d==h?'heute':d==plus(h,1)?'morgen':d==plus(h,-1)?'gestern':new Date(d+'T12:00Z').toLocaleDateString('de',{weekday:'long',timeZone:'UTC'})};
-const hm=t=>t.slice(11),img=i=>IMG[i]?`<img src="${IMG[i]}" alt="">`:'<img alt="">',pause=a=>a.pause&&!next(a);
-const next=a=>a.v.find(v=>v.t>NOW),mor=a=>a.v.some(v=>v.t.startsWith(plus(NOW.slice(0,10),1)));
-const fertig=a=>!next(a)&&a.v.some(v=>v.t.startsWith(NOW.slice(0,10)));
+const lang=d=>new Date(d+'T12:00Z').toLocaleDateString('de',{weekday:'long',timeZone:'UTC'});
+const tag=t=>{const d=t.slice(0,10);return d==H()?'heute':d==plus(H(),1)?'morgen':d==plus(H(),-1)?'gestern':d<H()?new Date(d+'T12:00Z').toLocaleDateString('de',{weekday:'short',day:'numeric',month:'numeric',timeZone:'UTC'}):lang(d)};
+const hm=t=>t.slice(11),gross=s=>s[0].toUpperCase()+s.slice(1),NETZ={tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube'};
+const min=t=>Math.round((new Date(t+'Z')-new Date(NOW+'Z'))/6e4),bis=t=>{const m=min(t);return m>1439?tag(t):`in ${m>59?Math.floor(m/60)+' Std. ':''}${m%60} Min.`};
+const pics=v=>MED[v.i]||{},teil=v=>v.p?`, Teil ${v.p}`:'';
+const next=a=>a.v.find(v=>v.t>NOW),am=(a,d)=>a.v.filter(v=>v.t.startsWith(d));
 const alle=A.flatMap(a=>a.v.map(v=>({...v,a}))).sort((x,y)=>x.t<y.t?-1:1);
-const NETZ={tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube'};
-let sel,view='plan';
+const views=v=>{const z=Object.values(v.n).map(n=>n[2]).filter(x=>x!=null);return z.length?z.reduce((x,y)=>x+y,0):null};
+const kaputt=v=>Object.entries(v.n).filter(([,z])=>z[1]=='error').map(([n])=>NETZ[n]);
+// laufende Vorschau; das ganze Video startet beim Antippen
+const film=(v,um='button')=>{const m=pics(v);return`<${um} class="film" ${um=='button'?`aria-label="${esc(v.h)} abspielen"`:''} data-film="${esc(v.i)}">${m.b?`<img src="${m.b}" alt="">`:''}${m.k?`<video data-k="${m.k}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>`:''}</${um}>`};
+const datei={};const hole=u=>datei[u]??=fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))).catch(e=>{delete datei[u];throw e});
+const ruhig=matchMedia('(prefers-reduced-motion: reduce)');
+const auge=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:an})=>{v.an=an;if(!an||ruhig.matches){v.pause();return}
+ hole(v.dataset.k).then(u=>{if(!v.src)v.src=u;v.muted=true;if(v.an&&!document.querySelector('#pl[open]'))v.play().catch(()=>{})}).catch(()=>v.remove())}),{threshold:.25});
+const schau=e=>e.querySelectorAll('video[data-k]').forEach(v=>auge.observe(v)),setz=(e,h)=>{e.querySelectorAll('video[data-k]').forEach(v=>auge.unobserve(v));e.innerHTML=h;schau(e)};
 
-const zeile=(z,n)=>{const [t,s]=z;return s=='error'?`<p class="bad"><b class="bad">Fehler</b> ${n}, ${tag(t)} ${hm(t)}</p>`:s=='sent'?`<p><b>Online</b> ${n}, ${tag(t)} ${hm(t)}</p>`:`<p><b>${tag(t)} ${hm(t)}</b> ${n}${t<NOW?', noch nicht bestätigt':''}</p>`};
-const netze=v=>{const g={};['tiktok','instagram','youtube'].forEach(n=>{const z=v.n[n];if(z)(g[z.join('|')]??=[z,[]])[1].push(NETZ[n])});return Object.values(g).map(([z,n])=>zeile(z,n.join(', '))).join('')+(v.n.youtube?'':'<p>Ohne YouTube</p>')};
+function kopf(){const f=A.filter(a=>!am(a,plus(H(),1)).length).map(a=>a.name),alt=(new Date(NOW+'Z')-new Date(D.stand+'Z'))/36e5>30;
+ $('stand').innerHTML=`${f.length?`<span class="off">Für morgen fehlt noch: ${esc(f.join(', '))}</span>`:'<span class="off">Für morgen ist alles fertig</span>'}<br>Stand ${tag(D.stand)} ${hm(D.stand)} Uhr${alt?', der Plan ist über einen Tag alt':''}`}
+function kanaele(){setz($('kan'),A.map(a=>{const n=next(a),h=am(a,H()),b=n||h.at(-1)||a.v.at(-1),g=am(a,plus(H(),-1)),m=am(a,plus(H(),1)),offen=h.filter(v=>v.t>NOW).length;
+ const gv=g.map(views).filter(x=>x!=null),gf=g.flatMap(kaputt);
+ const w=alle.filter(v=>v.a==a&&v.t<=NOW).reduce((s,v)=>s+(views(v)||0),0);
+ return`<article class="k ${n||h.length?'':'off'}" data-a="${a.id}" style="--c:${a.hex}">${b?film(b):'<span></span>'}<div class="i"><h3>${esc(a.name)}</h3>
+ ${n?`<p class="t">${hm(n.t)}<small>${tag(n.t)=='heute'?'':tag(n.t)}</small></p><p class="v">${esc(n.h)}${teil(n)}</p>`:h.length?`<p class="t">Fertig</p><p class="v">${esc(h.at(-1).h)} kam um ${hm(h.at(-1).t)}</p>`:'<p class="t">Leer</p><p class="v">Kein Video eingeplant</p>'}
+ <dl><div><dt>Heute</dt><dd>${h.length?`${h.length} ${h.length==1?'Video':'Videos'}${offen<h.length?offen?`, noch ${offen}`:', erledigt':''}`:'kein Video'}</dd></div>
+ <div><dt>Morgen</dt><dd>${m.length?esc(m[0].h):'fehlt noch'}</dd></div>
+ <div><dt>Gestern</dt><dd>${gf.length?'Fehler bei '+[...new Set(gf)].join(', '):gv.length?zf(gv.reduce((x,y)=>x+y,0))+' Views':g.length?'online':'kein Video'}</dd></div>
+ <div><dt>7 Tage</dt><dd>${zf(w)} Views</dd></div></dl>
+</div><button class="mehr" data-a="${a.id}">Alles zu ${esc(a.name)}</button></article>`}).join(''))}
+function heute(){const h=alle.filter(v=>v.t.startsWith(H())),da=h.filter(v=>v.t<=NOW).length;
+ $('cnt').textContent=h.length?`${h.length} ${h.length==1?'Video':'Videos'}, ${da} davon schon dran`:'Nichts eingeplant';
+ setz($('day'),h.map(v=>{const z=Object.entries(v.n),f=kaputt(v),w=views(v),y=v.n.youtube;
+ const s=f.length?`<em class="bad">Fehler ${f.join(', ')}</em>`:v.t>NOW?`<em>${bis(v.t)}</em>`:`<em>${z.some(([,x])=>x[1]=='sent')?'online'+(w?`, ${zf(w)} Views`:''):'Status folgt'}</em>`;
+ return`<button data-film="${esc(v.i)}" style="--c:${v.a.hex}"><b>${hm(v.t)}</b>${s}${film(v,'span')}<i></i><span>${esc(v.h)}</span><small>${esc(v.a.name)}${teil(v)}</small><small>${y?`YouTube ${tag(y[0])=='heute'?'':tag(y[0])+' '}${hm(y[0])}`:'ohne YouTube'}</small></button>`}).join(''));
+ const f=$('day').children[Math.min(da,h.length-1)];if(f)$('day').scrollLeft=f.offsetLeft-$('day').firstElementChild.offsetLeft}
+function tage(){let o='';for(let i=1;i<8;i++){const d=plus(H(),i),r=[];
+ A.forEach(a=>{am(a,d).forEach(v=>r.push([v.t,a,v,Object.keys(NETZ).filter(n=>v.n[n]&&v.n[n][0].startsWith(d)&&(n!='youtube'||v.n[n][0]==v.t)).map(n=>NETZ[n]).join(', ')]));
+ a.v.forEach(v=>{const y=v.n.youtube;if(y&&y[0].startsWith(d)&&y[0]!=v.t)r.push([y[0],a,v,'YouTube'])});if(i==1&&!am(a,d).length)r.push(['~',a])});
+ if(!r.length)continue;r.sort((x,y)=>x[0]<y[0]?-1:1);
+ o+=`<h4>${gross(tag(d+'T'))}${i<2?', '+lang(d):''}</h4>`+r.map(([t,a,v,n])=>v?`<button class="z" data-film="${esc(v.i)}" style="--c:${a.hex}"><span class="m">${pics(v).b?`<img src="${pics(v).b}" alt="">`:''}</span><span class="u">${hm(t)}</span><span><b>${esc(v.h)}</b><small>${esc(a.name)}${teil(v)}</small></span><small>${n}</small></button>`:`<button class="z leer" data-a="${a.id}" style="--c:${a.hex}"><span class="m"></span><span class="u">offen</span><span><b>${esc(a.name)}</b><small>Video fehlt noch</small></span></button>`).join('')}
+ $('tage').innerHTML=o}
+function zahlen(){const r=A.map(a=>{const vs=a.v.filter(v=>v.t<=NOW),n={};vs.forEach(v=>Object.entries(v.n).forEach(([k,z])=>n[k]=(n[k]||0)+(z[2]||0)));return{a,n,s:Object.values(n).reduce((x,y)=>x+y,0),c:vs.length,b:vs.reduce((x,y)=>(views(y)||0)>(x?views(x)||0:0)?y:x,null)}}).sort((x,y)=>y.s-x.s),mx=Math.max(1,...r.map(x=>x.s));
+ $('seit').textContent=tag(plus(D.stand.slice(0,10),-7)+'T');
+ $('zahl').innerHTML=r.map(({a,n,s,c,b})=>{const l=b&&Object.values(b.n).filter(z=>z[3]).sort((x,y)=>(y[2]||0)-(x[2]||0))[0];return`<div class="st" style="--c:${a.hex}"><div class="o"><b>${esc(a.name)}</b><strong>${zf(s)}</strong></div><div class="bk"><i style="width:${s/mx*100}%"></i></div><p>${Object.keys(NETZ).filter(k=>k in n).map(k=>`${NETZ[k]} ${zf(n[k])}`).join(', ')}</p>${b?`<p>Bestes von ${c}: ${l?`<a href="${esc(l[3])}" target="_blank" rel="noopener">${esc(b.h)}</a>`:esc(b.h)} mit ${zf(views(b))}</p>`:''}</div>`}).join('')}
 
-function top(){
- const n=alle.find(v=>v.t>NOW),h=$('hero');h.style.setProperty('--c',n?n.a.hex:'#33353b');
- const kopf=`<div class="top"><b>Kanal-Agenten</b><span>Stand ${tag(D.stand)} ${hm(D.stand)} Uhr</span></div>`;
- if(!n){h.innerHTML=`<div class="in">${kopf}<div class="big"><h1>Gerade ist kein Video eingeplant</h1></div></div>`;return}
- const m=Math.round((new Date(n.t+'Z')-new Date(NOW+'Z'))/6e4),d=tag(n.t);
- h.innerHTML=`<div class="in">${kopf}<div class="big"><p>Nächstes Video ${d=='heute'||m<720?`in ${m>59?Math.floor(m/60)+' Std. ':''}${m%60} Min.`:d}</p><div class="t">${hm(n.t)}</div><h1>${esc(n.h)}</h1><p>${esc(n.a.name)}, ${esc(n.a.show)}</p></div>${img(n.i)}</div>`;
-}
-function tagesplan(){
- const td=alle.filter(v=>v.t.startsWith(NOW.slice(0,10))),k=new Set(td.map(v=>v.a.id)).size;
- $('cnt').textContent=td.length?`${td.length} ${td.length==1?'Video':'Videos'} auf ${k} ${k==1?'Kanal':'Kanälen'}`:'Nichts eingeplant';
- $('day').innerHTML=td.map(v=>`<button data-a="${v.a.id}" class="${v.t<=NOW?'past':''}" style="--c:${v.a.hex}"><b>${hm(v.t)}</b>${img(v.i)}<i></i><span>${esc(v.h)}</span><small>${esc(v.a.name)}${v.p?', Teil '+v.p:''}</small></button>`).join('');
- const f=$('day').querySelector('button:not(.past)');if(f)$('day').scrollLeft=f.offsetLeft-$('day').firstElementChild.offsetLeft;
-}
-function kacheln(){
- $('tiles').innerHTML=A.map(a=>{const v=next(a),b=v||a.v.at(-1),d=v&&tag(v.t);
- return`<button class="tile ${v||fertig(a)?'':'off'}" data-a="${a.id}" aria-pressed="${a.id==sel}" style="--c:${a.hex}"><h3>${esc(a.name)}</h3><div class="n">${v?`<b>${hm(v.t)}</b>${d=='heute'?(mor(a)?'Morgen ist fertig':'Morgen fehlt noch'):d[0].toUpperCase()+d.slice(1)}`:pause(a)?'<b>Pause</b>Nichts geplant':fertig(a)?`<b>Fertig</b>Morgen fehlt noch`:`<b>Leer</b>${a.fehler?'Buffer antwortet nicht':'Nichts geplant'}`}</div>${img(b?b.i:a.pausenbild)}</button>`}).join('');
-}
+let sel,view;
+const zeile=([t,s,w,l],n)=>{const N=l?`<a href="${esc(l)}" target="_blank" rel="noopener">${n}</a>`:n;return s=='error'?`<p class="bad">Fehler bei ${n}, ${tag(t)} ${hm(t)}</p>`:s=='sent'?`<p>${N} <b>${w==null?'online':zf(w)+' Views'}</b></p>`:`<p><b>${tag(t)} ${hm(t)}</b> ${n}${t<NOW?', noch nicht bestätigt':''}</p>`};
+const netze=v=>{const g={};Object.keys(NETZ).forEach(n=>{const z=v.n[n];if(z)(g[z[1]=='scheduled'?z[0]:n]??=[z,[]])[1].push(NETZ[n])});return Object.values(g).map(([z,n])=>zeile(z,n.join(', '))).join('')+(v.n.youtube?'':'<p>Ohne YouTube</p>')};
 const link=f=>{const p=f.match(/^Repo (\S+): (.+)$/);return`<a href="https://github.com/${p?p[1]:'ichiich36/shorts-uploads'}/blob/main/${encodeURI(p?p[2]:f)}" target="_blank" rel="noopener">${esc(p?p[2]:f)}</a>`};
-function detail(){
- const a=A.find(a=>a.id==sel),p=$('panel');p.style.setProperty('--c',next(a)||fertig(a)?a.hex:'#5b5e66');
- const status=a.fehler?'Buffer hat beim letzten Stand nicht geantwortet':pause(a)?'Der Kanal macht Pause':mor(a)?'Das Video für morgen ist fertig':'Für morgen fehlt noch ein Video';
- const body={plan:()=>`<ol>${a.v.map((v,i)=>`<li><b>${String(i+1).padStart(2,'0')}</b>${img(v.i)}<div><h3>${esc(v.h)}${v.p?`, Teil ${v.p}`:''}</h3>${netze(v)}</div></li>`).join('')}</ol><p class="mor"><b>${status}</b><span>${esc(pause(a)?a.pause:'Postet '+a.uhr)}</span></p>`,
- aufgaben:()=>`${a.ideen.length?`<h4>Nächste Ideen</h4><ul>${a.ideen.map(i=>`<li><b>${esc(i)}</b></li>`).join('')}</ul>`:''}<h4>Das macht der Agent</h4><ul>${D.aufgaben.map(t=>`<li><b>${esc(t[0])}</b>${esc(t[2])}</li>`).join('')}</ul>`,
- handbuch:()=>`<dl>${[['Inhalt',a.inhalt],['Look',a.look],['Stimme',a.stimme],['Konten',a.konten],['Uhrzeit',a.uhr]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><h4>Handbücher auf GitHub</h4>${a.hb.map(link).join('')}`}[view]();
- p.innerHTML=`<div class="ph"><div><h2>${esc(a.name)}</h2><p>${esc(a.show)}</p></div><button class="x" id="x" aria-label="Schließen"><svg viewBox="0 0 20 20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><div class="pb"><div class="bt">${[['plan','Plan'],['aufgaben','Aufgaben'],['handbuch','Handbuch']].map(([k,n])=>`<button data-v="${k}" class="${k==view?'on':''}" aria-pressed="${k==view}">${n}</button>`).join('')}</div>${body}</div>`;
- document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',t.dataset.a==sel));
-}
-const zu=()=>document.body.classList.remove('open');
-document.addEventListener('click',e=>{const k=e.target.closest('[data-a]'),v=e.target.closest('[data-v]');
- if(k){sel=k.dataset.a;view='plan';detail();$('panel').scrollTop=0;document.body.classList.add('open')}
- else if(v){view=v.dataset.v;detail();$('panel').scrollTop=0;$('panel').querySelector('.on').focus({preventScroll:true})}
- else if(e.target.closest('#x,#shade'))zu()});
-addEventListener('keydown',e=>{if(e.key=='Escape')zu()});
-function alles(){top();tagesplan();kacheln();detail()}
-sel=(alle.find(v=>v.t>NOW)||{a:A[0]}).a.id;alles();
-const alt=(new Date(NOW+'Z')-new Date(D.stand+'Z'))/36e5;if(alt>30){$('warn').hidden=false;$('warn').textContent='Der Plan ist über einen Tag alt. Neuere Videos fehlen hier vielleicht.'}
-setInterval(()=>{const n=jetzt();if(n==NOW)return;const vor=alle.filter(v=>v.t>NOW).length,d=NOW.slice(0,10);NOW=n;top();if(alle.filter(v=>v.t>NOW).length!=vor||d!=n.slice(0,10)){tagesplan();kacheln();if(view=='plan')detail()}},15000);
+function detail(){const a=A.find(a=>a.id==sel),ab=a.v.filter(v=>v.t>=H()||Object.values(v.n).some(z=>z[0]>=H())),alt=a.v.filter(v=>!ab.includes(v)).reverse(),nr=i=>`<b>${String(i+1).padStart(2,'0')}</b>`;
+ const b={plan:()=>`<h4>Heute und danach</h4>${ab.length?`<ol class="pl">${ab.map((v,i)=>`<li>${nr(i)}${film(v)}<div><h3>${esc(v.h)}${teil(v)}</h3>${netze(v)}</div></li>`).join('')}</ol>`:'<p>Nichts eingeplant</p>'}${alt.length?`<h4>Letzte Tage</h4><ol class="pl alt">${alt.map((v,i)=>`<li>${nr(i)}<div><h3>${esc(v.h)}${teil(v)}</h3><p>${gross(tag(v.t))} ${hm(v.t)}</p>${netze(v)}</div></li>`).join('')}</ol>`:''}`,
+ aufgaben:()=>`${a.ideen.length?`<h4>Nächste Ideen</h4><ul class="tx">${a.ideen.map(i=>`<li><b>${esc(i)}</b></li>`).join('')}</ul>`:''}<h4>Das macht der Agent</h4><ul class="tx">${D.aufgaben.map(t=>`<li><b>${esc(t[0])}</b>${esc(t[2])}</li>`).join('')}</ul>`,
+ handbuch:()=>`<dl>${[['Inhalt',a.inhalt],['Look',a.look],['Stimme',a.stimme],['Konten',a.konten],['Uhrzeit',a.uhr]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><h4>Handbücher auf GitHub</h4><div class="gh">${a.hb.map(link).join('')}</div>`}[view]();
+ $('det').style.setProperty('--c',a.hex);
+ setz($('det'),`<div class="ph"><div><h2>${esc(a.name)}</h2><p>${esc(a.show)}</p></div>${X}</div><div class="pb"><div class="bt">${[['plan','Plan'],['aufgaben','Aufgaben'],['handbuch','Handbuch']].map(([k,n])=>`<button data-v="${k}" class="${k==view?'on':''}" aria-pressed="${k==view}">${n}</button>`).join('')}</div>${b}</div>`);$('det').scrollTop=0}
+const X='<button class="x" data-x aria-label="Schließen"><svg viewBox="0 0 20 20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button>';
+function spiel(i){const v=alle.find(v=>v.i==i),m=pics(v),p=$('pl'),l=Object.values(v.n).find(z=>z[3]);
+ p.innerHTML=`<div class="bild">${m.b?`<img src="${m.b}" alt="">`:''}<div class="lad" role="status">${m.v?'Video lädt':'Dieses Video gibt es hier nur als Vorschau'}</div></div><div class="fu"><div><h2>${esc(v.h)}${teil(v)}</h2><p>${esc(v.a.name)}, ${tag(v.t)} ${hm(v.t)}${l?` <a href="${esc(l[3])}" target="_blank" rel="noopener">Post öffnen</a>`:''}</p></div>${X}</div>`;
+ document.querySelectorAll('video[data-k]').forEach(x=>x.pause());p.showModal();const q=m.v||m.k;if(!q)return;
+ const e=document.createElement('video');e.controls=e.playsInline=true;e.loop=!m.v;
+ hole(q).then(u=>{if(!p.open||!p.querySelector('.lad'))return;e.src=u;p.querySelector('.bild').append(e);e.play().catch(()=>{})}).catch(()=>{const s=p.querySelector('.lad');if(s)s.textContent='Das Video konnte nicht geladen werden. Schließ es und tipp noch einmal.'})}
+$('pl').addEventListener('close',()=>{$('pl').innerHTML='';document.querySelectorAll('video[data-k]').forEach(v=>v.an&&v.src&&!ruhig.matches&&v.play().catch(()=>{}))});
+document.addEventListener('click',e=>{const t=e.target,f=t.closest('[data-film]'),v=t.closest('[data-v]'),a=t.closest('[data-a]');
+ if(t.closest('[data-x]')||t.matches('dialog'))t.closest('dialog').close();
+ else if(t.closest('a'))return;
+ else if(f)spiel((t.closest('button[data-film]')||f).dataset.film);
+ else if(v){view=v.dataset.v;detail();$('det').querySelector('.on').focus({preventScroll:true})}
+ else if(a){sel=a.dataset.a;view='plan';detail();$('det').showModal()}});
+function alles(){kopf();kanaele();heute();tage();zahlen()}
+alles();
+setInterval(()=>{const n=jetzt();if(n==NOW)return;const vor=alle.filter(v=>v.t>NOW).length,d=H();NOW=n;if(d!=H()||alle.filter(v=>v.t>NOW).length!=vor)alles();else{kopf();const h=alle.filter(v=>v.t.startsWith(H()));[...$('day').children].forEach((b,i)=>{if(h[i]?.t>NOW)b.querySelector('em').textContent=bis(h[i].t)})}},15000);
 }</script></body></html>
