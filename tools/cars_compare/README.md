@@ -123,7 +123,7 @@ SEITE=bmw.html node render.js <ordner> 0:2496          # in 4 Teilen parallel
 ```
 python mini59.py; python mini24.py                      # Autos (Python mit bpy)
 python motoren_mini.py alt; python motoren_mini.py neu  # A-Serie mit Getriebe in der Oelwanne, B38 Dreizylinder
-cd mini; python3 ../vo.py <ENV-Key> Iapetus; cd ..       # Stimme
+cd mini; python3 ../vo.py <ENV-Key> Charon; cd ..       # Stimme
 python3 wortzeiten.py mini mini/voice_raw.wav; python3 mini/ton.py
 SEITE=mini.html node render.js <ordner> 0:2655
 ```
@@ -142,11 +142,11 @@ Die Figur liegt in `../cars_look/dummy.js` (hier als Verknuepfung `dummy.js`). I
 
 ## Stimme (Ali, 22.12.2026: "die Stimme ist richtig komisch ... undeutlich")
 
-* Sprecher ist ab jetzt **Iapetus** statt Charon. Charon spricht tief (rund 117 Hz) und knarrt an den Satzenden. Nur reinen Text schicken, Stilhinweise liest das Modell mit vor.
-* `python3 ../vo.py <ENV-Key> Iapetus`, dann aus `tools/cars_compare`: `python3 wortzeiten.py <folge> <folge>/voice_raw.wav`. Das schreibt `voice.wav` und `zeiten.json` mit echten Wortzeiten, `zeiten.py` faellt weg.
-* Der Key hat 10 Aufrufe am Tag fuer `gemini-3.8-flash-tts` und wird auch vom Body-Kanal benutzt. Also keine Probenserien. Ist das Kontingent leer: `gemini-3.1-flash-tts-preview`.
+* **Endgueltig: Charon mit `gemini-3.8-flash-tts`** (Ali hat am 22.12. abends in der Hoerprobe die Stimme aus dem Land-Cruiser-Video gewaehlt, nicht Iapetus). Charon knarrt je nach Aufnahme unterschiedlich: 1 bis 2 Aufnahmen machen und mit `stimme_messen.py` pruefen. Land Cruiser hat 23,5 % Knarren und HNR 0,74, das ist das Ziel; ueber 30 % klang fuer Ali undeutlich. Nur reinen Text schicken, Stilhinweise liest das Modell mit vor.
+* `python3 ../vo.py <ENV-Key> Charon`, dann aus `tools/cars_compare`: `python3 wortzeiten.py <folge> <folge>/voice_raw.wav`. Das schreibt `voice.wav` und `zeiten.json` mit echten Wortzeiten, `zeiten.py` faellt weg.
+* Der Key hat 10 Aufrufe am Tag fuer `gemini-3.8-flash-tts` und wird auch vom Body-Kanal benutzt. Also keine Probenserien. Neu gegen 9 Uhr Berlin. `gemini-3.1-flash-tts-preview` klingt anders, nicht als Ersatz nehmen.
 * Mischung: `ton_ende.py` (`klar` hebt die Konsonanten, `fertig` bringt auf -14 LUFS). Kein `loudnorm` mehr, das hat stark begrenzt.
-* Stimme in einem fertigen Video tauschen, ohne neu zu rendern: `stimme_tauschen.py`. Die Untertitel laufen dann im Schnitt 0,2 s vor, an einzelnen Stellen mehr.
+* Stimme in einem fertigen Video tauschen, ohne neu zu rendern: `stimme_neu.py` (Aufnahme, Auswahl, Mischung, Pruefung), darin `stimme_tauschen.py`. Die Untertitel laufen dann im Schnitt 0,2 s vor, an einzelnen Stellen mehr.
 
 ## Orte und Garagen passend zum Auto (Ali, 22.12.2026)
 

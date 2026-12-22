@@ -7,7 +7,7 @@ rms = lambda x: np.sqrt(np.mean(x[abs(x) > .02]**2)+1e-9); vo = klar(load('mini/
 def put(p, t, db, mx=1., fade=.3):
     x = load(B+p)[:int(mx*SR)]; x *= V*10**(db/20)/rms(x); f = min(len(x), int(fade*SR)); x[-f:] *= np.linspace(1, 0, f); i = max(0, int(t*SR)); m = min(len(x), N-i); fx[i:i+m] += x[:m]
 W = lambda s, k, n=0: [q for q in Z['words'] if q['s'] == s and re.sub('[^a-z0-9]', '', q['w'].lower()) == k][n]['a']
-ST = [0]+[a-.22 for a in Z['starts'][1:]]; cuts = [W(0, 'less')+.25, W(0, 'but')-.12, W(0, 'and')-.15]+ST[1:]
+ST = [0]+[a-.22 for a in Z['starts'][1:]]; cuts = [W(0, 'this', 1)-.2, W(0, 'but')-.12, W(0, 'and')-.15]+ST[1:]
 for i, t in enumerate(cuts): put('whoosh/02_simple_whoosh.mp3' if i % 2 else 'whoosh/05_swoosh_014.mp3', t-.18, -17)
 pop = sorted(glob.glob(B+'ui/pop/*.mp3'))[0][len(B):]; met = sorted(glob.glob(B+'impact/metal/*.mp3'))[0][len(B):]
 for t in [W(0, '4')-.3, W(0, '4'), W(1, '1959'), W(1, 'today'), W(2, '305'), W(2, '600'), W(3, '085'), W(3, '34'), W(4, 'camshaft'), W(4, 'long'), W(4, 'rocker'), W(5, 'gearbox'), W(5, 'oil'), W(6, 'but'), W(7, 'turbo'), W(7, 'after'), W(8, 'green')-.1, W(9, 'but')-.1, W(9, 'but')+.3, W(10, 'thing'), W(10, 'thing')+.15, W(10, 'big')-.1, W(10, 'big')+.1]: put(pop, t, -19, .5, .1)
