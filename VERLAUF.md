@@ -50,3 +50,4 @@
 2026-12-22 02:22 | Autos | HowCarsWork_Part25_TireLight im neuen 3D-Look neu gerendert (Text und Stimme gleich), Datei in videos/ ersetzt; ab Part 26 gilt tools/cars_look/README.md mit Vorlage tools/cars_tpms_neu | Posts unverändert eingeplant 24.12. TT/IG 18:38, YT 19:58 | -
 2026-12-22 05:35 | Tech | Short_39_Tiny_Domino_vs_Giant (3D, Domino, Titel A) | eingeplant 22.12. 10:00 TikTok 6b29fd32b3b57be55d1ad2ec / Instagram 6b29fd328ce2727aa11e841f, 10:30 YouTube 6b29fd33b3fbd43a63b2adfb | -
 2026-12-22 07:16 | Tech | Short_40_Plinko_Tower (3D, Plinko, Titel A) | eingeplant 22.12. 17:00: TikTok 6b2a15b9b3fbd43a63bb6dbf / Instagram 6b2a15b98ce2727aa1275c3d | -
+2026-12-22 08:40 | Autos | HowCarsWork_Part25_TireLight im Vollbild neu gerendert (Text und Stimme gleich), Datei in videos/ ersetzt; Vollbild ist ab jetzt Pflicht, Vorlage tools/cars_tpms_neu fertig | Posts unverändert eingeplant 24.12. TT/IG 18:38, YT 19:58 | -
