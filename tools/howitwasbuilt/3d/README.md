@@ -47,5 +47,7 @@ Kartenausschnitt: `node mkmap.mjs node_modules/world-atlas/land-10m.json map_lan
 - Beginn 1881, über 22.000 Tote in der französischen Zeit, Übernahme 1904, Eröffnung 15.08.1914, See 26 m über dem Meer, etwa 200 Mio. Liter Süßwasser je Durchfahrt: en.wikipedia.org/wiki/Panama_Canal
 - Kammer 33,5 x 305 m nutzbar (320 m gesamt), Kanäle bis 6,7 m, 14 Querkanäle mit je 5 Öffnungen, Füllung durch Schwerkraft, schwerster Torflügel 662 t, hohl und schwimmfähig: en.wikipedia.org/wiki/Panama_Canal_locks, lindahall.org (The Land Divided, 08 Locks)
 - Aushub ging zum Gatún-Damm, Bucyrus-Dampfbagger, Gorgas und das Gelbfieber: pbs.org (American Experience, Creating the Canal)
-- 13.000 km: New York nach San Francisco, gerundet (rund 8.000 Meilen kürzer als um Kap Hoorn, allgemein bekannter Wert, nicht einzeln belegt).
+- 13.000 km: New York nach San Francisco, 7.872 Meilen (12.666 km) kürzer, gerundet: barefootpanama.com, erwin.bernhardt.net.nz (Panama Canal facts)
 - Vereinfacht: In der Schleusentreppe sind die Kammern kürzer gezeichnet (150 statt 305 m), der Damm ist steiler als in echt.
+- Nachbessern ohne alles neu zu rendern: Bilder in `fr/` löschen, ihre Nummern (eine je Zeile) in `rest.txt` schreiben, `bash rest.sh`.
+- Endfassung unter 100 MB halten (GitHub-Grenze): `-b:v 8000k -maxrate 13000k -bufsize 20000k`. Keine weißen Blitze an den Schnitten.
