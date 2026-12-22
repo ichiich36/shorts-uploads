@@ -109,7 +109,7 @@ def film(S, out):
     def draw(T, i):
         t = i / FPS; a = 1 - P.ease((t - 5.2) / .5); T.text('WHERE DO', 540, 300, 104, a=a); T.text('MOST LAND?', 540, 412, 104, (255, 209, 64), a=a)
         r = P.ease((t - REVEAL - .35) / .25)
-        if t < REVEAL: T.pill(f'{land[i]} / {N}', 540, 1560, a=P.ease(t / .3))
+        if t < REVEAL: T.pill(f'{land[i]} / {N}', 540, 225, a=P.ease((t - 5.8) / .3))
         elif r > 0: T.text(f'BIN {win + 1} WINS!', 540, 330, 120, (255, 209, 64), a=r, pop=.7 + .3 * r); T.text(f'{S["cnt"][win]} of {N} balls. Did you guess right?', 540, 440, 46, a=r)
     m = P.Mix(DUR); rng = random.Random(1); last = {}
     m.bed('ambience/wind', .035, k=1, lp=700)

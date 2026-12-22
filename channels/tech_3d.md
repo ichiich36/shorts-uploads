@@ -9,7 +9,7 @@ Maßstab: `videos/Short_39_Tiny_Domino_vs_Giant.mp4` und `videos/Short_40_Plinko
 - **Echte Größe:** Das Spielgerät ist 2 bis 10 m groß und füllt 60 bis 80 % der Bildhöhe. Kugeln mindestens 4 % der Bildbreite.
 - **Kamera bewegt sich immer**, langsam und mit Grund: nah am Start, zurück zur Übersicht, nah zur Auflösung. Hintergrund leicht unscharf.
 - **Auflösung passiert in der Szene** (Pfeil fährt herunter, Riese kracht, Bälle fliegen), nicht nur als Schrift.
-- **Wenig Schrift:** Hook in 2 Zeilen bis etwa Sekunde 5, danach weg. Unten höchstens ein Zähler. Am Ende 1 Zeile groß, 1 Zeile klein. Schrift zwischen y = 250 und 500, Zähler bei y = 1560 bis 1590.
+- **Wenig Schrift:** Hook in 2 Zeilen bis etwa Sekunde 5, danach weg. Unten höchstens ein Zähler. Am Ende 1 Zeile groß, 1 Zeile klein. Schrift zwischen y = 250 und 500, Zähler bei y = 1560 bis 1590. Verdeckt er dort etwas Wichtiges (Fachnummern!), kommt er oben an die Stelle der Hook, sobald die weg ist.
 - **Ton:** leise, echt, weich (`post3d.Mix`, -20 LUFS), größere Dinge klingen tiefer. Kein Lied.
 
 ## Idee zuerst (das war Alis zweiter Kritikpunkt)
