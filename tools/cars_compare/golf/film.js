@@ -1,7 +1,7 @@
 // Folge 3: VW Golf 1974 gegen heute. Eine Zeitachse (voice.wav), jeder Eintrag ist eine Einstellung.
 import { folge } from '../folge.js'; import { motorR4, K, Y0 } from './motor.js'; import { BLUE, SAND, INK, cl, ss, mix } from '../buehne.js';
 const AIR = 0x39a9ee, HOT = 0xff5a22, OM = 6.6, D2 = Math.PI / 180, J = '1974', RED = '#b3261a', TAG = '#b5711a';
-folge({ dir: 'golf', K, Y0, motor: motorR4, keys: /^(half|cylinders|golf|1974|today|3\.72|800|56|450|1\.5|70|150|belt|camshaft|valves|2|3|4|air|exhaust|same|turbo|vanes|faster|slide|closed|fuel|gas|twice|power|pillar|50)$/,
+folge({ dir: 'golf', garage: '1', K, Y0, motor: motorR4, keys: /^(half|cylinders|golf|1974|today|3\.72|800|56|450|1\.5|70|150|belt|camshaft|valves|2|3|4|air|exhaust|same|turbo|vanes|faster|slide|closed|fuel|gas|twice|power|pillar|50)$/,
   autos: { old: { model: 'models/golf74', track: .695, R: .289, WB: 2.4, cx: 1.16, hood: [-.46, .93], teile: /^hood$/, bay: [-.42, .56, .74] }, neu: { model: 'models/golf24', track: .767, R: .317, WB: 2.62, cx: 1.28, hood: [-.45, 1.02], teile: /^hood$/, bay: [-.42, .62, .76] } } }, F => {
   const { w, S0, STU, DES, SM, old, neu, A, N, roll, drive, inCar, look, lerpCam, mlook, path, at, dO, dN, bO, bN, fl, on, ghost, gline, hide, flaeche, pill, tag, head, duel, TM } = F;
   A.reset = () => { A.gb.visible = false; }; N.reset = () => { N.gb.visible = false; N.vtg.gas.visible = false; N.TB.visible = true; N.tr.coils.visible = true; }; const TOP = /^(carb|filter|intake|exhaust|verteiler)/, GH = { castold: .13, castneu: .13, cut: .10 };
