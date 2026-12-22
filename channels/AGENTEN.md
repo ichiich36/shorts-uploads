@@ -12,6 +12,12 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 | Body | pink | How Your Body Works (Tiny Tales) | täglich 19:31 (YouTube 19:51) | channels/body.md |
 | IT | grün | Lit Within (HD-Pixel-Look) | täglich 17:07 | channels/litwithin.md |
 
+## Videos für Buffer (ab 22.12.2026, Ali: „Extra-Repo nur für Videos“)
+shorts-uploads wird nach dem 27.12. privat, Buffer lädt aus dem öffentlichen Repo `ichiich36/shorts-videos`. Ablauf bleibt: Video nach `videos/` auf main,
+dann `tools/upload/buffer_post.py` mit der gewohnten shorts-uploads-Adresse; es kopiert das Video nach shorts-videos und schreibt die Adresse um.
+Einmal pro Thread: `add_repo(owner="ichiich36", repo="shorts-videos", access="push")`. „Raw-URL prüfen“ (200, Größe) macht das Skript selbst.
+In shorts-videos nur fertige Videos, nie Code, Texte oder Schlüssel; nichts löschen, was noch eingeplant ist.
+
 ## Look ab 22.12.2026 (verbindlich, Ali: „poste ab jetzt immer die Videos so“)
 | Agent | Look | Wo steht es |
 |---|---|---|

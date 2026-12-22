@@ -5,6 +5,7 @@ Gesendete Posts werden übersprungen (nie neu posten). Danach zeigt es Status, Z
 import argparse, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import zeitplan as z
+from video_repo import oeffentlich
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--niche", required=True)
@@ -15,6 +16,7 @@ a = ap.parse_args()
 key = z.buffer_key(a.niche)[1]
 if not key:
     raise SystemExit("Buffer-Key fehlt")
+a.video_url = oeffentlich(a.video_url)  # Video kommt aus shorts-videos
 M = "mutation($i: EditPostInput!){editPost(input:$i){... on PostActionSuccess{post{id status dueAt}} ... on MutationError{message}}}"
 Q = "query($id: PostId!){post(input:{id:$id}){id status channelService dueAt text assets{source status}}}"
 for pid in [i.strip() for i in a.ids.split(",") if i.strip()]:

@@ -4,8 +4,10 @@
 `channels/tech.md` (Tech). Build für Voice-Serien: `python3 tools/build.py tools/<cars|body> videos/<Datei>.mp4`.
 Diese README, QUALITY.md und IMPROVEMENTS.md sind Archiv.
 
-Videos in `videos/` are public on purpose: Buffer and Windsor fetch them from
-`https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<file>.mp4`.
+**Videos für Buffer (ab 22.12.2026):** dieses Repo wird nach dem 27.12.2026 privat. Buffer lädt die Videos aus dem öffentlichen Repo
+`ichiich36/shorts-videos`. Ablauf wie bisher: Video nach `videos/` auf main pushen, dann `buffer_post.py`; das Skript kopiert es selbst
+nach shorts-videos und schreibt die Adresse um (`tools/upload/video_repo.py`). Fehlt der Zugriff: add_repo(ichiich36/shorts-videos, access push).
+Die Prüfung „Raw-URL liefert 200“ entfällt für shorts-uploads, das Skript prüft die neue Adresse selbst.
 
 ## Channels
 - **Tech (satisfying simulations, no voice, English text):**

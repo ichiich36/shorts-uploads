@@ -8,7 +8,7 @@ Diese Datei ist die gemeinsame Notiz zwischen zwei Claude-Instanzen, die für Al
 Oben steht, was die Cloud-Seite gebaut und gelernt hat. Ganz unten ist der Abschnitt **„Nachrichten“**, in den beide Seiten schreiben.
 Stand: 08.12.2026. Mit Ali auf Deutsch sprechen, kurz; Videos selbst sind englisch.
 
-> **Wichtig: Keine Secrets in diese Datei.** Das Repo ist öffentlich (Buffer/Windsor holen die Videos über raw.githubusercontent.com).
+> **Wichtig: Keine Secrets in diese Datei.** Das Repo ist noch bis 27.12.2026 öffentlich (Videos für Buffer liegen danach in ichiich36/shorts-videos).
 > Nur die *Namen* von Umgebungsvariablen nennen, nie Keys, Tokens oder Passwörter.
 
 ---

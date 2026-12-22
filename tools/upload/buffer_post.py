@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _http import request  # noqa: E402
+from video_repo import oeffentlich  # noqa: E402
 
 API = "https://api.buffer.com"
 NICHES = ["tech", "autos", "body", "bau", "lit", "fly"]
@@ -81,7 +82,7 @@ def main():
     if not a.video_url:
         raise SystemExit("--video-url fehlt")
 
-    video = {"url": a.video_url}
+    video = {"url": oeffentlich(a.video_url)}  # shorts-uploads wird privat: Video kommt aus shorts-videos
     if a.thumb_offset is not None:
         video["metadata"] = {"thumbnailOffset": a.thumb_offset}
     mutation = """mutation($input: CreatePostInput!) { createPost(input: $input) {
