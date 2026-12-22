@@ -38,6 +38,8 @@ Die Regel „höchste ✓ + 1“ gilt wieder ab 23. Teil 18 lief am 16.12. (TikT
 
 **Teil 25 Why your tire light comes on in winter** gebaut 21.12. (`tools/cars_tpms/`, Stil-Mix: Frost-Auto + Rad-Schnitt mit TPMS-Sensor), Titel A, eingeplant **24.12.** TT/IG 18:38, YT 19:58. Nächster neuer Teil = 26 (Why winter tires stop so much shorter, im Video angekündigt), Vorlage tools/cars_tpms_neu (3D-Look).
 
+**Teil 26 Why winter tires stop so much shorter** gebaut 22.12. (`tools/cars_wintertires/`, erste Folge im 3D-Vollbild mit SUV ohne Marke, Reifen-Close-ups, neu `wheel({ sipes: 1 })`), Titel B, eingeplant **23.12.** TT/IG 18:38 (TikTok 6b2a6ada8c14d634a863b795 / Instagram 6b2a6ada3471993f9bff5074), **YouTube ausgesetzt** (YT-Slots bis 24.12. belegt, QUALITAET.md Punkt 7). Nächster neuer Teil = 27 (Why your windshield fogs up from the inside, im Video angekündigt; Teil 19 behandelte beschlagene Scheiben im alten Stil, also neuer Blickwinkel: Taupunkt, Lüftung, Klimaanlage), Vorlage tools/cars_wintertires. Stimme: Puck las diesmal keine Anweisung mit, war aber mit 85 s zu lang → Pausen auf 0,22 s gekürzt, atempo 1.1.
+
 ## Musik: KEINE (15.12.)
 Teil 14 wurde auf YouTube **weltweit gesperrt**: Content-ID-Anspruch „Ancient Monuments – LowMile“ (We Are Era Music AB) auf das Musikbett
 `tools/audio/music/documentary/01_history_documentary.mp3` (Pixabay, lief seit Teil 11 unter jeder Folge). Darum:
