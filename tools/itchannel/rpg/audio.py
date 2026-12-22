@@ -77,7 +77,8 @@ vo = np.frombuffer(raw, np.float32).astype(float)
 v = np.zeros(N); v[:min(N, len(vo))] = vo[:N]
 vo_env = np.convolve(np.abs(v), np.ones(4800) / 4800, "same")
 duck = 1 - 0.6 * np.clip(vo_env / 0.03, 0, 1)
-mix = v * 1.0 + mus * 0.5 * duck + fx * 0.55 * (1 - 0.3 * (duck < 0.7))
+# Ali 22.12.2026: background much quieter, voice stays (music ~24 dB, effects ~18 dB below the voice)
+mix = v * 1.0 + mus * 0.12 * duck + fx * 0.28 * (1 - 0.3 * (duck < 0.7))
 mix /= max(1.0, np.abs(mix).max() / 0.95)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                 "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", os.path.join(EP, "mix.wav")], input=mix.astype(np.float32).tobytes(), check=True)
