@@ -6,10 +6,12 @@ const FONT = 'Inter, sans-serif', DARK = 'rgba(9,14,26,0.86)';
 export const k01 = (t, t0, d = 0.25) => clamp((t - t0) / d);
 export const pop = (t, t0, d = 0.35) => t < t0 ? 0 : Math.max(0, 1 - (t - t0) / d);
 export class Overlay {
-  constructor(W, H) { const c = document.createElement('canvas'); c.width = W; c.height = H; Object.assign(this, { W, H, canvas: c, g: c.getContext('2d') }); }
-  begin(src) { this.g.globalAlpha = 1; this.g.drawImage(src, 0, 0, this.W, this.H); }
+  // Labels are placed on a 980 wide grid: (0..980, 0..940) is the middle of the full-screen picture, free of header, captions and app buttons.
+  constructor(W, H) { this.s = W / 980; this.oy = H / 2 - 470 * this.s; const c = document.createElement('canvas'); c.width = W; c.height = H; Object.assign(this, { W, H, canvas: c, g: c.getContext('2d') }); }
+  begin(src) { this.raw(g => g.drawImage(src, 0, 0, this.W, this.H)); }
+  raw(fn) { const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; fn(g); g.setTransform(this.s, 0, 0, this.s, 0, this.oy); }      // draw in real pixels (split screens)
   url() { return this.canvas.toDataURL('image/jpeg', 0.95); }
-  at(obj, cam, p = V(0, 0, 0)) { const q = p.clone().applyMatrix4(obj.matrixWorld).project(cam); return [(q.x + 1) / 2 * this.W, (1 - q.y) / 2 * this.H]; }
+  at(obj, cam, p = V(0, 0, 0)) { const q = p.clone().applyMatrix4(obj.matrixWorld).project(cam); return [(q.x + 1) / 2 * this.W / this.s, ((1 - q.y) / 2 * this.H - this.oy) / this.s]; }
   text(s, x, y, size, col = COL.white, k = 1, align = 'center', weight = 900) { if (k <= 0.01) return; const g = this.g; g.save(); g.globalAlpha = k; g.font = `${weight} ${size}px ${FONT}`; g.textAlign = align; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = size * 0.3; g.shadowOffsetY = 2; g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
   // rounded label centred on (x, y); p = pop 0..1; to = [x, y] draws a leader line to a part
   chip(s, x, y, col, k = 1, p = 0, size = 34, to = null) {

@@ -139,8 +139,8 @@ export function forestRoad(o = {}) {
 
 // ---------------------------------------------------------------- workshop: back wall at z = -2.2, bench top at y = 0.9
 export function workshop(o = {}) {
-  const g = group(), steel = plain(0x9aa1a9, 0.35, 0.9), r = rng(5);
-  g.add(floor(-5, 5, -2.2, 5, mat('concrete', { rep: 0.45, detile: true })));
+  const g = group(), steel = plain(0x9aa1a9, 0.48, 0.85), r = rng(5);
+  g.add(floor(-5, 5, -2.2, 5, mat('concrete', { rep: 0.45, detile: true, color: 0x8b8f95 })));
   const wm = mat('brick', { rep: 0.62, bump: 1.1, color: 0xcfc6bc }), WX = o.windowX ?? -0.95, WY = 1.85, ww = 1.35, wh = 1.05;       // wall with a window opening
   const wall = (x0, x1, y0, y1) => { const b = box(x1 - x0, y1 - y0, 0.24, wm, (x0 + x1) / 2, (y0 + y1) / 2, -2.32), u = b.geometry.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) + x0, u.getY(i) + y0); return b; };
   g.add(wall(-5, WX - ww / 2, 0, 3.4), wall(WX + ww / 2, 5, 0, 3.4), wall(WX - ww / 2, WX + ww / 2, 0, WY - wh / 2), wall(WX - ww / 2, WX + ww / 2, WY + wh / 2, 3.4));
@@ -150,6 +150,10 @@ export function workshop(o = {}) {
   const pane = mesh(new THREE.PlaneGeometry(ww, wh), ft, 0, 0, -0.03); pane.userData.noShadow = true; W.add(pane); g.add(W);
   // workbench, pegboard with tools, shelf
   const wood = mat('wood', { rep: 1.1, bump: 1 }); g.add(box(3.6, 0.07, 0.85, wood, 0.4, 0.865, -1.72), box(3.6, 0.10, 0.05, wood, 0.4, 0.79, -1.32)); for (const x of [-1.3, 0.4, 2.1]) g.add(box(0.09, 0.83, 0.7, plain(0x3a4048, 0.5, 0.5), x, 0.41, -1.72));
+  // drawer cabinets below the bench, rubber mat with a yellow edge: the full-screen picture shows the floor too
+  const red = plain(0xa31d1a, 0.35, 0.2, { clearcoat: 0.7 }), dark = plain(0x1b1e23, 0.6, 0.3); for (const [x0, x1] of [[-1.22, 0.32], [0.48, 2.02]]) { g.add(box(x1 - x0, 0.72, 0.5, dark, (x0 + x1) / 2, 0.40, -1.70)); const n = 2, cw = (x1 - x0) / n;
+    for (let i = 0; i < n; i++) { let y = 0.74; for (const h of [0.12, 0.12, 0.18, 0.22]) { const x = x0 + (i + 0.5) * cw; g.add(box(cw - 0.02, h - 0.014, 0.03, red, x, y - h / 2, -1.44), box(cw - 0.16, 0.014, 0.02, steel, x, y - 0.035, -1.415)); y -= h; } } }
+  const ylw = plain(0xd9a21a, 0.6); g.add(box(3.4, 0.012, 1.5, plain(0x23262b, 0.85), 0.3, 0.006, 0.35), box(3.4, 0.014, 0.07, ylw, 0.3, 0.007, -0.38), box(3.4, 0.014, 0.07, ylw, 0.3, 0.007, 1.08));
   const peg = canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#2f5f74'; c.fillRect(0, 0, w, h); c.fillStyle = '#16323f'; for (let x = 10; x < w; x += 20) for (let y = 10; y < h; y += 20) { c.beginPath(); c.arc(x, y, 2.6, 0, 7); c.fill(); } }); g.add(mesh(new THREE.BoxGeometry(2.1, 1.05, 0.03), new THREE.MeshStandardMaterial({ map: peg, roughness: 0.7 }), 1.15, 1.85, -2.18));
   const wrench = (x, y, l, a = 0) => { const k = group(box(0.022, l, 0.012, steel)); for (const s of [-1, 1]) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.010, 8, 20, 5.0), steel); t.position.y = s * l / 2 + s * 0.018; t.rotation.z = s > 0 ? Math.PI / 2 + 0.6 : -Math.PI / 2 + 0.6; k.add(t); } k.position.set(x, y, -2.14); k.rotation.z = a; return k; };
   for (let i = 0; i < 7; i++) g.add(wrench(0.28 + i * 0.11, 1.98 - i * 0.012, 0.34 - i * 0.027, (r() - 0.5) * 0.06));

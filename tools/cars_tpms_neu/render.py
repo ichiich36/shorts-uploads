@@ -1,8 +1,8 @@
 """How Cars Work - Part 25: Tire light in winter, new 3D look.
 
    python3 render.py stills t... | range a b out.mp4
-   The picture panel comes from shots.js (see README.md) as frames/00000.jpg ...; this file adds header, progress bar,
-   badge, captions, the follow button and the light that the picture throws on the background."""
+   The full-screen picture comes from shots.js (see README.md) as frames/00000.jpg ...; this file adds header, progress bar,
+   badge, captions and the follow button."""
 import math
 import os
 import subprocess
@@ -41,7 +41,17 @@ SPR_FOLLOW = fit(text_sprite([('FOLLOW FOR PART 26', (10, 14, 24))], font(F_BLAC
 
 
 def badge(text, col=WHITE):
-    return fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3))
+    spr = fit(text_sprite([(text, col)], font(F_XBOLD, 40), tracking=3), 820)      # on a dark pill, readable on any picture
+    h, w = spr.shape[:2]
+    m = np.zeros((h + 4, w + 40, 3), np.uint8)
+    rrect(m, 8, 16, w + 32, h - 12, 26, (255, 255, 255))
+    a = m[..., :1].astype(np.float32) / 255 * 0.74
+    out = np.concatenate([a * np.array([9, 14, 26], np.float32), a], 2)
+    y, x = 2, 20
+    sa = spr[..., 3:4]
+    out[y:y + h, x:x + w, :3] = spr[..., :3] + out[y:y + h, x:x + w, :3] * (1 - sa)
+    out[y:y + h, x:x + w, 3:4] = sa + out[y:y + h, x:x + w, 3:4] * (1 - sa)
+    return out
 
 
 BADGES = [(0.0, badge('FIRST FROST: TIRE LIGHT ON', ORANGE)), (T['B'] - 0.1, badge('COLD AIR SHRINKS', BLUE)),
@@ -51,16 +61,11 @@ BADGES = [(0.0, badge('FIRST FROST: TIRE LIGHT ON', ORANGE)), (T['B'] - 0.1, bad
           (T['I'] - 0.1, badge('WHICH NUMBER IS RIGHT?', GREEN)), (ws('I', 'do') - 0.1, badge('YOUR CALL', CYAN)),
           (T['K'] - 0.1, badge('NEXT PART', YEL))]
 
-PX0, PY0, PX1, PY1 = 50, 455, 1030, 1395          # picture panel
-_pm = np.zeros((H, W, 3), np.uint8)
-rrect(_pm, PX0, PY0, PX1, PY1, 30, (255, 255, 255))
-PMASK = _pm[PY0:PY1, PX0:PX1, :1].astype(np.float32) / 255
-_glow = np.zeros((H // 8, W // 8), np.float32)     # where the picture lights the background: strong at its edge, gone at the screen border
-_glow[PY0 // 8:PY1 // 8, PX0 // 8:PX1 // 8] = 1
-GLOW = np.clip(cv2.GaussianBlur(_glow, (0, 0), 17) * 1.15, 0, 1)[..., None]
-_sh = np.zeros((H, W), np.float32)
-_sh[PY0 + 14:PY1 + 14, PX0 + 4:PX1 + 4] = 1
-SHADOW = (1 - 0.55 * cv2.GaussianBlur(_sh, (0, 0), 14))[..., None]
+# the 3D picture fills the whole screen; soft dark areas keep header and captions readable on snow and sky
+_y = np.arange(H, dtype=np.float32)
+_smooth = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+_dark = 0.58 * _smooth((560 - _y) / 480) + 0.45 * _smooth((_y - 1330) / 420)
+SCRIM = np.repeat(np.repeat((255 * (1 - _dark))[:, None, None], W, 1), 3, 2).astype(np.uint8)
 
 
 def load3d(t):
@@ -72,16 +77,7 @@ def load3d(t):
 
 
 def base_frame(t):
-    inner = load3d(t)
-    small = np.zeros((H // 8, W // 8, 3), np.uint8)
-    small[:] = cv2.resize(cv2.resize(inner, (24, 24), interpolation=cv2.INTER_AREA), (W // 8, H // 8), interpolation=cv2.INTER_CUBIC)
-    light = cv2.GaussianBlur(small, (0, 0), 12).astype(np.float32) * GLOW * 0.42
-    frame = cv2.add(BG, cv2.resize(light, (W, H), interpolation=cv2.INTER_LINEAR).astype(np.uint8))
-    frame = (frame * SHADOW).astype(np.uint8)
-    reg = frame[PY0:PY1, PX0:PX1].astype(np.float32)
-    frame[PY0:PY1, PX0:PX1] = (reg * (1 - PMASK) + inner * PMASK).astype(np.uint8)
-    rrect_outline(frame, PX0, PY0, PX1, PY1, 30, M_LIGHT, 4)
-    return frame
+    return cv2.multiply(load3d(t), SCRIM, scale=1 / 255)
 
 
 def render_core(t):

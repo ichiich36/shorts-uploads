@@ -1,19 +1,19 @@
 // "How Cars Work - Part 25: Tire light in winter", all 3D shots. window.renderFrame(t) -> JPEG of the 980 x 940 picture panel.
 import * as THREE from 'three';
-import { Stage, V, clamp, ease, seg, lerp, rng, loadTextures, mat, plain, glow, floor, box, cyl, group, mesh, sunLight, spot, shadowy } from '/tools/cars_look/stage.js';
+import { Stage, tallFov, V, clamp, ease, seg, lerp, rng, loadTextures, mat, plain, glow, floor, box, cyl, group, mesh, sunLight, spot, shadowy } from '/tools/cars_look/stage.js';
 import { wheel, R } from '/tools/cars_look/wheel.js';
 import { car, beams } from '/tools/cars_look/car.js';
 import { street, forestRoad, workshop, snowfall, firs } from '/tools/cars_look/env.js';
 import { gauge, hose, thermometer, lampBox, cockpit, doorSticker, roller, absRing } from '/tools/cars_look/props.js';
 import { Overlay, COL, k01, pop } from '/tools/cars_look/overlay.js';
 
-const W = 980, H = 940;
+const W = 1080, H = 1920;
 const TL = (await (await fetch('/tools/cars_tpms_neu/timeline.json')).json()).words;
 const w = (s, k, n = 1) => TL.filter(x => x.seg === s && x.key === k)[n - 1].start;
 await Promise.all([800, 700, 600, 900].map(k => document.fonts.load(`${k} 40px Inter`)));
 await loadTextures('/tools/cars_look/tex');
 const S = new Stage(W, H), O = new Overlay(W, H), cam = new THREE.PerspectiveCamera(34, W / H, 0.05, 900);
-const look = (p, l, fov = 34) => { cam.fov = fov; cam.position.copy(p); cam.up.set(0, 1, 0); cam.lookAt(l); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); };
+const look = (p, l, fov = 34) => { cam.fov = tallFov(fov, W, H); cam.position.copy(p); cam.up.set(0, 1, 0); cam.lookAt(l); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); };
 const mixV = (a, b, u) => a.clone().lerp(b, u);
 const shoot = (scene, o) => { O.begin(S.render(scene, cam, o)); };
 const WINTER = { top: 0x4577b8, horizon: 0xf2d8bf, sun: 0xffd9a6 };
@@ -68,8 +68,8 @@ const cold = { build() { const s = new THREE.Scene(); S.studio(s, [[5, 2.5, V(0,
     O.chip('≈ −1 PSI PER −10 °F', 490, 858, COL.yellow, kp, pop(t, w('B', 'psi')), 48); } };
 
 // 4 · close-up: front half of the tire cut away, sensor on the valve
-const sensor = { build() { const s = new THREE.Scene(); s.background = new THREE.Color(0.80, 0.80, 0.78); S.studio(s, [[7, 4, V(0, 5.8, 1), 0xffffff, 3.4], [3, 5, V(-8, 1, 4), 0xdcebff, 2.6], [3, 5, V(8, 1, 3), 0xfff0dd, 2.2]], 0xb9b8b3, 1.0); sunLight(s, V(-0.45, 0.9, 0.75), 0xfff2e2, 2.6, 0.75, V(0, 0, 0), 2048);
-    const back = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), plain(0xe9e7e0, 0.9)); back.position.z = -0.5; back.receiveShadow = true; s.add(back); const f = floor(-4, 4, -0.5, 4, plain(0xe4e2da, 0.7)); f.position.y = -R; s.add(f);
+const sensor = { build() { const s = new THREE.Scene(); S.studio(s, [[7, 4, V(0, 5.8, 1), 0xffffff, 3.4], [3, 5, V(-8, 1, 4), 0xdcebff, 2.6], [3, 5, V(8, 1, 3), 0xfff0dd, 2.2]], 0xa9a8a3, 1.0); sunLight(s, V(-0.45, 0.9, 0.75), 0xfff2e2, 2.6, 0.9, V(0, 0, 0), 2048);
+    const ws = workshop({ windowX: -0.85 }); ws.position.set(-0.05, -R - 0.9, 1.40); s.add(ws, mesh(new THREE.PlaneGeometry(14, 9), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.62, 0.76, 0.98) }), -1, 1, -6)); const yard = group(floor(-9, 7, -12, -1.2, mat('snow', { rep: 0.4 })), firs([[-3.4, -5, 4.2], [-2.0, -6, 5], [-0.7, -5.2, 3.6], [-5, -7, 5]], { snowy: 0.6 })); yard.position.y = -R - 0.6; s.add(yard); spot(s, V(1.6, 2.0, 0.9), V(0.1, 0.3, -0.7), 0xffdcb0, 26, 0.9, false);
     const wh = wheel({ cut: [0, Math.PI * 2], sensor: true, brake: false }); s.add(wh.group); const n = 170, air = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0042, 14, 10), new THREE.MeshPhysicalMaterial({ color: 0x5aaeff, roughness: 0.15, clearcoat: 1, emissive: 0x1a5fb0, emissiveIntensity: 0.5 }), n); air.frustumCulled = false; air.castShadow = true; wh.group.add(air); const r = rng(5), P = [...Array(n)].map(() => [r(), r(), r(), r()]);
     const waves = [...Array(4)].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 10, 90), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.1, 1.5, 1.3), transparent: true, depthWrite: false, depthTest: false })); s.add(m); return m; }); return { s, wh, air, P, waves }; },
   draw(q, t) { const T = k => w('C', k), m = new THREE.Matrix4(); q.P.forEach(([a, b, c, d], i) => { const an = a * 6.2832 + 0.05 * Math.sin(t * 3 + d * 9), r = 0.236 + b * 0.072 + 0.004 * Math.sin(t * 7 + c * 20); m.makeTranslation(Math.cos(an) * r, Math.sin(an) * r, -0.085 + c * 0.075); q.air.setMatrixAt(i, m); }); q.air.instanceMatrix.needsUpdate = true;
@@ -77,7 +77,7 @@ const sensor = { build() { const s = new THREE.Scene(); s.background = new THREE
     let p = mixV(V(0.52, 0.34, 1.32), V(0.20, 0.40, 0.42), u), l = mixV(V(0.0, 0.01, 0), V(0.012, 0.222, 0.03), u); p = mixV(p, V(0.075, 0.435, 0.235), bt); l = mixV(l, V(0.0, 0.222, 0.018), bt); p = mixV(p, V(0.36, 0.42, 0.86), v); l = mixV(l, V(0.06, 0.13, 0), v);
     look(p.add(drift(t, 0.35)), l, 32); const c = V(0, 0.2215, 0.012); q.wh.sensor.group.updateWorldMatrix(true, false); const kr = k01(t, T('radios') - 0.05);
     q.waves.forEach((o, i) => { const f = ((t - T('radios')) * 1.1 + i / 4) % 1; o.visible = kr > 0; o.position.copy(c).add(V(0, 0.01, 0)); o.quaternion.copy(cam.quaternion); o.scale.setScalar(0.03 + 0.30 * f); o.material.opacity = kr * 0.75 * (1 - f); });
-    shoot(q.s, { focus: cam.position.distanceTo(c), blur: lerp(4, 9, bt * (1 - v)), aoR: 0.06, exposure: 0.92, vignette: 0.12, bloom: 0.25 });
+    shoot(q.s, { focus: cam.position.distanceTo(c), blur: 9, aoR: 0.06, exposure: 0.92, vignette: 0.12, bloom: 0.25 });
     const g = q.wh.sensor.group, sp = O.at(g, cam, V(-0.024, 0.008, 0.02)), cp = O.at(g, cam, V(-0.0115, 0.003, 0.004)), vp = O.at(q.wh.valve, cam, V(0, 0.2, 0.108)), ks = 1 - k01(t, T('its') - 0.35, 0.2), kb = 1 - k01(t, T('it') - 0.1, 0.2);
     O.chip('AIR INSIDE', 190, 80, COL.blue, k01(t, C0) * (1 - k01(t, T('sensor') - 0.4, 0.2)), 0, 36); O.chip('TPMS SENSOR', 245, 120, COL.teal, k01(t, T('sensor')) * ks, pop(t, T('sensor')), 42, sp); O.chip('VALVE STEM', 730, 800, COL.white, k01(t, T('valve')) * ks, pop(t, T('valve')), 38, vp);
     O.chip('ITS OWN BATTERY', 270, 800, COL.yellow, k01(t, T('own')) * kb, pop(t, T('battery')), 40, cp); O.chip('RADIO → CAR', 755, 84, COL.teal, kr, pop(t, T('radios')), 42); O.chip('35 PSI', 755, 186, COL.green, k01(t, T('pressure')), pop(t, T('pressure')), 54); } };
@@ -89,8 +89,8 @@ const nightDay = { build() { const mk = warm => { const s = new THREE.Scene(), d
   draw(q, t) { const T = (k, n) => w('D', k, n), sp = seg(t, T('and') - 0.15, T('30') + 0.15), ps = 35 - 4 * seg(t, T('morning') - 0.1, T('31') + 0.1), push = clamp((t - D0) / 8);
     q.a.ga.set(35 * ease(clamp((t - D0 + 0.1) / 0.7)) + 0.05 * Math.sin(t * 9)); q.b.ga.set(ps + 0.05 * Math.sin(t * 9)); q.b.fl.userData.update(t, V(0.8, 0, -1));
     look(mixV(V(1.25, 0.62, 1.05), V(1.10, 0.52, 0.72), push).add(drift(t)), V(0.82, 0.30, -1.35), 34);
-    const o = { focus: 2.05, blur: 11, aoR: 0.18, bloom: 0.22, threshold: 1.6, still: true }; S.render(q.a.s, cam, { ...o, exposure: 0.92 }); const g = O.g, x = lerp(W, W / 2, sp), src = S.renderer.domElement, shift = (W / 2 - x / 2); g.globalAlpha = 1; g.drawImage(src, shift, 0, x, H, 0, 0, x, H);
-    if (sp > 0.001) { S.render(q.b.s, cam, { ...o, exposure: 1.1 }); g.drawImage(src, W / 4, 0, W / 2, H, x, 0, W / 2, H); g.fillStyle = '#f1f5f9'; g.fillRect(x - 3, 0, 6, H); }
+    const o = { focus: 2.05, blur: 11, aoR: 0.18, bloom: 0.22, threshold: 1.6, still: true }; S.render(q.a.s, cam, { ...o, exposure: 0.92 }); const x = lerp(W, W / 2, sp), src = S.renderer.domElement; O.raw(g => g.drawImage(src, W / 2 - x / 2, 0, x, H, 0, 0, x, H));
+    if (sp > 0.001) { S.render(q.b.s, cam, { ...o, exposure: 1.1 }); O.raw(g => { g.drawImage(src, W / 4, 0, W / 2, H, x, 0, W / 2, H); g.fillStyle = '#f1f5f9'; g.fillRect(x - 3, 0, 6, H); }); }
     const cx = lerp(490, 245, sp), k2 = k01(sp, 0.6, 0.4), k = k01(t, D0 - 0.1); O.chip('AFTERNOON · 70 °F', cx, 70, COL.orange, k, pop(t, T('70')), 34); O.chip('NEXT MORNING · 30 °F', 735, 70, COL.blue, k2, pop(t, T('30')), 34);
     O.text('35 PSI', cx, 770, 78, COL.green, k01(t, T('35') - 0.1)); O.text(`${ps.toFixed(0)} PSI`, 735, 770, 78 * (1 + 0.15 * pop(t, T('31'))), ps < 33 ? COL.orange : COL.green, k2); O.chip('−4 PSI OVERNIGHT · NO LEAK', 490, 872, COL.orange, k01(t, T('about') - 0.1), pop(t, T('31')), 40); } };
 

@@ -139,7 +139,7 @@ def draw_caption(frame, t):
             for wi in ch:
                 if TL.words[wi]['start'] <= t:
                     active = wi
-            blit(frame, caption_sprite(ci, active), W / 2, 1460, scale=1.0 + 0.06 * max(0.0, 1 - (t - s) / 0.12))
+            blit(frame, caption_sprite(ci, active), W / 2, 1520, scale=1.0 + 0.06 * max(0.0, 1 - (t - s) / 0.12))
             return
 
 

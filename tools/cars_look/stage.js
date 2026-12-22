@@ -13,6 +13,8 @@ const VERT = 'varying vec2 uv_; void main(){ uv_ = uv; gl_Position = vec4(positi
 const pass = (uniforms, fragmentShader) => new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader, depthTest: false, depthWrite: false });
 const u = v => ({ value: v });
 
+// Full screen (1080 x 1920): fov counts for a square in the middle of the picture; this gives the camera's vertical fov for the whole height.
+export const tallFov = (fov, W, H) => 2 * Math.atan(Math.tan(fov * Math.PI / 360) * H / W * 980 / 940) * 180 / Math.PI;
 export class Stage {
   constructor(W, H) {
     Object.assign(this, { W, H });
@@ -111,7 +113,7 @@ export class Stage {
     this.mAO.uniforms.f.value.set(f / camera.aspect, f);
     set(this.mAO, { ...cam, radius: o.aoR ?? 0.3 }); this._pass(this.mAO, this.ao);
     set(this.mLit, { ...cam, tex: this.beauty.texture, tAO: this.ao.texture, k: o.ao ?? 1 }); this._pass(this.mLit, this.lit);
-    set(this.mDof, { tex: this.lit.texture, focus: o.focus ?? 5, amt: o.blur ?? 0, maxR: o.maxBlur ?? 14 }); this._pass(this.mDof, this.dof);
+    set(this.mDof, { tex: this.lit.texture, focus: o.focus ?? 5, amt: (o.blur ?? 0) * this.W / 980, maxR: (o.maxBlur ?? 14) * this.W / 980 }); this._pass(this.mDof, this.dof);
     set(this.mBright, { tex: this.dof.texture, thr: o.threshold ?? 1.1 }); this._pass(this.mBright, this.b1);
     for (const s of [1, 2.2]) {
       this.mBlur.uniforms.d.value.set(4 * s / this.W, 0); this.mBlur.uniforms.tex.value = this.b1.texture; this._pass(this.mBlur, this.b2);

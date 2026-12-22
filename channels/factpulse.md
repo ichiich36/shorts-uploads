@@ -8,6 +8,7 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 > **22.12. Ali: NEUER 3D-LOOK, Pflicht für jede neue Folge ab Teil 26** („Animation deutlich verbessern, Inhalt behalten“). Anleitung: **`tools/cars_look/README.md`**, Vorlage: **`tools/cars_tpms_neu/`** (Teil 25).
 > Jede Szene ist echtes 3D mit Ort, Licht, Schatten, Textur und Hintergrund. Keine flachen Zeichnungen auf Dunkelblau mehr, auch nicht für Zahlen und Karten.
 > Der Abschnitt „Stil-Mix“ und die Hinweise auf `tools/cars/render.py`, `cars_esp`, `cars_cold` und `cars_tpms` unten gelten nur noch als Archiv. Stimme, Länge, Serienplan, Fakten und Posten bleiben wie beschrieben. Das Rendern dauert rund 30 Minuten.
+> **22.12. Ali: IMMER VOLLBILD.** „Nicht mehr in so eckigen Box, sondern komplett Fullscreen. Ab jetzt alle Videos für Autokanal immer so.“ Die 3D-Szene füllt 1080 × 1920, kein Rahmen, kein dunkelblauer Hintergrund. Die Vorlage `tools/cars_tpms_neu/` ist fertig darauf umgebaut.
 
 > **14.12. Ali:** Der neue Blueprint/Bilderbuch-Stil passt bei Autos NICHT („scheint nicht so gut zu sein“). Autos bleibt im **alten Design** (`tools/cars/render.py`).
 > Stimme aber **Gemini TTS Puck** mit Key `GEMINI_KEY_ATUO_DMAX`, **kein ElevenLabs mehr**. `tools/cars_explainer/` ist nur Archiv (Probe).
