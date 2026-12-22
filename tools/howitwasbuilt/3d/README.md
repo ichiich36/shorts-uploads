@@ -51,3 +51,18 @@ Kartenausschnitt: `node mkmap.mjs node_modules/world-atlas/land-10m.json map_lan
 - Vereinfacht: In der Schleusentreppe sind die Kammern kürzer gezeichnet (150 statt 305 m), der Damm ist steiler als in echt.
 - Nachbessern ohne alles neu zu rendern: Bilder in `fr/` löschen, ihre Nummern (eine je Zeile) in `rest.txt` schreiben, `bash rest.sh`.
 - Endfassung unter 100 MB halten (GitHub-Grenze): `-b:v 8000k -maxrate 13000k -bufsize 20000k`. Keine weißen Blitze an den Schnitten.
+
+## Folge 26 (Hoover Dam) – was neu ist
+- `ep26/worlds.js`: `canyonWorld(R, mood, z0)` – eine Schlucht für fast alle Szenen, alles per Parameter: Wasserstände `lv:[unten, Baustelle, oben]` (Flächen folgen dem Bogen des Damms), Tunnel-Querschnitte (nur wenn `z0` im Tunnelbereich, z. B. 150), Fangdamm `cd`, Damm aus Säulen `p` (in 1,5-m-Lagen, versetzt), heiße Kappen `heat`, Fugenmörtel `gr`/`gr2`, glatte Dammhaut `skin` (+ `skinHot` glüht), Krone/Türme/Krafthaus `fin`, Seilbahn `cab`, Arbeiter `men` (mit Seil `rope`, Presslufthammer `jk`), Sprengstaub `blast`.
+- `blockWorld`: ein Betonblock aufgeschnitten mit Kühlrohr-Schlange (warm/kalt fließend) und Kälteanlage. `mapWorld` mit Grenzlinien (`BORDERS`) und Fluss (`RIVER`) für Orte im Landesinneren: Meer im weiten Bild beschriften, im Endbild die Länder links und rechts vom Punkt.
+- `dbg.js`: Standbild mit freier Kamera (`node dbg.js out.jpg t px,py,pz qx,qy,qz fov`), spart viel Raten. `film.js` nimmt dafür `window.CAMO`.
+- Große Bauwerke nie von nah filmen: im Hochformat füllt eine Mauer sonst das ganze Bild. Weit draußen vor der Schnittkante stehen (Abstand 250–330 bei fov 30), dann rahmt die Schlucht den Damm ein.
+- Szenen, die eine Höhe aus der Welt brauchen (Kübel landet auf Säule): `pre` setzt die Welt einmal vorab, dann `top` an `set`, `cam` und `ui` weitergeben.
+- ton.py braucht scipy (`pip install scipy`). Effekt-Grenze `cap=vl-14.2`, sonst landet der lauteste Effekt nur 12,3 dB unter der Stimme.
+- Rendern dauert bei Szenen mit vielen Säulen und Dampf etwa 65 Bilder pro Minute mit 4 Prozessen (77 s ≈ 35 min).
+
+## Quellen Folge 26
+- 125 Jahre Abkühlzeit bei einem Guss, Säulen in 5-ft-Lagen, 1-Zoll-Kühlrohre, Kälteanlage auf dem unteren Fangdamm, Kübel 4 und 8 cu yd, Seilbahnen, Verpressen der Fugen: usbr.gov/lc/hooverdam/History/essays/concrete.html
+- 4 Tunnel, 56 ft ausgebrochen, 50 ft (15 m) nach Auskleidung, zusammen fast 16.000 ft, Umleitung ab 14.11.1932: usbr.gov/lc/hooverdam/faqs/tunlfaqs.html
+- 221,4 m hoch, 200 m Fuß, über 937 km Kühlrohr, Kübel etwa 20 short tons voll, Übergabe 1.3.1936 mehr als zwei Jahre früh, Beton wird laut Kernproben von 1995 weiter langsam fester, Lake Mead größter Stausee der USA (voll): en.wikipedia.org/wiki/Hoover_Dam
+- Vereinfacht: Säulen 16 m statt bis 15 m, Kübel doppelt so groß gezeichnet, Seilbahn nur ein Seil, Kälteanlage neben dem Block statt am Fluss.
