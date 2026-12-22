@@ -7,6 +7,7 @@ Ali 22.12.: „lade ab jetzt auf tech nicht mehr die jetztigen videos sondern di
 - Gebaut werden die Folgen im Thread „Autovergleich-Video mit echten Autos bauen“; Dateien `videos/Vergleich_NN_<Modell>.mp4` auf main, Stand in `/mnt/project-files/tech-kanal/rotation/LOG.md` („Bereit für <Datum>“).
 - Einplanen macht der tägliche Tech-Lauf: TikTok + Instagram 17:00, YouTube nach QUALITAET.md Punkt 7 (24 h + 10 min, mehr als 60 min nach 10:00 → YouTube fällt an dem Tag aus).
 - Titel: „<Modell>: <Jahr> vs today 🚙 #shorts“, Caption mit Frage + #cars #carcomparison + Marke/Modell + #fyp #reels.
+- Stil: Englisch, Hochformat, etwa 70 s, Stimme Gemini Charon, keine Musik; Blau = damals, Orange = heute. Bauanleitung und Code: `tools/cars_compare/README.md`.
 - Rate-Spiele (Format-Rotation, 2D und 3D) sind eingestellt und werden nicht mehr gepostet. Alles darunter ist Archiv.
 
 ---
