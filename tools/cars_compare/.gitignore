@@ -1,0 +1,7 @@
+node_modules/
+models/*.bin
+models/*.json
+models/*.png
+__pycache__/
+mix.wav
+voice_raw.wav
