@@ -3,10 +3,10 @@ import * as THREE from 'three'; import { studioEnv, materials, loadCar } from '.
 import { flow, D } from './motor/teile.js'; import { glow } from './motor/stoff.js';
 /** cfg: { dir, keys, jahr, K, Y0, motor(old), autos: { old, neu } } mit auto = { model, track, R, WB, cx, hood:[x,y], teile:/regex/, bay:[x0,x1,hoehe], glas }. szenen(F) liefert die Einstellungen { a, s, w, f(t), o(t) }. */
 export async function folge(cfg, szenen) {
-  const { K, Y0 } = cfg, X = out.getContext('2d'), gl = document.createElement('canvas'), R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true }); R.setSize(W, H, false); R.toneMapping = THREE.NeutralToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  const { K, Y0 } = cfg, X = out.getContext('2d'), gl = document.createElement('canvas'), R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true }); R.setSize(W, H, false); R.toneMapping = THREE.NeutralToneMapping; R.shadowMap.enabled = true; R.shadowMap.autoUpdate = false; R.shadowMap.type = THREE.PCFSoftShadowMap;
   const TM = await (await fetch(cfg.dir + '/zeiten.json')).json(); await Promise.all(['700 40px BC', '40px AB'].map(f => document.fonts.load(f)));
   const w = (s, k, n = 0) => { const q = TM.words.filter(x => x.s === s && x.w.toLowerCase().replace(/[^a-z0-9]/g, '') === k)[n]; if (!q) throw Error('Wort fehlt ' + s + ' ' + k); return q.a; }, S0 = i => i ? TM.starts[i] - .22 : 0;
-  const env = studioEnv(R), stil = new URLSearchParams(location.search).get('garage') ?? cfg.garage, raum = () => stil ? garage(R, stil) : atelier(R, env), STU = raum(), DES = kueste(R), SM = raum(), cam = new THREE.PerspectiveCamera(32, W / H, .05, 900);
+  const env = studioEnv(R), stil = new URLSearchParams(location.search).get('garage') ?? cfg.garage, raum = nah => stil ? garage(R, stil, !nah) : atelier(R, env), STU = raum(), DES = kueste(R), SM = raum(true), cam = new THREE.PerspectiveCamera(32, W / H, .05, 900);
   SM.environmentIntensity = 1.05; { const L = SM.userData.light; L.position.set(9, 10, 4); Object.assign(L.shadow.camera, { left: -3.2, right: 3.2, top: 3.2, bottom: -3.2 }); L.shadow.camera.updateProjectionMatrix(); L.shadow.radius = 4; L.shadow.normalBias = .012; const f = new THREE.DirectionalLight(0xdfeaff, .9); f.position.set(8, 3, -6); SM.add(f); }
   // ---------- Autos ----------
   let aktiv = null;
@@ -48,6 +48,7 @@ export async function folge(cfg, szenen) {
     for (const b of [old, neu]) { resetCar(b); syncHood(b); (s.s === SM ? STU : s.s).add(b); } dO.visible = dN.visible = false; bO(0, 0, 0, 0); bN(0, 0, 0, 0);
     for (const E of [A, N]) { E.box.add(E.g); E.g.scale.setScalar(K); E.g.rotation.y = 0; E.g.position.set(0, Y0, 0); SM.add(E.box); E.box.visible = true; E.box.position.set(0, 0, 0); E.box.children.forEach(o => o.visible = true); for (const k in E.c) E.c[k].visible = true; E.tr.front.forEach(g => g.visible = true); ghost(E); for (const k in E.mv) if (E.mv[k].userData.c) glow(E.mv[k], 0); E.reset?.(); }
     for (const f of FX) f.update(0, 0);
+    R.shadowMap.needsUpdate = true;   // Schatten einmal je Bild, Spiegelung und Hauptbild teilen ihn
     aktiv = s.s; if (s.w) s.s.userData.farbe(s.w[0], s.w[1], s.w[2] ? ss(s.w[2], s.w[2] + 1, t) : 0, t); s.f(t, l); R.toneMappingExposure = s.s === DES ? 1.05 : 1; s.s.userData.vor?.(cam, s.s === SM ? .009 : .003); R.render(s.s, cam); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.drawImage(gl, 0, 0);
     const des = s.s === DES || !!stil, g = X.createLinearGradient(0, 0, 0, H), v = des ? '10,18,40' : '30,14,50'; g.addColorStop(0, des ? 'rgba(8,34,86,.22)' : `rgba(${v},.06)`); g.addColorStop(.27, des ? 'rgba(8,34,86,0)' : `rgba(${v},0)`); g.addColorStop(.7, `rgba(${v},0)`); g.addColorStop(1, `rgba(${v},${des ? .30 : .08})`); X.fillStyle = g; X.fillRect(0, 0, W, H);
     s.o(t); S.caption(t); if (i && l < .10) { X.fillStyle = `rgba(255,248,232,${.55 * (1 - l / .10)})`; X.fillRect(0, 0, W, H); } return out.toDataURL('image/jpeg', q); };
