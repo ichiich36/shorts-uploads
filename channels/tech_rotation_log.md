@@ -23,5 +23,6 @@ Datum | Termin | Format | Datei (Branch) | Buffer-IDs
 
 Runde 1 der Rotation ist komplett. Ab jetzt von vorn mit neuen Varianten (andere Bahn, andere Zahl, anderes Material).
 **Ab 22.12. neuer 3D-Look (channels/tech_3d.md).** Keine 2D-Generatoren mehr. Immer einen Tag im Voraus bauen.
-Bereit für 2026-12-22: Short_39_Tiny_Domino_vs_Giant.mp4 (10:00), Short_40_Plinko_Tower.mp4 (17:00), gebaut im Agent-Thread. YouTube frühestens 22.12. 10:30.
+2026-12-22 | 10:00 TT+IG, 10:30 YT | 1 Domino 3D (2 cm vs 10 m Riese) | Short_39_Tiny_Domino_vs_Giant.mp4 (main) | TT 6b29fd32b3b57be55d1ad2ec, IG 6b29fd328ce2727aa11e841f, YT 6b29fd33b3fbd43a63b2adfb  ← BEREITS EINGEPLANT (05:3x), nicht nochmal
+Bereit für 2026-12-22 17:00: Short_40_Plinko_Tower.mp4 (kommt ca. 7:30 auf main, TikTok + Instagram).
 Nächstes (zum Bauen für 23.12.): 5 Wasser (10:00), 9 Murmel (17:00), beide in 3D.
