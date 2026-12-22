@@ -49,3 +49,18 @@ def surface_y(f, y_hi=1.1, y_lo=.2):
 def coil(M, name, c, R, h0, h1, turns, r, mat='spring'):
     t = np.linspace(0, 1, int(turns*18)); a = t*turns*2*np.pi
     ribbon(M, name, np.column_stack([c[0]+R*np.cos(a), c[1]+R*np.sin(a), h0+(h1-h0)*t]), r, mat, sides=8)
+
+def pony(u, v, h, cu=0, cv=0):
+    """Galoppierendes Pferd als 2D-Abstand (Hoehe h, Kopf bei -u)."""
+    P = [(-1.02, .40), (-.96, .30), (-.80, .34), (-.70, .26), (-.62, .04), (-.86, -.10), (-1.10, -.02), (-1.16, -.10), (-.92, -.22), (-.56, -.14), (-.30, -.16), (.10, -.10), (.34, -.20), (.62, -.40), (.92, -.44), (1.0, -.36), (.72, -.28), (.56, -.10), (.60, .06), (.86, -.02), (1.12, .16), (1.30, .12), (1.08, .28), (.80, .20), (.56, .26), (.10, .20), (-.26, .24), (-.48, .46), (-.70, .56), (-.78, .62), (-.82, .52)]
+    k = h/1.06; return poly((u-cu).astype(F), (v-cv).astype(F), rpoly([(a*k, b*k) for a, b in P], .03*k))
+
+def wheels(M, W, spots):
+    """W um jedes (cx, tag, spur, R) kopieren; caliper bleibt stehen."""
+    for cx, tag, tr, R in spots:
+        for p in W.parts:
+            for sgn, t in ((1, 'l'), (-1, 'r')):
+                v, n, f = p['v'].copy(), p['n'].copy(), p['f']
+                if sgn < 0: v[:, 1] *= -1; n[:, 1] *= -1; f = f[:, ::-1]
+                pre = 'hub_' if p['name'] == 'caliper' else 'wheel_'
+                M.parts.append(dict(name=f'{pre}{tag}{t}_{p["name"]}', mat=p['mat'], v=(v+np.array([cx, sgn*tr, R])).astype(F), n=n, f=f))

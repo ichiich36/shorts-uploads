@@ -5,3 +5,4 @@ models/*.png
 __pycache__/
 mix.wav
 voice_raw.wav
+mix_neu.wav
