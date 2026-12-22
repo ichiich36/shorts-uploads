@@ -10,8 +10,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 h1,h2,h3,h4,p,ol,ul,dl{margin:0;padding:0;list-style:none}img,video{display:block;object-fit:cover}
 .in{max-width:1360px;margin:auto;padding:0 var(--g) 48px}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 20px;flex-wrap:wrap;padding:18px 0 14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:18px 0 14px}
 h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}header p{font-size:15px;color:var(--mut)}header .off{color:var(--ink);font-weight:700}
+.ak{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}#neu{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:700}#neu svg{width:18px;flex:none}#neu:disabled{background:var(--soft);color:var(--mut);cursor:default}#neu.l svg{animation:dr 1.2s linear infinite}@keyframes dr{to{transform:rotate(1turn)}}#neut:empty{display:none}#neut{max-width:46ch}@media(prefers-reduced-motion:reduce){#neu.l svg{animation:none}}
 .h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:40px 0 14px}.h h2,.wo h2{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.h span{color:var(--mut);font-size:15px;text-align:right}
 /* 1 Kanäle: Karteikarten */
 .kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -59,7 +60,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;m
 #det{width:100%;height:auto;max-height:92dvh;margin:auto 0 0;border-radius:20px 20px 0 0}.z{grid-template-columns:40px 56px minmax(0,1fr) auto;gap:10px}}
 @media(min-width:1100px){.day{grid-auto-columns:minmax(118px,140px)}}
 </style></head><body>
-<div class="in"><header><h1>Kanäle</h1><p id="stand"></p></header>
+<div class="in"><header><h1>Kanäle</h1><p id="stand"></p><div class="ak"><button id="neu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg><span>Aktualisieren</span></button><p id="neut" role="status"></p></div></header>
 <div class="kan" id="kan"></div>
 <div class="h"><h2>Heute</h2><span id="cnt"></span></div><div class="day" id="day"></div>
 <div class="wo"><section><h2>Nächste Tage</h2><div class="tg" id="tage"></div></section><section><h2>Letzte 7 Tage</h2><p class="note">Views aller Videos seit <span id="seit"></span>, laut Buffer</p><div id="zahl"></div></section></div></div>
@@ -134,6 +135,16 @@ document.addEventListener('click',e=>{const t=e.target,f=t.closest('[data-film]'
  else if(f)spiel(f.dataset.film);
  else if(v){view=v.dataset.v;detail();$('det').querySelector('.on').focus({preventScroll:true})}
  else if(a){sel=a.dataset.a;view='plan';detail();$('det').showModal()}});
+ // Knopf: startet über den Connector des Betrachters den Lauf, der die Seite neu baut. Die offene Seite lädt die neue Version selbst.
+const LAUF='trig_01JpiDRes46ABomht6g2jDrv',SRV='Claude Code Remote',SELBST=' Schreib stattdessen „aktualisieren“ in den Thread „Kanal-Agenten steuern“.';
+const FEHL={cancelled:'Abgebrochen. Tipp noch einmal, wenn du aktualisieren willst.',rate_limited:'Gerade zu viele Anfragen. Versuch es in ein paar Minuten noch einmal.',server_unavailable:'Keine Antwort bekommen. Der Lauf kann trotzdem gestartet sein, warte kurz auf den neuen Stand.',upstream_error:'Keine klare Antwort bekommen. Der Lauf kann trotzdem gestartet sein, warte kurz auf den neuen Stand.'};
+const knopf=(l,t)=>{$('neu').disabled=l;$('neu').classList.toggle('l',l);$('neu').querySelector('span').textContent=l?'Läuft':'Aktualisieren';$('neut').textContent=t};
+$('neu').addEventListener('click',async()=>{knopf(true,'Wird gestartet. Falls Claude nach einer Erlaubnis fragt, bitte zustimmen.');
+ try{const m=await(window.claude?.use('mcp')??null);if(!m){knopf(false,'Der Knopf geht in dieser Ansicht nicht.'+SELBST);return}
+  await m.callTool(SRV,'fire_trigger',{trigger_id:LAUF},{staleTime:0});
+  knopf(true,'Plan und Views werden neu geholt. Das dauert ein paar Minuten, dann lädt die Seite von selbst neu.');
+  setTimeout(()=>knopf(false,'Noch kein neuer Stand. Vielleicht arbeitet Claude noch an etwas anderem oder das Nutzungslimit ist erreicht.'),12*6e4)
+ }catch(e){knopf(false,FEHL[e?.code]||'Das Starten hat nicht geklappt.'+SELBST)}});
 function alles(){kopf();kanaele();heute();tage();zahlen()}
 alles();
 setInterval(()=>{const n=jetzt();if(n==NOW)return;const vor=alle.filter(v=>v.t>NOW).length,d=H();NOW=n;if(d!=H()||alle.filter(v=>v.t>NOW).length!=vor)alles();else{kopf();const h=alle.filter(v=>v.t.startsWith(H()));[...$('day').children].forEach((b,i)=>{if(h[i]?.t>NOW)b.querySelector('em').textContent=bis(h[i].t)})}},15000);
