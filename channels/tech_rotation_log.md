@@ -33,3 +33,4 @@ Nächstes (zum Bauen für 23.12.): 5 Wasser (10:00), 9 Murmel (17:00), beide in 
 2026-12-22 | 10:30 YT, 17:00 TT+IG | Autovergleich 1: Land Cruiser 1960 vs heute | Vergleich_01_Land_Cruiser_1960_vs_Today.mp4 (main) | YT 6b2a38f183d86b2a4aecf114, TT 6b2a38f2d4200784d2d3bc9f, IG 6b2a38f3daea0103b5216334
 Bereit für 2026-12-23: noch nichts (baut der Thread „Autovergleich-Video mit echten Autos bauen“).
 22.12. 09:48: Ali will den Land Cruiser erst verbessert (detaillierte Close-up-Vergleiche), dann heute sofort posten. Alte Fassung aus Buffer gelöscht (YT/TT/IG). YouTube frühestens 22.12. 10:30 (letzter Upload 21.12. 10:20). Künftig 1 Post pro Tag, genauer Plan folgt mit Ali; täglicher Lauf pausiert bis dahin.
+2026-12-22 | 10:20 TT+IG, 10:30 YT | Autovergleich 1 v2: Land Cruiser 1960 vs heute (Motor-Close-ups 3D) | Vergleich_01_Land_Cruiser_1960_vs_Today.mp4 (main, v2) | TT 6b2a3ef52d3c6270e2bdb3fc, IG 6b2a3ef52d3c6270e2bdb436, YT 6b2a3ef3ab866dbb53eddec3
