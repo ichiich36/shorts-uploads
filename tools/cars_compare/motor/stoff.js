@@ -1,0 +1,10 @@
+// Materialien der Motorszenen, von allen Folgen benutzt
+import * as THREE from 'three'; import { materials } from '../auto.js';
+export const st = (c, r, m, x = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...x });
+const HOT = new THREE.Color(0xffa21a);
+export function mats(old) { const m = materials(0x2f8fb6, 0xf3f0e8), P = (c, x = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: .4, clearcoat: 1, clearcoatRoughness: .08, ...x });
+  Object.assign(m, { castold: st(0x868c90, .62, .45), castneu: st(0xc3c7c9, .45, .65), cut: st(0xc23a26, .55, .0), bluepaint: P(0x2a86ad), orangepaint: P(0xc8781c), alu2: st(0xbfc4c7, .42, .75), rust: st(0x7a5a48, .75, .35), brass: st(0xd9a441, .3, .9), copper: st(0xb8703a, .4, .8), paper: st(0xe9dcb4, .9, 0), oil: new THREE.MeshPhysicalMaterial({ color: 0xb8741a, roughness: .08, transparent: true, opacity: .72, depthWrite: false }), fuel: new THREE.MeshPhysicalMaterial({ color: 0xf0a51e, roughness: .06, transparent: true, opacity: .85, emissive: 0x8a4c00, emissiveIntensity: .4 }), dark: st(0x2b2f33, .55, .5) });
+  const hot = (c, r, me) => { const q = st(c, r, me); q.userData.c = q.color.clone(); return q; };
+  const mv = { crank: st(0x9aa0a5, .32, .85), rod: st(0xb4b9bd, .36, .85), piston: st(0xd5d8da, .34, .8), ring: st(0x3a3d40, .4, .8), steel: st(0xcfd3d6, .22, .95), alu: st(0xbfc4c7, .42, .75), dunkel: st(0x2b2f33, .55, .5), cam: hot(0xc9b48a, .28, .85), camA: hot(0xc9b48a, .28, .85), camB: hot(0xc9b48a, .28, .85), push: hot(0xd3d7da, .25, .9), rocker: hot(0xa9aeb2, .4, .8), vin: hot(0xb9cbd8, .25, .85), vex: hot(0xcdb9a8, .25, .85), ret: st(0x8c9196, .3, .9), spring: st(old ? 0x4e565c : 0x3b72a8, .35, .7), gear: st(0xb09a6c, .35, .85), chain: st(0x53585c, .35, .9), guide: st(0x23262a, .6, .1), vvt: st(0x8f959a, .3, .9), ceramic: st(0xf4f2ec, .3, .1), black: st(0x17191b, .5, .1), inj: hot(0x3f8f6e, .35, .4) };
+  return [m, mv]; }
+export const glow = (m, k) => { m.emissive.copy(HOT); m.emissiveIntensity = k * .85; m.color.copy(m.userData.c).lerp(HOT, k * .55); };

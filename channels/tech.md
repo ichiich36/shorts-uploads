@@ -8,6 +8,7 @@ Ali 22.12.: „lade ab jetzt auf tech nicht mehr die jetztigen videos sondern di
 - 1 Post pro Tag (genauer Plan wird mit Ali festgelegt; bis dahin plant der tägliche Lauf nichts selbst ein). Bisheriger Entwurf: TikTok + Instagram 17:00, YouTube nach QUALITAET.md Punkt 7 (24 h + 10 min, mehr als 60 min nach 10:00 → YouTube fällt an dem Tag aus).
 - Titel: „<Modell>: <Jahr> vs today 🚙 #shorts“, Caption mit Frage + #cars #carcomparison + Marke/Modell + #fyp #reels.
 - Stil: Englisch, Hochformat, etwa 70 s, Stimme Gemini Charon, keine Musik; Blau = damals, Orange = heute. Bauanleitung und Code: `tools/cars_compare/README.md`.
+- Vor dem Posten immer hochskalieren (Ali 22.12., TikTok-Qualität): `python3 tools/upload/hochskalieren.py <datei> videos/Vergleich_NN_<Modell>.mp4` → 1440x2560, schärfer, höhere Bitrate, unter 90 MB. Diese Datei einplanen.
 - Rate-Spiele (Format-Rotation, 2D und 3D) sind eingestellt und werden nicht mehr gepostet. Alles darunter ist Archiv.
 
 ---
