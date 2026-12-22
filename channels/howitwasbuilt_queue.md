@@ -4,6 +4,7 @@ Tägliche Aufgaben (seit 07.12.2026, Ali hat „Komplett automatisch“ gewählt
   danach die nächste Folge bauen (Handbuch + Kritik-Handbuch + tools/howitwasbuilt/lib/INDEX.md) und hier als „bereit“ eintragen.
 Sagt Ali „stopp“ oder hat Einwände zu einem Video, dieses nicht posten.
 Colosseum (02) und Great Wall (03) nur nach Alis Freigabe aufnehmen.
+**UMRÜSTUNG v2 (ab 22.12., Ali: Inhalt behalten, Animation viel besser):** Ein anderer Thread baut 21, 22 und 23 im neuen Look (tools/howitwasbuilt/lib/look/) als `videos/HowItWasBuilt_NN_<Thema>_v2.mp4` neu und meldet sich, wenn eine Folge geprüft ist. ep21–ep23 hier nicht anfassen. Der tägliche Lauf tauscht dann den noch NICHT gesendeten geplanten Post gegen die v2-Datei (gleiche Zeit, gleicher Titel und Text; erst den alten Post löschen oder per editPost ändern, dann prüfen, dass pro Netzwerk genau ein Post bleibt). Spätestens 2 h vor dem Termin, sonst läuft die alte Fassung. Bereits gesendete Posts nie neu posten.
 Video-URL ab Ep19: https://raw.githubusercontent.com/ichiich36/shorts-uploads/main/videos/<Datei> (bis Ep18: Branch claude/project-thread-ggqfu4)
 
 | Nr | Datei | Status | Titel | Beschreibung / Hashtags |
