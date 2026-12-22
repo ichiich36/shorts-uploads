@@ -61,6 +61,13 @@ def pony(u, v, h, cu=0, cv=0):
     P = [(-1.02, .40), (-.96, .30), (-.80, .34), (-.70, .26), (-.62, .04), (-.86, -.10), (-1.10, -.02), (-1.16, -.10), (-.92, -.22), (-.56, -.14), (-.30, -.16), (.10, -.10), (.34, -.20), (.62, -.40), (.92, -.44), (1.0, -.36), (.72, -.28), (.56, -.10), (.60, .06), (.86, -.02), (1.12, .16), (1.30, .12), (1.08, .28), (.80, .20), (.56, .26), (.10, .20), (-.26, .24), (-.48, .46), (-.70, .56), (-.78, .62), (-.82, .52)]
     k = h/1.06; return poly((u-cu).astype(F), (v-cv).astype(F), rpoly([(a*k, b*k) for a, b in P], .03*k))
 
+def vw(u, v, R, w=.13):
+    """Rundes VW-Zeichen als 2D-Abstand, Radius R."""
+    def st(a, b):
+        ax, ay, bx, by = a[0]*R, a[1]*R, b[0]*R, b[1]*R; dx, dy = bx-ax, by-ay; t = np.clip(((u-ax)*dx+(v-ay)*dy)/(dx*dx+dy*dy), 0, 1); return np.hypot(u-ax-t*dx, v-ay-t*dy)-w*R*.5
+    r = np.hypot(u, v); q = [st((-.40, .82), (0, .10)), st((.40, .82), (0, .10)), st((-.78, .36), (-.38, -.76)), st((-.38, -.76), (0, .02)), st((0, .02), (.38, -.76)), st((.38, -.76), (.78, .36))]
+    return np.minimum(np.maximum(np.minimum.reduce(q), r-R*.93), abs(r-R*.94)-w*R*.5)
+
 def wheels(M, W, spots):
     """W um jedes (cx, tag, spur, R) kopieren; caliper bleibt stehen."""
     for cx, tag, tr, R in spots:

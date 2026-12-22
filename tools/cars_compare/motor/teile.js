@@ -50,13 +50,18 @@ export function pushrodTrain(G, S, off, M) {
   const gx = .352, g1 = mesh(gear(.0477, 20, .016), M.gear, G), g2 = mesh(gear(.0953, 40, .016), M.gear, G); g1.position.x = gx; g2.position.set(gx, C.y, C.z); mesh(cylX(.014, .05), M.steel, G).position.set(gx - .01, C.y, C.z); const mesh0 = Math.atan2(C.z, C.y);
   return { it, cam, C, update(th) { cam.rotation.x = -th / 2; g1.rotation.x = th; g2.rotation.x = -th / 2 + mesh0 * 1.5 + PI + PI / 40 * 0; for (const q of it) { const L = liftAt(th, q.P), vl = L * lift * .95, pl = L * lift * ratio; q.v.position.y = -vl; q.s.scale.y = (ret - vl - seat) / .031; const ly = C.y + base + L * lift; q.lf.position.y = ly; const a = V3(0, ly + .030, C.z), an = L * lift * .95 / .032; q.ra.rotation.x = -an; const b = V3(0, tip - .004 + .036 * Math.sin(an) , qz); const m = a.clone().add(b).multiplyScalar(.5), d = b.clone().sub(a); q.pr.position.copy(m); q.pr.scale.y = d.length() / pushL; q.pr.rotation.x = Math.atan2(d.z, d.y); } } };
 }
-/** Kette um Raeder [y, z, r]; gibt eine Funktion(Laufweg) zurueck */
-export function chain(G, ord, cx, mat) {
+/** Aussenlinie um Raeder [y, z, r]: Laenge tot, Umfang als Punkte, at(Weg) -> [y, z, Winkel] */
+export function huelle(ord) {
   const hull = [], tang = (A, B) => { const d = V2(B[0] - A[0], B[1] - A[1]), L = d.length(), a = Math.atan2(d.y, d.x), b = Math.acos((A[2] - B[2]) / L), n = a - b; return [n, [A[0] + A[2] * Math.cos(n), A[1] + A[2] * Math.sin(n)], [B[0] + B[2] * Math.cos(n), B[1] + B[2] * Math.sin(n)]]; };
   const N3 = ord.length, T = ord.map((a, i) => tang(a, ord[(i + 1) % N3])); // Reihenfolge so, dass die Tangenten aussen liegen
   for (let i = 0; i < N3; i++) { const inn = T[(i + N3 - 1) % N3][0]; let a0 = inn, a1 = T[i][0]; while (a1 < a0) a1 += 2 * PI; if (a1 - a0 > 2 * PI) a1 -= 2 * PI; for (let k = 0; k <= 24; k++) { const a = a0 + (a1 - a0) * k / 24; hull.push(V2(ord[i][0] + ord[i][2] * Math.cos(a), ord[i][1] + ord[i][2] * Math.sin(a))); } } hull.push(hull[0].clone());
-  const len = [0]; for (let i = 1; i < hull.length; i++) len.push(len[i - 1] + hull[i].distanceTo(hull[i - 1])); const tot = len.at(-1), N = 2 * Math.round(tot / .0085 / 2), link = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.0030, .0062, 4, 10), mat, N * 2); link.castShadow = true; link.frustumCulled = false; G.add(link);
-  const at = s => { s = mod(s, tot); let i = 1; while (len[i] < s) i++; const u = (s - len[i - 1]) / (len[i] - len[i - 1] + 1e-9), a = hull[i - 1], b = hull[i]; return [a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, Math.atan2(b.y - a.y, b.x - a.x)]; }, m4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler();
+  const len = [0]; for (let i = 1; i < hull.length; i++) len.push(len[i - 1] + hull[i].distanceTo(hull[i - 1])); const tot = len.at(-1);
+  const at = s => { s = mod(s, tot); let i = 1; while (len[i] < s) i++; const u = (s - len[i - 1]) / (len[i] - len[i - 1] + 1e-9), a = hull[i - 1], b = hull[i]; return [a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, Math.atan2(b.y - a.y, b.x - a.x)]; }; return { tot, at };
+}
+/** Kette um Raeder [y, z, r]; gibt eine Funktion(Laufweg) zurueck */
+export function chain(G, ord, cx, mat) {
+  const { tot, at } = huelle(ord), N = 2 * Math.round(tot / .0085 / 2), link = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.0030, .0062, 4, 10), mat, N * 2); link.castShadow = true; link.frustumCulled = false; G.add(link);
+  const m4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler();
   return dist => { for (let i = 0; i < N; i++) { const [y, z, a] = at(i / N * tot + dist); E.set(a - PI / 2 * 0, 0, 0); Q.setFromEuler(E); for (const k of [0, 1]) { m4.compose(V3(cx + (k ? 1 : -1) * (i % 2 ? .0032 : .0058), y, z), Q, V3(.55, 1, 1)); link.setMatrixAt(i * 2 + k, m4); } } link.instanceMatrix.needsUpdate = true; };
 }
 /** Neuer Kopf: 2 Nockenwellen oben, Kette, 4 Ventile je Zylinder */

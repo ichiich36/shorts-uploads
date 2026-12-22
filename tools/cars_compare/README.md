@@ -86,3 +86,20 @@ SEITE=mustang.html node render.js <ordner> 0:2448    # Bilder, am besten in 4 Te
 * `welt2.js`: `kueste(R)` ist die Kuestenstrasse (Meer links bei z>0, Huegel mit Haeusern rechts bei z<0), `atelier(R, env)` das farbige Studio. Die alte Wueste und das beige Studio in `welt.js` bleiben nur fuer den Land Cruiser.
 * Farbwelt je Einstellung ueber `w: [...]` in `SH`: `alt` = Gelb (blaues Auto sticht heraus), `neu` = Tuerkis (oranges Auto sticht heraus), `beide` = Violett. Mit `['alt', 'beide', t0]` blendet sie ab t0 ueber.
 * Autos fuer die naechsten Folgen: bekannt und beliebt, fuer die meisten Menschen realistisch, keine Hypercars.
+
+## Folge 3: VW Golf 1974 gegen heute
+
+Ab hier liegt das Geruest (Buehne, Autos, Kamera, Schrift, Bild fuer Bild) in `folge.js`. Eine neue Folge braucht nur noch zwei Autos, zwei Motoren, `zeiten.json` und die Liste der Einstellungen; Vorlage ist `golf/film.js`.
+
+```
+python golf74.py; python golf24.py                   # Autos (Python mit bpy)
+python motoren_r4.py alt; python motoren_r4.py neu   # aufgeschnittene Guesse
+cd golf; python3 ../vo.py <ENV-Key> Charon; python3 zeiten.py; cd ..   # Stimme (1 Aufruf); Rauschen am Ende abschneiden -> golf/voice.wav
+python3 golf/ton.py
+SEITE=golf.html node render.js <ordner> 0:2439       # in 4 Teilen parallel
+```
+
+* `motor/r4.js`: Zahnriemen (`belt`), eine Nockenwelle mit Tassenstoesseln (1974), zwei Nockenwellen mit verschiebbaren Nockenstuecken (`shift` 0 bis 1 schaltet Zylinder 2 und 3 ab), Turbine mit verstellbaren Leitschaufeln (`vtg`). `look_r4.html` zeigt die Motoren einzeln.
+* `vw(u, v, R)` in `teile.py` ist das runde Zeichen als 2D-Abstand.
+* Fakten: Golf I 1.5: 3723 x 1610 x 1410 mm, 1471 cm3, 76,5 x 80 mm, 70 PS, 160 km/h (auto-data.net); Gewicht je nach Quelle 750 kg (auto-data.net) oder 805 kg (autoexpress.co.uk), deshalb "about 800" und "more than 450 kilos heavier". Golf VIII 1.5 TSI: 4282 x 1789 x 1483 mm, 1274 kg, 1498 cm3, 74,5 x 85,9 mm, 150 PS (auto-data.net). Zylinder 2 und 3 schalten bei wenig Last ab, Ventile bleiben ueber Nullnocken auf Schiebestuecken zu, Einspritzung und Zuendung aus (volkswagen-newsroom.com 6695 und 8064, MTZ 01/2023). Zahnriemen: VW SSP 821223. Alter Motor mit Ein- und Auslass auf derselben Seite: Wikipedia EA827 (Querstrom erst ab 1995). C-Saeule als Merkmal seit dem ersten Golf: volkswagen-newsroom.com 5618.
+* In den Posttext "Not affiliated with Volkswagen".
