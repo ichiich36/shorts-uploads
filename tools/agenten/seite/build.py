@@ -2,14 +2,14 @@
 """Baut die Live-Seite „Kanal-Agenten“ (Artifact 3fbee72e-11ac-49b1-8151-e4defff28f0b) neu.
   python3 tools/agenten/seite/build.py /home/user/agenten-seite
 Aufbau (Ali 22.12.2026): 1. Kanäle als Karteikarten mit festem Bild (karten/, siehe karten.sh), 2. Heute nur mit Bildern,
-3. Nächste Tage + letzte 7 Tage. Vorschau-Videos laufen erst, wenn ein Kanal geöffnet ist (sonst ruckelt die Seite).
-Holt Plan, Status, Views und Links aus Buffer, rechnet die Videos klein und schreibt index.html + v/*.mp4:
-  v/<name>-k.mp4 = 8 s stumme Vorschau, v/<name>-v.mp4 = ganzes Video mit Ton (360 px breit).
+3. Nächste Tage + letzte 7 Tage. Kein Video läuft von allein, es startet erst nach dem Tippen auf Play (sonst ruckelt die Seite).
+Holt Plan, Status, Views und Links aus Buffer, rechnet die Videos klein und schreibt index.html + v/:
+  v/<name>.jpg = Standbild, v/<name>-v.mp4 = ganzes Video mit Ton (360 px breit), v/karte-<kanal>-<md5>.jpg = Kartenbild.
 Fertige Dateien werden wiederverwendet (Name enthält die Größe des Originals, neue Fassung = neue Datei).
 Texte, Farben, Titel-Korrekturen („titel“) und Bild-Sekunden („bild_sek“) stehen in agenten.json.
 Am Ende stehen in dateien.json alle Dateien für publish_files (mode "replace", base_version von get_artifact).
 """
-import base64, datetime as dt, hashlib, json, os, re, subprocess, sys
+import datetime as dt, hashlib, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 D = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(D, "..", "..", ".."))
@@ -40,6 +40,12 @@ def ff(*args):
     return subprocess.run(["ffmpeg", "-v", "error", "-y", *args], capture_output=True)
 
 
+def bild(name, daten):
+    f = f"v/{name}-{hashlib.md5(daten).hexdigest()[:6]}.jpg"
+    open(os.path.join(OUT, f), "wb").write(daten)
+    return f
+
+
 def medien(auftrag):
     datei, url, kanal = auftrag
     lokal = os.path.join(ROOT, "videos", datei)
@@ -52,17 +58,16 @@ def medien(auftrag):
     out = {}
     r = ff("-ss", str(sek), "-i", lokal, "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "4", "-f", "mjpeg", "-")
     if r.stdout:
-        out["b"] = "data:image/jpeg;base64," + base64.b64encode(r.stdout).decode()
-    enc = ["-c:v", "libx264", "-preset", "fast", "-pix_fmt", "yuv420p", "-vf", "scale=360:-2,fps=24", "-movflags", "+faststart", "-f", "mp4"]
-    for art, vor, nach in (("k", ["-t", "8"], ["-an", "-crf", "31"]), ("v", [], ["-crf", "31", "-c:a", "aac", "-ac", "1", "-b:a", "48k"])):
-        ziel = os.path.join(VD, f"{name}-{art}.mp4")
-        if not os.path.exists(ziel):
-            r = ff(*vor, "-i", lokal, *enc, *nach, ziel + ".teil")
-            if r.returncode:
-                print(f"{datei}: {r.stderr.decode()[:200]}", file=sys.stderr)
-                continue
-            os.replace(ziel + ".teil", ziel)
-        out[art] = f"v/{name}-{art}.mp4"
+        out["b"] = bild(name, r.stdout)
+    ziel = os.path.join(VD, name + "-v.mp4")
+    if not os.path.exists(ziel):
+        r = ff("-i", lokal, "-c:v", "libx264", "-preset", "fast", "-crf", "31", "-pix_fmt", "yuv420p", "-vf", "scale=360:-2,fps=24",
+               "-c:a", "aac", "-ac", "1", "-b:a", "48k", "-movflags", "+faststart", "-f", "mp4", ziel + ".teil")
+        if r.returncode:
+            print(f"{datei}: {r.stderr.decode()[:200]}", file=sys.stderr)
+            return datei, out
+        os.replace(ziel + ".teil", ziel)
+    out["v"] = f"v/{name}-v.mp4"
     return datei, out
 
 
@@ -114,7 +119,7 @@ for a in CFG["agents"]:
             auftraege[e["i"]] = (e["i"], e["_u"], a["id"])
     for e in a["v"]:
         del e["_u"], e["_z"]
-    a["bild"] = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(D, "karten", a["id"] + ".jpg"), "rb").read()).decode()
+    a["bild"] = bild("karte-" + a["id"], open(os.path.join(D, "karten", a["id"] + ".jpg"), "rb").read())
     a["ideen"] = [] if a.get("ideen_aus") else ideen(a["id"])
 
 if fehler:  # lieber die alte Seite stehen lassen als eine halbe zeigen
@@ -122,7 +127,7 @@ if fehler:  # lieber die alte Seite stehen lassen als eine halbe zeigen
 with ThreadPoolExecutor(2) as ex:
     med = dict(ex.map(medien, auftraege.values()))
 groesse = lambda f: os.path.getsize(os.path.join(OUT, f))  # noqa: E731
-summe = sum(groesse(m["k"]) for m in med.values() if "k" in m)
+summe = sum(groesse(b) for b in [a["bild"] for a in CFG["agents"]] + [m["b"] for m in med.values() if "b" in m])
 for datei in sorted(med, key=lambda d: min(e["t"] for a in CFG["agents"] for e in a["v"] if e["i"] == d)):
     m = med[datei]
     if "v" in m and summe + groesse(m["v"]) > GRENZE:
@@ -135,9 +140,9 @@ js = lambda o: json.dumps(o, ensure_ascii=False).replace("<", "\\u003c")  # noqa
 s = open(os.path.join(D, "tpl.html")).read()
 s = s.replace("__DATA__", js({"stand": jetzt.strftime("%Y-%m-%dT%H:%M"), "agents": CFG["agents"], "aufgaben": CFG["aufgaben"]})).replace("__MEDIEN__", js(med))
 open(os.path.join(OUT, "index.html"), "w").write(s)
-nutzt = ["index.html"] + sorted(m[k] for m in med.values() for k in "kv" if k in m)
+nutzt = ["index.html"] + sorted([a["bild"] for a in CFG["agents"]] + [m[k] for m in med.values() for k in "bv" if k in m])
 for f in os.listdir(VD):
     if "v/" + f not in nutzt:
         os.remove(os.path.join(VD, f))
 json.dump([{"as": f, "path": os.path.join(OUT, f)} for f in nutzt], open(os.path.join(OUT, "dateien.json"), "w"), indent=0)
-print("ok", OUT, len(nutzt), "Dateien,", summe // 2**20, "MiB Videos")
+print("ok", OUT, len(nutzt), "Dateien,", summe // 2**20, "MiB")

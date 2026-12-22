@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanal-Agenten</title>
-<meta name="claude:search" content="Übersicht für sechs Video-Kanäle. Oben zeigt jede farbige Karteikarte einen Kanal mit Bild, Uhrzeit des nächsten Videos, Stand für morgen und Views. Darunter alle Videos von heute, die nächsten Tage und die Zahlen der letzten 7 Tage. Antippen öffnet Vorschau-Videos, Plan, Aufgaben und Handbuch oder spielt ein Video ab. Auch: Agenten-Seite, Content-Kalender, Posting-Plan.">
+<meta name="claude:search" content="Übersicht für sechs Video-Kanäle. Oben zeigt jede farbige Karteikarte einen Kanal mit Bild, Uhrzeit des nächsten Videos, Stand für morgen und Views. Darunter alle Videos von heute, die nächsten Tage und die Zahlen der letzten 7 Tage. Antippen öffnet Videos, Plan, Aufgaben und Handbuch oder spielt ein Video ab. Auch: Agenten-Seite, Content-Kalender, Posting-Plan.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#141518,#f3f3f1);--mut:light-dark(#5d6067,#a9acb3);--line:light-dark(#e3e4e6,#2c2e33);--soft:light-dark(#f1f2f3,#1d1f23);--bad:light-dark(#b3151b,#ff8b8b);--g:max(16px,3vw)}
@@ -80,13 +80,9 @@ const next=a=>a.v.find(v=>v.t>NOW),am=(a,d)=>a.v.filter(v=>v.t.startsWith(d));
 const alle=A.flatMap(a=>a.v.map(v=>({...v,a}))).sort((x,y)=>x.t<y.t?-1:1);
 const views=v=>{const z=Object.values(v.n).map(n=>n[2]).filter(x=>x!=null);return z.length?z.reduce((x,y)=>x+y,0):null};
 const kaputt=v=>Object.entries(v.n).filter(([,z])=>z[1]=='error').map(([n])=>NETZ[n]);
-// laufende Vorschau; das ganze Video startet beim Antippen
-const film=(v,um='button')=>{const m=pics(v);return`<${um} class="film" ${um=='button'?`aria-label="${esc(v.h)} abspielen"`:''} data-film="${esc(v.i)}">${m.b?`<img src="${m.b}" alt="">`:''}${m.k?`<video data-k="${m.k}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>`:''}</${um}>`};
+// nur ein Bild; das Video lädt und startet erst beim Antippen
+const film=(v,um='button')=>{const m=pics(v);return`<${um} class="film" ${um=='button'?`aria-label="${esc(v.h)} abspielen"`:''} data-film="${esc(v.i)}">${m.b?`<img src="${m.b}" alt="" loading="lazy" decoding="async">`:''}</${um}>`};
 const datei={};const hole=u=>datei[u]??=fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))).catch(e=>{delete datei[u];throw e});
-const ruhig=matchMedia('(prefers-reduced-motion: reduce)');
-const auge=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:an})=>{v.an=an;if(!an||ruhig.matches){v.pause();return}
- hole(v.dataset.k).then(u=>{if(!v.src)v.src=u;v.muted=true;if(v.an&&!document.querySelector('#pl[open]'))v.play().catch(()=>{})}).catch(()=>v.remove())}),{threshold:.25});
-const schau=e=>e.querySelectorAll('video[data-k]').forEach(v=>auge.observe(v)),setz=(e,h)=>{e.querySelectorAll('video[data-k]').forEach(v=>auge.unobserve(v));e.innerHTML=h;schau(e)};
 
 function kopf(){const f=A.filter(a=>!am(a,plus(H(),1)).length).map(a=>a.name),alt=(new Date(NOW+'Z')-new Date(D.stand+'Z'))/36e5>30;
  $('stand').innerHTML=`${f.length?`<span class="off">Für morgen fehlt noch: ${esc(f.join(', '))}</span>`:'<span class="off">Für morgen ist alles fertig</span>'}<br>Stand ${tag(D.stand)} ${hm(D.stand)} Uhr${alt?', der Plan ist über einen Tag alt':''}`}
@@ -120,15 +116,15 @@ function detail(){const a=A.find(a=>a.id==sel),ab=a.v.filter(v=>v.t>=H()||Object
  aufgaben:()=>`${a.ideen.length?`<h4>Nächste Ideen</h4><ul class="tx">${a.ideen.map(i=>`<li><b>${esc(i)}</b></li>`).join('')}</ul>`:''}<h4>Das macht der Agent</h4><ul class="tx">${D.aufgaben.map(t=>`<li><b>${esc(t[0])}</b>${esc(t[2])}</li>`).join('')}</ul>`,
  handbuch:()=>`<dl>${[['Inhalt',a.inhalt],['Look',a.look],['Stimme',a.stimme],['Konten',a.konten],['Uhrzeit',a.uhr]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><h4>Handbücher auf GitHub</h4><div class="gh">${a.hb.map(link).join('')}</div>`}[view]();
  $('det').style.setProperty('--c',a.hex);
- setz($('det'),`<div class="ph"><div><h2>${esc(a.name)}</h2><p>${esc(a.show)}</p></div>${X}</div><div class="pb"><div class="bt">${[['plan','Plan'],['aufgaben','Aufgaben'],['handbuch','Handbuch']].map(([k,n])=>`<button data-v="${k}" class="${k==view?'on':''}" aria-pressed="${k==view}">${n}</button>`).join('')}</div>${b}</div>`);$('det').scrollTop=0}
+ $('det').innerHTML=`<div class="ph"><div><h2>${esc(a.name)}</h2><p>${esc(a.show)}</p></div>${X}</div><div class="pb"><div class="bt">${[['plan','Plan'],['aufgaben','Aufgaben'],['handbuch','Handbuch']].map(([k,n])=>`<button data-v="${k}" class="${k==view?'on':''}" aria-pressed="${k==view}">${n}</button>`).join('')}</div>${b}</div>`;$('det').scrollTop=0}
 const X='<button class="x" data-x aria-label="Schließen"><svg viewBox="0 0 20 20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button>';
 function spiel(i){const v=alle.find(v=>v.i==i),m=pics(v),p=$('pl'),l=Object.values(v.n).find(z=>z[3]);
- p.innerHTML=`<div class="bild">${m.b?`<img src="${m.b}" alt="">`:''}<div class="lad" role="status">${m.v?'Video lädt':'Dieses Video gibt es hier nur als Vorschau'}</div></div><div class="fu"><div><h2>${esc(v.h)}${teil(v)}</h2><p>${esc(v.a.name)}, ${tag(v.t)} ${hm(v.t)}${l?` <a href="${esc(l[3])}" target="_blank" rel="noopener">Post öffnen</a>`:''}</p></div>${X}</div>`;
- document.querySelectorAll('video[data-k]').forEach(x=>x.pause());p.showModal();const q=m.v||m.k;if(!q)return;
- const e=document.createElement('video');e.controls=e.playsInline=true;e.loop=!m.v;
- hole(q).then(u=>{if(!p.open||!p.querySelector('.lad'))return;e.src=u;p.querySelector('.bild').append(e);e.play().catch(()=>{})}).catch(()=>{const s=p.querySelector('.lad');if(s)s.textContent='Das Video konnte nicht geladen werden. Schließ es und tipp noch einmal.'})}
-$('det').addEventListener('close',()=>setz($('det'),''));
-$('pl').addEventListener('close',()=>{$('pl').innerHTML='';document.querySelectorAll('video[data-k]').forEach(v=>v.an&&v.src&&!ruhig.matches&&v.play().catch(()=>{}))});
+ p.innerHTML=`<div class="bild">${m.b?`<img src="${m.b}" alt="">`:''}<div class="lad" role="status">${m.v?'Video lädt':'Dieses Video gibt es hier nur als Bild'}</div></div><div class="fu"><div><h2>${esc(v.h)}${teil(v)}</h2><p>${esc(v.a.name)}, ${tag(v.t)} ${hm(v.t)}${l?` <a href="${esc(l[3])}" target="_blank" rel="noopener">Post öffnen</a>`:''}</p></div>${X}</div>`;
+ p.showModal();if(!m.v)return;
+ const e=document.createElement('video');e.controls=e.playsInline=true;
+ hole(m.v).then(u=>{if(!p.open||!p.querySelector('.lad'))return;e.src=u;p.querySelector('.bild').append(e);e.play().catch(()=>{})}).catch(()=>{const s=p.querySelector('.lad');if(s)s.textContent='Das Video konnte nicht geladen werden. Schließ es und tipp noch einmal.'})}
+$('det').addEventListener('close',()=>$('det').innerHTML='');
+$('pl').addEventListener('close',()=>{$('pl').innerHTML=''});
 document.addEventListener('click',e=>{const t=e.target,f=t.closest('[data-film]'),v=t.closest('[data-v]'),a=t.closest('[data-a]');
  if(t.closest('[data-x]')||t.matches('dialog'))t.closest('dialog').close();
  else if(t.closest('a'))return;
