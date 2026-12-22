@@ -1,3 +1,16 @@
+# TECH-KANAL = AUTOVERGLEICHE (ab 22.12.2026, gilt vor allem anderen in dieser Datei)
+
+Ali 22.12.: „lade ab jetzt auf tech nicht mehr die jetztigen videos sondern die auto vergleich videos hoch. es ist perfekt geworden. nur motor ist sehr simple aufgebaut, kannst es so lassen, aber mache dann closeup vergleiche wo du es dann detalierter darstellst. kannst es wenn es gar nicht geht 2 d darstellen.“
+
+- Inhalt: ein Automodell früher gegen heute (Beispiel und Maßstab: `videos/Vergleich_01_Land_Cruiser_1960_vs_Today.mp4`), echte, erkennbare Autos, Stimme, etwa 60–75 s.
+- Motor/Technik: Nahaufnahmen im Vergleich, detaillierter als im Land-Cruiser-Video; notfalls 2D.
+- Gebaut werden die Folgen im Thread „Autovergleich-Video mit echten Autos bauen“; Dateien `videos/Vergleich_NN_<Modell>.mp4` auf main, Stand in `/mnt/project-files/tech-kanal/rotation/LOG.md` („Bereit für <Datum>“).
+- Einplanen macht der tägliche Tech-Lauf: TikTok + Instagram 17:00, YouTube nach QUALITAET.md Punkt 7 (24 h + 10 min, mehr als 60 min nach 10:00 → YouTube fällt an dem Tag aus).
+- Titel: „<Modell>: <Jahr> vs today 🚙 #shorts“, Caption mit Frage + #cars #carcomparison + Marke/Modell + #fyp #reels.
+- Rate-Spiele (Format-Rotation, 2D und 3D) sind eingestellt und werden nicht mehr gepostet. Alles darunter ist Archiv.
+
+---
+
 # Tech – FORMAT-ROTATION (10 Physik-Formate, leise Geräusche) – Kanal-Handbuch
 
 > **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**

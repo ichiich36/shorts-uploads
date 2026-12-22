@@ -28,3 +28,7 @@ Runde 1 der Rotation ist komplett. Ab jetzt von vorn mit neuen Varianten (andere
 
 Heute (22.12.) ist alles eingeplant. Der Lauf um 7:41 baut nur noch die Folgen für den 23.12.
 Nächstes (zum Bauen für 23.12.): 5 Wasser (10:00), 9 Murmel (17:00), beide in 3D.
+
+**22.12. 09:45: Tech wird zum Autovergleich-Kanal (Ali).** Domino und Plinko vom 22.12. wurden vor dem Posten aus Buffer gelöscht, Wasser/Murmel 3D gestoppt.
+2026-12-22 | 10:30 YT, 17:00 TT+IG | Autovergleich 1: Land Cruiser 1960 vs heute | Vergleich_01_Land_Cruiser_1960_vs_Today.mp4 (main) | YT 6b2a38f183d86b2a4aecf114, TT 6b2a38f2d4200784d2d3bc9f, IG 6b2a38f3daea0103b5216334
+Bereit für 2026-12-23: noch nichts (baut der Thread „Autovergleich-Video mit echten Autos bauen“).
