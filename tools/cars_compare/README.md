@@ -80,3 +80,9 @@ SEITE=mustang.html node render.js <ordner> 0:2448    # Bilder, am besten in 4 Te
 * Export: Master mit CRF 15 ohne feste Bitrate (TikTok-Upload skaliert auf 1440x2560 hoch, niedrige Bitrate faellt dort auf).
 * Fakten: 1965 Fastback 181,6 in lang, 2756 lb, 289 cu in V8 mit 225 PS (Brutto-Angabe von damals); 2024 GT 189,4 in, 3731 lb, 5,0 l mit 480 PS (netto). Quellen: Ford Technical Specs 2024, over-drive-magazine.com, encycarpedia.com, en.wikipedia.org (Ford small block), hpacademy.com. Der Vergleich brutto/netto ist fuer den Alten geschmeichelt, "more than twice" stimmt also erst recht.
 * Marken: nur zur Bezeichnung des Autos nutzen, nie als Kanallogo; in den Posttext "Not affiliated with Ford".
+
+### Hintergruende (Wunsch von Ali, Standard ab Folge 2)
+
+* `welt2.js`: `kueste(R)` ist die Kuestenstrasse (Meer links bei z>0, Huegel mit Haeusern rechts bei z<0), `atelier(R, env)` das farbige Studio. Die alte Wueste und das beige Studio in `welt.js` bleiben nur fuer den Land Cruiser.
+* Farbwelt je Einstellung ueber `w: [...]` in `SH`: `alt` = Gelb (blaues Auto sticht heraus), `neu` = Tuerkis (oranges Auto sticht heraus), `beide` = Violett. Mit `['alt', 'beide', t0]` blendet sie ab t0 ueber.
+* Autos fuer die naechsten Folgen: bekannt und beliebt, fuer die meisten Menschen realistisch, keine Hypercars.
