@@ -23,12 +23,12 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [ ] „Was passiert, wenn …“-Folgen (… du nicht schläfst, … du Gänsehaut bekommst)
 - [ ] Körper-Rekorde und Kuriositäten als Zwischenformat
 - [ ] Quellen-Liste im Kommentar anpinnen, stärkt Vertrauen
-- [ ] Gänsehaut – „A leftover from when we had fur“ – Why Do You Get Goosebumps? (Quelle: Was-passiert-wenn-Reihe)
+- [x] (Teil 17) Gänsehaut – „A leftover from when we had fur“ – Why Do You Get Goosebumps? (Quelle: Was-passiert-wenn-Reihe)
 - [ ] Schluckauf – „Your diaphragm glitches“ – Why Do You Get Hiccups? (Quelle: Alltagsfrage)
 - [ ] Gähnen – „Contagious even in dogs“ – Why Is Yawning Contagious? (Quelle: Kuriosität)
 - [ ] Kälte-Zittern – „Shivering burns energy like a workout“ – Why Do You Shiver? (Quelle: Saison Winter)
 - [ ] Kein Schlaf – „After 24 h you act drunk“ – What Happens If You Don't Sleep? (Quelle: Ideen-Vorrat)
-- [ ] Zunge – „No two tongue prints are the same“ – How Your Tongue Tastes (Quelle: Sinne-Serie nach Teil 12 Ohr)
+- [x] (Teil 16) Zunge – „No two tongue prints are the same“ – How Your Tongue Tastes (Quelle: Sinne-Serie nach Teil 12 Ohr)
 - [ ] Nase – „You can smell a trillion scents“ – How Your Nose Works (Quelle: Sinne-Serie)
 
 ## Wochen-Erkenntnisse (neueste oben)

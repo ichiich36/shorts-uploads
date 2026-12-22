@@ -24,7 +24,7 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [ ] Kommentar-Quest: Zuschauer wählen das nächste Level-Thema
 - [ ] Ransomware-Boss – „Your files, locked for ransom“ – Boss Fight: Ransomware (Quelle: Ideen-Vorrat)
 - [ ] Cookies – „Why every site asks you“ – What Cookies Really Do (Quelle: Alltagsfrage)
-- [ ] RAM vs Speicher – „Your desk vs your shelf“ – RAM vs Storage (Quelle: CPU-Folge 20.12.)
+- [x] (IT 09) RAM vs Speicher – „Your desk vs your shelf“ – RAM vs Storage (Quelle: CPU-Folge 20.12.)
 - [ ] Phishing – „Spot the fake in 3 seconds“ – Boss Fight: Phishing (Quelle: Passwort-Folge 18.12.)
 - [ ] VPN – „A secret tunnel through the kingdom“ – What a VPN Does (Quelle: HTTPS-Folge)
 - [ ] QR-Code – „A pixel maze your phone reads“ – How QR Codes Work (Quelle: Alltag)
