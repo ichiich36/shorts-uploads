@@ -148,6 +148,15 @@ Die Figur liegt in `../cars_look/dummy.js` (hier als Verknuepfung `dummy.js`). I
 * Mischung: `ton_ende.py` (`klar` hebt die Konsonanten, `fertig` bringt auf -14 LUFS). Kein `loudnorm` mehr, das hat stark begrenzt.
 * Stimme in einem fertigen Video tauschen, ohne neu zu rendern: `stimme_tauschen.py`. Die Untertitel laufen dann im Schnitt 0,2 s vor, an einzelnen Stellen mehr.
 
+## Orte und Garagen passend zum Auto (Ali, 22.12.2026)
+
+Tiefgarage und Palmenstrasse gefallen Ali nicht mehr. Golf, Mustang, BMW und Mini bleiben so, **ab der Folge fuer den 26.12.** gilt: Fahrt und Garage passen zum Herkunftsland, den Ort waehlt Claude.
+
+* `orte.js`: `ort(R, 'de' | 'usa' | 'jp' | 'cn' | 'uk' | 'wueste')`, gleiche Schnittstelle wie `kueste()`. Gelaendewagen fahren in der Wueste (`wueste`).
+* `garage.js` mit `garage_land.js`: `garage(R, land, schrift, ortSzene)`. Durch das offene Tor sieht man den Ort, deshalb die Ort-Szene vor den Autos bauen und uebergeben.
+* Vorher `await schriften()` und die Schriften aus `orte.html` einbinden, sonst fehlen japanische und chinesische Zeichen.
+* Pruefbilder: `orte.html?ort=jp&garage=jp&autos=lc`, dann `window.shot(...)` (siehe `orte_probe.js`).
+
 ## Spaltmasse und Luecken (Pflicht vor jedem Rendern)
 Beim Land Cruiser stand in der Szene "LONGER" eine grosse Luecke in der Motorhaube. Deshalb fuer jede neue Folge:
 - Beide Autos geschlossen von schraeg vorn, hinten, seitlich und von oben ansehen (`look.js`). Haube, Tueren und Klappe muessen buendig sitzen, Fugen duerfen nicht offen enden.
