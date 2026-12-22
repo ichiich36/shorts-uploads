@@ -10,6 +10,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 22.12. Ep27 Golden Gate Bridge (3D): Frage-Hook „NEVER DONE PAINTING?“ mit Rost am Turm im Abendnebel ab Bild 0, Frachter und Sturm am Steg, Fender im Schnitt leer gepumpt, Kabel-Querschnitt mit 27.572 Drähten, Netz mit fallendem Arbeiter, Karte mit Pazifik, Bucht, San Francisco und Marin.
 - 22.12. Ep26 Hoover Dam (3D): Hook „125 YEARS TO COOL“ mit glühendem Damm ab Bild 0, jeder Satz eine Szene (Tunnel im Schnitt, Fangdamm, Kletterer am Seil, 20-t-Kübel, glühende Blöcke, Kühlrohre warm/kalt, Fugen), Karte mit beschriftetem Pazifik und Nevada/Arizona.
 - 22.12. Ep24 Neuschwanstein: erste neue Folge direkt im Look v3 (Lichtstimmung je Szene, weiche Übergänge, gefüllter Vordergrund), Hook mit Wendung im ersten Satz („looks medieval … skeleton of steel“) und Röntgenblick auf das Stahlgerüst, Karte endet mit Adria-Küste im Bild, damit klar Land zu sehen ist.
 - 21.12. Ep23 Ellora Caves: Zuschauerwunsch umgesetzt, Hook „34 TEMPLES. ZERO BRICKS.“ ab Bild 0, Felswand mit Fassaden statt gebauter Mauern, Tafel „Bauen fügt hinzu, Meißeln nimmt weg“, Kailasa als drei Gräben von oben; 3 Fehler im 40-Bild-Raster gefunden und per Clip-Splice behoben (Kartenlabel, schwebende Mönche, Zahlen unter Untertiteln).
@@ -32,7 +33,7 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [ ] Karten-Einblendung als wiederkehrendes Markenzeichen im Thumbnail testen
 - [ ] Burj Khalifa – „828 m, and the top sways 1.5 m in the wind“ – How the Burj Khalifa Was Built (Quelle: Kommentar-Wunsch-Beispiel, Top-Bauwerk weltweit)
 - [x] (Ep25, 24.12., erste 3D-Folge, Stil von Ali bestätigt) Panamakanal – „Ships climb 26 m over a mountain, using only rain“ – How the Panama Canal Was Built (Quelle: Megaprojekt, passt zu Aquädukt-Erfolg)
-- [ ] Golden Gate Bridge – „The paint job never ends“ – How the Golden Gate Bridge Was Built (Quelle: Trend Brücken, Eiffel-Erfolg Stahlbau)
+- [x] (Ep27, 26.12., 3D) Golden Gate Bridge – „The paint job never ends“ – How the Golden Gate Bridge Was Built (Quelle: Trend Brücken, Eiffel-Erfolg Stahlbau)
 - [x] (Ep26, 25.12., 3D) Hoover Dam – „The concrete would still be cooling today without pipes“ – How the Hoover Dam Was Built (Quelle: Pantheon-Beton-Thema)
 - [ ] Kolosseum – „50,000 people out in 15 minutes“ – How the Colosseum Was Built (Quelle: Rom-Themen laufen, Pantheon/Aquädukt)
 - [ ] Sagrada Família – „Started in 1882, still not finished“ – Mini-Serie Unfertige Bauwerke Teil 1 (Quelle: Ideen-Vorrat)

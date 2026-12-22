@@ -66,3 +66,20 @@ Kartenausschnitt: `node mkmap.mjs node_modules/world-atlas/land-10m.json map_lan
 - 4 Tunnel, 56 ft ausgebrochen, 50 ft (15 m) nach Auskleidung, zusammen fast 16.000 ft, Umleitung ab 14.11.1932: usbr.gov/lc/hooverdam/faqs/tunlfaqs.html
 - 221,4 m hoch, 200 m Fuß, über 937 km Kühlrohr, Kübel etwa 20 short tons voll, Übergabe 1.3.1936 mehr als zwei Jahre früh, Beton wird laut Kernproben von 1995 weiter langsam fester, Lake Mead größter Stausee der USA (voll): en.wikipedia.org/wiki/Hoover_Dam
 - Vereinfacht: Säulen 16 m statt bis 15 m, Kübel doppelt so groß gezeichnet, Seilbahn nur ein Seil, Kälteanlage neben dem Block statt am Fluss.
+
+## Folge 27 (Golden Gate Bridge) – was neu ist
+- `ep27/worlds.js`: `bridgeWorld(R, mood)` – Meerenge mit Hängebrücke (1 Einheit = 4 m, Brückenachse = z, Südturm z 0, Nordturm z 320). Parameter: `tw` (Türme wachsen in 10 Abschnitten, Kran oben), `deck` (Fahrbahn wird von den Türmen nach außen gebaut), `hang`, `cab`/`wire` (Kabel per DrawRange), `cw` (Laufsteg), `wheel:[u,u]` (Spinnräder), `net`, `men` (mit `rope` = Bootsmannsstuhl), `paint` (Rostflecken werden orange), `fog`.
+- `fenderWorld(R, mood, z0)`: Steg aus Abschnitten (`hit` Frachter, `storm` reißt ihn weg), Fender-Ring (`ring`, Wasser innen `inLv`, Schnitt mit z0 = FZ), Taucher mit Luftschlauch, Sprengstaub, Gezeitenstrom, Regen. `cableWorld(R)`: 61 Stränge, Drahtenden als Canvas-Textur, Presse (`press`), Erdkugel mit drei Drahtschlingen (`loops`).
+- Karte für Buchten: 1000 Einheiten pro Grad, Brücke als orange Linie mit beiden Enden auf Land. `lab()` und `dim()` rücken Schilder vom Bildrand ein.
+- In film.js darf `w` eine Funktion von t sein (Weltwechsel mitten im Satz, z. B. Sturm).
+- Stimme zu langsam (86 s für 224 Wörter): lange Pausen per silencedetect + `aselect` auf 0,42 s gekürzt, statt neu anzufragen → 77,9 s.
+- Rendern: etwa 50 Bilder pro Minute mit 4 Prozessen (Nebel und große Wasserflächen), 78 s ≈ 50 min, die ersten Minuten langsamer (jeder Prozess baut alle Welten).
+- ton.py: Pegelmesser mit `np.maximum(…, 0)` vor `sqrt`, sonst kommt bei leisen Stellen NaN heraus.
+
+## Quellen Folge 27
+- Baubeginn 5.1.1933, Eröffnung Mai 1937, Hauptspannweite 4.200 ft, Türme 746 ft über dem Wasser, 27.572 Drähte je Kabel, Kabel 36 3/8 in: goldengate.org/exhibits/facts-and-figures-about-the-bridge
+- Steg 1.100 ft vom Ufer, 1933 von einem Frachter gerammt, ein Sturm riss mehr als die Hälfte weg, Beton unter Wasser, 9,4 Mio. Gallonen abgepumpt („Badewanne“): goldengate.org/exhibits/a-bathtub-for-the-south-tower
+- Taucher bis 110 ft tief, Fenster bis 1 h 15 min, Sicherheitsnetz, 19 Gerettete („Halfway to Hell Club“): pbs.org/wgbh/americanexperience/features/goldengate-workers
+- Spinnen 6 Monate und 9 Tage, Räder hin und her, hydraulische Presse, 80.000 Meilen Draht (gut dreimal um die Erde): goldengate.org/exhibits/spinning-the-main-cables
+- Streichen läuft ständig, 28 Maler, Salz in der Luft: goldengate.org/bridge/bridge-maintenance/painting-the-bridge
+- Vereinfacht: Spinnrad größer gezeichnet, Fender-Oval ohne genaue Maße, Presse fährt im Modell auf dem Tisch, Arbeiter in echter Größe.
