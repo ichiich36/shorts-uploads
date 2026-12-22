@@ -19,7 +19,7 @@ for _, f, _ in M:
     if r.returncode == 0: break
 else: sys.exit('Ausrichtung fehlgeschlagen')
 subprocess.run([sys.executable, f'{e}/ton.py'], check=True)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', alt, '-i', f'{e}/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', ziel], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', alt, '-i', f'{e}/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', ziel], check=True)
 nb = lambda p: subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip()
 h = lambda p: subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-map', '0:v', '-c', 'copy', '-f', 'streamhash', '-'], capture_output=True, text=True).stdout.strip()
 print(ziel, 'Bild unveraendert:', h(alt) == h(ziel) or '%s gegen %s Bilder' % (nb(alt), nb(ziel))); print(an(f'{e}/voice.wav'))
