@@ -33,9 +33,11 @@ Der Look, die Stimme und das Format jedes Kanals bleiben wie im Handbuch. Diese 
 - Mit `ffprobe` werden Auflösung, Länge und Tonspur geprüft.
 - Im Arbeitsblatt kommt in die Zeile „Letzte Videos“ ein Satz: was diesmal besser war als beim letzten Video.
 
-## 7. YouTube-Limit
-- YouTube lässt derzeit nur 1 Upload in 24 Stunden pro Kanal zu. Vor dem Einplanen werden deshalb die Konten geprüft: `python3 tools/agenten/post_kontrolle.py --tage 2`.
-- Der neue YouTube-Post muss mindestens 24 h + 10 min nach dem letzten erfolgreichen YouTube-Upload liegen. Wenn nicht, wird nur YouTube entsprechend später eingeplant.
+## 7. YouTube-Limit (Ali 22.12.2026: „Beides“)
+- YouTube lässt derzeit nur 1 Upload in 24 Stunden pro Kanal zu. Der neue YouTube-Post muss mindestens 24 h + 10 min nach dem letzten YouTube-Post (gesendet oder eingeplant) liegen. YouTube wird dafür getrennt eingeplant (`--networks youtube`), TikTok und Instagram bleiben auf der festen Zeit.
+- Die YouTube-Zeit wandert dadurch jeden Tag 10 Minuten nach hinten. **Läge sie mehr als 60 Minuten nach TikTok/Instagram, fällt YouTube an diesem Tag aus** (nur `--networks tiktok,instagram`). Am Tag danach geht YouTube wieder zusammen mit den anderen raus, und das Wandern beginnt von vorn.
+- Rechnen lässt sich das mit `tools/zeitplan.py` (`yt_hint`: „wie die anderen“, „getrennt posten … --due-at …“ oder „heute aussetzen“). Vorher prüfen mit `python3 tools/agenten/post_kontrolle.py --tage 2`.
+- Sobald Ali die YouTube-Kanäle verifiziert hat (youtube.com/verify), gilt wieder die feste Zeit. Das trägt der Agent dann hier ein.
 
 ## 8. Ideen
 - Jede Idee im Vorrat hat einen Hook-Satz, einen Titelvorschlag und ein „Warum jetzt“, also Kommentar, Trend oder eigene Zahlen.
