@@ -103,3 +103,7 @@ SEITE=golf.html node render.js <ordner> 0:2439       # in 4 Teilen parallel
 * `vw(u, v, R)` in `teile.py` ist das runde Zeichen als 2D-Abstand.
 * Fakten: Golf I 1.5: 3723 x 1610 x 1410 mm, 1471 cm3, 76,5 x 80 mm, 70 PS, 160 km/h (auto-data.net); Gewicht je nach Quelle 750 kg (auto-data.net) oder 805 kg (autoexpress.co.uk), deshalb "about 800" und "more than 450 kilos heavier". Golf VIII 1.5 TSI: 4282 x 1789 x 1483 mm, 1274 kg, 1498 cm3, 74,5 x 85,9 mm, 150 PS (auto-data.net). Zylinder 2 und 3 schalten bei wenig Last ab, Ventile bleiben ueber Nullnocken auf Schiebestuecken zu, Einspritzung und Zuendung aus (volkswagen-newsroom.com 6695 und 8064, MTZ 01/2023). Zahnriemen: VW SSP 821223. Alter Motor mit Ein- und Auslass auf derselben Seite: Wikipedia EA827 (Querstrom erst ab 1995). C-Saeule als Merkmal seit dem ersten Golf: volkswagen-newsroom.com 5618.
 * In den Posttext "Not affiliated with Volkswagen".
+
+## Hintergründe
+- Küste (`welt2.js` mit `kueste_teile.js`): Häuser mit Fenstern, Läden, Balkonen und Ziegeln, Berge mit echtem Relief, Laub und Palmen aus einzelnen Blättern.
+- Werkstätten (`garage.js`): `garage(R, env, 'a'…'d')` ersetzt das einfarbige `atelier()`. Auswahl über `cfg.garage` oder zum Testen `golf.html?garage=c`. Wände und Möbel werden weichgezeichnet, damit Auto und Motor vorne bleiben.
