@@ -104,6 +104,27 @@ SEITE=golf.html node render.js <ordner> 0:2439       # in 4 Teilen parallel
 * Fakten: Golf I 1.5: 3723 x 1610 x 1410 mm, 1471 cm3, 76,5 x 80 mm, 70 PS, 160 km/h (auto-data.net); Gewicht je nach Quelle 750 kg (auto-data.net) oder 805 kg (autoexpress.co.uk), deshalb "about 800" und "more than 450 kilos heavier". Golf VIII 1.5 TSI: 4282 x 1789 x 1483 mm, 1274 kg, 1498 cm3, 74,5 x 85,9 mm, 150 PS (auto-data.net). Zylinder 2 und 3 schalten bei wenig Last ab, Ventile bleiben ueber Nullnocken auf Schiebestuecken zu, Einspritzung und Zuendung aus (volkswagen-newsroom.com 6695 und 8064, MTZ 01/2023). Zahnriemen: VW SSP 821223. Alter Motor mit Ein- und Auslass auf derselben Seite: Wikipedia EA827 (Querstrom erst ab 1995). C-Saeule als Merkmal seit dem ersten Golf: volkswagen-newsroom.com 5618.
 * In den Posttext "Not affiliated with Volkswagen".
 
+## Folge 4: BMW 3er 1975 (E21 320i) gegen heute (G20 320i)
+
+```
+python bmw75.py; python bmw24.py                       # Autos (Python mit bpy)
+python motoren_bmw.py alt; python motoren_bmw.py neu   # aufgeschnittene Guesse
+cd bmw; python3 ../vo.py <ENV-Key> Charon; cd ..       # Stimme (1 Aufruf); Rauschen am Ende abschneiden -> bmw/voice.wav
+python3 bmw/zeiten.py; python3 bmw/ton.py              # beide aus tools/cars_compare aufrufen
+SEITE=bmw.html node render.js <ordner> 0:2496          # in 4 Teilen parallel
+```
+
+* `motor/bmw.js`: `m10Train` (Kette, eine Nockenwelle, Kipphebel), `kjet` (mechanische Einspritzung mit Stauscheibe), `b48Train` (Valvetronic: Ventilhub 0,2 bis 9,9 mm wird aus der Hebelgeometrie berechnet, `vl` 0 bis 1), `twin` (Turbolaeufer, zwei Abgaskanaele). `look_bmw.html` zeigt die Motoren einzeln.
+* Daten: E21 320i 4355 mm, rund 1060 kg, 1990 cm3, 125 PS; G20 320i 4713 mm, 1515 kg, 1998 cm3, 184 PS (encycarpedia, auto-data.net, BMW ST1512).
+* In den Posttext "Not affiliated with BMW".
+
+## Spaltmasse und Luecken (Pflicht vor jedem Rendern)
+Beim Land Cruiser stand in der Szene "LONGER" eine grosse Luecke in der Motorhaube. Deshalb fuer jede neue Folge:
+- Beide Autos geschlossen von schraeg vorn, hinten, seitlich und von oben ansehen (`look.js`). Haube, Tueren und Klappe muessen buendig sitzen, Fugen duerfen nicht offen enden.
+- Nach dem Rendern jede Szene mit einem Auto als Standbild pruefen. Ausser in den Szenen "unter der Haube" muss die Haube zu sein.
+- Offene Haube: `dichtung: [x0, x1, halbe Breite]` in `cfg.autos` legt eine Gummidichtung auf die Schnittkante.
+- Dunkle Flecken neben Ausschnitten kommen von zu stark verkleinerten Netzen: Dreieckszahl der Karosserie erhoehen.
+
 ## Hintergründe
 - Küste (`welt2.js` mit `kueste_teile.js`): Häuser mit Fenstern, Läden, Balkonen und Ziegeln, Berge mit echtem Relief, Laub und Palmen aus einzelnen Blättern.
 - Werkstätten (`garage.js`), dunkel im Untergrund-Stil: `garage(R, '1'|'2'|'3')` (Tiefgarage, Hinterhof, Nachtstadt) ersetzt das einfarbige `atelier()`. Auswahl über `cfg.garage` oder zum Testen `golf.html?garage=1`. Wände werden weichgezeichnet, der nasse Boden spiegelt Raum, Autos und Motor.

@@ -77,3 +77,14 @@ def wheels(M, W, spots):
                 if sgn < 0: v[:, 1] *= -1; n[:, 1] *= -1; f = f[:, ::-1]
                 pre = 'hub_' if p['name'] == 'caliper' else 'wheel_'
                 M.parts.append(dict(name=f'{pre}{tag}{t}_{p["name"]}', mat=p['mat'], v=(v+np.array([cx, sgn*tr, R])).astype(F), n=n, f=f))
+
+def bmw(M, name, uv, tiefe, bb, R, font, h=.0013):
+    """Rundes BMW-Zeichen auf einer Flaeche: uv(x,y,z) -> (rechts, oben) gesehen vom Betrachter, tiefe = Abstand zur Karosserie."""
+    def lage(q, a, b):
+        def f(x, y, z): u, v = uv(x, y, z); return I(q(u, v, np.hypot(u, v)), slab(tiefe(x, y, z), a, b))
+        return f
+    M.add(name+'_ring', 'gloss', lage(lambda u, v, r: slab(r, R*.58, R), -.003, .0035), bb, h, False, tris=9000)
+    M.add(name+'_rand', 'chrome', lage(lambda u, v, r: np.minimum(abs(r-R)-R*.035, abs(r-R*.60)-R*.025), -.003, .0050), bb, h, False, tris=12000)
+    M.add(name+'_weiss', 'white', lage(lambda u, v, r: np.maximum(r-R*.58, -np.where(u*v > 0, 1, -1)*np.minimum(abs(u), abs(v))), -.003, .0036), bb, h, False, tris=5000)
+    M.add(name+'_blau', 'blau', lage(lambda u, v, r: np.maximum(r-R*.58, np.where(u*v > 0, 1, -1)*np.minimum(abs(u), abs(v))), -.003, .0036), bb, h, False, tris=5000)
+    M.add(name+'_text', 'chrome', lage(lambda u, v, r: np.minimum.reduce([text(u, v, c, R*.27, font, R*.79*np.cos(a), R*.79*np.sin(a), 1.0) for c, a in (('B', 2.45), ('M', np.pi/2), ('W', .69))]), -.001, .0052), bb, h, False, tris=9000)
