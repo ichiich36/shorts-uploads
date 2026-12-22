@@ -106,4 +106,4 @@ SEITE=golf.html node render.js <ordner> 0:2439       # in 4 Teilen parallel
 
 ## Hintergründe
 - Küste (`welt2.js` mit `kueste_teile.js`): Häuser mit Fenstern, Läden, Balkonen und Ziegeln, Berge mit echtem Relief, Laub und Palmen aus einzelnen Blättern.
-- Werkstätten (`garage.js`): `garage(R, env, 'a'…'d')` ersetzt das einfarbige `atelier()`. Auswahl über `cfg.garage` oder zum Testen `golf.html?garage=c`. Wände und Möbel werden weichgezeichnet, damit Auto und Motor vorne bleiben.
+- Werkstätten (`garage.js`), dunkel im Untergrund-Stil: `garage(R, '1'|'2'|'3')` (Tiefgarage, Hinterhof, Nachtstadt) ersetzt das einfarbige `atelier()`. Auswahl über `cfg.garage` oder zum Testen `golf.html?garage=1`. Wände werden weichgezeichnet, der nasse Boden spiegelt Raum, Autos und Motor.

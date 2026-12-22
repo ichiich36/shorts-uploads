@@ -1,7 +1,7 @@
 // Bunte Welten der Reihe ab Folge 2: kueste() = Kuestenstrasse, atelier() = farbiges Studio
 import * as THREE from 'three'; import { noise } from './welt.js'; import * as K from './kueste_teile.js';
 const P = 120, S = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, C = h => new THREE.Color(h);
-const NOISE = 'float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.03+7.1;a*=.5;}return s;}';
+export const NOISE = 'float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.03+7.1;a*=.5;}return s;}';
 const END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
 // ---------- Kuestenstrasse: Meer bei z>0 (links im Bild), Huegel bei z<0 ----------
 const ground = (x, z) => { if (z > 0) return -.12 * S(4.6, 6, z) - 5.5 * S(9, 17, z) + .5 * S(5, 9, z) * noise(x / 6, z / 6, 20) * (1 - S(9, 13, z)); const d = -z, k = S(5.5, 40, d); return -.10 * S(4.6, 5.6, d) + S(5.6, 9, d) * .35 + k * (noise(x / 20, z / 20 + 60, 6) * 9 + noise(x / 7.5, z / 7.5 + 90, 16) * 1.6); };
