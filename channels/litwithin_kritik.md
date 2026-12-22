@@ -5,7 +5,7 @@ Vor jedem Video lesen. Neue Kritik mit Datum ergänzen.
 ## 22.12.2026 (IT-Kanal, RPG-Folgen)
 - **Animation zu durcheinander und zu aufgeladen**, man verliert den Überblick. **Geräusche sehr laut**, Hintergrundsound runter. **Stimme passt.**
 - Ton: `tools/itchannel/rpg/audio.py` ist ab sofort leiser (Musik ~24 dB, Effekte ~18 dB unter der Stimme, vorher beide ~12 dB).
-- Bild: neues Beispiel in `tools/itchannel/hd/` (README lesen). **Erst nach Alis OK** für die täglichen Folgen benutzen. Bis dahin im RPG-Stil: ein Textfenster statt mehrerer, nichts abgeschnitten.
+- Bild: neues Beispiel in `tools/itchannel/hd/` (README lesen). Ali hat am 22.12. zugestimmt: **ab sofort für alle Folgen**.
 
 ## 08.12.2026 (zu Video 02/03)
 - **Stimme ist 1a.** Gemini Aoede so beibehalten.

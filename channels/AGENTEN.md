@@ -10,7 +10,7 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 | Flugzeug | cyan | AeroPulse – How Planes Work | täglich 18:17 (YouTube 18:37) | Repo fly: HANDBUCH.md |
 | Tech | lila | Tech (Simulationen, Spiele) | täglich 10:00 + 17:00 | channels/tech.md |
 | Body | pink | How Your Body Works (Tiny Tales) | täglich 19:31 (YouTube 19:51) | channels/body.md |
-| IT | grün | Lit Within (16-Bit-RPG) | täglich 17:07 | channels/litwithin.md |
+| IT | grün | Lit Within (HD-Pixel-Look) | täglich 17:07 | channels/litwithin.md |
 
 ## Aufgaben (gleich für alle Agenten)
 Alle aktiv seit Ali 17.12.2026 („übernimm alle Aufgaben“):

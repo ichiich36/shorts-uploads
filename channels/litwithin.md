@@ -1,31 +1,25 @@
 # IT-Kanal (früher „Lit From Within“) – Handbuch
 
-**Ali, 15.12.2026 22:47: Alle IT-Videos sehen ab jetzt so aus wie „Browser Quest“ (16-Bit-RPG).**
-Der Blueprint/Bilderbuch-Stil (JetBrains Mono, rotes Maskottchen, Lo-fi 90 BPM, 40 s) und die Beispielformate Platine/Isometrischer Schnitt
-gelten für neue IT-Videos **nicht mehr**. Konten bleiben gleich (litwithin.daily, Buffer-Konto „lit“, Key `BUFFER_KEY_LITWITHIN`).
-Schon gepostete Videos bleiben online. Geplante, noch nicht hochgeladene alte Videos wurden entfernt (IT 03 Passwörter, 15.12.).
+**Ali, 22.12.2026: Alle neuen IT-Folgen sehen ab jetzt aus wie „RAM voll“ (HD-Pixel-Look).** „Das sieht wirklich sehr gut aus“, „ich stimme überall zu“.
+Der frühere 16-Bit-RPG-Look (`tools/itchannel/rpg/`, IT 04 bis IT 09) und der Blueprint-Stil gelten für neue Videos **nicht mehr**. Konten bleiben gleich
+(litwithin.daily, Buffer-Konto „lit“, Key `BUFFER_KEY_LITWITHIN`). Schon gepostete Videos bleiben online.
 
-## DER STIL IST FEST: 16-Bit-RPG wie IT 04 Browser Quest
-- Vorbild: `videos/IT_04_Browser_Quest_RPG.mp4` (30 s, 9:16)
-- Vorlage + Anleitung: **`tools/itchannel/rpg/README.md`** (Engine, Ablauf, Stilregeln). Jedes Video = neuer Ordner `tools/itchannel/rpg/episodes/NN_thema/`.
+## DER STIL: HD-Pixel wie IT 10 „RAM voll“
+- Vorbild: `videos/IT_10_When_Your_RAM_Is_Full_RPG.mp4` (26 s, 9:16)
+- Anleitung, Regeln und Ablauf: **`tools/itchannel/hd/README.md`**. Jedes Video = neuer Ordner `tools/itchannel/hd/episodes/NN_thema/`.
 
 | Was | Fest |
 |---|---|
-| Format | 9:16, nativ 360×640 ×3 Nearest-Neighbour → 1080×1920, 24 fps, Sprites 8 fps, H.264 + AAC, −14 LUFS |
-| Länge | **30 s, 6 Beats** (~4–6 s je Beat), ein Sprechsatz pro Beat |
-| Geschichte | Die Technik ist ein **Quest**: der Held (smaragdgrüne Tunika, leuchtende cyan Tasche) reist durch Stationen; jede Station = ein technischer Schritt als RPG-Ort/NPC/Gegenstand (DNS = Orakel-Schrein, Server = Zitadelle, Handshake = Banner SYN/SYN-ACK/ACK, Dateien = Vertraute …). Start: Speicherstand-Menü „QUEST: …“, Ende: Erfolgsbanner + Echo der Quest-Leiste („CLEAR“) |
-| Look | nur Bayer-4×4-Dither für Verläufe/Licht/Nebel, 1-px-Tintenkontur, 3-Ton-Schattierung, Palette navy/slate/cream/cyan/amber/emerald/ink |
-| Schrift | Press Start 2P 24 px (Dialoge, Überschriften), Silkscreen 16 px (IPs, Statusleiste) |
-| UI | RPG-Fenster mit 1-px-Bevel, Tipp-Blips, Blinkpfeil, wippender Finger, HUD-Statusleiste oben mit dem echten technischen Schritt |
-| Übergänge | Mosaik-Auflösung, ganzzahlige Schwenks, harte Schnitte. Keine Zooms, keine 3D-/Linseneffekte |
-| Ton | Chiptune-Bett + SFX auf jedem Ereignis, Musik unter der Stimme geduckt |
-| Stimme | **Gemini TTS Charon** (männlich, von Ali abgenommen), alle 6 Sätze in **einem** Aufruf, per atempo (1.0–1.15) auf 30 s |
-| Text | nur Englisch, keine Untertitel |
+| Format | 9:16, nativ 360×640 ×3 → 1080×1920, 24 fps, H.264 + AAC, −14 LUFS, 25–30 s |
+| Bild | Ein durchgehender Raum, große Figur (grüne Tunika, cyan Tasche), Textur und echtes Licht, hell genug zum Lesen |
+| Text | Nur Englisch. Eine Überschrift zur Zeit, höchstens 11 Zeichen, bei Schritten mit Nummer. Keine Untertitel |
+| Ton | Musik ~24 dB und Effekte ~18 dB unter der Stimme |
+| Stimme | Gemini TTS **Charon**, 6 Sätze wie bisher |
 
 ## Ablauf pro Video
-1. Thema aus der Themenliste (nichts wiederholen), in 6 Beats als Quest zerlegen, 6 Sprechsätze (je 10–16 Wörter).
-2. Bauen nach `tools/itchannel/rpg/README.md` (Ordner kopieren, `episode.py` umschreiben, Stimme, stills prüfen, rendern).
-3. Ergebnis `videos/IT_NN_Thema_RPG.mp4`, Zeile in `channels/litwithin_queue.md`.
+1. Thema aus der Themenliste oder dem Ideen-Vorrat (nichts wiederholen), 6 Sprechsätze (je 10–16 Wörter), für jeden Satz **eine** sichtbare Handlung.
+2. Bauen nach `tools/itchannel/hd/README.md`.
+3. Ergebnis `videos/IT_NN_Thema.mp4`, Zeile in `channels/litwithin_queue.md`.
 
 ## Posten (täglich 17:07 Berlin, ohne Vorschau, außer Ali schreibt „stopp“)
 Wie bisher über Buffer, Lit-Konto (Key `BUFFER_KEY_LITWITHIN`, nie ausgeben):
@@ -60,3 +54,4 @@ Hinweis: 01 (URL/Browser) gibt es jetzt zusätzlich als RPG-Folge IT 04. 02 HTTP
 - 19.12. IT 08 CPU (RPG, Agent IT, Titel A). Gemini las wieder Profil + Notes mit (~19 s) – gleiche Satz-Platzierung wie IT 07 (atempo 1.1 vorab). Zahlen im ps-Font: max 13 Zeichen pro 312-px-Fenster, „3,000,000,000“ füllt es randlos -> Ziffern ohne Komma, Endwert „3 BILLION“.
 - 20.12. IT 09 RAM vs Speicher (RPG, Agent IT, Titel B, Thema aus dem Ideen-Vorrat). Gemini las wieder Profil + Notes (~19 s) mit; gleiche Satz-Platzierung (atempo 1.1, Starts 0,1/4,65/9,35/13,97/18,95/23,03).
 - 21.12. IT 10 RAM voll / Swap (RPG, Agent IT, Titel A, Teaser aus IT 09; Ende teasert Boss-Kampf Ransomware aus dem Ideen-Vorrat). Gemini las wieder Profil + Notes (~19 s) mit; Text war 30 s lang, darum atempo 1.2 vor dem Platzieren.
+- 22.12. Ali: neuer HD-Pixel-Look für alle Folgen. IT 10 (eingeplant 22.12.) hat unter demselben Dateinamen schon die neue Fassung bekommen, die alte liegt in der Git-Historie (vor diesem Commit) und in /mnt/project-files/it-kanal/video-10-swap/.
