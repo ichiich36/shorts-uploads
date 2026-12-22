@@ -5,6 +5,10 @@
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md und
 render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 
+> **22.12. Ali: NEUER 3D-LOOK, Pflicht für jede neue Folge ab Teil 26** („Animation deutlich verbessern, Inhalt behalten“). Anleitung: **`tools/cars_look/README.md`**, Vorlage: **`tools/cars_tpms_neu/`** (Teil 25).
+> Jede Szene ist echtes 3D mit Ort, Licht, Schatten, Textur und Hintergrund. Keine flachen Zeichnungen auf Dunkelblau mehr, auch nicht für Zahlen und Karten.
+> Der Abschnitt „Stil-Mix“ und die Hinweise auf `tools/cars/render.py`, `cars_esp`, `cars_cold` und `cars_tpms` unten gelten nur noch als Archiv. Stimme, Länge, Serienplan, Fakten und Posten bleiben wie beschrieben. Das Rendern dauert rund 30 Minuten.
+
 > **14.12. Ali:** Der neue Blueprint/Bilderbuch-Stil passt bei Autos NICHT („scheint nicht so gut zu sein“). Autos bleibt im **alten Design** (`tools/cars/render.py`).
 > Stimme aber **Gemini TTS Puck** mit Key `GEMINI_KEY_ATUO_DMAX`, **kein ElevenLabs mehr**. `tools/cars_explainer/` ist nur Archiv (Probe).
 
@@ -30,7 +34,7 @@ Die Regel „höchste ✓ + 1“ gilt wieder ab 23. Teil 18 lief am 16.12. (TikT
 
 **Teil 24 Why cars won't start in the cold** gebaut 20.12. (`tools/cars_cold/`, Stil-Mix: verschneites Tilt-Shift-Auto + Batterie-Schnitt), Titel B, eingeplant **23.12.** TT/IG 18:38, YT 19:48. Nächster neuer Teil = 25 (Why your tire light comes on in winter, im Video angekündigt), Vorlage tools/cars_cold.
 
-**Teil 25 Why your tire light comes on in winter** gebaut 21.12. (`tools/cars_tpms/`, Stil-Mix: Frost-Auto + Rad-Schnitt mit TPMS-Sensor), Titel A, eingeplant **24.12.** TT/IG 18:38, YT 19:58. Nächster neuer Teil = 26 (Why winter tires stop so much shorter, im Video angekündigt), Vorlage tools/cars_tpms.
+**Teil 25 Why your tire light comes on in winter** gebaut 21.12. (`tools/cars_tpms/`, Stil-Mix: Frost-Auto + Rad-Schnitt mit TPMS-Sensor), Titel A, eingeplant **24.12.** TT/IG 18:38, YT 19:58. Nächster neuer Teil = 26 (Why winter tires stop so much shorter, im Video angekündigt), Vorlage tools/cars_tpms_neu (3D-Look).
 
 ## Musik: KEINE (15.12.)
 Teil 14 wurde auf YouTube **weltweit gesperrt**: Content-ID-Anspruch „Ancient Monuments – LowMile“ (We Are Era Music AB) auf das Musikbett
@@ -52,7 +56,7 @@ Zuschauer = Auto-Enthusiast, der weiß, wie ein Motor aussieht. Vorlage: Teil 17
 - Ein-/Ausblenden immer mit echter Transparenz: `fade_draw()` bzw. `chip/counter/readout` mit k (machen das jetzt selbst). Nie Farbe×k auf dunkle Füllung (ergab schwarze Kästen).
 - Stimme: im AUDIO PROFILE „Confident male car enthusiast and mechanic talking to fellow gearheads“, Style „energetic, precise, genuinely fascinated by engines“.
 
-## Stil-Mix: Straße + Technik in 3D (Ali 15.12., PFLICHT in jeder Folge, ohne dass Ali es extra sagt)
+## ARCHIV (ersetzt durch den 3D-Look vom 22.12.) – Stil-Mix: Straße + Technik in 3D (Ali 15.12., PFLICHT in jeder Folge, ohne dass Ali es extra sagt)
 - **Hauptteil bleibt immer der alte Stil** (`tools/cars/render.py`). Einzelne Szenen wechseln den Look:
   - **Auf der Straße** (Fahrmanöver, Verkehr, Autobahn): Tilt-Shift-Miniatur (Spielzeug-Diorama, Sonne, navy Schatten,
     schmales Schärfeband, Drauf- und Schrägsicht, Markierungen als Leuchtlinsen im Asphalt, nie Straßenperspektive).
@@ -76,12 +80,12 @@ Zuschauer = Auto-Enthusiast, der weiß, wie ein Motor aussieht. Vorlage: Teil 17
    „Natural short pauses between sentences, no long breaks.“, dann `#### TRANSCRIPT` + alle Segmente als ein Absatz.
    → `ffmpeg -i /tmp/voice.wav -c:a libmp3lame -q:a 2 tools/cars/voice.mp3`. Puck ≈ 15,4 Zeichen/s → ~900 Zeichen = 58 s Stimme (OUTRO füllt auf 63,5 s).
    Prüfen, dass er nur den Text liest (Anfang + Ende anhören/transkribieren).
-4. **Stil-Mix-Vorlage** (`tools/cars_esp` oder `tools/cars_pull`, siehe oben) in einen neuen Ordner kopieren und dort `render.py` umbauen (gleicher Aufbau wie `tools/cars/render.py`). NICHT komplett lesen: nur Zeilen 1–130 (Setup, Wortzeiten `ws(seg, key)`, BADGES,
+4. **Ab 22.12.: `tools/cars_tpms_neu` kopieren und nach `tools/cars_look/README.md` bauen.** Früher: **Stil-Mix-Vorlage** (`tools/cars_esp` oder `tools/cars_pull`, siehe oben) in einen neuen Ordner kopieren und dort `render.py` umbauen (gleicher Aufbau wie `tools/cars/render.py`). NICHT komplett lesen: nur Zeilen 1–130 (Setup, Wortzeiten `ws(seg, key)`, BADGES,
    Titel, Follow) und ab `# ---- engine cutaway` bis Ende (Motor-Schnitt, Kamera, Szenen, render_core, Loop, main). Helfer per `grep -n '^def ' render.py common.py _parts.py`.
    Nur Wortzeiten, Szenen-Funktionen, SCENES, BADGES, LABELS, Titel/Teaser-Texte ersetzen. **Design bleibt.**
    `sfx.py` auf die neuen Wortzeiten anpassen (Struktur bleibt).
 5. `cd tools/cars && python3 align.py voice.mp3 && python3 render.py stills <6–8 Zeitpunkte>` → Standbilder prüfen (Checkliste).
-6. `python3 tools/build.py tools/cars videos/HowCarsWork_PartN_<Topic>.mp4` (rendert parallel, Ton, -14 LUFS, prüft > 62 s;
+6. `python3 tools/build.py tools/cars_<thema> videos/HowCarsWork_PartN_<Topic>.mp4` (rendert parallel, Ton, -14 LUFS, prüft > 62 s;
    zu kurz → OUTRO in render.py erhöhen, nicht mehr Text). Committen, pushen (Konflikt: `git pull --rebase`).
 7. Posten (Ali 09.12.: **alles über Buffer**, ein Buffer-Konto pro Nische, Key aus Env `BUFFER_KEY_FACTPULSE`; kein Make, kein Windsor mehr):
    `post.json` in /tmp schreiben: {"niche": "cars", "file": "<Datei>", "thumb": <ms stärkstes Bild>, "tiktok": "<Caption>",
