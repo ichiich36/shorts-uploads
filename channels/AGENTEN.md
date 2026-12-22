@@ -8,7 +8,7 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 | Bau | orange | How It Was Built | täglich 16:57 | channels/howitwasbuilt.md |
 | Autos | rot | How Cars Work (FactPulse) | täglich 18:38 (YouTube 18:58) | channels/factpulse.md |
 | Flugzeug | cyan | AeroPulse – How Planes Work | täglich 18:17 (YouTube 18:37) | Repo fly: HANDBUCH.md |
-| Tech | lila | Tech (Simulationen, Spiele) | täglich 10:00 + 17:00 | channels/tech.md |
+| Tech | lila | Tech → Autovergleiche (ab 22.12.) | täglich 10:00 + 17:00 | channels/tech.md |
 | Body | pink | How Your Body Works (Tiny Tales) | täglich 19:31 (YouTube 19:51) | channels/body.md |
 | IT | grün | Lit Within (HD-Pixel-Look) | täglich 17:07 | channels/litwithin.md |
 
@@ -18,7 +18,7 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 | Bau | 2D Look v3 (Baukasten lib/look, Niveau ep19_2d) | channels/howitwasbuilt.md oben, tools/howitwasbuilt/lib/look/README.md |
 | Autos | 3D-Look (cars_look), Vorlage Teil 25, Fullscreen | channels/factpulse.md oben, tools/cars_look/README.md |
 | Flugzeug | Tagesstil 3D (v3d/part14) | Repo fly: HANDBUCH.md oben, v3d/ANLEITUNG.md |
-| Tech | 3D-Marktplatz (kit3d.py) | channels/tech_3d.md |
+| Tech | Ab 22.12. nur noch Autovergleiche (wie Land Cruiser 1960 vs. heute, 3D, Motor-Nahaufnahmen detaillierter) | Handbuch stellt der Tech-Thread um |
 | Body | v3 (look3.js, Vorlage Teil 17) | channels/body.md oben |
 | IT | HD-Pixel wie IT 10 „RAM voll“ | channels/litwithin.md oben, tools/itchannel/hd/README.md |
 
