@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Baut die Live-Seite „Kanal-Agenten“ (Artifact 3fbee72e-11ac-49b1-8151-e4defff28f0b) neu.
   python3 tools/agenten/seite/build.py /home/user/agenten-seite
-Aufbau (Ali 22.12.2026): 1. Kanäle ganz oben mit laufenden Videos, 2. Heute, 3. Nächste Tage + letzte 7 Tage.
+Aufbau (Ali 22.12.2026): 1. Kanäle als Karteikarten mit festem Bild (karten/, siehe karten.sh), 2. Heute nur mit Bildern,
+3. Nächste Tage + letzte 7 Tage. Vorschau-Videos laufen erst, wenn ein Kanal geöffnet ist (sonst ruckelt die Seite).
 Holt Plan, Status, Views und Links aus Buffer, rechnet die Videos klein und schreibt index.html + v/*.mp4:
   v/<name>-k.mp4 = 8 s stumme Vorschau, v/<name>-v.mp4 = ganzes Video mit Ton (360 px breit).
 Fertige Dateien werden wiederverwendet (Name enthält die Größe des Originals, neue Fassung = neue Datei).
@@ -113,6 +114,7 @@ for a in CFG["agents"]:
             auftraege[e["i"]] = (e["i"], e["_u"], a["id"])
     for e in a["v"]:
         del e["_u"], e["_z"]
+    a["bild"] = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(D, "karten", a["id"] + ".jpg"), "rb").read()).decode()
     a["ideen"] = [] if a.get("ideen_aus") else ideen(a["id"])
 
 if fehler:  # lieber die alte Seite stehen lassen als eine halbe zeigen

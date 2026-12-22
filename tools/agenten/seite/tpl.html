@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanal-Agenten</title>
-<meta name="claude:search" content="Übersicht für sechs Video-Kanäle. Oben zeigt jede farbige Kanal-Karte das nächste Video als laufende Vorschau, Uhrzeit, Stand für morgen und Views. Darunter alle Videos von heute, die nächsten Tage und die Zahlen der letzten 7 Tage. Antippen spielt ein Video ab oder öffnet Plan, Aufgaben und Handbuch. Auch: Agenten-Seite, Content-Kalender, Posting-Plan.">
+<meta name="claude:search" content="Übersicht für sechs Video-Kanäle. Oben zeigt jede farbige Karteikarte einen Kanal mit Bild, Uhrzeit des nächsten Videos, Stand für morgen und Views. Darunter alle Videos von heute, die nächsten Tage und die Zahlen der letzten 7 Tage. Antippen öffnet Vorschau-Videos, Plan, Aufgaben und Handbuch oder spielt ein Video ab. Auch: Agenten-Seite, Content-Kalender, Posting-Plan.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#141518,#f3f3f1);--mut:light-dark(#5d6067,#a9acb3);--line:light-dark(#e3e4e6,#2c2e33);--soft:light-dark(#f1f2f3,#1d1f23);--bad:light-dark(#b3151b,#ff8b8b);--g:max(16px,3vw)}
@@ -13,19 +13,18 @@ h1,h2,h3,h4,p,ol,ul,dl{margin:0;padding:0;list-style:none}img,video{display:bloc
 header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 20px;flex-wrap:wrap;padding:18px 0 14px}
 h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}header p{font-size:15px;color:var(--mut)}header .off{color:var(--ink);font-weight:700}
 .h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:40px 0 14px}.h h2,.wo h2{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.h span{color:var(--mut);font-size:15px;text-align:right}
-/* 1 Kanäle */
+/* 1 Kanäle: Karteikarten */
 .kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.k{position:relative;background:var(--c);color:#fff;border-radius:18px;padding:14px;display:grid;grid-template-columns:clamp(116px,34%,150px) minmax(0,1fr);gap:12px 16px;cursor:pointer;align-content:space-between}
-.k.off{background:#5b5e66}
+.k{position:relative;display:flex;flex-direction:column;background:var(--c);color:#fff;border-radius:18px;padding:18px 20px 0;overflow:hidden}
+.k.off{background:#5b5e66}.k h3{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.k .o{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.k .t{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.k .v{display:block;font-size:17px;font-weight:700;line-height:1.25;margin-top:6px}.k .w{display:block;font-size:15px;line-height:1.35;margin-top:3px}
+.k img{width:88%;margin:auto -6% -7% auto;aspect-ratio:3/2;border-radius:12px;box-shadow:0 0 0 4px #fff;transform:rotate(4deg);transition:transform .2s}
+.day .film::after{display:none}
+.k .p{flex:none;height:26px}.k:hover img{transform:rotate(2deg) translateY(-8px)}
 .film{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:11px;overflow:hidden;background:#0003}
 .film img,.film video{position:absolute;inset:0;width:100%;height:100%}
 .film::after{content:"";position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:#000a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M14 10.5v15l12-7.5z' fill='%23fff'/%3E%3C/svg%3E")}
-.k .film:focus-visible,.k .mehr:focus-visible{outline-color:#fff}
-.i{display:flex;flex-direction:column}.i h3{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.i .t{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:10px 0 4px}.i .t small{font-size:15px;font-weight:600;letter-spacing:0;margin-left:7px}
-.i .v{overflow-wrap:anywhere;font-size:16px;font-weight:700;line-height:1.2}
-.i dl{margin-top:auto;padding-top:12px;font-size:14.5px;line-height:1.3}.i dl div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;padding:4px 0;border-top:1px solid #ffffff40}.i dd{margin:0;font-weight:700}.i dt{font-weight:500}
-.mehr{grid-column:1/-1;min-height:44px;border-radius:10px;background:#fff;color:#141518;font-weight:700;text-align:center}
 /* 2 Heute */
 .day{display:grid;grid-auto-flow:column;grid-auto-columns:132px;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;margin-inline:calc(-1*var(--g));padding:3px var(--g) 10px;scroll-padding-left:var(--g)}
 .day button{display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:start}.day b{font-size:21px;font-weight:800;line-height:1.1}.day em{font-style:normal;font-size:14px;color:var(--mut);margin:1px 0 7px;white-space:nowrap}
@@ -56,8 +55,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;m
 #pl .bild{position:relative;width:min(100%,calc((100dvh - 150px)*9/16));margin:auto;aspect-ratio:9/16;background:#000}#pl .bild>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #pl .lad{display:grid;place-items:end center;padding-bottom:24px;font-weight:700;text-shadow:0 1px 6px #000;text-align:center}
 #pl .fu{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}#pl h2{font-size:18px;font-weight:800;line-height:1.2}#pl .fu p{font-size:14.5px;color:#c9cbd0}#pl .x{background:#ffffff26}
-@media(max-width:1099px){.kan{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.kan{grid-template-columns:minmax(0,1fr);gap:12px}.wo{grid-template-columns:minmax(0,1fr);gap:36px}
+@media(max-width:760px){.kan{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.k{padding:14px 14px 0;border-radius:16px}.k h3{font-size:22px}.k .t{font-size:26px;width:100%}.k .v{font-size:15px}.k .w{font-size:14px}.k .p{height:18px}.k img{width:100%;margin-right:-10%;box-shadow:0 0 0 3px #fff}.wo{grid-template-columns:minmax(0,1fr);gap:36px}
 #det{width:100%;height:auto;max-height:92dvh;margin:auto 0 0;border-radius:20px 20px 0 0}.z{grid-template-columns:40px 56px minmax(0,1fr) auto;gap:10px}}
 @media(min-width:1100px){.day{grid-auto-columns:minmax(118px,140px)}}
 </style></head><body>
@@ -91,27 +89,22 @@ const schau=e=>e.querySelectorAll('video[data-k]').forEach(v=>auge.observe(v)),s
 
 function kopf(){const f=A.filter(a=>!am(a,plus(H(),1)).length).map(a=>a.name),alt=(new Date(NOW+'Z')-new Date(D.stand+'Z'))/36e5>30;
  $('stand').innerHTML=`${f.length?`<span class="off">Für morgen fehlt noch: ${esc(f.join(', '))}</span>`:'<span class="off">Für morgen ist alles fertig</span>'}<br>Stand ${tag(D.stand)} ${hm(D.stand)} Uhr${alt?', der Plan ist über einen Tag alt':''}`}
-function kanaele(){setz($('kan'),A.map(a=>{const n=next(a),h=am(a,H()),b=n||h.at(-1)||a.v.at(-1),g=am(a,plus(H(),-1)),m=am(a,plus(H(),1)),offen=h.filter(v=>v.t>NOW).length;
- const gv=g.map(views).filter(x=>x!=null),gf=g.flatMap(kaputt);
- const w=alle.filter(v=>v.a==a&&v.t<=NOW).reduce((s,v)=>s+(views(v)||0),0);
- return`<article class="k ${n||h.length?'':'off'}" data-a="${a.id}" style="--c:${a.hex}">${b?film(b):'<span></span>'}<div class="i"><h3>${esc(a.name)}</h3>
- ${n?`<p class="t">${hm(n.t)}<small>${tag(n.t)=='heute'?'':tag(n.t)}</small></p><p class="v">${esc(n.h)}${teil(n)}</p>`:h.length?`<p class="t">Fertig</p><p class="v">${esc(h.at(-1).h)} kam um ${hm(h.at(-1).t)}</p>`:'<p class="t">Leer</p><p class="v">Kein Video eingeplant</p>'}
- <dl><div><dt>Heute</dt><dd>${h.length?`${h.length} ${h.length==1?'Video':'Videos'}${offen<h.length?offen?`, noch ${offen}`:', erledigt':''}`:'kein Video'}</dd></div>
- <div><dt>Morgen</dt><dd>${m.length?esc(m[0].h):'fehlt noch'}</dd></div>
- <div><dt>Gestern</dt><dd>${gf.length?'Fehler bei '+[...new Set(gf)].join(', '):gv.length?zf(gv.reduce((x,y)=>x+y,0))+' Views':g.length?'online':'kein Video'}</dd></div>
- <div><dt>7 Tage</dt><dd>${zf(w)} Views</dd></div></dl>
-</div><button class="mehr" data-a="${a.id}">Alles zu ${esc(a.name)}</button></article>`}).join(''))}
+function kanaele(){$('kan').innerHTML=A.map(a=>{const n=next(a),h=am(a,H()),m=am(a,plus(H(),1)),offen=h.filter(v=>v.t>NOW).length;
+ const f=[...h,...am(a,plus(H(),-1))].flatMap(kaputt),w=a.v.filter(v=>v.t<=NOW).reduce((s,v)=>s+(views(v)||0),0),d=n&&tag(n.t);
+ return`<button class="k ${n||h.length?'':'off'}" data-a="${a.id}" style="--c:${a.hex}"><span class="o"><h3>${esc(a.name)}</h3><span class="t">${n?hm(n.t):h.length?'Fertig':'Leer'}</span></span>
+ <span class="v">${n?(d=='heute'?'':gross(d)+': ')+esc(n.h)+teil(n):h.length?`${esc(h.at(-1).h)} kam um ${hm(h.at(-1).t)}`:'Kein Video eingeplant'}</span>
+ <span class="w">${f.length?`Fehler bei ${[...new Set(f)].join(', ')}`:`${offen>1?`Heute noch ${offen} Videos. `:''}Morgen: ${m.length?esc(m[0].h):'fehlt noch'}`}</span><span class="w">${zf(w)} Views in 7 Tagen</span><span class="p"></span><img src="${a.bild}" alt=""></button>`}).join('')}
 function heute(){const h=alle.filter(v=>v.t.startsWith(H())),da=h.filter(v=>v.t<=NOW).length;
  $('cnt').textContent=h.length?`${h.length} ${h.length==1?'Video':'Videos'}, ${da} davon schon dran`:'Nichts eingeplant';
- setz($('day'),h.map(v=>{const z=Object.entries(v.n),f=kaputt(v),w=views(v),y=v.n.youtube;
+ $('day').innerHTML=h.map(v=>{const z=Object.entries(v.n),f=kaputt(v),w=views(v),y=v.n.youtube;
  const s=f.length?`<em class="bad">Fehler ${f.join(', ')}</em>`:v.t>NOW?`<em>${bis(v.t)}</em>`:`<em>${z.some(([,x])=>x[1]=='sent')?'online'+(w?`, ${zf(w)} Views`:''):'Status folgt'}</em>`;
- return`<button data-film="${esc(v.i)}" style="--c:${v.a.hex}"><b>${hm(v.t)}</b>${s}${film(v,'span')}<i></i><span>${esc(v.h)}</span><small>${esc(v.a.name)}${teil(v)}</small><small>${y?`YouTube ${tag(y[0])=='heute'?'':tag(y[0])+' '}${hm(y[0])}`:'ohne YouTube'}</small></button>`}).join(''));
+ return`<button data-a="${v.a.id}" style="--c:${v.a.hex}"><b>${hm(v.t)}</b>${s}<span class="film">${pics(v).b?`<img src="${pics(v).b}" alt="" loading="lazy">`:''}</span><i></i><span>${esc(v.h)}</span><small>${esc(v.a.name)}${teil(v)}</small><small>${y?`YouTube ${tag(y[0])=='heute'?'':tag(y[0])+' '}${hm(y[0])}`:'ohne YouTube'}</small></button>`}).join('');
  const f=$('day').children[Math.min(da,h.length-1)];if(f)$('day').scrollLeft=f.offsetLeft-$('day').firstElementChild.offsetLeft}
 function tage(){let o='';for(let i=1;i<8;i++){const d=plus(H(),i),r=[];
  A.forEach(a=>{am(a,d).forEach(v=>r.push([v.t,a,v,Object.keys(NETZ).filter(n=>v.n[n]&&v.n[n][0].startsWith(d)&&(n!='youtube'||v.n[n][0]==v.t)).map(n=>NETZ[n]).join(', ')]));
  a.v.forEach(v=>{const y=v.n.youtube;if(y&&y[0].startsWith(d)&&y[0]!=v.t)r.push([y[0],a,v,'YouTube'])});if(i==1&&!am(a,d).length)r.push(['~',a])});
  if(!r.length)continue;r.sort((x,y)=>x[0]<y[0]?-1:1);
- o+=`<h4>${gross(tag(d+'T'))}${i<2?', '+lang(d):''}</h4>`+r.map(([t,a,v,n])=>v?`<button class="z" data-film="${esc(v.i)}" style="--c:${a.hex}"><span class="m">${pics(v).b?`<img src="${pics(v).b}" alt="">`:''}</span><span class="u">${hm(t)}</span><span><b>${esc(v.h)}</b><small>${esc(a.name)}${teil(v)}</small></span><small>${n}</small></button>`:`<button class="z leer" data-a="${a.id}" style="--c:${a.hex}"><span class="m"></span><span class="u">offen</span><span><b>${esc(a.name)}</b><small>Video fehlt noch</small></span></button>`).join('')}
+ o+=`<h4>${gross(tag(d+'T'))}${i<2?', '+lang(d):''}</h4>`+r.map(([t,a,v,n])=>v?`<button class="z" data-a="${a.id}" style="--c:${a.hex}"><span class="m">${pics(v).b?`<img src="${pics(v).b}" alt="">`:''}</span><span class="u">${hm(t)}</span><span><b>${esc(v.h)}</b><small>${esc(a.name)}${teil(v)}</small></span><small>${n}</small></button>`:`<button class="z leer" data-a="${a.id}" style="--c:${a.hex}"><span class="m"></span><span class="u">offen</span><span><b>${esc(a.name)}</b><small>Video fehlt noch</small></span></button>`).join('')}
  $('tage').innerHTML=o}
 function zahlen(){const r=A.map(a=>{const vs=a.v.filter(v=>v.t<=NOW),n={};vs.forEach(v=>Object.entries(v.n).forEach(([k,z])=>n[k]=(n[k]||0)+(z[2]||0)));return{a,n,s:Object.values(n).reduce((x,y)=>x+y,0),c:vs.length,b:vs.reduce((x,y)=>(views(y)||0)>(x?views(x)||0:0)?y:x,null)}}).sort((x,y)=>y.s-x.s),mx=Math.max(1,...r.map(x=>x.s));
  $('seit').textContent=tag(plus(D.stand.slice(0,10),-7)+'T');
@@ -133,11 +126,12 @@ function spiel(i){const v=alle.find(v=>v.i==i),m=pics(v),p=$('pl'),l=Object.valu
  document.querySelectorAll('video[data-k]').forEach(x=>x.pause());p.showModal();const q=m.v||m.k;if(!q)return;
  const e=document.createElement('video');e.controls=e.playsInline=true;e.loop=!m.v;
  hole(q).then(u=>{if(!p.open||!p.querySelector('.lad'))return;e.src=u;p.querySelector('.bild').append(e);e.play().catch(()=>{})}).catch(()=>{const s=p.querySelector('.lad');if(s)s.textContent='Das Video konnte nicht geladen werden. Schließ es und tipp noch einmal.'})}
+$('det').addEventListener('close',()=>setz($('det'),''));
 $('pl').addEventListener('close',()=>{$('pl').innerHTML='';document.querySelectorAll('video[data-k]').forEach(v=>v.an&&v.src&&!ruhig.matches&&v.play().catch(()=>{}))});
 document.addEventListener('click',e=>{const t=e.target,f=t.closest('[data-film]'),v=t.closest('[data-v]'),a=t.closest('[data-a]');
  if(t.closest('[data-x]')||t.matches('dialog'))t.closest('dialog').close();
  else if(t.closest('a'))return;
- else if(f)spiel((t.closest('button[data-film]')||f).dataset.film);
+ else if(f)spiel(f.dataset.film);
  else if(v){view=v.dataset.v;detail();$('det').querySelector('.on').focus({preventScroll:true})}
  else if(a){sel=a.dataset.a;view='plan';detail();$('det').showModal()}});
 function alles(){kopf();kanaele();heute();tage();zahlen()}
