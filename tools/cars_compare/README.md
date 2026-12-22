@@ -118,6 +118,36 @@ SEITE=bmw.html node render.js <ordner> 0:2496          # in 4 Teilen parallel
 * Daten: E21 320i 4355 mm, rund 1060 kg, 1990 cm3, 125 PS; G20 320i 4713 mm, 1515 kg, 1998 cm3, 184 PS (encycarpedia, auto-data.net, BMW ST1512).
 * In den Posttext "Not affiliated with BMW".
 
+## Folge 5: Mini 1959 gegen heute (F66 Cooper C)
+
+```
+python mini59.py; python mini24.py                      # Autos (Python mit bpy)
+python motoren_mini.py alt; python motoren_mini.py neu  # A-Serie mit Getriebe in der Oelwanne, B38 Dreizylinder
+cd mini; python3 ../vo.py <ENV-Key> Iapetus; cd ..       # Stimme
+python3 wortzeiten.py mini mini/voice_raw.wav; python3 mini/ton.py
+SEITE=mini.html node render.js <ordner> 0:2655
+```
+
+* `motor/mini.js`: `aTrain` (Nockenwelle unten, Stoessstangen, Kipphebel), `getriebe` (Raeder unter der Kurbelwelle), `ausgleich` (gegenlaeufige Ausgleichswelle).
+* Daten: 1959 848 cm3, 34 PS, 3054 mm, rund 600 kg; F66 Cooper C 3876 mm, 1335 kg, 1499 cm3, 156 PS (Wikipedia Mark I Mini, auto-data.net, ultimatespecs, BMW ST1405).
+* In den Posttext "Not affiliated with MINI".
+
+## Crashtest-Dummy (Ali, 22.12.2026, Pflicht ab Folge 4)
+
+Die Figur liegt in `../cars_look/dummy.js` (hier als Verknuepfung `dummy.js`). In jeder Folge sitzt einer in jedem Auto am Steuer, dazu steht einer an der offenen Haube und zeigt auf das gemeinsame Detail. Reine Motor-Nahaufnahmen bleiben ohne Figur.
+
+* Fahrer: `fahrer: { hip, wheel, r, tilt, scale, lean, feet }` je Auto in der cfg. Damit werden auch die Scheiben heller. Kopf pruefen: Er darf nicht durch das Dach stossen (Oberkante etwa Huefte + 0.8 x scale x cos(lean)).
+* Neben dem Auto: `mann('bend' | 'point' | 'stand' | 'kneel', t, { at, yaw, target, k })`. Steht er an der Haube, auf die Seite z < 0 stellen, die Kamera schaut von z > 0.
+* Er darf nichts verdecken, was gerade erklaert wird.
+
+## Stimme (Ali, 22.12.2026: "die Stimme ist richtig komisch ... undeutlich")
+
+* Sprecher ist ab jetzt **Iapetus** statt Charon. Charon spricht tief (rund 117 Hz) und knarrt an den Satzenden. Nur reinen Text schicken, Stilhinweise liest das Modell mit vor.
+* `python3 ../vo.py <ENV-Key> Iapetus`, dann aus `tools/cars_compare`: `python3 wortzeiten.py <folge> <folge>/voice_raw.wav`. Das schreibt `voice.wav` und `zeiten.json` mit echten Wortzeiten, `zeiten.py` faellt weg.
+* Der Key hat 10 Aufrufe am Tag fuer `gemini-3.8-flash-tts` und wird auch vom Body-Kanal benutzt. Also keine Probenserien. Ist das Kontingent leer: `gemini-3.1-flash-tts-preview`.
+* Mischung: `ton_ende.py` (`klar` hebt die Konsonanten, `fertig` bringt auf -14 LUFS). Kein `loudnorm` mehr, das hat stark begrenzt.
+* Stimme in einem fertigen Video tauschen, ohne neu zu rendern: `stimme_tauschen.py`. Die Untertitel laufen dann im Schnitt 0,2 s vor, an einzelnen Stellen mehr.
+
 ## Spaltmasse und Luecken (Pflicht vor jedem Rendern)
 Beim Land Cruiser stand in der Szene "LONGER" eine grosse Luecke in der Motorhaube. Deshalb fuer jede neue Folge:
 - Beide Autos geschlossen von schraeg vorn, hinten, seitlich und von oben ansehen (`look.js`). Haube, Tueren und Klappe muessen buendig sitzen, Fugen duerfen nicht offen enden.

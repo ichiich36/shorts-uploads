@@ -35,7 +35,8 @@ export class Stage {
       float vz(vec2 p){ float d = texture2D(tDepth, p).x * 2. - 1.; return 2. * near * far / (far + near - d * (far - near)); }`;
     this.mAO = pass({ tDepth: u(null), near: u(1), far: u(1), f: u(new THREE.Vector2()), radius: u(0.3) }, `
       varying vec2 uv_; ${depthFn} uniform vec2 f; uniform float radius;
-      vec3 vp(vec2 p){ float z = vz(p); return vec3((p * 2. - 1.) / f * z, -z); }
+      vec3 vp(vec2 p){ vec2 sz = vec2(textureSize(tDepth, 0)); p = (floor(p * sz) + .5) / sz; float z = vz(p);     // texel centre: otherwise flat surfaces get stripes at grazing angles
+        return vec3((p * 2. - 1.) / f * z, -z); }
       void main(){
         vec3 p = vp(uv_); if (-p.z > far * .9) { gl_FragColor = vec4(1.); return; }
         vec3 n = normalize(cross(dFdx(p), dFdy(p)));
