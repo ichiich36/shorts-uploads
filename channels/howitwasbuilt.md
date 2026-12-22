@@ -1,6 +1,7 @@
 # How It Was Built – Kanal-Handbuch (Bau-Kanal)
 
 > **AB 22.12.2026: LOOK-VORLAGE = `tools/howitwasbuilt/ep19_2d/` (Forbidden City 2D).** Ali: „Das Video ist perfekt geworden. Die Videos habe ich jetzt immer so gemacht.“
+> **Look-Baukasten ab 22.12.: `tools/howitwasbuilt/lib/look/` (zuerst README.md dort lesen).** Für neue Folgen: lib.js, `L.finish` als letzter Schritt vor Titel und Untertitel, `L.moveCut` für Übergänge, immer nur ein Schild und ein gefüllter Vordergrund. Beispiel für einen beleuchteten Innenraum: `shed` in ep22/look.js.
 > Neue Folgen in diesem Look bauen (Licht, Details, Bewegung, `lib.js`). Einzige Ausnahme ist die Karte:
 >
 > **Version 2 (22.12., nach Alis Wunsch „mehr Details, mehr auf Beleuchtung achten, Umgebung, Hintergrund, mehr Textur“, auch die Animation verbessern):** `lib_c.js` enthält
