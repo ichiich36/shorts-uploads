@@ -1,5 +1,7 @@
 # How It Was Built – Kanal-Handbuch (Bau-Kanal)
 
+> **VERBINDLICH AB 22.12.2026 (Ali: „poste ab jetzt immer die Videos so“): 2D Look v3.** Jede neue Folge = 2D-Film mit dem Baukasten `tools/howitwasbuilt/lib/look/` (README dort zuerst lesen, `L.finish`, `L.moveCut`, Lichtstimmung je Szene, ein Schild, gefüllter Vordergrund, Karim packt mit an), Detail-Niveau wie `tools/howitwasbuilt/ep19_2d/` (Forbidden City 2D, von Ali gelobt) und die Karte nach den Karten-Regeln unten. Vorlage zum Kopieren: die neueste umgerüstete Folge (zurzeit `ep23`). Die Blöcke „AB 18.12.“ (Basis ep14) und „AB 15.12. 3D“ weiter unten sind nur noch Vorgeschichte: Was dort zum Aussehen steht, gilt nicht mehr, wenn es dem Look v3 widerspricht.
+
 > **Look v3, gilt ab Folge 21 (Alis Wunsch vom 22.12.2026):** Inhalt, Stimme und Karim bleiben, Bild und Animation werden so reich wie beim neuen IT-Beispiel. Baukasten und Regeln: `tools/howitwasbuilt/lib/look/README.md`. Kurz: jede Szene mit eigener Lichtstimmung, Relieflicht und Leuchten über alles (`L.finish`), weiche Übergänge statt harter Schnitte (`L.moveCut`), immer nur ein Schild oben, unteres Drittel mit Vordergrund gefüllt, Karim packt mit an, Karte mit sichtbarer Küste. Muster für einen Innenraum: ep22 (`shed`), für Außen: ep21. Umgerüstete Folgen liegen als `videos/HowItWasBuilt_<Nr>_<Name>_v2.mp4`.
 
 
@@ -18,7 +20,7 @@
 > - Nichts auf die Karte legen: kein Gebäude, keine Wolken, keine Vögel, keine Wellenringe.
 > - Land und Wasser müssen auf jedem Standbild sofort zu unterscheiden sein: im Endbild ist eine Küste oder ein beschriftetes Gebiet zu sehen, Meere sind beschriftet, der Punkt liegt klar auf Land. Koordinaten nachschlagen, dann Anfang, Mitte und Ende der Karte als Standbild prüfen.
 
-> **AB 18.12.2026 (20:53) WIEDER 2D-CARTOON, STIL v3 – Alis Entscheidung, gilt für alle neuen Folgen ab Ep21.**
+> (Vorgeschichte, für das Aussehen gilt Look v3 oben) **AB 18.12.2026 (20:53) WIEDER 2D-CARTOON, STIL v3 – Alis Entscheidung, gilt für alle neuen Folgen ab Ep21.**
 > Ali: „Du musst unbedingt den Baukanal wieder im alten Stil bauen … nicht zu alt, sondern wo alles nochmal verbessert wurde,
 > Schattierung, mehr Details … 3D ist gut, aber dein 3D für Baukanal passt einfach gar nicht. … den vorletzten Schritt nehmen, bevor du auf 3D gewechselt bist.“
 > - **Basis = letzte 2D-Folge vor dem 3D-Wechsel: `tools/howitwasbuilt/ep14/` (Chichen Itza 2D, Stil v2)**, Look-Referenz Ali: Ep11 Aquädukte
@@ -203,7 +205,7 @@ Neue Kritik von Ali sofort dort ergänzen.
 ## Ablauf
 1. Repo pullen, `channels/howitwasbuilt_kritik.md` lesen. Thema wählen (nicht wiederholen, siehe „Serie“ unten). Skript in `tools/howitwasbuilt/epNN/script.json`
    (`title`, `lines` = 12 Sätze ≈ 12 Szenen, `keys` = gelbe Wörter). Fakten kurz prüfen.
-2. Ab Ep03 Animation-Studio-Skill: neueste Vorlage `tools/howitwasbuilt/ep14` kopieren (ab Ep24: `tools/howitwasbuilt/ep23` (Ellora, film_head.js + film_scenes.js), davor ep22/ep21; immer die jeweils neueste 2D-Folge; Stil v2 + Stil v3-Pflichtliste, echter Ton, leise Effekte; Bauteile Maya/Stufenpyramide/Steinbruch/Tafel-Rechnung in ep14, Mogul/Marmor/Elefant in ep13, Khmer/Tempel/Reliefs/Dschungel in ep12, Römer/Bögen/Wasser in ep11, Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
+2. Ab Ep03 Animation-Studio-Skill. **Ab 22.12.: neueste umgerüstete Folge kopieren (zurzeit `tools/howitwasbuilt/ep23`) und mit `tools/howitwasbuilt/lib/look/` (Look v3) bauen.** Früher: Vorlage `tools/howitwasbuilt/ep14` kopieren (ab Ep24: `tools/howitwasbuilt/ep23` (Ellora, film_head.js + film_scenes.js), davor ep22/ep21; immer die jeweils neueste 2D-Folge; Stil v2 + Stil v3-Pflichtliste, echter Ton, leise Effekte; Bauteile Maya/Stufenpyramide/Steinbruch/Tafel-Rechnung in ep14, Mogul/Marmor/Elefant in ep13, Khmer/Tempel/Reliefs/Dschungel in ep12, Römer/Bögen/Wasser in ep11, Eisen/Paris in ep10, Stein/Mittelalter in ep09b; engine/ aus einem alten Projekt dazukopieren). **Zuerst `tools/howitwasbuilt/lib/INDEX.md` lesen**
    (Helfer mit Zeilennummern + Ablauf in Kurzform), nicht die ganze film.js. Stimme: `vo/script.json` → vo_gemini.py (Sadachbia) → retime.py (Satzgrenzen aus den Pausen) → vo_clean → timing.js.
 3. score.js (Ereignisse aus Wort-Zeiten), song.js, film.js (eine Funktion pro Szene + ANG-Nahaufnahme).
 4. Standbilder jeder Szene (Weit + Nah) ansehen. ANG-Nahaufnahme: fy wird auf ≥ 1000/z begrenzt, wer weit oben fokussiert (Fenster, Turm) und keine abgeschnittenen Figuren unten will, braucht z ≥ 2 und fy ≈ 500. Karim steht auf G0 = 1560 (Kopf über den Untertiteln), Arbeiter s 1.0 auf derselben Linie. Dann gegen das Kritik-Handbuch prüfen, korrigieren.
