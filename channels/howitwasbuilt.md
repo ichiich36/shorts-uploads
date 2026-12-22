@@ -112,6 +112,14 @@ Vorlage: `tools/howitwasbuilt/v3d/ep18/hiwb.js` kopieren und nur Bauwerk/Szenen 
 - Zähl-Animationen über Instanzen (432 Buddhas): Instanzen nach Position entlang der Wand sortieren, dann läuft das Aufploppen sichtbar die Wand entlang.
 - Ton Ep18: Bett `ambience/wind/02_soft_wind.mp3` auf 0,55 vorgedämpft (Böen sonst −30 dB), SFX-Fenster in `/tmp/sfx18.sh`-Stil; lautestes Effekt-Sekundenfenster −32 dB bei Stimme −18,6 dB.
 
+## Stolperfallen aus Ep24 (Neuschwanstein, 22.12.2026, erste neue Folge im Look v3)
+- Ablauf im neuen Look: Szenen wie bisher in film_head.js + film_scenes.js schreiben, `cat … > film_v1.js`, dazu `look.js` (LOOK je Szene: mood, fg, cam) und `python3 ../lib/look/apply.py .` → film.js. Nach jeder Änderung beides neu ausführen.
+- Namen in film_scenes.js kollidieren schnell mit film_head.js oder upgrade.js (LIME, BRK, block, scene …) → „Identifier has already been declared“. Eigene Konstanten mit Präfix (N…) benennen; Prüfung ohne Browser: `node -e "new Function(require('fs').readFileSync('film.js','utf8'))"`.
+- Beim Umbenennen per sed auch Texte in Schildern prüfen („A FRAME OF NSTEEL“).
+- `L.banner` hat eine andere Signatur als gedacht und malte ein riesiges Band über das Bild. Requisiten aus lib/look nur nach README/Beispiel aufrufen.
+- Karte im Binnenland: Kartendaten großzügig schneiden (hier lon −25…50, lat 22…72), sonst sieht man beim Start-Zoom die Kante des Datenausschnitts. Endbild k≈150 zeigt noch die Adria-Küste, Länder als `big`-Labels, ALPS als `light`. Meer-Label mit `zmin`, damit es nicht unter dem Ortsnamen liegt.
+- Gemini macht manchmal eine Kunstpause vor dem letzten Wort („a frame of … steel“). silencedetect zeigt sie, fix_timing.py ordnet sie aber dem Komma zu → Satz von Hand verteilen (Patch am Ende von ep24/vo/fix_timing.py).
+
 ## Stolperfallen aus Ep23 (Ellora Caves, 21.12.2026, 2D Stil v3)
 - **Ausgehöhlte Bauwerke** (Höhlen, Felsentempel): `cliff()` (Basalt mit Lavaschichten) + `facade()` (dunkle Nische, Pfeiler mit Kissenkapitell, Stockwerke werden von oben nach unten frei) aus `ep23/film_scenes.js`. Pfeiler mindestens 0,45 × Abstand breit, sonst sieht die Front aus wie ein Gitter/Käfig.
 - **„Wegnehmen statt Bauen“** erklärt die Tafel (`board` + `chalk`) am besten: links Ziegel stapeln (+), rechts Block mit Halle (−), dann ein Splitter, der zurückfliegt, mit rotem X.

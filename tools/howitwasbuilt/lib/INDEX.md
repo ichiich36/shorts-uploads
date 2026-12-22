@@ -162,7 +162,12 @@ Kopf Zeilen 1–360 = ep10-Kopf ohne Eiffel-Teile (K() trägt jetzt Outfit `roma
 | trevi | 910 | Trevi-Brunnen in der Dämmerung (Fassade, Nische mit Statue, Felsen, Kaskaden, Becken) |
 Szenen-Muster: Kamera-Schwenk an einem langen Objekt entlang (level: cam x 540→1790), Schnitt im Erdreich (ground), Steinbruch mit Bank und Keilen (quarry), Kran mit Figuren in Tiefe (crane), Lehrgerüst + Schlussstein fällt (keystone), zwei Phasen in einer Szene per Zeit-Umschaltung (plaster, crust, outro Pont du Gard → Rom).
 
-## ep23/film_scenes.js (Ellora Caves, 21.12.2026, NEUESTE VORLAGE) – film.js = film_head.js + film_scenes.js
+## ep24/film_scenes.js (Neuschwanstein, 22.12.2026, NEUESTE VORLAGE, Look v3 mit look.js + apply.py)
+- `castle(ctx,x,yb,s,{k,xray,glow,scaff})` Neuschwanstein (Torbau aus Ziegel, Viereckturm, Palas, schlanker Treppenturm), k = Baufortschritt mit Gerüst, xray = Stahlgerüst im Palas; `spur(ctx,x,yTop,w,yb,seed,cut)` Felssporn (cut senkt den Grat), `view(ctx,t,o)` Standardblick Alpen + Wald + Sporn + Burg
+- `fir`, `forest(ctx,y,seed,{n,h0,h1,depth})` Tannen, `alps(ctx,base,depth)` Schneeberge, `crane(ctx,x,yb,h,t,{reach})` hölzerner Dampfkran mit Kesselhaus, `ibeam` genieteter Stahlträger, `ruin`, `boom` Sprengung
+- Theater mit Vorhang, Kulisse und Schwanenboot (`curtains`, `swan`), Porträt Ludwig II. (`portrait`), Technik 1880: `vent` Heizung, `tap` Warmwasser, `loo` Spültoilette, `phone` Wandtelefon; `coins` Münzstapel, Bauplan-Raster (SH.rooms)
+
+## ep23/film_scenes.js (Ellora Caves, 21.12.2026) – film.js = film_head.js + film_scenes.js
 - `cliff(ctx,y0,y1,seed,{amp,layers,depth})` Basaltklippe mit Lavaschichten, gibt Kammlinie f(x) zurück; `panorama(ctx,y,h,t,{zone})` lange Klippe mit 34 Höhlen, Zonen einfärbbar
 - `facade(ctx,x,yb,w,h,{k,storeys,pillars,chaitya})` Höhlenfront (Stockwerke von oben frei), `buddha(ctx,x,yb,s)`, `court(ctx,y)` Vorhof, `rubble(ctx,x,y,k)`, `basketOnHead`, `IW` indische Arbeiter
 - Szenen: Gewölbehalle mit Steinrippen (SH.wood), Tafel Bauen vs. Hauen (SH.carve), Tafel Einsturz (SH.nofall), Plateau mit 3 Gräben (`plateau`), Wasserfall + Regen (SH.monsoon), Relief bemalen (SH.paint)
