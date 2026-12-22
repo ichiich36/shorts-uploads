@@ -1,0 +1,11 @@
+// test bench: engines on the workbench, full screen
+import * as THREE from 'three';
+import { Stage, tallFov, V, loadTextures, mat, floor, mesh, spot, group, cyl, plain } from '../stage.js';
+import { workshop, firs } from '../env.js'; import { loadMotor, motor, orbit } from '../motor.js';
+await loadTextures('/tools/cars_look/tex'); await Promise.all([loadMotor('neu'), loadMotor('alt')]);
+const W = 1080, H = 1920, S = new Stage(W, H), cam = new THREE.PerspectiveCamera(34, W / H, 0.02, 900);
+const s = new THREE.Scene(); S.studio(s, [[5, 2.5, V(0, 5.5, 2), 0xfff4e6, 5], [3, 3, V(-7, 3, 3), 0xbfd8ff, 3], [2, 3, V(7, 2, 4), 0xffd9b0, 3]], 0x55524c, 1.0); spot(s, V(1.2, 3.0, 1.2), V(0, 1.1, -1.5), 0xffe6c8, 55, 0.7); spot(s, V(-1.6, 2.4, 0.8), V(0, 1.1, -1.5), 0xbcd6ff, 22, 0.7, false);
+s.add(workshop({ windowX: -0.98 }), mesh(new THREE.PlaneGeometry(14, 9), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.75, 0.88, 1.1) }), -1.5, 3, -14), floor(-9, 7, -14, -3, mat('snow', { rep: 0.4 })), firs([[-4.6, -10, 5], [-3.0, -11.5, 6.4], [-1.6, -10.5, 4.6], [-0.2, -12, 6]], { snowy: 0.5 }));
+const E = { neu: motor('neu', { scale: 1.5 }), alt: motor('alt', { scale: 1.15 }) }; for (const k in E) { E[k].group.position.set(0.05, 0.9 + 0.17 * (k === 'neu' ? 1.5 : 1.15) + 0.05, -1.55); s.add(E[k].group); }
+const P = [['neu', 0, .15, 0, 72, 12, 1.05, {}], ['neu', .05, .31, 0, 62, 20, .50, { hot: ['camA', 'camB'] }], ['neu', .096, .25, .01, 80, 12, .34, { hot: ['vin', 'vex'] }], ['neu', 0, .19, .20, 80, 10, .42, { turbo: 1 }], ['neu', .048, .205, 0, 84, 5, .28, { spray: 1, th: 1 }], ['alt', 0, .22, 0, 72, 10, 1.45, {}], ['alt', .16, .30, .02, 60, 12, .62, { hot: ['push', 'rocker'] }], ['alt', .012, .51, -.165, 90, 9, .40, { carb: 1 }]];
+window.renderFrame = t => { const [k, x, y, z, az, el, d, o] = P[Math.round(t)], e = E[k]; for (const q in E) E[q].group.visible = q === k; for (const n of ['camA', 'camB', 'vin', 'vex', 'push', 'rocker']) e.glow(n, o.hot?.includes(n) ? 1 : 0); e.update(o.th ? Math.PI * 1 + 2.55 * Math.PI : 9 + t, { ...o, t: 3 + t }); const [p, l] = orbit(e, x, y, z, az, el, d); cam.fov = tallFov(34, W, H); cam.position.copy(p); cam.lookAt(l); return S.render(s, cam, { focus: p.distanceTo(l), blur: 8, aoR: 0.08, exposure: 1.1, bloom: 0.3 }).toDataURL('image/jpeg', 0.95); }; window.ready = true;

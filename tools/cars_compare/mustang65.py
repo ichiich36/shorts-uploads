@@ -1,4 +1,4 @@
-"""ROHFASSUNG, noch nicht fertig. Ford Mustang Fastback (1965): 4613 x 1732 x 1300 mm, Radstand 2743 mm, Spur 1422 mm (Quelle: over-drive-magazine.com, encycarpedia.com)."""
+"""Ford Mustang Fastback (1965): 4613 x 1732 x 1300 mm, Radstand 2743 mm, Spur 1422 mm (Quelle: over-drive-magazine.com, encycarpedia.com)."""
 import sys, bpy
 from teile import *
 FONT = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -23,13 +23,14 @@ def base(x, y, z):
     # Hinterer Kotfluegel: leichte Hueftlinie
     return d
 def wells(x, z): return np.minimum(poly(x, z, A0), poly(x, z, B0))
+GP = [(-.52, 0, 0), (-.60, .50, .6), (-.84, .745, .22), (-1.4, .792, 1), (-2.4, .79, 1.5), (-3.18, .66, .4), (-3.33, .38, .2), (-3.35, 0, 0), (-3.35, -.5, 0), (-.52, -.5, 0)]
 MOUTH = [(-.44, .555, .03), (-.40, .735, .03), (.40, .735, .03), (.44, .555, .03)]
 def body(x, y, z):
     d = S(base(x, y, z), I(wells(x, z), .50-y))
     d = S(d, I(poly(y, z, MOUTH), .56-x), r=.006)                              # Grillmaul
     d = S(d, I(np.hypot(y-.625, z-.652)-.104, .640-x), r=.010)                 # Lampentopf
     for k in range(3): d = S(d, I(rect(y+(z-.65)*.12, z, .462+.026*k, .65, .006, .062-.006*k, .006), .735-x))      # Kiemen
-    d = S(d, I(rect(x, y, -1.95, 0, 1.22, .72), slab(z, .34, 1.6)))            # Innenraum
+    d = S(d, I(poly(x, abs(y), GP)+.075, abs(y)-.72, slab(z, .34, 1.6)))            # Innenraum
     d = S(d, I(slab(x, -.60, .56), y-.56, slab(z, .10, 1.2)))                   # Motorraum offen (Haube ist eigenes Teil)
     d = S(d, I(rect(y, z, 0, .725, .74, .135, .03), x+3.755), r=.01)            # Heckfeld vertieft
     return d
@@ -59,10 +60,9 @@ half('guards', 'chrome', lambda x, y, z: U(box(x, y, z, (.840, .30, .47), (.018,
 for nm, cx, cy, cz in (('gf', .842, .30, .47), ('gr', -3.822, .33, .505)): half(nm, 'chrome', lambda x, y, z: box(x, y, z, (cx, cy, cz), (.018, .020, .066), .015), ((cx-.03, cx+.03), (cy-.03, cy+.03), (cz-.08, cz+.08)), .004)
 half('park', 'amber', lambda x, y, z: I(rect(y, z, .50, .365, .062, .022, .018), abs(base(x, y, z)-.003)-.008, .3-x), ((.4, .80), (.42, .58), (.33, .40)), .004)
 def nx(y): return .752-.02*(y/.5)**2
-M.add('letters', 'chrome', lambda x, y, z: I(np.minimum(np.minimum(text(y, x, 'F', .034, FONT, -.27, .700), text(y, x, 'O', .034, FONT, -.09, .702)), np.minimum(text(y, x, 'R', .034, FONT, .09, .702), text(y, x, 'D', .034, FONT, .27, .700))), slab(base(x, y, z), -.004, .006), .8-z), ((.66, .74), (-.32, .32), (.80, .87)), .0025, False, tris=9000)
+M.add('letters', 'chrome', lambda x, y, z: I(np.minimum.reduce([text(y, -x, c, .040, FONT, u, -.715, 1.15) for c, u in zip('FORD', (-.30, -.10, .10, .30))]), slab(base(x, y, z), -.004, .006), .8-z), ((.67, .76), (-.35, .35), (.80, .87)), .0025, False, tris=9000)
 # ---------- Dach (Fastback) ----------
 GH = [(-.62, .90), (-.70, .952, .02), (-1.225, 1.262, .16), (-1.62, 1.302, 1.4), (-2.10, 1.282, 1.2), (-2.75, 1.135, 1.8), (-3.27, .955, .15), (-3.34, .90)]
-GP = [(-.52, 0, 0), (-.60, .50, .6), (-.84, .745, .22), (-1.4, .792, 1), (-2.4, .79, 1.5), (-3.18, .66, .4), (-3.33, .38, .2), (-3.35, 0, 0), (-3.35, -.5, 0), (-.52, -.5, 0)]
 def tumble(z): return .200*clip((z-.93)/.36, 0, 1.2)**1.12
 def gh(x, y, z): return I(poly(x, z, GH, .02), poly(x, (abs(y)+tumble(z)).astype(F), GP), r=.055)
 DW = [(-.955, .975, .015), (-2.02, .968, .03), (-1.965, 1.215, .05), (-1.42, 1.232, .10), (-1.26, 1.205, .04)]
@@ -84,10 +84,10 @@ half('louvers', 'seam', lambda x, y, z: I(abs((x+2.115+.05*(z-1.1)) % .058-.029)
 seam(M, 'd1', S_b, [(-.735, .925), (-.735, .50), (-.76, .30)], W_); seam(M, 'd2', S_b, [(-2.03, .92), (-1.985, .62), (-1.90, .34), (-1.86, .30)], W_); seam(M, 'd3', S_b, [(-.76, .30), (-1.86, .30)], W_)
 seam(M, 'frontcap', S_b, [(.55, .82), (.50, .60), (.50, .50)], .0022)
 topz = lambda x, y: float(np.arange(1.0, .7, -.001)[np.argmax(base(np.full((1, 1, 1), x, F), np.full((1, 1, 1), y, F), np.arange(1.0, .7, -.001, dtype=F)[None, None])[0, 0] < 0)])
-for nm, pts in (('hs1', [(x, .592) for x in np.linspace(-.66, .64, 40)]), ('hs2', [(.655-.03*(y/.59)**2+.0, y) for y in np.linspace(0, .592, 24)]), ('hs3', [(-.665+.0*y, y) for y in np.linspace(0, .592, 24)]), ('t1', [(x, .60) for x in np.linspace(-3.33, -3.72, 14)]), ('t2', [(-3.335, y) for y in np.linspace(0, .60, 20)])): ribbon(M, nm, [(x, y, topz(x, y)+.001) for x, y in pts], .0030, 'seam')
+for nm, pts in (('hs1', [(x, .592) for x in np.linspace(-.66, .64, 40)]), ('hs2', [(.665-.03*(y/.59)**2+.0, y) for y in np.linspace(0, .592, 24)]), ('hs3', [(-.665+.0*y, y) for y in np.linspace(0, .592, 24)]), ('t1', [(x, .60) for x in np.linspace(-3.33, -3.72, 14)]), ('t2', [(-3.335, y) for y in np.linspace(0, .60, 20)])): ribbon(M, nm, [(x, y, topz(x, y)+.001) for x, y in pts], .0030, 'seam')
 half('handle', 'chrome', lambda x, y, z: U(box(x, y, z, (-1.82, .872, .835), (.085, .008, .012), .008), capsule(x, y, z, (-1.75, .85, .835), (-1.75, .872, .835), .012), capsule(x, y, z, (-1.89, .85, .835), (-1.89, .872, .835), .012)), ((-1.93, -1.72), (.83, .89), (.81, .86)), .003)
 half('mirror', 'chrome', lambda x, y, z: U(I(np.hypot(y-.90, z-1.02)-.058, slab(x, -.955, -.93), r=.01), capsule(x, y, z, (-.94, .90, .97), (-.93, .845, .925), .010), np.hypot(np.hypot(y-.90, z-1.02), np.maximum(x+.93, 0)*2)-.055), ((-.97, -.89), (.82, .97), (.91, 1.09)), .003)
-M.add('script', 'chrome', lambda x, y, z: I(text(-x, z, 'MUSTANG', .030, FONT, .54-.0, .700, 1.5), abs(y-.848)-.009), ((-.73, -.34), (.83, .87), (.67, .73)), .0022, True, tris=9000)
+for sg in (1, -1): M.add(f'script{sg}', 'chrome', lambda x, y, z: I(text(-sg*x, z, 'MUSTANG', .030, FONT, sg*.54, .700, 1.5), abs(sg*y-.848)-.009), ((-.73, -.34), tuple(sorted((sg*.83, sg*.87))), (.67, .73)), .0022, False, tris=9000)
 half('trim_c', 'chrome', lambda x, y, z: U(*[I(rect(x+.1*(z-.58), z, -1.90, c, .055, .006, .004), slab(y, .82, .858)) for c in (.545, .585, .625)], I(abs(poly(x, z, [(-1.80, .742, .02), (-2.045, .72, .05), (-2.0, .455, .05), (-1.84, .455, .02)]))-.004, slab(y, .846, .866), x+1.90)), ((-2.07, -1.8), (.81, .88), (.44, .76)), .003, 14000)
 half('wiper', 'chrome', lambda x, y, z: tube(x, y, z, [(-.66, .42, .965), (-.72, .02, .985)], .006), ((-.75, -.63), (0, .45), (.94, 1.01)), .004)
 # ---------- Heck: drei senkrechte Leuchten je Seite, Tankdeckel ----------
@@ -100,7 +100,7 @@ for k in range(3):
 half('gascap', 'chrome', lambda x, y, z: U(I(np.hypot(y, z-.735)-.066, slab(x-ts(z), -.030, .012), r=.008), I(abs(np.hypot(y, z-.735)-.056)-.005, slab(x-ts(z), -.036, 0))), ((-3.84, -3.72), (0, .075), (.66, .81)), .003)
 M.add('caphorse', 'dark', lambda x, y, z: I(pony(-y, z, .040, 0, .735), slab(x-ts(z), -.034, -.02)), ((-3.83, -3.76), (-.06, .06), (.70, .77)), .0018, False, tris=5000)
 half('plate', 'white', lambda x, y, z: I(rect(y, z, 0, .40, .152, .076, .008), slab(x, -3.712, -3.695)), ((-3.73, -3.68), (0, .165), (.31, .49)), .004)
-half('exh_tips', 'chrome', lambda x, y, z: S(capsule(x, y, z, (-3.60, .46, .300), (-3.76, .46, .285), .030), capsule(x, y, z, (-3.60, .46, .300), (-3.85, .46, .28), .024), x+3.55), ((-3.80, -3.54), (.41, .51), (.24, .35)), .004)
+half('exh_tips', 'chrome', lambda x, y, z: S(capsule(x, y, z, (-3.60, .46, .300), (-3.76, .46, .285), .030), capsule(x, y, z, (-3.72, .46, .289), (-3.90, .46, .27), .024)), ((-3.80, -3.54), (.41, .51), (.24, .35)), .004)
 # ---------- Innenraum ----------
 def seat(cx, w, cy): return lambda x, y, z: U(box(x, y, z, (cx, cy, .53), (.25, w, .08), .05), box(x, y, z, (cx-.27-.25*(z-.75), cy, .78), (.055, w-.01, .25), .05))
 half('seat1', 'interior', seat(-1.62, .235, .36), ((-2.1, -1.33), (.1, .62), (.43, 1.06)), .008); half('seat2', 'interior', seat(-2.35, .24, .30), ((-2.8, -2.06), (.03, .56), (.43, 1.06)), .009)

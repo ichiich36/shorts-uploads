@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Stage, tallFov, V, clamp, ease, seg, lerp, rng, loadTextures, mat, plain, glow, floor, box, cyl, group, mesh, sunLight, spot, shadowy } from '/tools/cars_look/stage.js';
 import { wheel, R } from '/tools/cars_look/wheel.js';
-import { car, beams } from '/tools/cars_look/car.js';
+import { loadSuv, suv as car } from '/tools/cars_look/suv.js';        // example car since 22.12.2026: SUV without a brand
 import { street, forestRoad, workshop, snowfall, firs } from '/tools/cars_look/env.js';
 import { gauge, hose, thermometer, lampBox, cockpit, doorSticker, roller, absRing } from '/tools/cars_look/props.js';
 import { Overlay, COL, k01, pop } from '/tools/cars_look/overlay.js';
@@ -11,7 +11,7 @@ const W = 1080, H = 1920;
 const TL = (await (await fetch('/tools/cars_tpms_neu/timeline.json')).json()).words;
 const w = (s, k, n = 1) => TL.filter(x => x.seg === s && x.key === k)[n - 1].start;
 await Promise.all([800, 700, 600, 900].map(k => document.fonts.load(`${k} 40px Inter`)));
-await loadTextures('/tools/cars_look/tex');
+await loadTextures('/tools/cars_look/tex'); await loadSuv();
 const S = new Stage(W, H), O = new Overlay(W, H), cam = new THREE.PerspectiveCamera(34, W / H, 0.05, 900);
 const look = (p, l, fov = 34) => { cam.fov = tallFov(fov, W, H); cam.position.copy(p); cam.up.set(0, 1, 0); cam.lookAt(l); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); };
 const mixV = (a, b, u) => a.clone().lerp(b, u);

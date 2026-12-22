@@ -30,7 +30,7 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [ ] Mini-Serie „Unfertige Bauwerke“ oder „Bauwerke, die eingestürzt sind“
 - [ ] Karten-Einblendung als wiederkehrendes Markenzeichen im Thumbnail testen
 - [ ] Burj Khalifa – „828 m, and the top sways 1.5 m in the wind“ – How the Burj Khalifa Was Built (Quelle: Kommentar-Wunsch-Beispiel, Top-Bauwerk weltweit)
-- [ ] (als Nächstes, Ep25) Panamakanal – „Ships climb 26 m over a mountain, using only rain“ – How the Panama Canal Was Built (Quelle: Megaprojekt, passt zu Aquädukt-Erfolg)
+- [ ] (als Nächstes, Ep25, erste 3D-Folge – baut der Thread „Testvideo mit Opus 5.6 erstellen“, Slot 24.12. 16:57) Panamakanal – „Ships climb 26 m over a mountain, using only rain“ – How the Panama Canal Was Built (Quelle: Megaprojekt, passt zu Aquädukt-Erfolg)
 - [ ] Golden Gate Bridge – „The paint job never ends“ – How the Golden Gate Bridge Was Built (Quelle: Trend Brücken, Eiffel-Erfolg Stahlbau)
 - [ ] Hoover Dam – „The concrete would still be cooling today without pipes“ – How the Hoover Dam Was Built (Quelle: Pantheon-Beton-Thema)
 - [ ] Kolosseum – „50,000 people out in 15 minutes“ – How the Colosseum Was Built (Quelle: Rom-Themen laufen, Pantheon/Aquädukt)
