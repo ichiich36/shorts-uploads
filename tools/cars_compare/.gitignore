@@ -6,3 +6,4 @@ __pycache__/
 mix.wav
 voice_raw.wav
 mix_neu.wav
+voice_*_raw.wav

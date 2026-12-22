@@ -1,8 +1,9 @@
 """Mischung Mustang-Folge: Stimme, leiser Wind (nur Wueste), kurze echte Geraeusche auf sichtbare Ereignisse, keine Musik. Aufruf in tools/cars_compare -> mustang/mix.wav"""
+import sys; sys.path.insert(0, '.'); from ton_ende import klar, fertig
 import json, re, glob, subprocess, numpy as np
 SR = 48000; Z = json.load(open('mustang/zeiten.json')); D = Z['dur']; N = int(D*SR); B = '../audio/sfx/'
 def load(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).copy()
-rms = lambda x: np.sqrt(np.mean(x[abs(x) > .02]**2)+1e-9); vo = load('mustang/voice.wav'); V = rms(vo); vo = np.pad(vo, (0, max(0, N-len(vo))))[:N]; fx = np.zeros(N, np.float32)
+rms = lambda x: np.sqrt(np.mean(x[abs(x) > .02]**2)+1e-9); vo = klar(load('mustang/voice.wav')); V = rms(vo); vo = np.pad(vo, (0, max(0, N-len(vo))))[:N]; fx = np.zeros(N, np.float32)
 def put(p, t, db, mx=1., fade=.3):
     x = load(B+p)[:int(mx*SR)]; x *= V*10**(db/20)/rms(x); f = min(len(x), int(fade*SR)); x[-f:] *= np.linspace(1, 0, f); i = max(0, int(t*SR)); m = min(len(x), N-i); fx[i:i+m] += x[:m]
 W = lambda s, k, n=0: [q for q in Z['words'] if q['s'] == s and re.sub('[^a-z0-9]', '', q['w'].lower()) == k][n]['a']
@@ -15,4 +16,4 @@ wind = load(B+'ambience/wind/02_soft_wind.mp3'); wind = np.tile(wind, N//len(win
 for a, b in ((cuts[1], ST[1]), (ST[11], D)): env[int(a*SR):int(b*SR)] = 1
 k = int(.25*SR); c = np.cumsum(np.pad(env, (k, k), 'edge')); env = ((c[k:]-c[:-k])/k)[:N]
 m = vo+fx+wind*env; m[-int(.5*SR):] *= np.linspace(1, 0, int(.5*SR)); m /= max(1, abs(m).max())
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'loudnorm=I=-14:TP=-2:LRA=11,volume=2.3dB,alimiter=limit=0.82:level=0', '-ar', str(SR), '-ac', '2', 'mustang/mix.wav'], input=m.astype(np.float32).tobytes(), check=True)
+fertig(m, 'mustang/mix.wav')
