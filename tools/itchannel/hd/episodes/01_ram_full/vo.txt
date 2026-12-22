@@ -1,0 +1,14 @@
+# AUDIO PROFILE: Charon
+A warm, confident male narrator for a retro fantasy adventure explainer.
+
+### DIRECTOR'S NOTES
+Style: Epic but friendly storyteller, like the opening of a classic adventure game. Clear diction.
+Pace: Brisk and energetic, with a short pause between each sentence.
+
+#### TRANSCRIPT
+What happens when your RAM is full, and you open one more app?
+Your system picks pages: small blocks of data, four kilobytes each, that nobody used lately.
+It parks them on the SSD, in a special area called swap, or the page file on Windows.
+Now the desk has room again, and your new app fits.
+But when you switch back, those pages come back from the slow shelf, so everything lags.
+That is why more RAM feels faster. Ready for a boss fight against ransomware next?

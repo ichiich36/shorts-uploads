@@ -245,7 +245,7 @@
     const env = Math.min(1, (t - w.a) / 0.04, (w.b - t) / 0.05);
     return env * (0.12 + 0.88 * Math.abs(Math.sin(Math.PI * n * u))) * (0.85 + 0.3 * hash(7, Math.floor(n * u), w.a * 100 | 0));
   };
-  const K = (ctx, o) => Karim.draw(ctx, Object.assign({ s: KS, out: 'medieval', blink: ((o.t || 0) % 3.7) < 0.12, mouth: mouthAt(o.t || 0) }, o));
+  const K = (ctx, o) => globalThis.L.K(ctx, Object.assign({ s: KS, out: 'medieval', blink: ((o.t || 0) % 3.7) < 0.12, mouth: mouthAt(o.t || 0) }, o));
   function rope(ctx, pts, w = 7) { ln(ctx, pts, w + 5, OL); ln(ctx, pts, w, '#C49A5C'); }
   function chips(ctx, x, y, t, t0, s = 1, seed = 1, col = '242,238,226') {
     const a = t - t0; if (a < 0 || a > 0.6) return;
@@ -538,7 +538,8 @@
   // ---------- the Mont: granite rock + crypts + church + Merveille + village + ramparts (s 1: base 1000 px wide, rock 330 px = 92 m) ----------
   const PH = 330, PY = -300; // rock height, church platform level (local units)
   const rockTop = (dx, seed = 5, sharp = 1) => { const u = Math.min(1, Math.abs(dx) / 520); return -PH * Math.pow(1 - Math.pow(u, 1.2), 1.25 + 0.5 * sharp) + (U.noise1(dx * 0.03, seed) - 0.5) * 18 * (1 - u * 0.5); };
-  function rock(ctx, o, L) {
+  const L0 = (k) => Math.max(0.6, k || 1);
+  function rock(ctx, o, L1) {
     const cap = o.capped ? PY + 14 : -1e9; const pts = []; for (let dx = -540; dx <= 540; dx += 12) pts.push([dx, Math.min(0, Math.max(cap, rockTop(dx, 5, o.sharp ?? 1)))]);
     pts.push([540, 14], [-540, 14]);
     T2.smooth(ctx, pts); ctx.fillStyle = T2.litGrad(ctx, -540, -PH, 1080, PH + 14, T2.haze(GRAN, o.depth || 0), { k1: 0.4, k2: 0.5 }); ctx.fill();
@@ -547,15 +548,16 @@
     ctx.fillStyle = 'rgba(62,58,94,0.30)'; ctx.beginPath(); ctx.moveTo(30, -PH); for (let dx = 30; dx <= 560; dx += 20) ctx.lineTo(dx + 40, rockTop(dx) * 0.6); ctx.lineTo(560, 20); ctx.lineTo(60, 20); ctx.closePath(); ctx.fill();
     ctx.fillStyle = 'rgba(255,236,196,0.22)'; ctx.beginPath(); ctx.moveTo(-20, -PH + 10); for (let dx = -20; dx >= -540; dx -= 20) ctx.lineTo(dx - 30, rockTop(dx) * 0.55); ctx.lineTo(-560, 20); ctx.lineTo(-80, 20); ctx.closePath(); ctx.fill();
     for (let i = 0; i < 26; i++) { const dx = -470 + hash(11, i) * 940, top = rockTop(dx), y = top + 20 + hash(12, i) * (-top - 30), w = 30 + 60 * hash(13, i);
-      ctx.globalAlpha = 0.45; ln(ctx, [[dx - w / 2, y], [dx - w / 6, y + 6 + 6 * hash(14, i)], [dx + w / 2, y + 2]], 3 / L, T2.lo(GRAN_D, 0.3));
-      ctx.globalAlpha = 0.35; ln(ctx, [[dx - w / 2, y - 3], [dx + w / 3, y - 4]], 2 / L, '#E8E0D0'); }
+      ctx.globalAlpha = 0.45; ln(ctx, [[dx - w / 2, y], [dx - w / 6, y + 6 + 6 * hash(14, i)], [dx + w / 2, y + 2]], 3 / L1, T2.lo(GRAN_D, 0.3));
+      ctx.globalAlpha = 0.35; ln(ctx, [[dx - w / 2, y - 3], [dx + w / 3, y - 4]], 2 / L1, '#E8E0D0'); }
     ctx.globalAlpha = 1;
+    globalThis.L.tex(ctx, 'stone', -560, -PH - 10, 1120, PH + 40, 1, 0.8 / L0(L1));
     // weed and wet dark rock at the waterline (AO where rock meets sea/sand)
     ctx.fillStyle = T2.vGrad(ctx, -40, 14, [[0, 'rgba(40,46,40,0)'], [1, 'rgba(40,46,40,0.55)']]); ctx.fillRect(-560, -40, 1120, 60);
     // the little wood on the north (left) flank
     if (o.wood !== false) for (let i = 0; i < 7; i++) { const dx = -470 + i * 46 + hash(15, i) * 20; T2.clump(ctx, dx, rockTop(dx) * 0.35 - 4, (22 + 16 * hash(16, i)) * (o.ws || 1), 40 + i, '#4F7A42', o.depth || 0); }
     ctx.restore();
-    T2.smooth(ctx, pts.slice(0, -2), false); T2.stroke(ctx, 4.5 / L, T2.ink(GRAN, o.depth || 0));
+    T2.smooth(ctx, pts.slice(0, -2), false); T2.stroke(ctx, 4.5 / L1, T2.ink(GRAN, o.depth || 0));
   }
   // masonry box in mont-local units with fine courses, three tones and a shadow line under its top
   function mbox(ctx, x0, y0, x1, y1, col, L, seed = 1, course = 10) {
@@ -683,6 +685,77 @@
 
   // ======================= the scenes =======================
   const HOOKTXT = 'NOT ONE STONE FROM HERE';
+  // ======================================================================================
+  // LOOK v3 (tools/howitwasbuilt/lib/look): richer sky, textures, light from real sources, one label at a time, moving cuts
+  // ======================================================================================
+  const L = globalThis.L, NOW = { shot: 'hook', mood: 'day', labels: [], labelY: 335 };
+  const MOODS = {
+    day: { sky: [[0, '#2f6fb4'], [0.32, '#6fa9d8'], [0.58, '#c4dcea'], [0.78, '#ffe6bd'], [1, '#ffe9c8']], sun: [150, 250, 60, '255,236,180', '#fff6dc'], bank: ['#ffffff', '#c3cfe4'], ray: '255,240,200', wash: [150, 250, '255,214,140', '70,70,130', 0.5, 0.26] },
+    gold: { sky: [[0, '#3b5ea6'], [0.3, '#8c9fcf'], [0.55, '#f3bfa2'], [0.75, '#ffd99a'], [1, '#ffe6b4']], sun: [880, 560, 58, '255,206,120', '#fff0c4'], bank: ['#ffe9dc', '#d79fae'], ray: '255,214,150', wash: [880, 560, '255,190,100', '80,50,130', 0.6, 0.3] },
+    dusk: { sky: [[0, '#1f1f55'], [0.3, '#5a4590'], [0.55, '#c96f86'], [0.75, '#ffab6e'], [1, '#ffc98a']], sun: [820, 860, 60, '255,170,90', '#ffe2b0'], bank: ['#e99a9a', '#6a4a86'], ray: '255,180,120', wash: [820, 860, '255,160,80', '40,20,100', 0.6, 0.34] },
+    fresh: { sky: [[0, '#1f7f9e'], [0.35, '#6cc0cc'], [0.6, '#cdeadf'], [0.8, '#fff0c6'], [1, '#fff0c6']], sun: [860, 300, 58, '255,246,200', '#fffbe6'], bank: ['#ffffff', '#b4d6dc'], ray: '255,250,214', wash: [860, 300, '255,232,170', '30,70,110', 0.5, 0.28] },
+    storm: { sky: [[0, '#232a44'], [0.4, '#4d5a78'], [0.7, '#8b98a8'], [1, '#aab4b8']], bank: ['#6d7894', '#38425e'], wash: [600, 700, '200,220,255', '16,18,60', 0.4, 0.36] },
+    lamp: { wash: [540, 520, '255,196,110', '60,24,80', 0.5, 0.24] },
+  };
+  const mood = () => MOODS[NOW.mood] || MOODS.day;
+  daySky = function (ctx, t) {
+    const m = mood(), k = m.sky ? m : MOODS.day, sd = NOW.shot.length * 3 + NOW.shot.charCodeAt(0);
+    L.sky(ctx, k.sky, k.sun);
+    if (k.ray) L.rays(ctx, k.sun[0], k.sun[1], 1500, k.ray, 0.22, t, 8, 0.2, 2.9);
+    for (let i = 0; i < 5; i++) { const x = ((hash(sd, i) * 1700 + t * (7 + 9 * i)) % 1800) - 360, y = 330 + i * 74 + 40 * hash(sd, i, 2); L.bank(ctx, x, y, 420 + 300 * hash(sd, i, 3), 64 + 40 * hash(sd, i, 4), sd + i, k.bank[0], k.bank[1], 0.75); }
+    if (NOW.mood !== 'storm') L.birds(ctx, 260 + t * 9 % 700, 560, 5, t, 0.9, '#3a3550', sd);
+  };
+  bigSky = (ctx, t) => daySky(ctx, t);
+  const clipTex = (ctx, path, box, kind, a, sc) => { ctx.save(); path(); ctx.clip(); L.tex(ctx, kind, box[0], box[1], box[2], box[3], a, sc); ctx.restore(); };
+  const ptsPath = (ctx, pts) => () => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); };
+  const masonry0 = masonry;
+  masonry = function (ctx, pathFn, x, y, w, h, o = {}) {
+    masonry0(ctx, pathFn, x, y, w, h, o); if (w < 60 || h < 60) return;
+    ctx.save(); ctx.beginPath(); pathFn(ctx); ctx.clip(o.rule || 'evenodd'); L.tex(ctx, 'stone', x, y, w, h, 0.85, 1.1);
+    const c = o.course || 30, sd = o.seed || 1; // single stones stand out: lit, dark, mossy; damp foot of the wall
+    for (let i = 0; i < Math.min(90, (w * h) / 9000); i++) { const r = Math.floor(hash(sd, i, 21) * (h / c)), sw = c * (1.3 + hash(sd, i, 22)), sx = x + hash(sd, i, 23) * w; ctx.globalAlpha = 0.16 + 0.14 * hash(sd, i, 24); ctx.fillStyle = ['#fff2d2', '#3a2c4e', '#7a8a58', '#b98a66'][i % 4]; ctx.beginPath(); ctx.roundRect(sx, y + r * c + 2, sw, c - 4, 4); ctx.fill(); }
+    ctx.globalAlpha = 1; const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(255,236,196,0.16)'); g.addColorStop(0.5, 'rgba(255,236,196,0)'); g.addColorStop(1, 'rgba(40,24,64,0.34)'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    ctx.restore();
+  };
+  const sea0 = seaBand;
+  seaBand = function (ctx, y0, y1, t, o = {}) {
+    sea0(ctx, y0, y1, t, o); const x0 = o.x0 ?? -200, w = (o.x1 ?? 1280) - x0, m = mood(); if (y1 - y0 < 4) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, y1 - y0); ctx.clip();
+    ctx.fillStyle = T2.vGrad(ctx, y0, y1, [[0, 'rgba(255,255,255,0.12)'], [0.4, 'rgba(10,60,96,0.18)'], [1, 'rgba(6,34,74,0.5)']]); ctx.fillRect(x0, y0, w, y1 - y0);
+    for (let r = 0; r < 14; r++) { const u = (r / 14) ** 1.7, y = lerp(y0 + 6, y1, u), A = 2 + 12 * u; ctx.beginPath(); for (let x = x0; x <= x0 + w; x += 24) ctx.lineTo(x, y + Math.sin(x * (0.03 - 0.018 * u) + t * (1.2 + 0.4 * (r % 3)) + r * 2) * A * 0.5); ctx.lineTo(x0 + w, y + A * 3); ctx.lineTo(x0, y + A * 3); ctx.closePath(); ctx.fillStyle = r % 2 ? 'rgba(8,52,88,0.13)' : 'rgba(190,236,240,0.12)'; ctx.fill(); }
+    if (m.sun) { ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 46; i++) { const u = hash(i, 71) ** 1.4, y = lerp(y0 + 3, y1, u), s = 0.5 + 0.5 * Math.sin(t * 3 + i * 1.7), X = m.sun[0] + (hash(i, 72) - 0.5) * (90 + 420 * u); ctx.fillStyle = `rgba(${m.sun[3]},${0.42 * s})`; ctx.beginPath(); ctx.ellipse(X, y, 8 + 46 * u, 1.5 + 4 * u, 0, 0, 7); ctx.fill(); } }
+    ctx.restore();
+  };
+  const sand0 = sandBand; sandBand = function (ctx, y0, y1, t, o = {}) { sand0(ctx, y0, y1, t, o); L.texFloor(ctx, 'dirt', y0, y1, 0.7); };
+  const shore0 = shore; shore = function (ctx, y, seed = 2) { shore0(ctx, y, seed); ctx.save(); ctx.beginPath(); ctx.moveTo(-60, y + 10); ctx.quadraticCurveTo(300, y - 6, 700, y + 8); ctx.lineTo(1140, y - 4); ctx.lineTo(1140, H + 20); ctx.lineTo(-60, H + 20); ctx.clip(); L.texFloor(ctx, 'dirt', y - 8, H + 60, 0.8); ctx.restore(); for (let i = 0; i < 16; i++) T2.tuft(ctx, hash(seed, 61, i) * 1080, y + 20 + hash(seed, 62, i) ** 0.7 * 430, 0.7 + 0.9 * hash(seed, 63, i), seed * 9 + i, i % 3 ? '#7f9a4c' : '#a5aa5c'); };
+  const board0 = board; board = function (ctx, t) { board0(ctx, t); L.tex(ctx, 'wood', -40, 0, 1160, H, 0.28, 2.4); dim(ctx, 540, 620, 1150, 0.72); L.glow(ctx, 540, 330, 760, '255,180,90', 0.26 + 0.015 * Math.sin(t * 7), 'screen'); };
+  // labels: only the newest one is on screen, always at the same place (IT look)
+  label = function (ctx, text, x, y, { size = 58, t = 99, t0 = -99, red = false, rot = -0.03 } = {}) {
+    const a = t - t0; if (a < 0) return; const p = ctx.getTransform().transformPoint(new DOMPoint(x, y)), X = p.x / G.scale, Y = p.y / G.scale;
+    const it = { text, a, red, rot, size, x: Math.abs(x - 540) > 100 ? X : 540, y: Y };
+    if (y < 640) NOW.labels.push(it); else L.pill(ctx, text, X, Y, a, 0, { size, red, rot });
+  };
+  const flushLabels = (ctx) => { const Q = NOW.labels; NOW.labels = []; if (!Q.length) return; const n = Q.reduce((b, q) => (q.a < b.a ? q : b)); ctx.save(); let sz = n.x === 540 ? 68 : n.size; ctx.font = `800 ${sz}px Inter`; while (ctx.measureText(n.text).width + sz > 900) { sz -= 2; ctx.font = `800 ${sz}px Inter`; } ctx.restore(); L.pill(ctx, n.text, n.x, NOW.labelY, n.a, 0, { size: sz, red: n.red, rot: n.rot }); };
+  worker = function (ctx, x, y, s, o = {}) { L.worker(ctx, x, y, s, o); };
+  title = (ctx, t) => L.title(ctx, t); subs = (ctx, t) => L.subs(ctx, t);
+
+  // ---------- rooms: dark corners, light only where a lamp or a window is ----------
+  function dim(ctx, x, y, r, a = 0.6, rgb = [66, 34, 66]) { ctx.save(); const g = ctx.createRadialGradient(x, y, r * 0.12, x, y, r), c = (k) => `rgb(${rgb.map((v) => Math.round(255 + (v - 255) * a * k))})`; g.addColorStop(0, '#fff'); g.addColorStop(0.45, c(0.42)); g.addColorStop(1, c(1)); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore(); }
+  function shaft(ctx, pts, a = 0.3, rgb = '255,226,160') { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(10px)'; const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[2][0], pts[2][1]); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},${a * 0.25})`); ctx.fillStyle = g; ptsPath(ctx, pts)(); ctx.fill(); ctx.restore(); }
+  function torch(ctx, x, y, s, t) { L.glow(ctx, x, y - 60 * s, 460 * s, '255,140,50', 0.42 + 0.05 * Math.sin(t * 12 + x), 'screen'); poly(ctx, [[x - 13 * s, y + 90 * s], [x + 13 * s, y + 90 * s], [x + 22 * s, y - 30 * s], [x - 22 * s, y - 30 * s]], '#6b4028', 5 * s); rect(ctx, x - 26 * s, y - 40 * s, 52 * s, 22 * s, '#4a4454', 4 * s, 4 * s); L.flame(ctx, x, y - 34 * s, 62 * s, 120 * s, t, x | 0); }
+  function lamp(ctx, x, y, s, t) { const q = 5 * Math.sin(t * 1.1 + x); ln(ctx, [[x, -200], [x + q, y - 60 * s]], 5, OL); L.glow(ctx, x + q, y - 20 * s, 520 * s, '255,176,80', 0.5 + 0.03 * Math.sin(t * 9 + x), 'screen'); ctx.save(); ctx.translate(x + q, y); ctx.scale(s, s); for (const d of [-1, 1]) ln(ctx, [[0, -62], [d * 46, -4]], 4, OL); L.flame(ctx, 0, -4, 34, 70, t, 3 + (x | 0)); ctx.beginPath(); ctx.moveTo(-54, -8); ctx.quadraticCurveTo(0, 62, 54, -8); ctx.closePath(); ctx.fillStyle = L.hg(ctx, -54, 54, [0, '#f0c26a'], [0.5, '#a8713a'], [1, '#4a2c22']); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = OL; ctx.stroke(); ctx.restore(); }
+  const kArm = (kx, ky, s, p) => [(p[0] - kx) / s, (p[1] - ky) / s + 120]; // world point -> Karim's hand target
+  function corner(ctx, seed = 1, col = '#8d8478') { // near stones and grass in the lower corners: depth
+    for (const [x, y, w, h] of [[-70, 1775, 250, 170], [120, 1850, 170, 110], [900, 1800, 260, 160], [790, 1870, 150, 90]]) { L.shadow(ctx, x + w / 2 + 14, y + h - 4, w * 0.62, 0.35); T2.stone(ctx, x, y, w, h, { col, seed: seed + x, lw: 6 }); ctx.save(); ctx.beginPath(); ctx.roundRect(x + 6, y + 6, w - 12, h - 12, 24); ctx.clip(); L.tex(ctx, 'stone', x, y, w, h, 0.9, 1); ctx.restore(); }
+    for (let i = 0; i < 12; i++) T2.tuft(ctx, i % 2 ? hash(seed, i) * 260 : 800 + hash(seed, i) * 300, 1800 + 110 * hash(seed, i, 2), 1.5 + hash(seed, i, 3), seed * 7 + i, i % 3 ? '#6f8f45' : '#a9a452');
+  }
+  const LOOK = {
+    hook: { mood: 'gold' }, map: {}, peak: { mood: 'fresh' }, crypts: { mood: 'lamp', cam: false }, boat: { mood: 'day', fg: (c, t) => waves(c, t) }, tide: { mood: 'fresh' }, ramp: { mood: 'day', fg: (c) => corner(c, 3) }, merveille: { mood: 'gold' }, years: { mood: 'day', labelY: 335, fg: (c, t) => garden(c, t) }, gothic: { mood: 'storm', fg: (c) => { L.crate(c, 60, 1830, 170, 130, 2); L.barrel(c, 300, 1840, 110, 140); for (let i = 0; i < 5; i++) granite(c, 700 + (i % 3) * 120, 1790 - Math.floor(i / 3) * 66, 112, 62, 300 + i); } }, prison: { mood: 'dusk', fg: (c, t) => torch(c, 420, 1500, 0.9, t) }, wheel: { mood: 'lamp', fg: (c, t) => cellar(c, t) }, end: { mood: 'lamp', fg: (c, t) => cellar(c, t) },
+  };
+  function waves(ctx, t) { for (let r = 0; r < 4; r++) { const y = 1640 + r * 80; ctx.beginPath(); for (let x = -40; x <= 1120; x += 16) ctx.lineTo(x, y + Math.sin(x * 0.011 + t * (1.5 - r * 0.15) + r * 2) * (14 + 5 * r) + Math.sin(x * 0.03 + t * 2 + r) * 5); ctx.lineTo(1120, H + 60); ctx.lineTo(-40, H + 60); ctx.closePath(); ctx.fillStyle = L.vg(ctx, y - 20, y + 130, [0, ['#3f93b4', '#2f7fa4', '#236a92', '#1a557e'][r]], [1, ['#2c7196', '#1f5f88', '#174e76', '#103c62'][r]]); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(226,248,250,0.65)'; ctx.stroke(); } }
+  function garden(ctx, t) { for (let i = 0; i < 46; i++) { const u = hash(i, 5), y = 1420 + 480 * u, x = hash(i, 6) * 1080, s = 0.5 + 1.3 * u; if (y < 1590 && (x < 330 || x > 760)) continue; T2.tuft(ctx, x, y, s, i, '#4f8a3a'); if (i % 2) { const q = Math.sin(t * 1.6 + i) * 4 * s; ln(ctx, [[x, y], [x + q, y - 34 * s]], 4 * s, '#3c6e2e'); for (let k = 0; k < 5; k++) ell(ctx, x + q + Math.cos(k * 1.256) * 9 * s, y - 36 * s + Math.sin(k * 1.256) * 9 * s, 6 * s, 6 * s, ['#ff8fa8', '#ffd75e', '#f6f0ff'][i % 3], 0); ell(ctx, x + q, y - 36 * s, 5 * s, 5 * s, '#b8642a', 0); } } }
+  function cellar(ctx, t) { L.crate(ctx, 40, 1800, 190, 150, 3); L.crate(ctx, 90, 1650, 130, 105, 5); L.barrel(ctx, 340, 1820, 120, 160); ropeCoil(ctx, 520, 1800, 1.3); }
+
   SH.hook = (ctx, t) => {
     light(); bigSky(ctx, t);
     const px = -t * 3; // slow parallax: background drifts less than the foreground
@@ -834,7 +907,7 @@
   SH.ramp = (ctx, t, lt, d) => {
     light(); bigSky(ctx, t, { seed: 17, n: 3 });
     // the abbey wall above, the rock face below the ramp
-    masonry(ctx, (k) => k.rect(-40, 180, 1200, 1100), -40, 180, 1200, 1100, { col: ABB, seed: 41, course: 52 });
+    masonry(ctx, (k) => k.rect(-60, 180, 1240, 1560), -60, 180, 1240, 1560, { col: ABB, seed: 41, course: 52 });
     windows(ctx, 120, 1000, 380, 150, 4, 1, false);
     ctx.save(); ctx.globalAlpha = 0.3; ctx.fillStyle = '#2A2440'; for (const x of [150, 370, 590, 810]) ctx.fillRect(x, 360, 160, 14); ctx.restore();
     // ramp: a granite slab path with a parapet edge, rock under it
@@ -843,7 +916,7 @@
     ctx.save(); poly(ctx, rp, null, 0); ctx.clip();
     for (let i = 0; i < 22; i++) { const x = -40 + i * 56; ln(ctx, [[x, rampY(x)], [x + 6, rampY(x) + 70]], 3, 'rgba(60,54,48,0.4)'); }
     rock(ctx, { wood: false }, 1); ctx.restore();
-    ctx.fillStyle = T2.vGrad(ctx, 900, 1700, [[0, '#9A9284'], [1, '#6E6860']]); T2.smooth(ctx, [[-60, rampY(-60) + 70], [1140, rampY(1140) + 70], [1140, H + 20], [-60, H + 20]]); ctx.fill(); T2.stroke(ctx, 4, '#4A4440');
+    ctx.fillStyle = T2.vGrad(ctx, 900, 1700, [[0, '#9A9284'], [1, '#6E6860']]); T2.smooth(ctx, [[-60, rampY(-60) + 70], [1140, rampY(1140) + 70], [1140, H + 20], [-60, H + 20]]); ctx.fill(); T2.stroke(ctx, 4, '#4A4440'); ctx.save(); ptsPath(ctx, [[-60, rampY(-60)], [1140, rampY(1140)], [1140, H + 20], [-60, H + 20]])(); ctx.clip(); L.tex(ctx, 'stone', -60, 1000, 1240, 960, 1, 1.4); const gr = ctx.createLinearGradient(0, 1100, 300, 1900); gr.addColorStop(0, 'rgba(255,226,170,0.2)'); gr.addColorStop(1, 'rgba(40,24,64,0.35)'); ctx.fillStyle = gr; ctx.fillRect(-60, 900, 1240, 1060); ctx.restore(); torch(ctx, 640, 700, 0.9, t);
     for (let i = 0; i < 9; i++) granite(ctx, hash(4, i) * 1080 - 60, rampY(hash(4, i) * 1080) + 120 + hash(5, i) * 180, 110 + 50 * hash(6, i), 60, 80 + i, { lw: 4 });
     ln(ctx, [[-60, rampY(-60)], [1140, rampY(1140)]], 8, OL);
     ln(ctx, [[-60, rampY(-60) + 70], [1140, rampY(1140) + 70]], 4, 'rgba(255,240,210,0.35)'); // bounce light on the ramp edge
@@ -899,7 +972,7 @@
     // the north cliff of the rock on the right, rising into the church above
     const cliff = [[640, 1460], [700, 1100], [760, 820], [800, 600], [860, 420], [1140, 380], [1140, 1460]];
     T2.smooth(ctx, T2.wobble(cliff, 18, 7, 40)); ctx.fillStyle = T2.litGrad(ctx, 640, 380, 500, 1080, GRAN, { k1: 0.4, k2: 0.5 }); ctx.fill(); T2.stroke(ctx, 5, T2.ink(GRAN));
-    ctx.save(); T2.smooth(ctx, T2.wobble(cliff, 18, 7, 40)); ctx.clip(); for (let i = 0; i < 30; i++) { const x = 700 + hash(51, i) * 440, y = 440 + hash(52, i) * 1000, w = 40 + 90 * hash(53, i); ctx.globalAlpha = 0.5; ln(ctx, [[x - w / 2, y], [x, y + 10], [x + w / 2, y + 3]], 5, T2.lo(GRAN_D, 0.3)); ctx.globalAlpha = 0.4; ln(ctx, [[x - w / 2, y - 5], [x + w / 3, y - 6]], 3, '#ECE4D4'); } ctx.globalAlpha = 0.3; ctx.fillStyle = '#3E3A5E'; ctx.fillRect(980, 380, 200, 1100); ctx.restore();
+    ctx.save(); T2.smooth(ctx, T2.wobble(cliff, 18, 7, 40)); ctx.clip(); for (let i = 0; i < 30; i++) { const x = 700 + hash(51, i) * 440, y = 440 + hash(52, i) * 1000, w = 40 + 90 * hash(53, i); ctx.globalAlpha = 0.5; ln(ctx, [[x - w / 2, y], [x, y + 10], [x + w / 2, y + 3]], 5, T2.lo(GRAN_D, 0.3)); ctx.globalAlpha = 0.4; ln(ctx, [[x - w / 2, y - 5], [x + w / 3, y - 6]], 3, '#ECE4D4'); } ctx.globalAlpha = 1; L.tex(ctx, 'stone', 600, 370, 560, 1110, 1, 1.5); for (let i = 0; i < 16; i++) T2.tuft(ctx, 720 + hash(57, i) * 400, 560 + hash(58, i) * 880, 0.9, 40 + i, '#7f9a4c'); ctx.globalAlpha = 0.3; ctx.fillStyle = '#3E3A5E'; ctx.fillRect(980, 380, 200, 1100); ctx.restore();
     masonry(ctx, (k) => k.rect(880, 210, 300, 200), 880, 210, 300, 200, { col: ABB, seed: 81, course: 22 }); roofTri(ctx, 870, 1200, 210, 70, ROOF, 1, 2);
     const fl = 1 + eio((t - S.floorHits[1] + 0.15) / 0.4) + eio((t - S.floorHits[2] + 0.15) / 0.4); // the cellar floor stands from the start of the shot
     const x0 = 140, x1 = 880, yb = 1460, fh = 210;
@@ -921,19 +994,18 @@
   // inside the cloister garden: the counter runs 1211 -> 1228
   SH.years = (ctx, t, lt) => {
     light();
-    ctx.fillStyle = T2.vGrad(ctx, 0, 700, [[0, '#7AB0DC'], [1, '#CFE3EF']]); ctx.fillRect(0, 0, W, 760);
-    T2.cloud(ctx, ((t * 10) % 1400) - 200, 300, 0.9, 3, { top: '#FFFDF6', bottom: '#B8C3D8' });
+    daySky(ctx, t);
     // the far arcade (double row of slim columns, staggered), roof above
     const yb = 1180, yt = 820;
     masonry(ctx, (k) => k.rect(-40, 620, 1160, yb - 620), -40, 620, 1160, yb - 620, { col: T2.lo(ABB, 0.12), seed: 91, course: 30 });
-    ctx.fillStyle = '#4A4250'; ctx.fillRect(-40, yt, 1160, yb - yt);
+    ctx.fillStyle = L.vg(ctx, yt, yb, [0, '#241c34'], [1, '#5a4a58']); ctx.fillRect(-40, yt, 1160, yb - yt); for (const x of [130, 530, 930]) L.glow(ctx, x, 960, 210, '255,170,80', 0.55 + 0.05 * Math.sin(t * 9 + x), 'screen');
     for (let i = 0; i < 12; i++) { const x = -20 + i * 100 + 50; ctx.beginPath(); ctx.moveTo(x - 50, yt + 70); ctx.arc(x, yt + 70, 50, Math.PI, 0); ctx.lineTo(x + 50, yt); ctx.lineTo(x - 50, yt); ctx.closePath(); ctx.fillStyle = T2.litGrad(ctx, x - 50, yt, 100, 70, ABB); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = OL; ctx.stroke(); }
     for (let i = 0; i <= 12; i++) for (const dx of [-12, 12]) { const x = -20 + i * 100 + dx + (dx > 0 ? 6 : 0); ln(ctx, [[x, yt + 70], [x, yb]], 14, OL); ln(ctx, [[x, yt + 70], [x, yb]], 8, dx < 0 ? '#EDE4D2' : '#B9AFA0'); }
     roofTri(ctx, -60, 1140, 640, 120, ROOF, 1, 5);
     // monks walk slowly along the arcade
     for (let i = 0; i < 2; i++) { const x = ((140 + i * 420 + lt * 26) % 1300) - 110; monk(ctx, x, yb + 10, 0.62, { t: t + i, i, step: 1, pose: 'walk', look: 0.5 }); }
     // the garden lawn with box hedges and a tree
-    ctx.fillStyle = T2.vGrad(ctx, yb, H, [[0, '#8DBF5E'], [1, '#4E7E36']]); ctx.fillRect(-40, yb, 1160, H - yb);
+    ctx.fillStyle = T2.vGrad(ctx, yb, H, [[0, '#a9c46a'], [0.4, '#6f9c48'], [1, '#3a6434']]); ctx.fillRect(-40, yb, 1160, H - yb); L.texFloor(ctx, 'dirt', yb, H + 60, 0.75);
     T2.grassBand(ctx, -40, 1120, () => yb + 40, 14, 3, '#5E8E3E', 0, 0.4);
     for (const [x, y, w] of [[260, 1330, 300], [820, 1330, 300]]) { T2.smooth(ctx, T2.wobble([[x - w / 2, y], [x + w / 2, y], [x + w / 2, y + 60], [x - w / 2, y + 60]], 6, x, 30)); ctx.fillStyle = T2.litGrad(ctx, x - w / 2, y, w, 60, '#3E6E34'); ctx.fill(); T2.stroke(ctx, 4); }
     T2.clump(ctx, 560, 1100, 90, 12, '#4F8A3E');
@@ -982,7 +1054,7 @@
     ctx.restore();
     // terrace in front (paving), Karim + a worker
     ctx.fillStyle = T2.vGrad(ctx, pf + 260, H, [[0, '#C9BFAA'], [1, '#9A907C']]); ctx.fillRect(-40, pf + 260, 1160, H);
-    for (let r = 0; r < 6; r++) { const y = pf + 280 + r * r * 14 + r * 30; ln(ctx, [[-40, y], [1120, y]], 3, 'rgba(70,60,50,0.35)'); }
+    L.paving(ctx, pf + 260, { c0: '#b9ad9c', c1: '#6f6468' });
     T2.longShadow(ctx, 950, G0, 110, 70, 0.3); MW2(ctx, 950, G0, 0.95, { t, i: 5, flip: true, look: -0.5, face: t >= S.collapsedT && t < S.gothicT ? 'wow' : t >= S.gothicT ? 'smile' : 'neutral' });
     T2.longShadow(ctx, 170, G0, 140, 90, 0.3);
     K(ctx, { x: 170, y: G0, t, pose: t >= S.collapsedT - 0.1 ? 'point' : 'down' });
@@ -995,7 +1067,7 @@
   SH.prison = (ctx, t) => {
     setDay({ warm: '#FFC890', cool: '#2E2A52', haze: '#7E7AA0', dir: [-0.9, -0.4], sun: [-500, 900], rim: '#FFC890' });
     ctx.fillStyle = T2.vGrad(ctx, 0, H, [[0, '#2E3E70'], [0.45, '#7A6E9A'], [0.7, '#E8A27A'], [1, '#F2C08A']]); ctx.fillRect(0, 0, W, H);
-    ell(ctx, 860, 330, 54, 54, '#F4EBC8'); ctx.save(); ctx.globalAlpha = 0.25; ell(ctx, 860, 330, 110, 110, '#F4EBC8'); ctx.restore();
+    for (let i = 0; i < 4; i++) L.bank(ctx, 200 + i * 260 + t * 6, 480 + 90 * (i % 2), 420, 70, 40 + i, '#b985a4', '#4a3a78', 0.7); L.glow(ctx, 860, 330, 420, '255,240,200', 0.5, 'screen'); ell(ctx, 860, 330, 54, 54, '#F4EBC8'); ctx.save(); ctx.globalAlpha = 0.25; ell(ctx, 860, 330, 110, 110, '#F4EBC8'); ctx.restore();
     for (let i = 0; i < 30; i++) { ctx.fillStyle = `rgba(255,255,255,${0.4 + 0.4 * hash(9, i)})`; ctx.fillRect(hash(7, i) * 1080, hash(8, i) * 560, 3, 3); }
     coast(ctx, 1040, 9);
     seaBand(ctx, 1030, 1400, t, { seed: 27, glint: 0.6 });
@@ -1032,10 +1104,11 @@
     rope(ctx, [[sxp + 20, syp - 30], [wx1 + 20, 520]], 5);
     ctx.save(); ctx.translate(sxp, syp); ctx.rotate(-1.05); rect(ctx, -40, -34, 80, 40, OAK, 4, 4); bigText(ctx, '2 T', 0, -14, 26); ctx.restore();
     ctx.restore();
+    { ctx.save(); ctx.beginPath(); ctx.rect(-60, -60, 1240, 2100); ctx.moveTo(wx0, wy1); ctx.lineTo(wx0, wy0 + 100); ctx.arc((wx0 + wx1) / 2, wy0 + 100, 100, Math.PI, 0); ctx.lineTo(wx1, wy1); ctx.closePath(); ctx.clip('evenodd'); dim(ctx, 620, 860, 1100, 0.78); ctx.restore(); L.glow(ctx, 960, 680, 420, '255,226,160', 0.35, 'screen'); torch(ctx, 90, 640, 1, t); }
     ctx.beginPath(); ctx.moveTo(wx0, wy1); ctx.lineTo(wx0, wy0 + 100); ctx.arc((wx0 + wx1) / 2, wy0 + 100, 100, Math.PI, 0); ctx.lineTo(wx1, wy1); ctx.lineWidth = 14; ctx.strokeStyle = OL; ctx.stroke();
     ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#FFF0C8'; ctx.beginPath(); ctx.moveTo(wx0, wy1); ctx.lineTo(wx1, wy1); ctx.lineTo(wx1 - 280, 1560); ctx.lineTo(wx0 - 420, 1560); ctx.closePath(); ctx.fill(); ctx.restore(); // light pool from the window
     // floor of the back platform + front floor
-    ctx.fillStyle = T2.vGrad(ctx, 1350, H, [[0, '#8E8270'], [1, '#5E5446']]); ctx.fillRect(-40, 1350, 1160, H - 1350);
+    ctx.fillStyle = T2.vGrad(ctx, 1350, H, [[0, '#8a5f44'], [1, '#3a2434']]); ctx.fillRect(-40, 1350, 1160, H - 1350); L.texFloor(ctx, 'wood', 1350, H + 60, 0.8); shaft(ctx, [[860, 520], [1060, 520], [620, 1720], [230, 1720]], 0.34);
     for (let i = 0; i < 12; i++) ln(ctx, [[-40 + i * 100, 1350], [-200 + i * 130, H]], 3, 'rgba(40,30,20,0.35)');
     ln(ctx, [[-40, 1350], [1120, 1350]], 6, OL);
     // the wheel (about 5 m across) on its frame, turning while hauling
@@ -1103,26 +1176,26 @@
         site: { lon: -1.511, lat: 48.636, name: 'MONT-SAINT-MICHEL', at: wt(1, 'montsaintmichel') - 0.1, dx: 0, dy: 230, size: 54 } });
     },
     draw(ctx, t) {
-      const s = S.shots.find((x) => t >= x.t0 && t < x.t1) || S.shots[S.shots.length - 1];
-      const A = (ANG[s.name] || []).filter((a) => t >= a[0]).pop();
-      ctx.save();
-      PUNCH.base = ctx.getTransform(); PUNCH.on = !!A && A[1] > 1; PUNCH.used = [];
-      if (A) {
-        const [ta, z0, fxa, fy0] = A, z = z0 * (1 + 0.025 * (t - ta)), fx0 = typeof fxa === 'function' ? fxa(t) : fxa;
-        const fx = Math.max(540 / z, Math.min(1080 - 540 / z, fx0)), fy = Math.max(1000 / z, Math.min(1920 - 920 / z, fy0));
-        ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-fx, -fy);
-      } else if (s.name !== 'map' && s.name !== 'crypts') {
-        // Stil v3: every wide shot breathes (slow push-in), never a frozen picture
-        const z = 1 + 0.012 * (t - s.t0); ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-540, -1000);
-      }
-      SH[s.name](ctx, t, t - s.t0, s.t1 - s.t0);
-      ctx.restore(); PUNCH.on = false;
-      if (t >= S.endCard) {
-        label(ctx, 'HOW IT WAS BUILT', 540, 820, { size: 84, t, t0: S.endCard, red: true, rot: -0.03 });
-        label(ctx, 'next: Terracotta Army', 540, 960, { size: 50, t, t0: S.endCard + 0.45, rot: 0.02 });
-      }
-      title(ctx, t);
-      subs(ctx, t);
+      ctx.imageSmoothingQuality = 'high';
+      let n = S.shots.findIndex((x) => t >= x.t0 && t < x.t1); if (n < 0) n = S.shots.length - 1;
+      const s = S.shots[n];
+      const scene = (cx, m, tt) => {
+        const q = S.shots[m], c = LOOK[q.name] || {}, lt = tt - q.t0, d = q.t1 - q.t0, u = clamp(lt / d);
+        NOW.shot = q.name; NOW.mood = c.mood || 'day'; NOW.labels = []; NOW.labelY = c.labelY || 335; const md = mood();
+        L.ENV.cast = c.cast ?? (NOW.mood === 'storm' ? 0.12 : 0.24); L.ENV.dir = c.dir || (md.sun && md.sun[0] > 540 ? -1 : 1);
+        const A = (ANG[q.name] || []).filter((a) => tt >= a[0]).pop();
+        cx.save(); PUNCH.base = cx.getTransform(); PUNCH.on = false; PUNCH.used = [];
+        if (A) { const [ta, z0, fxa, fy0] = A, z = z0 * (1 + 0.025 * (tt - ta)), fx0 = typeof fxa === 'function' ? fxa(tt) : fxa, fx = Math.max(540 / z, Math.min(1080 - 540 / z, fx0)), fy = Math.max(1000 / z, Math.min(1920 - 920 / z, fy0)); cx.translate(540, 1000); cx.scale(z, z); cx.translate(-fx, -fy); }
+        else if (q.name !== 'map' && c.cam !== false) { const z = 1.025 + 0.055 * u, dir = m % 2 ? -1 : 1; cx.translate(540 + dir * 540 * (z - 1) * 0.7 * (1 - 2 * u), 1000); cx.scale(z, z); cx.translate(-540, -1000); } // the camera always travels a little
+        SH[q.name](cx, tt, lt, d);
+        if (q.name !== 'map') { if (c.fg) c.fg(cx, tt, lt); if (c.motes !== false) L.motes(cx, tt, 26, NOW.mood === 'storm' ? '200,220,255' : '255,236,190', 0.4, m + 3); if (md.wash) L.wash(cx, ...md.wash); }
+        cx.restore(); if (tt < S.endCard) flushLabels(cx);
+      };
+      const k = n > 0 ? (t - s.t0 + 1 / 60) / 0.3 : 1, kind = s.name === 'map' ? 'zoom' : (LOOK[s.name] || {}).cut || ['left', 'zoom', 'left', 'up'][n % 4];
+      if (k < 1) L.moveCut(ctx, k, kind, (x) => scene(x, n - 1, s.t0 - 0.02), (x) => scene(x, n, t)); else scene(ctx, n, t);
+      L.finish(ctx, s.name === 'map' ? { relief: 0.25, bloom: 0 } : {});
+      if (t >= S.endCard) { L.pill(ctx, 'HOW IT WAS BUILT', 540, 820, t, S.endCard, { size: 76, red: true }); L.pill(ctx, 'next: Terracotta Army', 540, 970, t, S.endCard + 0.45, { size: 50, rot: 0.02 }); }
+      title(ctx, t); subs(ctx, t);
     },
     post: { paper: 0.12, vignette: 0.22, grain: 0.025 },
     fadeOut: 0, // QUALITAET.md: no fade to black at the end

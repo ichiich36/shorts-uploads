@@ -46,9 +46,11 @@ const { cold, bump, pili, auto, why, fur, big, song, left, next, m } = sc;
 put(I.noiseSweep(2.2, 600, 2400, { q: 1, pink: true, seed: 93 }), 0.0, 0.07, -0.3, 0);
 for (let k = 0; k < 10; k++) put(I.woodTick(1.6 + k * 0.05), cold.pull + k * 0.06, 0.1, -0.5 + k * 0.1, 0.05);
 put(I.ting(84), cold.done, 0.16, 0, 0.4); put(blip(m('E6'), { dur: 0.2 }), cold.note, 0.13, 0, 0.3);
+put(I.noiseSweep(0.8, 300, 3200, { q: 0.9, pink: true, seed: 92 }), 1.0, 0.09, 0, 0.1); // camera dives into the skin
 put(I.pop(800, 22), bump.show, 0.26, 0, 0.1); put(I.woodTick(1.8), bump.tight, 0.24, -0.2, 0.05);
 put(blip(m('G5'), { dur: 0.15, bend: 3 }), bump.stand, 0.15, 0.1, 0.2); put(I.pop(1100, 30), bump.bulge, 0.24, 0.2, 0.1); put(I.ting(86), bump.note, 0.16, 0, 0.4);
 pili.parts.forEach((t, i) => put(I.woodTick(1.2 + i * 0.15), t, 0.26, -0.3 + i * 0.15, 0.05));
+put(I.noiseSweep(1.4, 500, 2600, { q: 1, pink: true, seed: 94 }), pili.trace, 0.05, 0, 0); put(I.ting(86), pili.trace + 1.4, 0.14, 0.1, 0.3);
 put(I.pop(700, 40), auto.brain, 0.26, -0.2, 0.1); put(I.thud(110, 0.05), auto.no, 0.28, 0, 0.1);
 put(I.noiseSweep(1.4, 400, 2500, { q: 1, pink: true, seed: 95 }), auto.fire, 0.06, 0, 0); put(blip(m('E6'), { dur: 0.15 }), auto.hairs, 0.15, 0.3, 0.2); put(I.ting(88), auto.note, 0.16, 0, 0.4);
 why.rows.forEach((t, i) => put(blip(PENTA[2 + i], { dur: 0.14 }), t, 0.15, -0.4 + i * 0.25, 0.25)); put(I.ting(84), why.note, 0.16, 0, 0.4);

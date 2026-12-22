@@ -10,6 +10,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 22.12. Teil 17 v3: gemalte Orte mit Licht und Textur, echter Hautschnitt, Kamerafahrt von der Person in die Haut, Katze, Fuchs und Stachelschwein mit echtem Fell, Ereignisse auf die gesprochenen Wörter gelegt.
 
 ## Titel-Test (aktiv seit 17.12.2026)
 - **Variante A (gerade Kalendertage):** Frage-Hook, z. B. „Why does …?“ / „How did they …?“

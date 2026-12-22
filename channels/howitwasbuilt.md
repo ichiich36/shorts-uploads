@@ -1,10 +1,16 @@
 # How It Was Built – Kanal-Handbuch (Bau-Kanal)
 
 > **AB 22.12.2026: LOOK-VORLAGE = `tools/howitwasbuilt/ep19_2d/` (Forbidden City 2D).** Ali: „Das Video ist perfekt geworden. Die Videos habe ich jetzt immer so gemacht.“
+> **Look-Baukasten ab 22.12.: `tools/howitwasbuilt/lib/look/` (zuerst README.md dort lesen).** Für neue Folgen: lib.js, `L.finish` als letzter Schritt vor Titel und Untertitel, `L.moveCut` für Übergänge, immer nur ein Schild und ein gefüllter Vordergrund. Beispiel für einen beleuchteten Innenraum: `shed` in ep22/look.js.
 > Neue Folgen in diesem Look bauen (Licht, Details, Bewegung, `lib.js`). Einzige Ausnahme ist die Karte:
 >
+> **Version 2 (22.12., nach Alis Wunsch „mehr Details, mehr auf Beleuchtung achten, Umgebung, Hintergrund, mehr Textur“, auch die Animation verbessern):** `lib_c.js` enthält
+> Material-Texturen (`tex`, `texFloor`, `wearFloor`, `crack`), Requisiten (`ding`, `banner`, `brazier`, `crate`, `barrel`, `logPile`, `blossom`), Lichtstimmung je Szene (`wash`) und Schlagschatten (`cast`).
+> Arbeiter (`fig.txt`) haben jetzt Kragen, Ärmel, Gürtel, geflochtene Hüte, Blinzeln und Armschwung. Karim (`K` in `lib_b.js`) wechselt auf gesprochene Wörter die Geste, neigt den Kopf und läuft in manche Szenen hinein. Karims Aussehen bleibt gleich.
+> Untere Bildhälfte nie leer lassen: Boden mit Textur, dazu ein bis zwei Requisiten. `wash` mit Kühlanteil höchstens etwa 0,35, sonst wird der Boden zu dunkel.
+>
 > **Karte ab 22.12.** Ali: „hat das nicht so viel Sinn ergeben, weil das wurde dann auf Wasser gebaut. Achte darauf, wo du das genau zeigst, plus nimm die Animation aus dem 3D … nur fürs Mappen.“
-> - Karten-Szene NICHT aus ep19_2d (`SH.map` in scenes1.js) übernehmen. Dort stimmten die Koordinaten, aber das Land war eine leere beige Fläche, dazu Wolken und ein gezeichneter Palast darauf. Das sah aus wie Wasser.
+> - Umgesetzt in Version 2 von ep19_2d (22.12.): `makeMap`-Aufruf in scenes9.js, Meer blaugrau statt beige (map.js), Zoom endet bei k = 104 mit Küste im Bild. Diese Karte übernehmen. In Version 1 stimmten die Koordinaten, aber das Land war eine leere beige Fläche, dazu Wolken und ein gezeichneter Palast darauf. Das sah aus wie Wasser.
 > - Stattdessen die Kartenanimation der 3D-Folgen nach Alis Prompt nehmen: `v3d/ep18/map.js` mit den `makeMap`-Aufrufen in `v3d/ep18|ep19|ep20/hiwb.js` (Forbidden City: ep19). Ruhiger Zoom, roter Kreis, Name des Bauwerks am Ort, Meere und Gebirge beschriftet. Nur die Karte, der Rest bleibt 2D.
 > - Nichts auf die Karte legen: kein Gebäude, keine Wolken, keine Vögel, keine Wellenringe.
 > - Land und Wasser müssen auf jedem Standbild sofort zu unterscheiden sein: im Endbild ist eine Küste oder ein beschriftetes Gebiet zu sehen, Meere sind beschriftet, der Punkt liegt klar auf Land. Koordinaten nachschlagen, dann Anfang, Mitte und Ende der Karte als Standbild prüfen.

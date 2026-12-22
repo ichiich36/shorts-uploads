@@ -22,4 +22,6 @@ Datum | Termin | Format | Datei (Branch) | Buffer-IDs
 2026-12-21 | 17:00 TT+IG | 10 Bis es bricht (Glasboden reißt bei 425 Bällen) | Short_38_Until_It_Breaks.mp4 (main) | TT 6b28cbc61ade8fa540effdce, IG 6b28cbc71ade8fa540effdcf
 
 Runde 1 der Rotation ist komplett. Ab jetzt von vorn mit neuen Varianten (andere Bahn, andere Zahl, anderes Material).
-Nächstes: 2 Plinko, neue Variante (10:00), 5 Wasser-Rätsel, neue Variante (17:00). YouTube frühestens 22.12. 10:30.
+**Ab 22.12. neuer 3D-Look (channels/tech_3d.md).** Keine 2D-Generatoren mehr. Immer einen Tag im Voraus bauen.
+Bereit für 2026-12-22: Short_39_Tiny_Domino_vs_Giant.mp4 (10:00), Short_40_Plinko_Tower.mp4 (17:00), gebaut im Agent-Thread. YouTube frühestens 22.12. 10:30.
+Nächstes (zum Bauen für 23.12.): 5 Wasser (10:00), 9 Murmel (17:00), beide in 3D.

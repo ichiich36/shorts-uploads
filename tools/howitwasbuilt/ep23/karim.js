@@ -429,7 +429,7 @@
       };
       hands[side] = ropeArm(ctx, side, tgt, t);
     }
-    body(ctx, out); head(ctx); face(ctx, o.blink, o.look || 0, o.mouth || 0); hat(ctx, out);
+    body(ctx, out); ctx.save(); if (o.tilt) { ctx.translate(0, -716); ctx.rotate(o.tilt); ctx.translate(0, 716); } head(ctx); face(ctx, o.blink, o.look || 0, o.mouth || 0); hat(ctx, out); ctx.restore();
     if (o.prop) o.prop(ctx, hands);
     ctx.restore(); ctx.restore();
   }

@@ -5,6 +5,10 @@
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tech_growth_rules.md und
 tech_growth_log.csv NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 
+## AB 22.12.: NEUER LOOK IN 3D (gilt vor allem anderen in dieser Datei)
+**Zuerst `channels/tech_3d.md` lesen.** Jede neue Folge spielt auf dem 3D-Marktplatz (`tools/tech/kit3d.py`). Formate, Rotation, Ton-Regeln und Posten bleiben wie unten.
+Die alten 2D-Generatoren in `tools/tech/formate/` (plinko.py, wasser.py, domino.py …) sind nur noch Physik-Vorlage und werden nicht mehr gepostet.
+
 ## AB 17.12.: FORMAT-ROTATION (Ali 16.12., gilt vor ALLEM weiter unten)
 Ali 16.12.: COLOR BATTLE war zu eintönig (immer Bälle gegeneinander, Physik sah nicht gut aus, immer gleich klingende Töne).
 **Neu: jeden Tag ein anderes der 10 Formate**, nie zweimal hintereinander dasselbe. Bilder + Beschreibung aller Formate:

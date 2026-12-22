@@ -22,7 +22,7 @@ globalThis.makeMap = async function makeMap(o) {
     const P = (lo, la) => [W / 2 + (lo - cx) * k, H * 0.46 - (merc(la) - cy) * k];
     ctx.save(); ctx.drawImage(paper, 0, 0);
     // Wasser leicht kühler und dunkler, Land heller: zuerst alles Wasser tönen, dann Land
-    ctx.fillStyle = 'rgba(120,112,96,0.20)'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(70,112,128,0.42)'; ctx.fillRect(0, 0, W, H);
     ctx.beginPath(); for (const r of rings) { r.forEach(([lo, la], i) => { const [x, y] = P(lo, la); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); }
     ctx.save(); ctx.strokeStyle = 'rgba(120,92,58,0.18)'; ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore();   // weicher Küstensaum im Wasser
     ctx.save(); ctx.clip(); ctx.drawImage(paper, 0, 0); ctx.fillStyle = 'rgba(255,240,205,0.50)'; ctx.fillRect(0, 0, W, H); ctx.restore();

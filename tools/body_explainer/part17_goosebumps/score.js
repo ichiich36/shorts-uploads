@@ -46,25 +46,25 @@
   const PENTA = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'].map(m);
 
   // 1 cold: skin strip in cold wind from frame 0, hairs flat; muscles pull, hairs stand, counter to 5 million
-  const cold = { pull: at(0, 2.25), done: at(0, 3.5), note: at(0, 5) };
+  const cold = { muscles: at(0, 2.7), pull: at(0, 5.8), done: at(0, 4.4), note: at(0, 7.3) };
   // 2 bump: close-up of one hair: muscle tightens, hair stands, skin bulges
-  const bump = { show: at(1, 0.5), tight: at(1, 2.25), stand: at(1, 2.75), bulge: at(1, 3.75), note: at(1, 5.5) };
+  const bump = { show: at(1, 0.4), tight: at(1, 3.5), stand: at(1, 4.9), bulge: at(1, 6.9), note: at(1, 8.2) };
   // 3 pili: real anatomy, parts in turn (layers, hair+follicle, muscle, gland, nerve)
-  const pili = { parts: [0.75, 2, 3.25, 4.5, 5.75].map((b) => at(2, b)) };
+  const pili = { parts: [0.5, 1.2, 2, 3.6, 4.7].map((b) => at(2, b)), trace: at(2, 6) };
   // 4 auto: brain + spinal cord, 'on purpose' crossed out, signal runs down the nerve, hairs rise
-  const auto = { brain: at(3, 0.5), no: at(3, 1.25), fire: at(3, 2.75), hairs: at(3, 4.25), note: at(3, 5.5) };
+  const auto = { brain: at(3, 0.5), no: at(3, 1.4), fire: at(3, 4.4), hairs: at(3, 6), note: at(3, 7.3) };
   // 5 why: four trigger rows
-  const why = { rows: [0.75, 1.75, 2.75, 3.75].map((b) => at(4, b)), note: at(4, 5.5) };
+  const why = { rows: [1.5, 3.05, 3.85, 5.5].map((b) => at(4, b)), note: at(4, 7.2) };
   // 6 fur: flat fur loses heat, raised fur traps air
-  const fur = { flat: at(5, 0.5), rise: at(5, 2.5), air: at(5, 3.5), warm: at(5, 5) };
+  const fur = { flat: at(5, 0.5), rise: at(5, 3.4), air: at(5, 4.8), warm: at(5, 6.3) };
   // 7 big: cat puffs up, porcupine raises quills
-  const big = { cat: at(6, 0.5), puff: at(6, 1.75), porc: at(6, 3.5), quills: at(6, 4.5), note: at(6, 6) };
+  const big = { cat: at(6, 0.4), puff: at(6, 4.2), porc: at(6, 5.7), quills: at(6, 6.7), note: at(6, 8) };
   // 8 song: phone plays, notes fly, chills, forearm hairs rise
-  const song = { phone: at(7, 0.5), notes: at(7, 1.5), chills: at(7, 3.5), rise: at(7, 4.25), note: at(7, 5.75) };
+  const song = { phone: at(7, 0.6), notes: at(7, 1.2), chills: at(7, 3.7), rise: at(7, 5.6), note: at(7, 7.6) };
   // 9 left: furry ancestor -> human, bumps stay
-  const left = { ape: at(8, 0.5), lose: at(8, 2), human: at(8, 3), bumps: at(8, 4.25), note: at(8, 5.5) };
+  const left = { ape: at(8, 0.4), lose: at(8, 0.8), human: at(8, 2.6), bumps: at(8, 3.7), note: at(8, 6.1) };
   // 10 next: diaphragm dome jerks, hic! bubbles, follow
-  const next = { pop: at(9, 0.75), dots: Array.from({ length: 5 }, (_, i) => at(9, 1.75 + i * 0.5)), follow: at(9, 5) };
+  const next = { pop: at(9, 0.5), dots: [1.2, 3.4, 4.9, 6.1, 8.1].map((b) => at(9, b)), follow: at(9, 6.7) };
 
   const LINES = ["Step into cold wind, and millions of tiny muscles in your skin pull at the same moment.", "Each one is tied to a hair. It tightens, the hair stands up, and the skin bulges.", "That muscle is the arrector pili: a thin band from the hair root up toward the skin surface.", "You can't control it. Your automatic nervous system fires it, the same system behind fight or flight.", "It reacts to cold, but also to fear, awe, or a song that hits just right.", "For furry animals it works: raised fur traps a thick layer of warm air next to the skin.", "It also makes them look bigger. A scared cat puffs up, and a porcupine raises its quills.", "Try it: play a song that gives you chills and watch the hairs on your forearm rise.", "We lost most of our fur, so the bumps barely warm us. It's a leftover reflex.", "That was part 17 of How Your Body Works. Next: why you get hiccups. Follow for part 18!"];
   const VO = require_lines().map((text, i) => ({ text, file: `vo/l${i + 1}.wav`, at: SCENES[i].t0 + 0.35 }));

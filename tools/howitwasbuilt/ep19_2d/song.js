@@ -36,12 +36,12 @@ const stamp = (t, big = false) => { at(fx, IR.thwack(), t, big ? 0.4 : 0.35); at
 const pop = (t, g = 0.25) => at(fx, A.sfx('ui/pop', { k: 1 }), t, g);
 stamp(sc.sixT); at(fx, one('rocks', 1, 1.2), sc.quakesT, 0.14); stamp(sc.fixedT); at(fx, one('impact/wood', 0, 0.5), sc.groundT, 0.25);
 stamp(sc.thousandT); pop(sc.millionT); stamp(sc.fourteenT, true); stamp(sc.forbT, true);
-stamp(sc.y1406T); pop(sc.beijingT); stamp(sc.palaceT);
+at(fx, one('paper', 0, 0.6), sh('map').t0 + 0.1, 0.2); pop(sc.palaceT - 0.1); pop(sc.beijingT, 0.18);
 stamp(sc.nanmuT); for (let t = sh('forest').t0 + 0.3; t < 23.3; t += 0.8) at(fx, one('impact/wood', 1, 0.35), t, 0.16);
 at(fx, one('water', 0, 1.0), sc.gorgesT, 0.08); stamp(sc.fiveT, true);
 for (let k = 0; k < 3; k++) { at(fx, one('rope', k, 0.9), sh('drag').t0 + 0.4 + k * 1.1, 0.12); at(fx, one('footsteps', 0, 0.3), sh('drag').t0 + 0.7 + k * 1.0, 0.08); }
 stamp(sc.threeT); for (let k = 0; k < 2; k++) at(fx, one('water', k + 1, 1.0), sh('raft').t0 + 0.5 + k * 1.2, 0.08);
-stamp(sc.waitT, true); stamp(sc.wellT); at(fx, one('water', 1, 1.0), sc.pouredT, 0.14); at(fx, one('water', 2, 1.0), sc.pouredT + 0.6, 0.12); at(fx, A.sfx('ui/sparkle', { k: 0 }), sc.iceT, 0.12);
+for (let k = 0; k < 6; k++) at(fx, one('chisel', k % 2, 0.3), sh('quarry').t0 + 0.4 + k * 0.33, 0.1); stamp(sc.waitT, true); stamp(sc.wellT); at(fx, one('water', 1, 1.0), sc.pouredT, 0.14); at(fx, one('water', 2, 1.0), sc.pouredT + 0.6, 0.12); at(fx, A.sfx('ui/sparkle', { k: 0 }), sc.iceT, 0.12);
 stamp(sc.y1557T); stamp(sc.tonsT, true); for (const [i, t] of sc.heave.entries()) { at(fx, one('rope', i, 0.7), t, 0.12); at(fx, one('footsteps', 0, 0.3), t + 0.3, 0.09); at(fx, one('footsteps', 1, 0.3), t + 0.75, 0.08); }
 stamp(sc.seventyT); stamp(sc.twenty8T, true);
 stamp(sc.goldenT, true); pop(sc.monthsT);

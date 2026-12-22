@@ -1,4 +1,4 @@
-# IT-Kanal – 16-Bit-RPG-Vorlage (Pflichtstil seit 15.12.2026)
+# IT-Kanal – 16-Bit-RPG-Vorlage (ABGELÖST am 22.12.2026, neu: `../hd/README.md`)
 
 Jedes IT-Video ist ein 30-s-„Quest“ im 16-Bit-RPG-Look. Vorbild: **IT 04 Browser Quest**
 (`videos/IT_04_Browser_Quest_RPG.mp4`, Quelle `episodes/04_browser_quest/`). Reines Python (numpy, Pillow) + ffmpeg, kein Browser, kein npm.
