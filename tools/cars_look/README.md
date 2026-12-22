@@ -7,6 +7,7 @@ Alles im Bild ist echtes 3D mit Textur, Licht, Schatten, Umgebung und Tiefenunsc
 |---|---|
 | `stage.js` | Renderer (Umgebungsverdeckung, Unschärfe, Leuchten, Farblook), Himmel, Studio-Licht, Materialien, `snowOn`, Geometrie-Helfer |
 | `wheel.js` | `wheel({cut, sensor, brake, rim})`: Profil, Flankenschrift, Felge, Bremse; `cut` schneidet den Reifen auf, `deform()` macht ihn weich |
+| `dummy.js` | **Crashtest-Dummy (Pflicht ab Teil 27, Ali 22.12.)**, eigene Figur, beweglich, siehe Abschnitt „Crashtest-Dummy“ |
 | `suv.js` | **Beispielauto seit 22.12.2026: Mittelklasse-SUV ohne Marke.** `await loadSuv()`, dann `suv({paint, snow, frost})`; `roll()`, `lights()`, `brake()`, `xray(0..1)`, `parts[...]`, `body` zum Nicken |
 | `motor.js` | **Aufgeschnittene Motoren für Close-ups** (aus dem Land-Cruiser-Film): `await loadMotor('neu')`, dann `motor('neu', {scale})`; `update()`, `glow()`, `orbit()` |
 | `modell/` | `suv.py`, `motoren.py` erzeugen die Modelle (`sdf.py`, `teile.py` = Baukasten, Kopie aus `tools/cars_compare`) |
@@ -41,6 +42,22 @@ uv venv -p 3.13 /opt/b && uv pip install -p /opt/b/bin/python bpy==5.3.1 pillow 
 - **Übergang vom Auto zum Bauteil:** `c.xray(k)` blendet Lack und Innenraum weg, Motor, Federbeine und Antrieb bleiben stehen. Danach in den Close-up schneiden.
 - Motor: `e.update(winkel, { t, gas, turbo, spray, carb })`, Kurbelwinkel rund 7 rad pro Sekunde, Einspritzung in Zeitlupe mit 1,5. `glow`-Namen: crank rod piston ring cam camA camB push rocker vin vex spring gear chain vvt inj. `e.at(x, y, z)` gibt den Weltpunkt für Schild und Schärfe.
 - Kamera: `look(...orbit(e, x, y, z, azimut, höhe, abstand))`, alles in Motor-Metern, die Werte gelten also bei jedem `scale`. Gute Werte (Prüfstand `demo/motor.js`): ganzer Motor `0, .15, 0, 72, 12, 1.05`; Nockenwellen `.05, .31, 0, 62, 20, .50`; Ventile `.096, .25, .01, 80, 12, .34`; Turbo `0, .19, .20, 80, 10, .42`; Brennraum `.048, .205, 0, 84, 5, .28`. Alter Motor: Stoßstangen `.16, .30, .02, 60, 12, .62`; Vergaser `.012, .51, -.165, 90, 9, .40`.
+
+## Crashtest-Dummy (Ali, 22.12.2026: „Füge für beide Auto-Channels so Dummies ein, die zum Beispiel für Unfalltests benutzt werden“)
+In **jeder Folge** spielt der Dummy mit: Fährt das Auto oder sieht man in den Innenraum, sitzt einer am Steuer. Dazu mindestens eine Szene, in der einer neben dem Auto oder Bauteil etwas tut (zeigt, kniet am Reifen, beugt sich über den Motor, geht ins Bild). Er macht vor, worum es im Satz geht, und verdeckt das Bauteil nicht. Reine Bauteil-Close-ups bleiben ohne Figur. Eigene Figur, keine fremde nachbauen.
+```js
+import { dummy } from '/tools/cars_look/dummy.js'; import { suv, SUV } from '/tools/cars_look/suv.js';
+const c = suv({ glass: 0.22 });                       // hellere Scheiben, sonst sieht man ihn kaum
+const d = dummy({ label: '01', scale: 0.9 }); c.group.add(d.group);     // im Auto immer 0.9 und an c.group
+c.steer(a); d.drive(t, { ...SUV.SEAT.driver, steer: a });               // Lenkrad und Hände drehen gemeinsam, a > 0 = links
+p.sit(t, { ...SUV.SEAT.passenger, look: [x, y, z] });                   // Beifahrer, Kopf schaut zu einem Punkt
+w.point(t, { at: [2.75, 0, 1.35], yaw: 3.35, target: [1.4, .62, .95], arm: 'L', k });   // k 0..1 hebt den Arm
+w.kneel(t, { at: [1.35, 0, 1.72], yaw: Math.PI / 2, target: [1.35, .42, .98] });        // am Vorderrad
+w.bend(t, { at, yaw, target, k });  w.stand(t, { at, yaw, look });  w.walk(meter, { at, yaw });  // gehen: at wandert mit meter mit
+w.pose({ hip, yaw, lean, bend, twist, look, hands: { R, L }, feet: { R, L } });          // alles frei
+w.hold('R', werkzeug);                                // Gegenstand in die Hand, y-Achse läuft durch die Faust, dazu curl 0.8
+```
+Die Figur schaut nach +x, rechts ist +z, `yaw` dreht um y. Nur von den Argumenten abhängig, kein Zufall, also in jeder Reihenfolge renderbar. Punkte gelten im Raum des Elternobjekts. Prüfstände: `demo/dummy.js` (alle Posen), `demo/dummy_auto.js` (SUV, Straße, Werkstatt), `demo/dummy_clip.js` (Bewegung).
 
 ## Vollbild
 - `new Stage(1080, 1920)`, `new Overlay(1080, 1920)`, Kamera über `look()` mit `tallFov(fov, W, H)`: `fov` gilt für das Quadrat in der Bildmitte, oben und unten kommt Umgebung dazu.

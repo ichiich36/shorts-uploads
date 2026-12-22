@@ -11,6 +11,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
 - 22.12. Teil 26 Winterreifen: erstmals SUV ohne Marke und zwei aufgeschnittene Reifen-Close-ups mit Lamellen und Schnee in den Rillen, Hook zeigt ab Bild 0 beide Autos beim Bremsen.
+- 22.12. Crashtest-Dummies (Wunsch Ali): Pflicht ab Teil 27, Baustein `tools/cars_look/dummy.js`, Posen und Sitzmaße in der README dort.
 
 ## Titel-Test (aktiv seit 17.12.2026)
 - **Variante A (gerade Kalendertage):** Frage-Hook, z. B. „Why does …?“ / „How did they …?“
