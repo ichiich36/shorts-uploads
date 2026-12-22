@@ -11,7 +11,7 @@ const OUTER = [[0.218, 0.094], [0.226, 0.104], [0.246, 0.114], [0.278, 0.119], [
 const INNER = [[0.218, 0.080], [0.228, 0.091], [0.248, 0.102], [0.278, 0.107], [0.300, 0.102], [0.312, 0.090], [0.3165, 0.074], [0.3175, 0.04], [0.318, 0]];
 const HALF_TREAD = 0.096;
 
-function treadRadius(a, z) {
+function treadRadius(a, z, sipes = 0) {
   const crown = R - 0.0065 * Math.pow(Math.abs(z) / HALF_TREAD, 2.6);
   const az = Math.abs(z), P = 70, sgn = z < 0 ? 0.5 : 0;
   let g = 0;
@@ -19,7 +19,9 @@ function treadRadius(a, z) {
   const slant = az > 0.055 ? az * 9 : az * 26, w = az > 0.055 ? 0.16 : 0.11;                                     // slanted cross grooves
   const f = Math.abs((((a / TAU * P + slant + sgn) % 1) + 1) % 1 - 0.5) * 2;
   if (az > 0.018) g = Math.max(g, (1 - clamp((f - w) / 0.12)) * (az > 0.055 ? 1 : 0.8));
-  return crown - 0.008 * g;
+  let sp = 0;                                                                                                      // winter sipes: 3 thin zigzag slits across every block
+  if (sipes && g < 0.2 && az > 0.004) { const q = (((a / TAU * P * 3 + slant * 3 + sgn * 3 + 0.012 * Math.sin(z * 520) * 40) % 1) + 1) % 1; sp = sipes * (1 - clamp((Math.abs(q - 0.5) * 2 - 0.72) / 0.06)) * (1 - g / 0.2); }
+  return crown - 0.008 * g - 0.0065 * sp;
 }
 
 function sweepWall(prof, a0, a1, n, side, flip) {
@@ -41,13 +43,13 @@ function ringFace(r0, r1, a0, a1, col, z, rough = 0.7, metal = 0) {
 /* o.cut = [a0, a1]: front half of the tyre removed between these angles (a0 = 0, a1 = TAU removes all of it)
    o.rim = colour of the alloy; o.brake = false hides disc + caliper; o.valve = angle of the valve stem; o.squash() deforms a soft tyre */
 export function wheel(o = {}) {
-  const { cut = null, rim = 0xc9ccd1, brake = true, valve = Math.PI / 2, face = 0xffffff, sensor = false } = o;
+  const { cut = null, rim = 0xc9ccd1, brake = true, valve = Math.PI / 2, face = 0xffffff, sensor = false, sipes = 0 } = o;   // sipes: 0..1 winter slits (finer mesh)
   const spin = group(), fixed = group(), g = group(spin, fixed);
   const rubber = mat('rubber', { rep: [40, 4], bump: 0.7, color: 0xffffff }), wall = mat('sidewall', { bump: 1.6, color: 0xffffff }), wallBack = wall.clone();
   const liner = plain(0x4a4d54, 0.8, 0, { side: THREE.DoubleSide });
   const tire = group(); spin.add(tire);
-  const tread = (z0, z1, a0, a1) => { const full = Math.abs(a1 - a0 - TAU) < 1e-6, n = Math.round((a1 - a0) / TAU * 1120), m = Math.round((z1 - z0) / 0.0021);
-    return new THREE.Mesh(grid(n, m, (s, v) => { const a = lerp(a0, a1, s), z = lerp(z0, z1, v), r = treadRadius(a, z); return [Math.cos(a) * r, Math.sin(a) * r, z, a / TAU, v]; }, full), rubber); };
+  const tread = (z0, z1, a0, a1) => { const full = Math.abs(a1 - a0 - TAU) < 1e-6, n = Math.round((a1 - a0) / TAU * (sipes ? 3400 : 1120)), m = Math.round((z1 - z0) / (sipes ? 0.0016 : 0.0021));
+    return new THREE.Mesh(grid(n, m, (s, v) => { const a = lerp(a0, a1, s), z = lerp(z0, z1, v), r = treadRadius(a, z, sipes); return [Math.cos(a) * r, Math.sin(a) * r, z, a / TAU, v]; }, full), rubber); };
   const wallMesh = (side, a0, a1) => new THREE.Mesh(sweepWall(OUTER, a0, a1, 200, side, side > 0), side > 0 ? wall : wallBack);
   const linMesh = (side, a0, a1) => new THREE.Mesh(sweepWall(INNER, a0, a1, 160, side, false), liner);
   if (!cut) { tire.add(tread(-HALF_TREAD, HALF_TREAD, 0, TAU), wallMesh(1, 0, TAU), wallMesh(-1, 0, TAU)); }
