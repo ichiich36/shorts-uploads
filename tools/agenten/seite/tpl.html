@@ -135,16 +135,19 @@ document.addEventListener('click',e=>{const t=e.target,f=t.closest('[data-film]'
  else if(f)spiel(f.dataset.film);
  else if(v){view=v.dataset.v;detail();$('det').querySelector('.on').focus({preventScroll:true})}
  else if(a){sel=a.dataset.a;view='plan';detail();$('det').showModal()}});
- // Knopf: startet über den Connector des Betrachters den Lauf, der die Seite neu baut. Die offene Seite lädt die neue Version selbst.
-const LAUF='trig_01JpiDRes46ABomht6g2jDrv',SRV='Claude Code Remote',SELBST=' Schreib stattdessen „aktualisieren“ in den Thread „Kanal-Agenten steuern“.';
-const FEHL={cancelled:'Abgebrochen. Tipp noch einmal, wenn du aktualisieren willst.',rate_limited:'Gerade zu viele Anfragen. Versuch es in ein paar Minuten noch einmal.',server_unavailable:'Keine Antwort bekommen. Der Lauf kann trotzdem gestartet sein, warte kurz auf den neuen Stand.',upstream_error:'Keine klare Antwort bekommen. Der Lauf kann trotzdem gestartet sein, warte kurz auf den neuen Stand.'};
+ // Knopf: startet den Lauf, der die Seite neu baut. Erster Weg ist der Connector des Betrachters, zweiter eine Notiz an Claude
+ // auf der Seite selbst. Die offene Seite lädt die neue Version von allein.
+const LAUF='trig_01JpiDRes46ABomht6g2jDrv',SRV='Claude Code Remote',DA='Plan und Views werden neu geholt. Das dauert ein paar Minuten, dann lädt die Seite von selbst neu.';
 const knopf=(l,t)=>{$('neu').disabled=l;$('neu').classList.toggle('l',l);$('neu').querySelector('span').textContent=l?'Läuft':'Aktualisieren';$('neut').textContent=t};
-$('neu').addEventListener('click',async()=>{knopf(true,'Wird gestartet. Falls Claude nach einer Erlaubnis fragt, bitte zustimmen.');
- try{const m=await(window.claude?.use('mcp')??null);if(!m){knopf(false,'Der Knopf geht in dieser Ansicht nicht.'+SELBST);return}
-  await m.callTool(SRV,'fire_trigger',{trigger_id:LAUF},{staleTime:0});
-  knopf(true,'Plan und Views werden neu geholt. Das dauert ein paar Minuten, dann lädt die Seite von selbst neu.');
-  setTimeout(()=>knopf(false,'Noch kein neuer Stand. Vielleicht arbeitet Claude noch an etwas anderem oder das Nutzungslimit ist erreicht.'),12*6e4)
- }catch(e){knopf(false,FEHL[e?.code]||'Das Starten hat nicht geklappt.'+SELBST)}});
+const nimm=async n=>{const c=await(window.claude?.use(n)??null);if(!c)throw{code:'fehlt'};return c};
+const WEGE=[['Lauf',async()=>(await nimm('mcp')).callTool(SRV,'fire_trigger',{trigger_id:LAUF},{staleTime:0})],
+ ['Notiz',async()=>{const c=await nimm('comments'),k=await c.canSendToClaude();if(k!='available')throw{code:k};
+  await c.sendToClaude({anchor:await c.anchorFor($('neu')),text:'Bitte die Seite aktualisieren (Knopf).'})}]];
+$('neu').addEventListener('click',async()=>{knopf(true,'Wird gestartet. Falls Claude nach einer Erlaubnis fragt, bitte zustimmen.');const f=[];
+ for(const[n,los]of WEGE)try{await los();knopf(true,DA);
+   setTimeout(()=>knopf(false,'Noch kein neuer Stand. Vielleicht arbeitet Claude noch an etwas anderem oder das Nutzungslimit ist erreicht.'),12*6e4);return}
+  catch(e){f.push(`${n}: ${e?.code||e?.message||'unbekannt'}`)}
+ knopf(false,`Das Starten hat nicht geklappt (${f.join(', ')}). Schreib „aktualisieren“ in den Thread „Kanal-Agenten steuern“.`)});
 function alles(){kopf();kanaele();heute();tage();zahlen()}
 alles();
 setInterval(()=>{const n=jetzt();if(n==NOW)return;const vor=alle.filter(v=>v.t>NOW).length,d=H();NOW=n;if(d!=H()||alle.filter(v=>v.t>NOW).length!=vor)alles();else{kopf();const h=alle.filter(v=>v.t.startsWith(H()));[...$('day').children].forEach((b,i)=>{if(h[i]?.t>NOW)b.querySelector('em').textContent=bis(h[i].t)})}},15000);
