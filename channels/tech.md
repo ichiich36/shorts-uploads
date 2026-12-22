@@ -81,7 +81,7 @@ Nur noch eine Serie: **COLOR BATTLE #N** (durchgehende Nummer, #13 ist die erste
 5. Hier 1 Eintrag unter „Log“ (max. 2 Zeilen: #N, Spiel, Generator, Gewinner), nur die letzten 4 behalten. Committen, pushen.
 6. Meldung an den Nutzer (Deutsch, kurz): welches Video, Gewinner, Status pro Kanal.
 
-## Stil (fest, Vorlage = Short_22 / COLOR BATTLE #13, Ali 10.12.)
+## (Archiv seit 22.12., für das Aussehen gilt `channels/tech_3d.md`) Stil (fest, Vorlage = Short_22 / COLOR BATTLE #13, Ali 10.12.)
 Pro Folge darf sich ändern: Spielregel, Form der Arena, Hindernisse, Effekte. Immer gleich: Look, Besetzung, Aufbau.
 - Dunkler, fast schwarzer Hintergrund mit leichter Vignette (`cb_red.BG`).
 - Alles leuchtet (Neon-Glow): weißer Ring/Arena, knallrote Gefahr, farbige Bälle mit Leuchtschweif, Funken beim Abprallen.
@@ -100,7 +100,7 @@ Regel ohne Lesen verständlich: Gefahr knallrot, glüht, pulsiert, passiert in d
 Ausgeschiedene grau/zerbrochen. Unten 15–20 % frei (TikTok/Shorts-UI), rechter Rand ohne Wichtiges.
 **Text:** max. ~5 Wörter gleichzeitig, groß, nie über den Bällen. Ausscheiden: kurzes Label am Ball („SKY OUT“) 1 s oder
 oben in der Statuszeile.
-**Look:** Ring neutral weiß/silbern leuchtend (oder eine Farbe, die kein Ball hat), nie Regenbogen in Ballfarben.
+**Look (Archiv, seit 22.12. gilt tech_3d.md):** Ring neutral weiß/silbern leuchtend (oder eine Farbe, die kein Ball hat), nie Regenbogen in Ballfarben.
 Viel Glow, Leuchtspuren hinter den Bällen, Partikel beim Abprallen. Satisfying.
 **Spannung:** alle 4–6 s Steigerung (schneller, Ring schrumpft, neue Gefahr). Slow-Motion + leichter Zoom bei jedem
 Ausscheiden und im Finale, Beinahe-Treffer zeigen.

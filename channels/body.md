@@ -39,8 +39,8 @@ Die Vorlage `tools/body_explainer/vorlage/` ist jetzt v2 (Look, Farben, Takt ble
 5. **Beschriftungen mind. 24 px**, wichtige Labels 28–32 px (Handy).
 6. **Quellen** in die YouTube-Beschreibung: 1–2 Zeilen „Sources: …“ (nur Namen, keine Links mit < >).
 
-Der alte Stil (Python `tools/body/render.py`, rosa Header, Jessica/ElevenLabs) gilt **nicht mehr**. Ab Teil 11 wird jedes Video
-**genau wie Teil 11** gebaut: Vorlage `videos/HowBodyWorks_Part11_Skin.mp4`, Quellcode `tools/body_explainer/vorlage/` (= Teil 11).
+Der alte Stil (Python `tools/body/render.py`, rosa Header, Jessica/ElevenLabs) gilt **nicht mehr**. Ab Teil 11 wurde jedes Video
+wie Teil 11 gebaut (Archiv). **Seit 22.12. ist die Vorlage Teil 17 im v3-Look** (`tools/body_explainer/vorlage/`, siehe oben).
 **Ab Teil 11 zusätzlich die Arzt-Regeln unten** (Ali 15.12.: „Nimm einfach das, was du empfiehlst“, Analyse in `channels/body_arzt_analyse.md`).
 Der Stil ist derselbe wie beim IT-Kanal (Ali liebt ihn). **Tabelle gilt weiter für Format, Takt, Farben, Ton und Inhalt, das Aussehen der Szenen regelt v3 oben:**
 

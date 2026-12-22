@@ -12,6 +12,16 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 | Body | pink | How Your Body Works (Tiny Tales) | täglich 19:31 (YouTube 19:51) | channels/body.md |
 | IT | grün | Lit Within (HD-Pixel-Look) | täglich 17:07 | channels/litwithin.md |
 
+## Look ab 22.12.2026 (verbindlich, Ali: „poste ab jetzt immer die Videos so“)
+| Agent | Look | Wo steht es |
+|---|---|---|
+| Bau | 2D Look v3 (Baukasten lib/look, Niveau ep19_2d) | channels/howitwasbuilt.md oben, tools/howitwasbuilt/lib/look/README.md |
+| Autos | 3D-Look (cars_look), Vorlage Teil 25, Fullscreen | channels/factpulse.md oben, tools/cars_look/README.md |
+| Flugzeug | Tagesstil 3D (v3d/part14) | Repo fly: HANDBUCH.md oben, v3d/ANLEITUNG.md |
+| Tech | 3D-Marktplatz (kit3d.py) | channels/tech_3d.md |
+| Body | v3 (look3.js, Vorlage Teil 17) | channels/body.md oben |
+| IT | HD-Pixel wie IT 10 „RAM voll“ | channels/litwithin.md oben, tools/itchannel/hd/README.md |
+
 ## Aufgaben (gleich für alle Agenten)
 Alle aktiv seit Ali 17.12.2026 („übernimm alle Aufgaben“):
 - **Täglich (geplante Aufgabe „Agent <Name> – …“):** bauen und posten, Handbuch verbessern, Thema bevorzugt aus dem Ideen-Vorrat, Titel nach Titel-Test (A/B) – beides im Arbeitsblatt `channels/agenten/<name>.md` (main).
