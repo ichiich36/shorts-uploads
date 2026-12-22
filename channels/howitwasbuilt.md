@@ -1,6 +1,7 @@
 # How It Was Built – Kanal-Handbuch (Bau-Kanal)
 
 > **VERBINDLICH 3D, AB 22.12.2026 ab Folge 25 (Ali: „mache doch bau chanel in 3d, da jetzt opus 5.6 da ist. gib dein bestes. still kannst du frei entscheiden.“).** Neue Folgen entstehen im Stil „Lebendiges Museumsmodell“: aufgeschnittene 3D-Modelle mit echtem Licht, Wasser und kleinen Arbeitern. Ordner, Regeln und Ablauf: **`tools/howitwasbuilt/3d/README.md` (zuerst lesen)**, Vorlage zum Kopieren: `tools/howitwasbuilt/3d/ep25/` (Panamakanal). Skript, Stimme, Tonpegel, Zeitplan und Posten bleiben wie unten. Kein Karim in 3D. Der alte Ordner `v3d/` (Low Poly) bleibt Archiv. Die Blöcke zu 2D Look v3 darunter gelten nur noch für die schon fertigen Folgen 21 bis 24.
+> **Von Ali bestätigt am 22.12.2026 („ja, perfekt. so übernehmen“): alle neuen Folgen ab 25 in diesem 3D-Stil.**
 
 > **(Abgelöst durch 3D, siehe oben) 2D Look v3, Folgen 21 bis 24.** Jede neue Folge = 2D-Film mit dem Baukasten `tools/howitwasbuilt/lib/look/` (README dort zuerst lesen, `L.finish`, `L.moveCut`, Lichtstimmung je Szene, ein Schild, gefüllter Vordergrund, Karim packt mit an), Detail-Niveau wie `tools/howitwasbuilt/ep19_2d/` (Forbidden City 2D, von Ali gelobt) und die Karte nach den Karten-Regeln unten. Vorlage zum Kopieren: die neueste umgerüstete Folge (zurzeit `ep23`). Die Blöcke „AB 18.12.“ (Basis ep14) und „AB 15.12. 3D“ weiter unten sind nur noch Vorgeschichte: Was dort zum Aussehen steht, gilt nicht mehr, wenn es dem Look v3 widerspricht.
 
