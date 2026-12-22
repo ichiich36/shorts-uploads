@@ -37,7 +37,7 @@
     for (const [x, y, s, i, f] of [[700, 1650, 0.6, 1, 'wow'], [905, 1700, 0.66, 2, 'wow']]) man(ctx, x + a * 9 * jit(t, i, 15), y, s, t, i, { face: a > 0.2 ? f : 'smile', flip: true, hands: a > 0.2 ? () => [[-84, -330 + 14 * jit(t, i, 12)], [84, -340 + 14 * jit(t, i + 3, 12)]] : null });
     K(ctx, { x: 235 + a * 12 * jit(t, 5, 13), y: 1545, t, s: 0.4, rot: a * 0.05 * Math.sin(t * 9), pose: 'point' });
     ding(ctx, 452, 1540, 0.62, t); blossom(ctx, t, 1130, 196, 0.62, 1, 1); ctx.restore(); wash(ctx, 190, 640, '255,196,110', '110,84,160', 0.6, 0.22); motes(ctx, t, 40, '255,224,150', 0.5, 3);
-    pill(ctx, '600 YEARS OLD', 540, 330, t, S.sixT, { size: 66, t1: 9 }); pill(ctx, '200+ EARTHQUAKES'.replace('200+ ', ''), 540, 462, t, S.quakesT, { size: 62, red: true, rot: 0.025 });
+    pill(ctx, '600 YEARS OLD', 540, 330, t, S.sixT, { size: 66, t1: S.quakesT }); pill(ctx, '200+ EARTHQUAKES'.replace('200+ ', ''), 540, 335, t, S.quakesT, { size: 62, red: true, rot: 0.025 });
   };
 
   // the foot of one pillar: it only stands on its stone
@@ -55,7 +55,7 @@
       ctx.save(); ctx.translate(cx + dx, 1034 - lift); ctx.rotate(a * 0.012 * Math.sin(t * 9.5)); ctx.beginPath(); ctx.moveTo(-138, -1500); ctx.lineTo(138, -1500); ctx.lineTo(138, 0); ctx.quadraticCurveTo(0, 36, -138, 0); ctx.closePath(); ctx.fillStyle = hg(ctx, -138, 138, [0, '#8a2020'], [0.1, '#D9583F'], [0.28, '#F08058'], [0.45, '#C23A2E'], [0.8, '#7c1c22'], [1, '#4a0f1a']); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); ctx.save(); ctx.clip(); ctx.globalAlpha = 0.16; for (let i = 0; i < 16; i++) ln(ctx, [[-130 + i * 17, -1500], [-128 + i * 17 + 6 * jit(i, i), 40]], 2.5, '#2a0610'); ctx.globalAlpha = 1; tex(ctx, 'dirt', -140, -1500, 280, 1540, 0.55, 1.1); for (const [y0, l] of [[-420, 160], [-760, 220], [-180, 90]]) { ln(ctx, [[-40, y0], [-34, y0 - l * 0.5], [-44, y0 - l]], 4, 'rgba(40,6,20,0.7)'); ln(ctx, [[-37, y0], [-31, y0 - l * 0.5], [-41, y0 - l]], 1.5, 'rgba(255,170,130,0.6)'); } ctx.fillStyle = vg(ctx, -1500, -600, [0, 'rgba(24,4,20,0.8)'], [1, 'rgba(24,4,20,0)']); ctx.fillRect(-140, -1500, 280, 1000); ctx.restore(); ctx.restore();
       const hot = T01(t, S.fixedT - 0.5, S.fixedT); if (hot > 0) { ctx.save(); ctx.globalAlpha = hot * (0.75 + 0.25 * Math.sin(t * 12)); ell(ctx, cx, 1040, 190, 34, null, 9, '#FFE15A'); ctx.restore(); glow(ctx, cx, 1040, 260, '255,220,90', 0.35 * hot); for (const sd of [-1, 1]) { const X = cx + sd * (236 + 10 * Math.sin(t * 9)); ln(ctx, [[X, 958], [X + sd * 92, 958]], 22, '#14080f'); poly(ctx, [[X + sd * 78, 918], [X + sd * 142, 958], [X + sd * 78, 998]], '#14080f', 12); ln(ctx, [[X, 958], [X + sd * 92, 958]], 11, '#FFD23F'); poly(ctx, [[X + sd * 80, 926], [X + sd * 134, 958], [X + sd * 80, 990]], '#FFD23F'); } }
       for (const s0 of [4.3, 4.95, 5.6, 6.2]) { puff(ctx, cx - 180, 1050, t, s0, 0.7, '240,215,180', 3); puff(ctx, cx + 180, 1050, t, s0 + 0.15, 0.7, '240,215,180', 5); }
-      K(ctx, { x: 175, y: 1560, t, s: 0.38, pose: 'point', look: 1 });
+      K(ctx, { x: 408 + dx * 0.5, y: 1262, t, s: 0.33, pose: 'push', look: 1, rot: 0.1 + 0.05 * Math.sin(t * 9.5) * a, noCast: true });
     }); ctx.restore(); wash(ctx, 0, 200, '255,190,110', '80,40,110', 0.6, 0.36); motes(ctx, t, 60, '255,214,140', 0.7, 9);
     pill(ctx, 'NOT FIXED TO THE GROUND', 540, 420, t, S.fixedT, { size: 50, red: true });
   };

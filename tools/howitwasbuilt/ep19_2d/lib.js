@@ -177,6 +177,25 @@
   function wash(ctx, sx, sy, warm, cool, a = 0.5, b = 0.5) { ctx.save(); ctx.setTransform(G.scale, 0, 0, G.scale, 0, 0); let g = ctx.createRadialGradient(sx, sy, 0, sx, sy, 1500); g.addColorStop(0, `rgba(${warm},${a})`); g.addColorStop(0.6, `rgba(${warm},${a * 0.25})`); g.addColorStop(1, `rgba(${warm},0)`); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); const ox = W - sx, oy = H + 60; g = ctx.createRadialGradient(ox, oy, 100, ox, oy, 1250); g.addColorStop(0, `rgba(${cool},${b})`); g.addColorStop(1, `rgba(${cool},0)`); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   const ENV = { cast: 0.24, dir: 1 };
   function cast(ctx, len, w) { if (!ENV.cast) return; ctx.save(); ctx.transform(1, 0.2, ENV.dir * 1, 0.34, 0, 2); const g = ctx.createLinearGradient(0, 0, ENV.dir * len, 0); g.addColorStop(0, `rgba(30,14,46,${ENV.cast * 1.25})`); g.addColorStop(1, 'rgba(30,14,46,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(ENV.dir * len * 0.5, 0, len * 0.5, w, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+  // ---------- v3: finishing pass and moving cuts ----------
+  const tmp = {}; const canv = (k, w, h) => { let c = tmp[k]; if (!c || c.width !== w || c.height !== h) { c = tmp[k] = document.createElement('canvas'); c.width = w; c.height = h; } const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; return [c, x]; };
+  // relief light: every edge catches light from the upper left and drops shade to the lower right; then lamps, fire and sun bleed into the air
+  function finish(ctx, { relief = 0.55, bloom = 0.42, lx = 1, ly = 1 } = {}) {
+    const src = ctx.canvas, w = src.width, h = src.height, W2 = w >> 1, H2 = h >> 1;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    let bc = null; if (bloom > 0) { const bw = Math.round(w / 8), bh = Math.round(h / 8); const [a, ax] = canv('ba', bw, bh); ax.imageSmoothingQuality = 'medium'; ax.drawImage(src, 0, 0, bw, bh); const [b, bx] = canv('bb', bw, bh); bx.clearRect(0, 0, bw, bh); bx.filter = 'contrast(2.6) brightness(0.5) saturate(1.35) blur(5px)'; bx.drawImage(a, 0, 0); bx.filter = 'none'; bc = b; }
+    if (relief > 0) { const [c, x] = canv('em', W2, H2); x.drawImage(src, 0, 0, W2, H2); const [i, ix] = canv('em2', W2, H2); ix.filter = 'invert(1)'; ix.drawImage(c, 0, 0); ix.filter = 'none'; x.globalAlpha = 0.5; x.drawImage(i, 1.6 * lx, 1.6 * ly); x.globalAlpha = 1; const [g, gx] = canv('em3', W2, H2); gx.filter = 'grayscale(1) contrast(1.7)'; gx.drawImage(c, 0, 0); gx.filter = 'none'; ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = relief; ctx.drawImage(g, 0, 0, w, h); }
+    if (bc) { ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = bloom; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bc, 0, 0, w, h); }
+    ctx.restore();
+  }
+  // cut that travels: the old picture slides out while the new one slides in (kind: left | right | up | down | zoom), 0.3 s, with motion blur
+  function moveCut(ctx, u, kind, drawOld, drawNew) {
+    const w = ctx.canvas.width, h = ctx.canvas.height, sc = G.scale; const [A, ax] = canv('cutA', w, h), [B, bx] = canv('cutB', w, h); for (const x of [ax, bx]) { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.setTransform(sc, 0, 0, sc, 0, 0); x.imageSmoothingQuality = 'high'; }
+    ax.save(); drawOld(ax); ax.restore(); bx.save(); drawNew(bx); bx.restore(); const e = 1 - (1 - u) ** 3, sp = 3 * (1 - u) ** 2; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (kind === 'zoom') { const z = 1 + 0.9 * e; ctx.drawImage(B, 0, 0); ctx.globalAlpha = clamp(1 - e * 1.25); ctx.translate(w / 2, h * 0.42); ctx.scale(z, z); ctx.drawImage(A, -w / 2, -h * 0.42); }
+    else { const dx = kind === 'left' ? -1 : kind === 'right' ? 1 : 0, dy = kind === 'up' ? -1 : kind === 'down' ? 1 : 0; const n = 14; for (let i = 0; i < n; i++) { const q = e - (i / n) * 0.055 * sp; ctx.globalAlpha = 1 / (i + 1); ctx.drawImage(A, dx * q * w, dy * q * h); ctx.drawImage(B, dx * (q - 1) * w, dy * (q - 1) * h); } }
+    ctx.restore();
+  }
   const TUNICS = ['#4F6E9A', '#6B7F96', '#3F5B80', '#8C6B47', '#5E7088', '#7D6A55', '#46648C'];
   function worker(ctx, x, y, s, o = {}) {
     const t = o.t || 0, col = o.col || TUNICS[(o.i || 0) % TUNICS.length], pose = o.pose || 'stand';
@@ -299,5 +318,5 @@
     ctx.save(); ctx.translate(540, 1260); ctx.scale(k, k); let size = 92; ctx.font = `800 ${size}px Inter`; while (ctx.measureText(c.text).width > 960 && size > 56) { size -= 4; ctx.font = `800 ${size}px Inter`; }
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 22; ctx.strokeStyle = 'rgba(10,4,12,0.45)'; ctx.strokeText(c.text, 5, 9); ctx.strokeStyle = '#120810'; ctx.lineWidth = 20; ctx.strokeText(c.text, 0, 0); ctx.fillStyle = c.key ? '#FFD23F' : '#fff'; ctx.fillText(c.text, 0, 0); ctx.restore();
   }
-  globalThis.L = { tex, texFloor, texTile, crack, wearFloor, ding, banner, brazier, crate, barrel, logPile, blossom, wash, ENV, cast, mouthAt, U, G, S, ST, clamp, lerp, ease, eio, eo, back, T01, W, H, M, OL, TAU, hash, ln, poly, ell, rect, shadow, vg, hg, glow, sprite, layer, tint, sky, bank, fog, rays, motes, snow, embers, birds, puff, flame, grade, cam, hall, terrace, paving, roof, column, brackets, beamBand, worker, wHand2, K, hat, pill, big, title, subs, INK, RED, RED_L, RED_D, TEAL, BLUE, GOLD, GOLD_L, GOLD_D };
+  globalThis.L = { finish, moveCut, tex, texFloor, texTile, crack, wearFloor, ding, banner, brazier, crate, barrel, logPile, blossom, wash, ENV, cast, mouthAt, U, G, S, ST, clamp, lerp, ease, eio, eo, back, T01, W, H, M, OL, TAU, hash, ln, poly, ell, rect, shadow, vg, hg, glow, sprite, layer, tint, sky, bank, fog, rays, motes, snow, embers, birds, puff, flame, grade, cam, hall, terrace, paving, roof, column, brackets, beamBand, worker, wHand2, K, hat, pill, big, title, subs, INK, RED, RED_L, RED_D, TEAL, BLUE, GOLD, GOLD_L, GOLD_D };
 })();

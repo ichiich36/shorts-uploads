@@ -245,7 +245,7 @@
     const env = Math.min(1, (t - w.a) / 0.04, (w.b - t) / 0.05);
     return env * (0.12 + 0.88 * Math.abs(Math.sin(Math.PI * n * u))) * (0.85 + 0.3 * hash(7, Math.floor(n * u), w.a * 100 | 0));
   };
-  const K = (ctx, o) => Karim.draw(ctx, Object.assign({ s: KS, out: 'mughal', blink: ((o.t || 0) % 3.7) < 0.12, mouth: mouthAt(o.t || 0) }, o));
+  const K = (ctx, o) => globalThis.L.K(ctx, Object.assign({ s: KS, out: 'mughal', blink: ((o.t || 0) % 3.7) < 0.12, mouth: mouthAt(o.t || 0) }, o));
   function rope(ctx, pts, w = 7) { ln(ctx, pts, w + 5, OL); ln(ctx, pts, w, '#C49A5C'); }
   function chips(ctx, x, y, t, t0, s = 1, seed = 1, col = '242,238,226') {
     const a = t - t0; if (a < 0 || a > 0.6) return;
@@ -758,6 +758,97 @@
 
   // ======================= the scenes =======================
   const HOOKTXT = '34 TEMPLES. ZERO BRICKS.';
+  // ======================================================================================
+  // LOOK v3 (tools/howitwasbuilt/lib/look): richer sky, textures, light from real sources, one label at a time, moving cuts
+  // ======================================================================================
+  const L = globalThis.L, NOW = { shot: 'hook', mood: 'day', labels: [], labelY: 335 };
+  const MOODS = {
+    day: { sky: [[0, '#2f6fb4'], [0.32, '#6fa9d8'], [0.58, '#c4dcea'], [0.78, '#ffe6bd'], [1, '#ffe9c8']], sun: [150, 250, 60, '255,236,180', '#fff6dc'], bank: ['#ffffff', '#c3cfe4'], ray: '255,240,200', wash: [150, 250, '255,214,140', '70,70,130', 0.5, 0.26] },
+    gold: { sky: [[0, '#3b5ea6'], [0.3, '#8c9fcf'], [0.55, '#f3bfa2'], [0.75, '#ffd99a'], [1, '#ffe6b4']], sun: [880, 560, 58, '255,206,120', '#fff0c4'], bank: ['#ffe9dc', '#d79fae'], ray: '255,214,150', wash: [880, 560, '255,190,100', '80,50,130', 0.6, 0.3] },
+    dusk: { sky: [[0, '#1f1f55'], [0.3, '#5a4590'], [0.55, '#c96f86'], [0.75, '#ffab6e'], [1, '#ffc98a']], sun: [820, 860, 60, '255,170,90', '#ffe2b0'], bank: ['#e99a9a', '#6a4a86'], ray: '255,180,120', wash: [820, 860, '255,160,80', '40,20,100', 0.6, 0.34] },
+    fresh: { sky: [[0, '#1f7f9e'], [0.35, '#6cc0cc'], [0.6, '#cdeadf'], [0.8, '#fff0c6'], [1, '#fff0c6']], sun: [860, 300, 58, '255,246,200', '#fffbe6'], bank: ['#ffffff', '#b4d6dc'], ray: '255,250,214', wash: [860, 300, '255,232,170', '30,70,110', 0.5, 0.28] },
+    storm: { sky: [[0, '#232a44'], [0.4, '#4d5a78'], [0.7, '#8b98a8'], [1, '#aab4b8']], bank: ['#6d7894', '#38425e'], wash: [600, 700, '200,220,255', '16,18,60', 0.4, 0.36] },
+    lamp: { wash: [540, 520, '255,196,110', '60,24,80', 0.5, 0.24] },
+  };
+  const mood = () => MOODS[NOW.mood] || MOODS.day;
+  daySky = function (ctx, t) {
+    const m = mood(), k = m.sky ? m : MOODS.day, sd = NOW.shot.length * 3 + NOW.shot.charCodeAt(0);
+    L.sky(ctx, k.sky, k.sun);
+    if (k.ray) L.rays(ctx, k.sun[0], k.sun[1], 1500, k.ray, 0.22, t, 8, 0.2, 2.9);
+    for (let i = 0; i < 5; i++) { const x = ((hash(sd, i) * 1700 + t * (7 + 9 * i)) % 1800) - 360, y = 330 + i * 74 + 40 * hash(sd, i, 2); L.bank(ctx, x, y, 420 + 300 * hash(sd, i, 3), 64 + 40 * hash(sd, i, 4), sd + i, k.bank[0], k.bank[1], 0.75); }
+    if (NOW.mood !== 'storm') L.birds(ctx, 260 + t * 9 % 700, 560, 5, t, 0.9, '#3a3550', sd);
+  };
+  bigSky = (ctx, t) => daySky(ctx, t);
+  const clipTex = (ctx, path, box, kind, a, sc) => { ctx.save(); path(); ctx.clip(); L.tex(ctx, kind, box[0], box[1], box[2], box[3], a, sc); ctx.restore(); };
+  const ptsPath = (ctx, pts) => () => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); };
+  const masonry0 = masonry;
+  masonry = function (ctx, pathFn, x, y, w, h, o = {}) {
+    masonry0(ctx, pathFn, x, y, w, h, o); if (w < 60 || h < 60) return;
+    ctx.save(); ctx.beginPath(); pathFn(ctx); ctx.clip(o.rule || 'evenodd'); L.tex(ctx, 'stone', x, y, w, h, 0.85, 1.1);
+    const c = o.course || 30, sd = o.seed || 1; // single stones stand out: lit, dark, mossy; damp foot of the wall
+    for (let i = 0; i < Math.min(90, (w * h) / 9000); i++) { const r = Math.floor(hash(sd, i, 21) * (h / c)), sw = c * (1.3 + hash(sd, i, 22)), sx = x + hash(sd, i, 23) * w; ctx.globalAlpha = 0.16 + 0.14 * hash(sd, i, 24); ctx.fillStyle = ['#fff2d2', '#3a2c4e', '#7a8a58', '#b98a66'][i % 4]; ctx.beginPath(); ctx.roundRect(sx, y + r * c + 2, sw, c - 4, 4); ctx.fill(); }
+    ctx.globalAlpha = 1; const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(255,236,196,0.16)'); g.addColorStop(0.5, 'rgba(255,236,196,0)'); g.addColorStop(1, 'rgba(40,24,64,0.34)'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    ctx.restore();
+  };
+  const sea0 = seaBand;
+  seaBand = function (ctx, y0, y1, t, o = {}) {
+    sea0(ctx, y0, y1, t, o); const x0 = o.x0 ?? -200, w = (o.x1 ?? 1280) - x0, m = mood(); if (y1 - y0 < 4) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, y1 - y0); ctx.clip();
+    ctx.fillStyle = T2.vGrad(ctx, y0, y1, [[0, 'rgba(255,255,255,0.12)'], [0.4, 'rgba(10,60,96,0.18)'], [1, 'rgba(6,34,74,0.5)']]); ctx.fillRect(x0, y0, w, y1 - y0);
+    for (let r = 0; r < 14; r++) { const u = (r / 14) ** 1.7, y = lerp(y0 + 6, y1, u), A = 2 + 12 * u; ctx.beginPath(); for (let x = x0; x <= x0 + w; x += 24) ctx.lineTo(x, y + Math.sin(x * (0.03 - 0.018 * u) + t * (1.2 + 0.4 * (r % 3)) + r * 2) * A * 0.5); ctx.lineTo(x0 + w, y + A * 3); ctx.lineTo(x0, y + A * 3); ctx.closePath(); ctx.fillStyle = r % 2 ? 'rgba(8,52,88,0.13)' : 'rgba(190,236,240,0.12)'; ctx.fill(); }
+    if (m.sun) { ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 46; i++) { const u = hash(i, 71) ** 1.4, y = lerp(y0 + 3, y1, u), s = 0.5 + 0.5 * Math.sin(t * 3 + i * 1.7), X = m.sun[0] + (hash(i, 72) - 0.5) * (90 + 420 * u); ctx.fillStyle = `rgba(${m.sun[3]},${0.42 * s})`; ctx.beginPath(); ctx.ellipse(X, y, 8 + 46 * u, 1.5 + 4 * u, 0, 0, 7); ctx.fill(); } }
+    ctx.restore();
+  };
+  const sand0 = sandBand; sandBand = function (ctx, y0, y1, t, o = {}) { sand0(ctx, y0, y1, t, o); L.texFloor(ctx, 'dirt', y0, y1, 0.7); };
+  const shore0 = shore; shore = function (ctx, y, seed = 2) { shore0(ctx, y, seed); ctx.save(); ctx.beginPath(); ctx.moveTo(-60, y + 10); ctx.quadraticCurveTo(300, y - 6, 700, y + 8); ctx.lineTo(1140, y - 4); ctx.lineTo(1140, H + 20); ctx.lineTo(-60, H + 20); ctx.clip(); L.texFloor(ctx, 'dirt', y - 8, H + 60, 0.8); ctx.restore(); for (let i = 0; i < 16; i++) T2.tuft(ctx, hash(seed, 61, i) * 1080, y + 20 + hash(seed, 62, i) ** 0.7 * 430, 0.7 + 0.9 * hash(seed, 63, i), seed * 9 + i, i % 3 ? '#7f9a4c' : '#a5aa5c'); };
+  const board0 = board; board = function (ctx, t) { board0(ctx, t); L.tex(ctx, 'wood', -40, 0, 1160, H, 0.28, 2.4); dim(ctx, 540, 620, 1150, 0.72); L.glow(ctx, 540, 330, 760, '255,180,90', 0.26 + 0.015 * Math.sin(t * 7), 'screen'); };
+  // labels: only the newest one is on screen, always at the same place (IT look)
+  label = function (ctx, text, x, y, { size = 58, t = 99, t0 = -99, red = false, rot = -0.03 } = {}) {
+    const a = t - t0; if (a < 0) return; const p = ctx.getTransform().transformPoint(new DOMPoint(x, y)), X = p.x / G.scale, Y = p.y / G.scale;
+    const it = { text, a, red, rot, size, x: Math.abs(x - 540) > 100 ? X : 540, y: Y };
+    if (y < 640) NOW.labels.push(it); else L.pill(ctx, text, X, Y, a, 0, { size, red, rot });
+  };
+  const flushLabels = (ctx) => { const Q = NOW.labels; NOW.labels = []; if (!Q.length) return; const n = Q.reduce((b, q) => (q.a < b.a ? q : b)); ctx.save(); let sz = n.x === 540 ? 68 : n.size; ctx.font = `800 ${sz}px Inter`; while (ctx.measureText(n.text).width + sz > 900) { sz -= 2; ctx.font = `800 ${sz}px Inter`; } ctx.restore(); L.pill(ctx, n.text, n.x, NOW.labelY, n.a, 0, { size: sz, red: n.red, rot: n.rot }); };
+  worker = function (ctx, x, y, s, o = {}) { L.worker(ctx, x, y, s, o); };
+  title = (ctx, t) => L.title(ctx, t); subs = (ctx, t) => L.subs(ctx, t);
+
+  // ---------- rooms: dark corners, light only where a lamp or a window is ----------
+  function dim(ctx, x, y, r, a = 0.6, rgb = [66, 34, 66]) { ctx.save(); const g = ctx.createRadialGradient(x, y, r * 0.12, x, y, r), c = (k) => `rgb(${rgb.map((v) => Math.round(255 + (v - 255) * a * k))})`; g.addColorStop(0, '#fff'); g.addColorStop(0.45, c(0.42)); g.addColorStop(1, c(1)); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore(); }
+  function shaft(ctx, pts, a = 0.3, rgb = '255,226,160') { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(10px)'; const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[2][0], pts[2][1]); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},${a * 0.25})`); ctx.fillStyle = g; ptsPath(ctx, pts)(); ctx.fill(); ctx.restore(); }
+  function torch(ctx, x, y, s, t) { L.glow(ctx, x, y - 60 * s, 460 * s, '255,140,50', 0.42 + 0.05 * Math.sin(t * 12 + x), 'screen'); poly(ctx, [[x - 13 * s, y + 90 * s], [x + 13 * s, y + 90 * s], [x + 22 * s, y - 30 * s], [x - 22 * s, y - 30 * s]], '#6b4028', 5 * s); rect(ctx, x - 26 * s, y - 40 * s, 52 * s, 22 * s, '#4a4454', 4 * s, 4 * s); L.flame(ctx, x, y - 34 * s, 62 * s, 120 * s, t, x | 0); }
+  function lamp(ctx, x, y, s, t) { const q = 5 * Math.sin(t * 1.1 + x); ln(ctx, [[x, -200], [x + q, y - 60 * s]], 5, OL); L.glow(ctx, x + q, y - 20 * s, 520 * s, '255,176,80', 0.5 + 0.03 * Math.sin(t * 9 + x), 'screen'); ctx.save(); ctx.translate(x + q, y); ctx.scale(s, s); for (const d of [-1, 1]) ln(ctx, [[0, -62], [d * 46, -4]], 4, OL); L.flame(ctx, 0, -4, 34, 70, t, 3 + (x | 0)); ctx.beginPath(); ctx.moveTo(-54, -8); ctx.quadraticCurveTo(0, 62, 54, -8); ctx.closePath(); ctx.fillStyle = L.hg(ctx, -54, 54, [0, '#f0c26a'], [0.5, '#a8713a'], [1, '#4a2c22']); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = OL; ctx.stroke(); ctx.restore(); }
+  const kArm = (kx, ky, s, p) => [(p[0] - kx) / s, (p[1] - ky) / s + 120]; // world point -> Karim's hand target
+  function corner(ctx, seed = 1, col = '#8d8478') { // near stones and grass in the lower corners: depth
+    for (const [x, y, w, h] of [[-70, 1775, 250, 170], [120, 1850, 170, 110], [900, 1800, 260, 160], [790, 1870, 150, 90]]) { L.shadow(ctx, x + w / 2 + 14, y + h - 4, w * 0.62, 0.35); T2.stone(ctx, x, y, w, h, { col, seed: seed + x, lw: 6 }); ctx.save(); ctx.beginPath(); ctx.roundRect(x + 6, y + 6, w - 12, h - 12, 24); ctx.clip(); L.tex(ctx, 'stone', x, y, w, h, 0.9, 1); ctx.restore(); }
+    for (let i = 0; i < 12; i++) T2.tuft(ctx, i % 2 ? hash(seed, i) * 260 : 800 + hash(seed, i) * 300, 1800 + 110 * hash(seed, i, 2), 1.5 + hash(seed, i, 3), seed * 7 + i, i % 3 ? '#6f8f45' : '#a9a452');
+  }
+  const LOOK = {
+    hook: { mood: 'gold', fg: (c) => corner(c, 2, BAS_L) }, map: {}, basalt: { mood: 'day', fg: (c) => corner(c, 4, BAS_L) }, faiths: { mood: 'gold', fg: (c) => corner(c, 6, BAS_L) }, carve: { mood: 'lamp', cam: false, labelY: 272 }, chisel: { mood: 'day', fg: (c) => stuff(c, 1) }, monastery: { mood: 'fresh', fg: (c) => corner(c, 8, BAS_L) }, wood: { mood: 'lamp', fg: (c, t) => { L.brazier(c, 930, 1700, 1, t); } }, nofall: { mood: 'lamp', cam: false }, trench: { mood: 'day' }, tonnes: { mood: 'gold' }, paint: { mood: 'day', fg: (c) => stuff(c, 2) }, monsoon: { mood: 'storm', fg: (c, t) => puddles(c, t) }, end: { mood: 'dusk', fg: (c) => stuff(c, 3) },
+  };
+  function stuff(ctx, k) { corner(ctx, 10 + k, BAS_L); basket(ctx, 340, 1830, 1.5); for (let i = 0; i < 4; i++) T2.pebble(ctx, 310 + i * 22, 1742 - (i % 2) * 8, 15, i, BAS_L); ln(ctx, [[560, 1800], [700, 1760]], 20, OL); ln(ctx, [[560, 1800], [700, 1760]], 12, '#a8683a'); rect(ctx, 684, 1712, 60, 84, L.hg(ctx, 684, 744, [0, '#d79a5e'], [1, '#6b4030']), 6, 10); }
+  function puddles(ctx, t) { for (const [x, y, w] of [[250, 1800, 170], [760, 1720, 130], [560, 1880, 200]]) { ell(ctx, x, y, w, w * 0.17, 'rgba(120,160,190,0.75)', 0); ctx.lineWidth = 3; for (let i = 0; i < 3; i++) { const u = (t * 1.3 + i / 3 + x * 0.01) % 1, X = x + (hash(i, x) - 0.5) * w; ctx.strokeStyle = `rgba(235,246,255,${0.8 * (1 - u)})`; ctx.beginPath(); ctx.ellipse(X, y, 8 + 46 * u, 2 + 8 * u, 0, 0, 7); ctx.stroke(); } } }
+  const cliff0 = cliff; cliff = function (ctx, y0, y1, seed = 1, o = {}) {
+    const f = cliff0(ctx, y0, y1, seed, o), x0 = o.x0 ?? -200, x1 = o.x1 ?? 1280, h = y1 - y0; if (h < 90) return f;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(x0, y1); for (let x = x0; x <= x1; x += 24) ctx.lineTo(x, f(x)); ctx.lineTo(x1, y1); ctx.closePath(); ctx.clip();
+    for (let i = 0; i < 17; i++) { const x = x0 + i * 92 + 90 * hash(seed, i, 31), w = 40 + 170 * hash(seed, i, 32), k = 150 * (hash(seed, i, 33) - 0.5); ctx.fillStyle = i % 2 ? 'rgba(255,226,176,0.07)' : 'rgba(40,18,56,0.1)'; ptsPath(ctx, [[x, y0 - 60], [x + w, y0 - 60], [x + w + k, y0 + h * 0.5], [x + w - k, y1], [x + k, y1], [x - k, y0 + h * 0.4]])(); ctx.fill(); }
+    L.tex(ctx, 'stone', x0, y0 - 60, x1 - x0, h + 60, 1, 1.8);
+    for (let i = 0; i < Math.round(h / 90); i++) { const y = y0 + 70 + i * 92, a = hash(seed, i, 34) * 900 - 60, b = a + 240 + 420 * hash(seed, i, 35), P = []; for (let x = a; x <= b; x += 30) P.push([x, y + (U.noise1(x * 0.02, seed + i) - 0.5) * 30]); ctx.fillStyle = 'rgba(30,12,40,0.3)'; ptsPath(ctx, [...P, [b - 20, y + 40], [a + 30, y + 34]])(); ctx.fill(); ln(ctx, P, 6, 'rgba(255,236,196,0.42)'); for (let q = 0; q < 4; q++) T2.tuft(ctx, lerp(a, b, hash(seed, i, q, 36)), y + 2, 0.7 + 0.5 * hash(q, i), seed + q + i, q % 2 ? '#7f9a4c' : '#a9a452'); }
+    for (let i = 0; i < 5; i++) L.crack(ctx, hash(seed, i, 37) * 1080, y0 + 80 + hash(seed, i, 38) * h * 0.7, 230, seed * 5 + i, 'rgba(30,14,34,0.5)', 1.3);
+    const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(255,214,150,0.24)'); g.addColorStop(0.4, 'rgba(255,214,150,0)'); g.addColorStop(1, 'rgba(36,16,56,0.38)'); ctx.fillStyle = g; ctx.fillRect(x0, y0 - 60, x1 - x0, h + 60); ctx.restore(); return f;
+  };
+  const court0 = court; court = function (ctx, y, seed = 3) { court0(ctx, y, seed); L.texFloor(ctx, 'dirt', y, H + 60, 1); ctx.fillStyle = L.vg(ctx, y, y + 70, [0, 'rgba(36,14,40,0.5)'], [1, 'rgba(36,14,40,0)']); ctx.fillRect(-200, y + 2, 1480, 70); };
+  const facade0 = facade; facade = function (ctx, x, yb, w, h, o = {}) {
+    facade0(ctx, x, yb, w, h, o); const k = o.k === undefined ? 1 : clamp(o.k); if (k <= 0) return; const st = o.storeys || 1;
+    ctx.save(); ctx.globalAlpha *= Math.min(1, k * 2); ctx.beginPath(); ctx.rect(x - w / 2 - 16, yb - h - 24, w + 32, h + 24); ctx.clip(); L.tex(ctx, 'stone', x - w / 2 - 16, yb - h - 24, w + 32, h + 24, 0.9, 0.8);
+    for (let f = 0; f < st; f++) { const dk = clamp(k * st - (st - 1 - f)); if (dk <= 0) continue; const cy = yb - (f + 0.36) * h / st; ctx.globalAlpha = dk; L.glow(ctx, x - w * 0.18, cy, w * 0.42, '255,150,60', 0.5, 'screen'); L.glow(ctx, x + w * 0.24, cy, w * 0.3, '255,170,80', 0.36, 'screen'); }
+    ctx.restore();
+  };
+  const pano0 = panorama; panorama = function (ctx, y, h, t, o) {
+    const f = pano0(ctx, y, h, t, o), Y = y + h; ctx.fillStyle = L.vg(ctx, Y, Y + 640, [0, '#c9b276'], [0.35, '#9aa05a'], [1, '#6f7a44']); ctx.fillRect(-200, Y, 1480, 740); L.texFloor(ctx, 'dirt', Y, Y + 740, 0.9);
+    for (let i = 0; i < 9; i++) { const yy = Y + 26 + i * i * 9; ctx.beginPath(); for (let x = -200; x <= 1280; x += 40) ctx.lineTo(x, yy + Math.sin(x * 0.008 + i * 1.9) * (4 + i * 2)); ctx.lineWidth = 2 + i * 0.6; ctx.strokeStyle = i % 2 ? 'rgba(80,60,40,0.28)' : 'rgba(255,240,190,0.35)'; ctx.stroke(); }
+    for (let i = 0; i < 46; i++) { const u = hash(i, 81) ** 1.5; T2.tuft(ctx, hash(i, 82) * 1120 - 20, Y + 24 + u * 640, 0.5 + 1.3 * u, i, i % 3 ? '#7f9a4c' : '#b0a852'); } return f;
+  };
+
   SH.hook = (ctx, t) => {
     indiaDay(); skyI(ctx, t);
     T2.range(ctx, 22, 620, 40, '#9AA69A', { depth: 0.7, lw: 2 });
@@ -797,12 +888,12 @@
     indiaDay(); skyI(ctx, t, 25);
     const z = [clamp((t - S.buddhT + 0.1) / 0.3), clamp((t - S.hindusT + 0.1) / 0.3), clamp((t - S.jainsT + 0.1) / 0.3)];
     panorama(ctx, 640, 120, t, { zone: z });
-    [[205, '12', 'BUDDHIST'], [650, '17', 'HINDU'], [1000, '5', 'JAIN']].forEach(([x, n, nm], i) => { if (z[i] <= 0) return; const k = pop(t, [S.buddhT, S.hindusT, S.jainsT][i] - 0.1); ctx.save(); ctx.translate(Math.min(x, 1000), 880); ctx.scale(k, k); bigText(ctx, n, 0, 0, 96, ['#E0A030', '#FF6A5A', '#7EB0E0'][i]); bigText(ctx, nm, 0, 80, 34, '#FFFFFF'); ctx.restore(); });
+    [[205, '12', 'BUDDHIST'], [650, '17', 'HINDU'], [950, '5', 'JAIN']].forEach(([x, n, nm], i) => { if (z[i] <= 0) return; const k = pop(t, [S.buddhT, S.hindusT, S.jainsT][i] - 0.1); ctx.save(); ctx.translate(Math.min(x, 1000), 880); ctx.scale(k, k); bigText(ctx, n, 0, 0, 96, ['#E0A030', '#FF6A5A', '#7EB0E0'][i]); bigText(ctx, nm, 0, 80, 34, '#FFFFFF'); ctx.restore(); });
     // a timeline 600 → 1000 AD
     const tl = clamp((t - S.fourT + 0.1) / 0.7);
-    if (tl > 0) { rect(ctx, 120, 1100, 840, 26, '#F4EEE2', 5, 13); rect(ctx, 120, 1100, 840 * tl, 26, '#C8372D', 0, 13); bigText(ctx, '600 AD', 180, 1170, 40); if (tl >= 1) bigText(ctx, '1000 AD', 890, 1170, 40); }
+    if (tl > 0) { rect(ctx, 100, 1010, 640, 28, '#F4EEE2', 5, 14); rect(ctx, 100, 1010, 640 * tl, 28, '#C8372D', 0, 14); bigText(ctx, '600 AD', 170, 1076, 40); if (tl >= 1) bigText(ctx, '1000 AD', 670, 1076, 40); }
     court(ctx, 1460, 9);
-    for (const [x, i] of [[300, 0], [520, 2]]) { T2.longShadow(ctx, x, G0 - 40, 80, 50, 0.25); IW(ctx, x, G0 - 40, 0.7, { t: t + i, i, look: 0.3, face: 'smile' }); }
+    for (const [x, i] of [[300, 0], [520, 2]]) { T2.longShadow(ctx, x, G0 + 170, 80, 50, 0.25); IW(ctx, x, G0 + 170, 0.8, { t: t + i, i, look: 0.3, face: 'smile' }); }
     T2.longShadow(ctx, 915, G0, 140, 90, 0.3);
     K(ctx, { x: 915, y: G0, t, flip: true, pose: t >= S.buddhT - 0.2 ? 'point' : 'down' });
     label(ctx, '3 FAITHS, 1 CLIFF', 540, 360, { t, t0: S.buddhT, size: 50 });
@@ -844,8 +935,9 @@
     const hk = onHit(hits, t), q = t - hk, sw = q >= 0 && q < 0.12 ? 0 : clamp(Math.abs(q) / 0.25);
     const wx = 340, wy = G0, s = 0.95;
     const tip = [dx - dw / 2 + 6, dy - dh * 0.55];
-    IW(ctx, wx, wy, s, { t, i: 1, look: 0.6, face: t >= S.smoothedT ? 'smile' : 'neutral', hands: () => [[(tip[0] - 60 - wx) / s, (tip[1] - wy) / s + 10], [(tip[0] - 120 - wx) / s, (tip[1] - wy) / s - 40 - 60 * sw]],
-      front: (k, hl, hr) => { ln(k, [hl, [hl[0] + 66, hl[1] - 4]], 9, '#6C7078'); poly(k, [[hl[0] + 64, hl[1] - 9], [hl[0] + 82, hl[1] - 4], [hl[0] + 64, hl[1] + 2]], '#AEB2BA', 3); k.save(); k.translate(hr[0], hr[1]); k.rotate(-0.4 - 0.8 * sw); ln(k, [[0, 0], [70, -10]], 9, '#8A5A33'); rect(k, 60, -34, 34, 50, '#8E6A4A', 4, 6); k.restore(); } });
+    { const kx = 250, ks = 0.4, ha = [tip[0] - 74, tip[1] + 4], hb = [tip[0] - 128 - 30 * sw, tip[1] - 26 - 92 * sw];
+      K(ctx, { x: kx, y: wy, t, s: ks, look: 1, rot: 0.04 - 0.05 * sw, tilt: 0.05, arms: (sd) => [...kArm(kx, wy, ks, sd < 0 ? ha : hb), sd < 0 ? 10 : -30, 'fist'] });
+      ln(ctx, [[ha[0] - 26, ha[1]], [tip[0], tip[1]]], 17, OL); ln(ctx, [[ha[0] - 26, ha[1]], [tip[0] - 4, tip[1]]], 9, '#c3c8d2'); ctx.save(); ctx.translate(hb[0], hb[1]); ctx.rotate(-0.15 - 0.9 * sw); ln(ctx, [[-20, 0], [54, 0]], 17, OL); ln(ctx, [[-20, 0], [54, 0]], 9, '#b9804c'); rect(ctx, 30, -40, 44, 80, L.vg(ctx, -40, 40, [0, '#e0a868'], [1, '#7a4a32']), 6, 10); ctx.restore(); }
     for (const h of hits) chips(ctx, tip[0] + 10, tip[1], t, h, 0.8, (h * 10) | 0, '150,140,128');
     // the smoother rubs the wall with a stone on the other side
     if (t >= S.smoothedT - 0.4) { T2.longShadow(ctx, 900, G0, 110, 70, 0.3); const r = Math.sin(t * 7) * 30; IW(ctx, 900, G0, 0.95, { t, i: 3, flip: true, look: -0.5, face: 'neutral', hands: () => [[140, -340 + r], [150, -300 + r]], front: (k, hl) => ell(k, hl[0] + 18, hl[1], 24, 16, '#A8A098', 4) }); }
@@ -885,8 +977,9 @@
     ell(ctx, vx, 1080, 170, 150, null, 0); ctx.fillStyle = T2.litGrad(ctx, vx - 170, 930, 340, 300, '#8E8070'); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = OL; ctx.stroke();
     rect(ctx, vx - 190, 1150, 380, 350, T2.litGrad(ctx, vx - 190, 1150, 380, 350, '#8E8070'), 5, 6);
     rect(ctx, vx - 40, 880, 80, 50, '#8E8070', 4, 4);
+    L.tex(ctx, 'stone', 0, 380, W, 1120, 1, 1.3); dim(ctx, vx, 960, 1000, 0.62); L.glow(ctx, vx, 1230, 420, '255,170,80', 0.5 + 0.03 * Math.sin(t * 9), 'screen');
     buddha(ctx, vx, 1420, 1.1, '#A89A88');
-    ctx.fillStyle = '#4A4038'; ctx.fillRect(-200, 1500, 1480, H - 1500); ln(ctx, [[-200, 1500], [1280, 1500]], 5, OL);
+    ctx.fillStyle = L.vg(ctx, 1500, H, [0, '#6e5a4c'], [1, '#3a2a34']); ctx.fillRect(-200, 1500, 1480, H - 1440); L.texFloor(ctx, 'stone', 1500, H + 60, 0.9); ln(ctx, [[-200, 1500], [1280, 1500]], 5, OL);
     T2.longShadow(ctx, 160, G0, 140, 90, 0.3);
     K(ctx, { x: 160, y: G0, t, pose: t >= S.beamsT - 0.2 ? 'point' : 'down' });
     label(ctx, 'CAVE 10', 540, 300, { t, t0: S.tenT, size: 54 });
@@ -915,11 +1008,11 @@
     indiaDay(); skyI(ctx, t, 29);
     T2.range(ctx, 31, 560, 40, '#9AA69A', { depth: 0.7 });
     // ground (plateau top) in perspective
-    poly(ctx, [[-200, 600], [1280, 600], [1280, H], [-200, H]], T2.vGrad(ctx, 600, H, [[0, '#A89870'], [1, '#8E7E5A']]), 0);
+    poly(ctx, [[-200, 600], [1280, 600], [1280, H], [-200, H]], T2.vGrad(ctx, 600, H, [[0, '#c4a878'], [0.3, '#a08468'], [1, '#6e5850']]), 0); L.texFloor(ctx, 'stone', 600, H + 60, 1);
     for (let i = 0; i < 20; i++) T2.tuft(ctx, hash(91, i) * 1080, 620 + hash(92, i) * 700, 0.7, 90 + i, SCRUB);
     // trenches: back, left, right (front is the open cliff face)
     const tk = o.trench || [0, 0, 0], depth = 420;
-    const trench = (pts, k) => { if (k <= 0) return; ctx.save(); ctx.globalAlpha = Math.min(1, k * 1.5); poly(ctx, pts, T2.vGrad(ctx, pts[0][1], pts[0][1] + depth * k, [[0, '#3A322C'], [1, '#1E1A16']]), 4); ctx.restore(); };
+    const trench = (pts, k) => { if (k <= 0) return; ctx.save(); ctx.globalAlpha = Math.min(1, k * 1.5); poly(ctx, pts, T2.vGrad(ctx, pts[0][1], pts[0][1] + depth * k, [[0, '#5a4238'], [1, '#1e1220']]), 7); ptsPath(ctx, pts)(); ctx.clip(); const ys = pts.map((p) => p[1]), xs = pts.map((p) => p[0]), a0 = Math.min(...xs), b0 = Math.max(...xs), c0 = Math.min(...ys), d0 = Math.min(H + 30, Math.max(...ys)); L.tex(ctx, 'stone', a0, c0, b0 - a0, d0 - c0, 1, 1); for (let i = 0; i < 70; i++) { const x = a0 + hash(i, 95) * (b0 - a0), y = c0 + hash(i, 96) * (d0 - c0); ln(ctx, [[x, y], [x + 8, y + 26]], 4, i % 2 ? 'rgba(255,226,180,0.22)' : 'rgba(20,8,24,0.4)'); } ctx.restore(); };
     const bx0 = KX - KW / 2, bx1 = KX + KW / 2, by0 = KY - KD * 0.55, by1 = KY + KD * 0.25;
     trench([[bx0 - 90, by0 - 70], [bx1 + 90, by0 - 70], [bx1 + 90, by0], [bx0 - 90, by0]], tk[0]);
     trench([[bx0 - 90, by0 - 70], [bx0, by0], [bx0, H + 20], [bx0 - 130, H + 20]], tk[1]);
@@ -933,7 +1026,7 @@
     const bk = clamp((t - S.blockT + 0.1) / 0.3);
     if (bk > 0) { ctx.save(); ctx.globalAlpha = 0.5 * bk; ctx.lineWidth = 10; ctx.strokeStyle = '#FFD23F'; ctx.strokeRect(B.bx0 + 6, B.by0 + 6, B.bx1 - B.bx0 - 12, H - B.by0); ctx.restore(); }
     for (let i = 0; i < 3; i++) if (t >= S.trenchHits[i]) { const k = pop(t, S.trenchHits[i]); ctx.save(); ctx.translate([540, B.bx0 - 50, B.bx1 + 50][i], [B.by0 - 120, 1060, 1060][i]); ctx.scale(k, k); bigText(ctx, String(i + 1), 0, 0, 64, '#FFD23F'); ctx.restore(); }
-    for (const [x, y, i] of [[300, 760, 1], [760, 760, 2]]) IW(ctx, x, y, 0.3, { t: t + i, i, pose: 'ram' });
+    for (const [x, y, i, sc] of [[300, 760, 1, 0.3], [760, 760, 2, 0.3], [90, 1010, 3, 0.42], [985, 1090, 4, 0.45], [420, 1090, 0, 0.42], [330, 1640, 2, 0.75], [700, 1760, 3, 0.85]]) if (sc < 0.44 || bk < 1 || i > 2) { const q = pick; IW(ctx, x, y, sc, { t: t + i * 0.37, i, flip: x > 540, pose: 'ram', front: (k, hl, hr) => q(k, hr, 0.9 + 0.3 * Math.sin(t * 5 + i), 150) }); chips(ctx, x + (x > 540 ? -1 : 1) * 90 * sc, y - 6, (t + i * 0.23) % 1.1, 0.3, sc, i, '196,170,140'); }
     label(ctx, 'KAILASA: 3 TRENCHES', 540, 330, { t, t0: S.kailasaT, size: 46 });
     label(ctx, 'ONE GIANT BLOCK', 540, 450, { t, t0: S.blockT, size: 50, red: true });
   };
@@ -1017,8 +1110,11 @@
     cliff(ctx, -40, 1500, 20, { amp: 6 });
     // a big carved face (relief)
     const fx = 520, fy = 860;
-    ell(ctx, fx, fy, 230, 280, null, 0); ctx.fillStyle = T2.litGrad(ctx, fx - 230, fy - 280, 460, 560, BAS_L); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = OL; ctx.stroke();
-    poly(ctx, [[fx - 200, fy - 150], [fx, fy - 340], [fx + 200, fy - 150]], T2.lo(BAS_L, 0.1), 6);
+    ctx.save(); ctx.filter = 'blur(16px)'; ell(ctx, fx + 34, fy + 20, 250, 310, 'rgba(24,8,34,0.55)', 0); ctx.restore();
+    const face = () => { ctx.beginPath(); ctx.moveTo(fx - 205, fy - 150); ctx.bezierCurveTo(fx - 240, fy + 60, fx - 150, fy + 270, fx, fy + 285); ctx.bezierCurveTo(fx + 150, fy + 270, fx + 240, fy + 60, fx + 205, fy - 150); ctx.closePath(); }, LG = (x, w) => L.hg(ctx, x, x + w, [0, '#e2cfae'], [0.45, '#b39c84'], [1, '#5e4a52']);
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(fx + sx * 226, fy + 20, 34, 100, sx * -0.08, 0, 7); ctx.fillStyle = LG(fx + sx * 226 - 34, 68); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = OL; ctx.stroke(); ell(ctx, fx + sx * 232, fy + 130, 26, 30, '#c9a860', 6); }
+    face(); ctx.fillStyle = LG(fx - 220, 440); ctx.fill(); ctx.save(); ctx.clip(); L.tex(ctx, 'stone', fx - 240, fy - 170, 480, 470, 1, 1); L.glow(ctx, fx - 90, fy - 20, 220, '255,232,190', 0.3, 'screen'); for (const sx of [-1, 1]) ell(ctx, fx + sx * 96, fy + 90, 70, 60, 'rgba(255,220,180,0.12)', 0); ctx.restore(); face(); ctx.lineWidth = 8; ctx.strokeStyle = OL; ctx.stroke();
+    for (const [y, w, h] of [[-250, 440, 104], [-330, 350, 84], [-396, 250, 70]]) { rect(ctx, fx - w / 2, fy + y, w, h, LG(fx - w / 2, w), 7, 14); L.tex(ctx, 'stone', fx - w / 2 + 4, fy + y + 4, w - 8, h - 8, 0.9, 1); const n = Math.round(w / 62); for (let i = 0; i < n; i++) ell(ctx, fx - w / 2 + (i + 0.5) * w / n, fy + y + h * 0.45, 17, 19, '#8a7468', 4); }
     for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(fx + sx * 40, fy - 30); ctx.quadraticCurveTo(fx + sx * 90, fy - 60, fx + sx * 140, fy - 30); ctx.lineWidth = 7; ctx.strokeStyle = BAS_D; ctx.stroke(); ln(ctx, [[fx + sx * 40, fy - 80], [fx + sx * 150, fy - 90]], 6, BAS_D); }
     ln(ctx, [[fx - 70, fy + 150], [fx, fy + 170], [fx + 70, fy + 150]], 7, BAS_D);
     const gone = t >= S.hitT;
@@ -1039,31 +1135,32 @@
   Studio.film({
     async init() {
       const wt = S.wt, s = S.shot('map');
-      globalThis.MAP = await globalThis.makeMap({ land: 'map_land.json', from: [76.5, 20.8, 40], to: [75.18, 20.03, 600],
+      globalThis.MAP = await globalThis.makeMap({ land: 'map_land.json', from: [76.5, 20.8, 40], to: [74.35, 19.9, 190],
         light: [{ text: 'Arabian Sea', lon: 69.0, lat: 17.5, at: s.t0 + 0.2, size: 38, spacing: 1, zmax: 220 }],
-        big: [{ text: 'INDIA', lon: 78.8, lat: 23.6, at: s.t0 + 0.1, size: 72, spacing: 14, zmax: 140 }, { text: 'MAHARASHTRA', lon: 75.2, lat: 20.95, at: wt(1, 'maharashtra') - 0.1, size: 44, spacing: 4, zmax: 900 }],
+        big: [{ text: 'INDIA', lon: 77.2, lat: 22.6, at: s.t0 + 0.1, size: 72, spacing: 14, zmax: 140 }, { text: 'MAHARASHTRA', lon: 75.2, lat: 20.95, at: wt(1, 'maharashtra') - 0.1, size: 44, spacing: 4, zmax: 900 }],
         site: { lon: 75.179, lat: 20.026, name: 'ELLORA CAVES', at: wt(1, 'ellora') - 0.1, dx: 0, dy: 230, size: 52 } });
     },
     draw(ctx, t) {
-      const s = S.shots.find((x) => t >= x.t0 && t < x.t1) || S.shots[S.shots.length - 1];
-      const A = (ANG[s.name] || []).filter((a) => t >= a[0]).pop();
-      ctx.save();
-      PUNCH.base = ctx.getTransform(); PUNCH.on = !!A && A[1] > 1; PUNCH.used = [];
-      if (A) {
-        const [ta, z0, fxa, fy0] = A, z = z0 * (1 + 0.025 * (t - ta)), fx0 = typeof fxa === 'function' ? fxa(t) : fxa;
-        const fx = Math.max(540 / z, Math.min(1080 - 540 / z, fx0)), fy = Math.max(1000 / z, Math.min(1920 - 920 / z, fy0));
-        ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-fx, -fy);
-      } else if (s.name !== 'map' && s.name !== 'carve' && s.name !== 'nofall') {
-        const z = 1 + 0.012 * (t - s.t0); ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-540, -1000);
-      }
-      SH[s.name](ctx, t, t - s.t0, s.t1 - s.t0);
-      ctx.restore(); PUNCH.on = false;
-      if (t >= S.endCard) {
-        label(ctx, 'HOW IT WAS BUILT', 540, 820, { size: 84, t, t0: S.endCard, red: true, rot: -0.03 });
-        label(ctx, 'next: Neuschwanstein', 540, 960, { size: 50, t, t0: S.endCard + 0.45, rot: 0.02 });
-      }
-      title(ctx, t);
-      subs(ctx, t);
+      ctx.imageSmoothingQuality = 'high';
+      let n = S.shots.findIndex((x) => t >= x.t0 && t < x.t1); if (n < 0) n = S.shots.length - 1;
+      const s = S.shots[n];
+      const scene = (cx, m, tt) => {
+        const q = S.shots[m], c = LOOK[q.name] || {}, lt = tt - q.t0, d = q.t1 - q.t0, u = clamp(lt / d);
+        NOW.shot = q.name; NOW.mood = c.mood || 'day'; NOW.labels = []; NOW.labelY = c.labelY || 335; const md = mood();
+        L.ENV.cast = c.cast ?? (NOW.mood === 'storm' ? 0.12 : 0.24); L.ENV.dir = c.dir || (md.sun && md.sun[0] > 540 ? -1 : 1);
+        const A = (ANG[q.name] || []).filter((a) => tt >= a[0]).pop();
+        cx.save(); PUNCH.base = cx.getTransform(); PUNCH.on = false; PUNCH.used = [];
+        if (A) { const [ta, z0, fxa, fy0] = A, z = z0 * (1 + 0.025 * (tt - ta)), fx0 = typeof fxa === 'function' ? fxa(tt) : fxa, fx = Math.max(540 / z, Math.min(1080 - 540 / z, fx0)), fy = Math.max(1000 / z, Math.min(1920 - 920 / z, fy0)); cx.translate(540, 1000); cx.scale(z, z); cx.translate(-fx, -fy); }
+        else if (q.name !== 'map' && c.cam !== false) { const z = 1.025 + 0.055 * u, dir = m % 2 ? -1 : 1; cx.translate(540 + dir * 540 * (z - 1) * 0.7 * (1 - 2 * u), 1000); cx.scale(z, z); cx.translate(-540, -1000); } // the camera always travels a little
+        SH[q.name](cx, tt, lt, d);
+        if (q.name !== 'map') { if (c.fg) c.fg(cx, tt, lt); if (c.motes !== false) L.motes(cx, tt, 26, NOW.mood === 'storm' ? '200,220,255' : '255,236,190', 0.4, m + 3); if (md.wash) L.wash(cx, ...md.wash); }
+        cx.restore(); if (tt < S.endCard) flushLabels(cx);
+      };
+      const k = n > 0 ? (t - s.t0 + 1 / 60) / 0.3 : 1, kind = s.name === 'map' ? 'zoom' : (LOOK[s.name] || {}).cut || ['left', 'zoom', 'left', 'up'][n % 4];
+      if (k < 1) L.moveCut(ctx, k, kind, (x) => scene(x, n - 1, s.t0 - 0.02), (x) => scene(x, n, t)); else scene(ctx, n, t);
+      L.finish(ctx, s.name === 'map' ? { relief: 0.25, bloom: 0 } : {});
+      if (t >= S.endCard) { L.pill(ctx, 'HOW IT WAS BUILT', 540, 820, t, S.endCard, { size: 76, red: true }); L.pill(ctx, 'next: Neuschwanstein', 540, 970, t, S.endCard + 0.45, { size: 50, rot: 0.02 }); }
+      title(ctx, t); subs(ctx, t);
     },
     post: { paper: 0.12, vignette: 0.22, grain: 0.025 },
     fadeOut: 0, // QUALITAET.md: no fade to black at the end

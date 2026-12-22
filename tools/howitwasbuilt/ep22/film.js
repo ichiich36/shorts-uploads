@@ -245,7 +245,7 @@
     const env = Math.min(1, (t - w.a) / 0.04, (w.b - t) / 0.05);
     return env * (0.12 + 0.88 * Math.abs(Math.sin(Math.PI * n * u))) * (0.85 + 0.3 * hash(7, Math.floor(n * u), w.a * 100 | 0));
   };
-  const K = (ctx, o) => Karim.draw(ctx, Object.assign({ s: KS, out: 'china', blink: ((o.t || 0) % 3.7) < 0.12, mouth: mouthAt(o.t || 0) }, o));
+  const K = (ctx, o) => globalThis.L.K(ctx, Object.assign({ s: KS, out: 'china', blink: ((o.t || 0) % 3.7) < 0.12, mouth: mouthAt(o.t || 0) }, o));
   function rope(ctx, pts, w = 7) { ln(ctx, pts, w + 5, OL); ln(ctx, pts, w, '#C49A5C'); }
   function chips(ctx, x, y, t, t0, s = 1, seed = 1, col = '242,238,226') {
     const a = t - t0; if (a < 0 || a > 0.6) return;
@@ -814,7 +814,7 @@
     rammed(ctx, [[-200, 636], [1280, 636], [1280, fy(0.1) + 2], [-200, fy(0.1) + 2]], 5, '#AD9068');
     // floor: brick paving converging to the far wall
     ctx.fillStyle = T2.vGrad(ctx, fy(0.1), H, [[0, '#A88E6A'], [1, '#8E7454']]); ctx.fillRect(-200, fy(0.1), 1480, H - fy(0.1));
-    ctx.save(); ctx.globalAlpha = 0.18; for (let c = -2000; c <= 2000; c += 90) ln(ctx, [[540 + c * 0.1, fy(0.1)], [540 + c * 1.4, fy(1.4)]], 2, '#4A3626'); let f = 0.1; while (f < 1.4) { ln(ctx, [[-200, fy(f)], [1280, fy(f)]], 2, '#4A3626'); f *= 1.13; } ctx.restore();
+    L.texFloor(ctx, 'stone', fy(0.1), H + 60, 0.9); ctx.save(); ctx.globalAlpha = 0.18; for (let c = -2000; c <= 2000; c += 90) ln(ctx, [[540 + c * 0.1, fy(0.1)], [540 + c * 1.4, fy(1.4)]], 2, '#4A3626'); let f = 0.1; while (f < 1.4) { ln(ctx, [[-200, fy(f)], [1280, fy(f)]], 2, '#4A3626'); f *= 1.13; } ctx.restore();
     const rows = [0.1, 0.13, 0.165, 0.21, 0.265, 0.335, 0.42, 0.53, 0.67, 0.84, 1.06, 1.35];
     const WALLS = [-880, -300, 300, 880], WW = 170, WH = 300, FILES = [-700, -470, -125, 125, 470, 700];
     const wallSeg = (off, fa, fb) => {
@@ -923,6 +923,101 @@
   // ======================= the scenes =======================
   const HOOKTXT = '8,000 SOLDIERS. NO TWINS.';
   const PW = (ctx, x, y, s, o = {}) => worker(ctx, x, y, s, Object.assign({ col: ['#5F7390', '#7D5A3C', '#8C6B47', '#6B7F5A', '#9A5A3E', '#5A6A7A'][(o.i || 0) % 6] }, o));
+  // ======================================================================================
+  // LOOK v3 (tools/howitwasbuilt/lib/look): richer sky, textures, light from real sources, one label at a time, moving cuts
+  // ======================================================================================
+  const L = globalThis.L, NOW = { shot: 'hook', mood: 'day', labels: [], labelY: 335 };
+  const MOODS = {
+    day: { sky: [[0, '#2f6fb4'], [0.32, '#6fa9d8'], [0.58, '#c4dcea'], [0.78, '#ffe6bd'], [1, '#ffe9c8']], sun: [150, 250, 60, '255,236,180', '#fff6dc'], bank: ['#ffffff', '#c3cfe4'], ray: '255,240,200', wash: [150, 250, '255,214,140', '70,70,130', 0.5, 0.26] },
+    gold: { sky: [[0, '#3b5ea6'], [0.3, '#8c9fcf'], [0.55, '#f3bfa2'], [0.75, '#ffd99a'], [1, '#ffe6b4']], sun: [880, 560, 58, '255,206,120', '#fff0c4'], bank: ['#ffe9dc', '#d79fae'], ray: '255,214,150', wash: [880, 560, '255,190,100', '80,50,130', 0.6, 0.3] },
+    dusk: { sky: [[0, '#1f1f55'], [0.3, '#5a4590'], [0.55, '#c96f86'], [0.75, '#ffab6e'], [1, '#ffc98a']], sun: [820, 860, 60, '255,170,90', '#ffe2b0'], bank: ['#e99a9a', '#6a4a86'], ray: '255,180,120', wash: [820, 860, '255,160,80', '40,20,100', 0.6, 0.34] },
+    fresh: { sky: [[0, '#1f7f9e'], [0.35, '#6cc0cc'], [0.6, '#cdeadf'], [0.8, '#fff0c6'], [1, '#fff0c6']], sun: [860, 300, 58, '255,246,200', '#fffbe6'], bank: ['#ffffff', '#b4d6dc'], ray: '255,250,214', wash: [860, 300, '255,232,170', '30,70,110', 0.5, 0.28] },
+    storm: { sky: [[0, '#232a44'], [0.4, '#4d5a78'], [0.7, '#8b98a8'], [1, '#aab4b8']], bank: ['#6d7894', '#38425e'], wash: [600, 700, '200,220,255', '16,18,60', 0.4, 0.36] },
+    lamp: { wash: [540, 520, '255,196,110', '60,24,80', 0.5, 0.24] },
+  };
+  const mood = () => MOODS[NOW.mood] || MOODS.day;
+  daySky = function (ctx, t) {
+    const m = mood(), k = m.sky ? m : MOODS.day, sd = NOW.shot.length * 3 + NOW.shot.charCodeAt(0);
+    L.sky(ctx, k.sky, k.sun);
+    if (k.ray) L.rays(ctx, k.sun[0], k.sun[1], 1500, k.ray, 0.22, t, 8, 0.2, 2.9);
+    for (let i = 0; i < 5; i++) { const x = ((hash(sd, i) * 1700 + t * (7 + 9 * i)) % 1800) - 360, y = 330 + i * 74 + 40 * hash(sd, i, 2); L.bank(ctx, x, y, 420 + 300 * hash(sd, i, 3), 64 + 40 * hash(sd, i, 4), sd + i, k.bank[0], k.bank[1], 0.75); }
+    if (NOW.mood !== 'storm') L.birds(ctx, 260 + t * 9 % 700, 560, 5, t, 0.9, '#3a3550', sd);
+  };
+  bigSky = (ctx, t) => daySky(ctx, t);
+  const clipTex = (ctx, path, box, kind, a, sc) => { ctx.save(); path(); ctx.clip(); L.tex(ctx, kind, box[0], box[1], box[2], box[3], a, sc); ctx.restore(); };
+  const ptsPath = (ctx, pts) => () => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); };
+  const masonry0 = masonry;
+  masonry = function (ctx, pathFn, x, y, w, h, o = {}) {
+    masonry0(ctx, pathFn, x, y, w, h, o); if (w < 60 || h < 60) return;
+    ctx.save(); ctx.beginPath(); pathFn(ctx); ctx.clip(o.rule || 'evenodd'); L.tex(ctx, 'stone', x, y, w, h, 0.85, 1.1);
+    const c = o.course || 30, sd = o.seed || 1; // single stones stand out: lit, dark, mossy; damp foot of the wall
+    for (let i = 0; i < Math.min(90, (w * h) / 9000); i++) { const r = Math.floor(hash(sd, i, 21) * (h / c)), sw = c * (1.3 + hash(sd, i, 22)), sx = x + hash(sd, i, 23) * w; ctx.globalAlpha = 0.16 + 0.14 * hash(sd, i, 24); ctx.fillStyle = ['#fff2d2', '#3a2c4e', '#7a8a58', '#b98a66'][i % 4]; ctx.beginPath(); ctx.roundRect(sx, y + r * c + 2, sw, c - 4, 4); ctx.fill(); }
+    ctx.globalAlpha = 1; const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(255,236,196,0.16)'); g.addColorStop(0.5, 'rgba(255,236,196,0)'); g.addColorStop(1, 'rgba(40,24,64,0.34)'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    ctx.restore();
+  };
+  const sea0 = seaBand;
+  seaBand = function (ctx, y0, y1, t, o = {}) {
+    sea0(ctx, y0, y1, t, o); const x0 = o.x0 ?? -200, w = (o.x1 ?? 1280) - x0, m = mood(); if (y1 - y0 < 4) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, y1 - y0); ctx.clip();
+    ctx.fillStyle = T2.vGrad(ctx, y0, y1, [[0, 'rgba(255,255,255,0.12)'], [0.4, 'rgba(10,60,96,0.18)'], [1, 'rgba(6,34,74,0.5)']]); ctx.fillRect(x0, y0, w, y1 - y0);
+    for (let r = 0; r < 14; r++) { const u = (r / 14) ** 1.7, y = lerp(y0 + 6, y1, u), A = 2 + 12 * u; ctx.beginPath(); for (let x = x0; x <= x0 + w; x += 24) ctx.lineTo(x, y + Math.sin(x * (0.03 - 0.018 * u) + t * (1.2 + 0.4 * (r % 3)) + r * 2) * A * 0.5); ctx.lineTo(x0 + w, y + A * 3); ctx.lineTo(x0, y + A * 3); ctx.closePath(); ctx.fillStyle = r % 2 ? 'rgba(8,52,88,0.13)' : 'rgba(190,236,240,0.12)'; ctx.fill(); }
+    if (m.sun) { ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 46; i++) { const u = hash(i, 71) ** 1.4, y = lerp(y0 + 3, y1, u), s = 0.5 + 0.5 * Math.sin(t * 3 + i * 1.7), X = m.sun[0] + (hash(i, 72) - 0.5) * (90 + 420 * u); ctx.fillStyle = `rgba(${m.sun[3]},${0.42 * s})`; ctx.beginPath(); ctx.ellipse(X, y, 8 + 46 * u, 1.5 + 4 * u, 0, 0, 7); ctx.fill(); } }
+    ctx.restore();
+  };
+  const sand0 = sandBand; sandBand = function (ctx, y0, y1, t, o = {}) { sand0(ctx, y0, y1, t, o); L.texFloor(ctx, 'dirt', y0, y1, 0.7); };
+  const shore0 = shore; shore = function (ctx, y, seed = 2) { shore0(ctx, y, seed); ctx.save(); ctx.beginPath(); ctx.moveTo(-60, y + 10); ctx.quadraticCurveTo(300, y - 6, 700, y + 8); ctx.lineTo(1140, y - 4); ctx.lineTo(1140, H + 20); ctx.lineTo(-60, H + 20); ctx.clip(); L.texFloor(ctx, 'dirt', y - 8, H + 60, 0.8); ctx.restore(); for (let i = 0; i < 16; i++) T2.tuft(ctx, hash(seed, 61, i) * 1080, y + 20 + hash(seed, 62, i) ** 0.7 * 430, 0.7 + 0.9 * hash(seed, 63, i), seed * 9 + i, i % 3 ? '#7f9a4c' : '#a5aa5c'); };
+  const board0 = board; board = function (ctx, t) { board0(ctx, t); L.tex(ctx, 'wood', -40, 0, 1160, H, 0.28, 2.4); dim(ctx, 540, 620, 1150, 0.72); L.glow(ctx, 540, 330, 760, '255,180,90', 0.26 + 0.015 * Math.sin(t * 7), 'screen'); };
+  // labels: only the newest one is on screen, always at the same place (IT look)
+  label = function (ctx, text, x, y, { size = 58, t = 99, t0 = -99, red = false, rot = -0.03 } = {}) {
+    const a = t - t0; if (a < 0) return; const p = ctx.getTransform().transformPoint(new DOMPoint(x, y)), X = p.x / G.scale, Y = p.y / G.scale;
+    const it = { text, a, red, rot, size, x: Math.abs(x - 540) > 100 ? X : 540, y: Y };
+    if (y < 640) NOW.labels.push(it); else L.pill(ctx, text, X, Y, a, 0, { size, red, rot });
+  };
+  const flushLabels = (ctx) => { const Q = NOW.labels; NOW.labels = []; if (!Q.length) return; const n = Q.reduce((b, q) => (q.a < b.a ? q : b)); ctx.save(); let sz = n.x === 540 ? 68 : n.size; ctx.font = `800 ${sz}px Inter`; while (ctx.measureText(n.text).width + sz > 900) { sz -= 2; ctx.font = `800 ${sz}px Inter`; } ctx.restore(); L.pill(ctx, n.text, n.x, NOW.labelY, n.a, 0, { size: sz, red: n.red, rot: n.rot }); };
+  worker = function (ctx, x, y, s, o = {}) { L.worker(ctx, x, y, s, o); };
+  title = (ctx, t) => L.title(ctx, t); subs = (ctx, t) => L.subs(ctx, t);
+
+  // ---------- rooms: dark corners, light only where a lamp or a window is ----------
+  function dim(ctx, x, y, r, a = 0.6, rgb = [66, 34, 66]) { ctx.save(); const g = ctx.createRadialGradient(x, y, r * 0.12, x, y, r), c = (k) => `rgb(${rgb.map((v) => Math.round(255 + (v - 255) * a * k))})`; g.addColorStop(0, '#fff'); g.addColorStop(0.45, c(0.42)); g.addColorStop(1, c(1)); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore(); }
+  function shaft(ctx, pts, a = 0.3, rgb = '255,226,160') { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(10px)'; const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[2][0], pts[2][1]); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},${a * 0.25})`); ctx.fillStyle = g; ptsPath(ctx, pts)(); ctx.fill(); ctx.restore(); }
+  function torch(ctx, x, y, s, t) { L.glow(ctx, x, y - 60 * s, 460 * s, '255,140,50', 0.42 + 0.05 * Math.sin(t * 12 + x), 'screen'); poly(ctx, [[x - 13 * s, y + 90 * s], [x + 13 * s, y + 90 * s], [x + 22 * s, y - 30 * s], [x - 22 * s, y - 30 * s]], '#6b4028', 5 * s); rect(ctx, x - 26 * s, y - 40 * s, 52 * s, 22 * s, '#4a4454', 4 * s, 4 * s); L.flame(ctx, x, y - 34 * s, 62 * s, 120 * s, t, x | 0); }
+  function lamp(ctx, x, y, s, t) { const q = 5 * Math.sin(t * 1.1 + x); ln(ctx, [[x, -200], [x + q, y - 60 * s]], 5, OL); L.glow(ctx, x + q, y - 20 * s, 520 * s, '255,176,80', 0.5 + 0.03 * Math.sin(t * 9 + x), 'screen'); ctx.save(); ctx.translate(x + q, y); ctx.scale(s, s); for (const d of [-1, 1]) ln(ctx, [[0, -62], [d * 46, -4]], 4, OL); L.flame(ctx, 0, -4, 34, 70, t, 3 + (x | 0)); ctx.beginPath(); ctx.moveTo(-54, -8); ctx.quadraticCurveTo(0, 62, 54, -8); ctx.closePath(); ctx.fillStyle = L.hg(ctx, -54, 54, [0, '#f0c26a'], [0.5, '#a8713a'], [1, '#4a2c22']); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = OL; ctx.stroke(); ctx.restore(); }
+  const kArm = (kx, ky, s, p) => [(p[0] - kx) / s, (p[1] - ky) / s + 120]; // world point -> Karim's hand target
+  function corner(ctx, seed = 1, col = '#8d8478') { // near stones and grass in the lower corners: depth
+    for (const [x, y, w, h] of [[-70, 1775, 250, 170], [120, 1850, 170, 110], [900, 1800, 260, 160], [790, 1870, 150, 90]]) { L.shadow(ctx, x + w / 2 + 14, y + h - 4, w * 0.62, 0.35); T2.stone(ctx, x, y, w, h, { col, seed: seed + x, lw: 6 }); ctx.save(); ctx.beginPath(); ctx.roundRect(x + 6, y + 6, w - 12, h - 12, 24); ctx.clip(); L.tex(ctx, 'stone', x, y, w, h, 0.9, 1); ctx.restore(); }
+    for (let i = 0; i < 12; i++) T2.tuft(ctx, i % 2 ? hash(seed, i) * 260 : 800 + hash(seed, i) * 300, 1800 + 110 * hash(seed, i, 2), 1.5 + hash(seed, i, 3), seed * 7 + i, i % 3 ? '#6f8f45' : '#a9a452');
+  }
+  const LOOK = {
+    hook: { mood: 'gold' }, map: {}, line: { mood: 'lamp', fg: (c, t) => bench(c, t) }, legs: { mood: 'lamp' }, torso: { mood: 'lamp' }, heads: { mood: 'lamp', fg: (c, t) => bench(c, t, 1) }, mark: { mood: 'lamp', fg: (c, t) => bench(c, t) }, kiln: { mood: 'lamp', fg: (c) => { L.logPile(c, 400, 1850, 40); L.crate(c, 860, 1860, 180, 130, 3); } }, weapons: { mood: 'lamp', fg: (c) => { L.crate(c, 60, 1850, 200, 140, 4); bundle(c, 110, 1700, 1.1); L.barrel(c, 380, 1850, 110, 150); } }, pit: { mood: 'day' }, roof: { mood: 'gold' }, found: { mood: 'fresh', labelY: 465 }, paint: { mood: 'lamp', fg: (c, t) => bench(c, t, 1) }, end: { mood: 'dusk' },
+  };
+  const HD = (raw) => HEADC({ raw });
+  function bench(ctx, t, few) { jar(ctx, 60, 1840, 1.25); head(ctx, 215, 1800, 1.05, { C: HD(true), seed: 6 }); claypile(ctx, 960, 1860, 1.35); if (!few) { pot(ctx, 800, 1845, 0.9); head(ctx, 330, 1830, 0.9, { C: HD(false), seed: 12 }); } }
+  const rammed0 = rammed; rammed = function (ctx, pts, seed, col) { rammed0(ctx, pts, seed, col); const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x0 = Math.max(-240, Math.min(...xs)), x1 = Math.min(1320, Math.max(...xs)), y0 = Math.min(...ys), y1 = Math.min(H + 40, Math.max(...ys)); if (x1 - x0 < 16 || y1 - y0 < 30) return; clipTex(ctx, ptsPath(ctx, pts), [x0, y0, x1 - x0, y1 - y0], 'dirt', 0.8, 1); };
+  // the workshop as one real room: plaster, thick posts, rafters, shelves with heads and jars, oil lamps, sun through the window
+  shed = function (ctx, t, o = {}) {
+    light({ haze: '#E6D8C4', warm: '#FFE2B0' }); const FY = o.floor || 1180, win = o.window !== false, wx = o.wx || 560;
+    ctx.fillStyle = L.vg(ctx, 300, FY, [0, '#c08c56'], [1, '#a86c48']); ctx.fillRect(-200, 0, 1480, FY); L.tex(ctx, 'dirt', -200, 300, 1480, FY - 300, 1, 1.6);
+    for (let i = 0; i < 7; i++) { const x = 30 + hash(i, 41) * 1000, y = 420 + hash(i, 42) * (FY - 560), w = 70 + 60 * hash(i, 43); for (let r = 0; r < 3; r++) for (let q = 0; q < 3; q++) if (hash(i, r, q) > 0.35) rect(ctx, x + q * w * 0.36 + (r % 2) * 14, y + r * 24, w * 0.33, 20, ['#b5653f', '#a55a3a', '#c4764a'][(r + q) % 3], 2.5, 3); L.crack(ctx, x + w, y + 70, 150, i * 7 + 2, 'rgba(70,34,30,0.55)', 1); }
+    if (win) { const sx = wx < 540 ? 640 : 90, sw = 360; if (!o.noShelf) for (const yy of [640, 820]) { L.shadow(ctx, sx + sw / 2, yy + 34, sw * 0.52, 0.4); rect(ctx, sx, yy, sw, 22, L.hg(ctx, sx, sx + sw, [0, '#b9804c'], [1, '#6b4030']), 5, 3); for (let i = 0; i < 4; i++) { const x = sx + 50 + i * 88, k = (i + (yy > 700 ? 1 : 0)) % 3; if (k === 0) jar(ctx, x, yy, 0.55, ['#8E5A3A', '#7a6a5a'][i % 2]); else head(ctx, x, yy - 38, 0.72, { C: HD(k === 1), seed: 20 + i + yy }); } }
+      rect(ctx, wx - 138, 502, 276, 266, '#6b4030', 6, 6); ctx.save(); ctx.beginPath(); ctx.rect(wx - 117, 523, 234, 224); ctx.clip(); ctx.fillStyle = L.vg(ctx, 520, 750, [0, '#7fb8dc'], [1, '#ffe9b8']); ctx.fillRect(wx - 120, 520, 240, 230); T2.range(ctx, 31, 700, 30, '#9AA6A2', { depth: 0.4, x0: wx - 140, x1: wx + 140 }); L.bank(ctx, wx + 20 + 14 * Math.sin(t * 0.2), 590, 150, 34, 5, '#fff', '#d8dcea', 0.9); smoke(ctx, wx + 40, 740, t, 3, { s: 0.5, n: 5, a: 0.4 }); ctx.restore(); ln(ctx, [[wx, 523], [wx, 747]], 10, OAK_D); ln(ctx, [[wx - 117, 635], [wx + 117, 635]], 10, OAK_D); }
+    for (const x of [-10, 540, 1090]) { if (win && Math.abs(x - wx) < 150) continue; rect(ctx, x - 30, 330, 60, FY - 330, L.hg(ctx, x - 30, x + 30, [0, '#d79a5e'], [0.4, '#a5683e'], [1, '#54302a']), 6, 6); ctx.save(); ctx.beginPath(); ctx.rect(x - 28, 332, 56, FY - 334); ctx.clip(); ctx.translate(x, 0); ctx.rotate(Math.PI / 2); L.tex(ctx, 'wood', 330, -30, FY - 330, 60, 0.9, 1); ctx.restore(); }
+    ctx.fillStyle = L.vg(ctx, 0, 330, [0, '#24141c'], [1, '#4a2c28']); ctx.fillRect(-200, -60, 1480, 400); for (let i = -1; i < 8; i++) { ln(ctx, [[i * 170, 330], [i * 170 + 120, -60]], 34, OL); ln(ctx, [[i * 170, 330], [i * 170 + 120, -60]], 24, '#7a4a32'); }
+    rect(ctx, -60, 296, 1200, 54, L.vg(ctx, 296, 350, [0, '#c98a54'], [1, '#6a3e2c']), 6, 5); L.tex(ctx, 'wood', -60, 298, 1200, 50, 0.9, 1);
+    ctx.fillStyle = L.vg(ctx, FY, H, [0, '#b98352'], [0.5, '#96643f'], [1, '#6a4238']); ctx.fillRect(-200, FY, 1480, H - FY + 60); L.texFloor(ctx, 'dirt', FY, H + 60, 0.55); ln(ctx, [[-200, FY], [1280, FY]], 7, OL); ctx.fillStyle = L.vg(ctx, FY, FY + 60, [0, 'rgba(40,16,40,0.45)'], [1, 'rgba(40,16,40,0)']); ctx.fillRect(-200, FY + 3, 1480, 60);
+    for (let i = 0; i < 60; i++) { const u = hash(i, 51), x = hash(i, 52) * 1100, y = FY + 20 + u * 660, a = hash(i, 53) * 3, l = 12 + 26 * u; ln(ctx, [[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l * 0.35]], 2 + 2 * u, i % 3 ? '#d9b468' : '#6a4430'); }
+    dim(ctx, win ? wx : 540, 860, 1400, 0.66); if (win) { L.glow(ctx, wx, 635, 330, '255,236,190', 0.42, 'screen'); const d = wx < 540 ? 1 : -1; shaft(ctx, [[wx - 110, 525], [wx + 110, 525], [wx + 110 + d * 420 + 90, FY + 330], [wx - 110 + d * 420 - 90, FY + 330]], 0.4); }
+    if (FY < 1400) { lamp(ctx, win ? (wx < 540 ? 560 : 500) : 90, 470, 0.8, t); if (!win) lamp(ctx, 990, 470, 0.8, t); } else { lamp(ctx, 90, 520, 1, t); }
+    if (o.props !== false) { claypile(ctx, 120, FY + 40, 0.9); jar(ctx, 980, FY + 60, 0.8); }
+  };
+  const section0 = section; section = function (ctx, t, o = {}) {
+    section0(ctx, t, o); ctx.save(); ctx.beginPath(); ctx.rect(-200, FL + 24, 1480, H); ctx.clip();
+    for (let i = 0; i < 6; i++) { const y = FL + 40 + i * 120; ctx.beginPath(); for (let x = -200; x <= 1280; x += 40) ctx.lineTo(x, y + Math.sin(x * 0.007 + i * 2) * 16 + Math.sin(x * 0.021 + i) * 6); ctx.lineTo(1280, H + 60); ctx.lineTo(-200, H + 60); ctx.closePath(); ctx.fillStyle = ['#a97c50', '#94663f', '#7f5538', '#6b4634', '#573830', '#452c2c'][i]; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,224,160,0.25)'; ctx.stroke(); }
+    L.tex(ctx, 'dirt', -200, FL, 1480, H - FL + 60, 1, 1.5); for (let i = 0; i < 26; i++) { const x = hash(i, 61) * 1100 - 20, y = FL + 90 + hash(i, 62) * 620, r = 16 + 34 * hash(i, 63); T2.stone(ctx, x, y, r * 2, r * 1.3, { col: ['#9a8a78', '#7d7066', '#b09a7c'][i % 3], seed: i + 5, lw: 4 }); }
+    ctx.restore(); ctx.save(); ctx.translate(250, 1640); ctx.rotate(-0.5); jar(ctx, 0, 60, 0.9, '#a5633c'); ctx.restore(); ctx.save(); ctx.translate(820, 1580); ctx.rotate(0.45); head(ctx, 0, 0, 1.1, { C: HD(false), seed: 9 }); ctx.restore(); ctx.save(); ctx.translate(560, 1790); ctx.rotate(-0.25); head(ctx, 0, 0, 0.9, { C: HD(false), seed: 14, bald: true }); ctx.restore();
+    ctx.fillStyle = L.vg(ctx, FL + 20, H, [0, 'rgba(30,10,30,0)'], [1, 'rgba(30,10,30,0.45)']); ctx.fillRect(-200, FL + 20, 1480, H);
+    ctx.fillStyle = L.vg(ctx, GS - 14, GS + 20, [0, '#8fae4c'], [1, '#5f7a38']); ctx.fillRect(-200, GS - 12, 1480, 22); for (let i = 0; i < 60; i++) T2.tuft(ctx, hash(i, 71) * 1120 - 20, GS - 6, 0.7 + 0.6 * hash(i, 72), i, i % 2 ? '#7f9f45' : '#a9b455');
+  };
+
   SH.hook = (ctx, t) => {
     pitView(ctx, t, { high: (i, c) => (t >= S.faceT - 0.1 && i >= 6 && i <= 9 && (c === 2 || c === 3) ? clamp((t - S.faceT + 0.1 - (i - 6) * 0.12) / 0.2) : 0) });
     T2.longShadow(ctx, 160, G0, 140, 90, 0.3);
@@ -954,7 +1049,7 @@
     warrior(ctx, STX, STY, STS, { raw: true, seed: 9, parts: { legs: lg, skirt: 0, torso: 0, arms: 0, head: 0 } });
     // a worker presses clay onto the legs
     T2.longShadow(ctx, 380, G0, 110, 70, 0.3);
-    PW(ctx, 380, G0, 0.95, { t, i: 1, look: 0.5, face: t >= S.heavyT ? 'wow' : 'neutral', hands: (tt) => { const k = Math.sin(tt * 6) * 6, yT = (STY - (40 + 148 * lg) * STS - G0) / 0.95; return [[138, yT - 4 + k], [168, yT - 10 + k]]; } });
+{ const kx = 362, ks = 0.37, yT = STY - (40 + 148 * lg) * STS, k = Math.sin(t * 6) * 6; K(ctx, { x: kx, y: G0, t, s: ks, look: 1, tilt: 0.05, rot: 0.03 + 0.02 * Math.sin(t * 6), arms: (sd) => [...kArm(kx, G0, ks, sd < 0 ? [496, yT - 4 + k] : [532, yT - 12 - k]), sd < 0 ? 30 : -20, 'open'] }); }
     // SOLID: the near leg cut open shows clay all the way through
     if (t >= S.solidT - 0.1) { const a = clamp((t - S.solidT + 0.1) / 0.3); ctx.save(); ctx.globalAlpha = a; const x0 = STX + 28 * STS - 15, y0 = STY - (40 + 148) * STS; ctx.beginPath(); ctx.rect(x0 + 15, y0, 16, 148 * STS); ctx.fillStyle = '#6E4E36'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = OL; ctx.stroke(); for (let y = y0 + 8; y < y0 + 148 * STS; y += 12) ln(ctx, [[x0 + 16, y], [x0 + 30, y - 8]], 2, '#4A3020'); ctx.restore(); }
     // the whole heavy body above, as a dashed ghost, pressing down
@@ -971,7 +1066,8 @@
     // a worker rolls the next rope of clay between the hands
     T2.longShadow(ctx, 360, G0, 110, 70, 0.3);
     const rk = Math.sin(t * 7) * 18;
-    PW(ctx, 360, G0, 0.95, { t, i: 2, look: 0.4, face: t >= S.potT ? 'smile' : 'neutral', hands: () => [[20 + rk, -250], [130 - rk, -250]], front: (k) => { ln(k, [[0, -246], [150, -246]], 30, OL); ln(k, [[0, -246], [150, -246]], 21, CLAY_RAW); } });
+{ const kx = 358, ks = 0.37; K(ctx, { x: kx, y: G0, t, s: ks, look: 1, tilt: 0.06, arms: (sd) => [...kArm(kx, G0, ks, sd < 0 ? [330 + rk, G0 - 205] : [452 - rk, G0 - 205]), sd < 0 ? 20 : -20, 'open'], noCast: true });
+      ln(ctx, [[300, G0 - 192], [492, G0 - 192]], 34, OL); ln(ctx, [[300, G0 - 192], [492, G0 - 192]], 25, CLAY_RAW); ln(ctx, [[304, G0 - 198], [488, G0 - 198]], 6, 'rgba(255,226,180,0.4)'); }
     if (t >= S.potT - 0.15) { const k = pop(t, S.potT - 0.15); ctx.save(); ctx.translate(820, 1060); ctx.scale(k, k); pot(ctx, 0, 0, 1.1); ctx.restore(); }
     if (t < S.hollowT) label(ctx, 'ROPES OF CLAY', 540, 360, { t, t0: S.ropesT, size: 52 });
     else label(ctx, 'HOLLOW INSIDE', 540, 360, { t, t0: S.hollowT, size: 52, red: true });
@@ -981,7 +1077,7 @@
   SH.heads = (ctx, t) => {
     shed(ctx, t, { floor: 1240, window: false, props: false });
     // workbench
-    rect(ctx, 40, 1180, 1000, 46, OAK, 6, 6); for (const x of [90, 990]) rect(ctx, x - 18, 1226, 36, 300, OAK_D, 5, 4);
+    rect(ctx, 40, 1180, 1000, 46, L.vg(ctx, 1180, 1226, [0, '#d79a5e'], [1, '#7a4a32']), 6, 6); for (const x of [90, 990]) rect(ctx, x - 18, 1226, 36, 300, OAK_D, 5, 4);
     T2.cast(ctx, 540, 1530, 520, 40, 0.25);
     // the mould (left): two halves close around the clay, then open on "molds"
     const close = eio((t - S.headsT + 0.2) / 0.35) * (1 - eio((t - S.moldsT) / 0.35));
@@ -991,6 +1087,7 @@
     // "about ten" mould types along the top shelf
     const tk = clamp((t - S.tenT + 0.1) / 0.6);
     if (tk > 0) { rect(ctx, 60, 610, 960, 20, OAK_D, 5, 4); for (let i = 0; i < 10; i++) { if (i / 10 > tk) break; const x = 108 + i * 96; T2.roundPoly(ctx, [[x - 36, 540], [x + 36, 540], [x + 36, 610], [x - 36, 610]], 10, i); ctx.fillStyle = T2.litGrad(ctx, x - 36, 540, 72, 70, '#8E7A62'); ctx.fill(); T2.stroke(ctx, 4); ell(ctx, x, 575, 16 + (i % 3) * 3, 22, '#5E4C3A', 3); } }
+    L.tex(ctx, 'wood', 40, 1182, 1000, 42, 0.9, 1);
     // the big head on the right: details appear on beard / hair / ears
     const D = S.detailHits, dk = (i) => clamp((t - D[i] + 0.12) / 0.2);
     rect(ctx, 640, 1100, 120, 80, CLAY_RAW, 5, 6);
@@ -1132,31 +1229,32 @@
   Studio.film({
     async init() {
       const wt = S.wt, s = S.shot('map');
-      globalThis.MAP = await globalThis.makeMap({ land: 'map_land.json', from: [111.0, 34.6, 55], to: [109.15, 34.32, 700],
-        light: [{ text: 'Yellow River', lon: 110.6, lat: 35.2, at: s.t0 + 0.3, size: 34, spacing: 1, zmin: 160, zmax: 420 }],
-        big: [{ text: 'CHINA', lon: 110.2, lat: 38.4, at: s.t0 + 0.1, size: 72, spacing: 14, zmax: 170 }, { text: "XI'AN", lon: 108.85, lat: 34.2, at: wt(1, 'xian') - 0.1, size: 54, spacing: 6 }],
+      globalThis.MAP = await globalThis.makeMap({ land: 'map_land.json', from: [110.0, 34.8, 26], to: [112.6, 34.2, 62],
+        light: [{ text: 'Yellow Sea', lon: 122.2, lat: 34.6, at: s.t0 + 0.3, size: 34, spacing: 1 }],
+        big: [{ text: 'CHINA', lon: 110.2, lat: 38.4, at: s.t0 + 0.1, size: 72, spacing: 14, zmax: 170 }, { text: "XI'AN", lon: 107.1, lat: 35.6, at: wt(1, 'xian') - 0.1, size: 54, spacing: 6 }],
         site: { lon: 109.273, lat: 34.385, name: 'TERRACOTTA ARMY', at: wt(1, 'terracotta') - 0.1, dx: 0, dy: 230, size: 50 } });
     },
     draw(ctx, t) {
-      const s = S.shots.find((x) => t >= x.t0 && t < x.t1) || S.shots[S.shots.length - 1];
-      const A = (ANG[s.name] || []).filter((a) => t >= a[0]).pop();
-      ctx.save();
-      PUNCH.base = ctx.getTransform(); PUNCH.on = !!A && A[1] > 1; PUNCH.used = [];
-      if (A) {
-        const [ta, z0, fxa, fy0] = A, z = z0 * (1 + 0.025 * (t - ta)), fx0 = typeof fxa === 'function' ? fxa(t) : fxa;
-        const fx = Math.max(540 / z, Math.min(1080 - 540 / z, fx0)), fy = Math.max(1000 / z, Math.min(1920 - 920 / z, fy0));
-        ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-fx, -fy);
-      } else if (s.name !== 'map') {
-        const z = 1 + 0.012 * (t - s.t0); ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-540, -1000);
-      }
-      SH[s.name](ctx, t, t - s.t0, s.t1 - s.t0);
-      ctx.restore(); PUNCH.on = false;
-      if (t >= S.endCard) {
-        label(ctx, 'HOW IT WAS BUILT', 540, 820, { size: 84, t, t0: S.endCard, red: true, rot: -0.03 });
-        label(ctx, 'next: Ellora Caves', 540, 960, { size: 50, t, t0: S.endCard + 0.45, rot: 0.02 });
-      }
-      title(ctx, t);
-      subs(ctx, t);
+      ctx.imageSmoothingQuality = 'high';
+      let n = S.shots.findIndex((x) => t >= x.t0 && t < x.t1); if (n < 0) n = S.shots.length - 1;
+      const s = S.shots[n];
+      const scene = (cx, m, tt) => {
+        const q = S.shots[m], c = LOOK[q.name] || {}, lt = tt - q.t0, d = q.t1 - q.t0, u = clamp(lt / d);
+        NOW.shot = q.name; NOW.mood = c.mood || 'day'; NOW.labels = []; NOW.labelY = c.labelY || 335; const md = mood();
+        L.ENV.cast = c.cast ?? (NOW.mood === 'storm' ? 0.12 : 0.24); L.ENV.dir = c.dir || (md.sun && md.sun[0] > 540 ? -1 : 1);
+        const A = (ANG[q.name] || []).filter((a) => tt >= a[0]).pop();
+        cx.save(); PUNCH.base = cx.getTransform(); PUNCH.on = false; PUNCH.used = [];
+        if (A) { const [ta, z0, fxa, fy0] = A, z = z0 * (1 + 0.025 * (tt - ta)), fx0 = typeof fxa === 'function' ? fxa(tt) : fxa, fx = Math.max(540 / z, Math.min(1080 - 540 / z, fx0)), fy = Math.max(1000 / z, Math.min(1920 - 920 / z, fy0)); cx.translate(540, 1000); cx.scale(z, z); cx.translate(-fx, -fy); }
+        else if (q.name !== 'map' && c.cam !== false) { const z = 1.025 + 0.055 * u, dir = m % 2 ? -1 : 1; cx.translate(540 + dir * 540 * (z - 1) * 0.7 * (1 - 2 * u), 1000); cx.scale(z, z); cx.translate(-540, -1000); } // the camera always travels a little
+        SH[q.name](cx, tt, lt, d);
+        if (q.name !== 'map') { if (c.fg) c.fg(cx, tt, lt); if (c.motes !== false) L.motes(cx, tt, 26, NOW.mood === 'storm' ? '200,220,255' : '255,236,190', 0.4, m + 3); if (md.wash) L.wash(cx, ...md.wash); }
+        cx.restore(); if (tt < S.endCard) flushLabels(cx);
+      };
+      const k = n > 0 ? (t - s.t0 + 1 / 60) / 0.3 : 1, kind = s.name === 'map' ? 'zoom' : (LOOK[s.name] || {}).cut || ['left', 'zoom', 'left', 'up'][n % 4];
+      if (k < 1) L.moveCut(ctx, k, kind, (x) => scene(x, n - 1, s.t0 - 0.02), (x) => scene(x, n, t)); else scene(ctx, n, t);
+      L.finish(ctx, s.name === 'map' ? { relief: 0.25, bloom: 0 } : {});
+      if (t >= S.endCard) { L.pill(ctx, 'HOW IT WAS BUILT', 540, 820, t, S.endCard, { size: 76, red: true }); L.pill(ctx, 'next: Ellora Caves', 540, 970, t, S.endCard + 0.45, { size: 50, rot: 0.02 }); }
+      title(ctx, t); subs(ctx, t);
     },
     post: { paper: 0.12, vignette: 0.22, grain: 0.025 },
     fadeOut: 0, // QUALITAET.md: no fade to black at the end
