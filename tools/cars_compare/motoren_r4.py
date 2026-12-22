@@ -9,7 +9,7 @@ def minr(L): return np.minimum.reduce(L)
 
 def unten(M, X, B, DK, rm, w0, w1, mat, bw=.0085):
     """Block, Oelwanne und Oel: fuer beide Motoren gleich aufgebaut."""
-    a = X[0]-X[1]; BH = [X[0]+a/2]+[(X[i]+X[i+1])/2 for i in range(3)]+[X[3]-a/2]; E = BH[0]+.008; bores = lambda x, y, r: minr([np.hypot(x-c, y)-r for c in X])
+    a = X[0]-X[1]; BH = [X[0]+a/2]+[(X[i]+X[i+1])/2 for i in range(len(X)-1)]+[X[-1]-a/2]; E = BH[0]+.008; bores = lambda x, y, r: minr([np.hypot(x-c, y)-r for c in X])
     def block(x, y, z):
         d = I(slab(x, -E, E), slab(z, -.052, DK), abs(y)-mix(w0, w1, (z-.055)/.05), r=.006)
         d = U(d, I(minr([abs(x-b)-.0045 for b in BH]), abs(y)-mix(w0+.007, w1+.006, (z-.055)/.05), slab(z, -.045, DK-.012), r=.002), I(slab(x, -E, E), abs(y)-w1-.007, abs(z-.145)-.004))
