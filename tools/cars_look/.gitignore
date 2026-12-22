@@ -1,3 +1,6 @@
 node_modules/
 tex/
 __pycache__/
+modell/*.bin
+modell/*.json
+modell/__pycache__/
