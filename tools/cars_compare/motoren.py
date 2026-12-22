@@ -123,4 +123,4 @@ def neu():
     M.add('T_center', 'castneu', lambda x, y, z: S(I(np.hypot(y-TY, z-TZ)-.022, slab(x, -.040, .040), r=.003), np.hypot(y-TY, z-TZ)-.007, TY-y), ((-.045, .045), (TY-.003, TY+.026), (TZ-.026, TZ+.026)), .0014, False)
     M.add('T_mani', 'rust', lambda x, y, z: U(*[tube(x, y, z, [(c, -.094, .285), (c, -.115, .285), (-.05, -.108, .278)], .0165) for c in X], r=.010), ((-.17, .17), (-.14, -.092), (.255, .31)), .0024, False, tris=16000)
     finish(M, 'models/motor_neu')
-{'alt': alt, 'neu': neu}[sys.argv[1]]()
+if __name__ == '__main__': {'alt': alt, 'neu': neu}[sys.argv[1]]()

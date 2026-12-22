@@ -50,6 +50,12 @@ def coil(M, name, c, R, h0, h1, turns, r, mat='spring'):
     t = np.linspace(0, 1, int(turns*18)); a = t*turns*2*np.pi
     ribbon(M, name, np.column_stack([c[0]+R*np.cos(a), c[1]+R*np.sin(a), h0+(h1-h0)*t]), r, mat, sides=8)
 
+_tab = {}
+def poly2(u, v, pts, key, lo=-.7, hi=1.4, st=.004):
+    """Wie poly, aber aus einer 2D-Tabelle: schnell, wenn u und v beide im Raum variieren."""
+    if key not in _tab: g = np.arange(lo, hi, st, dtype=F); _tab[key] = poly(g[:, None], g[None, :], rpoly(pts))
+    u, v = np.broadcast_arrays(u, v); return map_coordinates(_tab[key], [(u-lo)/st, (v-lo)/st], order=1, mode='nearest').astype(F)
+
 def pony(u, v, h, cu=0, cv=0):
     """Galoppierendes Pferd als 2D-Abstand (Hoehe h, Kopf bei -u)."""
     P = [(-1.02, .40), (-.96, .30), (-.80, .34), (-.70, .26), (-.62, .04), (-.86, -.10), (-1.10, -.02), (-1.16, -.10), (-.92, -.22), (-.56, -.14), (-.30, -.16), (.10, -.10), (.34, -.20), (.62, -.40), (.92, -.44), (1.0, -.36), (.72, -.28), (.56, -.10), (.60, .06), (.86, -.02), (1.12, .16), (1.30, .12), (1.08, .28), (.80, .20), (.56, .26), (.10, .20), (-.26, .24), (-.48, .46), (-.70, .56), (-.78, .62), (-.82, .52)]

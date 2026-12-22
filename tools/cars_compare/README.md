@@ -61,3 +61,22 @@ python3 ton.py ; python3 motor/ton.py
 - Fahrwerk: FJ40 mit Blattfedern vorn und hinten (Ersatzteilkataloge), Land Cruiser 250 mit Schraubenfedern vorn und hinten (Car and Driver, autos.yahoo.com). Der abkoppelbare Stabilisator fehlt in der Grundversion 1958.
 - Gemini-Stimme: der laute Rauschstoß am Ende saß auch hier drin (ab 39,02 s). Immer abschneiden und den Spitzenpegel des fertigen MP4 messen (True Peak unter -1 dB).
 - `mustang65.py` ist eine Rohfassung für die nächste Folge (Ford Mustang 1965 gegen heute); es wartet auf Alis Plan.
+
+## Folge 2: Ford Mustang 1965 gegen heute
+
+Alles auf einer Zeitachse: `mustang.html` laedt `mustang/film.js` (14 Einstellungen in `SH`). Bauen:
+
+```
+python mustang65.py; python mustang24.py            # Autos (Python mit bpy)
+python motoren_v8.py alt; python motoren_v8.py neu  # aufgeschnittene Guesse der V8
+cd mustang; python3 ../vo.py <ENV-Key> Charon; python3 zeiten.py; cd ..   # Stimme (1 Aufruf), Wortzeiten
+python3 mustang/ton.py                               # mustang/mix.wav
+SEITE=mustang.html node render.js <ordner> 0:2448    # Bilder, am besten in 4 Teilen parallel
+```
+
+* `motor/v8.js`: Kreuzebenen-Kurbelwelle, Stoesselstangen- und DOHC-Trieb fuer V8. Je Bank eine gedrehte Gruppe; Zuendfolge steht in `mustang/motor.js`.
+* `motor/stoff.js`: Motormaterialien fuer alle Folgen. `buehne.js` hat jetzt auch den Vergleichsbalken `duel`.
+* Steuerkette fuer Nahaufnahmen ausblenden: `tr.front.forEach(g => g.visible = false)`. Guss durchsichtig: `ghost(E, k)`.
+* Export: Master mit CRF 15 ohne feste Bitrate (TikTok-Upload skaliert auf 1440x2560 hoch, niedrige Bitrate faellt dort auf).
+* Fakten: 1965 Fastback 181,6 in lang, 2756 lb, 289 cu in V8 mit 225 PS (Brutto-Angabe von damals); 2024 GT 189,4 in, 3731 lb, 5,0 l mit 480 PS (netto). Quellen: Ford Technical Specs 2024, over-drive-magazine.com, encycarpedia.com, en.wikipedia.org (Ford small block), hpacademy.com. Der Vergleich brutto/netto ist fuer den Alten geschmeichelt, "more than twice" stimmt also erst recht.
+* Marken: nur zur Bezeichnung des Autos nutzen, nie als Kanallogo; in den Posttext "Not affiliated with Ford".
