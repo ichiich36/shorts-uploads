@@ -4,6 +4,11 @@ Alles, was Ali bisher kritisiert oder gelobt hat, als feste Regel. **Vor jedem V
 an den Standbildern prüfen** (jede Szene, jede Aktion, Ausschnitte in voller Größe). Ziel: Ali muss nichts zweimal sagen.
 Neue Kritik sofort hier ergänzen (Datum + Video).
 
+## LOOK UND KARTE AB 22.12.2026 (Ali zur Forbidden-City-Neufassung in 2D)
+- Lob: „Das Video ist perfekt geworden. Die Videos habe ich jetzt immer so gemacht.“ → Look-Vorlage `tools/howitwasbuilt/ep19_2d/` (lib.js), siehe Kopf von channels/howitwasbuilt.md.
+- Kritik Karte: „hat das nicht so viel Sinn ergeben, weil das wurde dann auf Wasser gebaut. Achte darauf, wo du das genau zeigst, plus nimm die Animation aus dem 3D … nur fürs Mappen.“
+  → Karte immer mit `makeMap` aus `v3d/ep18/map.js` wie in v3d/ep18–20 (bzw. ep21–23), nichts darauf zeichnen (kein Gebäude, keine Wolken), Punkt klar auf Land, Küste oder Meer-Label im Endbild sichtbar.
+
 ## STIL v2 + LOGIK = MINDESTSTANDARD (Ali 09./10.12.2026, alle Videos ab Folge 09)
 **Vor jedem Video `channels/howitwasbuilt_stil.md` komplett lesen.** Dort stehen alle Stil-, Licht-, Logik-, Figuren- und
 Untertitel-Regeln aus dem Stil-Chat vom 09.12. Kurzfassung:
