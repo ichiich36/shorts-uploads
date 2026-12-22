@@ -7,8 +7,8 @@ const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, preserveDrawingB
 const s = new THREE.Scene(); s.background = new THREE.Color(0xd9d4ca); s.environment = studioEnv(r);
 const fl = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0xcfc9bd, roughness: .9 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; s.add(fl);
 const k = new THREE.DirectionalLight(0xfff4e4, 2.2); k.position.set(4, 9, 6); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); Object.assign(k.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); k.shadow.radius = 8; k.shadow.bias = -.0006; k.shadow.normalBias = .02; s.add(k);
-const old = q.get('car') !== 'neu', m = old ? materials(C.old, 0xf1eee6) : materials(C.neu, 0x8b8d8c, { glass: .8 });
-const car = await loadCar(old ? 'models/fj40' : 'models/lc250', m, old ? { track: .715, R: .378 } : { track: .835, R: .419 }); car.userData.inner.visible = false; car.position.x = old ? 1.15 : 1.5; s.add(car);
+const id = q.get('car'), MU = { m65: ['models/mustang65', { track: .711, R: .322 }, 1.42], m24: ['models/mustang24', { track: .80, R: .343 }, 1.45] }[id], old = id !== 'neu' && id !== 'm24', m = old ? materials(C.old, 0xf1eee6) : materials(C.neu, 0x8b8d8c, { glass: .8 });
+const car = await loadCar(MU ? MU[0] : old ? 'models/fj40' : 'models/lc250', m, MU ? MU[1] : old ? { track: .715, R: .378 } : { track: .835, R: .419 }); car.userData.inner.visible = false; car.position.x = MU ? MU[2] : old ? 1.15 : 1.5; s.add(car);
 const cam = new THREE.PerspectiveCamera(30, W / H, .1, 100);
 window.shot = (az, el, d, ty = .9, tx = 0, tz = 0) => { const a = az * Math.PI / 180, e = el * Math.PI / 180; cam.position.set(tx + d * Math.cos(e) * Math.cos(a), ty + d * Math.sin(e), tz + d * Math.cos(e) * Math.sin(a)); cam.lookAt(tx, ty, tz); r.render(s, cam); return c.toDataURL('image/jpeg', .92); };
 window.ready = true;

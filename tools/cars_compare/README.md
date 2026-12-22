@@ -1,4 +1,4 @@
-# Autovergleich mit erkennbaren Autos (Beispiel vom 22.12.2026, noch nicht freigegeben, nichts gepostet)
+# Autovergleich mit erkennbaren Autos (Folge 1: Land Cruiser, von Ali am 22.12.2026 freigegeben, läuft auf dem Tech-Kanal)
 
 Ali, 22.12.2026: Idee „Autovergleich“ (Toyota) wieder aufnehmen. Der erste Versuch scheiterte, weil man die Autos nicht erkannte.
 Beispiel: **Toyota Land Cruiser, 1960 (FJ40) gegen heute (Land Cruiser 250)**, 72 s, 12 Szenen, Stimme Gemini Charon (1 Anfrage).
@@ -29,6 +29,26 @@ for i in 0 1 2 3; do node render.js /tmp/fr $((i*543)):$(((i+1)*543)) & done; wa
 python3 ton.py && ffmpeg -framerate 30 -i /tmp/fr/%05d.jpg -i mix.wav -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart out.mp4
 ```
 
+## Motor-Close-ups (Ali, 22.12.2026: „closeup Vergleiche, wo du es dann detaillierter darstellst“)
+Jede Folge zeigt den Motor zusätzlich groß und aufgeschnitten, in 3D: alter Motor, Kraftstoff damals, neuer Motor, Kraftstoff heute, beide im Vergleich.
+
+| Datei | Inhalt |
+|---|---|
+| `motoren.py alt/neu` | Gussteile mit roten Schnittflächen (~5 s je Motor) |
+| `motor/teile.js` | alles Bewegliche: Kurbeltrieb, Nockenwellen, Stoßstangen, Ventile, Kette, Laderäder, Teilchenströme. Zündfolge und Ventilzeiten stimmen, alles ist eine reine Funktion des Kurbelwinkels |
+| `motor/film.js`, `motor.html` | die Szenen; Block A (0–16,2 s) und Block B (16,6–39,7 s) in der Zeit von `motor/voice.wav` |
+| `motor/zeiten.py`, `motor/ton.py` | Wortzeiten; Ton mischen und in `mix.wav` einsetzen |
+| `buehne.js` | Schrift, Schilder, Untertitel für alle Folgen |
+
+```
+/opt/b/bin/python motoren.py alt ; /opt/b/bin/python motoren.py neu
+SEITE=motor.html node render.js /tmp/mf 0:1191                      # in 4 Teilen parallel, ~12 min
+python3 ton.py ; python3 motor/ton.py
+# Bildfolge: Hauptfilm 0–632, Motor 0–485, Hauptfilm 633–1444, Motor 498–1190, Hauptfilm 1445–2168 (111,6 s)
+```
+- Quellen: F-Motor OHV, 12 Ventile, Vergaser, 90 x 101,6 mm: engine-specs.net, en.wikipedia.org (Toyota F engine). T24A-FTS DOHC, 16 Ventile, Kette, Direkt- und Saugrohreinspritzung, 87,5 x 99,5 mm: toyota-club.net. Die 326 PS gelten mit Elektromotor.
+- Die Motoren sind Schnittmodelle nach diesen Maßen, die Gussformen selbst sind vereinfacht.
+
 ## Gelernt
 - Farbe = Bedeutung: Blau immer 1960, Orange immer heute. Vergleichsbalken immer an derselben Stelle.
 - Hochformat ist schmal: zwei Autos nebeneinander brauchen 15 bis 20 m Kameraabstand bei 32 bis 36 Grad.
@@ -39,3 +59,5 @@ python3 ton.py && ffmpeg -framerate 30 -i /tmp/fr/%05d.jpg -i mix.wav -c:v libx2
 - FJ40: 3840 x 1665 x 1950 mm, Radstand 2285, 1480 kg, 3878 ccm, 125 PS: toyota-global.com „75 Years of Toyota“. 3-Gang, meistverkaufter Toyota in den USA bis 1965: pressroom.toyota.com (57730).
 - Land Cruiser 2024: 326 hp, 2.4 l Turbo + E-Motor, abkoppelbarer Stabilisator, runde Scheinwerfer (Versionen 1958 und First Edition): pressroom.toyota.com (91892). 193.8 x 78 x 76.1 in, 5038 lb: cars.com. 0–60 in 7,7 s: Test auf autos.yahoo.com.
 - Fahrwerk: FJ40 mit Blattfedern vorn und hinten (Ersatzteilkataloge), Land Cruiser 250 mit Schraubenfedern vorn und hinten (Car and Driver, autos.yahoo.com). Der abkoppelbare Stabilisator fehlt in der Grundversion 1958.
+- Gemini-Stimme: der laute Rauschstoß am Ende saß auch hier drin (ab 39,02 s). Immer abschneiden und den Spitzenpegel des fertigen MP4 messen (True Peak unter -1 dB).
+- `mustang65.py` ist eine Rohfassung für die nächste Folge (Ford Mustang 1965 gegen heute); es wartet auf Alis Plan.
