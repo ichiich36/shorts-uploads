@@ -39,6 +39,15 @@ def icon(kind):
                 d.rectangle((x, y, x + 2, y + 2), fill=1)
     elif kind == "heart":
         d.ellipse((2, 4, 15, 17), fill=1); d.ellipse((14, 4, 27, 17), fill=1); d.polygon([(3, 13), (26, 13), (14, 27)], fill=1)
+    elif kind == "lock":
+        d.rectangle((5, 13, 24, 28), fill=1); d.arc((8, 2, 21, 20), 180, 360, fill=1, width=3)
+        d.rectangle((8, 10, 10, 14), fill=1); d.rectangle((19, 10, 21, 14), fill=1); d.rectangle((13, 18, 16, 24), fill=0)
+    elif kind == "disk":
+        d.polygon([(2, 2), (23, 2), (28, 7), (28, 28), (2, 28)], fill=1); d.rectangle((7, 2, 20, 10), fill=0)
+        d.rectangle((15, 4, 18, 8), fill=1); d.rectangle((6, 15, 24, 25), fill=0)
+    elif kind == "key":
+        d.ellipse((1, 9, 13, 21), fill=1); d.ellipse((5, 13, 9, 17), fill=0); d.rectangle((12, 13, 28, 16), fill=1)
+        d.rectangle((22, 16, 24, 21), fill=1); d.rectangle((26, 16, 28, 19), fill=1)
     elif kind == "game":
         d.rounded_rectangle((0, 7, 29, 22), 7, fill=1); d.rectangle((6, 11, 8, 18), fill=0); d.rectangle((4, 13, 11, 15), fill=0)
         d.rectangle((19, 15, 21, 17), fill=0); d.rectangle((23, 11, 25, 13), fill=0)
@@ -46,10 +55,10 @@ def icon(kind):
 
 
 @lru_cache(None)
-def _block(kind, a8, gold):
-    """56x56 data tile. a8: 0 fresh .. 8 old and dusty."""
+def _block(kind, a8, gold, col=None):
+    """56x56 data tile. a8: 0 fresh .. 8 old and dusty. col: base colour override (e.g. red = locked by ransomware)."""
     u = a8 / 8
-    L = Layer(58, 58); base = GOLD if gold else mix(TEAL, OLD, u)
+    L = Layer(58, 58); base = col if col else (GOLD if gold else mix(TEAL, OLD, u))
     im = Image.new("1", (56, 56)); ImageDraw.Draw(im).rounded_rectangle((0, 0, 55, 55), 6, fill=1); m = np.asarray(im)
     n = np.zeros((56, 56, 3), np.float32); n[..., 2] = 1
     for k in range(5):
@@ -75,8 +84,8 @@ def _block(kind, a8, gold):
     return L.outline()
 
 
-def block(L, kind, cx, cy, old=0.0, gold=False):
-    L.blit(_block(kind, int(round(old * 8)), gold), cx - 29, cy - 29)
+def block(L, kind, cx, cy, old=0.0, gold=False, col=None):
+    L.blit(_block(kind, int(round(old * 8)), gold, col), cx - 29, cy - 29)
 
 
 def plate(L, s, cx, y, c=CREAM, base=WOOD_D, w=None, em=.5, f="small"):
@@ -168,8 +177,8 @@ def hero(t, walk=None, hold=None, reach=None, look=0.0, face=1, mood="calm", bob
         L.ell(*P(ex + d, cy + 10), 3, 1.8, (240, 150, 125), edge=0, flat=1)
     L.em[L.m] = np.maximum(L.em[L.m], .16)  # small fill so the hero always reads
     if hold:
-        for i, (k, o, g) in enumerate(hold):
-            b = _block(k, int(o * 8), g); b = b if face > 0 else b.copy().flip()  # icon stays readable after the mirror
+        for i, h in enumerate(hold):
+            k, o, g = h[:3]; b = _block(k, int(o * 8), g, h[3] if len(h) > 3 else None); b = b if face > 0 else b.copy().flip()  # icon stays readable after the mirror
             L.blit(b, fx + 44 - 29, fy + by - 38 - 29 - 56 * i)
         hn = (24, by - 14)
     arm(hx - 6, hn, TUNIC)

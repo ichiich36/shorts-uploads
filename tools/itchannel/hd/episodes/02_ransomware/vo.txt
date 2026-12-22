@@ -1,0 +1,14 @@
+# AUDIO PROFILE: Charon
+A warm, confident male narrator for a retro fantasy adventure explainer.
+
+### DIRECTOR'S NOTES
+Style: Epic but friendly storyteller, like the opening of a classic adventure game. Clear diction.
+Pace: Brisk and energetic, with a short pause between each sentence.
+
+#### TRANSCRIPT
+One wrong click can lock every file on your computer in minutes.
+Ransomware sneaks in, often through a fake email attachment you open.
+Then it encrypts your files, scrambling them with a key only the attackers have.
+A note appears: pay up, or never see your photos again.
+Your best shield is a backup kept offline, where the boss cannot reach it.
+Wipe, restore, and the boss is beaten. Could you spot a fake email next time?
