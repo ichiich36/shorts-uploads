@@ -1,5 +1,8 @@
 # How It Was Built – Kanal-Handbuch (Bau-Kanal)
 
+> **Look v3, gilt ab Folge 21 (Alis Wunsch vom 22.12.2026):** Inhalt, Stimme und Karim bleiben, Bild und Animation werden so reich wie beim neuen IT-Beispiel. Baukasten und Regeln: `tools/howitwasbuilt/lib/look/README.md`. Kurz: jede Szene mit eigener Lichtstimmung, Relieflicht und Leuchten über alles (`L.finish`), weiche Übergänge statt harter Schnitte (`L.moveCut`), immer nur ein Schild oben, unteres Drittel mit Vordergrund gefüllt, Karim packt mit an, Karte mit sichtbarer Küste. Muster für einen Innenraum: ep22 (`shed`), für Außen: ep21. Umgerüstete Folgen liegen als `videos/HowItWasBuilt_<Nr>_<Name>_v2.mp4`.
+
+
 > **AB 22.12.2026: LOOK-VORLAGE = `tools/howitwasbuilt/ep19_2d/` (Forbidden City 2D).** Ali: „Das Video ist perfekt geworden. Die Videos habe ich jetzt immer so gemacht.“
 > **Look-Baukasten ab 22.12.: `tools/howitwasbuilt/lib/look/` (zuerst README.md dort lesen).** Für neue Folgen: lib.js, `L.finish` als letzter Schritt vor Titel und Untertitel, `L.moveCut` für Übergänge, immer nur ein Schild und ein gefüllter Vordergrund. Beispiel für einen beleuchteten Innenraum: `shed` in ep22/look.js.
 > Neue Folgen in diesem Look bauen (Licht, Details, Bewegung, `lib.js`). Einzige Ausnahme ist die Karte:
