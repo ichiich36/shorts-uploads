@@ -27,7 +27,7 @@ function materials(paint, frost) {
   // cabin side of the painted shell: dark trim instead of body colour; the closing sheet at belt height (y 1.06) is left out, so laps and footwell are visible
   M.paint.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 iP, iN;').replace('#include <begin_vertex>', '#include <begin_vertex>\niP = position; iN = normal;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 iP, iN; float iK;').replace('#include <color_fragment>', `iK = step(-2.25, iP.x) * step(iP.x, iP.y < .93 ? .92 : .52) * step(.5, iP.y) * step(abs(iP.z), .86) * step(0., dot(normalize(iN), vec3(-.6, 1.3, 0.) - iP));
-      if (iK > .5 && iP.y > 1.04 && iP.y < 1.085 && iN.y > .5) discard; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.030, .029, .030), iK);\n#include <color_fragment>`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .85, iK);').replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= 1. - iK;'); };
+      if (iK > .5 && iP.y > 1.04 && iP.y < 1.085 && iN.y > .5) discard; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.030, .029, .030), iK);\n#include <color_fragment>`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .85, iK);').replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat *= 1. - iK;\n#endif'); };
   return M;
 }
 const UNDER = /^(frame|arm|hub|damper|coil|shaft|exh$|tank)/, ROOFY = /^(body|cabin|glass|pano|spoiler|mirror$|band)/;
