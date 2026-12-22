@@ -69,7 +69,7 @@ Der Stil ist derselbe wie beim IT-Kanal (Ali liebt ihn). **Tabelle gilt weiter f
 
 ## Serienplan
 1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones ✓ · 6 Stomach ✓ · 7 Eyes ✓ · 8 Sleep ✓ · 9 Blood ✓ · 10 Immune System ✓ (YouTube offen) ·
-11 Skin ✓ (16.12.) · 12 Ears ✓ (17.12.) · 13 Liver ✓ (18.12.) · 14 Kidneys ✓ (19.12.) · 15 Nerves & Reflexes ✓ (20.12.) · 16 Taste (eingeplant 21.12.) · 17 Goosebumps (gebaut 21.12., am 22.12. im v3-Look neu gerendert, eingeplant 22.12., Ende sagt „Next: why you get hiccups“) · 18 Hiccups
+11 Skin ✓ (16.12.) · 12 Ears ✓ (17.12.) · 13 Liver ✓ (18.12.) · 14 Kidneys ✓ (19.12.) · 15 Nerves & Reflexes ✓ (20.12.) · 16 Taste (eingeplant 21.12.) · 17 Goosebumps (gebaut 21.12., am 22.12. im v3-Look neu gerendert, eingeplant 22.12., Ende sagt „Next: why you get hiccups“) · 18 Hiccups ✓ (gebaut 22.12. im v3-Look, eingeplant 23.12.) · 19 Yawning
 Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Ablauf (neues Design)
@@ -118,3 +118,4 @@ Benötigt: Node 22+, ffmpeg, Chrome/Chromium headless (in der Cloud vorhanden). 
 - 2026-12-20 14:40 Teil 16 Taste gebaut (66,7 s, Zephyr, v2 mit Auto-Zoom + Untertiteln, Titel B), eingeplant 21.12.: TikTok 6b27cfaecdca2b4c2a8577c9 / IG 6b27cfaf544619e1600ac150 um 19:31, YouTube 6b27cfb0544619e1600ac152 um 20:21. Vorlage = tools/body_explainer/part16_taste (schon v2). Nächster neuer Teil = 17 Goosebumps.
 - 2026-12-21 14:10 Teil 17 Goosebumps gebaut (66,7 s, Zephyr, v2, Titel A), eingeplant 22.12.: TikTok 6b29202a4241eed151a098f1 / IG 6b29202aa4e740bf1588650e um 19:31, YouTube 6b29202b4241eed151a09919 um 20:31. Vorlage = tools/body_explainer/part17_goosebumps. Nächster neuer Teil = 18 Hiccups.
 - 2026-12-22 Teil 17 im neuen v3-Look neu gerendert (gleicher Text, gleiche Stimme). Datei in videos/ ersetzt, die geplanten Posts von heute (TikTok/IG 19:31, YouTube 20:31) zeigen auf dieselbe URL, in Buffer nichts geändert. Vorlage = tools/body_explainer/vorlage (v3). Nächster neuer Teil = 18 Hiccups, im v3-Look.
+- 2026-12-22 15:35 Teil 18 Hiccups gebaut (66,7 s, Zephyr, v3-Look, Titel B), eingeplant 23.12. 19:31: TikTok 6b2a876bea27113b742f4b24 / IG 6b2a876bf3df2518881939f9, YouTube aus (24-h-Regel). Quellcode tools/body_explainer/part18_hiccups. Nächster neuer Teil = 19 Yawning.
