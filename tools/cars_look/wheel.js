@@ -41,7 +41,7 @@ function ringFace(r0, r1, a0, a1, col, z, rough = 0.7, metal = 0) {
 }
 
 /* o.cut = [a0, a1]: front half of the tyre removed between these angles (a0 = 0, a1 = TAU removes all of it)
-   o.style = 'sport': low tyre on a bigger rim with ten forked spokes, dark with polished faces (a cut tyre keeps its normal height); o.rim = colour of the alloy; o.brake = false hides disc + caliper; o.valve = angle of the valve stem; o.squash() deforms a soft tyre */
+   o.style = 'sport': low tyre on a bigger rim with six twin spokes, dark with polished faces (a cut tyre keeps its normal height); o.rim = colour of the alloy; o.brake = false hides disc + caliper; o.valve = angle of the valve stem; o.squash() deforms a soft tyre */
 export function wheel(o = {}) {
   const { cut = null, style = null, rim = style === 'sport' ? 0x1d1f23 : 0xc9ccd1, brake = true, valve = Math.PI / 2, face = 0xffffff, sensor = false, sipes = 0 } = o, sport = style === 'sport', low = sport && !cut && !sensor;   // sipes: 0..1 winter slits (finer mesh)
   const spin = group(), fixed = group(), g = group(spin, fixed);
@@ -85,10 +85,10 @@ export function wheel(o = {}) {
     const z = 0.066 + 0.032 * Math.pow(s, 1.7) - th * 0.6, a = -v * TAU, c = Math.cos(a), q = Math.sin(a);
     const x = Math.sign(c) * Math.pow(Math.abs(c), 0.55) * hw, d = Math.sign(q) * Math.pow(Math.abs(q), 0.55) * th, an = ang + split / Math.max(r / 0.2, 0.5);
     return [Math.cos(an) * r - Math.sin(an) * x, Math.sin(an) * r + Math.cos(an) * x, z + d, s, v]; });
-  if (sport) {      // ten slim blades, each forked toward the rim: dark flanks, turned bright faces, bright outer ring
+  if (sport) {      // six strong twin spokes with a deep groove: dark flanks, turned bright faces, bright outer ring
     const bright = new THREE.MeshPhysicalMaterial({ color: 0xd8dbde, metalness: 0.95, roughness: 0.22, clearcoat: 0.7, clearcoatRoughness: 0.1 }), E = big(0.2145), zAt = s => 0.064 + 0.036 * Math.pow(s, 1.5);
-    const half = s => lerp(0.0088, 0.0066, s) + 0.007 * Math.pow(s, 10), at = (i, sg, s, x) => { const r = lerp(0.050, E, s), a = Math.PI / 2 + (i + 0.5) * TAU / 10 + sg * (0.012 + 0.145 * Math.pow(clamp((s - 0.20) / 0.80), 1.15)); return [Math.cos(a) * r - Math.sin(a) * x, Math.sin(a) * r + Math.cos(a) * x]; };
-    for (let i = 0; i < 10; i++) for (const sg of [-1, 1]) {
+    const half = s => lerp(0.0135, 0.0145, s) + 0.012 * Math.pow(s, 8), at = (i, sg, s, x) => { const r = lerp(0.050, E, s), a = Math.PI / 2 + (i + 0.5) * TAU / 6 + sg * lerp(0.255, 0.105, Math.pow(s, 0.75)); return [Math.cos(a) * r - Math.sin(a) * x, Math.sin(a) * r + Math.cos(a) * x]; };
+    for (let i = 0; i < 6; i++) for (const sg of [-1, 1]) {
       spin.add(new THREE.Mesh(grid(36, 24, (s, v) => { const a = -v * TAU, c = Math.cos(a), q = Math.sin(a), hw = half(s), d = Math.sign(q) * Math.pow(Math.abs(q), 0.45) * 0.0145; return [...at(i, sg, s, Math.sign(c) * Math.pow(Math.abs(c), 0.5) * hw), zAt(s) - 0.0145 + d, s, v]; }), paint));
       spin.add(new THREE.Mesh(grid(36, 6, (s, v) => { const x = (v * 2 - 1) * half(s) * 0.70; return [...at(i, sg, s, x), zAt(s) + 0.0009 - 0.0010 * Math.pow(Math.abs(v * 2 - 1), 4), s, v]; }), bright)); }
     const ring = grid(160, 8, (s, v) => { const a = s * TAU, r = big(lerp(0.2175, 0.2290, v)), z = 0.1036 + 0.0042 * Math.sin(v * Math.PI); return [Math.cos(a) * r, Math.sin(a) * r, z, s, v]; }, true); spin.add(new THREE.Mesh(ring, bright));

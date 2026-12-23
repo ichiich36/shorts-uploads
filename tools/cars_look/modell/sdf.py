@@ -115,8 +115,8 @@ class Model:
                 e = np.sort(np.stack([A, B], 1), 1); ue, inv = np.unique(e, axis=0, return_inverse=True); mid = len(v)+inv.reshape(-1); mv = (v[ue[:, 0]]+v[ue[:, 1]])/2; v = np.vstack([v, mv])
                 n = np.vstack([n, sample_n(mv)]); fc = np.vstack([fc[~big], np.stack([A, mid, D], 1), np.stack([mid, B, D], 1)])
         # Knickkanten: weicht die weiche Normale stark von der Flaeche ab, gilt die Flaeche
-        t = v[fc]; fn = np.cross(t[:, 1]-t[:, 0], t[:, 2]-t[:, 0]); fn /= np.linalg.norm(fn, axis=1, keepdims=True)+1e-12
-        cn = n[fc]; hard = (cn*fn[:, None]).sum(2) < (.955 if nfun is None else -9); cn = np.where(hard[:, :, None], fn[:, None], cn).reshape(-1, 3); key = np.column_stack([fc.reshape(-1), np.round(cn*60).astype(np.int64)*hard.reshape(-1, 1)])
+        t = v[fc]; fn = np.cross(t[:, 1]-t[:, 0], t[:, 2]-t[:, 0]); fl = np.linalg.norm(fn, axis=1, keepdims=True); fn /= fl+1e-12; ok = fl > 1e-9      # entartete Dreiecke haben keine Richtung (gaben schwarze Punkte im Lack)
+        cn = n[fc]; hard = (cn*fn[:, None]).sum(2) < (.955 if nfun is None else -9); hard &= ok; cn = np.where(hard[:, :, None], fn[:, None], cn).reshape(-1, 3); key = np.column_stack([fc.reshape(-1), np.round(cn*60).astype(np.int64)*hard.reshape(-1, 1)])
         _, ix, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); v = v[fc.reshape(-1)[ix]]; n = cn[ix]; fc = inv.reshape(-1, 3)
         if mirror:
             m = np.array([1, -1, 1], F); L = len(v)
