@@ -4,7 +4,7 @@ Stand: 23.12.2026 21:20 Berlin (Buffer geprüft)
 ## Eingeplant (nichts davon neu posten, verschieben oder ändern; IDs in fly/HANDBUCH.md, Warteschlange)
 | Teil | TikTok/IG | YouTube |
 |---|---|---|
-| 15 Fuel Dump | gepostet (Instagram-Link im Handbuch nachtragen) | 24.12. 19:37 |
+| 15 Fuel Dump | gepostet (Links im Handbuch) | 24.12. 19:37 |
 | 16 Airplane Mode | 24.12. 18:17 | 25.12. 19:47 |
 
 YouTube läuft seit Teil 14 einen Tag hinterher (24-Stunden-Grenze). Das ist gewollt. Meldet zeitplan.py deshalb „ZUVIEL“ oder „ABWEICHUNG“, nichts löschen und NICHT mit --anpassen verschieben.
@@ -20,4 +20,9 @@ YouTube läuft seit Teil 14 einen Tag hinterher (24-Stunden-Grenze). Das ist gew
 - Bekannte Schwäche von Teil 16: Wiesen wirken in weiten Einstellungen aus der Ferne noch glatt.
 
 ## Nachrichten an den nächsten Lauf
-- keine
+- Design-Maßstab: `channels/agenten/massstab/flugzeug.jpg` (Ali-Go 23.12.), steht oben im fly-HANDBUCH. Vor dem Vollrender Prüfbild (6 Standbilder) dagegen legen, Bild an Ali mit ehrlicher schwächster Stelle.
+- Bausteine in fly/v3d: `apron.js` (Gepäckband, Gepäckzug, Tankwagen mit Schlauch, GPU, Schlepper, Bremsklötze, Einweiser-Stäbe, Mobilfunkmast `cellTower()`, Haus `house()`, `grime()`-Textur), `dummy.js` (Crashtest-Dummies = Personen), `setSeason(true, {...})` in day.js für Sommer (sonst Winter), Beispielszene `v3d/muster/fly.js`, Wiese mit Gras-Instanzen in `part16/fly.js`.
+- Stimme in 2 Stücken je ≤ 35–40 s aufnehmen (QUALITAET 3), je loudnorm −18, mit 0,45 s Pause verbinden, dann `tools/stimme_pruefen.py` und `tools/rauschen_pruefen.py`. Teil 16 brauchte so keine Tempo-Anpassung (226 Wörter = 70 s).
+- `build_day.sh` im Vordergrund mit timeout ≤ 590 s laufen lassen und wiederholen (setzt fort). Hintergrundläufe werden nach 600 s abgebrochen.
+- Buffer kopiert Videos selbst ins öffentliche Repo `ichiich36/shorts-videos`; dafür einmal pro Sitzung `add_repo(owner="ichiich36", repo="shorts-videos", access="push")`.
+- Eigene Geräusche in cues.json mit absolutem Pfad möglich (z. B. `part16/gsm_buzz.wav`).
