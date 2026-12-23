@@ -111,7 +111,8 @@ export function wheel(o = {}) {
     if (tire.parent === spin) { g.add(tire); tire.children.forEach(m => base.push([m.geometry.attributes.position.array.slice(), m.geometry.attributes.normal.array.slice()])); }
     const c = Math.cos(ang), q = Math.sin(ang); tire.children.forEach((m, k) => { const p = m.geometry.attributes.position, n = m.geometry.attributes.normal, [P, N] = base[k];
       for (let i = 0; i < p.count; i++) { let x = P[i * 3] * c - P[i * 3 + 1] * q, y = P[i * 3] * q + P[i * 3 + 1] * c, z = P[i * 3 + 2]; const r = Math.hypot(x, y), f = clamp((r - 0.225) / (R - 0.225));
-        const low = Math.max(0, -y - h) * f, near = Math.exp(-Math.pow(x / 0.13, 2)) * clamp((-y - 0.15) / 0.12); y += low; z += Math.sign(z) * near * (R - h) * bulge * Math.sin(Math.PI * clamp(f)) * 1.6;
+        const low = Math.max(0, -y - h + clamp(R - r, 0, 0.022)) * f,      // the layers keep their thickness, so a cut tyre is not squashed to nothing
+          near = Math.exp(-Math.pow(x / 0.13, 2)) * clamp((-y - 0.15) / 0.12); y += low; z += Math.sign(z) * near * (R - h) * bulge * Math.sin(Math.PI * clamp(f)) * 1.6;
         p.setXYZ(i, x, y, z); n.setXYZ(i, N[i * 3] * c - N[i * 3 + 1] * q, N[i * 3] * q + N[i * 3 + 1] * c, N[i * 3 + 2]); }
       p.needsUpdate = n.needsUpdate = true; m.frustumCulled = false; }); };
   const out = { group: g, spin, fixed, deform, tire, rubber, wall, valve: vg, vcap };
