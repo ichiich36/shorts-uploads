@@ -8,7 +8,7 @@ Beispiel: **Toyota Land Cruiser, 1960 (FJ40) gegen heute (Land Cruiser 250)**, 7
 ## Warum man die Autos jetzt erkennt
 Früher waren es grobe Low-Poly-Formen. Jetzt entsteht jedes Auto aus Seiten-, Drauf- und Frontprofil mit Herstellermaßen
 (`sdf.py`), dazu die Merkmale, an denen man das Modell erkennt (Gesicht, Schriftzug, Fensterform, Radkästen, Felgen).
-Fertige 3D-Modelle aus dem Netz sind nicht nutzbar: die Seiten sind gesperrt oder die Lizenz ist unklar.
+**Vor jedem neuen Auto zuerst echte Vorlagen holen (Ali, 23.12.2026: selbst suchen, keine Bilder von Ali verlangen), siehe Abschnitt "Vorlagen".** Fremde Modelle werden nur ausgemessen, nie im Film gezeigt und nie ins Repo gelegt.
 Kantige Autos gelingen am besten (Geländewagen, 80er/90er). Sehr runde Sportwagen brauchen mehr Profilpunkte.
 
 | Datei | Inhalt |
@@ -155,6 +155,18 @@ SEITE=civic.html node render.js <ordner> 0:<bilder>
 **Ab Folge 7 krasse Autos:** Sportwagen, Exoten und extreme Gelaendewagen ("nimm einfach krasse Autos", z. B. G-Klasse, Dodge, Ferrari, Exoten von Toyota). Nur keine Hypercars. Kein Fiat 500. Die fruehere Vorgabe "eher realistische Autos fuer die meisten Menschen" gilt nicht mehr. Claude waehlt selbst, ohne zu fragen.
 Reihenfolge: G-Klasse (27.12.), Dodge Charger (28.12.), Toyota Supra (29.12.), Ferrari (30.12.), Porsche 911 (31.12.), Land Rover Defender (1.1.).
 
+## Vorlagen: freie 3D-Modelle, Zeichnungen, Fotos (Pflicht ab Folge 7)
+
+Ohne Vorlage stimmten bei der G-Klasse die Proportionen nicht (Scheibe viel zu steil, Haube zu schmal, Radlaeufe zu rund). Mit Vorlage war sie nach einer Runde richtig. Ablauf je Auto:
+
+1. `python3 -I vorlagen/suche.py modelle "<Name>"` durchsucht Objaverse (freie Sketchfab-Modelle auf Hugging Face, ohne Anmeldung). Am besten sind Scans echter Autos ("Scan", "photogrammetry"), dann Modelle ab 50.000 Flaechen. Nur `by`, `by-sa`, `cc0`, nie `nc`. Viele Modelle stammen vermutlich aus Spielen, deshalb nur messen, nicht verwenden.
+2. `python3 -I vorlagen/suche.py hole <Ordner> <uid>`, dann ansehen: Datei nach `vorlagen/` verlinken, Server 8770, `node vorlagen/ansicht.js <datei.glb> /tmp/x "35,13,7.6;215,14,7.7"`.
+3. `python3 -I vorlagen/suche.py zeichnung "<Name>"`: Massblatt mit Seiten-, Vorder-, Heck- und Draufsicht. Ueber den Radstand in Meter umrechnen (x = 0 an der Vorderachse, z = 0 am Boden).
+4. Mit `vorlagen/glb.py` Schnitte messen: Hoehe z(x, y) fuer Haube und Dach, Breite y(x, z) fuer die Seiten, Bug x(y, z). Diese Zahlen als Tabellen (`T(...)` in `gklasse.py`) in die Bauanleitung.
+5. Bauen, aus denselben Winkeln neben die Vorlage legen, bis es passt. Urheber im Posttext nennen (z. B. "Shape reference: 3D scan by arttujulin, CC BY 4.0").
+
+Wikimedia Commons ist fuer Suche frei, laedt Originale aber oft nicht (Fehler 429). Dann nicht weiter anfragen.
+
 ## Folge 7: Mercedes G-Klasse, 1979 gegen heute (fuer den 27.12.2026, in Arbeit)
 
 Formen (Regel ab 23.12., gilt fuer alle neuen Autos): keine ebenen Platten. Seiten, Haube, Dach und Scheiben gewoelbt, Kanten mit Radius ab 40 mm, Teile mit weichem Uebergang angeformt, Fugen in eingezogenen Blechkanten, Lampen mit Reflektor und Riffelglas. Vor dem Film zuerst Bilder an Ali.
@@ -163,7 +175,10 @@ Formen (Regel ab 23.12., gilt fuer alle neuen Autos): keine ebenen Platten. Seit
 * Daten 230 G (auto-data.net): 4.145 mm mit Ersatzrad, 1.700 x 1.985 mm, Radstand 2.400, 1.775 kg, 2.307 cm3, Vierzylinder, Vergaser, eine Nockenwelle, 2 Ventile je Zylinder, 90 hp, 167 Nm, 128 km/h. Allrad 1979: Hinterachse immer, Vorderachse waehrend der Fahrt zuschaltbar, kein Mitteldifferenzial (Mercedes-Benz Public Archive).
 * Daten AMG G 63 (auto-data.net): 4.873 x 1.984 x 1.971 mm, Radstand 2.890, 2.565 kg, 3.982 cm3 V8, zwei Turbos im V, 32 Ventile, 585 PS = 577 hp, 850 Nm, 4,4 s auf 100, 48-V-Startergenerator.
 * Gleich geblieben (Mercedes-Pressetext 2018): Leiterrahmen, Tuerscharniere aussen, Tuergriffe und Schliessgeraeusch, Ersatzrad an der Hecktuer, Blinker auf den Kotfluegeln, drei 100-Prozent-Sperren. Wirklich uebernommen ist der Druckknopf am Tuergriff (topgear.com).
-* Offen: Motoren (Vierzylinder aus `m10` mit Vergaser, V8 aus `v8_neu` mit zwei Turbos im V), Differenzialsperre als Nahaufnahme, Eintrag fuer Deutschland/Oesterreich in `LAND` (Alpen, gebaut in Graz), Text, Film. In den Posttext "Not affiliated with Mercedes-Benz".
+* Formquellen: G 63 aus dem Massblatt (drawingdatabase.com, G-Class 2018) und dem Scan eines G 500 (arttujulin, CC BY 4.0). Der 230 G ist aus dem Modell des Vorgaengers W463 (Lexyc16, CC BY 4.0) abgeleitet, weil die Rohkarosserie gleich ist, und auf die Masse von 1979 gebracht.
+* Motor: `gklasse/motor.js` (Vierzylinder mit Seitenvergaser, V8 mit zwei Turbos im V ueber `S.heissesV` in `motor/v8.js`, geschnittener Turbo, sperrbare Achse), ansehen mit `look_g.html`. Gelaende (Fels, Matsch, Schnee): `gklasse/gelaende.js`. Kulisse: `LAND.alpen` in `filmset.js`.
+* Trapezfoermige Haube: `dichtung: [x0, x1, halbe Breite vorn, halbe Breite hinten]` in der cfg.
+* Stimme: IT-Schluessel (Ali hat IT und Body dafuer am 23.12. erlaubt). Ton: `gklasse/ton.py`. Posttext: `gklasse-posttext.md`.
 
 ## Crashtest-Dummy (Ali, 22.12.2026, Pflicht ab Folge 4)
 
