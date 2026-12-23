@@ -13,6 +13,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 - Teil 11 (20.12.): Close-ups abgedunkelt (kein Überstrahlen mehr), Hook mit Jahreszahl 1954 im Holo, Titel A als Frage.
 - Teil 12 (21.12.): Echte 777-Maße (62 m, LD3-Container), Schnittbild mit drei Ebenen, Titel B mit Zahl „10 people sleep above your seat“. 74,7 s.
 - Teil 13 (22.12.): Ohr in echter Größe als Nahaufnahme (Trommelfell wölbt sich sichtbar, Luft entweicht durch die Röhre), Diorama ohne Altlasten, Titel A als Frage. 70,1 s.
+- Teil 16 (24.12.): Neuer Ort und Licht: Sommerabend über Wiese, Dorf und Mobilfunkmast statt Winterflughafen, Gras im Vordergrund, Titel A als Frage. 71,3 s.
 - Teil 15 (23.12.): Tagesstil, Hook zeigt die weiße Ablassfahne sofort gegen blauen Himmel, Gewicht und Tankanzeige als Papier-Panels statt Holo, Titel B mit Zahl. 74,2 s.
 - Teil 10 (19.12.): Untertitel und Holo-Panel jetzt in der sicheren Zone (y 1490, rechts 15 % frei), Titel B mit Zahl-Hook.
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
@@ -32,7 +33,7 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [ ] A380 vs 747 – „Two giants, two strategies“ – A380 vs 747: Why One Lost (Quelle: Ideen-Vorrat)
 - [x] Ohrendruck (Teil 13, Teaser in Teil 12) – „Why your ears pop at 8,000 ft cabin altitude“ – Why Your Ears Pop on a Plane (Quelle: Passagier-Alltag)
 - [ ] Kabinenluft – „Half the air is fresh every 3 minutes“ – Is Plane Air Clean? (Quelle: Flugangst/Alltag)
-- [ ] Handy-Flugmodus – „What really happens if you don't switch“ – Why Airplane Mode Exists (Quelle: Alltagsfrage)
+- [x] Handy-Flugmodus (Teil 16) – „What really happens if you don't switch“ – Why Airplane Mode Exists (Quelle: Alltagsfrage)
 - [x] (Teil 15) Treibstoff ablassen – „Planes dump fuel to land lighter“ – Why Planes Dump Fuel (Quelle: Kuriosum)
 - [x] (Teil 14) Gefrierende Flügel – „De-icing fluid in four colors“ – Why Planes Get Sprayed Before Takeoff (Quelle: Saison Winter)
 - [ ] Chemtrails-Mythos vertiefen – „Why some trails last hours“ – Contrails Part 2 (Quelle: Teil 9 Kondensstreifen)
