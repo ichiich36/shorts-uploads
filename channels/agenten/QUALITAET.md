@@ -43,3 +43,14 @@ Der Look, die Stimme und das Format jedes Kanals bleiben wie im Handbuch. Diese 
 - Jede Idee im Vorrat hat einen Hook-Satz, einen Titelvorschlag und ein „Warum jetzt“, also Kommentar, Trend oder eigene Zahlen.
 - Was in der Wochenrunde unter den Top 3 war, wird als Serie fortgesetzt, mit mindestens 2 Folge-Ideen im Vorrat.
 - Was unter den Flop 3 war, bekommt eine Zeile „Warum geflopt“ in den Wochen-Erkenntnissen.
+
+## 9. Mehr Renderzeit, mehr Details (Ali 23.12.2026: „mehr Details und mehr Struktur und Textur reinbringen“)
+Gilt für alle Kanäle. Der Look jedes Kanals bleibt, er wird nur reicher.
+- **Zeit:** Rendern darf doppelt so lange dauern wie bisher, auch 2 Stunden. Nie Details, Texturen, Schatten oder Auflösung streichen, um schneller fertig zu sein. Früh genug anfangen, damit der Posting-Termin sicher bleibt.
+- **Keine glatten, leeren Flächen:** Jede große Fläche hat sichtbare Struktur (Maserung, Körnung, Fugen, Kratzer, Schmutz, Gebrauchsspuren), leichte Farbunterschiede und passende Glanz- oder Rauheitsunterschiede.
+- **Keine leeren Räume:** Vordergrund, Mitte und Hintergrund sind gefüllt. Mindestens drei passende Kleinteile pro Szene (Werkzeug, Material, Pflanzen, Leitungen, Schrauben), die zum gesprochenen Satz oder Ort gehören und nicht vom Hauptmotiv ablenken.
+- **Bauteile echt aufbauen:** Kanten gefast, Teile mit Fugen, Schrauben, Nähten und Dicke statt glatter Grundkörper. In Nahaufnahmen eine Stufe feiner als in der Totale.
+- **Licht:** weiche Schatten, Kontaktschatten unter allem, was steht, dazu Lichtstimmung und etwas Luft (Staub, Dunst), wo es passt.
+- **Ruhig bleiben:** Nichts ruckelt, flimmert oder springt, auch nicht Tisch, Boden und Hintergrund. Vor dem Vollrender 1 bis 2 Sekunden aus einer bewegten Szene mit voller Bildrate rendern und Bild für Bild ansehen.
+- **Prüfen:** Standbilder in voller Größe neben die letzte Folge legen. Wirkt eine Fläche glatt oder eine Ecke leer, vor dem Vollrender nachbessern.
+- **Sparsam bleibt es trotzdem:** Rendern kostet keine Tokens, neuer Code schon. Fertige Bausteine und Texturen wiederverwenden, neue als Baustein ablegen.

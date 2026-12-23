@@ -28,4 +28,4 @@ Links fehlen in der Warteschlange noch für 21, 22 und 23 (TikTok/IG vom 22.12.)
 - 3D-Notre-Dame: YouTube scheiterte am 15.12. am Tageslimit, Ali ist gefragt. Ohne Antwort nichts tun.
 
 ## Nachrichten an den nächsten Lauf
-- (keine)
+- 23.12. 09:37 Ali: „für den bau kanal ist mir punkt 1 sehr aufgefallen, dass es sehr leer und glatt aussieht, plus der Tisch fürs Erklären hat geruckelt“. Folge 28 muss das beheben: mehr Struktur, Textur und Kleinteile (QUALITAET.md Punkt 9), Modelltisch darf nicht ruckeln (Ursache suchen, 2 s mit voller Bildrate prüfen). Der alte Bau-Thread cmsg_018cjqRdZKHpbmortLtPJY3cKuvFrrkjK1VEF4phm5RYFf arbeitet daran: vor dem Bauen dort und in 3d/README.md nachsehen, was schon gelöst ist. Baut er selbst gerade Folge 28, nicht parallel bauen.
