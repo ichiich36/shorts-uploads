@@ -9,7 +9,7 @@ folge({ dir: 'mini', garage: '1', K, Y0, motor: motorMini, keys: /^(less|4|mini|
   // Abgas: aus jedem Zylinder in den kurzen Kruemmer, einmal um das Turbinenrad und seitlich hinaus
   const ze = .2675, cx = -.024, weg = x => { const p = [[x, .215, -.01], [x, .235, -.03], [x, ze, -.088], [x, ze, -.112], [mix(x, cx, .5), ze + .002, -.128], [cx, ze - .006, -.138], [cx, .225, -.139]]; for (let i = 0; i <= 11; i++) { const a = i / 11 * 290 * D2, r = .046 - .011 * i / 11; p.push([cx, TY - r * Math.sin(a), TZ + r * Math.cos(a)]); } p.push([cx - .02, TY + .016, TZ + .012], [-.075, TY + .010, TZ], [-.16, TY + .004, TZ], [-.24, TY, TZ]); return p; };
   const fx = N.S.X.map(x => fl(N, weg(x), HOT, 130, .30, .0030, .009));
-  const T1 = w(0, 'this', 1) - .2, Tb = w(0, 'but') - .12, T2 = w(0, 'and') - .15;
+  const T1 = w(0, 'less') + .25, Tb = w(0, 'but') - .12, T2 = w(0, 'and') - .15;
   /** Kreis um einen runden Scheinwerfer, in Autokoordinaten */
   const kreis = (b, x, y, z, r, c, k) => { if (k <= 0) return; const p = Array.from({ length: 73 }, (_, i) => { const a = -Math.PI / 2 + i / 72 * 2 * Math.PI * cl(k); return proj(b.position.x + b.userData.cx + x, y + r * Math.sin(a), b.position.z + z + r * Math.cos(a)); }); X.save(); X.lineCap = X.lineJoin = 'round'; for (const [q, f] of [[32, '#fff'], [18, c]]) { X.lineWidth = q; X.strokeStyle = f; X.beginPath(); p.forEach((a, i) => i ? X.lineTo(...a) : X.moveTo(...a)); X.stroke(); } X.restore(); };
   const r8 = w(8, 'rock'), c8 = w(8, 'its'), wackel = t => (ss(w(8, 'make') - .2, w(8, 'make') + .2, t) * (1 - ss(c8, w(8, 'cancel') + .35, t))) * Math.sin(t * OM * 1.9) * .045;
