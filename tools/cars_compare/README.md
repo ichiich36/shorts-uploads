@@ -169,7 +169,7 @@ Die Figur liegt in `../cars_look/dummy.js` (hier als Verknuepfung `dummy.js`). I
 
 ## Filmstudio (Ali, 23.12.2026: "nummer 5 ... alles in so filmset darstellen", ab Folge 6)
 
-Alles spielt in einem Filmstudio mit mehreren Kulissen, Dummies arbeiten darin. Pruefbilder: `/mnt/project-files/autos-vergleich/filmstudio/`. Stand: gezeigt, Alis Go steht noch aus.
+Alles spielt in einem Filmstudio mit mehreren Kulissen, Dummies arbeiten darin. Freigegeben von Ali am 23.12.2026 ("perfekt. sieht super aus."). Vorlage: `channels/agenten/massstab/tech.jpg`, einzeln in `/mnt/project-files/autos-vergleich/filmstudio/`.
 
 * cfg `studio: { land, szene }` in `folge()` waehlt `filmset.js`: `DES` = `strasse` (Laufband, geschobene Haeuser, bemalte Leinwand), `STU` = `werkstatt`, `SM` = `motor` (Buehne mit Portalkran und gruenem Riesen, Farbe ueber `w: ['alt' | 'neu' | 'beide']`). `szene` steht auf der Filmklappe.
 * `kran(E, t, t0, t1)` nach `inCar(...)`: Der gruene Riese rollt den Motor am Werkstattkran heran und laesst ihn bis `t1` in den Motorraum. Haube dafuer 72 Grad oeffnen, sonst schneidet die Kette hindurch. Dummy an der Haube bei x etwa 0,3 und z etwa -1,2 stellen, vorn rechts steht der Kran.
