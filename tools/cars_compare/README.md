@@ -150,13 +150,18 @@ SEITE=civic.html node render.js <ordner> 0:<bilder>
 * Daten: 1973 1.170 cm3, 50 PS, 3.551 mm, rund 700 kg (timescolonist.com, global.honda, ultimatespecs); heute Hatchback Hybrid 179,0 in = 4.547 mm, 3.289 lb = 1.492 kg (edmunds.com), 1.993 cm3, zusammen 200 hp, Uebersetzungen (hondanews.com); Fahrmodi (global.honda e:HEV).
 * In den Posttext "Not affiliated with Honda".
 
-## Folge 7: Fiat 500, 1957 gegen heute (fuer den 27.12.2026, in Arbeit)
+## Autoauswahl (Ali, 23.12.2026 abends)
 
-Statt des Mustangs (Ali, 23.12.2026: altes Mustang-Video bleibt bei YouTube, "mach einfach ein neues Auto, das du dann ganz hinten in der Schlange laesst").
+**Ab Folge 7 krasse Autos:** Sportwagen, Exoten und extreme Gelaendewagen ("nimm einfach krasse Autos", z. B. G-Klasse, Dodge, Ferrari, Exoten von Toyota). Nur keine Hypercars. Kein Fiat 500. Die fruehere Vorgabe "eher realistische Autos fuer die meisten Menschen" gilt nicht mehr. Claude waehlt selbst, ohne zu fragen.
+Reihenfolge: G-Klasse (27.12.), Dodge Charger (28.12.), Toyota Supra (29.12.), Ferrari (30.12.), Porsche 911 (31.12.), Land Rover Defender (1.1.).
 
-* Autos: `/opt/b/bin/python fiat57.py; /opt/b/bin/python fiat25.py`, ansehen mit `look.js f57` und `f25`. Beim alten sitzt der Motor **hinten**: Alles mit `lid` im Namen gehoert zur Motorklappe (unten angeschlagen), der Motorraum liegt bei x -2,36 bis -1,93.
-* Daten: 1957 2.970 x 1.320 x 1.325 mm, Radstand 1.840 mm, 479 cm3, 2 Zylinder luftgekuehlt, 13 PS, 470 kg (autozine.org); heute 500e 42 kWh 3.632 x 1.683 x 1.527 mm, Radstand 2.322 mm, 118 hp, 1.365 kg, Frontantrieb (evkx.net).
-* Offen: Motoren (Zweizylinder, E-Motor mit Untersetzung), Eintrag `it` in `LAND`, Text, Film. In den Posttext "Not affiliated with Fiat".
+## Folge 7: Mercedes G-Klasse, 1979 gegen heute (fuer den 27.12.2026, in Arbeit)
+
+* Autos: `/opt/b/bin/python gklasse.py alt; /opt/b/bin/python gklasse.py neu` -> `models/g79`, `models/g25` (eine Bauanleitung fuer beide), ansehen mit `look.js g79` und `g25`.
+* Daten 230 G (auto-data.net): 4.145 mm mit Ersatzrad, 1.700 x 1.985 mm, Radstand 2.400, 1.775 kg, 2.307 cm3, Vierzylinder, Vergaser, eine Nockenwelle, 2 Ventile je Zylinder, 90 hp, 167 Nm, 128 km/h. Allrad 1979: Hinterachse immer, Vorderachse waehrend der Fahrt zuschaltbar, kein Mitteldifferenzial (Mercedes-Benz Public Archive).
+* Daten AMG G 63 (auto-data.net): 4.873 x 1.984 x 1.971 mm, Radstand 2.890, 2.565 kg, 3.982 cm3 V8, zwei Turbos im V, 32 Ventile, 585 PS = 577 hp, 850 Nm, 4,4 s auf 100, 48-V-Startergenerator.
+* Gleich geblieben (Mercedes-Pressetext 2018): Leiterrahmen, Tuerscharniere aussen, Tuergriffe und Schliessgeraeusch, Ersatzrad an der Hecktuer, Blinker auf den Kotfluegeln, drei 100-Prozent-Sperren. Wirklich uebernommen ist der Druckknopf am Tuergriff (topgear.com).
+* Offen: Motoren (Vierzylinder aus `m10` mit Vergaser, V8 aus `v8_neu` mit zwei Turbos im V), Differenzialsperre als Nahaufnahme, Eintrag fuer Deutschland/Oesterreich in `LAND` (Alpen, gebaut in Graz), Text, Film. In den Posttext "Not affiliated with Mercedes-Benz".
 
 ## Crashtest-Dummy (Ali, 22.12.2026, Pflicht ab Folge 4)
 
