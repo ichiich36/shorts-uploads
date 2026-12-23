@@ -144,7 +144,7 @@ SEITE=civic.html node render.js <ordner> 0:<bilder>
 ```
 
 * `motor/civic.js`: `vierGang` (vier Radpaare, blaue Schiebemuffen, Hebel mit H-Kulisse, Achsantrieb; Schaltplan als Liste `[Zeit, Gang]`) und `hybrid` (Generator gruen, Antriebsmotor orange, Kupplung rot; echte Uebersetzungen 2,231 / 0,805 / 4,438).
-* Erste Folge mit Ort und Garage aus Japan: cfg `ort: 'jp', garage: 'jp'`, die Seite braucht die Schriften aus `orte.html`. `inCar(..., 'links')` dreht einen Motor mit Riemen auf der linken Wagenseite.
+* Erste Folge im Filmstudio (Abschnitt unten): cfg `studio: { land: 'jp' }`, die Seite braucht die Schriften aus `orte.html`. `inCar(..., 'links')` dreht einen Motor mit Riemen auf der linken Wagenseite.
 * Daten: 1973 1.170 cm3, 50 PS, 3.551 mm, rund 700 kg (timescolonist.com, global.honda, ultimatespecs); heute Hatchback Hybrid 179,0 in = 4.547 mm, 3.289 lb = 1.492 kg (edmunds.com), 1.993 cm3, zusammen 200 hp, Uebersetzungen (hondanews.com); Fahrmodi (global.honda e:HEV).
 * In den Posttext "Not affiliated with Honda".
 
@@ -166,6 +166,17 @@ Die Figur liegt in `../cars_look/dummy.js` (hier als Verknuepfung `dummy.js`). I
 * Mischung: `ton_ende.py` (`klar`, `fertig` auf -14 LUFS), kein `loudnorm`.
 * Ersatz ohne Tageslimit: `stimme_kokoro.py` (Kokoro, laeuft auf dem Rechner). Ali hat sie nicht gewaehlt.
 * Ueberholt: `stimme_neu.py`, `stimme_tauschen.py`, `../vo.py <Key> Charon` in den Folgen-Abschnitten oben.
+
+## Filmstudio (Ali, 23.12.2026: "nummer 5 ... alles in so filmset darstellen", ab Folge 6)
+
+Alles spielt in einem Filmstudio mit mehreren Kulissen, Dummies arbeiten darin. Pruefbilder: `/mnt/project-files/autos-vergleich/filmstudio/`. Stand: gezeigt, Alis Go steht noch aus.
+
+* cfg `studio: { land, szene }` in `folge()` waehlt `filmset.js`: `DES` = `strasse` (Laufband, geschobene Haeuser, bemalte Leinwand), `STU` = `werkstatt`, `SM` = `motor` (Buehne mit Portalkran und gruenem Riesen, Farbe ueber `w: ['alt' | 'neu' | 'beide']`). `szene` steht auf der Filmklappe.
+* `kran(E, t, t0, t1)` nach `inCar(...)`: Der gruene Riese rollt den Motor am Werkstattkran heran und laesst ihn bis `t1` in den Motorraum. Haube dafuer 72 Grad oeffnen, sonst schneidet die Kette hindurch. Dummy an der Haube bei x etwa 0,3 und z etwa -1,2 stellen, vorn rechts steht der Kran.
+* Gemalt sind bisher nur Motive fuer Japan (`MAL` in `filmset.js`). Fuer ein anderes Land neue Motive malen.
+* Jede Folge bekommt neue Aufgaben fuer die Dummies und andere Kulissen (`channels/agenten/QUALITAET.md` Punkt 11).
+* Einzelne Ecken ansehen: `filmset.html`, `window.shot(...)` in `filmset_probe.js`.
+* `cfg.atem: 0` schaltet die leise Kamerabewegung ab, die Standbilder in den Vergleichen verhindert.
 
 ## Orte und Garagen passend zum Auto (Ali, 22.12.2026)
 
