@@ -4,7 +4,7 @@
 import { loadCar, makeCar } from './suv.js'; import { LIMO } from './limo.js';
 export const CANDY = [168, 7, 15];
 export const SPORT = { ...LIMO, RAW: null, url: '/tools/cars_look/modell/sportlimo', plates: [[0.812, 0.436], [-3.829, 0.796]] };
-export const loadSport = () => loadCar(SPORT), sport = (o = {}) => makeCar(SPORT, { paint: CANDY, flake: 1, style: 'sport', ...o });
+export const loadSport = () => loadCar(SPORT), sport = (o = {}) => makeCar(SPORT, { paint: CANDY, flake: 1, style: 'sport', seats: 0xc9b797, lining: 0x7d7264, ...o });
 // calm start picture for the long screen: c.screen(cockpitScreen); needs the Inter font (document.fonts.load)
 export function cockpitScreen(g, w, h) {
   const b = g.createLinearGradient(0, 0, w, h); b.addColorStop(0, '#0b111b'); b.addColorStop(1, '#1a1020'); g.fillStyle = b; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle';
