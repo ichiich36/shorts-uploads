@@ -18,4 +18,6 @@ Stand: 23.12.2026 21:20 Berlin (Buffer geprüft)
 - 23.12.: Lob gibt das Niveau vor, nicht die Szene (QUALITAET.md Punkt 11).
 
 ## Nachrichten an den nächsten Lauf
-- keine
+- Überschrift mit Schrittnummer höchstens ~10 Zeichen, sonst bricht `caption()` mit IndexError ab ("SPOT THE FAKE" ging nicht, "PRESSURE" geht).
+- Vor `git pull --rebase` immer `git checkout -q tools/upload/__pycache__/` und die ungetrackte `video_repo.cpython-313.pyc` löschen, sonst verweigert git.
+- Buffer lädt Videos aus ichiich36/shorts-videos (buffer_post.py schreibt die Adresse selbst um). Nach dem Einplanen mit curl prüfen, dass die Adresse 200 liefert.
