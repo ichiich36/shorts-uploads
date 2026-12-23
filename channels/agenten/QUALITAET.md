@@ -57,9 +57,9 @@ Gilt für alle Kanäle. Der Look jedes Kanals bleibt, er wird nur reicher.
 - **Sparsam bleibt es trotzdem:** Rendern kostet keine Tokens, neuer Code schon. Fertige Bausteine und Texturen wiederverwenden, neue als Baustein ablegen.
 
 ## 10. Maßstab für jedes neue Video (Ali 23.12.2026: „alles detailliert und wie ich es haben wollte … ich will jetzt, dass alle Videos auf dem Niveau sind“)
-Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild: `channels/agenten/massstab/autos.jpg`. Gemeint ist der Grad an Details, nicht der Look: Jeder Kanal behält seinen eigenen.
-- **Eigenes Vergleichsbild je Kanal (Ali 23.12.2026):** Jeder Kanal erstellt im eigenen Look ein Bild aus 4 Standbildern (Totale, Hauptmotiv, Nahaufnahme, Umgebung) und zeigt es Ali. Erst nach Alis Go kommt es als `channels/agenten/massstab/<kanal>.jpg` ins Repo und wird im Handbuch des Kanals als Design-Vorlage eingetragen. Danach richtet sich jedes neue Video dieses Kanals danach. Bis dahin gilt `autos.jpg` für den Grad an Details.
-- **Freigegeben:** Autos (`autos.jpg`, Ali 23.12.2026), IT (`it.jpg`, Phishing-Poststube, Ali 23.12.2026).
+Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild: `channels/agenten/massstab/autos.jpg`. Gemeint ist nur der Grad an Details, Licht und Sorgfalt. Der Look kommt vom Kanal, **die Szene denkt sich jede Folge neu aus (Punkt 11)**.
+- **Eigenes Vergleichsbild je Kanal (Ali 23.12.2026):** Jeder Kanal erstellt im eigenen Look ein Bild aus 4 Standbildern (Totale, Hauptmotiv, Nahaufnahme, Umgebung) und zeigt es Ali. Erst nach Alis Go kommt es als `channels/agenten/massstab/<kanal>.jpg` ins Repo und wird im Handbuch des Kanals als Design-Vorlage eingetragen. Danach hat jedes neue Video dieses Kanals mindestens dieses Niveau, aber eine eigene Szene. Bis dahin gilt `autos.jpg` für den Grad an Details.
+- **Freigegeben:** Autos (`autos.jpg`, Ali 23.12.2026), IT (`it.jpg`, Phishing-Poststube, Ali 23.12.2026), Flugzeug (`flugzeug.jpg`, Vorfeld, Ali 23.12.2026).
 - **Vor dem Bauen** das Vergleichsbild ansehen, dazu Fotos oder Maße des echten Gegenstands suchen. Hauptmotiv mit echten Maßen und Proportionen bauen.
 - **So arbeiten:** Standbild rendern, in voller Größe ansehen, die drei schwächsten Stellen aufschreiben, beheben, neu rendern. Für das Bild gelten dabei mindestens 2 und höchstens 4 Runden (nicht die 2 Runden von oben). Jede Einstellung mindestens einmal groß ansehen, Nahaufnahmen zweimal.
 - **Hauptmotiv:** Teile passen sauber ineinander (Lampen, Fugen, Griffe), nichts schwebt, steckt ineinander oder sieht aufgeklebt aus. Glas, Metall, Lack, Gummi und Stoff sind klar zu unterscheiden.
@@ -75,7 +75,7 @@ Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild:
 | IT | `it.jpg` (Musterbild Phishing-Poststube, freigegeben 23.12.) | Neuer Raum je Folge, viele Requisiten, Nachtlicht mit Regen + warmer Lampe, Nahaufnahme mit feinen Details | Jede Folge auf diesem Niveau: eigener Raum, eigene Lichtstimmung, Boden vorne gefüllt |
 | Body | `body.jpg` (Teil 17) | Hautschnitt, Holz, Fell | Personen (Haut, Haare, Stoff) so fein wie das Gewebe, keine leeren Wände |
 | Bau | `bau-zu-leer.jpg` = **so nicht mehr** | Aufbau, Schnitt in Rot, Schrift | Wiese, Wasser, Beton und Tisch sind glatt und leer: Struktur, Pflanzen, Boote, Arbeiter, Werkzeug (3d/README.md „Mehr Details“) |
-| Flugzeug | `flugzeug-zu-leer.jpg` = **so nicht mehr** | Heller Tag, Lackierung, Schrift | Rumpf mit Blechfugen, Nieten, Türen, Klappen, Schmutz; Landschaft und Wolken mit Struktur; keine Einstellung nur mit Himmel; Flughafen mit Fahrzeugen, Markierungen und Personal |
+| Flugzeug | `flugzeug.jpg` (freigegeben 23.12.); `flugzeug-zu-leer.jpg` = **so nicht mehr** | Heller Tag, Lackierung, Fahrwerk, Geräte in echter Größe | Rumpf mit Blechfugen, Nieten, Türen, Klappen, Schmutz; Landschaft und Wolken mit Struktur; keine Einstellung nur mit Himmel; spielt die Szene am Flughafen, dann mit Fahrzeugen, Markierungen und Personal |
 
 ### Freigabe vor dem Einplanen (Pflicht, auch für frische Läufe)
 1. Vor dem Vollrender ein Prüfbild bauen: 6 Standbilder der neuen Folge oben, das Bild des Kanals und `autos.jpg` darunter. Ansehen.
@@ -85,3 +85,13 @@ Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild:
 5. Ist die neue Folge besser als das Bild des Kanals, das Bild durch die 6 neuen Standbilder ersetzen. So steigt der Maßstab, und „zu-leer“-Bilder verschwinden.
 
 Sparen darf ein Lauf beim Verlauf und beim Suchen, nie bei diesen Prüfrunden am Bild.
+
+## 11. Abwechslung: Lob gibt das Niveau vor, nicht die Szene (Ali 23.12.2026)
+Ali: „baue jetzt nicht alle Videos darauf auf, weil ich dir Props gebe … wenn ich etwas als gut beschreibe, du es dann mit dem Gedanken nimmst: ‚ah, er findet es gut, ich baue die Videos nur noch in der Richtung oder behalte den Hintergrund für immer‘ … kannst weiterhin so kreativ sein, die Freiheit hast du.“
+- **Lob und Vergleichsbilder legen nur fest, wie gut es sein muss:** Details, Licht, Textur, Sorgfalt. Sie legen nie Ort, Hintergrund, Tageszeit, Wetter, Kamera, Requisiten oder Gag fest. Die Schneenacht mit Mond in `autos.jpg` ist ein Beispiel, kein Standard-Hintergrund. Dasselbe gilt für Poststube, Vorfeld und Hautschnitt.
+- **Fest bleibt nur, was Ali ausdrücklich als Regel gesagt hat:** Stimme, Format und Länge, der Stil des Kanals (z. B. Bau als Museumsmodell, IT als HD-Pixel, Flugzeug im Hellen), das Auto ohne Marke, die Crashtest-Dummies, die Karte beim Bau.
+- **Vor dem Bauen** die letzten 3 Folgen des Kanals ansehen und bewusst anders wählen: Ort und Hintergrund neu, dazu mindestens zwei von Tageszeit, Wetter oder Jahreszeit, Lichtstimmung, Kameraidee, Einstieg, Gag. Es muss zum Thema passen, nicht zufällig sein.
+- **Bausteine wiederverwenden ist richtig, ganze Kulissen nicht.** Auto, Figur, Material und Werkzeug ja. Dieselbe Straße, derselbe Raum oder dasselbe Vorfeld wie in der letzten Folge nein, außer der Inhalt verlangt es.
+- **Gags nicht wiederholen.** Ein gelobter Gag (Nachteule als Lampenhalter) zeigt die Art von Humor, die Ali mag. Die nächste Folge braucht eine neue Idee dieser Art.
+- **Kommt neues Lob:** im Handbuch notieren, *was daran* gut war (z. B. „Mondlicht und Schnee wirken echt“), nie „ab jetzt immer so“, wenn Ali das nicht gesagt hat.
+- **Im Arbeitsblatt** unter „Letzte Videos“ Ort und Lichtstimmung der Folge dazuschreiben, damit der nächste Lauf sie nicht wiederholt.

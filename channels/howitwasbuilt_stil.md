@@ -1,3 +1,5 @@
+> **ARCHIV, nicht im täglichen Lauf lesen.** Zeichenregeln für 2D-Folgen (bis Folge 24). Was auch in 3D gilt (Logik, Proportionen, Abwechslung in Formen), steht in `channels/howitwasbuilt_kritik.md`.
+
 # How It Was Built – Stilvorgaben v2 (Pflicht für jedes Video ab Folge 09)
 
 Stand 10.12.2026, alle Regeln kommen von Ali. Diese Datei reicht allein, um eine Szene im richtigen Stil zu bauen.

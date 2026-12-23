@@ -1,10 +1,10 @@
 # IT-Kanal (früher „Lit From Within“) – Handbuch
 
-> **23.12.2026 Ali, gilt für jedes neue Video: MEHR RENDERZEIT, MEHR DETAILS.** „Plane für alle Videos mehr Rendering-Zeit ein … also mehr Details und mehr Struktur und Textur reinbringen.“ Rendern darf doppelt so lange dauern wie bisher (auch 2 Stunden), ältere Zeitangaben sind keine Obergrenze. Pflichtliste: `channels/agenten/QUALITAET.md` Punkt 9, Maßstab mit Vergleichsbild: Punkt 10.
+> **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf auch 2 Stunden dauern. Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
 > **Design-Vorlage (Ali 23.12.2026, Go):** `channels/agenten/massstab/it.jpg` (Totale, Hauptmotiv, Nahaufnahme, Umgebung aus der Phishing-Poststube, Code `tools/itchannel/hd/episodes/03_phishing/scene.py`). Jede neue IT-Folge mindestens auf diesem Niveau: eigener Raum passend zum Thema, eigene Lichtstimmung, mindestens drei Kleinteile pro Szene, Boden vorne gefüllt, eine echte Nahaufnahme.
 
 **Ali, 22.12.2026: Alle neuen IT-Folgen sehen ab jetzt aus wie „RAM voll“ (HD-Pixel-Look).** „Das sieht wirklich sehr gut aus“, „ich stimme überall zu“.
-Der frühere 16-Bit-RPG-Look (`tools/itchannel/rpg/`, IT 04 bis IT 09) und der Blueprint-Stil gelten für neue Videos **nicht mehr**. Konten bleiben gleich
+Ältere Stile (16-Bit-RPG, Blueprint) gelten **nicht mehr**. Konten bleiben gleich
 (litwithin.daily, Buffer-Konto „lit“, Key `BUFFER_KEY_LITWITHIN`). Schon gepostete Videos bleiben online.
 
 ## DER STIL: HD-Pixel wie IT 10 „RAM voll“
@@ -39,23 +39,11 @@ Pro Netzwerk genau ein Versuch, nach 1–2 min `--status <ids>`, IDs in die Queu
 15 How Docker containers work · 16 How a load balancer works · 17 How video streaming adapts (ABR) · 18 How a CDN works ·
 19 How "Log in with Google" works (OAuth) · 20 How an SSD stores bits
 
-Hinweis: 01 (URL/Browser) gibt es jetzt zusätzlich als RPG-Folge IT 04. 02 HTTPS ist gepostet (alter Stil). 03 Passwörter wird im RPG-Stil neu gebaut (IT 06).
+Fertig: 01, 02, 03, 04, 05 und 09, dazu außerhalb der Liste RAM vs. Storage (IT 09), RAM voll (IT 10) und Ransomware (IT 11). Maßgeblich ist `channels/litwithin_queue.md`, dort vor der Themenwahl nachsehen.
 
-## Log
-- 14.12. Umstellung auf IT (Ali). Motivationsvideo 10 (geplant 15.12. 17:07) hat Ali selbst in Buffer gelöscht (alle 3 Posts). Vorlage IT_Sample_Browser_Rendering_9x16.mp4 in der Queue als 01.
-- 14.12. IT 01 auf Alis Wunsch sofort gepostet. IT 02 HTTPS gebaut (tools/itchannel/02_https), ~25 min. Stolperfallen:
-  - Stimme: `python3 tools/itchannel/02_https/tts.py vo/prompt.txt vo/all.wav` (Charon, Key DEFAULT_GEMINI_API_KEY). Gemini spricht „Read ONLY the transcript“ mit → letzten Abschnitt nach silencedetect weglassen (mit pocketsphinx prüfen).
-  - `tw()` in film.js gibt jetzt bei u ≤ 0 genau 0 zurück (outBack(0) war 1e-16 > 0 → Mini-Reste sichtbar).
-  - Kontaktbogen kann täuschen: einzelne Zeitpunkte mit `node engine/render.js stills 8.2 13.4 --format 9:16` prüfen. `verify` ohne --format sucht out/video.mp4 (mux prüft schon selbst).
-- 15.12. IT 02: YouTube lehnte ab („daily posting limit reached“) – YouTube-Kanal verträgt offenbar nur 1 Upload pro ~24 h über Buffer; Extra-Posts außerhalb von 17:07 vermeiden. IT 03 Passwörter gebaut (~20 min).
-  - TTS: Gemini macht zwischen den Sätzen teils nur ~0,6 s Pause → silencedetect mit d=0.35 statt 0.7, Satz > 6,2 s mit atempo 1.05.
-- 15.12. 22:47 Ali: **ganzer Kanal auf 16-Bit-RPG** (Vorbild Browser Quest). Geplante alte Videos sollen weg: IT 03 (3 Buffer-Posts für 16.12. 17:07) gelöscht, im Buffer-Lit-Konto ist nichts mehr geplant.
-  IT 04 Browser Quest = erste RPG-Folge (nicht gepostet). IT 05 Wi-Fi + IT 06 Passwörter baut der Thread „Pre-produce videos for handover“.
-  Repo-Platz: shorts-uploads ist ~2,2 GB; wenn GitHub Pushes ablehnt, Ali-Vorgabe: **neues Repository anlegen** (nicht nur neuen Branch) und Videos dort ablegen.
-- 17.12. IT 05: YouTube wieder „daily posting limit“ – YouTube zählt offenbar volle 24 h ab dem letzten Upload. Wer einen Termin SOFORT nachholt (z. B. 17:11), blockiert den nächsten 17:07-Termin. Nachgeholte Posts also nie später als die Planzeit auf YouTube, oder YouTube dann weglassen.
-- 18.12. IT 07 Git (RPG, Agent IT, Titel B). Stolperfallen: Gemini hat beim 1. Versuch 47 s gesprochen, beim 2. (Pace „fast“) AUDIO PROFILE und DIRECTOR'S NOTES MITGELESEN (erste ~18 s) – immer mit pocketsphinx prüfen, wo das Transkript anfängt. Lösung ohne 3. Aufruf: die 6 Sätze einzeln ausschneiden und mit numpy auf die Beat-Starts 0,15/5/10/15/20/25 s legen (dann Designzeit = Videozeit, kein VIDEO/DESIGN-Mapping nötig, atempo 1.0).
-- 19.12. IT 08 CPU (RPG, Agent IT, Titel A). Gemini las wieder Profil + Notes mit (~19 s) – gleiche Satz-Platzierung wie IT 07 (atempo 1.1 vorab). Zahlen im ps-Font: max 13 Zeichen pro 312-px-Fenster, „3,000,000,000“ füllt es randlos -> Ziffern ohne Komma, Endwert „3 BILLION“.
-- 20.12. IT 09 RAM vs Speicher (RPG, Agent IT, Titel B, Thema aus dem Ideen-Vorrat). Gemini las wieder Profil + Notes (~19 s) mit; gleiche Satz-Platzierung (atempo 1.1, Starts 0,1/4,65/9,35/13,97/18,95/23,03).
-- 21.12. IT 10 RAM voll / Swap (RPG, Agent IT, Titel A, Teaser aus IT 09; Ende teasert Boss-Kampf Ransomware aus dem Ideen-Vorrat). Gemini las wieder Profil + Notes (~19 s) mit; Text war 30 s lang, darum atempo 1.2 vor dem Platzieren.
-- 22.12. Ali: neuer HD-Pixel-Look für alle Folgen. IT 10 (eingeplant 22.12.) hat unter demselben Dateinamen schon die neue Fassung bekommen, die alte liegt in der Git-Historie (vor diesem Commit) und in /mnt/project-files/it-kanal/video-10-swap/.
-- 22.12. IT 11 Ransomware (erste eigene Folge im HD-Pixel-Look, hd/episodes/02_ransomware, auf Bitte des Steuer-Threads vorgezogen). Gleicher Raum wie IT 10: Schrank = OFFLINE-BACKUP mit ausgestecktem Kabel, Boss im Fenster. props.py: Icons lock/disk/key, Kachel-Farbe überschreibbar (rot = verschlüsselt). Gemini las wieder Profil + Notes mit; Sätze mit 0,4 s Pause ohne atempo gelegt.
+## Gelernt
+- Gemini liest fast immer Profil und Notizen mit (die ersten etwa 18 s): Anfang abschneiden, mit `tools/stimme_pruefen.py` prüfen. Kein dritter Aufruf, lieber die 6 Sätze einzeln ausschneiden und mit etwa 0,4 s Pause legen. Pausen findet `silencedetect` mit d=0.35. Höchstens atempo 1.2.
+- YouTube nimmt 1 Upload in 24 h (QUALITAET.md Punkt 7). Verpasste Termine auf YouTube nie später nachholen, das blockiert den nächsten Tag.
+- Große Zahlen ohne Kommas oder als Wort („3 BILLION“), sonst passt die Schrift nicht.
+- Bausteine in `props.py`: Icons lock/disk/key, Kachel-Farbe überschreibbar (rot = verschlüsselt).
+- Jede Folge bekommt einen eigenen Raum (IT 10 und 11 teilten sich einen, das nicht wiederholen).

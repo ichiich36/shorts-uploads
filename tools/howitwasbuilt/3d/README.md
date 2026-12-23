@@ -1,6 +1,6 @@
 # Bau-Kanal in 3D: „Lebendiges Museumsmodell“ (ab Folge 25, Panamakanal, 22.12.2026)
 
-> **23.12.2026 Ali, gilt für jedes neue Video: MEHR RENDERZEIT, MEHR DETAILS.** „Plane für alle Videos mehr Rendering-Zeit ein … also mehr Details und mehr Struktur und Textur reinbringen.“ Rendern darf doppelt so lange dauern wie bisher (auch 2 Stunden), ältere Zeitangaben sind keine Obergrenze. Pflichtliste: `channels/agenten/QUALITAET.md` Punkt 9, Maßstab mit Vergleichsbild: Punkt 10.
+> Qualität, Maßstab und Abwechslung: `channels/agenten/QUALITAET.md` Punkt 9 bis 11 (Pflicht).
 
 Ali, 22.12.2026: „mache doch bau chanel in 3d, da jetzt opus 5.6 da ist. gib dein bestes. still kannst du frei entscheiden.“
 Das alte Low-Poly-3D (`v3d/`) mochte er nicht. Dieser Stil ist anders: ein Modellblock auf einem Tisch, **aufgeschnitten**, damit man sieht, wie es innen funktioniert.
@@ -44,15 +44,9 @@ Kartenausschnitt: `node mkmap.mjs node_modules/world-atlas/land-10m.json map_lan
 - `absarc` + gerade Kanten in einer Form: `asin` nur mit Werten unter 1, sonst verschwindet das ganze Teil.
 - Kamera nicht ins Gelände stellen (schwarzes oder leeres Bild): Höhe mit `H(x, z)` prüfen.
 - Alles ist eine reine Funktion von t, weil vier Prozesse gleichzeitig verschiedene Stücke rendern. Zufall nur über `hash`/`seeded`.
-
-## Quellen Folge 25
-- Beginn 1881, über 22.000 Tote in der französischen Zeit, Übernahme 1904, Eröffnung 15.08.1914, See 26 m über dem Meer, etwa 200 Mio. Liter Süßwasser je Durchfahrt: en.wikipedia.org/wiki/Panama_Canal
-- Kammer 33,5 x 305 m nutzbar (320 m gesamt), Kanäle bis 6,7 m, 14 Querkanäle mit je 5 Öffnungen, Füllung durch Schwerkraft, schwerster Torflügel 662 t, hohl und schwimmfähig: en.wikipedia.org/wiki/Panama_Canal_locks, lindahall.org (The Land Divided, 08 Locks)
-- Aushub ging zum Gatún-Damm, Bucyrus-Dampfbagger, Gorgas und das Gelbfieber: pbs.org (American Experience, Creating the Canal)
-- 13.000 km: New York nach San Francisco, 7.872 Meilen (12.666 km) kürzer, gerundet: barefootpanama.com, erwin.bernhardt.net.nz (Panama Canal facts)
-- Vereinfacht: In der Schleusentreppe sind die Kammern kürzer gezeichnet (150 statt 305 m), der Damm ist steiler als in echt.
 - Nachbessern ohne alles neu zu rendern: Bilder in `fr/` löschen, ihre Nummern (eine je Zeile) in `rest.txt` schreiben, `bash rest.sh`.
 - Endfassung unter 100 MB halten (GitHub-Grenze): `-b:v 8000k -maxrate 13000k -bufsize 20000k`. Keine weißen Blitze an den Schnitten.
+- Quellen und Vereinfachungen je Folge: `QUELLEN.md` (nur beim Schreiben ergänzen, nicht lesen).
 
 ## Mehr Details, mehr Renderzeit (Ali 23.12.2026: „sehr leer und glatt … der Tisch fürs Erklären hat geruckelt“)
 Renderzeit kostet keine Tokens. Lieber 90 min rendern als ein leeres Bild. Für jede Szene gilt:
@@ -71,12 +65,6 @@ Renderzeit kostet keine Tokens. Lieber 90 min rendern als ein leeres Bild. Für 
 - ton.py braucht scipy (`pip install scipy`). Effekt-Grenze `cap=vl-14.2`, sonst landet der lauteste Effekt nur 12,3 dB unter der Stimme.
 - Rendern dauert bei Szenen mit vielen Säulen und Dampf etwa 65 Bilder pro Minute mit 4 Prozessen (77 s ≈ 35 min).
 
-## Quellen Folge 26
-- 125 Jahre Abkühlzeit bei einem Guss, Säulen in 5-ft-Lagen, 1-Zoll-Kühlrohre, Kälteanlage auf dem unteren Fangdamm, Kübel 4 und 8 cu yd, Seilbahnen, Verpressen der Fugen: usbr.gov/lc/hooverdam/History/essays/concrete.html
-- 4 Tunnel, 56 ft ausgebrochen, 50 ft (15 m) nach Auskleidung, zusammen fast 16.000 ft, Umleitung ab 14.11.1932: usbr.gov/lc/hooverdam/faqs/tunlfaqs.html
-- 221,4 m hoch, 200 m Fuß, über 937 km Kühlrohr, Kübel etwa 20 short tons voll, Übergabe 1.3.1936 mehr als zwei Jahre früh, Beton wird laut Kernproben von 1995 weiter langsam fester, Lake Mead größter Stausee der USA (voll): en.wikipedia.org/wiki/Hoover_Dam
-- Vereinfacht: Säulen 16 m statt bis 15 m, Kübel doppelt so groß gezeichnet, Seilbahn nur ein Seil, Kälteanlage neben dem Block statt am Fluss.
-
 ## Folge 27 (Golden Gate Bridge) – was neu ist
 - `ep27/worlds.js`: `bridgeWorld(R, mood)` – Meerenge mit Hängebrücke (1 Einheit = 4 m, Brückenachse = z, Südturm z 0, Nordturm z 320). Parameter: `tw` (Türme wachsen in 10 Abschnitten, Kran oben), `deck` (Fahrbahn wird von den Türmen nach außen gebaut), `hang`, `cab`/`wire` (Kabel per DrawRange), `cw` (Laufsteg), `wheel:[u,u]` (Spinnräder), `net`, `men` (mit `rope` = Bootsmannsstuhl), `paint` (Rostflecken werden orange), `fog`.
 - `fenderWorld(R, mood, z0)`: Steg aus Abschnitten (`hit` Frachter, `storm` reißt ihn weg), Fender-Ring (`ring`, Wasser innen `inLv`, Schnitt mit z0 = FZ), Taucher mit Luftschlauch, Sprengstaub, Gezeitenstrom, Regen. `cableWorld(R)`: 61 Stränge, Drahtenden als Canvas-Textur, Presse (`press`), Erdkugel mit drei Drahtschlingen (`loops`).
@@ -85,11 +73,3 @@ Renderzeit kostet keine Tokens. Lieber 90 min rendern als ein leeres Bild. Für 
 - Stimme zu langsam (86 s für 224 Wörter): lange Pausen per silencedetect + `aselect` auf 0,42 s gekürzt, statt neu anzufragen → 77,9 s.
 - Rendern: etwa 50 Bilder pro Minute mit 4 Prozessen (Nebel und große Wasserflächen), 78 s ≈ 50 min, die ersten Minuten langsamer (jeder Prozess baut alle Welten).
 - ton.py: Pegelmesser mit `np.maximum(…, 0)` vor `sqrt`, sonst kommt bei leisen Stellen NaN heraus.
-
-## Quellen Folge 27
-- Baubeginn 5.1.1933, Eröffnung Mai 1937, Hauptspannweite 4.200 ft, Türme 746 ft über dem Wasser, 27.572 Drähte je Kabel, Kabel 36 3/8 in: goldengate.org/exhibits/facts-and-figures-about-the-bridge
-- Steg 1.100 ft vom Ufer, 1933 von einem Frachter gerammt, ein Sturm riss mehr als die Hälfte weg, Beton unter Wasser, 9,4 Mio. Gallonen abgepumpt („Badewanne“): goldengate.org/exhibits/a-bathtub-for-the-south-tower
-- Taucher bis 110 ft tief, Fenster bis 1 h 15 min, Sicherheitsnetz, 19 Gerettete („Halfway to Hell Club“): pbs.org/wgbh/americanexperience/features/goldengate-workers
-- Spinnen 6 Monate und 9 Tage, Räder hin und her, hydraulische Presse, 80.000 Meilen Draht (gut dreimal um die Erde): goldengate.org/exhibits/spinning-the-main-cables
-- Streichen läuft ständig, 28 Maler, Salz in der Luft: goldengate.org/bridge/bridge-maintenance/painting-the-bridge
-- Vereinfacht: Spinnrad größer gezeichnet, Fender-Oval ohne genaue Maße, Presse fährt im Modell auf dem Tisch, Arbeiter in echter Größe.

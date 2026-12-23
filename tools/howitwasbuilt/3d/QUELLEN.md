@@ -1,0 +1,22 @@
+# Quellen der 3D-Folgen (nicht im Lauf lesen, nur ergänzen)
+
+## Quellen Folge 25
+- Beginn 1881, über 22.000 Tote in der französischen Zeit, Übernahme 1904, Eröffnung 15.08.1914, See 26 m über dem Meer, etwa 200 Mio. Liter Süßwasser je Durchfahrt: en.wikipedia.org/wiki/Panama_Canal
+- Kammer 33,5 x 305 m nutzbar (320 m gesamt), Kanäle bis 6,7 m, 14 Querkanäle mit je 5 Öffnungen, Füllung durch Schwerkraft, schwerster Torflügel 662 t, hohl und schwimmfähig: en.wikipedia.org/wiki/Panama_Canal_locks, lindahall.org (The Land Divided, 08 Locks)
+- Aushub ging zum Gatún-Damm, Bucyrus-Dampfbagger, Gorgas und das Gelbfieber: pbs.org (American Experience, Creating the Canal)
+- 13.000 km: New York nach San Francisco, 7.872 Meilen (12.666 km) kürzer, gerundet: barefootpanama.com, erwin.bernhardt.net.nz (Panama Canal facts)
+- Vereinfacht: In der Schleusentreppe sind die Kammern kürzer gezeichnet (150 statt 305 m), der Damm ist steiler als in echt.
+
+## Quellen Folge 26
+- 125 Jahre Abkühlzeit bei einem Guss, Säulen in 5-ft-Lagen, 1-Zoll-Kühlrohre, Kälteanlage auf dem unteren Fangdamm, Kübel 4 und 8 cu yd, Seilbahnen, Verpressen der Fugen: usbr.gov/lc/hooverdam/History/essays/concrete.html
+- 4 Tunnel, 56 ft ausgebrochen, 50 ft (15 m) nach Auskleidung, zusammen fast 16.000 ft, Umleitung ab 14.11.1932: usbr.gov/lc/hooverdam/faqs/tunlfaqs.html
+- 221,4 m hoch, 200 m Fuß, über 937 km Kühlrohr, Kübel etwa 20 short tons voll, Übergabe 1.3.1936 mehr als zwei Jahre früh, Beton wird laut Kernproben von 1995 weiter langsam fester, Lake Mead größter Stausee der USA (voll): en.wikipedia.org/wiki/Hoover_Dam
+- Vereinfacht: Säulen 16 m statt bis 15 m, Kübel doppelt so groß gezeichnet, Seilbahn nur ein Seil, Kälteanlage neben dem Block statt am Fluss.
+
+## Quellen Folge 27
+- Baubeginn 5.1.1933, Eröffnung Mai 1937, Hauptspannweite 4.200 ft, Türme 746 ft über dem Wasser, 27.572 Drähte je Kabel, Kabel 36 3/8 in: goldengate.org/exhibits/facts-and-figures-about-the-bridge
+- Steg 1.100 ft vom Ufer, 1933 von einem Frachter gerammt, ein Sturm riss mehr als die Hälfte weg, Beton unter Wasser, 9,4 Mio. Gallonen abgepumpt („Badewanne“): goldengate.org/exhibits/a-bathtub-for-the-south-tower
+- Taucher bis 110 ft tief, Fenster bis 1 h 15 min, Sicherheitsnetz, 19 Gerettete („Halfway to Hell Club“): pbs.org/wgbh/americanexperience/features/goldengate-workers
+- Spinnen 6 Monate und 9 Tage, Räder hin und her, hydraulische Presse, 80.000 Meilen Draht (gut dreimal um die Erde): goldengate.org/exhibits/spinning-the-main-cables
+- Streichen läuft ständig, 28 Maler, Salz in der Luft: goldengate.org/bridge/bridge-maintenance/painting-the-bridge
+- Vereinfacht: Spinnrad größer gezeichnet, Fender-Oval ohne genaue Maße, Presse fährt im Modell auf dem Tisch, Arbeiter in echter Größe.
