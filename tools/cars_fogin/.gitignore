@@ -1,0 +1,8 @@
+frames/
+still_*.png
+part*.mp4
+parts.txt
+mix.wav
+render_*.log
+__pycache__/
+voice_raw*.wav
