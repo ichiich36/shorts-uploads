@@ -16,5 +16,5 @@ Erste Folge mit dem markenlosen SUV und Reifen-Close-ups. Neu in `tools/cars_loo
 | 60–64 s | Frage | Siedlung |
 | 64–69,9 s | Teaser Teil 27: Scheibe beschlägt, Follow | Cockpit |
 
-Stimme: Puck, ohne mitgelesene Anweisung; Pausen auf 0,22 s gekürzt, atempo 1.1.
-Bauen: `node tools/cars_look/render.mjs tools/cars_wintertires/shots.js tools/cars_wintertires/frames 0:2097 4`, `python3 sfx.py voice.mp3`, dann `python3 tools/build.py tools/cars_wintertires videos/HowCarsWork_Part26_WinterTires.mp4`.
+Neufassung 23.12.2026: Die erste Stimme las 18 s Regieanweisung mit vor. Jetzt beginnt sie mit „Same speed, same ice“. Dazu Limousine statt SUV, Dummies am Steuer, in der Werkstatt, beim Radwechsel und der Flieger bei der Frage; Teaser im Innenraum. Zeiten in der Tabelle haben sich verschoben, es gelten die `cuts` aus `shots.js`.
+Bauen: `node tools/cars_look/render.mjs tools/cars_wintertires/shots.js tools/cars_wintertires/frames 0:1905 4`, `python3 sfx.py voice.mp3`, dann `python3 tools/build.py tools/cars_wintertires videos/HowCarsWork_Part26_WinterTires.mp4`.

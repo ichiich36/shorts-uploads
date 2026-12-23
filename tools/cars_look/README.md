@@ -92,6 +92,7 @@ h.capeOn(false);                                       // im Auto den Umhang abn
 ```
 - **Normaler gelber Dummy** (`dummy`) = Fahrer und Helfer, er kommt in jeder Folge vor und trägt die Erklärung.
 - **Dazu pro Folge höchstens ein Kostüm**, abwechselnd: `armour` (rot-goldene Rüstung), `flyer` (blauer Anzug, roter Umhang), `nightowl` (Eule, bernsteinfarbene Augen, gut für Licht- und Nachtthemen). Er macht etwas, das zum Satz passt.
+- **Humor-Regel (Ali 23.12.2026 zur Nachteule mit der Taschenlampe: „richtig cool … das ist auch die Kreativität, die ich von dir erwarte, dass du einfach Batman als Lampenhalter nutzt“):** Das Kostüm steht nie nur da, sondern hat eine nützliche, überraschende Aufgabe in der Szene, möglichst eine banale für so eine Figur. Beispiele: Nachteule hält die Lampe, Flieger trägt das Ersatzrad, Rüstung dient als Wagenheber-Helfer, Riese hebt das Auto an. Der Sprecher erwähnt es nicht.
 - `giant` (grün, 2,55 m) ist der Gag: passt in kein Auto, also immer draußen, zum Beispiel hebt er das Auto an oder drückt es in die Federn. Höchstens jede dritte Folge.
 - Eigene Entwürfe. Keine Namen, Zeichen oder Farbmuster geschützter Figuren einbauen, auch nicht in Titel, Text oder Hashtags.
 - Die Kostüme sind auch für Flugzeuge und Vergleiche gedacht. Prüfstände: `demo/dummy_muster.js`, `demo/dummy_muster2.js`.

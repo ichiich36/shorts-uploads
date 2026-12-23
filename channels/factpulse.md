@@ -13,7 +13,7 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 > 3. **Immer Vollbild** 1080 × 1920, kein Rahmen, kein dunkelblauer Hintergrund (Ali 22.12.).
 > 4. **Auto:** Mittelklasse-Limousine ohne Marke (`limo.js`, Ali 23.12.). Das SUV ist abgelöst. Einmal pro Container `modell/limo.py` laufen lassen.
 > 5. **Close-ups:** mindestens 2 aufgeschnittene Bauteile mit bewegten Teilen pro Folge (Ali 22.12.).
-> 6. **Dummies:** Der gelbe Crashtest-Dummy fährt und hilft in jeder Folge. Dazu höchstens ein Kostüm (`dummy_kostueme.js`), der grüne Riese nur als seltener Gag draußen, höchstens jede dritte Folge. Der Sprechertext bleibt sachlich.
+> 6. **Dummies:** Der gelbe Crashtest-Dummy fährt und hilft in jeder Folge. Dazu höchstens ein Kostüm (`dummy_kostueme.js`), immer mit einer nützlichen, überraschenden Aufgabe (Nachteule als Lampenhalter), der grüne Riese nur als seltener Gag draußen, höchstens jede dritte Folge. Der Sprechertext bleibt sachlich.
 > 7. **Nacht, Schnee, Panne:** fertige Bausteine `nacht.js` und `panne.js`.
 > 8. Stimme, Länge, Serienplan, Fakten und Posten bleiben wie unten beschrieben. „Stil-Mix“ und Hinweise auf `tools/cars/render.py`, `cars_esp`, `cars_cold`, `cars_tpms` sind Archiv.
 
@@ -44,7 +44,7 @@ Die Regel „höchste ✓ + 1“ gilt wieder ab 23. Teil 18 lief am 16.12. (TikT
 
 **Teil 25 Why your tire light comes on in winter** gebaut 21.12. (`tools/cars_tpms/`, Stil-Mix: Frost-Auto + Rad-Schnitt mit TPMS-Sensor), Titel A, eingeplant **24.12.** TT/IG 18:38, YT 19:58. Nächster neuer Teil = 26 (Why winter tires stop so much shorter, im Video angekündigt), Vorlage tools/cars_wintertires (3D-Look).
 
-**Teil 26 Why winter tires stop so much shorter** gebaut 22.12. (`tools/cars_wintertires/`, erste Folge im 3D-Vollbild mit SUV ohne Marke, Reifen-Close-ups, neu `wheel({ sipes: 1 })`), Titel B, eingeplant **23.12.** TT/IG 18:38 (TikTok 6b2a6ada8c14d634a863b795 / Instagram 6b2a6ada3471993f9bff5074), **YouTube ausgesetzt** (YT-Slots bis 24.12. belegt, QUALITAET.md Punkt 7). Nächster neuer Teil = 27 (Why your windshield fogs up from the inside, im Video angekündigt; Teil 19 behandelte beschlagene Scheiben im alten Stil, also neuer Blickwinkel: Taupunkt, Lüftung, Klimaanlage), Vorlage tools/cars_wintertires. Stimme: Puck las diesmal keine Anweisung mit, war aber mit 85 s zu lang → Pausen auf 0,22 s gekürzt, atempo 1.1.
+**Teil 26 Why winter tires stop so much shorter** gebaut 22.12. (`tools/cars_wintertires/`, erste Folge im 3D-Vollbild mit SUV ohne Marke, Reifen-Close-ups, neu `wheel({ sipes: 1 })`), Titel B, eingeplant **23.12.** TT/IG 18:38 (TikTok 6b2a6ada8c14d634a863b795 / Instagram 6b2a6ada3471993f9bff5074), **YouTube ausgesetzt** (YT-Slots bis 24.12. belegt, QUALITAET.md Punkt 7). Nächster neuer Teil = 27 (Why your windshield fogs up from the inside, im Video angekündigt; Teil 19 behandelte beschlagene Scheiben im alten Stil, also neuer Blickwinkel: Taupunkt, Lüftung, Klimaanlage), Vorlage tools/cars_wintertires. **Neu gebaut 23.12.:** Die Stimme hatte 18 s Regieanweisung mitgelesen (deshalb die 85 s), jetzt abgeschnitten, dazu Limousine und Dummies. Seitdem Pflicht: `tools/stimme_pruefen.py`.
 
 ## Musik: KEINE (15.12.)
 Teil 14 wurde auf YouTube **weltweit gesperrt**: Content-ID-Anspruch „Ancient Monuments – LowMile“ (We Are Era Music AB) auf das Musikbett
