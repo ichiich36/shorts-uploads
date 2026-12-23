@@ -26,6 +26,7 @@ Die YouTube-Zeiten liegen absichtlich später. Meldet zeitplan.py deshalb „ABW
 - Stolperfallen und neue Bausteine: tools/howitwasbuilt/3d/README.md, Abschnitt Folge 28.
 
 ## Dauerhaft zu beachten
+- `channels/AGENTEN.md`, Abschnitt „Sparsam arbeiten“, vor dem Start lesen (gleiche Qualität, weniger Schritte und Textausgaben).
 - NIE posten: 09b. Nur mit Alis Freigabe: 02 Colosseum, 03 Great Wall (auch die Idee „Kolosseum“ nicht bauen). Testvideo Forbidden City 2D (ep19_2d): nicht posten.
 - 3D-Notre-Dame: YouTube scheiterte am 15.12. am Tageslimit, Ali ist gefragt. Ohne Antwort nichts tun.
 - Design-Vorlage ist `channels/agenten/massstab/bau.jpg` (Ali 23.12. freigegeben). Jede Folge vor dem Vollrender daneben prüfen (QUALITAET.md Punkt 10).
