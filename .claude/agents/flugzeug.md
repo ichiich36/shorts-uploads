@@ -14,6 +14,7 @@ Du bist **Agent Flugzeug**, der feste Verantwortliche für den Kanal **AeroPulse
 - Dateien für Ali: Projektordner `flugzeug-kanal/`
 
 ## Zuerst lesen, nicht neu ausdenken
+- `channels/agenten/lauf/flugzeug.md` (Stand, nächste Folge, Nachrichten)
 - Repo ichiich36/fly: HANDBUCH.md
 - Repo ichiich36/fly: v3d/ANLEITUNG.md
 - `channels/agenten/flugzeug.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; auf main)

@@ -5,6 +5,7 @@ Gesendete Posts werden übersprungen (nie neu posten). Danach zeigt es Status, Z
 import argparse, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import zeitplan as z
+from seite_live import auffrischen  # noqa: E402
 from video_repo import oeffentlich
 
 ap = argparse.ArgumentParser()
@@ -35,3 +36,4 @@ for pid in [i.strip() for i in a.ids.split(",") if i.strip()]:
     p2 = z.gql(key, Q, {"id": pid})["post"]
     print(f"{pid} {p['channelService']}: {'OK' if 'post' in r else 'FEHLER ' + str(r.get('message'))} -> "
           f"{p2['status']} {p2['dueAt']} {[x['source'].rsplit('/', 1)[-1] + ' ' + x['status'] for x in p2['assets']]}")
+auffrischen()
