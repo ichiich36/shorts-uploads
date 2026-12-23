@@ -17,6 +17,7 @@ Der Look, die Stimme und das Format jedes Kanals bleiben wie im Handbuch. Diese 
 ## 3. Ton
 - Die Stimme ist klar. Die Musik liegt deutlich darunter, etwa 15 bis 18 dB leiser als die Stimme.
 - **Pflicht vor dem Rendern und noch einmal am fertigen Video (seit 23.12.2026):** `python3 tools/stimme_pruefen.py <Datei> "<erste 2 bis 3 Sätze>"`. Die Aufnahme muss mit dem ersten Wort des Textes beginnen. KI-Stimmen lesen manchmal die Regieanweisung mit vor („Audio profile: confident …“), das ist in Teil 26 bei Autos bis ins fertige Video durchgerutscht. Bei FEHLER nie posten: Anfang abschneiden, `align.py` neu, neu prüfen. Nie die Pausen kürzen oder das Tempo erhöhen, nur weil eine Aufnahme zu lang ist, ohne vorher zu prüfen, ob zu viel darin gesprochen wird.
+- **Pflicht vor dem Mischen und noch einmal am fertigen Video (seit 23.12.2026):** `python3 tools/rauschen_pruefen.py <Stimme>`. KI-Stimmen hängen manchmal ein kurzes lautes Rauschen ans Ende (Autos Teil 27). Bei FEHLER in der Stimme nie posten: Ende mit `strip_tail()` aus `tools/cars_fogin/vo.py` abschneiden, neu mischen, neu prüfen. Meldet nur das fertige Video einen Fehler: nachsehen, ob dort ein gewollter lauter Effekt sitzt.
 - Übergänge haben Soundeffekte. Am Anfang und am Ende gibt es keine Stille.
 
 ## 4. Inhalt
@@ -71,7 +72,7 @@ Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild:
 | Kanal | Bild | Was gut ist und bleibt | Was bis zum Niveau von `autos.jpg` fehlt |
 |---|---|---|---|
 | Autos | `autos.jpg` | Limousine, Dummy, Straße | Gleiche Sorgfalt auch in Nahaufnahmen und in der Werkstatt |
-| Tech | `tech.jpg` (Filmstudio, Civic-Folge) | Kulissen, Dummies mit eigenen Aufgaben, Motor am Kran, gefüllter Vordergrund | **Jedes Video spielt in diesem Filmset (Ali, feste Regel)**, je Folge wechselt nur der Hintergrund (Wand, Leinwand, Tuch). Boden unter dem Motor nicht leer lassen |
+| Tech | `tech.jpg` (Filmstudio, Civic-Folge) | Kulissen, Dummies mit eigenen Aufgaben, Motor am Kran, gefüllter Vordergrund | Immer im Filmstudio; je Folge neue Kulisse im Hintergrund (Wand oder Leinwand) und neue Aufgaben, Boden unter dem Motor nicht leer lassen |
 | IT | `it.jpg` (Musterbild Phishing-Poststube, freigegeben 23.12.) | Neuer Raum je Folge, viele Requisiten, Nachtlicht mit Regen + warmer Lampe, Nahaufnahme mit feinen Details | Jede Folge auf diesem Niveau: eigener Raum, eigene Lichtstimmung, Boden vorne gefüllt |
 | Body | `body.jpg` (Teil 17) | Hautschnitt, Holz, Fell | Personen (Haut, Haare, Stoff) so fein wie das Gewebe, keine leeren Wände |
 | Bau | `bau-zu-leer.jpg` = **so nicht mehr** | Aufbau, Schnitt in Rot, Schrift | Wiese, Wasser, Beton und Tisch sind glatt und leer: Struktur, Pflanzen, Boote, Arbeiter, Werkzeug (3d/README.md „Mehr Details“) |
