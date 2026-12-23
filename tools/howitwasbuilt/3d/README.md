@@ -49,6 +49,8 @@ Kartenausschnitt: `node mkmap.mjs node_modules/world-atlas/land-10m.json map_lan
 - Quellen und Vereinfachungen je Folge: `QUELLEN.md` (nur beim Schreiben ergänzen, nicht lesen).
 
 ## Mehr Details, mehr Renderzeit (Ali 23.12.2026: „sehr leer und glatt … der Tisch fürs Erklären hat geruckelt“)
+
+**Design-Vorlage:** `channels/agenten/massstab/bau.jpg` (Ali 23.12.2026 freigegeben). Jede Folge daneben prüfen, siehe QUALITAET.md Punkt 10. Saubere Standbilder ohne Schrift: `SEITE='film.html?clean' node render.js <ordner> <zeiten>` (ep27/film.js).
 Renderzeit kostet keine Tokens. Lieber 90 min rendern als ein leeres Bild. Für jede Szene gilt:
 - **Kein Flackern:** Zwei Flächen nie auf dieselbe Höhe legen. Das gilt vor allem für Tisch und `stage(…, { floor })`: Tischplatte oben y 0, Boden tiefer (z. B. `floor: -3.2`), Tisch auf Beinen. Prüfen: 2 aufeinanderfolgende Bilder derselben Szene nebeneinander ansehen. Treppenmuster, die von Bild zu Bild springen, sind z-fighting.
 - **Struktur auf jedem großen Teil:** Stahl mit Rippen, Plattenfugen und Nieten (`towerGeo` in ep27), Beton mit Schalungsfugen (`CONC({ a: [.2, .2, .15, .7], sc: 4, bump: .5 })`), Gelände mit grober Körnung (`ground()` mit `sc: 6, bump: 1.0`), Holz in Planken mit Farbwechsel, Litzen mit Drahtrillen (`sc: .3, bump: .8`).
