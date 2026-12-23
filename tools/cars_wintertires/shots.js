@@ -105,9 +105,9 @@ const compound = { build() { const s = new THREE.Scene(); S.studio(s, [[5, 2.5, 
 
 // 4 · close-up: winter tread with thousands of sipes rolls over ice, the edges bite
 const NCH = 90;
-const sipes = { build() { const s = new THREE.Scene(), d = V(-0.55, 0.45, 0.70); S.sky(s, { ...WINTER, dir: d, env: 0.9 }); s.fog = new THREE.Fog(0xe6e2e6, 6, 60); sunLight(s, d, 0xffdcb0, 5.4, 1.2, V(0, 0, 0), 4096);
+const sipes = { build() { const s = new THREE.Scene(), d = V(0.80, 0.34, 0.42); S.sky(s, { ...WINTER, dir: d, env: 0.9 }); s.fog = new THREE.Fog(0xe6e2e6, 6, 60); sunLight(s, d, 0xffdcb0, 5.4, 1.2, V(0, 0, 0), 4096);
     const ice = floor(-30, 30, -6, 6, mat('asphalt_frost', { rep: 3.5, color: 0xd6e6f6, roughness: 0.3, roughnessMap: null })); s.add(ice); const bank = floor(-30, 30, -18, -1.6, mat('snow', { rep: 0.5, detile: true }), (x, z) => 0.05 + 0.12 * Math.exp(-Math.pow((z + 2.2) / 0.7, 2))); s.add(bank, firs([[-6, -9, 6], [-2.5, -11, 7], [1.5, -10, 6], [5, -12, 7], [9, -9.5, 6]], { snowy: 0.9 }));
-    const wh = wheel({ sipes: 1, rim: 0x9aa0a8 }); wh.group.position.y = R - 0.003; s.add(wh.group);
+    const wh = wheel({ sipes: 1, rim: 0x9aa0a8 }); wh.group.position.y = R - 0.003; wh.rubber.color.setRGB(1.25, 1.4, 1.7); s.add(wh.group);
     const ch = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.0035, 0), plain(0xe9f3ff, 0.2, 0, { transparent: true, opacity: 0.9 }), NCH); ch.frustumCulled = false; s.add(ch); const r = rng(4), P = [...Array(NCH)].map(() => [r(), r(), r(), r()]); return { s, wh, ch, P }; },
   draw(q, t) { const T = k => w('D', k), v = 0.25, x = v * (t - D0) - 0.4; q.wh.group.position.x = x; q.wh.spin.rotation.z = -(x + 0.4) / R;
     const kb = k01(t, T('bite') - 0.1, 0.3), m = new THREE.Matrix4(); q.P.forEach(([a, b, c, d], i) => { const u = ((t * 0.9 + a) % 1), sc = kb * (1 - u) * (0.6 + d); m.makeScale(sc, sc, sc); m.setPosition(x - 0.05 - 0.22 * u, 0.003 + 0.05 * u * (1 - u) * 4 * b, (c - 0.5) * 0.18); q.ch.setMatrixAt(i, m); }); q.ch.instanceMatrix.needsUpdate = true;
@@ -117,18 +117,18 @@ const sipes = { build() { const s = new THREE.Scene(), d = V(-0.55, 0.45, 0.70);
     O.chip('SIPES: 1,000s OF TINY SLITS', 490, 110, COL.cyan, k01(t, T('sipes') - 0.35), pop(t, T('sipes')), 40, z > 0.6 && o < 0.4 ? tp : null); O.chip('EDGES BITE INTO ICE', 490, 860, COL.green, kb, pop(t, T('bite')), 44); } };
 
 // 5 · close-up: tire cut open on fresh snow, the grooves fill with snow, snow grips snow
-const NSN = 700;
-const grooves = { build() { const s = new THREE.Scene(), d = V(-0.40, 0.55, 0.75); S.sky(s, { ...WINTER, dir: d, env: 0.9 }); s.fog = new THREE.Fog(0xe6e2e6, 6, 60); sunLight(s, d, 0xffdcb0, 5.0, 1.2, V(0, 0, 0), 4096);
+const NSN = 3600;
+const grooves = { build() { const s = new THREE.Scene(), d = V(0.62, 0.48, 0.58); S.sky(s, { ...WINTER, dir: d, env: 0.9 }); s.fog = new THREE.Fog(0xe6e2e6, 6, 60); sunLight(s, d, 0xffdcb0, 5.0, 1.2, V(0, 0, 0), 4096);
     const sn = floor(-30, 30, -8, 8, mat('snow', { rep: 0.6, detile: true, color: 0xf4f8ff }), (x, z) => 0.012 * Math.sin(x * 9 + z * 4) * 0.3); s.add(sn, firs([[-5, -9, 6], [-1.5, -11, 7], [2.5, -10, 6], [6, -12, 7]], { snowy: 1 }));
-    const wh = wheel({ cut: [Math.PI * 0.05, Math.PI * 0.45], sipes: 1, brake: false }); wh.group.position.y = R - 0.006; s.add(wh.group);
-    const sm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0034, 8, 6), new THREE.MeshStandardMaterial({ color: 0xf8fbff, roughness: 0.7, emissive: 0x6080a0, emissiveIntensity: 0.15 }), NSN); sm.frustumCulled = false; sm.castShadow = true; wh.spin.add(sm);
-    const r = rng(9), G = [-0.052, -0.018, 0.018, 0.052], P = [...Array(NSN)].map(() => [r() * Math.PI * 2, G[Math.floor(r() * 4)] + (r() - 0.5) * 0.006, R - 0.002 - 0.007 * r(), r()]); const fl = snowfall(260, [3, 2, 3], 0.014, 0.3); s.add(fl); return { s, wh, sm, P, fl }; },
+    const wh = wheel({ cut: [Math.PI * 0.05, Math.PI * 0.45], sipes: 1, brake: false }); wh.group.position.y = R - 0.006; wh.rubber.color.setRGB(1.25, 1.4, 1.7); s.add(wh.group);
+    const sm = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.0034, 1), new THREE.MeshStandardMaterial({ color: 0xf8fbff, roughness: 0.7, emissive: 0x6080a0, emissiveIntensity: 0.15 }), NSN); sm.frustumCulled = false; sm.castShadow = true; wh.spin.add(sm);
+    const r = rng(9), G = [-0.052, -0.018, 0.018, 0.052], P = [...Array(NSN)].map(() => [r() * Math.PI * 2, G[Math.floor(r() * 4)] + (r() - 0.5) * 0.006, R - 0.0045 - 0.005 * r(), r()]); const fl = snowfall(260, [3, 2, 3], 0.014, 0.3); s.add(fl); return { s, wh, sm, P, fl }; },
   draw(q, t) { const T = (k, n) => w('E', k, n), x = 0.18 * (t - E0); q.wh.group.position.x = x; q.wh.spin.rotation.z = -x / R; const fill = seg(t, T('fill') - 0.3, T('snow') + 0.6), m = new THREE.Matrix4(); q.fl.userData.update(t, V(x, 0, 0), 0.3);
-    q.P.forEach(([a, z, rr, d], i) => { const sc = d < fill ? 1 : 0; m.makeScale(sc, sc, sc); m.setPosition(Math.cos(a) * rr, Math.sin(a) * rr, z); q.sm.setMatrixAt(i, m); }); q.sm.instanceMatrix.needsUpdate = true;
+    q.P.forEach(([a, z, rr, d], i) => { const sc = d < fill && !(z > 0 && a > Math.PI * 0.05 && a < Math.PI * 0.45) ? 0.75 + 0.7 * ((i * 0.618) % 1) : 0; m.makeRotationZ(a + i).scale(V(sc, sc * 1.5, sc)); m.setPosition(Math.cos(a) * rr, Math.sin(a) * rr, z); q.sm.setMatrixAt(i, m); }); q.sm.instanceMatrix.needsUpdate = true;
     const gr = seg(t, T('nothing') - 0.3, T('grips') + 0.2); q.sm.material.emissive.set(0x6080a0).lerp(new THREE.Color(0xff8a2a), gr * (1 - seg(t, T('so') - 0.2, T('on'))) * 0.9); q.sm.material.emissiveIntensity = 0.15 + 0.45 * gr;
     const z = seg(t, T('grooves') - 0.4, T('fill') + 0.3), h = seg(t, T('so') - 0.3, T('on') + 0.3); let p = mixV(V(1.0, 0.55, 0.85), V(0.62, 0.22, 0.24), z), l = mixV(V(0.1, 0.25, 0), V(0.26, 0.10, 0.0), z); p = mixV(p, V(1.1, 0.6, 1.0), h); l = mixV(l, V(0.1, 0.22, 0), h);
     const off = V(x, 0, 0); look(p.add(off).add(drift(t, 0.3)), l.add(off), 34); shoot(q.s, { focus: p.distanceTo(l), blur: 9, aoR: 0.06, exposure: 1.25, bloom: 0.25, threshold: 1.6 });
-    const gp = O.at(q.wh.group, cam, V(Math.cos(-0.35) * (R - 0.004), Math.sin(-0.35) * (R - 0.004), 0.035)); O.chip('DEEP GROOVES', 300, 120, COL.white, k01(t, T('deep') - 0.1) * (1 - k01(t, T('nothing') - 0.3)), pop(t, T('grooves')), 40, z > 0.6 ? gp : null);
+    const gp = O.at(q.wh.group, cam, V(Math.cos(-0.35) * (R - 0.004), Math.sin(-0.35) * (R - 0.004), -0.018)); O.chip('DEEP GROOVES', 300, 120, COL.white, k01(t, T('deep') - 0.1) * (1 - k01(t, T('nothing') - 0.3)), pop(t, T('grooves')), 40, z > 0.6 ? gp : null);
     O.chip('FILL WITH SNOW', 700, 220, COL.cyan, k01(t, T('snow') - 0.2) * (1 - k01(t, T('nothing') - 0.3)), pop(t, T('snow')), 38);
     O.chip('SNOW GRIPS SNOW', 490, 860, COL.orange, k01(t, T('grips') - 0.2), pop(t, T('grips')), 46); O.chip('TIRE HOLDS ON ✓', 490, 120, COL.green, k01(t, T('holds') - 0.15), pop(t, T('holds')), 42); } };
 
