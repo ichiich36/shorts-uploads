@@ -30,7 +30,7 @@ def body(x, y, z):
     d = S(d, I(poly(y, z, MOUTH), .56-x), r=.006)                              # Grillmaul
     d = S(d, I(np.hypot(y-.625, z-.652)-.104, .640-x), r=.010)                 # Lampentopf
     for k in range(3): d = S(d, I(rect(y+(z-.65)*.12, z, .462+.026*k, .65, .006, .062-.006*k, .006), .735-x))      # Kiemen
-    d = S(d, I(poly(x, abs(y), GP)+.075, abs(y)-.72, slab(z, .34, 1.6)))            # Innenraum
+    d = S(d, I(poly(x, abs(y), GP)+.075, abs(y)-.72, x+.68, slab(z, .34, 1.6)))            # Innenraum
     d = S(d, I(slab(x, -.60, .56), y-.56, slab(z, .10, 1.2)))                   # Motorraum offen (Haube ist eigenes Teil)
     d = S(d, I(rect(y, z, 0, .725, .74, .135, .03), x+3.755), r=.01)            # Heckfeld vertieft
     return d
@@ -84,6 +84,8 @@ half('louvers', 'seam', lambda x, y, z: I(abs((x+2.115+.05*(z-1.1)) % .058-.029)
 seam(M, 'd1', S_b, [(-.735, .925), (-.735, .50), (-.76, .30)], W_); seam(M, 'd2', S_b, [(-2.03, .92), (-1.985, .62), (-1.90, .34), (-1.86, .30)], W_); seam(M, 'd3', S_b, [(-.76, .30), (-1.86, .30)], W_)
 seam(M, 'frontcap', S_b, [(.55, .82), (.50, .60), (.50, .50)], .0022)
 topz = lambda x, y: float(np.arange(1.0, .7, -.001)[np.argmax(base(np.full((1, 1, 1), x, F), np.full((1, 1, 1), y, F), np.arange(1.0, .7, -.001, dtype=F)[None, None])[0, 0] < 0)])
+# Gummidichtung am Rand des Motorraums: deckt die Schnittkante sauber ab, bei geschlossener Haube unsichtbar
+for nm, pts in (('bd1', [(x, 0.56) for x in np.linspace(-0.6, 0.56, 40)]), ('bd2', [(-0.6, y) for y in np.linspace(0, 0.56, 20)]), ('bd3', [(0.56, y) for y in np.linspace(0, 0.56, 20)])): ribbon(M, nm, [(x, y, topz(x, y)-.012) for x, y in pts], .0115, 'black')
 for nm, pts in (('hs1', [(x, .592) for x in np.linspace(-.66, .64, 40)]), ('hs2', [(.665-.03*(y/.59)**2+.0, y) for y in np.linspace(0, .592, 24)]), ('hs3', [(-.665+.0*y, y) for y in np.linspace(0, .592, 24)]), ('t1', [(x, .60) for x in np.linspace(-3.33, -3.72, 14)]), ('t2', [(-3.335, y) for y in np.linspace(0, .60, 20)])): ribbon(M, nm, [(x, y, topz(x, y)+.001) for x, y in pts], .0030, 'seam')
 half('handle', 'chrome', lambda x, y, z: U(box(x, y, z, (-1.82, .872, .835), (.085, .008, .012), .008), capsule(x, y, z, (-1.75, .85, .835), (-1.75, .872, .835), .012), capsule(x, y, z, (-1.89, .85, .835), (-1.89, .872, .835), .012)), ((-1.93, -1.72), (.83, .89), (.81, .86)), .003)
 half('mirror', 'chrome', lambda x, y, z: U(I(np.hypot(y-.90, z-1.02)-.058, slab(x, -.955, -.93), r=.01), capsule(x, y, z, (-.94, .90, .97), (-.93, .845, .925), .010), np.hypot(np.hypot(y-.90, z-1.02), np.maximum(x+.93, 0)*2)-.055), ((-.97, -.89), (.82, .97), (.91, 1.09)), .003)
