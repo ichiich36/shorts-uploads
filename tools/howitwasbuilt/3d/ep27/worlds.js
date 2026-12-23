@@ -145,6 +145,14 @@ export function fenderWorld(R, mood = 'day', z0 = -70) {
   const tug = (() => { const b = new Build(); b.add(box(3.4, 1.6, 8, .5), 0x23303a, 0, .2, 0); b.add(box(2.4, 1.5, 3, .2), 0xf2ead8, 0, 1.6, -.5); b.add(cyl(.4, .4, 2, 10), 0xc8553a, 0, 3, -.5); return b.mesh(M(0xffffff, { vc: true, rough: .6 })); })(); s.add(tug);
   const crew = Array.from({ length: 7 }, (_, i) => { const w = worker({ shirt: SHIRTS[i % 7], skin: SKINS[i % 5], s: .5 }); s.add(w); return w; });
   const rn = rain(1400, 160, 60, 160, 4); rn.position.set(0, -2, FZ * .55); s.add(rn);
+  // Ferne Kueste (Marin) am Horizont: Huegel mit Baeumen und Haeusern statt Meereskante
+  if (!cut) { const hF = (x, z) => { const k = cl((z - 296) / 70); return -3 + k * k * (34 + 22 * fbm(x / 40 + 3, z / 40)) + 6 * noise(x / 12, z / 12) * k; };
+    const colF = (c, x, z, h) => { const q = noise(x / 8, z / 8); if (h < 1) c.copy(sand).lerp(dry, q * .5); else c.copy(grass).lerp(dry, q * .5 + (h > 30 ? .25 : 0)); };
+    s.add(terrain({ x0: -170, x1: 170, z0: 292, z1: 430, nx: 170, nz: 70, base: -6, h: hF, col: colF, mat: ground(), side: rockSide() }));
+    const RM = seeded(31), mt = [], mh = [], mr = [], HC2 = [0xf3e6cf, 0xe9d3b0, 0xd9c7a8, 0xf0dccb, 0xcfd8d4, 0xe8c9b2];
+    for (let i = 0; i < 2600 && mt.length < 700; i++) { const x = (RM() - .5) * 330, z = 300 + RM() * 125, y = hF(x, z); if (y < 1.5 || (fbm(x / 25, z / 25) < .45 && RM() < .6)) continue; mt.push({ x, y: y - .3, z, s: .18 + RM() * .16 }); }
+    for (let i = 0; i < 1500 && mh.length < 110; i++) { const x = (RM() - .5) * 300, z = 302 + RM() * 40, y = hF(x, z); if (y < 1 || y > 14) continue; const w0 = 2 + RM() * 2, d0 = 2 + RM() * 2, h0 = 1.6 + RM() * 1.8, r = (RM() - .5) * .5; mh.push({ x, y: y + h0 / 2 - .2, z, s: [w0, h0, d0], r, c: HC2[i % 6] }); mr.push({ x, y: y + h0 - .2 + .45, z, s: [w0 * .62, .9, d0 * 1.05], r, c: RM() < .6 ? 0x8a4a3a : 0x5d6164 }); }
+    s.add(forest(mt, 1), inst(box(1, 1, 1, .04), M(0xffffff, { rough: .85, a: [.2, .2, .1, 0], sc: 2, bump: .2 }), mh), inst(cyl(.7, .7, 1, 3).rotateZ(Math.PI / 2).rotateX(Math.PI / 6), M(0xffffff, { rough: .8 }), mr)); }
   /** o: ring 0..1, inLv Wasser innen, pier 0..1, hit 0..1 (Frachter), storm 0..1, ship {x,z}, divers [...], blast, tide, boat, rain */
   s.userData.set = (t, o) => {
     const rt = mix(FLOOR - 1, 3, o.ring ?? 0), rh = rt - FLOOR + 2; ring.visible = (o.ring ?? 0) > 0; ring.scale.y = rh; ring.position.y = FLOOR - 2; rc.forEach(m => { m.visible = ring.visible; m.scale.y = rh; m.position.y = FLOOR - 2 + rh / 2; });
