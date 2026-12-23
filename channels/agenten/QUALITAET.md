@@ -63,3 +63,22 @@ Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild:
 - **Umgebung:** genauso sorgfältig wie das Hauptmotiv, mit Struktur am Boden, an Wänden und Dächern.
 - **Fertig ist es erst,** wenn das Standbild neben dem Vergleichsbild nicht leerer oder glatter wirkt. Fehlt am Ende etwas, kommt es unter „Offene Mängel“ und wird in der nächsten Folge zuerst behoben.
 - **Verbesserte Bausteine** kommen in den Werkzeug-Ordner des Kanals, damit die nächste Folge auf diesem Stand anfängt und nicht wieder von vorn.
+
+### Je Kanal: Bild ansehen und diese Lücken schließen (Bilder in `channels/agenten/massstab/`)
+| Kanal | Bild | Was gut ist und bleibt | Was bis zum Niveau von `autos.jpg` fehlt |
+|---|---|---|---|
+| Autos | `autos.jpg` | Limousine, Dummy, Straße | Gleiche Sorgfalt auch in Nahaufnahmen und in der Werkstatt |
+| Tech | `tech.jpg` (BMW-Folge) | Motor-Nahaufnahmen, Garage mit Gebrauchsspuren | Boden und Wände hinter den Autos füllen, keine leere untere Bildhälfte |
+| IT | `it.jpg` (IT 10) | Stein, Holz, Lampenlicht, voller Raum | Pro Folge neue Requisiten und eine andere Lichtstimmung |
+| Body | `body.jpg` (Teil 17) | Hautschnitt, Holz, Fell | Personen (Haut, Haare, Stoff) so fein wie das Gewebe, keine leeren Wände |
+| Bau | `bau-zu-leer.jpg` = **so nicht mehr** | Aufbau, Schnitt in Rot, Schrift | Wiese, Wasser, Beton und Tisch sind glatt und leer: Struktur, Pflanzen, Boote, Arbeiter, Werkzeug (3d/README.md „Mehr Details“) |
+| Flugzeug | `flugzeug-zu-leer.jpg` = **so nicht mehr** | Heller Tag, Lackierung, Schrift | Rumpf mit Blechfugen, Nieten, Türen, Klappen, Schmutz; Landschaft und Wolken mit Struktur; keine Einstellung nur mit Himmel; Flughafen mit Fahrzeugen, Markierungen und Personal |
+
+### Freigabe vor dem Einplanen (Pflicht, auch für frische Läufe)
+1. Vor dem Vollrender ein Prüfbild bauen: 6 Standbilder der neuen Folge oben, das Bild des Kanals und `autos.jpg` darunter. Ansehen.
+2. Für jedes der 6 Standbilder ja oder nein: Hat jede große Fläche Struktur? Sind Vordergrund und Hintergrund gefüllt? Ist das Hauptmotiv aus richtigen Teilen gebaut? Stimmen Maße und Schatten?
+3. Bei einem Nein nachbessern (Runden wie oben). Erst dann voll rendern.
+4. In der Nachricht an Ali das Prüfbild (nur die 6 neuen Standbilder) anhängen und die schwächste Stelle ehrlich nennen.
+5. Ist die neue Folge besser als das Bild des Kanals, das Bild durch die 6 neuen Standbilder ersetzen. So steigt der Maßstab, und „zu-leer“-Bilder verschwinden.
+
+Sparen darf ein Lauf beim Verlauf und beim Suchen, nie bei diesen Prüfrunden am Bild.
