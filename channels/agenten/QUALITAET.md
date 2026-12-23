@@ -1,6 +1,6 @@
 # Qualitäts-Standard für alle Kanal-Agenten (Ali 18.12.2026: „Mache alles 100x besser. Du hast die Erlaubnis, alles zu machen.“)
 
-Gilt für jedes Video, jeden Titel und jede Idee. Der tägliche Lauf arbeitet diese Liste **vor dem Hochladen** ab. Wenn ein Punkt nicht erfüllt ist, wird nachgebessert, höchstens 2 Runden. Danach wird trotzdem gepostet und der Mangel im Arbeitsblatt unter „Offene Mängel“ notiert.
+Gilt für jedes Video, jeden Titel und jede Idee. Der tägliche Lauf arbeitet diese Liste **vor dem Hochladen** ab. Wenn ein Punkt nicht erfüllt ist, wird nachgebessert, höchstens 2 Runden (für das Bild gilt Punkt 10). Danach wird trotzdem gepostet und der Mangel im Arbeitsblatt unter „Offene Mängel“ notiert.
 Der Look, die Stimme und das Format jedes Kanals bleiben wie im Handbuch. Diese Liste macht nur die Ausführung besser.
 
 ## 1. Hook (0 bis 1,5 s)
@@ -54,3 +54,12 @@ Gilt für alle Kanäle. Der Look jedes Kanals bleibt, er wird nur reicher.
 - **Ruhig bleiben:** Nichts ruckelt, flimmert oder springt, auch nicht Tisch, Boden und Hintergrund. Vor dem Vollrender 1 bis 2 Sekunden aus einer bewegten Szene mit voller Bildrate rendern und Bild für Bild ansehen.
 - **Prüfen:** Standbilder in voller Größe neben die letzte Folge legen. Wirkt eine Fläche glatt oder eine Ecke leer, vor dem Vollrender nachbessern.
 - **Sparsam bleibt es trotzdem:** Rendern kostet keine Tokens, neuer Code schon. Fertige Bausteine und Texturen wiederverwenden, neue als Baustein ablegen.
+
+## 10. Maßstab für jedes neue Video (Ali 23.12.2026: „alles detailliert und wie ich es haben wollte … ich will jetzt, dass alle Videos auf dem Niveau sind“)
+Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild: `channels/agenten/massstab/autos.jpg`. Gemeint ist der Grad an Details, nicht der Look: Jeder Kanal behält seinen eigenen.
+- **Vor dem Bauen** das Vergleichsbild ansehen, dazu Fotos oder Maße des echten Gegenstands suchen. Hauptmotiv mit echten Maßen und Proportionen bauen.
+- **So arbeiten:** Standbild rendern, in voller Größe ansehen, die drei schwächsten Stellen aufschreiben, beheben, neu rendern. Für das Bild gelten dabei mindestens 2 und höchstens 4 Runden (nicht die 2 Runden von oben). Jede Einstellung mindestens einmal groß ansehen, Nahaufnahmen zweimal.
+- **Hauptmotiv:** Teile passen sauber ineinander (Lampen, Fugen, Griffe), nichts schwebt, steckt ineinander oder sieht aufgeklebt aus. Glas, Metall, Lack, Gummi und Stoff sind klar zu unterscheiden.
+- **Umgebung:** genauso sorgfältig wie das Hauptmotiv, mit Struktur am Boden, an Wänden und Dächern.
+- **Fertig ist es erst,** wenn das Standbild neben dem Vergleichsbild nicht leerer oder glatter wirkt. Fehlt am Ende etwas, kommt es unter „Offene Mängel“ und wird in der nächsten Folge zuerst behoben.
+- **Verbesserte Bausteine** kommen in den Werkzeug-Ordner des Kanals, damit die nächste Folge auf diesem Stand anfängt und nicht wieder von vorn.

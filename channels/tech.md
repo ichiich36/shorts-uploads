@@ -1,6 +1,6 @@
 # TECH-KANAL = AUTOVERGLEICHE (ab 22.12.2026, gilt vor allem anderen in dieser Datei)
 
-> **23.12.2026 Ali, gilt für jedes neue Video: MEHR RENDERZEIT, MEHR DETAILS.** „Plane für alle Videos mehr Rendering-Zeit ein … also mehr Details und mehr Struktur und Textur reinbringen.“ Rendern darf doppelt so lange dauern wie bisher (auch 2 Stunden), ältere Zeitangaben sind keine Obergrenze. Pflichtliste: `channels/agenten/QUALITAET.md` Punkt 9.
+> **23.12.2026 Ali, gilt für jedes neue Video: MEHR RENDERZEIT, MEHR DETAILS.** „Plane für alle Videos mehr Rendering-Zeit ein … also mehr Details und mehr Struktur und Textur reinbringen.“ Rendern darf doppelt so lange dauern wie bisher (auch 2 Stunden), ältere Zeitangaben sind keine Obergrenze. Pflichtliste: `channels/agenten/QUALITAET.md` Punkt 9, Maßstab mit Vergleichsbild: Punkt 10.
 
 Ali 22.12.: „lade ab jetzt auf tech nicht mehr die jetztigen videos sondern die auto vergleich videos hoch. es ist perfekt geworden. nur motor ist sehr simple aufgebaut, kannst es so lassen, aber mache dann closeup vergleiche wo du es dann detalierter darstellst. kannst es wenn es gar nicht geht 2 d darstellen.“
 

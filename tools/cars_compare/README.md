@@ -1,6 +1,6 @@
 # Autovergleich mit erkennbaren Autos (Folge 1: Land Cruiser, von Ali am 22.12.2026 freigegeben, läuft auf dem Tech-Kanal)
 
-> **23.12.2026 Ali, gilt für jedes neue Video: MEHR RENDERZEIT, MEHR DETAILS.** „Plane für alle Videos mehr Rendering-Zeit ein … also mehr Details und mehr Struktur und Textur reinbringen.“ Rendern darf doppelt so lange dauern wie bisher (auch 2 Stunden), ältere Zeitangaben sind keine Obergrenze. Pflichtliste: `channels/agenten/QUALITAET.md` Punkt 9.
+> **23.12.2026 Ali, gilt für jedes neue Video: MEHR RENDERZEIT, MEHR DETAILS.** „Plane für alle Videos mehr Rendering-Zeit ein … also mehr Details und mehr Struktur und Textur reinbringen.“ Rendern darf doppelt so lange dauern wie bisher (auch 2 Stunden), ältere Zeitangaben sind keine Obergrenze. Pflichtliste: `channels/agenten/QUALITAET.md` Punkt 9, Maßstab mit Vergleichsbild: Punkt 10.
 
 Ali, 22.12.2026: Idee „Autovergleich“ (Toyota) wieder aufnehmen. Der erste Versuch scheiterte, weil man die Autos nicht erkannte.
 Beispiel: **Toyota Land Cruiser, 1960 (FJ40) gegen heute (Land Cruiser 250)**, 72 s, 12 Szenen, Stimme Gemini Charon (1 Anfrage).
