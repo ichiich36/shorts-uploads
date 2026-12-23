@@ -66,6 +66,8 @@ python3 ton.py ; python3 motor/ton.py
 
 ## Folge 2: Ford Mustang 1965 gegen heute
 
+**Seit 23.12.2026 im Filmset** (`folge()` mit `studio: { land: 'usa' }`), die neue Fassung bekommt die Stimme Schedar (Abschnitt Stimme) und ersetzt die Angaben zu Stimme und Einstellungen unten.
+
 Alles auf einer Zeitachse: `mustang.html` laedt `mustang/film.js` (14 Einstellungen in `SH`). Bauen:
 
 ```
@@ -173,7 +175,8 @@ Alles spielt in einem Filmstudio mit mehreren Ecken, Dummies arbeiten darin. Fre
 
 * cfg `studio: { land, szene }` in `folge()` waehlt `filmset.js`: `DES` = `strasse` (Laufband, geschobene Haeuser, bemalte Leinwand), `STU` = `werkstatt`, `SM` = `motor` (Buehne mit Portalkran und gruenem Riesen, Farbe ueber `w: ['alt' | 'neu' | 'beide']`). `szene` steht auf der Filmklappe.
 * `kran(E, t, t0, t1)` nach `inCar(...)`: Der gruene Riese rollt den Motor am Werkstattkran heran und laesst ihn bis `t1` in den Motorraum. Haube dafuer 72 Grad oeffnen, sonst schneidet die Kette hindurch. Dummy an der Haube bei x etwa 0,3 und z etwa -1,2 stellen, vorn rechts steht der Kran.
-* Gemalt sind bisher nur Motive fuer Japan (`MAL` in `filmset.js`). Fuer ein anderes Land neue Motive malen.
+* Hintergruende je Land stehen in der Tabelle `LAND` in `filmset.js` (bisher `jp` und `usa`), die gemalten Motive in `MAL`. Neues Land = neuer Eintrag mit eigenen Motiven.
+* Die Hallenwand steht bei 22 m. Kamera naeher als 22 m an der Mitte lassen, sonst steht sie ausserhalb und die Kulisse wird dunkel.
 * **Feste Regel (Ali, 23.12.2026): Jede Folge wird in diesem Filmset gedreht.** Das Set bleibt gleich, nur der Hintergrund wechselt: bemalte Leinwand, Werkstattwand und Tuch, passend zum Herkunftsland. Dazu kleine neue Aufgaben fuer die Dummies.
 * Einzelne Ecken ansehen: `filmset.html`, `window.shot(...)` in `filmset_probe.js`.
 * `cfg.atem: 0` schaltet die leise Kamerabewegung ab, die Standbilder in den Vergleichen verhindert.
