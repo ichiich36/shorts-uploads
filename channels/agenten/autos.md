@@ -11,7 +11,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
 - 23.12. Teil 27 Scheibe beschlägt: Ort Parkhaus-Deck, Morgendämmerung mit Regen und Neonröhren; Innenraum-Blick von der Rückbank, Scheibe beschlägt und wird freigeblasen, zwei aufgeschnittene Close-ups (Scheibe, Klimakasten), Gag Finger-Smiley.
-- 23.12. abends: ab **Teil 28** gilt die sportliche Limousine `sportlimo.js` mit der Seitenlinie einer E-Klasse, ohne Stern und Namen (Wunsch Ali), dazu die Strandpromenade `kueste.js`. Teil 25 bis 27 nicht mehr anfassen, gepostete Folgen nie neu bauen.
+- 23.12. abends: ab **Teil 28** gilt die sportliche Limousine `sportlimo.js` mit der Seitenlinie einer E-Klasse, ohne Stern und Namen (Wunsch Ali, von ihm am 23.12. freigegeben), dazu die Strandpromenade `kueste.js`. Teil 25 bis 27 nicht mehr anfassen, gepostete Folgen nie neu bauen.
 - 23.12. Neues Auto (Wunsch Ali): Limousine `limo.js` statt SUV ab Teil 27, dazu Kostüme `dummy_kostueme.js` und eine detailreichere Straße, alles in `tools/cars_look/README.md`.
 - 22.12. Teil 26 Winterreifen: erstmals SUV ohne Marke und zwei aufgeschnittene Reifen-Close-ups mit Lamellen und Schnee in den Rillen, Hook zeigt ab Bild 0 beide Autos beim Bremsen.
 - 22.12. Crashtest-Dummies (Wunsch Ali): Pflicht ab Teil 27, Baustein `tools/cars_look/dummy.js`, Posen und Sitzmaße in der README dort.
