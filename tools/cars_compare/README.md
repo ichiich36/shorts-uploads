@@ -157,6 +157,8 @@ Reihenfolge: G-Klasse (27.12.), Dodge Charger (28.12.), Toyota Supra (29.12.), F
 
 ## Folge 7: Mercedes G-Klasse, 1979 gegen heute (fuer den 27.12.2026, in Arbeit)
 
+Formen (Regel ab 23.12., gilt fuer alle neuen Autos): keine ebenen Platten. Seiten, Haube, Dach und Scheiben gewoelbt, Kanten mit Radius ab 40 mm, Teile mit weichem Uebergang angeformt, Fugen in eingezogenen Blechkanten, Lampen mit Reflektor und Riffelglas. Vor dem Film zuerst Bilder an Ali.
+
 * Autos: `/opt/b/bin/python gklasse.py alt; /opt/b/bin/python gklasse.py neu` -> `models/g79`, `models/g25` (eine Bauanleitung fuer beide), ansehen mit `look.js g79` und `g25`.
 * Daten 230 G (auto-data.net): 4.145 mm mit Ersatzrad, 1.700 x 1.985 mm, Radstand 2.400, 1.775 kg, 2.307 cm3, Vierzylinder, Vergaser, eine Nockenwelle, 2 Ventile je Zylinder, 90 hp, 167 Nm, 128 km/h. Allrad 1979: Hinterachse immer, Vorderachse waehrend der Fahrt zuschaltbar, kein Mitteldifferenzial (Mercedes-Benz Public Archive).
 * Daten AMG G 63 (auto-data.net): 4.873 x 1.984 x 1.971 mm, Radstand 2.890, 2.565 kg, 3.982 cm3 V8, zwei Turbos im V, 32 Ventile, 585 PS = 577 hp, 850 Nm, 4,4 s auf 100, 48-V-Startergenerator.

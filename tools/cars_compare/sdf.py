@@ -127,7 +127,7 @@ class Model:
     def ao(s, rays=40, dist=0.45):
         """Umgebungsverdeckung je Vertex mit Blender-BVH (weiche Schatten in Fugen, Radkaesten, unterm Auto)."""
         from mathutils.bvhtree import BVHTree; from mathutils import Vector
-        occ = [p for p in s.parts if p['mat'] not in ('glass', 'ghost') and not p['name'].startswith('_')]
+        occ = [p for p in s.parts if p['mat'] not in ('glass', 'glas_klar', 'ghost') and not p['name'].startswith('_')]
         o = 0; V = []; Fc = []
         for p in occ: V.append(p['v']); Fc.append(p['f']+o); o += len(p['v'])
         g = np.array([[-20, -20, 0], [20, -20, 0], [20, 20, 0], [-20, 20, 0]], F); V.append(g); Fc.append(np.array([[0, 1, 2], [0, 2, 3]])+o)
@@ -136,7 +136,7 @@ class Model:
         global _T, _D, _dist; _T, _D, _dist = T, D.tolist(), dist
         AV, AN, own = [], [], []
         for p in s.parts:      # Stuetzpunkte: pro 2-cm-Zelle und Normalenrichtung einer, danach weich interpoliert
-            if p['mat'] == 'glass': continue
+            if p['mat'] in ('glass', 'glas_klar'): continue
             k = np.column_stack([np.round(p['v']/.02), np.round(p['n']*1.8)]).astype(np.int32); _, i = np.unique(k, axis=0, return_index=True); AV.append(p['v'][i]); AN.append(p['n'][i]); own.append(len(i))
         AV, AN = np.vstack(AV), np.vstack(AN); idx = np.array_split(np.arange(len(AV)), 64)
         from multiprocessing import get_context
@@ -146,7 +146,7 @@ class Model:
         from scipy.spatial import cKDTree
         o = 0; it = iter(own)
         for p in s.parts:
-            if p['mat'] == 'glass': p['ao'] = np.ones(len(p['v']), F); continue
+            if p['mat'] in ('glass', 'glas_klar'): p['ao'] = np.ones(len(p['v']), F); continue
             m = next(it); v, n, a = AV[o:o+m], AN[o:o+m], R[o:o+m]; o += m; K = min(20, m)
             d, j = cKDTree(np.hstack([v, n*.12])).query(np.hstack([p['v'], p['n']*.12]), K); d, j = d.reshape(-1, K), j.reshape(-1, K); w = 1/(d+.012)**2; p['ao'] = ((a[j]*w).sum(1)/w.sum(1)).astype(F)
     def save(s, path):
