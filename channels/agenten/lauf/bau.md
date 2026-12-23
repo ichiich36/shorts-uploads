@@ -22,6 +22,7 @@ Die YouTube-Zeiten liegen absichtlich später. Meldet zeitplan.py deshalb „ABW
 - Reihenfolge, die gut lief: Skript und Stimme, `ep28/timing.py`, alle Welten, 4 Runden Standbilder mit `st4.sh`, Ruckeltest mit aufeinanderfolgenden Bildern, dann erst der Vollrender.
 - Der Vollrender dauerte 37 min für 75 s mit 4 Prozessen. Vor dem Start jede Szene auch am Anfang und am Ende ansehen, sonst muss man neu starten.
 - **Stimme in 3 bis 4 kurzen Stücken aufnehmen** (nicht 75 s am Stück), Pegel je Satz messen und mit `ep28/pegel.py` angleichen. In langen Aufnahmen wird Gemini leiser und kann atemlos klingen, das hat Ali beim Autovergleich gestört.
+- Vor dem Mischen `python3 tools/cars_compare/stimme_verlauf.py <aufnahme.wav>` laufen lassen (braucht praat-parselmouth, prüft Pegel, Tonhöhe, Tempo). Bei „DRIFT“ das Ende in kurzen Stücken neu aufnehmen. Folge 28 und 27: gleichmäßig. Folge 26 und 25 fallen durch, dort sinkt die Tonhöhe zum Ende (15 und 13 %), an ihren Posts nichts ohne Ali ändern.
 - Stolperfallen und neue Bausteine: tools/howitwasbuilt/3d/README.md, Abschnitt Folge 28.
 
 ## Dauerhaft zu beachten
