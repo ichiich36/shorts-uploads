@@ -37,7 +37,7 @@ def body(x, y, z):
     d = S(d, I(np.minimum(poly(ay(y), z, UP), poly(ay(y), z, LOWG)), .66-x, base(x, y, z)*0-1), r=.008)
     d = S(d, I(poly(ay(y), z, HL), .40-x, -(base(x, y, z)+.035)), r=.004)
     d = S(d, I(poly(ay(y), z, [(.70, .27, .02), (.80, .27, .02), (.835, .50, .03), (.735, .50, .03)]), .55-x, -(base(x, y, z)+.05)), r=.006)       # seitliche Luftschlitze
-    d = S(d, I(poly(x, abs(y), GP)+.075, abs(y)-.76, slab(z, .34, 1.6)))
+    d = S(d, I(poly(x, abs(y), GP)+.075, abs(y)-.76, x+.60, slab(z, .34, 1.6)))
     d = S(d, I(slab(x, -.50, .66), y-.60, slab(z, .10, 1.2)))
     d = S(d, I(rect(y, z, 0, .945, .86, .092, .03), x+3.60, -(base(x, y, z)+.030)), r=.006)                                                      # Heckband
     return d
@@ -80,6 +80,8 @@ half('glass', 'glass', lambda x, y, z: np.maximum(np.maximum(gh(x, y, z)+.008, -
 W_ = .0030; seam(M, 'd1', S_b, [(-.60, .985), (-.62, .55), (-.68, .24)], W_); seam(M, 'd2', S_b, [(-2.13, .995), (-2.10, .62), (-1.98, .26)], W_); seam(M, 'd3', S_b, [(-.68, .24), (-1.98, .26)], W_)
 seam(M, 'frontcap', S_b, [(.52, .84), (.46, .66)], .0024)
 topz = lambda x, y: float(np.arange(1.16, .7, -.001)[np.argmax(base(np.full((1, 1, 1), x, F), np.full((1, 1, 1), y, F), np.arange(1.16, .7, -.001, dtype=F)[None, None])[0, 0] < 0)])
+# Gummidichtung am Rand des Motorraums: deckt die Schnittkante sauber ab, bei geschlossener Haube unsichtbar
+for nm, pts in (('bd1', [(x, 0.6) for x in np.linspace(-0.5, 0.66, 40)]), ('bd2', [(-0.5, y) for y in np.linspace(0, 0.6, 20)]), ('bd3', [(0.66, y) for y in np.linspace(0, 0.6, 20)])): ribbon(M, nm, [(x, y, topz(x, y)-.012) for x, y in pts], .0115, 'black')
 for nm, pts in (('hs1', [(x, .66-.05*clip((x-.3)/.4, 0, 1)) for x in np.linspace(-.50, .70, 40)]), ('hs2', [(.80-.10*(y/.61)**2, y) for y in np.linspace(0, .61, 24)]), ('t1', [(x, .66) for x in np.linspace(-3.45, -3.70, 14)]), ('t2', [(-3.475+.05*(y/.66)**2, y) for y in np.linspace(0, .66, 20)])): ribbon(M, nm, [(x, y, topz(x, y)+.001) for x, y in pts], .0030, 'seam')
 half('handle', 'paint', lambda x, y, z: I(rect(x, z, -1.93, .875, .10, .018, .015), abs(base(x, y, z)-.004)-.010, .7-y, r=.004), ((-2.05, -1.82), (.85, .96), (.84, .91)), .0035)
 half('mirror', 'paint', lambda x, y, z: U(I(rect(y, z, .985, 1.085, .105, .060, .040), slab(x, -.86, -.70), r=.045), box(x, y, z, (-.80, .87, 1.035), (.03, .06, .012), .01)), ((-.90, -.66), (.80, 1.11), (1.0, 1.17)), .005)
