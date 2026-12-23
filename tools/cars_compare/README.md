@@ -161,7 +161,9 @@ Die Figur liegt in `../cars_look/dummy.js` (hier als Verknuepfung `dummy.js`). I
 ## Stimme (Ali, 23.12.2026: "8 finde ich super, die Stimme ist sauber und klar")
 
 * **Fuer alle Folgen: Gemini "Schedar" mit `gemini-3.1-flash-tts-preview`**, ruhiger Mann. Charon ist abgewaehlt, weil die Wortenden knarren.
-* Eine Aufnahme = ein Aufruf: `python3 stimme_gemini.py <folge> /tmp/roh.wav`, dann `python3 wortzeiten.py <folge> /tmp/roh.wav` (schreibt `voice.wav` und `zeiten.json`), `python3 <folge>/ton.py`, danach das Bild neu rendern. **Die Stimme nie strecken oder stauchen**, das hat Ali gestoert.
+* **Nie die ganze Folge in einem Aufruf aufnehmen.** Nach etwa 50 s wird die Stimme leiser und gepresster (Ali zum Golf, 23.12.2026: "als wuerde der Moderator keine Luft bekommen"; gemessen -5,3 dB am Ende, BMW -2,5 dB). `stimme_gemini.py` nimmt deshalb 3 kurze Bloecke auf, gleicht den Pegel an und setzt 0,62 s Pause dazwischen.
+* Pflicht danach: `python3 stimme_verlauf.py <folge>` muss "gleichmaessig" melden (Pegel hoechstens 2 dB, Tonhoehe hoechstens 8 %, Tempo hoechstens 12 % Unterschied zwischen Anfang und Ende).
+* Eine Folge = 3 Aufrufe: `python3 stimme_gemini.py <folge> /tmp/roh.wav`, dann `python3 wortzeiten.py <folge> /tmp/roh.wav` (schreibt `voice.wav` und `zeiten.json`), `python3 <folge>/ton.py`, danach das Bild neu rendern. **Die Stimme nie strecken oder stauchen**, das hat Ali gestoert.
 * Nur die Zwei-Sprecher-Form aus `stimme_gemini.py` funktioniert zuverlaessig, die Ein-Sprecher-Form lieferte bei diesem Modell keine Aufnahme.
 * Der Key hat je Modell 10 Aufrufe am Tag und wird auch vom Body-Kanal benutzt, auch fehlgeschlagene Aufrufe zaehlen. Neu gegen 9 Uhr Berlin.
 * Pruefen: `stimme_messen.py` (Knarren unter 26 %, HNR ueber 0,74), Abschrift gegen `script.json`, letztes Wort vollstaendig.
