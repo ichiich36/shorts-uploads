@@ -71,7 +71,7 @@ Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild:
 | Kanal | Bild | Was gut ist und bleibt | Was bis zum Niveau von `autos.jpg` fehlt |
 |---|---|---|---|
 | Autos | `autos.jpg` | Limousine, Dummy, Straße | Gleiche Sorgfalt auch in Nahaufnahmen und in der Werkstatt |
-| Tech | `tech.jpg` (Filmstudio, Civic-Folge) | Kulissen, Dummies mit eigenen Aufgaben, Motor am Kran, gefüllter Vordergrund | Je Folge neue Kulissen und neue Aufgaben, Boden unter dem Motor nicht leer lassen |
+| Tech | `tech.jpg` (Filmstudio, Civic-Folge) | Kulissen, Dummies mit eigenen Aufgaben, Motor am Kran, gefüllter Vordergrund | Immer im Filmstudio; je Folge neue Kulisse im Hintergrund (Wand oder Leinwand) und neue Aufgaben, Boden unter dem Motor nicht leer lassen |
 | IT | `it.jpg` (Musterbild Phishing-Poststube, freigegeben 23.12.) | Neuer Raum je Folge, viele Requisiten, Nachtlicht mit Regen + warmer Lampe, Nahaufnahme mit feinen Details | Jede Folge auf diesem Niveau: eigener Raum, eigene Lichtstimmung, Boden vorne gefüllt |
 | Body | `body.jpg` (Teil 17) | Hautschnitt, Holz, Fell | Personen (Haut, Haare, Stoff) so fein wie das Gewebe, keine leeren Wände |
 | Bau | `bau-zu-leer.jpg` = **so nicht mehr** | Aufbau, Schnitt in Rot, Schrift | Wiese, Wasser, Beton und Tisch sind glatt und leer: Struktur, Pflanzen, Boote, Arbeiter, Werkzeug (3d/README.md „Mehr Details“) |
