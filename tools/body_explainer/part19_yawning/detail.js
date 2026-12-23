@@ -20,10 +20,14 @@
       const tp = L.path(TT);
       L.solid(ctx, tp, { fill: L.grad(ctx, -300, 240, 300, 900, P.top), tex: 'fiber', ta: 0.22, ts: 0.7, shade: [P.top[2], 110, 0.6], lit: ['#FFF6DC', 50, 0.3] });
       ctx.save(); ctx.clip(tp);
-      for (let i = -40; i <= 40; i++) { const xx = i * 8.5; ctx.strokeStyle = i % 2 ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.10)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(xx + Math.sin(i) * 2, 230); ctx.quadraticCurveTo(xx * 1.06, 700, xx * 1.1, 1300); ctx.stroke(); }
-      // knit "v" stitches, tiny, in rows
-      ctx.strokeStyle = L.a(P.top[2], 0.18); ctx.lineWidth = 1.6;
-      for (let r = 0; r < 70; r++) for (let i = -38; i <= 38; i++) { const xx = i * 8.5 + (r % 2) * 0.5, yy = 250 + r * 14; ctx.beginPath(); ctx.moveTo(xx - 3, yy); ctx.lineTo(xx, yy + 6); ctx.lineTo(xx + 3, yy); ctx.stroke(); }
+      for (let i = -40; i <= 40; i++) { const xx = i * 8.5; ctx.strokeStyle = i % 2 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(xx + Math.sin(i) * 2, 230); ctx.quadraticCurveTo(xx * 1.06, 700, xx * 1.1, 1300); ctx.stroke(); }
+      // cable knit: four twisted ropes with seed stitch between them
+      for (const cxl of [-200, -70, 70, 200]) {
+        ctx.fillStyle = L.a(P.top[2], 0.16); ctx.fillRect(cxl - 34, 230, 68, 1100);
+        for (let r = 0; r < 30; r++) { const yy = 250 + r * 40; for (const [ph, col] of [[0, L.a(P.top[2], 0.55)], [1, L.a(P.top[2], 0.55)]]) { ctx.strokeStyle = col; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); const d = ph ? 1 : -1; ctx.moveTo(cxl + d * 16, yy); ctx.bezierCurveTo(cxl + d * 16, yy + 14, cxl - d * 16, yy + 26, cxl - d * 16, yy + 40); ctx.stroke(); ctx.strokeStyle = ph ? 'rgba(255,248,226,0.55)' : L.a(P.top[0], 0.9); ctx.lineWidth = 9; ctx.stroke(); } }
+        for (const sg of [-1, 1]) { ctx.strokeStyle = L.a(P.top[2], 0.45); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cxl + sg * 36, 230); ctx.lineTo(cxl + sg * 38, 1330); ctx.stroke(); }
+      }
+      for (let i = 0; i < 1600; i++) { const xx = (H2(seed + 40, i) - 0.5) * 660, yy = 240 + H2(seed + 41, i) * 1080; if ([-200, -70, 70, 200].some((c) => Math.abs(xx - c) < 40)) continue; ctx.fillStyle = i % 2 ? L.a(P.top[2], 0.28) : 'rgba(255,250,230,0.28)'; ctx.beginPath(); ctx.ellipse(xx, yy, 3.2, 2.2, 0, 0, TAU); ctx.fill(); }
       // folds: a dark crease with a lit lip beside it
       const folds = [[-250, 520, -150, 600, -90, 760], [250, 480, 160, 560, 120, 720], [-220, 900, -120, 960, -40, 1100], [230, 880, 140, 940, 60, 1080], [-60, 420, -20, 520, 10, 640]];
       for (const [a, b, c, d, e, f] of folds) { for (const [col, w, dx] of [[L.a(P.top[2], 0.16), 30, 0], [L.a(P.top[2], 0.28), 8, 0], ['rgba(255,246,220,0.22)', 14, 16]]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a + dx, b); ctx.quadraticCurveTo(c + dx, d, e + dx, f); ctx.stroke(); } }
@@ -64,7 +68,11 @@
     for (let i = 0; i < 30 * P.freck; i++) { const px = (H2(seed + 1, i) - 0.5) * 150, py = 0 + H2(seed + 1, i, 2) * 50; ctx.fillStyle = `rgba(150,82,52,${0.18 + H2(seed + 1, i, 3) * 0.2})`; ctx.beginPath(); ctx.arc(px, py, 2 + H2(seed + 1, i, 4) * 2.4, 0, TAU); ctx.fill(); }
     // soft planes: temples, under the cheekbones, jaw
     ctx.fillStyle = L.a(SKN[2], 0.16); for (const sg of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sg * 78, 70, 26, 50, sg * 0.3, 0, TAU); ctx.fill(); }
-    ctx.fillStyle = 'rgba(255,244,230,0.28)'; ctx.beginPath(); ctx.ellipse(-20, -90, 60, 24, -0.1, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(0, cy - 22, 26, 12, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,244,230,0.22)'; ctx.beginPath(); ctx.ellipse(0, cy - 22, 26, 12, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = L.grad(ctx, -110, 0, 110, 0, ['rgba(255,245,235,0.12)', 'rgba(0,0,0,0)', L.a(SKN[2], 0.32)]); ctx.fillRect(-120, -170, 240, 340);
+    ctx.fillStyle = L.rad(ctx, 0, -100, 160, [[0, L.a(HC[2], 0.30)], [0.5, L.a(HC[2], 0.12)], [1, 'rgba(0,0,0,0)']]); ctx.beginPath(); ctx.ellipse(0, -112, 150, 44, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = L.a(SKN[2], 0.16); ctx.lineWidth = 3; for (const sg of [-1, 1]) { ctx.beginPath(); ctx.arc(sg * 44, -2, 20, 0.6, Math.PI - 0.6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(sg * 26, 62); ctx.quadraticCurveTo(sg * (44 + k * 6), 86 + k * 10, sg * (36 + k * 14), 110 + k * 30); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(255,140,120,0.18)'; ctx.beginPath(); ctx.ellipse(4, 54, 16, 12, 0, 0, TAU); ctx.fill();
     if (P.beard) { for (let i = 0; i < 900; i++) { const a = H2(seed + 9, i) * Math.PI, r = 0.75 + H2(seed + 9, i, 2) * 0.25, bx = Math.cos(a) * jw * r, by = 40 + Math.sin(a) * (cy - 40) * r; ctx.fillStyle = 'rgba(30,22,20,0.35)'; ctx.fillRect(bx, by, 1.6, 2.6); } }
     ctx.restore();
     // ---- eyes ----
@@ -129,7 +137,7 @@
     // ---- front hair: a cap, then locks with uneven tips, then strands along the locks ----
     const cap = P.short ? [[-114, -40], [-126, -140], [-80, -218], [0, -240], [82, -218], [128, -140], [114, -40], [96, -130], [0, -160], [-96, -130]] : [[-118, -10], [-130, -130], [-96, -222], [-10, -256], [86, -230], [134, -140], [122, -20], [104, -70], [80, -150], [0, -172], [-84, -150], [-106, -60]];
     L.solid(ctx, cap, { fill: L.grad(ctx, -120, -250, 120, -40, HC), shade: [HC[2], 34, 0.5], lit: [P.hairHi, 18, 0.3] });
-    const NL = P.short ? 9 : 13, tipBase = P.short ? -118 : -84;
+    const NL = P.short ? 9 : 13, tipBase = P.short ? -112 : -74;
     const locks = [];
     for (let i = 0; i < NL; i++) {
       const u = i / (NL - 1), rx = lerp(-76, 70, u), side = Math.abs(u - 0.5) * 2, sweep = P.short ? 0.4 : 1;
@@ -299,6 +307,9 @@
     L.solid(ctx, [[600, 1000], [700, 970], [780, 965], [760, 1000], [660, 1030]].map(rotJ), { fill: L.grad(ctx, 600, 960, 780, 1030, ['#F49A9A', '#C85A62']) });
     // teeth
     ctx.fillStyle = '#FFFBF0'; for (let q = 0; q < 6; q++) { ctx.beginPath(); ctx.roundRect(700 + q * 15, mouthTop - 14, 13, 18, 3); ctx.fill(); const p = rotJ([700 + q * 15, 948]); ctx.beginPath(); ctx.roundRect(p[0], p[1] - 4, 13, 16, 3); ctx.fill(); }
+    // lips in profile
+    L.solid(ctx, [[790, mouthTop - 26], [812, mouthTop - 14], [806, mouthTop + 2], [786, mouthTop - 2]], { fill: L.grad(ctx, 786, 0, 812, 0, ['#E8968C', '#C46A66']) });
+    L.solid(ctx, [[786, 942], [808, 948], [804, 970], [784, 966]].map(rotJ), { fill: L.grad(ctx, 784, 0, 808, 0, ['#EBA29A', '#C8706A']) });
     // lower jaw bone
     L.solid(ctx, [[560, 880], [600, 900], [640, 1040], [770, 1046], [780, 1074], [700, 1086], [610, 1070], [570, 1000]].map(rotJ), { fill: L.grad(ctx, 560, 880, 780, 1080, ['#F6EAD2', '#D8C29C', '#A88A62']), shade: ['#7A6248', 14, 0.5] });
     // masseter: a red muscle with fibres from cheekbone to jaw angle, stretched by the yawn
