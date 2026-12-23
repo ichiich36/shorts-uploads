@@ -20,3 +20,11 @@
 - Spinnen 6 Monate und 9 Tage, Räder hin und her, hydraulische Presse, 80.000 Meilen Draht (gut dreimal um die Erde): goldengate.org/exhibits/spinning-the-main-cables
 - Streichen läuft ständig, 28 Maler, Salz in der Luft: goldengate.org/bridge/bridge-maintenance/painting-the-bridge
 - Vereinfacht: Spinnrad größer gezeichnet, Fender-Oval ohne genaue Maße, Presse fährt im Modell auf dem Tisch, Arbeiter in echter Größe.
+
+## Quellen Folge 28
+- 194 Pfähle, 1,5 m dick, rund 43 m tief, halten über Reibung, Grundwasser salziger als das Meer, Titannetz mit Schutzstrom, drei Flügel und Rücksprünge „confuse the wind“: Fachaufsatz bei global.ctbuh.org/resources/papers (Nr. 1326). Wikipedia nennt 192 Pfähle.
+- Schwacher Sandstein, 3 Tage je Geschoss, selbstkletternde Schalung: theconstructor.org/case-study/burj-khalifa-construction/62758
+- Spitze innen gebaut und über 200 m hochgedrückt, Fensterputzen: burjkhalifa.ae/en/the-tower/structures
+- 606 m Pumphöhe (Weltrekord 2008), Betonieren nachts mit Eis: putzmeister.com, en.wikipedia.org/wiki/Burj_Khalifa
+- 828 m, eröffnet 4.1.2010, 27 Rücksprünge, Spitze schwankt 1,5 m, bis 50 °C, 36 Leute und 3 bis 4 Monate: en.wikipedia.org/wiki/Burj_Khalifa
+- Vereinfacht: Schwanken und Eisstücke übertrieben, Stadt zusammengerückt und näher am Meer, Pfähle im Schnitt in einer Reihe, Hubpressen vereinfacht, Windkanal als Tischmodell.

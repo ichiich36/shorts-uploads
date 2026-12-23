@@ -75,3 +75,13 @@ Renderzeit kostet keine Tokens. Lieber 90 min rendern als ein leeres Bild. Für 
 - Stimme zu langsam (86 s für 224 Wörter): lange Pausen per silencedetect + `aselect` auf 0,42 s gekürzt, statt neu anzufragen → 77,9 s.
 - Rendern: etwa 50 Bilder pro Minute mit 4 Prozessen (Nebel und große Wasserflächen), 78 s ≈ 50 min, die ersten Minuten langsamer (jeder Prozess baut alle Welten).
 - ton.py: Pegelmesser mit `np.maximum(…, 0)` vor `sqrt`, sonst kommt bei leisen Stellen NaN heraus.
+
+## Folge 28 (Burj Khalifa) – was neu ist
+- `ep28/worlds.js`: `towerWorld(R, mood)` (Turm mit Stadt, Parameter `h` Bauhöhe, `clad` Fassade, `spire`, `lights`, `pump`, `fog`, `sway`; Stimmungen Tag, Dämmerung, Nacht), `pileWorld` (Baugrund im Schnitt mit Bohrgeräten), `iceWorld` (Mischer aufgeschnitten), `topWorld` (Kletterschalung), `windWorld(R, 'box'|'burj')` (berechnete Wirbelstraße), `spireWorld`, `facadeWorld`, `mapWorld`.
+- `ep28/timing.py`: genaue Wortzeiten per pocketsphinx (`pip install pocketsphinx`), keine Abschnitte mehr von Hand. Gesprochene Zahlen in `ANZ` auf die gezeigte Schreibweise abbilden. `ep28/kuerzen.py` kürzt zu lange Pausen.
+- `ep28/pegel.py`: Gemini wird in langen Aufnahmen immer leiser (hier 3 dB ab Satz 6). Das Skript hebt jeden Satz auf den gleichen Pegel, vor dem Mischen laufen lassen. Besser ab Folge 29: die Stimme in 3 bis 4 kurzen Stücken aufnehmen, weil Ali lange Aufnahmen am Ende atemlos fand (Thread Autovergleich, 23.12.).
+- `st4.sh`: Standbilder in 4 Prozessen, `bash st4.sh out.jpg <Spalten> <Breite> <Zeiten>`. `props.js`: `worker({ helm: 1, vest: 1 })` für moderne Baustellen (Helm, Warnweste).
+- Hohlkörper im Schnitt (Trommel, Rohre): Öffnungswinkel aller Schalen gleich, Inhalt braucht eine eigene Schnittfläche und ein Punktlicht innen, sonst bleibt er unsichtbar oder schwarz.
+- Rauch und Strömung: wenige Fäden sind unlesbar. 19 Fäden mit 330 Teilchen in 2 Lagen und steile Kamera zeigen die Wirbel klar.
+- Geometrien ohne Eckfarben nicht in ein Material mit `vertexColors` geben, sonst sind sie schwarz.
+- Fertige Bauwerke brauchen eine fertige Umgebung (Gärten, Straßen, See), nicht die Baustelle von vorher.
