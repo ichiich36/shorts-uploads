@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tauscht das Video eines noch nicht gesendeten Buffer-Posts (editPost), Zeit, Titel und Text bleiben.
+"""Tauscht das Video eines noch nicht gesendeten Buffer-Posts (editPost), Zeit, Titel und Text bleiben (außer mit --text-ersetzen).
 Aufruf: python3 tools/upload/buffer_swap_video.py --niche bau --video-url <Raw-URL> --ids id1,id2,id3
 Gesendete Posts werden übersprungen (nie neu posten). Danach zeigt es Status, Zeit und Dateiname je Post."""
 import argparse, json, os, sys
@@ -12,6 +12,7 @@ ap.add_argument("--niche", required=True)
 ap.add_argument("--video-url", required=True)
 ap.add_argument("--ids", required=True)
 ap.add_argument("--thumb-offset", type=int, default=4000)
+ap.add_argument("--text-ersetzen", nargs=2, metavar=("ALT", "NEU"), help="Stelle in der Beschreibung ersetzen; ohne Treffer wird abgebrochen")
 a = ap.parse_args()
 key = z.buffer_key(a.niche)[1]
 if not key:
@@ -24,6 +25,10 @@ for pid in [i.strip() for i in a.ids.split(",") if i.strip()]:
     if p["status"] != "scheduled":
         print(f"{pid} {p['channelService']}: Status {p['status']}, übersprungen")
         continue
+    if a.text_ersetzen:
+        if a.text_ersetzen[0] not in p["text"]:
+            raise SystemExit(f"{pid}: Text zum Ersetzen nicht gefunden, nichts geändert")
+        p["text"] = p["text"].replace(*a.text_ersetzen, 1)
     inp = {"id": pid, "assets": [{"video": {"url": a.video_url, "metadata": {"thumbnailOffset": a.thumb_offset}}}],
            "dueAt": p["dueAt"], "mode": "customScheduled", "schedulingType": "automatic", "text": p["text"]}
     r = z.gql(key, M, {"i": inp})["editPost"]

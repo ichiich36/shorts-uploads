@@ -13,7 +13,8 @@ render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 > 3. **Immer Vollbild** 1080 × 1920, kein Rahmen, kein dunkelblauer Hintergrund (Ali 22.12.).
 > 4. **Auto:** Mittelklasse-Limousine ohne Marke (`limo.js`, Ali 23.12.). Das SUV ist abgelöst. Einmal pro Container `modell/limo.py` laufen lassen.
 > 5. **Close-ups:** mindestens 2 aufgeschnittene Bauteile mit bewegten Teilen pro Folge (Ali 22.12.).
-> 6. **Dummies:** Der gelbe Crashtest-Dummy fährt und hilft in jeder Folge. Dazu höchstens ein Kostüm (`dummy_kostueme.js`), immer mit einer nützlichen, überraschenden Aufgabe (Nachteule als Lampenhalter), der grüne Riese nur als seltener Gag draußen, höchstens jede dritte Folge. Der Sprechertext bleibt sachlich.
+> 6. **Dummies:** Der gelbe Crashtest-Dummy ist die Person der Reihe und hilft oder fährt, wo es passt. Kostüme (`dummy_kostueme.js`) sind eine Möglichkeit, keine Pflicht und kein fester Gag, der grüne Riese bleibt selten. Der Sprechertext bleibt sachlich.
+> 6a. **Abwechslung (Ali 23.12.2026):** Ein Lob ist keine Vorlage. „Baue jetzt nicht alle Videos darauf auf … kannst weiterhin so kreativ sein, die Freiheit hast du.“ Ort, Tageszeit, Wetter, Licht und Ideen wechseln von Folge zu Folge. Die Schneenacht mit Mond, die Werkstatt und die Winterstraße sind Beispiele und nicht der Standard-Hintergrund. Vor dem Bauen die letzten 3 Folgen ansehen und bewusst etwas anderes wählen. Fest sind nur Auto, Grad an Details, Vollbild und Lesbarkeit.
 > 7. **Nacht, Schnee, Panne:** fertige Bausteine `nacht.js` und `panne.js`.
 > 8. Stimme, Länge, Serienplan, Fakten und Posten bleiben wie unten beschrieben. „Stil-Mix“ und Hinweise auf `tools/cars/render.py`, `cars_esp`, `cars_cold`, `cars_tpms` sind Archiv.
 

@@ -91,8 +91,8 @@ const h = flyer({ scale: 0.82 }); h.time = t; h.wind = 0.6; h.fly(t, { at: [0, 2
 h.capeOn(false);                                       // im Auto den Umhang abnehmen
 ```
 - **Normaler gelber Dummy** (`dummy`) = Fahrer und Helfer, er kommt in jeder Folge vor und trägt die Erklärung.
-- **Dazu pro Folge höchstens ein Kostüm**, abwechselnd: `armour` (rot-goldene Rüstung), `flyer` (blauer Anzug, roter Umhang), `nightowl` (Eule, bernsteinfarbene Augen, gut für Licht- und Nachtthemen). Er macht etwas, das zum Satz passt.
-- **Humor-Regel (Ali 23.12.2026 zur Nachteule mit der Taschenlampe: „richtig cool … das ist auch die Kreativität, die ich von dir erwarte, dass du einfach Batman als Lampenhalter nutzt“):** Das Kostüm steht nie nur da, sondern hat eine nützliche, überraschende Aufgabe in der Szene, möglichst eine banale für so eine Figur. Beispiele: Nachteule hält die Lampe, Flieger trägt das Ersatzrad, Rüstung dient als Wagenheber-Helfer, Riese hebt das Auto an. Der Sprecher erwähnt es nicht.
+- **Kostüme sind eine Möglichkeit, keine Pflicht.** Höchstens eines pro Folge und nicht in jeder: `armour` (rot-goldene Rüstung), `flyer` (blauer Anzug, roter Umhang), `nightowl` (Eule, bernsteinfarbene Augen), `giant`. Es passt zum Satz oder es bleibt weg.
+- **Humor (Ali 23.12.2026 zur Nachteule mit der Taschenlampe: „richtig cool … das ist auch die Kreativität, die ich von dir erwarte“):** Gelobt ist die eigene Idee, nicht dieser eine Witz. Wenn ein Kostüm vorkommt, hat es am besten eine nützliche, überraschende Aufgabe. Den gleichen Gag nicht wiederholen, jedes Mal etwas Neues erfinden, auch ganz ohne Kostüm. Der Sprecher erwähnt es nicht.
 - `giant` (grün, 2,55 m) ist der Gag: passt in kein Auto, also immer draußen, zum Beispiel hebt er das Auto an oder drückt es in die Federn. Höchstens jede dritte Folge.
 - Eigene Entwürfe. Keine Namen, Zeichen oder Farbmuster geschützter Figuren einbauen, auch nicht in Titel, Text oder Hashtags.
 - Die Kostüme sind auch für Flugzeuge und Vergleiche gedacht. Prüfstände: `demo/dummy_muster.js`, `demo/dummy_muster2.js`.
