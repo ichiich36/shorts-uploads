@@ -12,6 +12,9 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 | Body | pink | How Your Body Works (Tiny Tales) | täglich 19:31 (YouTube 19:51) | channels/body.md |
 | IT | grün | Lit Within (HD-Pixel-Look) | täglich 17:07 | channels/litwithin.md |
 
+## Frische Läufe (ab 23.12.2026)
+Bau und die Post-Kontrolle starten jeden Tag in einem neuen Thread und lesen ihren Stand aus `channels/agenten/lauf/`. Nachrichten für diese Läufe dort eintragen, nicht in den alten Thread schreiben (Regeln: `channels/agenten/lauf/README.md`).
+
 ## Videos für Buffer (ab 22.12.2026, Ali: „Extra-Repo nur für Videos“)
 shorts-uploads wird nach dem 27.12. privat, Buffer lädt aus dem öffentlichen Repo `ichiich36/shorts-videos`. Ablauf bleibt: Video nach `videos/` auf main,
 dann `tools/upload/buffer_post.py` mit der gewohnten shorts-uploads-Adresse; es kopiert das Video nach shorts-videos und schreibt die Adresse um.
@@ -21,7 +24,7 @@ In shorts-videos nur fertige Videos, nie Code, Texte oder Schlüssel; nichts lö
 ## Look ab 22.12.2026 (verbindlich, Ali: „poste ab jetzt immer die Videos so“)
 | Agent | Look | Wo steht es |
 |---|---|---|
-| Bau | 2D Look v3 (Baukasten lib/look, Niveau ep19_2d) | channels/howitwasbuilt.md oben, tools/howitwasbuilt/lib/look/README.md |
+| Bau | ab Folge 25: 3D „Lebendiges Museumsmodell“ | channels/howitwasbuilt.md oben, tools/howitwasbuilt/3d/README.md |
 | Autos | 3D-Look (cars_look), Vorlage Teil 25, Fullscreen | channels/factpulse.md oben, tools/cars_look/README.md |
 | Flugzeug | Tagesstil 3D (v3d/part14) | Repo fly: HANDBUCH.md oben, v3d/ANLEITUNG.md |
 | Tech | Ab 22.12. nur noch Autovergleiche (wie Land Cruiser 1960 vs. heute, 3D, Motor-Nahaufnahmen detaillierter) | Handbuch stellt der Tech-Thread um |

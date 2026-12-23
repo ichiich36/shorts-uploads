@@ -1,5 +1,7 @@
 # How It Was Built – Kanal-Handbuch (Bau-Kanal)
 
+> **23.12.2026 Ali, gilt für jedes neue Video: MEHR RENDERZEIT, MEHR DETAILS.** „Plane für alle Videos mehr Rendering-Zeit ein … also mehr Details und mehr Struktur und Textur reinbringen.“ Rendern darf doppelt so lange dauern wie bisher (auch 2 Stunden), ältere Zeitangaben sind keine Obergrenze. Pflichtliste: `channels/agenten/QUALITAET.md` Punkt 9.
+
 > **VERBINDLICH 3D, AB 22.12.2026 ab Folge 25 (Ali: „mache doch bau chanel in 3d, da jetzt opus 5.6 da ist. gib dein bestes. still kannst du frei entscheiden.“).** Neue Folgen entstehen im Stil „Lebendiges Museumsmodell“: aufgeschnittene 3D-Modelle mit echtem Licht, Wasser und kleinen Arbeitern. Ordner, Regeln und Ablauf: **`tools/howitwasbuilt/3d/README.md` (zuerst lesen)**, Vorlage zum Kopieren: `tools/howitwasbuilt/3d/ep25/` (Panamakanal). Skript, Stimme, Tonpegel, Zeitplan und Posten bleiben wie unten. Kein Karim in 3D. Der alte Ordner `v3d/` (Low Poly) bleibt Archiv. Die Blöcke zu 2D Look v3 darunter gelten nur noch für die schon fertigen Folgen 21 bis 24.
 > **Von Ali bestätigt am 22.12.2026 („ja, perfekt. so übernehmen“): alle neuen Folgen ab 25 in diesem 3D-Stil.**
 
