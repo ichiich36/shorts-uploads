@@ -15,6 +15,13 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 ## Frische Läufe (ab 23.12.2026)
 Bau, Autos, IT, Flugzeug und die Post-Kontrolle starten jeden Tag in einem neuen Thread und lesen ihren Stand aus `channels/agenten/lauf/`. Nachrichten für diese Läufe dort eintragen, nicht in den alten Thread schreiben (Regeln: `channels/agenten/lauf/README.md`).
 
+### Sparsam arbeiten (Ali 23.12.2026: weniger Verbrauch, gleiche Qualität)
+Jeder einzelne Schritt liest den ganzen bisherigen Verlauf neu. Gespart wird bei Schritten und Textausgaben, nie bei Prüfrunden, Details oder Renderzeit.
+- Zusammengehörige Befehle in einem Aufruf bündeln, alle Pflichtdateien am Anfang auf einmal lesen und danach nicht noch einmal.
+- Ausgaben kurz halten: Protokolle in eine Datei, davon nur die letzten Zeilen oder Fehler zeigen (`| tail -5`).
+- Standbilder erst als Kontaktbogen ansehen, dann nur auffällige Stellen und die Hauptmotive in voller Größe.
+- Beim Rendern lange Warteblöcke (etwa 9 min) statt vieler kurzer Abfragen, Checkliste nur bei echten Fortschritten ändern.
+
 ## Videos für Buffer (ab 22.12.2026, Ali: „Extra-Repo nur für Videos“)
 shorts-uploads wird nach dem 27.12. privat, Buffer lädt aus dem öffentlichen Repo `ichiich36/shorts-videos`. Ablauf bleibt: Video nach `videos/` auf main,
 dann `tools/upload/buffer_post.py` mit der gewohnten shorts-uploads-Adresse; es kopiert das Video nach shorts-videos und schreibt die Adresse um. Am Ende frischt es die Agenten-Seite auf (Zeile „Agenten-Seite: ok“), dafür ist nichts weiter zu tun. Wer Posts ohne `buffer_post.py` oder `buffer_swap_video.py` ändert, ruft danach `python3 tools/agenten/seite/build.py --live` auf.
