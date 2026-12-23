@@ -134,6 +134,20 @@ SEITE=mini.html node render.js <ordner> 0:2655
 * Daten: 1959 848 cm3, 34 PS, 3054 mm, rund 600 kg; F66 Cooper C 3876 mm, 1335 kg, 1499 cm3, 156 PS (Wikipedia Mark I Mini, auto-data.net, ultimatespecs, BMW ST1405).
 * In den Posttext "Not affiliated with MINI".
 
+## Folge 6: Honda Civic 1973 gegen heute (Hybrid)
+
+```
+python civic73.py; python civic25.py                       # Autos (Python mit bpy)
+python motoren_civic.py alt; python motoren_civic.py neu   # EB1 1,2 l, 2-Liter-Benziner
+python3 stimme_gemini.py civic /tmp/roh.wav; python3 wortzeiten.py civic /tmp/roh.wav; python3 civic/ton.py
+SEITE=civic.html node render.js <ordner> 0:<bilder>
+```
+
+* `motor/civic.js`: `vierGang` (vier Radpaare, blaue Schiebemuffen, Hebel mit H-Kulisse, Achsantrieb; Schaltplan als Liste `[Zeit, Gang]`) und `hybrid` (Generator gruen, Antriebsmotor orange, Kupplung rot; echte Uebersetzungen 2,231 / 0,805 / 4,438).
+* Erste Folge mit Ort und Garage aus Japan: cfg `ort: 'jp', garage: 'jp'`, die Seite braucht die Schriften aus `orte.html`. `inCar(..., 'links')` dreht einen Motor mit Riemen auf der linken Wagenseite.
+* Daten: 1973 1.170 cm3, 50 PS, 3.551 mm, rund 700 kg (timescolonist.com, global.honda, ultimatespecs); heute Hatchback Hybrid 179,0 in = 4.547 mm, 3.289 lb = 1.492 kg (edmunds.com), 1.993 cm3, zusammen 200 hp, Uebersetzungen (hondanews.com); Fahrmodi (global.honda e:HEV).
+* In den Posttext "Not affiliated with Honda".
+
 ## Crashtest-Dummy (Ali, 22.12.2026, Pflicht ab Folge 4)
 
 Die Figur liegt in `../cars_look/dummy.js` (hier als Verknuepfung `dummy.js`). In jeder Folge sitzt einer in jedem Auto am Steuer, dazu steht einer an der offenen Haube und zeigt auf das gemeinsame Detail. Reine Motor-Nahaufnahmen bleiben ohne Figur.
@@ -142,13 +156,16 @@ Die Figur liegt in `../cars_look/dummy.js` (hier als Verknuepfung `dummy.js`). I
 * Neben dem Auto: `mann('bend' | 'point' | 'stand' | 'kneel', t, { at, yaw, target, k })`. Steht er an der Haube, auf die Seite z < 0 stellen, die Kamera schaut von z > 0.
 * Er darf nichts verdecken, was gerade erklaert wird.
 
-## Stimme (Ali, 22.12.2026: "die Stimme ist richtig komisch ... undeutlich")
+## Stimme (Ali, 23.12.2026: "8 finde ich super, die Stimme ist sauber und klar")
 
-* **Endgueltig: Charon mit `gemini-3.8-flash-tts`** (Ali hat am 22.12. abends in der Hoerprobe die Stimme aus dem Land-Cruiser-Video gewaehlt, nicht Iapetus). Charon knarrt je nach Aufnahme unterschiedlich: 1 bis 2 Aufnahmen machen und mit `stimme_messen.py` pruefen. Land Cruiser hat 23,5 % Knarren und HNR 0,74, das ist das Ziel; ueber 30 % klang fuer Ali undeutlich. Nur reinen Text schicken, Stilhinweise liest das Modell mit vor.
-* `python3 ../vo.py <ENV-Key> Charon`, dann aus `tools/cars_compare`: `python3 wortzeiten.py <folge> <folge>/voice_raw.wav`. Das schreibt `voice.wav` und `zeiten.json` mit echten Wortzeiten, `zeiten.py` faellt weg.
-* Der Key hat 10 Aufrufe am Tag fuer `gemini-3.8-flash-tts` und wird auch vom Body-Kanal benutzt. Also keine Probenserien. Neu gegen 9 Uhr Berlin. `gemini-3.1-flash-tts-preview` klingt anders, nicht als Ersatz nehmen.
-* Mischung: `ton_ende.py` (`klar` hebt die Konsonanten, `fertig` bringt auf -14 LUFS). Kein `loudnorm` mehr, das hat stark begrenzt.
-* Stimme in einem fertigen Video tauschen, ohne neu zu rendern: `stimme_neu.py` (Aufnahme, Auswahl, Mischung, Pruefung), darin `stimme_tauschen.py`. Die Untertitel laufen dann im Schnitt 0,2 s vor, an einzelnen Stellen mehr.
+* **Fuer alle Folgen: Gemini "Schedar" mit `gemini-3.1-flash-tts-preview`**, ruhiger Mann. Charon ist abgewaehlt, weil die Wortenden knarren.
+* Eine Aufnahme = ein Aufruf: `python3 stimme_gemini.py <folge> /tmp/roh.wav`, dann `python3 wortzeiten.py <folge> /tmp/roh.wav` (schreibt `voice.wav` und `zeiten.json`), `python3 <folge>/ton.py`, danach das Bild neu rendern. **Die Stimme nie strecken oder stauchen**, das hat Ali gestoert.
+* Nur die Zwei-Sprecher-Form aus `stimme_gemini.py` funktioniert zuverlaessig, die Ein-Sprecher-Form lieferte bei diesem Modell keine Aufnahme.
+* Der Key hat je Modell 10 Aufrufe am Tag und wird auch vom Body-Kanal benutzt, auch fehlgeschlagene Aufrufe zaehlen. Neu gegen 9 Uhr Berlin.
+* Pruefen: `stimme_messen.py` (Knarren unter 26 %, HNR ueber 0,74), Abschrift gegen `script.json`, letztes Wort vollstaendig.
+* Mischung: `ton_ende.py` (`klar`, `fertig` auf -14 LUFS), kein `loudnorm`.
+* Ersatz ohne Tageslimit: `stimme_kokoro.py` (Kokoro, laeuft auf dem Rechner). Ali hat sie nicht gewaehlt.
+* Ueberholt: `stimme_neu.py`, `stimme_tauschen.py`, `../vo.py <Key> Charon` in den Folgen-Abschnitten oben.
 
 ## Orte und Garagen passend zum Auto (Ali, 22.12.2026)
 
