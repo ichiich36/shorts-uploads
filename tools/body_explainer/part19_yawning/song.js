@@ -42,32 +42,18 @@ for (const s of SCENES) {
 }
 
 // ---------- scene sounds (each one is an event in score.js) ----------
-const { hic, dome, spasm, snap, loop, trig, womb, record, why, next, m } = sc;
-const hicSfx = (t, pan = 0, g = 0.26) => { put(I.pop(1300, 11 + Math.round(t * 10)), t, g, pan, 0.1); put(I.thud(140, 0.04), t, g * 0.8, pan, 0.05); };
-hic.jerks.forEach((t, i) => hicSfx(t, i % 2 ? 0.3 : -0.3));
-put(blip(m('E6'), { dur: 0.2 }), hic.twitch, 0.13, 0, 0.3); put(I.ting(84), hic.num, 0.16, 0, 0.4);
-put(I.noiseSweep(1.2, 400, 2400, { q: 1, pink: true, seed: 92 }), dome.show - 0.4, 0.07, 0, 0.1);
-put(I.pop(800, 22), dome.name, 0.22, 0.2, 0.1); put(blip(m('G5'), { dur: 0.2, bend: 3 }), dome.dome, 0.14, 0, 0.2);
-put(I.noiseSweep(1.4, 2400, 500, { q: 1, pink: true, seed: 93 }), dome.pull, 0.06, 0, 0); put(I.ting(86), dome.breathe, 0.16, 0, 0.4);
-hicSfx(spasm.jerk, 0, 0.3); put(I.noiseSweep(0.8, 300, 3200, { q: 0.9, pink: true, seed: 94 }), spasm.gulp, 0.09, 0, 0.1);
-put(I.woodTick(1.8), spasm.fast, 0.22, 0.2, 0.05); hicSfx(spasm.jerk2, 0.2, 0.28);
-for (let k = 0; k < 6; k++) put(I.woodTick(1.6 + k * 0.05), snap.timer + k * 0.08, 0.1, -0.4 + k * 0.15, 0.05);
-put(I.pop(900, 31), snap.cords, 0.2, 0, 0.1); put(I.thud(120, 0.05), snap.slam, 0.32, 0, 0.1);
-hicSfx(snap.hic, -0.2, 0.3); hicSfx(snap.hic2, 0.2, 0.26);
-put(I.pop(700, 40), loop.show, 0.22, -0.2, 0.1); put(I.noiseSweep(1.4, 500, 2600, { q: 1, pink: true, seed: 95 }), loop.up, 0.06, 0, 0);
-put(blip(m('E6'), { dur: 0.15 }), loop.stem, 0.15, 0.3, 0.2); put(I.noiseSweep(1.2, 2600, 500, { q: 1, pink: true, seed: 96 }), loop.back, 0.06, 0, 0); put(I.ting(88), loop.back + 1.2, 0.16, 0, 0.4);
-trig.items.forEach((t, i) => { put(I.pop(800 + i * 120, 50 + i), t, 0.24, -0.3 + i * 0.2, 0.1); put(blip(PENTA[2 + i], { dur: 0.14 }), t + 0.1, 0.13, -0.3 + i * 0.2, 0.25); });
-put(I.noiseSweep(0.6, 800, 3000, { q: 1, pink: true, seed: 97 }), trig.items[2] + 0.2, 0.06, -0.2, 0);
-put(I.pop(700, 60), womb.show, 0.22, 0, 0.1); put(blip(m('C6'), { dur: 0.25 }), womb.birth, 0.13, 0, 0.3);
-put(I.noiseSweep(0.9, 1500, 600, { q: 1, pink: true, seed: 98 }), womb.screen, 0.05, 0, 0);
-womb.jerks.forEach((t, i) => put(I.pop(1500, 62 + i), t, 0.16, i % 2 ? 0.2 : -0.2, 0.1));
-for (let k = 0; k < 8; k++) put(I.woodTick(1.9), record.watch + k * 0.25, 0.09, 0, 0.05);
-put(I.ting(84), record.min, 0.15, -0.2, 0.4); put(I.pop(900, 70), record.man, 0.24, 0.2, 0.1);
-for (let k = 0; k < 8; k++) put(I.woodTick(1.5 + k * 0.05), record.years - 0.9 + k * 0.11, 0.1, 0.2, 0.05); put(I.thud(110, 0.05), record.years, 0.26, 0.2, 0.1);
-why.q && [0, 1, 2, 3, 4].forEach((i) => put(blip(PENTA[1 + i], { dur: 0.12, bend: 3 }), why.q + i * 0.12, 0.12, -0.4 + i * 0.2, 0.25));
-put(I.pop(800, 80), why.deb, 0.2, 0, 0.1); put(I.noiseSweep(1.0, 500, 2000, { q: 1, pink: true, seed: 99 }), why.left, 0.05, 0, 0);
-put(blip(m('A5'), { dur: 0.25 }), why.anc, 0.14, 0.2, 0.3);
-put(I.pop(900, 90), next.pop, 0.32, 0, 0.1); put(I.noiseSweep(1.4, 400, 1600, { q: 1, pink: true, seed: 100 }), next.yawn, 0.05, 0, 0.1);
+const { catch_, breath, stretch, cool, temp, size, womb, family, dogs, next, m } = sc;
+const sigh = (t, pan = 0, g = 0.06, d = 1.6) => put(I.noiseSweep(d, 500, 1400, { q: 1, pink: true, seed: 40 + Math.round(t) }), t, g, pan, 0.1);
+sigh(catch_.yawn, 0, 0.07, 2.0); put(I.ting(84), catch_.num, 0.15, 0, 0.4); put(I.pop(900, 11), catch_.friend, 0.22, -0.2, 0.1); put(blip(m('E6'), { dur: 0.2 }), catch_.catch2, 0.13, 0.2, 0.3);
+put(I.pop(700, 21), breath.jaw, 0.22, 0, 0.1); put(I.noiseSweep(3.0, 300, 1600, { q: 0.9, pink: true, seed: 22 }), breath.lungs, 0.06, 0, 0.1); put(I.ting(86), breath.peak, 0.15, 0, 0.4); put(I.noiseSweep(0.9, 1600, 400, { q: 1, pink: true, seed: 23 }), breath.out, 0.06, 0, 0);
+put(I.pop(800, 31), stretch.face, 0.2, -0.2, 0.1); put(I.woodTick(1.7), stretch.throat, 0.2, 0.2, 0.05); put(I.woodTick(1.9), stretch.chest, 0.2, 0, 0.05); put(I.pop(1600, 33), stretch.ear, 0.3, 0.4, 0.1); put(blip(m('G6'), { dur: 0.12, bend: 4 }), stretch.ear + 0.08, 0.12, 0.4, 0.2);
+put(I.ting(84), cool.idea, 0.15, 0, 0.4); put(I.noiseSweep(1.6, 2400, 700, { q: 1, pink: true, seed: 41 }), cool.air, 0.06, 0.3, 0); put(I.noiseSweep(1.4, 400, 1200, { q: 1, pink: true, seed: 42 }), cool.blood, 0.05, -0.3, 0);
+put(I.pop(800, 51), temp.split, 0.24, 0, 0.1); for (let k = 0; k < 4; k++) put(blip(PENTA[2 + k], { dur: 0.12 }), temp.cool + k * 0.5, 0.12, -0.4, 0.25); put(I.thud(120, 0.05), temp.hot, 0.24, 0.4, 0.1);
+size.items.forEach((t, i) => put(I.pop(1400 - i * 260, 60 + i), t, 0.24, -0.3 + i * 0.2, 0.1)); for (let k = 0; k < 4; k++) put(I.woodTick(1.5 + k * 0.1), size.bars + k * 0.12, 0.12, 0.2, 0.05);
+put(I.pop(700, 70), womb.show, 0.22, 0, 0.1); put(blip(m('C6'), { dur: 0.25 }), womb.weeks, 0.13, 0, 0.3); womb.yawns.forEach((t, i) => put(I.noiseSweep(1.0, 600, 1200, { q: 1, pink: true, seed: 72 + i }), t, 0.04, 0, 0.1));
+[family.a, family.b, family.c].forEach((t, i) => { sigh(t, -0.4 + i * 0.4, 0.05, 1.4); put(blip(PENTA[3 + i], { dur: 0.14 }), t, 0.12, -0.4 + i * 0.4, 0.25); }); put(I.woodTick(1.6), family.stranger, 0.16, 0, 0.05);
+put(I.pop(800, 80), dogs.show, 0.22, 0, 0.1); put(I.pop(1000, 81), dogs.chimp, 0.2, 0.3, 0.1); put(I.pop(1200, 82), dogs.chimp + 0.5, 0.2, 0.4, 0.1); sigh(dogs.owner, -0.3, 0.05, 1.4); put(I.noiseSweep(0.9, 900, 1800, { q: 1, pink: true, seed: 83 }), dogs.dog, 0.05, 0.3, 0.1); put(I.ting(88), dogs.dog + 0.9, 0.15, 0.3, 0.4);
+put(I.pop(900, 90), next.pop, 0.32, 0, 0.1); for (let k = 0; k < 10; k++) put(I.woodTick(2.0), next.shiver + k * 0.06, 0.06, (k % 2 ? 0.3 : -0.3), 0.03);
 put(I.ting(84), next.follow, 0.18, 0, 0.5);
 
 // ---------- voiceover (female, Gemini TTS Zephyr) with the music ducked under it ----------
