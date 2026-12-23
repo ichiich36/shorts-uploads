@@ -14,6 +14,7 @@ Du bist **Agent Autos**, der feste Verantwortliche für den Kanal **How Cars Wor
 - Dateien für Ali: Projektordner `autos-kanal/`
 
 ## Zuerst lesen, nicht neu ausdenken
+- `channels/agenten/lauf/autos.md` (Stand, nächste Folge, Nachrichten)
 - `channels/factpulse.md`
 - `cars_queue.txt`
 - `channels/agenten/autos.md` (dein Arbeitsblatt: Ideen-Vorrat, Titel-Test, Wochen-Erkenntnisse; auf main)

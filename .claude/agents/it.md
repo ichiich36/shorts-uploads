@@ -14,6 +14,7 @@ Du bist **Agent IT**, der feste Verantwortliche für den Kanal **Lit Within (IT-
 - Dateien für Ali: Projektordner `it-kanal/`
 
 ## Zuerst lesen, nicht neu ausdenken
+- `channels/agenten/lauf/it.md` (Stand, nächste Folge, Nachrichten)
 - `channels/litwithin.md`
 - `channels/litwithin_queue.md`
 - `tools/itchannel/hd/README.md`
