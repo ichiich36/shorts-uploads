@@ -71,7 +71,7 @@ Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild:
 | Kanal | Bild | Was gut ist und bleibt | Was bis zum Niveau von `autos.jpg` fehlt |
 |---|---|---|---|
 | Autos | `autos.jpg` | Limousine, Dummy, Straße | Gleiche Sorgfalt auch in Nahaufnahmen und in der Werkstatt |
-| Tech | `tech.jpg` (Filmstudio, Civic-Folge) | Kulissen, Dummies mit eigenen Aufgaben, Motor am Kran, gefüllter Vordergrund | Je Folge neue Kulissen und neue Aufgaben, Boden unter dem Motor nicht leer lassen |
+| Tech | `tech.jpg` (Filmstudio, Civic-Folge) | Kulissen, Dummies mit eigenen Aufgaben, Motor am Kran, gefüllter Vordergrund | **Jedes Video spielt in diesem Filmset (Ali, feste Regel)**, je Folge wechselt nur der Hintergrund (Wand, Leinwand, Tuch). Boden unter dem Motor nicht leer lassen |
 | IT | `it.jpg` (Musterbild Phishing-Poststube, freigegeben 23.12.) | Neuer Raum je Folge, viele Requisiten, Nachtlicht mit Regen + warmer Lampe, Nahaufnahme mit feinen Details | Jede Folge auf diesem Niveau: eigener Raum, eigene Lichtstimmung, Boden vorne gefüllt |
 | Body | `body.jpg` (Teil 17) | Hautschnitt, Holz, Fell | Personen (Haut, Haare, Stoff) so fein wie das Gewebe, keine leeren Wände |
 | Bau | `bau-zu-leer.jpg` = **so nicht mehr** | Aufbau, Schnitt in Rot, Schrift | Wiese, Wasser, Beton und Tisch sind glatt und leer: Struktur, Pflanzen, Boote, Arbeiter, Werkzeug (3d/README.md „Mehr Details“) |
@@ -89,7 +89,7 @@ Sparen darf ein Lauf beim Verlauf und beim Suchen, nie bei diesen Prüfrunden am
 ## 11. Abwechslung: Lob gibt das Niveau vor, nicht die Szene (Ali 23.12.2026)
 Ali: „baue jetzt nicht alle Videos darauf auf, weil ich dir Props gebe … wenn ich etwas als gut beschreibe, du es dann mit dem Gedanken nimmst: ‚ah, er findet es gut, ich baue die Videos nur noch in der Richtung oder behalte den Hintergrund für immer‘ … kannst weiterhin so kreativ sein, die Freiheit hast du.“
 - **Lob und Vergleichsbilder legen nur fest, wie gut es sein muss:** Details, Licht, Textur, Sorgfalt. Sie legen nie Ort, Hintergrund, Tageszeit, Wetter, Kamera, Requisiten oder Gag fest. Die Schneenacht mit Mond in `autos.jpg` ist ein Beispiel, kein Standard-Hintergrund. Dasselbe gilt für Poststube, Vorfeld und Hautschnitt.
-- **Fest bleibt nur, was Ali ausdrücklich als Regel gesagt hat:** Stimme, Format und Länge, der Stil des Kanals (z. B. Bau als Museumsmodell, IT als HD-Pixel, Flugzeug im Hellen), das Auto ohne Marke, die Crashtest-Dummies, die Karte beim Bau.
+- **Fest bleibt nur, was Ali ausdrücklich als Regel gesagt hat:** Stimme, Format und Länge, der Stil des Kanals (z. B. Bau als Museumsmodell, IT als HD-Pixel, Flugzeug im Hellen), das Auto ohne Marke, die Crashtest-Dummies, die Karte beim Bau, das Filmset bei Tech.
 - **Vor dem Bauen** die letzten 3 Folgen des Kanals ansehen und bewusst anders wählen: Ort und Hintergrund neu, dazu mindestens zwei von Tageszeit, Wetter oder Jahreszeit, Lichtstimmung, Kameraidee, Einstieg, Gag. Es muss zum Thema passen, nicht zufällig sein.
 - **Bausteine wiederverwenden ist richtig, ganze Kulissen nicht.** Auto, Figur, Material und Werkzeug ja. Dieselbe Straße, derselbe Raum oder dasselbe Vorfeld wie in der letzten Folge nein, außer der Inhalt verlangt es.
 - **Gags nicht wiederholen.** Ein gelobter Gag (Nachteule als Lampenhalter) zeigt die Art von Humor, die Ali mag. Die nächste Folge braucht eine neue Idee dieser Art.

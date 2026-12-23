@@ -169,18 +169,18 @@ Die Figur liegt in `../cars_look/dummy.js` (hier als Verknuepfung `dummy.js`). I
 
 ## Filmstudio (Ali, 23.12.2026: "nummer 5 ... alles in so filmset darstellen", ab Folge 6)
 
-Alles spielt in einem Filmstudio mit mehreren Kulissen, Dummies arbeiten darin. Freigegeben von Ali am 23.12.2026 ("perfekt. sieht super aus."). Vorlage: `channels/agenten/massstab/tech.jpg`, einzeln in `/mnt/project-files/autos-vergleich/filmstudio/`.
+Alles spielt in einem Filmstudio mit mehreren Ecken, Dummies arbeiten darin. Freigegeben von Ali am 23.12.2026 ("perfekt. sieht super aus."). Vorlage: `channels/agenten/massstab/tech.jpg`, einzeln in `/mnt/project-files/autos-vergleich/filmstudio/`.
 
 * cfg `studio: { land, szene }` in `folge()` waehlt `filmset.js`: `DES` = `strasse` (Laufband, geschobene Haeuser, bemalte Leinwand), `STU` = `werkstatt`, `SM` = `motor` (Buehne mit Portalkran und gruenem Riesen, Farbe ueber `w: ['alt' | 'neu' | 'beide']`). `szene` steht auf der Filmklappe.
 * `kran(E, t, t0, t1)` nach `inCar(...)`: Der gruene Riese rollt den Motor am Werkstattkran heran und laesst ihn bis `t1` in den Motorraum. Haube dafuer 72 Grad oeffnen, sonst schneidet die Kette hindurch. Dummy an der Haube bei x etwa 0,3 und z etwa -1,2 stellen, vorn rechts steht der Kran.
 * Gemalt sind bisher nur Motive fuer Japan (`MAL` in `filmset.js`). Fuer ein anderes Land neue Motive malen.
-* Jede Folge bekommt neue Aufgaben fuer die Dummies und andere Kulissen (`channels/agenten/QUALITAET.md` Punkt 11).
+* **Feste Regel (Ali, 23.12.2026): Jede Folge wird in diesem Filmset gedreht.** Das Set bleibt gleich, nur der Hintergrund wechselt: bemalte Leinwand, Werkstattwand und Tuch, passend zum Herkunftsland. Dazu kleine neue Aufgaben fuer die Dummies.
 * Einzelne Ecken ansehen: `filmset.html`, `window.shot(...)` in `filmset_probe.js`.
 * `cfg.atem: 0` schaltet die leise Kamerabewegung ab, die Standbilder in den Vergleichen verhindert.
 
 ## Orte und Garagen passend zum Auto (Ali, 22.12.2026)
 
-Tiefgarage und Palmenstrasse gefallen Ali nicht mehr. Golf, Mustang, BMW und Mini bleiben so, **ab der Folge fuer den 26.12.** gilt: Fahrt und Garage passen zum Herkunftsland, den Ort waehlt Claude.
+Tiefgarage und Palmenstrasse gefallen Ali nicht mehr. Golf, Mustang, BMW und Mini bleiben so, **ab der Folge fuer den 26.12.** gilt: Fahrt und Garage passen zum Herkunftsland, den Ort waehlt Claude. **Ueberholt durch das Filmstudio (oben):** Das Land zeigt sich jetzt nur auf Leinwand und Wand.
 
 * `orte.js`: `ort(R, 'de' | 'usa' | 'jp' | 'cn' | 'uk' | 'wueste')`, gleiche Schnittstelle wie `kueste()`. Gelaendewagen fahren in der Wueste (`wueste`).
 * `garage.js` mit `garage_land.js`: `garage(R, land, schrift, ortSzene)`. Durch das offene Tor sieht man den Ort, deshalb die Ort-Szene vor den Autos bauen und uebergeben.
