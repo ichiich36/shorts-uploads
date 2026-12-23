@@ -100,7 +100,9 @@ for a in CFG["agents"]:
                 m = re.search(r"\b(?:Part|Teil)\s+(\d+)", p["text"] or "", re.I)
                 # nach dem Text gruppieren: nach dem Senden liefert Buffer eigene Dateinamen statt der GitHub-URL
                 e = vids.setdefault(re.sub(r"\W+", "", p["text"] or "")[:60] or datei, {"p": m and int(m[1]), "n": {}, "i": "", "_u": ""})
-                if not e["i"] or "githubusercontent" in url:
+                # bei getauschten Fassungen (_v2) zählt die Datei des spätesten Posts
+                if not e["i"] or ("githubusercontent" in url and p["dueAt"] >= e.get("_d", "")):
+                    e["_d"] = p["dueAt"] if "githubusercontent" in url else ""
                     e.update(i=datei, _u=url, h=titel(datei) if "githubusercontent" in url else re.split(r"[.!?#]", p["text"] or "")[0][:60])
                 t = dt.datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TZ).strftime("%Y-%m-%dT%H:%M")
                 views = next((int(z["value"]) for z in p["metrics"] or [] if z["name"] in ("Views", "Video Views")), None)
@@ -118,7 +120,7 @@ for a in CFG["agents"]:
         if e["i"]:
             auftraege[e["i"]] = (e["i"], e["_u"], a["id"])
     for e in a["v"]:
-        del e["_u"], e["_z"]
+        del e["_u"], e["_z"], e["_d"]
     a["bild"] = bild("karte-" + a["id"], open(os.path.join(D, "karten", a["id"] + ".jpg"), "rb").read())
     a["ideen"] = [] if a.get("ideen_aus") else ideen(a["id"])
 
