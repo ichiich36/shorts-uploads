@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Stage, tallFov, V, clamp, ease, seg, lerp, rng, loadTextures, mat, plain, glow, floor, box, cyl, group, mesh, sunLight, spot, canvasTex } from '/tools/cars_look/stage.js';
 import { wheel, R } from '/tools/cars_look/wheel.js';
-import { loadSuv, suv as car } from '/tools/cars_look/suv.js';        // example car since 22.12.2026: SUV without a brand
+import { loadLimo, limo as car } from '/tools/cars_look/limo.js';        // example car since 23.12.2026: saloon without a brand (the posted episode still showed the SUV)
 import { street, forestRoad, workshop, snowfall, firs } from '/tools/cars_look/env.js';
 import { thermometer, cockpit, roller } from '/tools/cars_look/props.js';
 import { Overlay, COL, k01, pop } from '/tools/cars_look/overlay.js';
@@ -11,7 +11,7 @@ const W = 1080, H = 1920;
 const TL = (await (await fetch('/tools/cars_wintertires/timeline.json')).json()).words;
 const w = (s, k, n = 1) => TL.filter(x => x.seg === s && x.key === k)[n - 1].start;
 await Promise.all([800, 700, 600, 900].map(k => document.fonts.load(`${k} 40px Inter`)));
-await loadTextures('/tools/cars_look/tex'); await loadSuv();
+await loadTextures('/tools/cars_look/tex'); await loadLimo();
 const S = new Stage(W, H), O = new Overlay(W, H), cam = new THREE.PerspectiveCamera(34, W / H, 0.05, 900);
 const look = (p, l, fov = 34) => { cam.fov = tallFov(fov, W, H); cam.position.copy(p); cam.up.set(0, 1, 0); cam.lookAt(l); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); };
 const mixV = (a, b, u) => a.clone().lerp(b, u);
@@ -132,7 +132,7 @@ const test = { build: brakeScene,
     O.chip('WINTER', clamp(A[0], 150, 830), A[1] + 60, COL.green, kb, 0, 34); O.chip('ALL-SEASON', clamp(Bq[0], 150, 830), Bq[1] - 60, COL.red, kb, 0, 34); O.chip('20–30 % SHORTER', 490, 860, COL.yellow, k01(t, T('20') - 0.1), pop(t, T('percent')), 50); } };
 
 // 7 · steering: red SUV changes lane, blue SUV pushes straight on with its wheels turned
-const steer = { build() { const s = new THREE.Scene(), d = V(0.40, 0.42, 0.70); S.sky(s, { ...WINTER, dir: d, clouds: 0.35 }); s.fog = new THREE.Fog(0xe3e3e8, 30, 150); const sun = sunLight(s, d, 0xffd9b0, 5.0, 16, V(0, 0, 0), 4096); s.add(forestRoad({ x0: -40, x1: 140 }));
+const steer = { build() { const s = new THREE.Scene(), d = V(0.40, 0.42, 0.70); S.sky(s, { ...WINTER, dir: d, clouds: 0.35 }); s.fog = new THREE.Fog(0xe3e3e8, 30, 150); const sun = sunLight(s, d, 0xffd9b0, 5.0, 16, V(0, 0, 0), 4096); s.add(forestRoad({ x0: -40, x1: 140, open: true }));
     const sn = floor(-40, 140, -3.95, 3.95, mat('snow', { rep: 0.4, bump: 1, detile: true, color: 0xe2eaf4 })); sn.position.y = 0.006; s.add(sn);
     const a = car({ snow: 0.3 }), b = car({ snow: 0.3, paint: BLUE_CAR }); a.lights(3); b.lights(3); s.add(a.group, b.group); const fl = snowfall(500, [18, 8, 18], 0.03, 0.5); s.add(fl); const sp = [a, b].map(() => { const e = puffs(22, 0xf4f7fb); s.add(e); return e; }); return { s, sun, a, b, fl, sp }; },
   draw(q, t) { const T = k => w('G', k), tt = t - G0, v = 8, x = v * tt, st = seg(t, T('turns') - 0.3, T('point') + 0.4);

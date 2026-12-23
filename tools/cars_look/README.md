@@ -3,7 +3,7 @@
 > **23.12.2026 Ali, gilt für jedes neue Video: MEHR RENDERZEIT, MEHR DETAILS.** „Plane für alle Videos mehr Rendering-Zeit ein … also mehr Details und mehr Struktur und Textur reinbringen.“ Rendern darf doppelt so lange dauern wie bisher (auch 2 Stunden), ältere Zeitangaben sind keine Obergrenze. Pflichtliste: `channels/agenten/QUALITAET.md` Punkt 9, Maßstab mit Vergleichsbild: Punkt 10.
 
 Alles im Bild ist echtes 3D mit Textur, Licht, Schatten, Umgebung und Tiefenunschärfe. Nichts wird mehr flach auf Dunkelblau gezeichnet.
-**Immer Vollbild (Ali, 22.12.2026):** Die Szene füllt 1080 × 1920, kein eckiger Rahmen. Kopfzeile, Badge und Untertitel liegen direkt auf dem Bild. Vorlage für jede neue Folge: `tools/cars_tpms_neu/`.
+**Immer Vollbild (Ali, 22.12.2026):** Die Szene füllt 1080 × 1920, kein eckiger Rahmen. Kopfzeile, Badge und Untertitel liegen direkt auf dem Bild. Vorlage für jede neue Folge: `tools/cars_wintertires/` (lädt seit 23.12. die Limousine).
 
 | Datei | Inhalt |
 |---|---|
@@ -13,6 +13,8 @@ Alles im Bild ist echtes 3D mit Textur, Licht, Schatten, Umgebung und Tiefenunsc
 | `dummy_kostueme.js` | Kostüme für den Dummy (Ali 23.12.): `armour`, `giant`, `flyer`, `nightowl`, siehe Abschnitt „Kostüme“ |
 | `limo.js` | **Beispielauto seit 23.12.2026: Mittelklasse-Limousine ohne Marke.** `await loadLimo()`, dann `limo({paint, glass, snow, frost})`; gleiche Bedienung wie `suv.js`, dazu `blink(k)`, `steer(a)` |
 | `suv.js` | altes Beispielauto, höchstens noch als anderes Auto im Hintergrund. `await loadSuv()`, dann `suv({paint, snow, frost})`; `roll()`, `lights()`, `brake()`, `xray(0..1)`, `parts[...]`, `body` zum Nicken |
+| `nacht.js` | **Nacht und Schneefahrbahn:** `night()`, `roadSnow()`, `headlights()`, `beam()`, `exhaust()`, siehe „Nacht, Schnee, Panne“ |
+| `panne.js` | **Pannen-Werkzeug:** Wagenheber, Radkreuz, Kiste, Warndreieck, Laterne, Taschenlampe, Radmutter, Schraube im Reifen, Warnung im Cockpit |
 | `motor.js` | **Aufgeschnittene Motoren für Close-ups** (aus dem Land-Cruiser-Film): `await loadMotor('neu')`, dann `motor('neu', {scale})`; `update()`, `glow()`, `orbit()` |
 | `modell/` | `limo.py`, `suv.py`, `motoren.py` erzeugen die Modelle (`sdf.py`, `teile.py` = Baukasten, Kopie aus `tools/cars_compare`) |
 | `car.js` | altes rotes Auto, nicht mehr verwenden |
@@ -32,7 +34,7 @@ uv venv -p 3.13 /opt/b && uv pip install -p /opt/b/bin/python bpy==5.3.1 pillow 
 ```
 
 ## Neue Folge
-1. `cp -r tools/cars_tpms_neu tools/cars_<thema>`, darin Skript, Stimme und `align.py` wie im Handbuch. In `shots.js` den Pfad zu `timeline.json` anpassen.
+1. `cp -r tools/cars_wintertires tools/cars_<thema>`, darin Skript, Stimme und `align.py` wie im Handbuch. In `shots.js` den Pfad zu `timeline.json` anpassen.
 2. `shots.js`: pro Sprechabschnitt ein Shot `{ build(), draw(q, t) }`, unten in `CUTS` mit Startzeit. Alles hängt an Wortzeiten `w('B', 'cold')`.
 3. Fehlt ein Bauteil (Kolben, Lager, Pumpe …): in `props.js` oder eigener Datei hier bauen, damit es die nächste Folge auch hat.
 4. Standbilder: `node tools/cars_look/render.mjs tools/cars_<thema>/shots.js /tmp/s 1,5,9.5` und ansehen, mindestens 2 pro Shot.
@@ -49,6 +51,23 @@ uv venv -p 3.13 /opt/b && uv pip install -p /opt/b/bin/python bpy==5.3.1 pillow 
 - Motor: `e.update(winkel, { t, gas, turbo, spray, carb })`, Kurbelwinkel rund 7 rad pro Sekunde, Einspritzung in Zeitlupe mit 1,5. `glow`-Namen: crank rod piston ring cam camA camB push rocker vin vex spring gear chain vvt inj. `e.at(x, y, z)` gibt den Weltpunkt für Schild und Schärfe.
 - Kamera: `look(...orbit(e, x, y, z, azimut, höhe, abstand))`, alles in Motor-Metern, die Werte gelten also bei jedem `scale`. Gute Werte (Prüfstand `demo/motor.js`): ganzer Motor `0, .15, 0, 72, 12, 1.05`; Nockenwellen `.05, .31, 0, 62, 20, .50`; Ventile `.096, .25, .01, 80, 12, .34`; Turbo `0, .19, .20, 80, 10, .42`; Brennraum `.048, .205, 0, 84, 5, .28`. Alter Motor: Stoßstangen `.16, .30, .02, 60, 12, .62`; Vergaser `.012, .51, -.165, 90, 9, .40`.
 
+## Nacht, Schnee, Panne (aus dem Handbuch-Test vom 23.12.2026, Prüfstand `demo/nacht.js`)
+```js
+import { night, roadSnow, headlights, exhaust, beam } from '/tools/cars_look/nacht.js'; import { jack, wrench, lantern, flatScreen, screwIn } from '/tools/cars_look/panne.js';
+night(S, s); s.add(forestRoad());                      // Mond, Sterne, Dunst, Mondlicht. render(): exposure 1.25, bloom 0.45, threshold 1.3, vignette 0.32
+const road = roadSnow({ z: 1.9, walks: [[-2.6, 3.1, -11, 3.3]], bare: [1.45, 2.88, 0.62, 0.46] }); s.add(road.group);   // Spurrinnen, Fußspuren, zertretene Stelle; road.h(x, z) = Schneehöhe
+const l = headlights(c); l.on(1); l.blink(1); exhaust(c);   // echtes Licht auf der Straße; c.lights() allein lässt nur die Lampen glühen
+c.flat(0, 1, 0.012); screwIn(c, 0);                     // platter Reifen: 0 vorn rechts, 1 vorn links, 2 hinten rechts, 3 hinten links; Karosserie neigt sich mit. Danach kein c.roll()
+c.screen(flatScreen);                                   // Bildschirm im Auto, eigene Anzeige: c.screen((g, w, h) => …)
+const fl = snowfall(1500, [18, 7, 14], 0.026, 0.55, 0xa9bddc);   // nachts dunklere Flocken, sie nehmen kein Licht an
+```
+- Nachts immer 2 bis 3 warme Lichtquellen in der Szene (Laterne, Taschenlampe, Scheinwerfer), sonst wird das Auto schwarz. Leselampe im Auto: `PointLight` an `c.body`, Stärke 0.9.
+- Kamera im Innenraum: Dachschnee ausblenden, `c.body.children.forEach(m => { if (m.name === 'snow') m.visible = false; })`.
+- Platter Reifen nicht mit `sipes: 1` zusammen, und die Stelle davor mit `bare` freitreten, sonst verdeckt der Schnee ihn.
+- `kneel()` nimmt `hands: { R: { p }, L: { p } }`, wenn beide Hände ein Werkzeug halten sollen.
+- Steht die Kamera im Wald (z über 5), `forestRoad({ open: true })`, sonst hängen Äste vor dem Bild.
+- Vorschaubild statt Video: Prüfstand kopieren, `render.mjs … 0,1,2,3 4`, dann `ffmpeg -pattern_type glob -i 'ordner/*.jpg' -vf "tile=2x2:padding=16:color=white" -frames:v 1 bild.jpg`. Die Pflicht zu aufgeschnittenen Close-ups gilt nur für Folgen.
+
 ## Crashtest-Dummy (Ali, 22.12.2026: „Füge für beide Auto-Channels so Dummies ein, die zum Beispiel für Unfalltests benutzt werden“)
 In **jeder Folge** spielt der Dummy mit: Fährt das Auto oder sieht man in den Innenraum, sitzt einer am Steuer. Dazu mindestens eine Szene, in der einer neben dem Auto oder Bauteil etwas tut (zeigt, kniet am Reifen, beugt sich über den Motor, geht ins Bild). Er macht vor, worum es im Satz geht, und verdeckt das Bauteil nicht. Reine Bauteil-Close-ups bleiben ohne Figur. Eigene Figur, keine fremde nachbauen.
 ```js
@@ -63,7 +82,7 @@ w.bend(t, { at, yaw, target, k });  w.stand(t, { at, yaw, look });  w.walk(meter
 w.pose({ hip, yaw, lean, bend, twist, look, hands: { R, L }, feet: { R, L } });          // alles frei
 w.hold('R', werkzeug);                                // Gegenstand in die Hand, y-Achse läuft durch die Faust, dazu curl 0.8
 ```
-Die Figur schaut nach +x, rechts ist +z, `yaw` dreht um y. Nur von den Argumenten abhängig, kein Zufall, also in jeder Reihenfolge renderbar. Punkte gelten im Raum des Elternobjekts. Prüfstände: `demo/dummy.js` (alle Posen), `demo/dummy_auto.js` (SUV, Straße, Werkstatt), `demo/dummy_clip.js` (Bewegung).
+Die Figur schaut nach +x, rechts ist +z, `yaw` dreht um y. Nur von den Argumenten abhängig, kein Zufall, also in jeder Reihenfolge renderbar. Punkte gelten im Raum des Elternobjekts. Prüfstände: `demo/dummy.js` (alle Posen), `demo/limo_szenen.js` (Limousine, Straße), `demo/dummy_clip.js` (Bewegung).
 
 ### Kostüme (Ali, 23.12.2026: „die sehen super aus, kannst die einbauen“)
 ```js

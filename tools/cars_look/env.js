@@ -106,10 +106,10 @@ export function mailbox(snow = 1) {
   g.add(box(0.46, 0.14, 0.22, m, 0, 1.12, 0), b, box(0.02, 0.16, 0.05, plain(0xc02020, 0.5), 0.12, 1.24, 0.125)); if (snow) g.add(mesh(new RoundedBoxGeometry(0.44, 0.06, 0.17, 3, 0.028), plain(0xf5f8fd, 0.8), 0, 1.325, 0)); return shadowy(g);
 }
 // falling snow; call update(t, centre)
-export function snowfall(n = 700, size = [14, 7, 14], px = 0.03, speed = 0.8) {
+export function snowfall(n = 700, size = [14, 7, 14], px = 0.03, speed = 0.8, color = 0xffffff) {   // at night: color 0xa9bddc, the flakes take no light
   const p = new Float32Array(n * 3), r = rng(9), base = [...Array(n)].map(() => [r(), r(), r(), r()]);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-  const m = new THREE.PointsMaterial({ size: px, transparent: true, depthWrite: false, opacity: 0.85, color: 0xffffff, map: canvasTex(64, 64, (c) => { const q = c.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.45, 'rgba(255,255,255,.8)'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0, 0, 64, 64); }) });
+  const m = new THREE.PointsMaterial({ size: px, transparent: true, depthWrite: false, opacity: 0.85, color, map: canvasTex(64, 64, (c) => { const q = c.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.45, 'rgba(255,255,255,.8)'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0, 0, 64, 64); }) });
   const o = new THREE.Points(g, m); o.frustumCulled = false;
   o.userData.update = (t, c = V(0, 0, 0), wind = 0.25) => { base.forEach(([a, b, d, e], i) => { const w = q => ((q % 1) + 1) % 1; p[i * 3] = c.x + (w(a + (wind * t + 0.25 * Math.sin(t * 1.3 + e * 20)) / size[0] - c.x / size[0]) - 0.5) * size[0]; p[i * 3 + 1] = w(b - speed * (0.7 + 0.6 * e) * t / size[1]) * size[1]; p[i * 3 + 2] = c.z + (w(d + 0.2 * Math.sin(t + e * 30) / size[2] - c.z / size[2]) - 0.5) * size[2]; }); g.attributes.position.needsUpdate = true; };
   return o;

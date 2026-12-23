@@ -7,21 +7,21 @@
 Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md und
 render_part*_reference.py NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
 
-> **22.12. Ali: NEUER 3D-LOOK, Pflicht für jede neue Folge ab Teil 26** („Animation deutlich verbessern, Inhalt behalten“). Anleitung: **`tools/cars_look/README.md`**, Vorlage: **`tools/cars_tpms_neu/`** (Teil 25).
-> Jede Szene ist echtes 3D mit Ort, Licht, Schatten, Textur und Hintergrund. Keine flachen Zeichnungen auf Dunkelblau mehr, auch nicht für Zahlen und Karten.
-> Der Abschnitt „Stil-Mix“ und die Hinweise auf `tools/cars/render.py`, `cars_esp`, `cars_cold` und `cars_tpms` unten gelten nur noch als Archiv. Stimme, Länge, Serienplan, Fakten und Posten bleiben wie beschrieben. Das Rendern dauert rund 30 Minuten.
-> **22.12. Ali: IMMER VOLLBILD.** „Nicht mehr in so eckigen Box, sondern komplett Fullscreen. Ab jetzt alle Videos für Autokanal immer so.“ Die 3D-Szene füllt 1080 × 1920, kein Rahmen, kein dunkelblauer Hintergrund. Die Vorlage `tools/cars_tpms_neu/` ist fertig darauf umgebaut.
-> **22.12. Ali: Close-ups und Autos wie im Land-Cruiser-Video** („die Close-ups brauche ich für den Auto-Kanal, es muss da vorkommen, und die Autos sollen auch so aufgebaut sein“). In **jeder Folge** mindestens 2 aufgeschnittene Close-ups mit bewegten Teilen (`motor.js`, `wheel({cut})` oder neu gebautes Bauteil). Beispielauto im Verkehr ist das **Mittelklasse-SUV ohne Marke** (`suv.js`). Details: `tools/cars_look/README.md`, Abschnitt „Auto und Close-ups“.
-> **22.12. Ali: CRASHTEST-DUMMIES in jeder Folge ab Teil 27** („Füge für beide Auto-Channels so Dummies ein, die zum Beispiel für Unfalltests benutzt werden“). Gelber Dummy am Steuer, sobald das Auto fährt oder der Innenraum zu sehen ist, dazu mindestens eine Szene, in der einer am Auto oder Bauteil etwas tut. Baustein `tools/cars_look/dummy.js`, Anleitung im Abschnitt „Crashtest-Dummy“ in `tools/cars_look/README.md`.
-> **23.12. Ali: NEUES AUTO, das SUV ist abgelöst** („der SUV sieht nicht gut aus, zu wenige Details“). Beispielauto ab Teil 27 ist die **Mittelklasse-Limousine ohne Marke** (`tools/cars_look/limo.js`). Wo oben oder unten SUV steht, gilt die Limousine. Vorher einmal pro Container `modell/limo.py` laufen lassen.
-> **23.12. Ali: DESIGN-VORLAGE freigegeben:** `channels/agenten/massstab/autos.jpg`. Jede neue Folge ab Teil 27 richtet sich nach diesem Bild (Auto, Dummies, Straße, Licht, Detailgrad). Vor dem Bauen ansehen, vor dem Vollrender die eigenen Standbilder daneben legen.
-> **23.12. Ali: DUMMY-KOSTÜME eingebaut** (`tools/cars_look/dummy_kostueme.js`). Der normale gelbe Dummy fährt und hilft in jeder Folge, dazu höchstens ein Kostüm pro Folge, der grüne Riese nur als seltener Gag draußen. Regeln: README dort, Abschnitt „Kostüme“.
+> ## Gültige Regeln für jede neue Folge ab Teil 27 (Stand 23.12.2026, geht vor allem weiter unten)
+> 1. **Design-Vorlage:** `channels/agenten/massstab/autos.jpg` (von Ali freigegeben). Vor dem Bauen ansehen, vor dem Vollrender die eigenen Standbilder daneben legen. Arbeitsweise: `channels/agenten/QUALITAET.md` Punkt 9 und 10.
+> 2. **Anleitung:** `tools/cars_look/README.md`, **Kopiervorlage:** `tools/cars_wintertires/`. Alles ist echtes 3D mit Ort, Licht, Schatten, Textur und Hintergrund, keine flachen Zeichnungen.
+> 3. **Immer Vollbild** 1080 × 1920, kein Rahmen, kein dunkelblauer Hintergrund (Ali 22.12.).
+> 4. **Auto:** Mittelklasse-Limousine ohne Marke (`limo.js`, Ali 23.12.). Das SUV ist abgelöst. Einmal pro Container `modell/limo.py` laufen lassen.
+> 5. **Close-ups:** mindestens 2 aufgeschnittene Bauteile mit bewegten Teilen pro Folge (Ali 22.12.).
+> 6. **Dummies:** Der gelbe Crashtest-Dummy fährt und hilft in jeder Folge. Dazu höchstens ein Kostüm (`dummy_kostueme.js`), der grüne Riese nur als seltener Gag draußen, höchstens jede dritte Folge. Der Sprechertext bleibt sachlich.
+> 7. **Nacht, Schnee, Panne:** fertige Bausteine `nacht.js` und `panne.js`.
+> 8. Stimme, Länge, Serienplan, Fakten und Posten bleiben wie unten beschrieben. „Stil-Mix“ und Hinweise auf `tools/cars/render.py`, `cars_esp`, `cars_cold`, `cars_tpms` sind Archiv.
 
-> **14.12. Ali:** Der neue Blueprint/Bilderbuch-Stil passt bei Autos NICHT („scheint nicht so gut zu sein“). Autos bleibt im **alten Design** (`tools/cars/render.py`).
-> Stimme aber **Gemini TTS Puck** mit Key `GEMINI_KEY_ATUO_DMAX`, **kein ElevenLabs mehr**. `tools/cars_explainer/` ist nur Archiv (Probe).
+> **14.12. Ali:** Der Blueprint/Bilderbuch-Stil passt bei Autos NICHT.
+> Stimme: **Gemini TTS Puck** mit Key `GEMINI_KEY_ATUO_DMAX`, **kein ElevenLabs mehr**. `tools/cars_explainer/` ist nur Archiv (Probe).
 
 ## Kanal
-- Konto dmax04105@gmail.com. Englisch, professionell, keine Gags. Serie, jede Folge alleine verständlich.
+- Konto dmax04105@gmail.com. Englisch, professionell, keine Gags im Sprechertext. Serie, jede Folge alleine verständlich.
 - Rhythmus: **täglich** 18:38 Berlin (geplante Aufgabe „Autos“, Ali 11.12.: jeder Kanal postet jeden Tag). Genau 1 Teil pro Tag.
 - Stimme: **Gemini TTS, Stimme Puck**, Modell `gemini-3.8-flash-tts` (Kontingent leer → `gemini-3.1-flash-tts-preview`), Key `GEMINI_KEY_ATUO_DMAX` (nie ausgeben). Max. 2 Aufrufe pro Video. ElevenLabs/Todd nicht mehr benutzen.
 - Datei: `videos/HowCarsWork_PartN_<Topic>.mp4`, 1080x1920, 30 fps, 65–70 s (TikTok zahlt nur > 1 min).
@@ -42,7 +42,7 @@ Die Regel „höchste ✓ + 1“ gilt wieder ab 23. Teil 18 lief am 16.12. (TikT
 
 **Teil 24 Why cars won't start in the cold** gebaut 20.12. (`tools/cars_cold/`, Stil-Mix: verschneites Tilt-Shift-Auto + Batterie-Schnitt), Titel B, eingeplant **23.12.** TT/IG 18:38, YT 19:48. Nächster neuer Teil = 25 (Why your tire light comes on in winter, im Video angekündigt), Vorlage tools/cars_cold.
 
-**Teil 25 Why your tire light comes on in winter** gebaut 21.12. (`tools/cars_tpms/`, Stil-Mix: Frost-Auto + Rad-Schnitt mit TPMS-Sensor), Titel A, eingeplant **24.12.** TT/IG 18:38, YT 19:58. Nächster neuer Teil = 26 (Why winter tires stop so much shorter, im Video angekündigt), Vorlage tools/cars_tpms_neu (3D-Look).
+**Teil 25 Why your tire light comes on in winter** gebaut 21.12. (`tools/cars_tpms/`, Stil-Mix: Frost-Auto + Rad-Schnitt mit TPMS-Sensor), Titel A, eingeplant **24.12.** TT/IG 18:38, YT 19:58. Nächster neuer Teil = 26 (Why winter tires stop so much shorter, im Video angekündigt), Vorlage tools/cars_wintertires (3D-Look).
 
 **Teil 26 Why winter tires stop so much shorter** gebaut 22.12. (`tools/cars_wintertires/`, erste Folge im 3D-Vollbild mit SUV ohne Marke, Reifen-Close-ups, neu `wheel({ sipes: 1 })`), Titel B, eingeplant **23.12.** TT/IG 18:38 (TikTok 6b2a6ada8c14d634a863b795 / Instagram 6b2a6ada3471993f9bff5074), **YouTube ausgesetzt** (YT-Slots bis 24.12. belegt, QUALITAET.md Punkt 7). Nächster neuer Teil = 27 (Why your windshield fogs up from the inside, im Video angekündigt; Teil 19 behandelte beschlagene Scheiben im alten Stil, also neuer Blickwinkel: Taupunkt, Lüftung, Klimaanlage), Vorlage tools/cars_wintertires. Stimme: Puck las diesmal keine Anweisung mit, war aber mit 85 s zu lang → Pausen auf 0,22 s gekürzt, atempo 1.1.
 
