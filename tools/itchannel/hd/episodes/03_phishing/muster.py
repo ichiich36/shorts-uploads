@@ -7,7 +7,7 @@ import scene as S
 
 shots = [S.frame(1.0, 240, 430, "calm", True, 1.2, "FAKE EMAIL?"),
          S.frame(2.0, 290, 470, "scared", True, 1.5, "CHECK FROM", "1"),
-         S.close(0.0, "SPOT FAKE", "2"),
+         S.close(0.0, "SPOT FAKE", "2", mag=S.SPOT["from"]),
          S.frame(3.0, 0, 300, "calm", False, 1.0, None)]
 o = Image.new("RGB", (2 * 720 + 20, 2 * 1280 + 20), (255, 255, 255))
 for i, f in enumerate(shots):
