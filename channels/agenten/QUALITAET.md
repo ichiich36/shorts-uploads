@@ -17,6 +17,7 @@ Der Look, die Stimme und das Format jedes Kanals bleiben wie im Handbuch. Diese 
 ## 3. Ton
 - Die Stimme ist klar. Die Musik liegt deutlich darunter, etwa 15 bis 18 dB leiser als die Stimme.
 - **Pflicht vor dem Rendern und noch einmal am fertigen Video (seit 23.12.2026):** `python3 tools/stimme_pruefen.py <Datei> "<erste 2 bis 3 Sätze>"`. Die Aufnahme muss mit dem ersten Wort des Textes beginnen. KI-Stimmen lesen manchmal die Regieanweisung mit vor („Audio profile: confident …“), das ist in Teil 26 bei Autos bis ins fertige Video durchgerutscht. Bei FEHLER nie posten: Anfang abschneiden, `align.py` neu, neu prüfen. Nie die Pausen kürzen oder das Tempo erhöhen, nur weil eine Aufnahme zu lang ist, ohne vorher zu prüfen, ob zu viel darin gesprochen wird.
+- **Pflicht vor dem Mischen und noch einmal am fertigen Video (seit 23.12.2026):** `python3 tools/rauschen_pruefen.py <Stimme>`. KI-Stimmen hängen manchmal ein kurzes lautes Rauschen ans Ende (Autos Teil 27). Bei FEHLER in der Stimme nie posten: Ende mit `strip_tail()` aus `tools/cars_fogin/vo.py` abschneiden, neu mischen, neu prüfen. Meldet nur das fertige Video einen Fehler: nachsehen, ob dort ein gewollter lauter Effekt sitzt.
 - Übergänge haben Soundeffekte. Am Anfang und am Ende gibt es keine Stille.
 
 ## 4. Inhalt
