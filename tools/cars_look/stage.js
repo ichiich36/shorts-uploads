@@ -57,6 +57,8 @@ export class Stage {
           vec2 q = uv_ + vec2(x, y) * px; float ww = exp(-abs(vz(q) - z) / (z * .02)); s += texture2D(tAO, q).r * ww; w += ww; }
         float ao = clamp(s / w, 0., 1.); ao = mix(1., ao, k);
         vec3 c = texture2D(tex, uv_).rgb;
+        if (!(c.r >= 0. && c.g >= 0. && c.b >= 0. && c.r + c.g + c.b < 1e4)) { c = vec3(0.); float n = 0.;      // a broken pixel (NaN) would spread in the blur: use its neighbours
+          for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) { vec3 e = texture2D(tex, uv_ + vec2(x, y) * px).rgb; if (e.r >= 0. && e.g >= 0. && e.b >= 0. && e.r + e.g + e.b < 1e4) { c += e; n += 1.; } } c /= max(n, 1.); }
         float bright = smoothstep(.8, 2.5, max(c.r, max(c.g, c.b)));     // lamps and hot highlights stay clean
         gl_FragColor = vec4(c * mix(mix(vec3(ao * ao, ao * ao, ao), vec3(ao), .6), vec3(1.), bright), z);
       }`);

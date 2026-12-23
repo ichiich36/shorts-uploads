@@ -10,6 +10,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 23.12. Neues Auto (Wunsch Ali): Limousine `limo.js` statt SUV ab Teil 27, dazu Kostüme `dummy_kostueme.js` und eine detailreichere Straße, alles in `tools/cars_look/README.md`.
 - 22.12. Teil 26 Winterreifen: erstmals SUV ohne Marke und zwei aufgeschnittene Reifen-Close-ups mit Lamellen und Schnee in den Rillen, Hook zeigt ab Bild 0 beide Autos beim Bremsen.
 - 22.12. Crashtest-Dummies (Wunsch Ali): Pflicht ab Teil 27, Baustein `tools/cars_look/dummy.js`, Posen und Sitzmaße in der README dort.
 
