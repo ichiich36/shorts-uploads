@@ -67,8 +67,8 @@ def alt():
     M.add('element', 'paper', lambda x, y, z: I(slab(np.hypot(x, y-yc)+.003*np.sin(np.arctan2(y-yc, x)*60), .062, .084), slab(z, .566, .634), yc-y), ((-.09, .09), (yc-.002, yc+.09), (.563, .637)), .0018, False, tris=16000)
     finish(M, 'models/motor_alt')
 
-def neu():
-    M = Model(); X = [.144-.096*i for i in range(4)]; B = .04375; DK = .232; BH = [.192, .096, 0., -.096, -.192]; YC = .056
+def neu(B=.04375, vs=.0195, turbo=True, ziel='models/motor_neu'):
+    M = Model(); X = [.144-.096*i for i in range(4)]; DK = .232; BH = [.192, .096, 0., -.096, -.192]; YC = .056
     bores = lambda x, y, r: np.minimum.reduce([np.hypot(x-c, y)-r for c in X])
     def mix(a, b, t): return a+(b-a)*np.clip(t, 0, 1)
     def block(x, y, z):
@@ -81,7 +81,7 @@ def neu():
     def pan(x, y, z): b = -.150+.045*np.clip((x-.0)/.06, 0, 1); return S(I(slab(x, -.20, .20), abs(y)-.095, slab(z, b, -.056), r=.016), I(slab(x, -.196, .196), abs(y)-.091, slab(z, b+.004, -.03), r=.012))
     cutpart(M, 'pan', 'dark', pan, ((-.21, .21), (0, .10), (-.156, -.05)), 0, .0026, 12000)
     M.add('oil', 'oil', lambda x, y, z: I(slab(x, -.195, .195), slab(y, .002, .09), slab(z, -.145+.045*np.clip(x/.06, 0, 1), -.108)), ((-.2, .2), (0, .093), (-.15, -.104)), .004, False)
-    VX = [(c+s) for c in X for s in (-.0195, .0195)]; t = np.radians(17)
+    VX = [(c+s) for c in X for s in (-vs, vs)]; t = np.radians(17)
     # Brennraumdach: duenne Schale, darueber freigeschnitten, damit man alle Ventile sieht
     def roof(x, y, z):
         zr = DK+.004+.0105*np.clip(1-abs(y)/.036, 0, 1); d = I(slab(x, -.202, .202), slab(y, -.0, .06), slab(z, DK+.002, DK+.010+.0105*np.clip(1-abs(y)/.036, 0, 1)))
@@ -92,7 +92,7 @@ def neu():
     def head(x, y, z):
         d = I(slab(x, -.202, .202), slab(z, DK+.003, .338), abs(y)-.092, r=.005)
         for c in X:
-            for v in (c-.0195, c+.0195): d = S(d, tun(x, y, z, [(v, .022, .243), (v, .045, .268), (v+(c-v)*.4, .10, .292)], .0135))
+            for v in (c-vs, c+vs): d = S(d, tun(x, y, z, [(v, .022, .243), (v, .045, .268), (v+(c-v)*.4, .10, .292)], .0135))
         d = S(d, I(slab(x, -.19, .19), abs(y)-.074, slab(z, .302, .345))); return d
     cutpart(M, 'head', 'castneu', head, ((-.21, .21), (YC, .10), (DK, .345)), YC, .0022, 40000)
     # Nockenwellenbruecken
@@ -101,6 +101,7 @@ def neu():
     def cover(x, y, z): o = I(slab(x, -.202, .202), abs(y)-.092, slab(z, .338, .425), r=.016); return S(o, I(slab(x, -.198, .198), abs(y)-.088, slab(z, .30, .421), r=.012))
     cutpart(M, 'cover', 'orangepaint', cover, ((-.21, .21), (.072, .10), (.332, .43)), .074, .0024, 12000)
     M.add('intake', 'black', lambda x, y, z: U(I(np.hypot(y-.215, z-.275)-.048, slab(x, -.19, .19), r=.02), *[tube(x, y, z, [(c, .09, .292), (c, .15, .315), (c, .20, .30)], .021) for c in X], I(np.hypot(y-.215, z-.275)-.034, slab(x, .15, .235), r=.004), r=.010), ((-.2, .24), (.088, .27), (.22, .345)), .003, False, tris=26000)
+    if not turbo: return finish(M, ziel)
     # Turbolader (Achse x, Mitte y=-.205 z=.185), Vorderseite offen
     TY, TZ = -.205, .185
     def volute(cx, R0, r0, r1, a0, sg):
@@ -122,5 +123,5 @@ def neu():
     M.add('T_comp_cut', 'cut', lambda x, y, z: I(com(x, np.full_like(y, TY), z), slab(y, TY-.0015, TY+.001)), ((.03, .13), (TY-.003, TY+.003), (.10, .32)), .0014, False)
     M.add('T_center', 'castneu', lambda x, y, z: S(I(np.hypot(y-TY, z-TZ)-.022, slab(x, -.040, .040), r=.003), np.hypot(y-TY, z-TZ)-.007, TY-y), ((-.045, .045), (TY-.003, TY+.026), (TZ-.026, TZ+.026)), .0014, False)
     M.add('T_mani', 'rust', lambda x, y, z: U(*[tube(x, y, z, [(c, -.094, .285), (c, -.115, .285), (-.05, -.108, .278)], .0165) for c in X], r=.010), ((-.17, .17), (-.14, -.092), (.255, .31)), .0024, False, tris=16000)
-    finish(M, 'models/motor_neu')
+    finish(M, ziel)
 if __name__ == '__main__': {'alt': alt, 'neu': neu}[sys.argv[1]]()
