@@ -2,6 +2,8 @@
 
 > **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf auch 2 Stunden dauern. Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
 
+- **Design-Vorlage (Go von Ali, 23.12.2026: „sieht gut aus. kannst so übernehmen.“): `channels/agenten/massstab/bau.jpg`.** 4 Standbilder aus Golden Gate v2 (Totale, Hauptmotiv, Nahaufnahme mit Malern, Umgebung mit Küste am Horizont). Jede neue Folge muss mindestens so viel Struktur, Textur und Leben zeigen: Fels mit Rissen, Beton mit Fugen, Stahl mit Platten und Nieten, Häuser, Bäume, Boote, Leute, Verkehr. Kein leerer Horizont, keine Meereskante, kein leerer Boden unter Schnitten. Standbild vor dem Vollrender neben `bau.jpg` legen.
+
 > **VERBINDLICH 3D ab Folge 25 (Ali 22.12.2026: „mache doch bau chanel in 3d … gib dein bestes. still kannst du frei entscheiden“, danach „ja, perfekt. so übernehmen“).** Stil „Lebendiges Museumsmodell“: aufgeschnittene 3D-Modelle mit echtem Licht, Wasser und kleinen Arbeitern. Regeln und Ablauf: **`tools/howitwasbuilt/3d/README.md` (zuerst lesen)**, Vorlage: die neueste Folge dort. Kein Karim, kein 2D, kein altes Low-Poly (`v3d/`).
 
 Dieses Handbuch, das README oben und `channels/howitwasbuilt_kritik.md` reichen für einen Lauf. Alte 2D-Regeln und Stolperfallen: `channels/archiv/` (nicht lesen). Englische Videos, Deutsch mit Ali, kurz.
