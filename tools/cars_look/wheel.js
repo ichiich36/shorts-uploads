@@ -20,8 +20,8 @@ function treadRadius(a, z, sipes = 0) {
   const f = Math.abs((((a / TAU * P + slant + sgn) % 1) + 1) % 1 - 0.5) * 2;
   if (az > 0.018) g = Math.max(g, (1 - clamp((f - w) / 0.12)) * (az > 0.055 ? 1 : 0.8));
   let sp = 0;                                                                                                      // winter sipes: 3 thin zigzag slits across every block
-  if (sipes && g < 0.2 && az > 0.004) { const q = (((a / TAU * P * 3 + slant * 3 + sgn * 3 + 0.012 * Math.sin(z * 520) * 40) % 1) + 1) % 1; sp = sipes * (1 - clamp((Math.abs(q - 0.5) * 2 - 0.72) / 0.06)) * (1 - g / 0.2); }
-  return crown - 0.008 * g - 0.0065 * sp;
+  if (sipes && g < 0.2 && az > 0.004) { const q = (((a / TAU * P * 3 + slant * 3 + sgn * 3 + 0.13 * Math.sin(z * 900)) % 1) + 1) % 1; sp = sipes * (1 - clamp((Math.abs(q - 0.5) * 2 - 0.80) / 0.06)) * (1 - g / 0.2); }
+  return crown - 0.008 * g - 0.0050 * sp;
 }
 
 function sweepWall(prof, a0, a1, n, side, flip) {
