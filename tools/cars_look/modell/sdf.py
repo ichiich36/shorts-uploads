@@ -83,8 +83,9 @@ def _ao(a):
 
 class Model:
     def __init__(s): s.parts = []; s.report = []
-    def add(s, name, mat, f, bb, h=0.006, mirror=True, tris=None, nfun=None):
-        """f(x,y,z) auf Gitter mit Maschenweite h auswerten; mirror=True rechnet nur y>=0 und spiegelt."""
+    def add(s, name, mat, f, bb, h=0.006, mirror=True, tris=None, nfun=None, skin=None):
+        """f(x,y,z) auf Gitter mit Maschenweite h auswerten; mirror=True rechnet nur y>=0 und spiegelt.
+        skin = glatte Aussenflaeche ohne Ausschnitte: Punkte, die darauf liegen, bekommen deren Normale (keine Schlieren an Lampen und Radlaeufen)."""
         (x0, x1), (y0, y1), (z0, z1) = bb; 
         if mirror == 'half' and y0 <= 0: y0 = -2*h      # Haelften ueberlappen etwas, sonst reisst die Mitte auf
         ax = [np.arange(a, b+h, h, dtype=F) for a, b in ((x0, x1), (y0, y1), (z0, z1))]
@@ -99,7 +100,10 @@ class Model:
         if n0 > keep: v, fc = fast_simplification.simplify(v.astype(F), fc.astype(np.int32), target_reduction=1-keep/n0, agg=2)
         G = np.gradient(V if nfun is None else np.broadcast_to(nfun(X, Y, Z), V.shape).astype(F)); org = np.array([x0, y0, z0], F)
         def sample_n(p):
-            m = np.stack([map_coordinates(q, ((p-org)/h).T, order=1, mode='nearest') for q in G], 1); return m/(np.linalg.norm(m, axis=1, keepdims=True)+1e-9)
+            m = np.stack([map_coordinates(q, ((p-org)/h).T, order=1, mode='nearest') for q in G], 1); m /= np.linalg.norm(m, axis=1, keepdims=True)+1e-9
+            if skin is not None:
+                on = np.flatnonzero(abs(skin(*p.T)) < .0012); q = p[on].T; e = np.eye(3)*.002; g = np.stack([skin(*(q+a[:, None]))-skin(*(q-a[:, None])) for a in e], 1); m[on] = g/(np.linalg.norm(g, axis=1, keepdims=True)+1e-9)
+            return m
         v = v*h+org; n = sample_n(v)
         t = v[fc]; fn = np.cross(t[:, 1]-t[:, 0], t[:, 2]-t[:, 0])
         if (fn*n[fc[:, 0]]).sum() < 0: fc = fc[:, ::-1]
