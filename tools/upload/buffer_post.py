@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _http import request  # noqa: E402
+from seite_live import auffrischen  # noqa: E402
 from video_repo import oeffentlich  # noqa: E402
 
 API = "https://api.buffer.com"
@@ -114,6 +115,7 @@ def main():
         else:
             print(f"{net}: FEHLER {res.get('message')}")
             failed = True
+    auffrischen()
     sys.exit(1 if failed else 0)
 
 
