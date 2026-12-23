@@ -3,7 +3,7 @@ import json
 import re
 
 SEGMENTS = [
-    ("A", "Same SUV, same speed, same ice. One stops almost 30 percent shorter. The only difference is the tires. Part 26 of our car series."),
+    ("A", "Same speed, same ice. One stops almost 30 percent shorter. The only difference is the tires. Part 26 of our car series."),
     ("B", "Below about 45 degrees Fahrenheit, normal tire rubber turns hard, almost like a hockey puck. Hard rubber slides."),
     ("C", "Winter tires use a softer rubber with more silica. It stays flexible, even at 20 below."),
     ("D", "Now look at the tread. Thousands of tiny slits, called sipes, open up as the tire rolls and bite into the ice like little claws."),

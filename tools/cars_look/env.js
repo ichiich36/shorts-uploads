@@ -35,19 +35,20 @@ export function firs(list, { snowy = 1, seed = 3 } = {}) {
     a.frustumCulled = t.frustumCulled = false; g.add(a, t); });
   return shadowy(g);
 }
-export function bareTree(h = 6, seed = 1, snowy = 1) {
+const AUTUMN = [0xb3541a, 0xc98a26, 0x8c3216, 0x7d5a22, 0xa8461c, 0x9a7a2c], SPRING = [0x6f9a35, 0x86ad42, 0x5b8a2e, 0x9abb55, 0x4f7a2a, 0x7fa63c];
+export function bareTree(h = 6, seed = 1, snowy = 1, season = 'autumn') {
   const r = rng(seed), geos = [], tips = [];
   const branch = (p, d, len, rad, depth) => { const e = p.clone().addScaledVector(d, len), c = new THREE.CylinderGeometry(rad * 0.68, rad, len, depth > 2 ? 9 : 5, 1);
     c.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d)); c.translate(...p.clone().add(e).multiplyScalar(0.5).toArray()); geos.push(c);
     if (depth <= 1) tips.push(e.clone(), p.clone().lerp(e, 0.5)); if (depth <= 0) return; const n = depth > 3 ? 3 : 2 + (r() > 0.5);
     for (let i = 0; i < n; i++) { const a = r() * 6.28, s = 0.35 + 0.45 * r(), nd = d.clone().add(V(Math.cos(a) * s, 0.12, Math.sin(a) * s)).normalize(); branch(p.clone().lerp(e, 0.72 + 0.28 * r()), nd, len * (0.62 + 0.2 * r()), rad * 0.62, depth - 1); } };
   branch(V(0, 0, 0), V(0.03, 1, 0.02).normalize(), h * 0.3, h * 0.028, 5);
-  const m = snowOn(plain(0x4a3a30, 0.95), 0.9 * snowy, { lo: 0.35, hi: 0.7, scale: 14 }); const g = group(new THREE.Mesh(mergeGeometries(geos), m)); if (!snowy) { const q = leaves(tips.length * 5, i => { const t = tips[Math.floor(i / 5)]; return [t.x + (r() - 0.5) * 0.30, t.y + (r() - 0.5) * 0.26, t.z + (r() - 0.5) * 0.30, 0.9 + 0.7 * r()]; }, r, true); g.add(q); }
+  const m = snowOn(plain(0x4a3a30, 0.95), 0.9 * snowy, { lo: 0.35, hi: 0.7, scale: 14 }); const g = group(new THREE.Mesh(mergeGeometries(geos), m)); if (!snowy) { const q = leaves(tips.length * 5, i => { const t = tips[Math.floor(i / 5)]; return [t.x + (r() - 0.5) * 0.30, t.y + (r() - 0.5) * 0.26, t.z + (r() - 0.5) * 0.30, (season === 'spring' ? 1.1 : 0.9) + 0.7 * r()]; }, r, true, season === 'spring' ? SPRING : AUTUMN); g.add(q); }
   return shadowy(g);
 }
 // maple-like leaves: at(i) -> [x, y, z, size]
 const LEAF = () => { const s = new THREE.Shape(), P = [[0, -.5], [.07, -.22], [.34, -.30], [.28, -.08], [.50, .06], [.26, .10], [.30, .30], [.10, .22], [0, .52]]; s.moveTo(...P[0]); for (const p of P.slice(1)) s.lineTo(...p); for (const p of P.slice(1, -1).reverse()) s.lineTo(-p[0], p[1]); const g = new THREE.ShapeGeometry(s), a = g.attributes.position; for (let i = 0; i < a.count; i++) a.setZ(i, 0.22 * a.getX(i) ** 2 * 2 - 0.12 * a.getY(i) ** 2); g.computeVertexNormals(); g.scale(0.075, 0.075, 0.075); return g; };
-export function leaves(n, at, r, hang = false) { const lv = new THREE.InstancedMesh(LEAF(), plain(0xffffff, 0.7, 0, { side: THREE.DoubleSide }), n), m4 = new THREE.Matrix4(), c = [0xb3541a, 0xc98a26, 0x8c3216, 0x7d5a22, 0xa8461c, 0x9a7a2c].map(q => new THREE.Color(q)), k = new THREE.Color();
+export function leaves(n, at, r, hang = false, cols = AUTUMN) { const lv = new THREE.InstancedMesh(LEAF(), plain(0xffffff, 0.7, 0, { side: THREE.DoubleSide }), n), m4 = new THREE.Matrix4(), c = cols.map(q => new THREE.Color(q)), k = new THREE.Color();
   for (let i = 0; i < n; i++) { const [x, y, z, q] = at(i); m4.compose(V(x, y, z), new THREE.Quaternion().setFromEuler(hang ? new THREE.Euler(r() * 6, r() * 6, r() * 6) : new THREE.Euler(-Math.PI / 2 + (r() - 0.5) * 0.7, (r() - 0.5) * 0.7, r() * 6)), V(q, q * (0.8 + 0.4 * r()), q)); lv.setMatrixAt(i, m4); lv.setColorAt(i, k.copy(c[Math.floor(r() * 6)]).multiplyScalar(0.7 + 0.6 * r())); } lv.frustumCulled = false; return lv; }
 // grass tufts and low bushes, instanced; at(i) -> [x, y, z, size]
 export function grass(n, at, r) { const P = []; for (let b = 0; b < 7; b++) { const a = b * 2.4, d = 0.018 * (b % 3), h = 0.07 + 0.05 * ((b * 37) % 10) / 10, lx = Math.cos(a) * 0.035, lz = Math.sin(a) * 0.035, x = Math.cos(a) * d, z = Math.sin(a) * d, w = 0.0045, nx = -Math.sin(a) * w, nz = Math.cos(a) * w; P.push(x - nx, 0, z - nz, x + nx, 0, z + nz, x + lx * 0.4 - nx * 0.8, h * 0.6, z + lz * 0.4 - nz * 0.8, x + nx, 0, z + nz, x + lx * 0.4 + nx * 0.8, h * 0.6, z + lz * 0.4 + nz * 0.8, x + lx * 0.4 - nx * 0.8, h * 0.6, z + lz * 0.4 - nz * 0.8, x + lx * 0.4 - nx * 0.8, h * 0.6, z + lz * 0.4 - nz * 0.8, x + lx * 0.4 + nx * 0.8, h * 0.6, z + lz * 0.4 + nz * 0.8, x + lx, h, z + lz); }
@@ -116,9 +117,10 @@ export function snowfall(n = 700, size = [14, 7, 14], px = 0.03, speed = 0.8, co
 }
 
 // ---------------------------------------------------------------- neighbourhood: road along x, houses at z < 0, camera side z > 0. season 1 = snow, 0 = autumn
+// season: 'autumn' (default without snow: coloured leaves) or 'spring' (green trees and lawn, no leaves on the ground)
 export function street(o = {}) {
   const { snow = 1, lit = 1 } = o, g = group(), r = rng(21), sm = mat('snow', { rep: 0.4, bump: 1, detile: true });
-  const lawn = snow ? sm : mat('snow', { rep: 0.8, bump: 1.2, color: 0x6f7a36, detile: true });
+  const lawn = snow ? sm : mat('snow', { rep: 0.8, bump: 1.2, color: o.season === 'spring' ? 0x5c8a34 : 0x6f7a36, detile: true });
   g.add(floor(-45, 45, -3.6, 4.2, mat(snow ? 'asphalt_frost' : 'asphalt', { rep: 0.45, detile: true, bump: 1 })));
   const bank = (x, z) => 0.13 + snow * (0.20 * Math.exp(-Math.pow((Math.abs(z) - 0.5) / 0.35, 2)) + 0.12 * noise2(x * 0.8, z * 0.8) + 0.05 * noise2(x * 3, z * 3)) + (snow ? 0 : 0.05 * noise2(x * 2, z * 2));
   const drive = x => clamp((Math.abs(x - 2.5) - 1.5) / 0.5);          // cleared driveway at x = 2.5
@@ -132,13 +134,13 @@ export function street(o = {}) {
   g.add(fence(-11, 0.6, -5.75, snow)); g.add(fence(4.4, 18, -5.75, snow));
   const f = []; for (let i = 0; i < 26; i++) f.push([-40 + i * 3.2 + r() * 2, -21 - r() * 8, 7 + r() * 6]); f.push([-6.8, -8.3, 4.6], [7.9, -8.6, 5.4], [-19.5, -9, 6.5], [19.6, -8.6, 5.2]);
   g.add(firs(f, { snowy: snow }));
-  for (const [x, z, h, s] of [[-3.6, -7.4, 6.2, 3], [10.8, -7.2, 6.8, 8]]) { const t = bareTree(h, s, snow); t.position.set(x, 0.1, z); g.add(t); }
+  for (const [x, z, h, s] of [[-3.6, -7.4, 6.2, 3], [10.8, -7.2, 6.8, 8]]) { const t = bareTree(h, s, snow, o.season); t.position.set(x, 0.1, z); g.add(t); }
   const l = streetLamp(lit, snow); l.position.set(-8.2, 0.1, -4.1); l.rotation.y = -Math.PI / 2; g.add(l); const mb = mailbox(snow); mb.position.set(0.55, 0.12, -4.35); g.add(mb);
   if (!snow) { const wh = plain(0xcfcdc4, 0.85), tar = plain(0x101113, 0.55), g2 = rng(8); for (let i = -9; i <= 9; i++) g.add(box(2.0, 0.004, 0.10, wh, i * 4.6 + 1.1, 0.002, 0.3)); for (const [x0, z0, m] of [[-6.4, 2.2, 1], [3.1, -2.4, -1], [8.6, 1.6, 1]]) { let x = x0, z = z0; for (let i = 0; i < 22; i++) { const nx = x + 0.16 + 0.10 * g2(), nz = z + m * (g2() - 0.42) * 0.16, l = Math.hypot(nx - x, nz - z), b = box(l + 0.02, 0.003, 0.022 + 0.018 * g2(), tar, (x + nx) / 2, 0.0016, (z + nz) / 2); b.rotation.y = -Math.atan2(nz - z, nx - x); g.add(b); x = nx; z = nz; } }
     const ir = plain(0x3b3c3e, 0.55, 0.75), mh = group(cyl(0.33, 0.33, 0.012, ir, 0, 0.002, 0, 48), mesh(new THREE.TorusGeometry(0.345, 0.016, 8, 60).rotateX(Math.PI / 2), ir, 0, 0.004, 0)); for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) if (Math.hypot(i, j) < 4.3) mh.add(box(0.036, 0.008, 0.036, ir, i * 0.066, 0.010, j * 0.066)); mh.position.set(-3.1, 0, 2.9); g.add(mh); const dr = group(box(0.62, 0.01, 0.34, plain(0x08090a, 0.9))); for (let i = 0; i < 9; i++) dr.add(box(0.035, 0.018, 0.34, ir, -0.27 + i * 0.068, 0.004, 0)); dr.position.set(5.2, 0.003, -3.40); g.add(dr);
     const gr = (a, b) => i => { const x = -16 + 32 * r(), z = a + (b - a) * Math.pow(r(), 1.4); return [x, bank(x, z < 0 ? z + 5.6 : z - 4.6) * (z < 0 ? lerp(0.4, 1, drive(x)) : 1) - (z < 0 ? 0.12 * (1 - drive(x)) : 0) - 0.01, z, 0.7 + 0.9 * r()]; }; const no = f => i => { const q = f(i); if (q[2] < 0 && q[0] > 0.9 && q[0] < 4.1) q[0] += q[0] < 2.5 ? -2.2 : 2.2; return q; }; g.add(grass(11000, no(gr(-5.45, -10)), r), grass(6500, gr(4.45, 9), r));
     [[-4.4, -9.55, 0.55, 3], [-3.3, -9.6, 0.42, 5], [-1.9, -9.55, 0.60, 7], [-0.7, -9.5, 0.40, 9], [-11, -9.6, 0.6, 11], [-15.4, -9.6, 0.5, 13], [10.2, -9.6, 0.6, 15], [12, -9.6, 0.45, 17]].forEach(([x, z, q, sd]) => { const b = bush(q, sd, sd % 4 === 1 ? 0x7a3a1c : 0x3f5526); b.position.set(x, 0.12, z); g.add(b); });
-    g.add(leaves(1500, i => { const e = r() < 0.45, z = e ? (r() < 0.5 ? -3.45 + 0.35 * r() * r() * 3 : 4.05 - 0.35 * r() * r() * 3) : -9 + 17 * r(); return [-13 + 26 * r(), z < -3.7 || z > 4.2 ? 0.20 : 0.010 + 0.02 * r(), z, 0.75 + 0.55 * r()]; }, r)); }
+    if (o.season !== 'spring') g.add(leaves(1500, i => { const e = r() < 0.45, z = e ? (r() < 0.5 ? -3.45 + 0.35 * r() * r() * 3 : 4.05 - 0.35 * r() * r() * 3) : -9 + 17 * r(); return [-13 + 26 * r(), z < -3.7 || z > 4.2 ? 0.20 : 0.010 + 0.02 * r(), z, 0.75 + 0.55 * r()]; }, r)); }
   g.traverse(m => { if (m.isMesh) m.receiveShadow = true; }); return g;
 }
 
