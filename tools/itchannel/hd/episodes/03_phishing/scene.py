@@ -173,6 +173,12 @@ def build():
     L.poly([(610, 500), (636, 500), (632, 532), (614, 532)], (180, 88, 60), n=(.2, 0, 1), edge=.35)
     for a, l in ((-50, 30), (-25, 40), (0, 46), (25, 38), (52, 28)):
         L.cap(623, 500, 623 + math.sin(math.radians(a)) * l, 500 - math.cos(math.radians(a)) * l, 3, 6, (64, 140, 84))
+    # ---------- waste basket right of the desk
+    L.poly([(578, 500), (614, 500), (608, 538), (584, 538)], (150, 112, 70), n=(0, 0, 1), edge=.35)
+    for k in range(5):
+        L.rect(579 + k * .8, 506 + k * 7, 613 - k * .8, 508 + k * 7, (112, 80, 50))
+    L.rect(576, 497, 616, 502, (122, 88, 56), bevel=1)
+    envelope(L, 588, 490, 16, 10, PAPER_D, ang=2)
     # ---------- front floor: rug, stool, trolley, dropped letters (no empty lower half)
     L.poly([(300, 548), (590, 548), (620, 616), (270, 616)], (96, 40, 56), n=(0, -.45, 1), edge=.4)
     L.poly([(310, 554), (580, 554), (606, 610), (284, 610)], (196, 150, 90), n=(0, -.45, 1))
@@ -225,10 +231,10 @@ def fake_letter_tile(gold=False):
     return ("mail", 0, False, FAKE)
 
 
-def frame(t, cam, hero_x=430, mood="calm", hold=True, look=1.2, cap=None, step=None, face=-1):
+def frame(t, cam, hero_x=430, mood="calm", hold=True, look=1.2, cap=None, step=None, face=-1, walk=None):
     L = BASE.crop(cam, W); td = math.floor(t * 12) / 12
     night_window(L, cam, t)
-    put_hero(L, hero_x - cam, FEET, hero(td, None, [("mail", 0, False, FAKE)] if hold else None, None, look, face, mood))
+    put_hero(L, hero_x - cam, FEET, hero(td, walk, [("mail", 0, False, FAKE)] if hold else None, None, look, face, mood))
     fl = 1 + .03 * math.sin(t * 9)
     lamps = [(306 + 27 - cam, 356, 40, (1.0, .82, .55), 2.3 * fl, 150),             # desk lamp: the warm island
              (150 - cam, 90, 100, (1.0, .78, .5), .9 * fl, 220), (640 - cam, 90, 100, (.6, .7, 1.0), .9, 220),
@@ -253,8 +259,12 @@ def frame(t, cam, hero_x=430, mood="calm", hold=True, look=1.2, cap=None, step=N
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
-# ---------------- close-up: the fake letter under the magnifier ----------------
-def close(t=0.0, cap=None, step=None):
+# ---------------- close-up: the fake letter on the desk ----------------
+LX0, LY0, LX1, LY1 = 30, 200, 300, 520
+SPOT = {"from": (205, 281), "urgent": (165, 219), "24h": (222, 421), "button": (165, 461)}
+
+
+def close_base():
     L = Layer(W, H)
     L.rect(0, 0, W, H, (118, 74, 46), tex=wood(H, W, 300, True) * (.85 + .3 * noise(H, W, 40, 303)))   # desk top seen from above
     for x in range(0, W, 72):
@@ -262,11 +272,9 @@ def close(t=0.0, cap=None, step=None):
     L.bump(0, 0, W, H, noise(H, W, 2, 301, (12, 1)) * 2, .5)
     yy0, xx0 = np.mgrid[0:H, 0:W]; ring = np.abs(np.hypot(xx0 - 70, yy0 - 570) - 30) < 2.2
     L.rgb[ring] *= .72                                                              # old cup ring
-    # real letter underneath (cream, proper stamp and seal), slightly rotated
-    L.poly([(196, 150), (352, 168), (338, 330), (182, 312)], PAPER_D, n=(0, 0, 1), edge=.3)
+    L.poly([(196, 150), (352, 168), (338, 330), (182, 312)], PAPER_D, n=(0, 0, 1), edge=.3)   # a real letter underneath
     L.rect(300, 176, 326, 206, (70, 120, 200), bevel=2); L.rect(304, 180, 322, 202, (120, 170, 230))
-    # the fake letter on top
-    lx0, ly0, lx1, ly1 = 30, 200, 300, 520
+    lx0, ly0, lx1, ly1 = LX0, LY0, LX1, LY1
     L.shade(lx0 + 8, ly0 + 10, lx1 + 10, ly1 + 12, .55)
     L.rect(lx0, ly0, lx1, ly1, (246, 236, 214), bevel=2, tex=.92 + .12 * noise(ly1 - ly0 + 4, lx1 - lx0 + 4, 4, 302))
     L.rect(lx0, ly0, lx1, ly0 + 38, FAKE, bevel=2)
@@ -280,18 +288,6 @@ def close(t=0.0, cap=None, step=None):
     L.text("CLICK HERE", (lx0 + lx1) / 2, ly0 + 254, "small", (255, 240, 240))
     L.ell(lx1 - 34, ly1 - 30, 18, 18, (170, 30, 40), edge=.3); L.ell(lx1 - 30, ly1 - 33, 11, 9, (200, 50, 60), edge=0)   # smudged seal
     L.poly([(lx1 - 52, ly1 - 22), (lx1 - 60, ly1 - 6), (lx1 - 44, ly1 - 14)], (170, 30, 40))
-    # magnifier over the sender: lens shows the domain larger
-    mx, my, R = 236, 300, 58
-    L.cap(mx + 40, my + 46, mx + 104, my + 150, 9, 8, (90, 52, 36))
-    for k in range(4):
-        L.rect(mx + 50 + k * 14, my + 62 + k * 23, mx + 58 + k * 14, my + 66 + k * 23, (70, 40, 28))
-    L.ell(mx, my, R + 7, R + 7, BRASS, edge=.4); L.ell(mx, my, R, R, (250, 244, 228), edge=0, flat=.6)
-    yy, xx = np.mgrid[0:H, 0:W]; lens = np.hypot(xx - mx, yy - my) < R - 1
-    big = Layer(W, H); big.text("B4NK", mx, my - 18, "big", (200, 30, 60)); big.text(".XYZ", mx, my + 14, "big", INK)
-    L.rgb[lens & big.m] = big.rgb[lens & big.m]
-    L.em[lens] = .25
-    L.rect(mx - 50, my + 10, mx + 50, my + 12, (220, 50, 70), em=.5)   # red underline: the fake part
-    # quill and ink pot in the corner, paper clip, coins of light
     L.ell(320, 590, 26, 26, (30, 34, 60), edge=.4); L.ell(320, 590, 16, 16, (14, 16, 30), edge=0); L.ell(314, 582, 5, 4, (140, 150, 210), em=.5, edge=0)
     L.shade(186, 580, 300, 600, .7)                                                    # pencil with eraser and shadow
     L.cap(290, 566, 196, 606, 5, 5, (236, 186, 60)); L.cap(290, 566, 302, 561, 5, 5, (220, 120, 130))
@@ -299,9 +295,60 @@ def close(t=0.0, cap=None, step=None):
     L.poly([(198, 600), (196, 611), (184, 612)], (236, 210, 170)); L.poly([(189, 609), (184, 612), (188, 607)], INK)
     L.cap(40, 196, 40, 236, 2, 2, (180, 184, 196)); L.cap(48, 200, 48, 228, 2, 2, (180, 184, 196))
     L.m[:] = True
+    return L
+
+
+CBASE = close_base()
+_cache = {}
+
+
+def mark(out, box, c, a):
+    """Tint a text area (x0, y0, x1, y1) towards c by a (0..1): highlights the suspicious part."""
+    x0, y0, x1, y1 = box
+    if a > 0:
+        out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - .45 * a) + np.asarray(c, np.float32) * .45 * a
+
+
+def close(t=0.0, cap=None, step=None, mag=None, marks=(), cursor=None, tip=0.0):
+    """mag: (x, y) of the magnifier or None. marks: [(box, colour, amount)]. cursor: (x, y) arrow tip. tip: tooltip 0..1."""
+    L = CBASE.copy()
+    if mag:
+        mx, my = mag; R = 58
+        L.shade(mx + 30, my + 40, mx + 120, my + 160, .75)
+        L.cap(mx + 40, my + 46, mx + 104, my + 150, 9, 8, (90, 52, 36))
+        for k in range(4):
+            L.rect(mx + 50 + k * 14, my + 62 + k * 23, mx + 58 + k * 14, my + 66 + k * 23, (70, 40, 28))
+        L.ell(mx, my, R + 7, R + 7, BRASS, edge=.4)
     lamps = [(80, 40, 160, (1.0, .82, .55), 2.4, 520), (380, 640, 200, (.5, .6, 1.0), .7, 420)]
     out = light(L, lamps, np.array((.22, .22, .32)))
-    add_glow(out, mx - 24, my - 24, 26, (255, 255, 255), .35)          # glint on the lens
+    for box, c, a in marks:
+        mark(out, box, c, a)
+    if mag:                                                     # the lens magnifies the desk under it (x1.8), lens-free render as source
+        mx, my = int(mag[0]), int(mag[1]); R = 58
+        if "plain" not in _cache:
+            _cache["plain"] = light(CBASE.copy(), lamps, np.array((.22, .22, .32)))
+        src = _cache["plain"].copy()
+        for box, c, a in marks:
+            mark(src, box, c, a)
+        yy, xx = np.mgrid[-R:R + 1, -R:R + 1]; m = xx * xx + yy * yy < (R - 1) ** 2
+        sy = np.clip(my + (yy / 1.8).astype(int), 0, H - 1); sx = np.clip(mx + (xx / 1.8).astype(int), 0, W - 1)
+        ty, tx = my + yy, mx + xx; ok = m & (ty >= 0) & (ty < H) & (tx >= 0) & (tx < W)
+        out[ty[ok], tx[ok]] = src[sy[ok], sx[ok]] * 1.08 + 6
+        add_glow(out, mx - 24, my - 24, 22, (255, 255, 255), .35)
+    if cursor:                                                  # pixel mouse arrow
+        cx, cy = int(cursor[0]), int(cursor[1])
+        arrow = ["X", "XX", "X.X", "X..X", "X...X", "X....X", "X.....X", "X......X", "X.......X", "X....XXXX", "X..X.X", "X.X X.X", "XX  X.X", "X    X.X", "     XX"]
+        for j, row in enumerate(arrow):
+            for i, ch in enumerate(row):
+                if ch in "X.":
+                    out[cy + j * 2:cy + j * 2 + 2, cx + i * 2:cx + i * 2 + 2] = INK if ch == "X" else (255, 255, 255)
+    if tip > 0:                                                 # where the link really goes
+        m = tmask("B4NK-LOGIN.XYZ", "small"); w, h = m.shape[1] + 16, m.shape[0] + 12
+        x0, y0 = 165 - w // 2, 490 + int((1 - tip) * 8)
+        keep = tip * 1.001 > BT[y0:y0 + h, x0:x0 + w]
+        box = np.empty((h, w, 3), np.float32); box[:] = (252, 246, 228); box[:2] = box[-2:] = box[:, :2] = box[:, -2:] = INK
+        box[6:6 + m.shape[0], 8:8 + m.shape[1]][m] = (200, 30, 60)
+        out[y0:y0 + h, x0:x0 + w][keep] = box[keep]
     if cap:
         caption(out, cap, 1, step, CREAM)
     return np.clip(out, 0, 255).astype(np.uint8)

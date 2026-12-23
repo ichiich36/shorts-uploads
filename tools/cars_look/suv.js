@@ -1,7 +1,7 @@
 // Example car of the series since 22.12.2026: mid-size SUV without a brand (Ali). Model: modell/suv.py. Same interface as car(): group, body, wheels, lights(), roll().
 // Forward = +x, up = y, wheels at x = 1.35 / -1.35. Load once per page: await loadSuv()
 import * as THREE from 'three';
-import { clamp, plain, mat, mesh, group, noise2, tex, canvasTex, shadowy } from './stage.js';
+import { clamp, lerp, plain, mat, mesh, group, noise2, tex, canvasTex, shadowy } from './stage.js';
 import { wheel, R as WR } from './wheel.js';
 export const SUV = { R: 0.360, AX: [1.35, -1.35], TRACK: 0.795, K: 0.360 / WR,
   // seats for dummy.js (scale 0.90): d.drive(t, SUV.SEAT.driver), d.sit(t, SUV.SEAT.passenger / rearL / rearR); add d.group to car.group
@@ -21,9 +21,9 @@ function grain(m, k = 1) { m.onBeforeCompile = s => { s.vertexShader = s.vertexS
     .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= .82 + .36 * gn(gP * 60.);')
     .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n{ float px = max(length(dFdx(gP)), length(dFdy(gP))), hh = (gn(gP * 420.) * .0007 * (1. - smoothstep(.0010, .0036, px)) + gn(gP * 140.) * .0009 * (1. - smoothstep(.003, .010, px))) * ${k.toFixed(2)}; vec3 vp = -vViewPosition, sx = dFdx(vp), sy = dFdy(vp), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; normal = normalize(abs(dt) * normal - sign(dt) * (dFdx(hh) * r1 + dFdy(hh) * r2)); }`); }; m.customProgramCacheKey = () => 'grain' + k; return m; }
 const plateTex = () => canvasTex(512, 132, (q, w, h) => { q.fillStyle = '#eef0ec'; q.fillRect(0, 0, w, h); q.strokeStyle = '#27407e'; q.lineWidth = 6; q.strokeRect(8, 8, w - 16, h - 16); q.fillStyle = '#27407e'; q.font = '900 92px Inter, sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('HCW 026', w / 2, h / 2 + 6); });
-function materials(paint, frost, CB) {
+function materials(paint, frost, CB, flake = 0) {
   const F = v => v.toFixed(3), P = (c, r, m = 0, x = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, vertexColors: true, ...x }), L = (c, x = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, vertexColors: true, ...x });
-  const M = { paint: L(new THREE.Color(...paint.map(v => v / 255)).convertSRGBToLinear(), { metalness: 0.15 }), gloss: L(0x08090a, { roughness: 0.3 }), black: P(0x0c0d0f, 0.5), clad: grain(P(0x1d1e21, 0.75)), seam: P(0x07080a, 0.9), dark: P(0x1b1d20, 0.7, 0.3), interior: grain(P(0x4a4038, 0.72)), steel: P(0xb9bcbd, 0.38, 0.75), gun: P(0x55585c, 0.35, 0.85), chrome: P(0xf2f4f5, 0.10, 1), silver: P(0xb4b8bb, 0.35, 0.7), cast: P(0x8b8f93, 0.5, 0.7), spring: P(0xc23a2e, 0.45, 0.2),
+  const M = { paint: L(new THREE.Color(...paint.map(v => v / 255)).convertSRGBToLinear(), { metalness: lerp(0.15, 0.62, flake), roughness: lerp(0.42, 0.34, flake) }), gloss: L(0x08090a, { roughness: 0.3 }), black: P(0x0c0d0f, 0.5), clad: grain(P(0x1d1e21, 0.75)), seam: P(0x07080a, 0.9), dark: P(0x1b1d20, 0.7, 0.3), interior: grain(P(0x4a4038, 0.72)), steel: P(0xb9bcbd, 0.38, 0.75), gun: P(0x55585c, 0.35, 0.85), chrome: P(0xf2f4f5, 0.10, 1), silver: P(0xb4b8bb, 0.35, 0.7), cast: P(0x8b8f93, 0.5, 0.7), spring: P(0xc23a2e, 0.45, 0.2),
     red: L(0xa50f12, { emissive: 0xff1a10, emissiveIntensity: 0 }), tailglow: P(0xff5a4a, 0.4, 0, { emissive: 0xff2214, emissiveIntensity: 0 }), led: P(0xf4f7fa, 0.25, 0, { emissive: 0xfff4e2, emissiveIntensity: 0.15 }), screen: P(0x0a1420, 0.2, 0, { emissive: 0x1c4a72, emissiveIntensity: 0.35 }),
     engine: P(0x9a9fa3, 0.45, 0.8), glow: P(0xffb347, 0.5, 0, { emissive: 0xff7a1a, emissiveIntensity: 0.9 }), turbo: P(0xd9743a, 0.4, 0.6, { emissive: 0x6a2205, emissiveIntensity: 0.6 }),
     amber: L(0xf08a12, { emissive: 0xff7a00, emissiveIntensity: 0 }), mirror: P(0xdfe6ea, 0.04, 1), liner: grain(P(0x3a3a3e, 0.85), 1), carpet: grain(P(0x141416, 0.96), 2),
@@ -59,8 +59,8 @@ function blanket(src, xr, snow, sm, cut, least) {     // snow on everything that
    xray(k): 0 = normal, 1 = body like tinted glass, engine, drivetrain and suspension visible. part(name) gives a mesh for labels and highlights. */
 export const suv = o => makeCar(SUV, o);
 export function makeCar(SPEC, o = {}) {
-  const RAW = SPEC.RAW; if (!RAW) throw new Error('load the car first'); const { paint = [178, 22, 28], snow = 0, frost = 0, glass = 0.62, ...wo } = o, M = materials(paint, frost, SPEC.cab), g = group(), body = group(), under = group(), inner = group(); g.add(body); body.add(under, inner);
-  const pl = plain(0xffffff, 0.45, 0, { map: plateTex() }), parts = {}; M.glass.opacity = glass;
+  const RAW = SPEC.RAW; if (!RAW) throw new Error('load the car first'); const { paint = [178, 22, 28], snow = 0, frost = 0, glass = 0.62, flake = 0, satin = 0, seats = null, lining = null, ...wo } = o, M = materials(paint, frost, SPEC.cab, flake), g = group(), body = group(), under = group(), inner = group(); g.add(body); body.add(under, inner);
+  const pl = plain(0xffffff, 0.45, 0, { map: plateTex() }), parts = {}; M.glass.opacity = glass; if (satin) Object.assign(M.paint, { roughness: 0.50, clearcoat: 1 - 0.65 * satin, clearcoatRoughness: 0.05 + 0.33 * satin }); if (seats !== null) M.interior.color.set(seats); if (lining !== null) M.liner.color.set(lining);      // seats, lining: colours of leather and headliner
   for (const r of RAW) { if (r.mat === 'plate') { const s = r.name === 'plate' ? 1 : -1, q = mesh(new THREE.BoxGeometry(0.31, 0.080, 0.012), pl, SPEC.AX[0] + SPEC.plates[s > 0 ? 0 : 1][0], SPEC.plates[s > 0 ? 0 : 1][1], 0); q.rotation.y = s * Math.PI / 2; body.add(q); continue; }
     const m = new THREE.Mesh(r.g, M[r.mat]); if (!M[r.mat]) throw new Error('material ' + r.mat); m.name = r.name; if (/glass$/.test(r.mat)) m.renderOrder = r.mat === 'glass' ? 2 : 3; parts[r.name] = m; (r.name[0] === '_' ? inner : UNDER.test(r.name) ? under : body).add(m); }
   if (snow > 0) { const sm = snowMat(), q = SPEC.cab, inside = (x, y, z) => x > q.x0 && x < q.x1 + 0.03 && Math.abs(z) < q.w - 0.06 && y < (SPEC.roofY ?? 1.30) || x > SPEC.AX[0] + 0.32 && y < 0.72;      // no snow in the cabin, none on the bumper grille

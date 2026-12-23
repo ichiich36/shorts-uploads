@@ -11,14 +11,16 @@ Alles im Bild ist echtes 3D mit Textur, Licht, Schatten, Umgebung und Tiefenunsc
 | `wheel.js` | `wheel({cut, sensor, brake, rim})`: Profil, Flankenschrift, Felge, Bremse; `cut` schneidet den Reifen auf, `deform()` macht ihn weich |
 | `dummy.js` | **Crashtest-Dummy (Pflicht ab Teil 27, Ali 22.12.)**, eigene Figur, beweglich, siehe Abschnitt „Crashtest-Dummy“ |
 | `dummy_kostueme.js` | Kostüme für den Dummy (Ali 23.12.): `armour`, `giant`, `flyer`, `nightowl`, siehe Abschnitt „Kostüme“ |
-| `limo.js` | **Beispielauto seit 23.12.2026: Mittelklasse-Limousine ohne Marke.** `await loadLimo()`, dann `limo({paint, glass, snow, frost})`; gleiche Bedienung wie `suv.js`, dazu `blink(k)`, `steer(a)` |
+| `sportlimo.js` | **Beispielauto ab Teil 28: sportliche Limousine, eigener Entwurf in Richtung des Schafter aus GTA 6 (Ali 23.12.).** `await loadSport()`, dann `sport({paint, glass, snow, frost})`; Bedienung, Sitze und Technik wie `limo.js`, also nur Import und Namen tauschen (`SPORT.SEAT`). `c.screen(cockpitScreen)` füllt das Display. Farben: Standard ist Schwarz matt (`BLACK`, `satin: 1`), Candy-Rot mit `{ paint: CANDY, satin: 0, flake: 1 }`, sonst `paint: [r,g,b]`; in dunklen Szenen Rot oder eine helle Farbe nehmen. `flake: 0..1` = Metallic, `seats` und `lining` = Leder und Himmel (Standard Creme) |
+| `kueste.js` | **Strandpromenade im Abendlicht:** `coastLight(S, s)`, `s.add(coast())`; Palmen (`palm(h, seed)`), Mauer, Strand, Meer, Skyline. Kamera auf der Seite z > 0. Ein Ort von vielen, nicht jede Folge |
+| `limo.js` | Limousine der Teile 25 bis 27, ab Teil 28 nur noch als anderes Auto im Verkehr. `await loadLimo()`, dann `limo({paint, glass, snow, frost})`; gleiche Bedienung wie `suv.js`, dazu `blink(k)`, `steer(a)` |
 | `suv.js` | altes Beispielauto, höchstens noch als anderes Auto im Hintergrund. `await loadSuv()`, dann `suv({paint, snow, frost})`; `roll()`, `lights()`, `brake()`, `xray(0..1)`, `parts[...]`, `body` zum Nicken |
 | `nacht.js` | **Nacht und Schneefahrbahn:** `night()`, `roadSnow()`, `headlights()`, `beam()`, `exhaust()`, siehe „Nacht, Schnee, Panne“ |
 | `klima.js` | **Klima und Beschlag (Teil 27):** `fogGlass(c).set({fog, clear, wipe, smile})` beschlagene Scheiben, Freiblasen, Wischspur, Finger-Smiley; `hvac()` Klimakasten aufgeschnitten (Gebläse, Verdampfer, Wärmetauscher, Ablauf) mit `update(t,{fan,cold,hot,drip})` und `glow('coil'|'core')`; `breath()` Atemwolken |
 | `parkhaus.js` | **Parkhaus-Deck im Morgenregen (Teil 27):** `parkhaus()` + `parkLight(S, s)`, offene Seite mit Brüstung bei x = 3,4, Regen, Stadt; nicht in der nächsten Folge wieder als Kulisse nehmen |
 | `panne.js` | **Pannen-Werkzeug:** Wagenheber, Radkreuz, Kiste, Warndreieck, Laterne, Taschenlampe, Radmutter, Schraube im Reifen, Warnung im Cockpit |
 | `motor.js` | **Aufgeschnittene Motoren für Close-ups** (aus dem Land-Cruiser-Film): `await loadMotor('neu')`, dann `motor('neu', {scale})`; `update()`, `glow()`, `orbit()` |
-| `modell/` | `limo.py`, `suv.py`, `motoren.py` erzeugen die Modelle (`sdf.py`, `teile.py` = Baukasten, Kopie aus `tools/cars_compare`) |
+| `modell/` | `sportlimo.py`, `limo.py`, `suv.py`, `motoren.py` erzeugen die Modelle (`sdf.py`, `teile.py` = Baukasten, Kopie aus `tools/cars_compare`) |
 | `car.js` | altes rotes Auto, nicht mehr verwenden |
 | `env.js` | `street({snow})`, `forestRoad()`, `workshop()`, `house`, `firs`, `bareTree`, `fence`, `snowfall` |
 | `props.js` | `gauge`, `thermometer`, `lampBox`, `cockpit`, `doorSticker`, `roller`, `absRing`, `hose` |
@@ -32,7 +34,7 @@ Alles im Bild ist echtes 3D mit Textur, Licht, Schatten, Umgebung und Tiefenunsc
 pip install opencv-python-headless scipy numpy pillow
 (cd tools/cars_look && npm install && python3 textures.py)
 uv venv -p 3.13 /opt/b && uv pip install -p /opt/b/bin/python bpy==5.3.1 pillow scikit-image scipy fast-simplification
-(cd tools/cars_look/modell && /opt/b/bin/python limo.py && /opt/b/bin/python motoren.py neu && /opt/b/bin/python motoren.py alt)      # rund 3 min, nicht im Repo; suv.py nur, wenn das SUV gebraucht wird
+(cd tools/cars_look/modell && /opt/b/bin/python sportlimo.py && /opt/b/bin/python limo.py && /opt/b/bin/python motoren.py neu && /opt/b/bin/python motoren.py alt)      # rund 5 min, nicht im Repo; suv.py nur, wenn das SUV gebraucht wird
 ```
 
 ## Neue Folge
@@ -45,8 +47,8 @@ uv venv -p 3.13 /opt/b && uv pip install -p /opt/b/bin/python bpy==5.3.1 pillow 
 6. `render.py`: Titel, Badges, Follow-Text. `sfx.py`: Effekte auf die Wortzeiten. Dann `python3 tools/build.py tools/cars_<thema> videos/<Datei>.mp4`.
 
 ## Auto und Close-ups (Ali, 22.12.2026: „Die Close-ups müssen da vorkommen, und die Autos sollen auch so aufgebaut sein“)
-- **Im Straßenverkehr immer die Limousine ohne Marke** (`limo.js`, Ali 23.12.: „nimm da ein besseres Auto, der SUV sieht nicht gut aus“), mehrere Autos in anderen Farben (`paint: [30, 92, 178]`). Nie Logo oder Markenname.
-  Maße und Proportionen stammen von einem echten Mittelklasse-Auto. Kühlergrill, Lampen und Heck sind eigene Entwürfe, denn auch die Form eines Autogesichts kann geschützt sein, nicht nur das Logo. Nicht näher an ein echtes Modell heranbauen. Längs eingebauter Motor, Kardanwelle, Hinterradantrieb, Batterie im Kofferraum: in `xray()` und im Text beachten.
+- **Im Straßenverkehr immer die sportliche Limousine ohne Marke** (`sportlimo.js`, ab Teil 28), mehrere Autos in anderen Farben (`paint: [30, 92, 178]`). Nie Logo oder Markenname.
+  Maße und Proportionen stammen von einem echten Mittelklasse-Auto. Kühlergrill, Lampen und Heck sind eigene Entwürfe, denn auch die Form eines Autogesichts kann geschützt sein, nicht nur das Logo. Nicht näher an ein echtes Modell oder an das Auto aus dem Spiel heranbauen; Alis Datei vom 23.12. (Originalmodell aus dem Spiel, von Fremden auf Sketchfab hochgeladen) war nur Ansichtsmaterial und kommt nie ins Repo oder in ein Video. „Schafter“ und „GTA“ nie im Video, Titel oder Text nennen. Prüfstand: `demo/sportlimo.js` (Studio), `demo/sportlimo_kueste.js`. Für Farbe: `rim`, `paint` und `style` gehen an Lack und Felgen. Längs eingebauter Motor, Kardanwelle, Hinterradantrieb, Batterie im Kofferraum: in `xray()` und im Text beachten.
 - **Straße:** `street({ snow: 0, lit: 0 })` hat seit 23.12. Gras, Laub, Büsche, Dachschindeln, Fensterläden, Markierung, Risse, Gullydeckel. Kamera so setzen, dass man davon etwas sieht. Prüfstand: `demo/limo_szenen.js`.
 - **Jede Folge hat mindestens 2 Close-ups** in der Machart des Land-Cruiser-Films: Bauteil groß und aufgeschnitten, rote Schnittflächen, alles bewegt sich richtig, das gerade genannte Teil leuchtet orange (`glow`), Linie vom Schild zum Teil. Geht es nicht um den Motor, das passende Bauteil genauso bauen (Reifen: `wheel({cut})`).
 - **Übergang vom Auto zum Bauteil:** `c.xray(k)` blendet Lack und Innenraum weg, Motor, Federbeine und Antrieb bleiben stehen. Danach in den Close-up schneiden.
@@ -73,11 +75,11 @@ const fl = snowfall(1500, [18, 7, 14], 0.026, 0.55, 0xa9bddc);   // nachts dunkl
 ## Crashtest-Dummy (Ali, 22.12.2026: „Füge für beide Auto-Channels so Dummies ein, die zum Beispiel für Unfalltests benutzt werden“)
 In **jeder Folge** spielt der Dummy mit: Fährt das Auto oder sieht man in den Innenraum, sitzt einer am Steuer. Dazu mindestens eine Szene, in der einer neben dem Auto oder Bauteil etwas tut (zeigt, kniet am Reifen, beugt sich über den Motor, geht ins Bild). Er macht vor, worum es im Satz geht, und verdeckt das Bauteil nicht. Reine Bauteil-Close-ups bleiben ohne Figur. Eigene Figur, keine fremde nachbauen.
 ```js
-import { dummy } from '/tools/cars_look/dummy.js'; import { loadLimo, limo, LIMO } from '/tools/cars_look/limo.js';
-await loadLimo(); const c = limo({ glass: 0.22 });                       // hellere Scheiben, sonst sieht man ihn kaum
+import { dummy } from '/tools/cars_look/dummy.js'; import { loadSport, sport, SPORT } from '/tools/cars_look/sportlimo.js';
+await loadSport(); const c = sport({ glass: 0.22 });                       // hellere Scheiben, sonst sieht man ihn kaum
 const d = dummy({ label: '01', scale: 0.82 }); c.body.add(d.group);     // in der Limousine immer 0.82 und an c.body (SUV: 0.9)
-c.steer(a); d.drive(t, { ...LIMO.SEAT.driver, steer: a });               // Lenkrad und Hände drehen gemeinsam, a > 0 = links
-p.sit(t, { ...LIMO.SEAT.passenger, look: [x, y, z] });                   // Beifahrer, Kopf schaut zu einem Punkt
+c.steer(a); d.drive(t, { ...SPORT.SEAT.driver, steer: a });               // Lenkrad und Hände drehen gemeinsam, a > 0 = links
+p.sit(t, { ...SPORT.SEAT.passenger, look: [x, y, z] });                   // Beifahrer, Kopf schaut zu einem Punkt
 w.point(t, { at: [2.75, 0, 1.35], yaw: 3.35, target: [1.4, .62, .95], arm: 'L', k });   // k 0..1 hebt den Arm
 w.kneel(t, { at: [1.35, 0, 1.72], yaw: Math.PI / 2, target: [1.35, .42, .98] });        // am Vorderrad
 w.bend(t, { at, yaw, target, k });  w.stand(t, { at, yaw, look });  w.walk(meter, { at, yaw });  // gehen: at wandert mit meter mit
