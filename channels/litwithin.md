@@ -1,6 +1,7 @@
 # IT-Kanal (früher „Lit From Within“) – Handbuch
 
 > **23.12.2026 Ali, gilt für jedes neue Video: MEHR RENDERZEIT, MEHR DETAILS.** „Plane für alle Videos mehr Rendering-Zeit ein … also mehr Details und mehr Struktur und Textur reinbringen.“ Rendern darf doppelt so lange dauern wie bisher (auch 2 Stunden), ältere Zeitangaben sind keine Obergrenze. Pflichtliste: `channels/agenten/QUALITAET.md` Punkt 9, Maßstab mit Vergleichsbild: Punkt 10.
+> **Design-Vorlage (Ali 23.12.2026, Go):** `channels/agenten/massstab/it.jpg` (Totale, Hauptmotiv, Nahaufnahme, Umgebung aus der Phishing-Poststube, Code `tools/itchannel/hd/episodes/03_phishing/scene.py`). Jede neue IT-Folge mindestens auf diesem Niveau: eigener Raum passend zum Thema, eigene Lichtstimmung, mindestens drei Kleinteile pro Szene, Boden vorne gefüllt, eine echte Nahaufnahme.
 
 **Ali, 22.12.2026: Alle neuen IT-Folgen sehen ab jetzt aus wie „RAM voll“ (HD-Pixel-Look).** „Das sieht wirklich sehr gut aus“, „ich stimme überall zu“.
 Der frühere 16-Bit-RPG-Look (`tools/itchannel/rpg/`, IT 04 bis IT 09) und der Blueprint-Stil gelten für neue Videos **nicht mehr**. Konten bleiben gleich

@@ -58,7 +58,7 @@ Gilt für alle Kanäle. Der Look jedes Kanals bleibt, er wird nur reicher.
 ## 10. Maßstab für jedes neue Video (Ali 23.12.2026: „alles detailliert und wie ich es haben wollte … ich will jetzt, dass alle Videos auf dem Niveau sind“)
 Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild: `channels/agenten/massstab/autos.jpg`. Gemeint ist der Grad an Details, nicht der Look: Jeder Kanal behält seinen eigenen.
 - **Eigenes Vergleichsbild je Kanal (Ali 23.12.2026):** Jeder Kanal erstellt im eigenen Look ein Bild aus 4 Standbildern (Totale, Hauptmotiv, Nahaufnahme, Umgebung) und zeigt es Ali. Erst nach Alis Go kommt es als `channels/agenten/massstab/<kanal>.jpg` ins Repo und wird im Handbuch des Kanals als Design-Vorlage eingetragen. Danach richtet sich jedes neue Video dieses Kanals danach. Bis dahin gilt `autos.jpg` für den Grad an Details.
-- **Freigegeben:** Autos (`autos.jpg`, Ali 23.12.2026).
+- **Freigegeben:** Autos (`autos.jpg`, Ali 23.12.2026), IT (`it.jpg`, Phishing-Poststube, Ali 23.12.2026).
 - **Vor dem Bauen** das Vergleichsbild ansehen, dazu Fotos oder Maße des echten Gegenstands suchen. Hauptmotiv mit echten Maßen und Proportionen bauen.
 - **So arbeiten:** Standbild rendern, in voller Größe ansehen, die drei schwächsten Stellen aufschreiben, beheben, neu rendern. Für das Bild gelten dabei mindestens 2 und höchstens 4 Runden (nicht die 2 Runden von oben). Jede Einstellung mindestens einmal groß ansehen, Nahaufnahmen zweimal.
 - **Hauptmotiv:** Teile passen sauber ineinander (Lampen, Fugen, Griffe), nichts schwebt, steckt ineinander oder sieht aufgeklebt aus. Glas, Metall, Lack, Gummi und Stoff sind klar zu unterscheiden.
@@ -71,7 +71,7 @@ Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild:
 |---|---|---|---|
 | Autos | `autos.jpg` | Limousine, Dummy, Straße | Gleiche Sorgfalt auch in Nahaufnahmen und in der Werkstatt |
 | Tech | `tech.jpg` (BMW-Folge) | Motor-Nahaufnahmen, Garage mit Gebrauchsspuren | Boden und Wände hinter den Autos füllen, keine leere untere Bildhälfte |
-| IT | `it.jpg` (IT 10) | Stein, Holz, Lampenlicht, voller Raum | Pro Folge neue Requisiten und eine andere Lichtstimmung |
+| IT | `it.jpg` (Musterbild Phishing-Poststube, freigegeben 23.12.) | Neuer Raum je Folge, viele Requisiten, Nachtlicht mit Regen + warmer Lampe, Nahaufnahme mit feinen Details | Jede Folge auf diesem Niveau: eigener Raum, eigene Lichtstimmung, Boden vorne gefüllt |
 | Body | `body.jpg` (Teil 17) | Hautschnitt, Holz, Fell | Personen (Haut, Haare, Stoff) so fein wie das Gewebe, keine leeren Wände |
 | Bau | `bau-zu-leer.jpg` = **so nicht mehr** | Aufbau, Schnitt in Rot, Schrift | Wiese, Wasser, Beton und Tisch sind glatt und leer: Struktur, Pflanzen, Boote, Arbeiter, Werkzeug (3d/README.md „Mehr Details“) |
 | Flugzeug | `flugzeug-zu-leer.jpg` = **so nicht mehr** | Heller Tag, Lackierung, Schrift | Rumpf mit Blechfugen, Nieten, Türen, Klappen, Schmutz; Landschaft und Wolken mit Struktur; keine Einstellung nur mit Himmel; Flughafen mit Fahrzeugen, Markierungen und Personal |
