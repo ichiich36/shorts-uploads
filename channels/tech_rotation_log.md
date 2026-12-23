@@ -61,3 +61,5 @@ BMW (24.12.) und Mini (25.12.) ANGEHALTEN, bis klar ist, ob sie neue, zum Herkun
 23.12. 09:29: Ali wählt Stimme 8 (Gemini Schedar). Golf kommt als vw-golf-1974-vs-heute-v5.mp4 (vor 16:30, heute 17:00 TT+IG). Danach Mustang, BMW, Mini als v5. Keine v3/v4 posten.
 2026-12-23 | 17:00 TT+IG+YT | Autovergleich 3: VW Golf v5 (Stimme Schedar) | Vergleich_03_VW_Golf_1974_vs_Today_v5.mp4 | TT 6b2b989717fd51e0afcc90e3, IG 6b2b989717fd51e0afcc9152, YT 6b2b989cf246ed45ed0c8bc4 ← BEREITS EINGEPLANT
 2026-12-24 | 17:00 TT+IG, 17:10 YT | Autovergleich 4: BMW 3er v5 (Stimme Schedar) | Vergleich_04_BMW_3_Series_1975_vs_Today_v5.mp4 | TT 6b2bc4c5ddcefce61a0107c8, IG 6b2bc4c52bffa8fa055c2d40, YT 6b2bc4caeabbcce40bd3b3cb ← BEREITS EINGEPLANT
+2026-12-25 | 17:00 TT+IG, 17:20 YT | Autovergleich 5: Mini v5 (Stimme Schedar) | Vergleich_05_Mini_1959_vs_Today_v5.mp4 | TT 6b2bccee3ab3e7998055c8c8, IG 6b2bccef0425e4b2e9329118, YT 6b2bccf92dae516e303641a1 ← BEREITS EINGEPLANT
+Nächstes: 26.12. Civic (vom Auto-Thread bis 07:30). Mustang mit Stimme 8 nur noch für YouTube (TT/IG lief am 22.12.) – YouTube-Folge pro Tag beachten (24h+10min).
