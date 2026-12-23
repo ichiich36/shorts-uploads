@@ -35,3 +35,4 @@ Die YouTube-Zeiten liegen absichtlich später. Meldet zeitplan.py deshalb „ABW
 - 23.12. Ali: „baue jetzt nicht alle Videos darauf auf, weil ich dir Props gebe“. Die Vergleichsbilder geben nur das Niveau vor. Jede Folge bekommt eigene Orte, Lichtstimmungen und Ideen (QUALITAET.md Punkt 11).
 - 23.12. Ali: „sehr leer und glatt … der Tisch fürs Erklären hat geruckelt“. Immer Struktur, Kleinteile und einen ruhigen Tisch (3d/README.md „Mehr Details, mehr Renderzeit“).
 - 23.12. Ali: „alles detailliert … ich will jetzt, dass alle Videos auf dem Niveau sind.“ Freigabe-Liste in QUALITAET.md Punkt 10 vor dem Vollrender abarbeiten.
+- 23.12. 18:57 Ali zu Folge 28 (Burj Khalifa): „alles ist perfekt. habe alles mir angeschaut.“ Das bestätigt das Niveau (Details, Licht, eine eigene Welt je Satz, Stimme, Ton), nicht die Szene. Folge 29 bekommt wieder einen eigenen Ort.
