@@ -39,7 +39,7 @@ Alle aktiv seit Ali 17.12.2026 („übernimm alle Aufgaben“):
 
 ## Qualitäts-Standard (Ali 18.12.2026: „Mache alles 100x besser“)
 Jedes Video geht vor dem Hochladen durch `channels/agenten/QUALITAET.md` (Hook, Tempo, Ton, Fakten, Titel/Teil-Nummer, Selbst-Check, YouTube-Abstand, Details, Maßstab).
-**Lob ist kein Auftrag zur Wiederholung (Ali 23.12.2026):** Es setzt das Niveau, nicht Ort, Hintergrund, Tageszeit oder Gag. Jede Folge bekommt bewusst eine neue Szene (QUALITAET.md Punkt 11). Jedes Arbeitsblatt hat dafür „Offene Mängel“ und „Letzte Videos – was war besser“.
+**Lob ist kein Auftrag zur Wiederholung (Ali 23.12.2026):** Es setzt das Niveau, nicht Ort, Hintergrund, Tageszeit oder Gag. Jede Folge bekommt bewusst eine neue Szene (QUALITAET.md Punkt 11). Ausnahme: Autovergleiche spielen immer im Filmstudio, nur die Kulisse im Hintergrund wechselt. Jedes Arbeitsblatt hat dafür „Offene Mängel“ und „Letzte Videos – was war besser“.
 
 ## YouTube-Zeit
 Regel und Rechenweg stehen nur in `channels/agenten/QUALITAET.md` Punkt 7.
