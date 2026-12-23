@@ -150,6 +150,14 @@ SEITE=civic.html node render.js <ordner> 0:<bilder>
 * Daten: 1973 1.170 cm3, 50 PS, 3.551 mm, rund 700 kg (timescolonist.com, global.honda, ultimatespecs); heute Hatchback Hybrid 179,0 in = 4.547 mm, 3.289 lb = 1.492 kg (edmunds.com), 1.993 cm3, zusammen 200 hp, Uebersetzungen (hondanews.com); Fahrmodi (global.honda e:HEV).
 * In den Posttext "Not affiliated with Honda".
 
+## Folge 7: Fiat 500, 1957 gegen heute (fuer den 27.12.2026, in Arbeit)
+
+Statt des Mustangs (Ali, 23.12.2026: altes Mustang-Video bleibt bei YouTube, "mach einfach ein neues Auto, das du dann ganz hinten in der Schlange laesst").
+
+* Autos: `/opt/b/bin/python fiat57.py; /opt/b/bin/python fiat25.py`, ansehen mit `look.js f57` und `f25`. Beim alten sitzt der Motor **hinten**: Alles mit `lid` im Namen gehoert zur Motorklappe (unten angeschlagen), der Motorraum liegt bei x -2,36 bis -1,93.
+* Daten: 1957 2.970 x 1.320 x 1.325 mm, Radstand 1.840 mm, 479 cm3, 2 Zylinder luftgekuehlt, 13 PS, 470 kg (autozine.org); heute 500e 42 kWh 3.632 x 1.683 x 1.527 mm, Radstand 2.322 mm, 118 hp, 1.365 kg, Frontantrieb (evkx.net).
+* Offen: Motoren (Zweizylinder, E-Motor mit Untersetzung), Eintrag `it` in `LAND`, Text, Film. In den Posttext "Not affiliated with Fiat".
+
 ## Crashtest-Dummy (Ali, 22.12.2026, Pflicht ab Folge 4)
 
 Die Figur liegt in `../cars_look/dummy.js` (hier als Verknuepfung `dummy.js`). In jeder Folge sitzt einer in jedem Auto am Steuer, dazu steht einer an der offenen Haube und zeigt auf das gemeinsame Detail. Reine Motor-Nahaufnahmen bleiben ohne Figur.
