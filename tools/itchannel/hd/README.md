@@ -1,6 +1,6 @@
 # IT-Kanal – HD-Pixel-Vorlage (Pflichtstil seit 22.12.2026)
 
-> **23.12.2026 Ali, gilt für jedes neue Video: MEHR RENDERZEIT, MEHR DETAILS.** „Plane für alle Videos mehr Rendering-Zeit ein … also mehr Details und mehr Struktur und Textur reinbringen.“ Rendern darf doppelt so lange dauern wie bisher (auch 2 Stunden), ältere Zeitangaben sind keine Obergrenze. Pflichtliste: `channels/agenten/QUALITAET.md` Punkt 9, Maßstab mit Vergleichsbild: Punkt 10.
+> Qualität, Maßstab und Abwechslung: `channels/agenten/QUALITAET.md` Punkt 9 bis 11 (Pflicht).
 
 Antwort auf Alis Kritik vom 22.12.2026: „Animation zu sehr durcheinander und zu aufgeladen, Geräusche sehr laut, Stimme passt“.
 Ali hat den Look am 22.12. für alle Folgen freigegeben.

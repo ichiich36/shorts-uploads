@@ -1,11 +1,10 @@
 # TinyTales – „How Your Body Works“ (Kanal-Handbuch)
 
-> **23.12.2026 Ali, gilt für jedes neue Video: MEHR RENDERZEIT, MEHR DETAILS.** „Plane für alle Videos mehr Rendering-Zeit ein … also mehr Details und mehr Struktur und Textur reinbringen.“ Rendern darf doppelt so lange dauern wie bisher (auch 2 Stunden), ältere Zeitangaben sind keine Obergrenze. Pflichtliste: `channels/agenten/QUALITAET.md` Punkt 9, Maßstab mit Vergleichsbild: Punkt 10.
+> **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf auch 2 Stunden dauern. Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
 
 > **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
 
-Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tools/story*/ und
-story_queue.txt NICHT lesen (Archiv). Sparsam arbeiten (Claude-Limit).
+Diese Datei reicht für einen kompletten Lauf. README.md, QUALITY.md, IMPROVEMENTS.md, tools/story*/, story_queue.txt, body_arzt_analyse.md und `channels/archiv/` NICHT lesen.
 
 ## v3 AB 22.12.2026 – NEUER LOOK, gilt für jeden neuen Teil und geht allem vor, was unten zum Aussehen steht
 Ali 22.12.: mehr Details, Beleuchtung, Umgebung, Hintergrund und Textur, alles anschaulich. „Inhaltlich so behalten, aber die Animation so verbessern, dass es wirklich besser aussieht“, Design darf sich deutlich ändern, keine Rückfragen.
@@ -21,30 +20,18 @@ Ali 22.12.: mehr Details, Beleuchtung, Umgebung, Hintergrund und Textur, alles a
 - **Rendern dauert ~7 min** (`node engine/render.js video 4`), im Hintergrund starten. Danach für den Upload auf unter 40 MB bringen: `ffmpeg -i out/video.mp4 -i out/bodyN.mp4 -map 0:v -map 1:a -c:v libx264 -preset medium -crf 20 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a copy -movflags +faststart <Ziel>.mp4`.
 - Ins Repo: `film.js score.js song.js caps.js look3.js vo/` nach `tools/body_explainer/partN_<topic>/`. Neue allgemeine Bausteine zusätzlich in `vorlage/look3.js` ergänzen.
 - Anatomie-Notiz Haut: Haarmuskel und Talgdrüse liegen auf der Seite, zu der das Haar geneigt ist (v2 hatte die Drüse auf der falschen Seite).
+- **Aus v2 weiter gültig:** Text in Szenen nie unter 32 px, große Wort-für-Wort-Untertitel (`node engine/tools/caps.js` vor dem Rendern), Maskottchen unten rechts, Musik deutlich unter der Stimme (duck 0.7).
 
-## v2 AB 18.12.2026 (Ali: „Mach die Videos 100-mal besser“) – abgelöst durch v3, nur noch für alte Teile
-Die Vorlage `tools/body_explainer/vorlage/` ist jetzt v2 (Look, Farben, Takt bleiben gleich, nur die Ausführung ist besser):
-- **Auto-Zoom:** jede Szene wird vermessen und füllt automatisch die freie Handyfläche (y 478–1262). Szenen einfach normal zeichnen.
-- **Text in Szenen nie unter 32 px** auf dem Handy, größerer Kopf (Titel 54 px, Badge, Uhr), Titel passt immer neben das Badge.
-- **Große Wort-für-Wort-Untertitel** der Stimme (Karte unten, aktives Wort farbig). Vor dem Rendern `node engine/tools/caps.js` laufen lassen (schreibt `caps.js` aus `vo/*.wav`), `caps.js` mit ins Repo.
-- Maskottchen bleibt unten rechts außerhalb des Zooms. Musik stärker unter der Stimme (duck 0.7).
-- Alten Teil auf v2 heben: `python3 tools/body_explainer/v2/upgrade.py <ordner>`.
-- Szenen-Inhalte daher nicht in y > 1262 legen wollen; der Zoom verschiebt sie sowieso. Platz für die Untertitel: y 1300–1460.
-
-## NEUES DESIGN AB TEIL 10 (Ali, 14.12.2026: „10/10 geworden. Ab jetzt Design ändern und immer in dem Stil.“)
 ## ARZT-REGELN (ab Teil 11, Pflicht)
 1. **Faktencheck:** jede Zahl und jede Aussage „Zelle X macht Y“ vor dem Rendern prüfen (Lehrbuch-Wissen, StatPearls/NCBI, Kenhub). Im Zweifel weglassen oder „about“. Zahlen mit Bezug sagen („per cell“, „per day“).
    Bekannte Fallen: neue rote Blutkörperchen ≈ 2–3 Mio./s (nicht 11 Mio.); Antigen zum Lymphknoten bringen v. a. **dendritische Zellen**; Antikörper ≈ 2.000/s **pro Plasmazelle**; erste Antikörper erst nach 5–7 Tagen.
-2. **Echte Anatomie:** mindestens 1 Blueprint-Szene zeigt den echten Aufbau mit Fachnamen (z. B. epidermis / dermis / subcutis).
+2. **Echte Anatomie:** mindestens 1 Szene zeigt den echten Aufbau mit Fachnamen (z. B. epidermis / dermis / subcutis).
 3. **Fachwort + Alltagswort** zusammen beschriften (`scab = dried clot`, `granulation tissue` + „why a healing wound looks pink“).
 4. **„Das siehst/spürst du selbst“:** mindestens 1 Szene erklärt etwas, das der Zuschauer an sich kennt (rot, warm, Schorf, rosa Narbe, Muskelkater).
-5. **Beschriftungen mind. 24 px**, wichtige Labels 28–32 px (Handy).
+5. **Beschriftungen mind. 32 px** (Handy).
 6. **Quellen** in die YouTube-Beschreibung: 1–2 Zeilen „Sources: …“ (nur Namen, keine Links mit < >).
 
-Der alte Stil (Python `tools/body/render.py`, rosa Header, Jessica/ElevenLabs) gilt **nicht mehr**. Ab Teil 11 wurde jedes Video
-wie Teil 11 gebaut (Archiv). **Seit 22.12. ist die Vorlage Teil 17 im v3-Look** (`tools/body_explainer/vorlage/`, siehe oben).
-**Ab Teil 11 zusätzlich die Arzt-Regeln unten** (Ali 15.12.: „Nimm einfach das, was du empfiehlst“, Analyse in `channels/body_arzt_analyse.md`).
-Der Stil ist derselbe wie beim IT-Kanal (Ali liebt ihn). **Tabelle gilt weiter für Format, Takt, Farben, Ton und Inhalt, das Aussehen der Szenen regelt v3 oben:**
+## Feste Vorgaben (Format, Takt, Farben, Ton, Inhalt; das Aussehen der Szenen regelt v3 oben)
 
 | Was | Fest |
 |---|---|
@@ -109,15 +96,7 @@ Benötigt: Node 22+, ffmpeg, Chrome/Chromium headless (in der Cloud vorhanden). 
 - Geld-Check 14.12.: Widerspruch + Alltagshandlung (Teil 4 Muskeln) lief am besten (IG 1.660 Aufrufe, TikTok Ø 20,8 s).
 - Teaser verbindet das nächste Thema mit dem aktuellen. IG-Erstkommentar nicht versuchen.
 
-## Offen
-- Alte Story-Videos auf YouTube (f3l-KyAoiiA, -urotO-zV-c, v5IOrJmSbeU) sollen privat werden: Make-Szenario 8920980 ist fertig,
-  aber inaktiv (Free-Plan: max. 2 aktive Szenarien) → nur auf Wunsch des Nutzers ausführen.
-
 ## Log (neueste unten, max. 3)
-- 2026-12-17 13:55 Teil 13 Liver gebaut (66,7 s, Zephyr, Titel A) und über Buffer eingeplant 18.12. 19:31: TikTok 6b23da8a2e1d148599497508 / YouTube 6b23da8b3d798ec344dedff1 / IG 6b23da8be2b8af1fb08fab8f. Vorlage = tools/body_explainer/part13_liver. Nächster neuer Teil = 14 Kidneys.
-- 2026-12-18 13:55 Teil 14 Kidneys gebaut (66,7 s, Zephyr, Titel B) und über Buffer eingeplant 19.12. 19:31: TikTok 6b252c4c860507697de874c5 / YouTube 6b252c4c18f908a548d3c825 / IG 6b252c4c170ef80f0f21c839. Vorlage = tools/body_explainer/part14_kidneys. Nächster neuer Teil = 15 Nerves & Reflexes.
-- 2026-12-19 13:55 Teil 15 Nerves & Reflexes gebaut (66,7 s, Zephyr, Titel A), eingeplant 20.12.: TikTok 6b267d1587352906be23fbf3 / IG 6b267d16d0c4ec9f2a5f0f14 um 19:31, YouTube 6b267d16a35e6e409dc4636f um 20:11 (24 h 10 min nach YT 19.12. 19:51). Vorlage = tools/body_explainer/part15_nerves. Nächster neuer Teil = 16 Taste.
-- 2026-12-20 14:40 Teil 16 Taste gebaut (66,7 s, Zephyr, v2 mit Auto-Zoom + Untertiteln, Titel B), eingeplant 21.12.: TikTok 6b27cfaecdca2b4c2a8577c9 / IG 6b27cfaf544619e1600ac150 um 19:31, YouTube 6b27cfb0544619e1600ac152 um 20:21. Vorlage = tools/body_explainer/part16_taste (schon v2). Nächster neuer Teil = 17 Goosebumps.
 - 2026-12-21 14:10 Teil 17 Goosebumps gebaut (66,7 s, Zephyr, v2, Titel A), eingeplant 22.12.: TikTok 6b29202a4241eed151a098f1 / IG 6b29202aa4e740bf1588650e um 19:31, YouTube 6b29202b4241eed151a09919 um 20:31. Vorlage = tools/body_explainer/part17_goosebumps. Nächster neuer Teil = 18 Hiccups.
 - 2026-12-22 Teil 17 im neuen v3-Look neu gerendert (gleicher Text, gleiche Stimme). Datei in videos/ ersetzt, die geplanten Posts von heute (TikTok/IG 19:31, YouTube 20:31) zeigen auf dieselbe URL, in Buffer nichts geändert. Vorlage = tools/body_explainer/vorlage (v3). Nächster neuer Teil = 18 Hiccups, im v3-Look.
 - 2026-12-22 15:35 Teil 18 Hiccups gebaut (66,7 s, Zephyr, v3-Look, Titel B), eingeplant 23.12. 19:31: TikTok 6b2a876bea27113b742f4b24 / IG 6b2a876bf3df2518881939f9, YouTube aus (24-h-Regel). Quellcode tools/body_explainer/part18_hiccups. Nächster neuer Teil = 19 Yawning.

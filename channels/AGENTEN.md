@@ -6,10 +6,10 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 | Agent | Farbe | Kanal | Posting | Handbuch |
 |---|---|---|---|---|
 | Bau | orange | How It Was Built | täglich 16:57 | channels/howitwasbuilt.md |
-| Autos | rot | How Cars Work (FactPulse) | täglich 18:38 (YouTube 18:58) | channels/factpulse.md |
-| Flugzeug | cyan | AeroPulse – How Planes Work | täglich 18:17 (YouTube 18:37) | Repo fly: HANDBUCH.md |
-| Tech | lila | Tech → Autovergleiche (ab 22.12.) | täglich 10:00 + 17:00 | channels/tech.md |
-| Body | pink | How Your Body Works (Tiny Tales) | täglich 19:31 (YouTube 19:51) | channels/body.md |
+| Autos | rot | How Cars Work (FactPulse) | täglich 18:38 | channels/factpulse.md |
+| Flugzeug | cyan | AeroPulse – How Planes Work | täglich 18:17 | Repo fly: HANDBUCH.md |
+| Tech | lila | Autovergleiche früher gegen heute (ab 22.12.) | täglich 17:00 | channels/tech.md |
+| Body | pink | How Your Body Works (Tiny Tales) | täglich 19:31 | channels/body.md |
 | IT | grün | Lit Within (HD-Pixel-Look) | täglich 17:07 | channels/litwithin.md |
 
 ## Frische Läufe (ab 23.12.2026)
@@ -25,9 +25,9 @@ In shorts-videos nur fertige Videos, nie Code, Texte oder Schlüssel; nichts lö
 | Agent | Look | Wo steht es |
 |---|---|---|
 | Bau | ab Folge 25: 3D „Lebendiges Museumsmodell“ | channels/howitwasbuilt.md oben, tools/howitwasbuilt/3d/README.md |
-| Autos | 3D-Look (cars_look), Vorlage Teil 25, Fullscreen | channels/factpulse.md oben, tools/cars_look/README.md |
+| Autos | 3D-Look (cars_look), Vorlage Teil 26, Vollbild | channels/factpulse.md oben, tools/cars_look/README.md |
 | Flugzeug | Tagesstil 3D (v3d/part14) | Repo fly: HANDBUCH.md oben, v3d/ANLEITUNG.md |
-| Tech | Ab 22.12. nur noch Autovergleiche (wie Land Cruiser 1960 vs. heute, 3D, Motor-Nahaufnahmen detaillierter) | Handbuch stellt der Tech-Thread um |
+| Tech | Ab 22.12. nur noch Autovergleiche (wie Land Cruiser 1960 vs. heute, 3D, Motor-Nahaufnahmen detaillierter) | channels/tech.md, tools/cars_compare/README.md |
 | Body | v3 (look3.js, Vorlage Teil 17) | channels/body.md oben |
 | IT | HD-Pixel wie IT 10 „RAM voll“ | channels/litwithin.md oben, tools/itchannel/hd/README.md |
 
@@ -38,12 +38,14 @@ Alle aktiv seit Ali 17.12.2026 („übernimm alle Aufgaben“):
 - **Sonntags 11:17 („Agenten – Wochenrunde“):** Zahlen der Woche (Windsor: Instagram, TikTok, YouTube), Top 3 / Flop 3, Kommentare auswerten, Ideen-Vorrat auf 10 auffüllen, Titel-Test auswerten, Wochenbericht an Ali mit 3 Vorschlägen pro Kanal.
 
 ## Qualitäts-Standard (Ali 18.12.2026: „Mache alles 100x besser“)
-Jedes Video geht vor dem Hochladen durch `channels/agenten/QUALITAET.md` (Hook, Tempo, Ton, Fakten, Titel/Teil-Nummer, Selbst-Check, YouTube-Abstand, Ideen-Qualität). Jedes Arbeitsblatt hat dafür „Offene Mängel“ und „Letzte Videos – was war besser“.
+Jedes Video geht vor dem Hochladen durch `channels/agenten/QUALITAET.md` (Hook, Tempo, Ton, Fakten, Titel/Teil-Nummer, Selbst-Check, YouTube-Abstand, Details, Maßstab).
+**Lob ist kein Auftrag zur Wiederholung (Ali 23.12.2026):** Es setzt das Niveau, nicht Ort, Hintergrund, Tageszeit oder Gag. Jede Folge bekommt bewusst eine neue Szene (QUALITAET.md Punkt 11). Jedes Arbeitsblatt hat dafür „Offene Mängel“ und „Letzte Videos – was war besser“.
 
-## YouTube +20 Min (Ali 18.12.2026, Entscheidungskarte „Ja, dauerhaft +20 Min“)
-YouTube erlaubt nur 1 Upload in 24 Stunden. Bei Autos, Flugzeug und Body wird YouTube deshalb dauerhaft 20 Minuten nach TikTok und Instagram eingeplant.
+## YouTube-Zeit
+Regel und Rechenweg stehen nur in `channels/agenten/QUALITAET.md` Punkt 7.
 
 ## Regeln für alle
+- **Handbücher kurz halten:** Ersetzt eine neue Regel eine alte, die alte löschen (Git und `channels/archiv/` behalten sie). Jede Regel steht nur an einer Stelle. Logs höchstens 3 Einträge.
 - Größere Stilwechsel (Look, Stimme, Format, Länge, Zeiten) nur nach Alis OK.
 - Nie doppelt posten, pro Netzwerk ein Versuch, Keys nie ausgeben.
 - Kanäle aus dem Projekt „social02“ werden dort betreut, nicht hier doppelt.
