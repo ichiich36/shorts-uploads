@@ -16,7 +16,7 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 Bau, Autos, IT, Flugzeug und die Post-Kontrolle starten jeden Tag in einem neuen Thread und lesen ihren Stand aus `channels/agenten/lauf/`. Nachrichten für diese Läufe dort eintragen, nicht in den alten Thread schreiben (Regeln: `channels/agenten/lauf/README.md`).
 
 ### Sparsam arbeiten (Ali 23.12.2026: weniger Verbrauch, gleiche Qualität)
-Jeder einzelne Schritt liest den ganzen bisherigen Verlauf neu. Gespart wird bei Schritten und Textausgaben, nie bei Prüfrunden, Details oder Renderzeit.
+Jeder einzelne Schritt liest den ganzen bisherigen Verlauf neu. Gespart wird bei Schritten und Textausgaben, nie an Code für Modelle und Szenen, an Prüfrunden, Details oder Renderzeit (QUALITAET.md Punkt 9, Ali 23.12.: „rendern, rendern, rendern, und schreiben und coden damit es gut aussieht“).
 - Zusammengehörige Befehle in einem Aufruf bündeln, alle Pflichtdateien am Anfang auf einmal lesen und danach nicht noch einmal.
 - Ausgaben kurz halten: Protokolle in eine Datei, davon nur die letzten Zeilen oder Fehler zeigen (`| tail -5`).
 - Standbilder erst als Kontaktbogen ansehen, dann nur auffällige Stellen und die Hauptmotive in voller Größe.

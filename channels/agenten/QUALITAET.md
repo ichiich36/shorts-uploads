@@ -49,6 +49,10 @@ Der Look, die Stimme und das Format jedes Kanals bleiben wie im Handbuch. Diese 
 
 ## 9. Mehr Renderzeit, mehr Details (Ali 23.12.2026: „mehr Details und mehr Struktur und Textur reinbringen“)
 Gilt für alle Kanäle. Der Look jedes Kanals bleibt, er wird nur reicher.
+- **Rendern ist das A und O (Ali 23.12.2026 23:03):** „lass dir einfach fürs rendern mehr zeit. wie gesagt, rendern ist das a und o. schreib da mehr rein und code mehr und rendere länger … rendern, rendern, rendern, und schreiben und coden damit es gut aussieht.“ Das heißt für jede Folge:
+  - **Mehr Code ins Modell:** Das Hauptmotiv nach Fotos und echten Maßen aus vielen einzelnen Teilen bauen. Neben Fotos aus gleicher Blickrichtung halten (vorne, Seite, schräg): Umriss, Proportionen und typische Merkmale müssen passen, bis man es sofort erkennt.
+  - **Mehr Code in Material, Licht und Umgebung:** eigene Texturen, Rauheit, Kanten, Spiegelungen, Schatten, Kleinteile. Auch der Hintergrund wird gebaut und nicht angedeutet.
+  - **Länger rendern:** Renderqualität (Kantenglättung, Schattenauflösung, Licht-Samples, soweit der Renderer das kann) lieber eine Stufe höher als schneller fertig.
 - **Zeit:** Rendern darf doppelt so lange dauern wie bisher, auch 2 Stunden. Nie Details, Texturen, Schatten oder Auflösung streichen, um schneller fertig zu sein. Früh genug anfangen, damit der Posting-Termin sicher bleibt.
 - **Keine glatten, leeren Flächen:** Jede große Fläche hat sichtbare Struktur (Maserung, Körnung, Fugen, Kratzer, Schmutz, Gebrauchsspuren), leichte Farbunterschiede und passende Glanz- oder Rauheitsunterschiede.
 - **Keine leeren Räume:** Vordergrund, Mitte und Hintergrund sind gefüllt. Mindestens drei passende Kleinteile pro Szene (Werkzeug, Material, Pflanzen, Leitungen, Schrauben), die zum gesprochenen Satz oder Ort gehören und nicht vom Hauptmotiv ablenken.
@@ -56,14 +60,14 @@ Gilt für alle Kanäle. Der Look jedes Kanals bleibt, er wird nur reicher.
 - **Licht:** weiche Schatten, Kontaktschatten unter allem, was steht, dazu Lichtstimmung und etwas Luft (Staub, Dunst), wo es passt.
 - **Ruhig bleiben:** Nichts ruckelt, flimmert oder springt, auch nicht Tisch, Boden und Hintergrund. Vor dem Vollrender 1 bis 2 Sekunden aus einer bewegten Szene mit voller Bildrate rendern und Bild für Bild ansehen.
 - **Prüfen:** Standbilder in voller Größe neben die letzte Folge legen. Wirkt eine Fläche glatt oder eine Ecke leer, vor dem Vollrender nachbessern.
-- **Sparsam bleibt es trotzdem:** Rendern kostet keine Tokens, neuer Code schon. Fertige Bausteine und Texturen wiederverwenden, neue als Baustein ablegen.
+- **Gespart wird nur beim Lesen, Suchen und Nachschauen** (AGENTEN.md „Sparsam arbeiten“), nie an Code für Modelle und Szenen, an Details oder an Renderzeit. Fertige Bausteine sind der Startpunkt und werden in jeder Folge verfeinert, die bessere Fassung kommt zurück in den Werkzeug-Ordner.
 
 ## 10. Maßstab für jedes neue Video (Ali 23.12.2026: „alles detailliert und wie ich es haben wollte … ich will jetzt, dass alle Videos auf dem Niveau sind“)
 Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild: `channels/agenten/massstab/autos.jpg`. Gemeint ist nur der Grad an Details, Licht und Sorgfalt. Der Look kommt vom Kanal, **die Szene denkt sich jede Folge neu aus (Punkt 11)**.
 - **Eigenes Vergleichsbild je Kanal (Ali 23.12.2026):** Jeder Kanal erstellt im eigenen Look ein Bild aus 4 Standbildern (Totale, Hauptmotiv, Nahaufnahme, Umgebung) und zeigt es Ali. Erst nach Alis Go kommt es als `channels/agenten/massstab/<kanal>.jpg` ins Repo und wird im Handbuch des Kanals als Design-Vorlage eingetragen. Danach hat jedes neue Video dieses Kanals mindestens dieses Niveau, aber eine eigene Szene. Bis dahin gilt `autos.jpg` für den Grad an Details.
 - **Freigegeben:** Autos (`autos.jpg`, Ali 23.12.2026), IT (`it.jpg`, Phishing-Poststube, Ali 23.12.2026), Flugzeug (`flugzeug.jpg`, Vorfeld, Ali 23.12.2026), Tech (`tech.jpg`, Filmstudio, Ali 23.12.2026 „perfekt. sieht super aus.“), Bau (`bau.jpg`, Golden Gate v2, Ali 23.12.2026 „sieht gut aus. kannst so übernehmen.“).
 - **Vor dem Bauen** das Vergleichsbild ansehen, dazu Fotos oder Maße des echten Gegenstands suchen. Hauptmotiv mit echten Maßen und Proportionen bauen.
-- **So arbeiten:** Standbild rendern, in voller Größe ansehen, die drei schwächsten Stellen aufschreiben, beheben, neu rendern. Für das Bild gelten dabei mindestens 2 und höchstens 4 Runden (nicht die 2 Runden von oben). Jede Einstellung mindestens einmal groß ansehen, Nahaufnahmen zweimal.
+- **So arbeiten:** Standbild rendern, in voller Größe ansehen, die drei schwächsten Stellen aufschreiben, beheben, neu rendern. Für das Bild gelten dabei mindestens 3 Runden, bei Bedarf bis 6 (nicht die 2 Runden von oben), solange der Posting-Termin sicher bleibt. Jede Einstellung mindestens einmal groß ansehen, Nahaufnahmen zweimal.
 - **Hauptmotiv:** Teile passen sauber ineinander (Lampen, Fugen, Griffe), nichts schwebt, steckt ineinander oder sieht aufgeklebt aus. Glas, Metall, Lack, Gummi und Stoff sind klar zu unterscheiden.
 - **Umgebung:** genauso sorgfältig wie das Hauptmotiv, mit Struktur am Boden, an Wänden und Dächern.
 - **Fertig ist es erst,** wenn das Standbild neben dem Vergleichsbild nicht leerer oder glatter wirkt. Fehlt am Ende etwas, kommt es unter „Offene Mängel“ und wird in der nächsten Folge zuerst behoben.

@@ -1,5 +1,7 @@
 # IT-Kanal (früher „Lit From Within“) – Handbuch
 
+> **Rendern ist das A und O (Ali 23.12.2026 23:03):** „lass dir einfach fürs rendern mehr zeit … schreib da mehr rein und code mehr und rendere länger … rendern, rendern, rendern, und schreiben und coden damit es gut aussieht.“ Mehr Code in Modelle, Material, Licht und Szenen stecken und länger rendern. Ablauf: `channels/agenten/QUALITAET.md` Punkt 9.
+
 > **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf auch 2 Stunden dauern. Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
 > **Design-Vorlage (Ali 23.12.2026, Go):** `channels/agenten/massstab/it.jpg` (Totale, Hauptmotiv, Nahaufnahme, Umgebung aus der Phishing-Poststube, Code `tools/itchannel/hd/episodes/03_phishing/scene.py`). Jede neue IT-Folge mindestens auf diesem Niveau: eigener Raum passend zum Thema, eigene Lichtstimmung, mindestens drei Kleinteile pro Szene, Boden vorne gefüllt, eine echte Nahaufnahme.
 
