@@ -1,0 +1,31 @@
+# Bau: Stand für den nächsten Lauf
+Stand: 23.12.2026 09:45 Berlin (Buffer geprüft)
+
+## Eingeplant (nichts davon neu posten, verschieben oder ändern; IDs in channels/howitwasbuilt_queue.md)
+| Folge | TikTok/IG | YouTube |
+|---|---|---|
+| 21 Mont-Saint-Michel | 22.12. 18:57 | 23.12. 17:47 |
+| 22 Terracotta Army | 22.12. 20:27 | 24.12. 17:57 |
+| 23 Ellora Caves | 22.12. 21:57 | ohne YouTube |
+| 24 Neuschwanstein | 23.12. 16:57 | 25.12. 18:07 |
+| 25 Panamakanal (3D) | 24.12. 16:57 | 26.12. 18:17 |
+| 26 Hoover Dam (3D) | 25.12. 16:57 | 27.12. 18:27 |
+| 27 Golden Gate (3D) | 26.12. 16:57 | 28.12. 18:37 |
+
+Die YouTube-Zeiten liegen absichtlich später. Meldet zeitplan.py deshalb „ABWEICHUNG“, NICHT mit --anpassen zurückschieben.
+Links fehlen in der Warteschlange noch für 21, 22 und 23 (TikTok/IG vom 22.12.): mit `--status` holen und eintragen.
+
+## Als Nächstes bauen
+- **Folge 28 für TikTok/IG 27.12. 16:57.** Vorschlag Burj Khalifa: „828 m, and the top sways in the wind“. Ungerader Tag, also Titel B (Zahl oder Fakt). Fakten per Websuche prüfen. YouTube zum ersten freien Termin ab 29.12. 18:47 (vorher Buffer prüfen).
+- Danach Folge 29 für 28.12. (Titel A).
+
+## Aus Folge 27 gelernt
+- Maler am Turm wirkten in echter Größe sehr klein, das Schild „3 FT“ saß am linken Bildrand: beim nächsten Mal vor dem Rendern prüfen.
+- Rendern dauert 35 bis 50 min für 78 s mit 4 Prozessen.
+
+## Dauerhaft zu beachten
+- NIE posten: 09b. Nur mit Alis Freigabe: 02 Colosseum, 03 Great Wall (auch die Idee „Kolosseum“ nicht bauen). Testvideo Forbidden City 2D (ep19_2d): nicht posten.
+- 3D-Notre-Dame: YouTube scheiterte am 15.12. am Tageslimit, Ali ist gefragt. Ohne Antwort nichts tun.
+
+## Nachrichten an den nächsten Lauf
+- (keine)
