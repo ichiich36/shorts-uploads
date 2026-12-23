@@ -67,3 +67,4 @@
 2026-12-22 20:30 | Tech | Mustang vorgezogen: TT 6b2acdd7686d599fa871698b / IG 6b2acdd897b6cc5521517bfd heute 20:30, YT 6b2acddd8eb991d9297179f5 23.12. 10:40; Golf 23.12. 17:00 TT 6b2acee832ae528f0019cfe4 / IG 6b2acee897b6cc552151d44e | -
 2026-12-23 10:05 | Autos | Neues Beispielauto Limousine ohne Marke (tools/cars_look/limo.js), fünf Dummies inkl. vier Kostüme (dummy_kostueme.js), Straße mit mehr Details, Pflicht ab Teil 27 (Wunsch Ali)
 2026-12-23 10:33 | Autos | Handbuch-Test bestanden (frischer Helfer, Reifenpanne nachts), Lücken geschlossen: nacht.js, panne.js, Schnee am Auto, c.flat(), c.screen(), Regeln in factpulse.md auf einen gültigen Block gekürzt, Kopiervorlage mit Limousine
+2026-12-23 10:45 | Tech | Vergleich_03_VW_Golf_1974_vs_Today_v5 | eingeplant 23.12. 17:00 TT 6b2b989717fd51e0afcc90e3 / IG 6b2b989717fd51e0afcc9152 / YT 6b2b989cf246ed45ed0c8bc4 | -
