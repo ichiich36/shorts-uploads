@@ -34,7 +34,7 @@ function streetCar({ people = 1, glass = 0.22 } = {}) {
 }
 
 // ================================================================ shots
-const PART = w('A', 'part'), B0 = w('B', 'that'), C0 = w('C', 'outside'), D0 = w('D', 'it'), E0 = w('E', 'the'), F0 = w('F', 'then'), F2 = w('F', 'that'), G0 = w('G', 'turn'), H0 = w('H', 'and'), I0 = w('I', 'do'), K0 = w('K', 'next'), FOL = w('K', 'follow');
+const PART = w('A', 'part'), B0 = w('B', 'that'), C0 = w('C', 'outside'), D0 = w('D', 'it'), E0 = w('E', 'the'), F0 = w('F', 'then'), F2 = w('F', 'that', 2), G0 = w('G', 'turn'), H0 = w('H', 'and'), I0 = w('I', 'do'), K0 = w('K', 'next'), FOL = w('K', 'follow');
 
 // 1 · hook: from the back seat, the windshield fogs up in front of the dummy driver
 const hook = { build() { const q = streetCar({ people: 1 }); noRoofSnow(q.c); q.c.lights(0.4); return q; },
