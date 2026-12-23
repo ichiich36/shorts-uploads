@@ -57,6 +57,8 @@ Gilt für alle Kanäle. Der Look jedes Kanals bleibt, er wird nur reicher.
 
 ## 10. Maßstab für jedes neue Video (Ali 23.12.2026: „alles detailliert und wie ich es haben wollte … ich will jetzt, dass alle Videos auf dem Niveau sind“)
 Gilt für alle Kanäle, ohne dass Ali es noch einmal sagen muss. Vergleichsbild: `channels/agenten/massstab/autos.jpg`. Gemeint ist der Grad an Details, nicht der Look: Jeder Kanal behält seinen eigenen.
+- **Eigenes Vergleichsbild je Kanal (Ali 23.12.2026):** Jeder Kanal erstellt im eigenen Look ein Bild aus 4 Standbildern (Totale, Hauptmotiv, Nahaufnahme, Umgebung) und zeigt es Ali. Erst nach Alis Go kommt es als `channels/agenten/massstab/<kanal>.jpg` ins Repo und wird im Handbuch des Kanals als Design-Vorlage eingetragen. Danach richtet sich jedes neue Video dieses Kanals danach. Bis dahin gilt `autos.jpg` für den Grad an Details.
+- **Freigegeben:** Autos (`autos.jpg`, Ali 23.12.2026).
 - **Vor dem Bauen** das Vergleichsbild ansehen, dazu Fotos oder Maße des echten Gegenstands suchen. Hauptmotiv mit echten Maßen und Proportionen bauen.
 - **So arbeiten:** Standbild rendern, in voller Größe ansehen, die drei schwächsten Stellen aufschreiben, beheben, neu rendern. Für das Bild gelten dabei mindestens 2 und höchstens 4 Runden (nicht die 2 Runden von oben). Jede Einstellung mindestens einmal groß ansehen, Nahaufnahmen zweimal.
 - **Hauptmotiv:** Teile passen sauber ineinander (Lampen, Fugen, Griffe), nichts schwebt, steckt ineinander oder sieht aufgeklebt aus. Glas, Metall, Lack, Gummi und Stoff sind klar zu unterscheiden.
