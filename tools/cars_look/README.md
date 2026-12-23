@@ -14,6 +14,8 @@ Alles im Bild ist echtes 3D mit Textur, Licht, Schatten, Umgebung und Tiefenunsc
 | `limo.js` | **Beispielauto seit 23.12.2026: Mittelklasse-Limousine ohne Marke.** `await loadLimo()`, dann `limo({paint, glass, snow, frost})`; gleiche Bedienung wie `suv.js`, dazu `blink(k)`, `steer(a)` |
 | `suv.js` | altes Beispielauto, höchstens noch als anderes Auto im Hintergrund. `await loadSuv()`, dann `suv({paint, snow, frost})`; `roll()`, `lights()`, `brake()`, `xray(0..1)`, `parts[...]`, `body` zum Nicken |
 | `nacht.js` | **Nacht und Schneefahrbahn:** `night()`, `roadSnow()`, `headlights()`, `beam()`, `exhaust()`, siehe „Nacht, Schnee, Panne“ |
+| `klima.js` | **Klima und Beschlag (Teil 27):** `fogGlass(c).set({fog, clear, wipe, smile})` beschlagene Scheiben, Freiblasen, Wischspur, Finger-Smiley; `hvac()` Klimakasten aufgeschnitten (Gebläse, Verdampfer, Wärmetauscher, Ablauf) mit `update(t,{fan,cold,hot,drip})` und `glow('coil'|'core')`; `breath()` Atemwolken |
+| `parkhaus.js` | **Parkhaus-Deck im Morgenregen (Teil 27):** `parkhaus()` + `parkLight(S, s)`, offene Seite mit Brüstung bei x = 3,4, Regen, Stadt; nicht in der nächsten Folge wieder als Kulisse nehmen |
 | `panne.js` | **Pannen-Werkzeug:** Wagenheber, Radkreuz, Kiste, Warndreieck, Laterne, Taschenlampe, Radmutter, Schraube im Reifen, Warnung im Cockpit |
 | `motor.js` | **Aufgeschnittene Motoren für Close-ups** (aus dem Land-Cruiser-Film): `await loadMotor('neu')`, dann `motor('neu', {scale})`; `update()`, `glow()`, `orbit()` |
 | `modell/` | `limo.py`, `suv.py`, `motoren.py` erzeugen die Modelle (`sdf.py`, `teile.py` = Baukasten, Kopie aus `tools/cars_compare`) |
