@@ -35,7 +35,7 @@ In shorts-videos nur fertige Videos, nie Code, Texte oder Schlüssel; nichts lö
 | Autos | 3D-Look (cars_look), Vorlage Teil 26, Vollbild | channels/factpulse.md oben, tools/cars_look/README.md |
 | Flugzeug | Tagesstil 3D (v3d/part14) | Repo fly: HANDBUCH.md oben, v3d/ANLEITUNG.md |
 | Tech | Ab 22.12. nur noch Autovergleiche (wie Land Cruiser 1960 vs. heute, 3D, Motor-Nahaufnahmen detaillierter) | channels/tech.md, tools/cars_compare/README.md |
-| Body | v3 (look3.js, Vorlage Teil 17) | channels/body.md oben |
+| Body | 3D, aufgeschnittene Organe ohne Menschen (Vorlage Teil 21, tools/body_zahn) | channels/body.md oben |
 | IT | HD-Pixel wie IT 10 „RAM voll“ | channels/litwithin.md oben, tools/itchannel/hd/README.md |
 
 ## Aufgaben (gleich für alle Agenten)

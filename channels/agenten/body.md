@@ -6,10 +6,11 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 **Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
 
 ## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
-- keine
+- Teil 21: Die zwei Bilder zur Schlussfrage (gebissen, geleckt) unterscheiden sich zu wenig. Bei der nächsten Frage zwei klar verschiedene Bilder zeigen.
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 24.12. Teil 21 Eis und Zähne (Mundraum, Eisdiele am Abend, Mikroskop): erster Teil im neuen festen Stil, Ali: „das ist gold“. Gut war: Organ wird geöffnet, Fahrt bis in die Zellen, ein echter Ort, viel Bewegung zum Wort.
 - 22.12. Teil 17 v3: gemalte Orte mit Licht und Textur, echter Hautschnitt, Kamerafahrt von der Person in die Haut, Katze, Fuchs und Stachelschwein mit echtem Fell, Ereignisse auf die gesprochenen Wörter gelegt.
 
 ## Titel-Test (aktiv seit 17.12.2026)
@@ -19,12 +20,13 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 - Auswertung nach 2 Wochen (ab 03.01.2027): bessere Variante wird Standard, dann neuer Test.
 
 ## Ideen-Vorrat (Ziel: immer 10, beste oben)
+- [ ] (Teil 22, schon angekündigt) Magenknurren – „Your stomach growls even when it is full“ – Why Does Your Stomach Growl? (Baustein `magen.js` ist fertig)
 Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Zahlen)`. Erledigte mit [x] markieren.
 - [ ] „Was passiert, wenn …“-Folgen (… du nicht schläfst, … du Gänsehaut bekommst)
 - [ ] Körper-Rekorde und Kuriositäten als Zwischenformat
 - [ ] Quellen-Liste im Kommentar anpinnen, stärkt Vertrauen
 - [x] (Teil 17) Gänsehaut – „A leftover from when we had fur“ – Why Do You Get Goosebumps? (Quelle: Was-passiert-wenn-Reihe)
-- [ ] Schluckauf – „Your diaphragm glitches“ – Why Do You Get Hiccups? (Quelle: Alltagsfrage)
+- [x] (Teil 18) Schluckauf – „Your diaphragm glitches“ – Why Do You Get Hiccups? (Quelle: Alltagsfrage)
 - [ ] Gähnen – „Contagious even in dogs“ – Why Is Yawning Contagious? (Quelle: Kuriosität)
 - [ ] Kälte-Zittern – „Shivering burns energy like a workout“ – Why Do You Shiver? (Quelle: Saison Winter)
 - [ ] Kein Schlaf – „After 24 h you act drunk“ – What Happens If You Don't Sleep? (Quelle: Ideen-Vorrat)

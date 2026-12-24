@@ -1,6 +1,6 @@
 # How Your Body Works – Teil 21 „Why ice cream hurts your teeth“ (Stil L, 3D-Vollbild, 24.12.2026)
 
-Beispielvideo mit neuen Organ-Modellen. **Erst nach Alis OK einplanen.** Keine Menschen, keine Gesichter. Orte: Mundraum, Eisdiele am Abend (Marmortheke, Fliesen, Lampen), Dentin unter dem Mikroskop.
+**Vorlage für jede neue Folge** (Ali 24.12.2026: „das ist gold … ab jetzt immer in dem still halten“). Keine Menschen, keine Gesichter. Orte: Mundraum, Eisdiele am Abend (Marmortheke, Fliesen, Lampen), Dentin unter dem Mikroskop.
 Alle Modelle sind selbst mit Code gebaut (eigene Distanzfunktionen, echte Maße, mehrere Vorlagen nur angeschaut und ausgemessen). Keine fremde Datei in Video oder Repo.
 
 | Zeit | Shot | Ort |
