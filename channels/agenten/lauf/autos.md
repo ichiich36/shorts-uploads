@@ -15,7 +15,7 @@ zeitplan.py meldet für den 24.12. „ZUVIEL“, weil es den YouTube-Post mitzä
 ## Als Nächstes bauen
 - **Teil 29 „Should you warm up your engine in winter?“ für TikTok/IG 26.12. 18:38** (gerader Tag, Titel A = Frage). Wird er am 25.12. rechtzeitig vor 18:38 fertig, auf den freien 25.12. 18:38 legen (dann Titel B). In Teil 28 angekündigt. YouTube nach zeitplan.py.
 - Titelideen: A „Should you warm up your car in winter? 🥶 #shorts“, B „10 minutes of idling hurts your engine 🥶 #shorts“ (B nur, wenn eine Quelle es genau so belegt). Fakten frisch prüfen: Öl bei Kälte, Kraftstoff an der Zylinderwand, sanft losfahren statt Leerlauf, Ausnahme freie Scheiben.
-- **Ab jetzt Hauptauto `x5m.js`** (Sandfarbe, Felgen `ypaar`, einmal `modell/x5m.py`, 3 min). Zweites Auto nur bei Bedarf: `xc.js`. Close-up-Idee: aufgeschnittener Motor (`motor.js`) mit zähem kaltem Öl.
+- **Ab jetzt Hauptauto `x5m.js`** (gilt vor dem Aufgabentext, der noch `sportlimo.js` nennt) (Sandfarbe, Felgen `ypaar`, einmal `modell/x5m.py`, 3 min). Zweites Auto nur bei Bedarf: `xc.js`. Close-up-Idee: aufgeschnittener Motor (`motor.js`) mit zähem kaltem Öl.
 - Schon benutzte Orte: Strandpromenade Tag und Nacht (28), Parkhaus im Regen (27), Winterstraße (26). Der Teaser zeigt eine verschneite Einfahrt bei Nacht. Für Teil 29 besser anderes Licht, zum Beispiel klarer Frostmorgen vor einer Berghütte.
 - Schon benutzte Gags: Eule mit leuchtenden Augen, Hammer auf Glas (28), Finger-Smiley (27).
 

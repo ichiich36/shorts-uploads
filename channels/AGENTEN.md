@@ -13,7 +13,7 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 | IT | grün | Lit Within (HD-Pixel-Look) | täglich 17:07 | channels/litwithin.md |
 
 ## Frische Läufe (ab 23.12.2026)
-Bau, Autos, IT, Flugzeug und die Post-Kontrolle starten jeden Tag in einem neuen Thread und lesen ihren Stand aus `channels/agenten/lauf/`. Nachrichten für diese Läufe dort eintragen, nicht in den alten Thread schreiben (Regeln: `channels/agenten/lauf/README.md`).
+Bau, Autos, Body, IT, Flugzeug und die Post-Kontrolle starten jeden Tag in einem neuen Thread und lesen ihren Stand aus `channels/agenten/lauf/`. Nachrichten für diese Läufe dort eintragen, nicht in den alten Thread schreiben (Regeln: `channels/agenten/lauf/README.md`).
 
 ### Sparsam arbeiten (Ali 23.12.2026: weniger Verbrauch, gleiche Qualität)
 Jeder einzelne Schritt liest den ganzen bisherigen Verlauf neu. Gespart wird bei Schritten und Textausgaben, nie an Code für Modelle und Szenen, an Prüfrunden, Details oder Renderzeit (QUALITAET.md Punkt 9, Ali 23.12.: „rendern, rendern, rendern, und schreiben und coden damit es gut aussieht“).
