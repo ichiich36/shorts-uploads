@@ -167,5 +167,12 @@ half('sensorsh', 'black', lambda x, y, z: I(np.hypot(abs(y)-.305, z-.523)-.0105,
 half('auspuff', 'gun', lambda x, y, z: I(slab(fEND(y, z), -.0075, 0), slab(base(x, y, z), -.085, .0100), x+3.5, r=.0025), HR, .0022, 60000)
 half('auspuffrohr', 'gun', lambda x, y, z: I(slab(mn([np.hypot(abs(y)-c, z-.396-.05*(c-.68)) for c in (.625, .745)]), .0290, .0325), slab(base(x, y, z), -.098, -.055), x+3.5), HR, .0024, 20000)
 half('auspuffloch', 'black', lambda x, y, z: I(fEND(y, z)+.004, slab(base(x, y, z), -.092, -.084), x+3.5), HR, .0035, 8000)
+# ---------- Elektro-Ausfuehrung: x5m({ ev: true }) zeigt diese Teile und blendet Grilllamellen, Auspuff, Tank und Motor aus ----------
+rille = lambda z: np.minimum(abs(z-.765), abs(z-.835))
+half('evgrill', 'paint', lambda x, y, z: I(fGR(y, z)+.0135, slab(base(x, y, z)+.0045*(1-st(rille(z), .0015, .0060)), -.030, -.0045), .5-x, r=.002), GB, .0026, 60000)      # geschlossene Blende mit zwei feinen Sicken
+half('evheck', 'gloss', lambda x, y, z: I(fDIF(y, z)-.004, slab(base(x, y, z)+.004*(1-st(abs(fDIF(y, z)+.016), .0010, .0040)), -.020, .0052), x+3.5, r=.002), HR, .0024, 40000)      # Blende statt der Endrohre
+half('_evakku', 'silver', lambda x, y, z: box(x, y, z, (-1.47, 0, .300), (.86, .66, .060-.006*(1-st(abs((x+10.02) % .172-.086), .002, .008))), .02), ((-2.36, -.58), (0, .69), (.22, .38)), .0070, 24000)
+for n, cx in (('v', 0.), ('h', -WB)): half('_evmotor'+n, 'engine', lambda x, y, z: U(I(np.hypot(x-cx, z-R)-.125+.006*(abs((y+5) % .030-.015) < .004), y-.22, r=.012), I(np.hypot(x-cx, z-R)-.075, y-.34, r=.01), box(x, y, z, (cx, 0, R+.17), (.14, .16, .045), .02)), ((cx-.16, cx+.16), (0, .36), (R-.14, R+.23)), .0060, 16000)
+half('_evkabel', 'glow', lambda x, y, z: U(tube(x, y, z, [(.02, .10, R+.17), (-.30, .10, .40), (-.62, .10, .32)], .014), tube(x, y, z, [(-WB-.02, .10, R+.17), (-2.60, .10, .42), (-2.32, .10, .32)], .014)), ((-WB-.05, .05), (.07, .13), (.28, .60)), .0050, 6000)
 K.innenleben(-.045, .155, .11)
 K.fertig()
