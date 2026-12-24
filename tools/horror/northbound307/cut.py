@@ -16,3 +16,21 @@ for i, ((f, a, b), p) in enumerate(zip(src, pre)):
 json.dump(tl, open('timeline.json','w'), indent=1)
 for e in tl: print(f'{e["t0"]:6.2f} {e["t1"]:6.2f} {e["who"]:9s} {e["text"]}')
 print("end", round(t,2))
+
+# drop short leftover noise bits after the last pause (Gemini tail burst remains), then fade out
+import wave
+for e in tl:
+    w = wave.open(e["file"]); sr = w.getframerate(); y = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32); w.close()
+    n = sr // 100; k = len(y) // n; db = 20 * np.log10(np.sqrt((y[:k * n].reshape(k, n) / 32768) ** 2).mean(1) ** .5 + 1e-9) if False else 20 * np.log10(np.sqrt(((y[:k * n].reshape(k, n) / 32768) ** 2).mean(1)) + 1e-9)
+    loud = db > -40; cut = None
+    last_of_take = e["i"] in (11, 13, 14, 15, 16)   # only these clips end where Gemini's take ends (noise burst)
+    for i in range(k - 1, 4, -1):                  # last run of loud frames
+        if loud[i]:
+            j = i
+            while j > 0 and loud[j]: j -= 1
+            if i - j <= 12 and (~loud[max(0, j - 1):j + 1]).all() and db[j + 1:i + 1].max() > -24 and j > k * 0.5 and last_of_take: cut = j + 1   # <=140 ms blob after a >=50 ms gap
+            break
+    if cut:
+        y = y[:cut * n]; print("tail blob removed", e["file"], round((k - cut) / 100, 2), "s")
+    f = min(len(y), int(.06 * sr)); y[-f:] *= np.linspace(1, 0, f)
+    o = wave.open(e["file"], "wb"); o.setnchannels(1); o.setsampwidth(2); o.setframerate(sr); o.writeframes(y.astype(np.int16).tobytes()); o.close()

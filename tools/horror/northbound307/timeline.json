@@ -92,47 +92,47 @@
   "who": "YOU",
   "text": "Do I... know you?",
   "t0": 42.395,
-  "t1": 44.459,
+  "t1": 44.247,
   "file": "voice/v11.wav"
  },
  {
   "i": 12,
   "who": "GIRL",
   "text": "You promised you'd come home!",
-  "t0": 44.809,
-  "t1": 47.279,
+  "t0": 44.597,
+  "t1": 47.067,
   "file": "voice/v12.wav"
  },
  {
   "i": 13,
   "who": "CONDUCTOR",
   "text": "Stay seated. Whatever she says.",
-  "t0": 47.729,
-  "t1": 50.102,
+  "t0": 47.517,
+  "t1": 49.788,
   "file": "voice/v13.wav"
  },
  {
   "i": 14,
   "who": "GIRL",
   "text": "Don't listen to him! He's lying!",
-  "t0": 50.452,
-  "t1": 52.983,
+  "t0": 50.138,
+  "t1": 52.568,
   "file": "voice/v14.wav"
  },
  {
   "i": 15,
   "who": "SPEAKER",
   "text": "Doors closing.",
-  "t0": 53.383,
-  "t1": 54.535,
+  "t0": 52.968,
+  "t1": 53.948,
   "file": "voice/v15.wav"
  },
  {
   "i": 16,
   "who": "NARRATOR",
   "text": "Get off with the girl... or stay with the conductor? What would you choose?",
-  "t0": 55.535,
-  "t1": 61.437,
+  "t0": 54.948,
+  "t1": 60.468,
   "file": "voice/v16.wav"
  }
 ]

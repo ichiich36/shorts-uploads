@@ -21,3 +21,7 @@ Folge 1 (Entwurf, noch nicht freigegeben, nicht eingeplant): 64,5 s, 1080x1920, 
     python3 mix.py && python3 post.py fr out.mp4
 
 Gelernt: Kamera nie in eine Sitzlehne stellen (Inverted Hull macht dann alles schwarz); Hochformat ist schmal, Dinge in Kameranähe höchstens ±0,1 m seitlich.
+
+## 24.12. Ali: eigener Stil, Gesichter erkennbar, Rauschen weg
+- **Rauschen:** Gemini hängt ans Ende jeder Aufnahme einen lauten Rauschstoß. Bei einer Aufnahme pro Sprecher trifft das den letzten Satz jedes Sprechers. `strip_tail()` (tools/cars_fogin/vo.py) auf jede Rohaufnahme, dann in `cut.py` Reste nach der letzten Pause nur bei den Sätzen am Aufnahmeende entfernen. Prüfen: `tools/rauschen_pruefen.py voice/v*.wav`.
+- **Look 2** (`look2/`): Figuren aus „Low Poly Characters: Rigged & Animated“ von Kayque Rotondo (CC0, github.com/kayquer/low-poly-characters-rigged-animated), Gesichter mit Mimik (Morphs boca, sorriso, sobrancelha, franze) und 10 Bewegungen (andar, sentar, acenar, apontar ...). Kleidung mit `recolor.py` umgefärbt, Mütze und Laterne an Knochen Cabeca/Mao_D. Eigenes Licht: warme Lampen, kalter Mond, Schatten, Bloom, Körnung. Modelle liegen nicht im Repo: `git clone --depth 1 https://github.com/kayquer/low-poly-characters-rigged-animated` und als `models/` verlinken.
