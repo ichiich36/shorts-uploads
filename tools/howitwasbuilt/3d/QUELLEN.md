@@ -28,3 +28,13 @@
 - 606 m Pumphöhe (Weltrekord 2008), Betonieren nachts mit Eis: putzmeister.com, en.wikipedia.org/wiki/Burj_Khalifa
 - 828 m, eröffnet 4.1.2010, 27 Rücksprünge, Spitze schwankt 1,5 m, bis 50 °C, 36 Leute und 3 bis 4 Monate: en.wikipedia.org/wiki/Burj_Khalifa
 - Vereinfacht: Schwanken und Eisstücke übertrieben, Stadt zusammengerückt und näher am Meer, Pfähle im Schnitt in einer Reihe, Hubpressen vereinfacht, Windkanal als Tischmodell.
+
+## Quellen Folge 29
+- Baubeginn 19.3.1882, nur Spenden, 172,5 m, Kreuz 20.2.2026 fertig, höchste Kirche seit 30.10.2025: en.wikipedia.org/wiki/Sagrada_Família
+- Tram 7.6.1926, 43 Jahre, nur der Barnabas-Turm zu Lebzeiten fertig, Montjuïc 177,7 m: ara.cat („33 things“)
+- 1936 Pläne verbrannt, Gipsmodelle zerschlagen: sagradafamilia.org (History)
+- Hängemodell mit Schnüren und Bleisäckchen für die Kirche der Colònia Güell: dezeen.com
+- Computer und Fräsen (Mark Burry): en.ara.cat
+- Vorgespannte Steinplatten, Gewicht halbiert, Fundamente zu schwach, im Schnitt unter 30 min je Platte: arup.com
+- Hauptfassade (Glory) fehlt, zwei Wohnblöcke im Weg: theartnewspaper.com 4.6.2026, domusweb.it 15.7.2026
+- Vereinfacht: Gipsmodell, Fundament und Turm im Schnitt frei gestaltet, Stadt verkleinert, Tram-Unfall nur angedeutet, Hauptfassade als leuchtende Andeutung.

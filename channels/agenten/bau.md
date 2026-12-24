@@ -45,3 +45,5 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - Muster: Tops haben eine überraschende Wendung im ersten Satz (Pisa: „100-year pause saved it“, Angkor: „faces west on purpose“). TikTok-Wiedergabe nur 4–14 s – Hook im Bild muss stärker werden (QUALITAET.md Punkt 1).
 - YouTube 15. und 17.12. am Tageslimit gescheitert, seit 18.12. mit Versatz ok.
 - 17.12.2026: Agent angelegt. Erste Wochenrunde am 20.12.
+
+**Fertige 3D-Teile zum Wiederverwenden:** Liste „Teile-Bibliothek“ in `tools/howitwasbuilt/3d/README.md`. Vor jedem Neubau dort nachsehen, neue Teile dort eintragen (Ali 24.12.2026).

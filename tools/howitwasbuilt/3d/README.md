@@ -14,6 +14,37 @@ Das alte Low-Poly-3D (`v3d/`) mochte er nicht. Dieser Stil ist anders: ein Model
 6. **Karte** ist ein Relief (Land grün, Meer blau, beide Meere beschriftet), der Punkt liegt klar auf Land.
 7. Kleine Arbeiter geben den Maßstab. Hände arbeiten (`pose('dig'|'walk'|'point')`).
 
+## Teile-Bibliothek: fertige Bausteine (Ali 24.12.2026: „die erstellten Teile gespeichert, dass du sie parat hast“)
+**Vor jedem Neubau hier nachsehen.** Importieren oder kopieren, Farben, Ort und Licht ändern. Keine ganze Szene unverändert wiederholen.
+
+| Was | Baustein | Datei |
+|---|---|---|
+| Kirche Sagrada Família (1925 oder 2026) | `basilica({year,lit})`, `cross` | `ep29/church.js` |
+| Stadt mit Häuserblocks, Straßen, Autos, Bäumen | `city({n,lit,skip,clip,ox,oz,cars})` | `ep29/church.js` |
+| Turmdrehkran (Katze und Haken beweglich) | `towerCrane({h,L,yaw,col})` | `ep29/church.js` |
+| Gerippte Säulen, Türme, Kuppeln | `ribbed({h,R,n,d,col,dark})` | `ep29/church.js` |
+| Baum mit echten Blättern für nahe Bilder | `leafy`, `grove(punkte, blätter)` | `ep29/worlds.js` |
+| Werkstattraum, Tisch, Dielen, Werkzeug | `room`, `table`, `planks`, `tools` | `ep29/worlds.js` |
+| Altstadtstraße mit Läden, Balkonen, Straßenbahn | `tramWorld` | `ep29/worlds.js` |
+| Baugrube 1882, Tretradkran, Holzkarren, Truhe, Münzen, Schnecke | `fieldWorld` | `ep29/worlds.js` |
+| Hängemodell, das sich umdreht | `chainWorld` | `ep29/worlds.js` |
+| Kirchenraum mit Baumsäulen und Buntglas | `naveWorld` | `ep29/worlds.js` |
+| Modell zerbricht oder setzt sich zusammen, Feuer | `plasterWorld(R, nacht)` | `ep29/worlds.js` |
+| Alter Computer mit Drahtmodell, Steinfräse | `cncWorld` | `ep29/worlds.js` |
+| Überlastetes Fundament im Schnitt | `loadWorld` | `ep29/worlds.js` |
+| Spannstäbe pressen Steine zusammen | `panelWorld` | `ep29/worlds.js` |
+| Turmkrone mit Gerüst, Kran setzt Platte | `topWorld` | `ep29/worlds.js` |
+| Balkon mit Mensch, Katze, Kisten, Wäsche | `homeWorld` | `ep29/worlds.js` |
+| Arbeiter mit Gelenken (Helm, Weste, Hut), Gaudí | `worker` in `props.js`, `crew`, `place`, `gaudi` | `ep29/worlds.js` |
+| Wolkenkratzer mit Stadt, Bohrpfähle, Betonmischer, Kletterschalung, Windkanal, Fassade mit Fensterputzern | `towerWorld`, `pileWorld`, `iceWorld`, `topWorld`, `windWorld`, `facadeWorld` | `ep28/worlds.js` |
+| Hängebrücke, Meeresboden mit Taucher, Kabel | `bridgeWorld`, `fenderWorld`, `cableWorld` | `ep27/worlds.js` |
+| Schlucht mit Staudamm, Kühlblock | `canyonWorld`, `blockWorld` | `ep26/worlds.js` |
+| Schleuse, Erdschnitt, Sumpf, Damm, Weltkugel | `lockWorld`, `cutWorld`, `swampWorld`, `damWorld`, `globeWorld` | `ep25/worlds.js` |
+| Dampfer, Bagger, Zug, Gleise, Wald, Palmen, Rauch, Regen, Strömung | siehe `props.js` | `props.js` |
+| Landkarte mit Ort | `mapWorld`, `geo` (Europa ab ep29) | `ep25` bis `ep29` |
+
+Neue Teile nach jeder Folge hier eintragen. Ein Teil allein ansehen: `node look.js worlds.js <ordner> '[["name","tramWorld",[],[-3,2,-13],[0,2.6,2],40,{"tram":9}]]'`, Bogen daraus: `python3 bogen.py aus.jpg 4 <ordner>`.
+
 ## Dateien
 | Datei | Inhalt |
 |---|---|
@@ -85,3 +116,11 @@ Renderzeit kostet keine Tokens. Lieber 90 min rendern als ein leeres Bild. Für 
 - Rauch und Strömung: wenige Fäden sind unlesbar. 19 Fäden mit 330 Teilchen in 2 Lagen und steile Kamera zeigen die Wirbel klar.
 - Geometrien ohne Eckfarben nicht in ein Material mit `vertexColors` geben, sonst sind sie schwarz.
 - Fertige Bauwerke brauchen eine fertige Umgebung (Gärten, Straßen, See), nicht die Baustelle von vorher.
+
+## Folge 29 (Sagrada Família) – was neu ist
+- `church.js` trägt Kirche, Stadt und Kran und ist unabhängig von `worlds.js` nutzbar. Alles in echten Metern.
+- **Nahaufnahmen:** Die normale `paint()`-Struktur wirkt nah wie Schmirgelpapier. Dort `near()` nehmen (`bump: .010`). `forest()` nur in der Ferne, nah `grove()`.
+- Höhen vergleichen (Kreuz 172,5 m gegen Berg 177 m): Kamera genau auf diese Höhe stellen, dann stimmt der Vergleich trotz verschiedener Entfernung.
+- `focus: (t, d) => …` in einer Einstellung setzt die Schärfe auf eine Figur statt auf den Blickpunkt.
+- Stimme in 4 Stücken aufgenommen (`vo.py`), danach `stimme_verlauf.py`. Ein abweichendes Stück einzeln neu aufnehmen.
+- Weltwechsel mitten im Satz: `w` als Funktion von t, der Schnitt hängt am Wort (`w(satz, 'wort')`).

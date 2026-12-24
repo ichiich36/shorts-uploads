@@ -1,5 +1,5 @@
 # sheet.sh <ordner> <aus.jpg> <spalten> <breite>
-montage $(ls $1/*.jpg | sort -V) -tile ${3:-4}x -geometry ${4:-480}x+4+4 $2 2>/dev/null || python3 - "$@" <<'P'
+python3 - "$@" <<'P'
 import sys,glob
 from PIL import Image
 f=sorted(glob.glob(sys.argv[1]+'/*.jpg'));c=int(sys.argv[3]);w=int(sys.argv[4]);h=w*16//9;r=-(-len(f)//c)
