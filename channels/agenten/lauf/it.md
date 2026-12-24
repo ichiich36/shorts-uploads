@@ -1,3 +1,7 @@
+PAUSE
+
+Grund (24.12.2026 19:01, Ali): Der Kanal wird auf Auto-Unterhaltung umgestellt (siehe „Von Ali“ unten). Bis Ali die Pilotfolge freigibt, keine neue IT-Folge bauen und nichts Neues einplanen. IT 13 am 25.12. bleibt eingeplant, nicht anfassen.
+
 # IT: Stand für den nächsten Lauf
 Stand: 24.12.2026 17:20 Berlin (Buffer geprüft)
 
