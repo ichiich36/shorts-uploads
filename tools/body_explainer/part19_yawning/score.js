@@ -46,25 +46,25 @@
   const PENTA = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'].map(m);
 
   // 1 catch: evening bedroom, the person yawns, a counter climbs to 50 %
-  const catch_ = { yawn: at(0, 0.0), num: at(0, 1.5), friend: at(0, 6.0), catch2: at(0, 7.4) };
+  const catch_ = { yawn: 0.0, num: 2.5, friend: 3.6, catch2: 4.2 }; // word times from caps.js (24.12.)
   // 2 breath: x-ray head and chest, jaw drops, lungs fill slowly, then a quick breath out
-  const breath = { jaw: at(1, 1.0), lungs: at(1, 3.4), peak: at(1, 6.4), out: at(1, 8.0) };
+  const breath = { jaw: 10.2, lungs: 8.6, peak: 11.2, out: 12.3 };
   // 3 stretch: big face, muscles light up one by one, the ear pops
-  const stretch = { face: at(2, 1.0), throat: at(2, 2.6), chest: at(2, 4.0), ear: at(2, 7.0) };
+  const stretch = { face: 14.5, throat: 15.1, chest: 15.7, ear: 17.8 };
   // 4 cool: cutaway head, cool air flows in, warm blood leaves the brain
-  const cool = { idea: at(3, 1.2), air: at(3, 4.0), blood: at(3, 6.2) };
+  const cool = { idea: 20.4, air: 23.7, blood: 24.4 };
   // 5 temp: split screen, cool day (many yawns) vs hot day (few)
-  const temp = { split: at(4, 0.8), cool: at(4, 3.4), hot: at(4, 6.4) };
+  const temp = { split: 27.1, cool: 29.5, hot: 31.2 };
   // 6 size: mouse, cat, human, elephant with yawn-length bars
-  const size = { items: [1.6, 3.4, 5.0, 6.6].map((b) => at(5, b)), bars: at(5, 7.6) };
+  const size = { items: [33.9, 34.6, 35.3, 36.3], bars: 37.4 };
   // 7 womb: ultrasound, the baby yawns
-  const womb = { show: at(6, 0.6), weeks: at(6, 3.2), yawns: [5.0, 7.6].map((b) => at(6, b)) };
+  const womb = { show: 40.4, weeks: 43.1, yawns: [44.3, 45.6] };
   // 8 family: living room, the yawn jumps from person to person
-  const family = { a: at(7, 0.8), b: at(7, 3.6), c: at(7, 5.4), stranger: at(7, 7.4) };
+  const family = { a: 47.1, b: 48.6, c: 49.9, stranger: 51.9 };
   // 9 dogs: dog and owner, the dog catches the yawn
-  const dogs = { show: at(8, 0.6), chimp: at(8, 3.0), owner: at(8, 5.6), dog: at(8, 7.0) };
+  const dogs = { show: 53.7, chimp: 54.1, owner: 56.6, dog: 57.3 };
   // 10 next: shiver teaser, follow
-  const next = { pop: at(9, 0.5), shiver: at(9, 4.9), follow: at(9, 6.3) };
+  const next = { pop: 60.4, shiver: 63.0, follow: 64.2 };
 
   const LINES = ["Watch someone yawn, and there is about a fifty percent chance you will yawn too.", "A yawn is one long, slow breath in, with your jaw stretched as wide as it goes.", "Muscles in your face, throat and chest all stretch at once, and your ears can pop.", "One leading idea: a yawn cools your brain, pulling in cool air and fresh blood.", "Studies found people yawn more when the air is cooler, and less on very hot days.", "Bigger brains, longer yawns. From mice to elephants, yawn length grows with brain size.", "Babies yawn even before birth, from about eleven weeks, clearly seen on ultrasound scans.", "Yawns spread fastest between people who are close, like family and friends, slower with strangers.", "Dogs, chimps and even some birds yawn, and dogs can catch yawns from their owners.", "That was part 19 of How Your Body Works. Next: why you shiver. Follow for part 20!"];
   const VO = require_lines().map((text, i) => ({ text, file: `vo/l${i + 1}.wav`, at: SCENES[i].t0 + 0.35 }));
