@@ -33,6 +33,8 @@ function materials(paint, frost, CB, flake = 0) {
     engine: P(0x9a9fa3, 0.45, 0.8), glow: P(0xffb347, 0.5, 0, { emissive: 0xff7a1a, emissiveIntensity: 0.9 }), turbo: P(0xd9743a, 0.4, 0.6, { emissive: 0x6a2205, emissiveIntensity: 0.6 }),
     blinker: new THREE.MeshPhysicalMaterial({ color: 0x8a7660, roughness: 0.22, metalness: 0.55, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.3, emissive: 0xff7a00, emissiveIntensity: 0 }),      // clear indicator, amber only when it blinks
     rotwanne: new THREE.MeshPhysicalMaterial({ color: 0xb4161a, roughness: 0.35, metalness: 0.15, clearcoat: 0.8, emissive: 0x8a0a0a, emissiveIntensity: 0.22 }),      // tail lamp housing, red all over so that no part looks empty
+    dunkelglass: new THREE.MeshPhysicalMaterial({ color: 0x07090b, roughness: 0.03, transparent: true, opacity: 0.80, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.0, depthWrite: false }),      // tinted rear windows
+    rotdunkel: new THREE.MeshPhysicalMaterial({ color: 0x4a0a10, roughness: 0.35, metalness: 0.2, clearcoat: 0.8, emissive: 0x3a0406, emissiveIntensity: 0.15 }),      // dark red housing around a light band
     rauch: new THREE.MeshPhysicalMaterial({ color: 0x6f7276, roughness: 0.32, metalness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.1 }),      // grey field inside the tail lamp
     bright: new THREE.MeshPhysicalMaterial({ color: 0xc9ced3, roughness: 0.24, metalness: 0.55, clearcoat: 0.6, clearcoatRoughness: 0.1 }),      // lamp housing: no baked shadow, light comes in through the clear cover
     amber: L(0xf08a12, { emissive: 0xff7a00, emissiveIntensity: 0 }), mirror: P(0xdfe6ea, 0.04, 1), liner: grain(P(0x3a3a3e, 0.85), 1), carpet: grain(P(0x141416, 0.96), 2),
@@ -64,16 +66,18 @@ function blanket(src, xr, snow, sm, cut, least) {     // snow on everything that
   const big = keep.filter((_, i) => ar.get(find(keep[i - i % 3])) > least);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(big); g.computeVertexNormals(); return new THREE.Mesh(g, sm);
 }
-/* o.paint [r,g,b]; o.snow 0..1; o.frost 0..1; o.glass opacity of the windows (0.62 tinted, 0.30 when a dummy sits inside); the rest goes to wheel() (cut, rim, sensor, brake).
+/* o.paint [r,g,b]; o.snow 0..1; o.frost 0..1; o.ev = electric version without grille and exhaust (x5m); o.glass opacity of the windows (0.62 tinted, 0.30 when a dummy sits inside); the rest goes to wheel() (cut, rim, sensor, brake).
    xray(k): 0 = normal, 1 = body like tinted glass, engine, drivetrain and suspension visible. part(name) gives a mesh for labels and highlights. */
 export const suv = o => makeCar(SUV, o);
 export function makeCar(SPEC, o = {}) {
-  const RAW = SPEC.RAW; if (!RAW) throw new Error('load the car first'); const { paint = [178, 22, 28], snow = 0, frost = 0, glass = 0.62, flake = 0, satin = 0, gloss = 0, seats = null, lining = null, ...wo } = o, M = materials(paint, frost, SPEC.cab, flake), g = group(), body = group(), under = group(), inner = group(); g.add(body); body.add(under, inner);
+  const RAW = SPEC.RAW; if (!RAW) throw new Error('load the car first'); const { paint = [178, 22, 28], snow = 0, frost = 0, glass = 0.62, flake = 0, satin = 0, gloss = 0, ev = false, seats = null, lining = null, ...wo } = o, M = materials(paint, frost, SPEC.cab, flake), g = group(), body = group(), under = group(), inner = group(); g.add(body); body.add(under, inner);
   const pl = plain(0xffffff, 0.45, 0, { map: plateTex() }), parts = {}; M.glass.opacity = glass; Object.assign(M.interior, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });      // seat edges seen edge-on pierced the door as bright dots
   if (gloss) Object.assign(M.paint, { roughness: 0.16, metalness: 0, specularIntensity: 0.35, clearcoat: 1, clearcoatRoughness: 0.015, envMapIntensity: 1.25 });      // deep gloss for black: sharp reflections, no milky sheen
   if (satin) Object.assign(M.paint, { roughness: 0.50, clearcoat: 1 - 0.65 * satin, clearcoatRoughness: 0.05 + 0.33 * satin }); if (seats !== null) M.interior.color.set(seats); if (lining !== null) M.liner.color.set(lining); if (SPEC.spring) M.spring.color.set(SPEC.spring);      // seats, lining: colours of leather and headliner
   for (const r of RAW) { if (r.mat === 'plate') { const s = r.name === 'plate' ? 1 : -1, q = mesh(new THREE.BoxGeometry(0.31, 0.080, 0.012), pl, SPEC.AX[0] + SPEC.plates[s > 0 ? 0 : 1][0], SPEC.plates[s > 0 ? 0 : 1][1], 0); q.rotation.order = 'YXZ'; q.rotation.set(-(SPEC.plates[s > 0 ? 0 : 1][2] ?? 0), s * Math.PI / 2, 0); body.add(q); continue; }
     const m = new THREE.Mesh(r.g, M[r.mat]); if (!M[r.mat]) throw new Error('material ' + r.mat); m.name = r.name; if (/glass$/.test(r.mat)) m.renderOrder = r.mat === 'glass' ? 2 : 3; parts[r.name] = m; (r.name[0] === '_' ? inner : UNDER.test(r.name) ? under : body).add(m); }
+  // electric version: parts named ev... appear, grille bars, exhaust, tank and engine go (cars whose model has such parts)
+  for (const k in parts) if (/^_?ev/.test(k)) parts[k].visible = !!ev; else if (ev && parts.evheck && /^(grillebars|grilleback|grillelinie|auspuff|rohrk|exh$|tank$|_(engine|cyl|gearbox|turbo|radiator))/.test(k)) parts[k].visible = false;
   if (snow > 0) { const sm = snowMat(), q = SPEC.cab, inside = (x, y, z) => x > q.x0 && x < q.x1 + 0.03 && Math.abs(z) < q.w - 0.06 && y < (SPEC.roofY ?? 1.30) || x > SPEC.AX[0] + 0.32 && y < 0.72;      // no snow in the cabin, none on the bumper grille
     for (const r of RAW) if (ROOFY.test(r.name)) { const b = blanket(r.g, /^(body|hood)$/.test(r.name) ? 0.80 : r.name === 'glass' ? 0.93 : 0.84, snow, sm, inside, r.name === 'mirror' ? 0.004 : 0.12); if (b.geometry.index.count) { b.name = 'snow'; body.add(b); } } }
   // steering wheel turns around its column: steer(a), a > 0 = to the left, same angle as in dummy.drive

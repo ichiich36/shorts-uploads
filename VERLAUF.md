@@ -92,3 +92,4 @@
 2026-12-24 | Autos | kein neues Video | Hauptauto `x5m.js` auf Alis Wunsch leicht verändert: kein Nierengrill, keine Nebelscheinwerfer, eigene Lichtformen, Flaps, Diffusor, fließende Verbreiterung, Y-Felgen `ypaar`, Schwarz glanz | -
 2026-12-24 | Autos | kein neues Video | Hauptauto `x5m.js`: Sandfarbe, moderne Matrix-Scheinwerfer, breiter schwarzer Diffusor mit kantigen Endrohren, zwei Rücklichter zur Wahl (Standard nach Alis Screenshot, `--licht2` Lichtband), Entscheidung Ali offen | -
 2026-12-24 | Autos | kein neues Video | Hauptauto `x5m.js`: Ali wählt Rücklicht 1 (Screenshot), Variante Lichtband entfernt; Scheinwerfer flach und kantig mit Y-LED, klarer Blinker | -
+2026-12-24 | Autos | kein neues Video | Hauptauto freigegeben („Jap, perfekt“), Elektro-Ausführung `x5m({ ev: true })`; zweites Auto `xc.js` nach Alis Bildern gebaut, Freigabe offen | -
