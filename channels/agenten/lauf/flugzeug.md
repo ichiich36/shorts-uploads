@@ -1,10 +1,10 @@
 # Flugzeug: Stand für den nächsten Lauf
-Stand: 24.12.2026 19:28 Berlin (Buffer geprüft)
+Stand: 24.12.2026 19:38 Berlin (Buffer geprüft)
 
 ## Eingeplant (nichts davon neu posten, verschieben oder ändern; IDs in fly/HANDBUCH.md, Warteschlange)
 | Teil | TikTok/IG | YouTube |
 |---|---|---|
-| 15 Fuel Dump | gepostet | 24.12. 19:37 |
+| 15 Fuel Dump | gepostet | gepostet 24.12. 19:37 |
 | 16 Airplane Mode | gepostet 24.12. 14:44 | 25.12. 19:47 |
 | 17 Turbulence | 24.12. 22:00 | 26.12. 19:57 |
 | 18 Thick Fog | 25.12. 18:17 | 27.12. 20:07 |
@@ -14,7 +14,7 @@ YouTube läuft seit Teil 14 hinterher (24-Stunden-Grenze). Das ist gewollt. Meld
 ## Als Nächstes bauen
 - **Teil 19 „How clean is the air on a plane?“ für 26.12. 18:17 auf TikTok/IG** (gerader Tag, Titel A = Frage). In Teil 18 angekündigt, Idee „Kabinenluft“ im Vorrat. YouTube frühestens 28.12. 20:17. Dies ist die nächste Folge, die noch niemand baut. Titel B, falls es der 27.12. wird: „Cabin air is replaced every 3 minutes ✈️“ (Zahl vorher belegen).
 - Vorlage `v3d/part18` (Aufbau, Panels) und `cabin.js` für die Kabine. Kulisse außen neu wählen: nicht Winterflughafen (14, 15), Sommerwiese (16), Tropen (17), Herbst im Nebel (18). Kräftige Farben.
-- Fehlende Links nachtragen: `python3 tools/agenten/post_kontrolle.py --vor 5`.
+- Links von Teil 16 (YouTube) und 17 (TikTok/IG) im Handbuch nachtragen: `python3 tools/agenten/post_kontrolle.py --vor 5`.
 
 ## Von Ali (gilt weiter)
 - 24.12. zu Teil 17: „fligzeug sieht auch super aus. kann so weiter gehen.“ Neue Folgen in diesem Stil weiterbauen.
