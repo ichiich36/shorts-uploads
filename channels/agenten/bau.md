@@ -11,6 +11,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 24.12. Ep29 Sagrada Família (3D; Dämmerung, Goldlicht 1925, Feuernacht 1936, heller Tag, Abend auf dem Balkon): jeder Satz eigener Ort, Hook „144 YEARS. NOT DONE.“, Nahaufnahmen mit feiner Struktur und echten Blättern. Schwächer: schneller Kartenzoom, brennende Pläne wirken wie ein Gluthaufen.
 - 23.12. Ep28 Burj Khalifa (3D; Ort Dubai, Licht: Turm im Dämmerungsnebel, Betonieren bei Nacht mit Flutlicht, heller Tag, Goldlicht am Ende): Hook „BUILT WITH ICE?“ ab Bild 0, jeder Satz eine eigene Welt (Baugrund im Schnitt, aufgeschnittener Eis-Mischer, Kletterschalung, Windkanal mit berechneten Wirbeln, Spitze im Schnitt, Fensterputzer), Tisch steht ruhig.
 - 22.12. Ep27 Golden Gate Bridge (3D): Frage-Hook „NEVER DONE PAINTING?“ mit Rost am Turm im Abendnebel ab Bild 0, Frachter und Sturm am Steg, Fender im Schnitt leer gepumpt, Kabel-Querschnitt mit 27.572 Drähten, Netz mit fallendem Arbeiter, Karte mit Pazifik, Bucht, San Francisco und Marin.
 - 22.12. Ep26 Hoover Dam (3D): Hook „125 YEARS TO COOL“ mit glühendem Damm ab Bild 0, jeder Satz eine Szene (Tunnel im Schnitt, Fangdamm, Kletterer am Seil, 20-t-Kübel, glühende Blöcke, Kühlrohre warm/kalt, Fugen), Karte mit beschriftetem Pazifik und Nevada/Arizona.
@@ -37,7 +38,7 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [x] (Ep27, 26.12., 3D) Golden Gate Bridge – „The paint job never ends“ – How the Golden Gate Bridge Was Built (Quelle: Trend Brücken, Eiffel-Erfolg Stahlbau)
 - [x] (Ep26, 25.12., 3D) Hoover Dam – „The concrete would still be cooling today without pipes“ – How the Hoover Dam Was Built (Quelle: Pantheon-Beton-Thema)
 - [ ] Kolosseum – „50,000 people out in 15 minutes“ – How the Colosseum Was Built (Quelle: Rom-Themen laufen, Pantheon/Aquädukt)
-- [ ] Sagrada Família – „Started in 1882, still not finished“ – Mini-Serie Unfertige Bauwerke Teil 1 (Quelle: Ideen-Vorrat)
+- [x] (Ep29, 28.12., 3D) Sagrada Família – „Started in 1882, still not finished“ – Mini-Serie Unfertige Bauwerke Teil 1 (Quelle: Ideen-Vorrat)
 
 ## Wochen-Erkenntnisse (neueste oben)
 - Kommentare: 1 Wunsch auf IG (Kailasa/Ellora) – Kailasa gibt es schon, Ellora als Folge-Idee oben im Vorrat.
