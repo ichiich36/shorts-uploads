@@ -1,0 +1,11 @@
+// the two candidates on the ocean boulevard: 0-4 E-Class, 5-9 X5. 0 front, 1 rear, 2 headlight, 3 tail lamp, 4 cabin
+import * as THREE from 'three';
+import { Stage, V, loadTextures, tallFov } from '../stage.js';
+import { cockpitScreen } from '../sportlimo.js'; import { loadE, eklasse, E } from '../eklasse.js'; import { loadX5, x5, X5 } from '../x5.js'; import { dummy } from '../dummy.js'; import { coast, coastLight } from '../kueste.js';
+await loadTextures('/tools/cars_look/tex'); await loadE(); await loadX5(); await Promise.all([600, 700, 800].map(k => document.fonts.load(`${k} 40px Inter`)));
+const W = 1080, H = 1920, S = new Stage(W, H), cam = new THREE.PerspectiveCamera(32, W / H, 0.05, 900), s = new THREE.Scene(); coastLight(S, s); s.add(coast());
+const cars = [[eklasse({ glass: 0.22 }), E, 0], [x5({ glass: 0.22 }), X5, 0.175]].map(([c, Q, up]) => { const d = dummy({ label: '01', scale: 0.82 }), p = dummy({ label: '02', scale: 0.82 }), l = new THREE.PointLight(0xffd9b8, 0, 2.8, 1.6); l.position.set(-0.30, 1.20 + up, 0.05); s.add(c.group); c.body.add(d.group, p.group, l); c.screen(cockpitScreen); return { c, Q, up, d, p, l }; });
+const P = [[V(7.6, 1.35, 5.6), V(0.15, 1.15, -0.2), 33, 2.5], [V(-7.6, 1.55, 5.6), V(-0.15, 1.15, -0.2), 33, 2.5], [V(3.75, 0.95, 1.75), V(2.0, 0.66, 0.50), 30, 5], [V(-3.9, 1.12, 1.9), V(-2.3, 0.82, 0.50), 30, 5], [V(-0.62, 1.20, 0.06), V(0.5, 0.90, -0.20), 56, 3]];
+window.renderFrame = t => { const n = Math.round(t), i = n % 5, a = cars[Math.floor(n / 5)], { c, Q, up, d, p, l } = a, [q0, l0, f, blur] = P[i], y = i > 1 ? up : 0, q = q0.clone(), z = l0.clone(); q.y += y; z.y += y; const k = i === 0 ? 0.32 : i === 2 ? 0.15 : 0;
+  cars.forEach(b => { b.c.group.visible = b === a; b.l.intensity = b === a ? (i === 4 ? 0.9 : 0.5) : 0; }); c.lights(1); c.brake(i === 1 || i === 3 ? 0.5 : 0); c.steer(k); c.roll(0, k * 0.8); d.drive(1, { ...Q.SEAT.driver, steer: k }); p.sit(1, { ...Q.SEAT.passenger, look: [2, 1.3, -6] });
+  cam.fov = tallFov(f * 0.72, W, H); cam.updateProjectionMatrix(); cam.position.copy(q); cam.lookAt(z); return S.render(s, cam, { focus: q.distanceTo(z), blur, aoR: 0.25, exposure: 1.05, bloom: 0.3 }).toDataURL('image/jpeg', 0.95); }; window.ready = true;
