@@ -169,6 +169,8 @@ Alles liegt als Code in diesem Ordner; die grossen Modelldateien in `models/` en
 | Foto-Oberflaechen (Beton, Ziegel, Blech, Tor, Holz), Poly Haven CC0 | `halle/tex/` | |
 | Vorlagensuche (freie 3D-Modelle, Massblaetter) und Ausmessen | `vorlagen/suche.py`, `vorlagen/glb.py`, `vorlagen/ansicht.js` | siehe naechster Abschnitt |
 
+**Hallen im Film:** in der cfg `halle: { welt: 'werk', fahrt: 'sammler' }`, je Auto `lack: 0x...`. Kamera hoechstens 14 m weit und 5 m hoch bleiben, sonst steht sie ausserhalb der Halle. Heckansicht: am Anfang der Szene `STU.userData.dreh(Math.PI)`, dann stehen die Hebebuehnen dahinter. Gruppen vor der Linse blendet `bild()` selbst aus.
+
 **Look ab Folge 6 (Ali, 24.12.2026):** kein buntes Filmset mehr, keine farbigen Scheiben, kein Spielzeugkran. Grosse, echte Halle mit Hebebuehnen, weichem Licht und leichten Sonnenstrahlen. Autos in typischen Farben (G-Klasse sandfarben). Hallen ansehen: `node halle/probe.js werk "10,14,14,1.2,-2,0,50" /tmp/h`.
 
 ## Vorlagen: freie 3D-Modelle, Zeichnungen, Fotos (Pflicht ab Folge 7)
