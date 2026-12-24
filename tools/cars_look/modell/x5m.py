@@ -1,4 +1,5 @@
-"""BMW X5 M (F85, 2015): 4.880 x 1.985 x 1.717 m, Radstand 2.933 (Ali, 24.12.2026: Hauptauto der Serie, gebaut nach seinen Bildern).
+"""Hauptauto der Serie: SUV in den Massen eines X5 M von 2015 (4.880 x 1.985 x 1.717 m, Radstand 2.933), Gesicht, Lichter, Heck und Felgen eigener Entwurf (Ali, 24.12.2026: "aendere es leicht").
+Der genaue Nachbau davor steht nur noch im Verlauf (Commit f059cc3) und wird nicht benutzt.
 Masse: technische Daten des Herstellers, Massblatt der Baureihe (gleiche Front) und Ablesen an Vergleichsbildern; Form komplett selbst gebaut. Markenzeichen und Schriftzuege fehlen absichtlich.
 Bauen: /opt/b/bin/python x5m.py [--schnell] [--noao]  (schreibt x5m.bin/.json)"""
 from karosse import *
@@ -29,7 +30,7 @@ def heckz(y, z):
     return w-.017*st(y, .66, .76)*(1-st(y-YE(z), -.006, .010))*st(z, .445, .52)*(1-st(z, .645, .70))
 RH = kurve((-.25, 1.035), (-.40, 1.140), (-.55, 1.238), (-.65, 1.303), (-.75, 1.368), (-.85, 1.430), (-.95, 1.491), (-1.05, 1.548), (-1.15, 1.598), (-1.25, 1.636), (-1.35, 1.660), (-1.45, 1.674), (-1.65, 1.692), (-1.85, 1.703), (-2.05, 1.709), (-2.25, 1.711), (-2.45, 1.709), (-2.65, 1.702), (-2.85, 1.692), (-3.05, 1.679), (-3.25, 1.657), (-3.38, 1.630), (-3.47, 1.592), (-3.54, 1.545), (-3.61, 1.482), (-3.697, 1.400), (-3.774, 1.322), (-3.845, 1.246), (-3.94, 1.13), art=C)
 def dach(x, y): return RH(x+(.130*st(x, -2.0, -1.2)-.120*(1-st(x, -3.3, -2.6)))*(abs(y)/.68)**2)-.018*(abs(y)/.55)**2.4
-K = Karosse('x5m', WB=WB, R=R, AR=.436, fluss=.13, TR=.835, L_v=.885, L_h=3.985, H=1.717, gurt=1.150, boden=.43, koffer=(-3.70, -3.10), kab=(-.45, -3.55), gx=(-3.90, -.35), rund=(.050, .045, .022, .060), radlauf=(.030, .036), schalez=.32, topf='dark', bugz=bugz, heckz=heckz,
+K = Karosse('x5m', WB=WB, R=R, AR=.436, fluss=.20, TR=.835, L_v=.885, L_h=3.985, H=1.717, gurt=1.150, boden=.43, koffer=(-3.70, -3.10), kab=(-.45, -3.55), gx=(-3.90, -.35), rund=(.050, .045, .022, .060), radlauf=(.046, .056), schalez=.32, topf='dark', bugz=bugz, heckz=heckz,
     Wb=kurve((.95, .76), (.80, .845), (.65, .912), (.50, .948), (.35, .956), (.20, .962), (0, .965), (-.40, .956), (-.70, .950), (-1.6, .960), (-2.3, .954), (-2.6, .960), (-2.95, .972), (-3.25, .962), (-3.40, .940), (-3.55, .902), (-3.70, .853), (-3.85, .785), (-4.0, .70), art=C),
     Ws=kurve((.05, -.20), (.20, -.100), (.30, -.056), (.40, -.036), (.48, -.014), (.54, -.004), (.62, 0), (.80, 0), (.90, -.001), (1.0, -.009), (1.06, -.021), (1.10, -.042), (1.14, -.072), (1.18, -.104), (1.25, -.160), (1.40, -.29)),
     falten=falten, oben=oben, N0=N0, NY=NY, nk=lambda z: 1+.36*st(z, .66, .86), H0=H0, HY=HY, dach=dach,
@@ -39,7 +40,7 @@ K = Karosse('x5m', WB=WB, R=R, AR=.436, fluss=.13, TR=.835, L_v=.885, L_h=3.985,
     front=(1.216, 1.578, .735, .600, .055, (-1.32, -.36)), heck=(1.262, 1.545, .632, .575, .070, (-3.92, -3.33)))
 base, gh, half, full, M = K.base, K.gh, K.half, K.full, K.M
 # ---------- Umrisse von vorn ----------
-fGR = P2(glatt((.029, .893), (.062, .911), (.22, .919), (.355, .914), (.418, .892), (.444, .842), (.438, .784), (.410, .736), (.350, .708), (.22, .697), (.085, .700), (.040, .718), (.019, .765), (.014, .830)))
+fGR = P2([(-.02, .908, 0), (.350, .904, .03), (.446, .866, .016), (.436, .800, .03), (.372, .716, .03), (.300, .700, .03), (-.02, .698, 0)])      # ein durchgehender, flacher Sechseckgrill
 fUP = P2([(-.02, .662, 0), (.350, .660, .05), (.408, .640, .03), (.442, .601, .008), (.36, .593, .05), (-.02, .588, 0)])
 fLOW = P2([(-.02, .468, 0), (.36, .467, .10), (.545, .444, .015), (.572, .385, .02), (.560, .342, .03), (.44, .310, .06), (-.02, .304, 0)])
 fEIN = P2([(.548, .543, .008), (.720, .588, .05), (.785, .597, .04), (.850, .562, .04), (.888, .510, .03), (.882, .366, .03), (.850, .350, .02), (.690, .352, .03), (.648, .368, .03), (.606, .470, .03)])
@@ -47,7 +48,6 @@ FLAP = P2([(.548, .543, .008), (.720, .588, .05), (.785, .597, .04), (.850, .562
 _hv = P2(glatt((.415, .873, 0), (.50, .897), (.60, .925), (.72, .950), (.82, .960), (1.05, .964, 0), (1.05, .772, 0), (.80, .776), (.65, .781), (.55, .779), (.415, .766, 0))); _hs = PX(glatt((1.0, .990, 0), (.55, .976), (.44, .957), (.36, .934), (.302, .899), (.345, .857), (.42, .815), (.50, .790), (.62, .762), (1.0, .755, 0)))
 def fHL(x, y, z, g=0.): return np.maximum(I(_hv(y, z), _hs(x, z), r=.010), -(fGR(y, z)-.0045))-g
 K.lampe = lambda x, y, z: np.minimum(fHL(x, y, z), fGR(y, z)-.008)
-NBL = (.606, .650); rNB = lambda y, z: np.hypot(abs(y)-NBL[0], z-NBL[1])
 # ---------- Umrisse von hinten ----------
 _tv = P2([(.322, 1.060, .004), (.42, 1.071, .1), (.55, 1.088, .1), (.681, 1.110, .004), (.686, 1.168, .008), (1.05, 1.174, 0), (1.05, .916, 0), (.70, .917, .1), (.480, .919, .06), (.405, .952, .05)]); _ts = PX(glatt((-4.3, 1.178, 0), (-3.78, 1.173), (-3.62, 1.164), (-3.525, 1.148), (-3.498, 1.118), (-3.525, 1.062), (-3.590, .998), (-3.68, .946), (-3.80, .914), (-4.3, .908, 0)))
 def fTL(x, y, z, g=0.): return I(_tv(y, z), np.where(abs(y) > .70, _ts(x, z), -1.), r=.008)-g
@@ -55,10 +55,9 @@ fDIF = P2([(-.02, .452, 0), (.525, .450, .05), (.590, .425, .05), (.622, .375, .
 fGIT = P2([(-.02, .436, 0), (.325, .434, .012), (.245, .360, .03), (-.02, .352, 0)])
 RO = ((.384, .360), (.488, .360)); fEND = lambda y, z: mn([np.hypot(abs(y)-a, z-b) for a, b in RO])-.0475
 fREF = lambda y, z: rect(abs(y), z, .812, .580, .0135, .074, .008)
-BR = PX(rpoly([(-.480, .772, .015), (-.590, .795, .010), (-.608, .700, .03), (-.628, .505, .006), (-.600, .528, .02), (-.540, .625, .06), (-.478, .735, .02)]))      # Luftauslass hinter dem Vorderrad
+BR = PX(rpoly([(-.520, .742, .012), (-.556, .752, .010), (-.612, .520, .012), (-.578, .512, .010)]))      # schlanker Luftauslass hinter dem Vorderrad
 vorn = lambda f: lambda x, y, z: I(f(y, z), .25-x); hint = lambda f: lambda x, y, z: I(f(y, z), x+3.3)
-XN = K.xs(*NBL)+.004      # Ebene der Nebelleuchten
-K.mulden = [(vorn(fUP), .055, .006), (vorn(fLOW), .065, .006), (vorn(fEIN), .060, .006), (vorn(fGR), .070, .005), (fHL, .135, .0025), (lambda x, y, z: I(rNB(y, z)-.0515, XN-.046-x), .30, .003), (lambda x, y, z: I(fTL(x, y, z), x+2.9), .046, .0025), (hint(fDIF), .110, .008), (hint(fREF), .010, .003), (lambda x, y, z: I(BR(x, z), .6-y), .024, .004)]
+K.mulden = [(vorn(fUP), .055, .006), (vorn(fLOW), .065, .006), (vorn(fEIN), .060, .006), (vorn(fGR), .070, .005), (fHL, .135, .0025), (lambda x, y, z: I(fTL(x, y, z), x+2.9), .046, .0025), (hint(fDIF), .110, .008), (hint(fREF), .010, .003), (lambda x, y, z: I(BR(x, z), .6-y), .024, .004)]
 K.ruecklicht = fTL
 K.rohbau(520000)
 # ---------- Front ----------
@@ -67,21 +66,13 @@ half('intakebox', 'black', lambda x, y, z: (lambda q, b: I(U(I(q-.002, slab(b, -
 half('mesh', 'gloss', lambda x, y, z: I(mn([fUP(y, z), fLOW(y, z), np.maximum(fEIN(y, z), -FLAP(y, z))])+.002, slab(base(x, y, z), -.044, -.028), netz(y, z*1.15, .042, .0032), .25-x), NB, .0028, 110000)
 half('klappe', 'black', lambda x, y, z: I(FLAP(y, z)+.003, slab(base(x, y, z)-.010*(abs(rect(abs(y)-.35*(z-.53), z, .665, .531, .052, .017, .010))-.002 < 0), -.034, -.018), .25-x, r=.003), ((.3, .84), (.53, .90), (.46, .61)), .0028, 34000)      # dunkle Blende im Einlass aussen
 half('schuerzenkante', 'paint', lambda x, y, z: I(slab(loch(y, z), -.0030, .0050), slab(base(x, y, z), -.030, .0022), .25-x, r=.0020), ((.30, .91), (0, .93), (.28, .69)), .0026, 110000, nfun=base)
-stab = lambda y, z: (lambda a: np.minimum(abs(a % .0535-.0180), abs(a % .0535-.0355)))(abs(y)-.006*np.sin((z-.80)*8)-.022+.0535)      # Doppelstaebe
-half('grillebars', 'gloss', lambda x, y, z: I(fGR(y, z)+.018, slab(base(x, y, z), -.050, -.010), stab(y, z)-.0040, .5-x, r=.002), GB, .0022, 100000)
-half('grillekanten', 'chrome', lambda x, y, z: I(fGR(y, z)+.019, slab(base(x, y, z), -.0115, -.0085), stab(y, z)-.0022, .5-x), GB, .0020, 40000)
+steg = lambda y, z: abs((z+.030*abs(y)-.7105) % .0330-.0165)      # Querlamellen, aussen leicht fallend
+half('grillebars', 'gloss', lambda x, y, z: I(fGR(y, z)+.010, slab(base(x, y, z)+.35*((z+.030*abs(y)-.7105) % .0330-.0165), -.046, -.010), steg(y, z)-.0062, .5-x, r=.003), GB, .0022, 110000)
 half('grilleback', 'black', lambda x, y, z: I(fGR(y, z)+.004, slab(base(x, y, z), -.062, -.054), .5-x), GB, .0045, 10000)
-half('grilleframe', 'chrome', lambda x, y, z: I(slab(fGR(y, z), -.0250, .0015), slab(base(x, y, z)+.35*np.maximum(-fGR(y, z)-.010, 0), -.034, .0105), .5-x, r=.0085), GB, .0022, 120000)
+half('grilleframe', 'gloss', lambda x, y, z: I(slab(fGR(y, z), -.0125, .0010), slab(base(x, y, z), -.034, .0060), .5-x, r=.0045), GB, .0022, 120000)
+half('grillelinie', 'gun', lambda x, y, z: I(slab(fGR(y, z), -.0160, -.0125), slab(base(x, y, z), -.020, .0025), .5-x, r=.001), GB, .0020, 50000)
 half('sensors', 'black', lambda x, y, z: I(np.hypot(abs(y)-.335, z-.525)-.0105, slab(base(x, y, z), -.004, .0018), .3-x), ((.6, .89), (.31, .36), (.50, .55)), .0024, 5000)
-half('waschduese', 'seam', lambda x, y, z: I(abs(rect(abs(y), z, .720, .725, .024, .020, .006))-.0011, abs(base(x, y, z))-.0022, .3-x), ((.4, .80), (.68, .76), (.69, .76)), .0020, 7000)
 half('schlepp', 'seam', lambda x, y, z: I(abs(np.hypot(y-.430, z-.530)-.030)-.0010, abs(base(x, y, z))-.0020, .3-x), ((.6, .89), (.39, .47), (.49, .57)), .0020, 5000)
-FB = ((XN-.05, XN+.09), (NBL[0]-.06, NBL[0]+.06), (NBL[1]-.06, NBL[1]+.06))
-half('nebelkragen', 'paint', lambda x, y, z: I(slab(rNB(y, z), .0490, .0550), slab(base(x, y, z), -.20, .0016), XN-.040-x, r=.002), FB, .0020, 40000)
-half('nebelring', 'gloss', lambda x, y, z: I(slab(rNB(y, z), .0385, .0490), slab(x, XN-.035, XN+.004), r=.003), FB, .0022, 16000)
-half('nebelschale', 'chrome', lambda x, y, z: I(slab(rNB(y, z), .034-.55*clip(XN-x, 0, .04), .0385), slab(x, XN-.034, XN-.002)), FB, .0022, 16000)
-half('nebelkern', 'gloss', lambda x, y, z: I(rNB(y, z)-.037, slab(x, XN-.040, XN-.030)), FB, .0030, 5000)
-half('nebellinse', 'lens', lambda x, y, z: I(np.sqrt((x-XN+.034)**2+(abs(y)-NBL[0])**2+(z-NBL[1])**2)-.020, XN-.034-x), FB, .0022, 9000)
-half('nebelglas', 'lampglass', lambda x, y, z: I(slab(np.sqrt((x-XN+.080)**2+rNB(y, z)**2)-.0885, -.003, 0), rNB(y, z)-.0385), FB, .0030, 7000)
 # ---------- Scheinwerfer: helle Wanne, zwei runde Lichtringe, Augenbraue, Seitenmarkierung ----------
 LB = ((.22, .87), (.43, .97), (.74, .985)); T_ = .130
 MOD = [(.574, .8420, .0530), (.716, .8435, .0610)]; MOD = [(c, zc, K.xs(c+r+.010, zc)-.020, r) for c, zc, r in MOD]      # y, z, Ebene des Rings, Radius des Rings
@@ -93,23 +84,24 @@ half('lampwanne', 'bright', lambda x, y, z: S(I(wanne(x, y, z), y-.945), mn([rr(
 half('lampstufen', 'gun', lambda x, y, z: I(innen(x, y, z)+.002, slab(base(x, y, z), -.075, -.030), abs((z+.10*abs(y)+5) % .017-.0085)-.0018, y-MOD[0][0]+.075), LB, .0026, 26000)      # Lamellen innen neben der Niere
 half('lamptubus', 'bright', lambda x, y, z: I(U(*[I(slab(rr(y, z, m)-m[3], -.004-.30*clip(m[2]-x, 0, .05), .0065), slab(x, m[2]-.055, m[2]-.004)) for m in MOD]), innen(x, y, z)), MB, .0022, 60000)
 half('lampringfuss', 'bright', lambda x, y, z: I(U(*[I(slab(rr(y, z, m)-m[3], -.0150, .0075), slab(x, m[2]-.012, m[2]-.002)) for m in MOD]), innen(x, y, z), r=.001), MB, .0020, 40000)
-half('led', 'led', lambda x, y, z: I(U(*[I(np.hypot(rr(y, z, m)-m[3]+.0015, (x-m[2]-.001)*.8)-.0062, -(z-m[1]+.80*m[3])) for m in MOD], I(abs(_hv(y, z)+.0245)-.0022, .875+.22*(y-.5)-z, slab(base(x, y, z), -.030, -.020), y-.88)), innen(x, y, z)), LB, .0018, 90000)
+half('led', 'led', lambda x, y, z: I(U(I(abs(_hv(y, z)+.0265)-.0036, .862+.13*(y-.5)-z, y-.852), I(abs(y-.848-.35*(.93-z))-.0036, slab(z, .812, .936))), innen(x, y, z)+.004, slab(base(x, y, z), -.030, -.017)), LB, .0018, 90000)      # Tagfahrlicht: Linie oben, aussen als Haken nach unten
 half('lampblende', 'black', lambda x, y, z: I(U(*[I(slab(rr(y, z, m), m[3]*.66, m[3]*.90), slab(x, m[2]-.028, m[2]-.018)) for m in MOD]), innen(x, y, z)), MB, .0022, 26000)
 half('lampbowl', 'chrome', lambda x, y, z: I(U(*[I(slab(rr(y, z, m), m[3]*.60, m[3]*.70), slab(x, m[2]-.030, m[2]-.013)) for m in MOD]), innen(x, y, z), r=.0015), MB, .0020, 30000)
 half('lamplens', 'lens', lambda x, y, z: I(U(*[I(np.sqrt((x-m[2]+.038)**2+(y-m[0])**2+(z-m[1])**2)-m[3]*.63, m[2]-.030-x) for m in MOD]), innen(x, y, z)), MB, .0022, 30000)
-half('lampbraue', 'bright', lambda x, y, z: I(slab(_hv(y, z), -.0215, -.004), innen(x, y, z), .872+.22*(y-.5)-z, slab(base(x, y, z), -.024, -.015), r=.002), LB, .0024, 34000)      # helle Leiste an der Oberkante
-half('blinker', 'amber', lambda x, y, z: I(innen(x, y, z)+.006, slab(base(x, y, z), -.040, -.034), y-.965, .872-y, slab(z, .845, .878)), LB, .0030, 7000)
+half('lampbraue', 'bright', lambda x, y, z: I(slab(_hv(y, z), -.0205, -.004), innen(x, y, z), .872+.22*(y-.5)-z, slab(base(x, y, z), -.024, -.015), r=.002), LB, .0024, 34000)      # helle Leiste an der Oberkante
 half('lamprim', 'gloss', lambda x, y, z: I(abs(fHL(x, y, z))-.0035, slab(base(x, y, z), -.012, .0012), r=.0015), LB, .0024, 44000, nfun=base)
 half('lampglass', 'lampglass', lambda x, y, z: I(fHL(x, y, z)+.0015, slab(base(x, y, z), -.0095, -.0005)), LB, .0035, 24000, nfun=base)
 # ---------- Radlaeufe, Schweller ----------
 w_ = lambda x, z, g: U(np.hypot(x, z-R)-K.AR-g, np.hypot(x+WB, z-R)-K.AR-g)
-half('archlip', 'paint', lambda x, y, z: I(w_(x, z, .042), -K.wells(x, z)-.003, slab(base(x, y, z), -.016, .0095), np.where(x < -WB, .330, .262)-z, .5-y, r=.0060), ((-WB-.50, .50), (.62, 1.05), (.24, .87)), .0032, 100000)
+half('archlip', 'paint', lambda x, y, z: I(w_(x, z, .016), -K.wells(x, z)-.003, slab(base(x, y, z), -.016, .0030), np.where(x < -WB, .330, .262)-z, .5-y, r=.0025), ((-WB-.50, .50), (.62, 1.05), (.24, .87)), .0032, 100000)
 half('schwellerfuge', 'seam', lambda x, y, z: I(abs(z-.362-.010*(-x-.6)/1.9)-.0022, abs(base(x, y, z))-.0025, slab(x, -2.50, -.44), .6-y), ((-2.52, -.42), (.7, 1.0), (.34, .39)), .0026, 14000)
 half('skirt', 'black', lambda x, y, z: I(slab(x, -2.46, -.46), slab(z, .205, .240), base(x, y, np.maximum(z, .26))+.03, .6-y), ((-2.48, -.44), (.7, .97), (.19, .25)), .006, 9000)
 half('bugunten', 'black', lambda x, y, z: I(slab(z, .205, .236), base(x, y, np.maximum(z, .36))+.050, .46-x), ((.44, .86), (0, .90), (.19, .25)), .006, 9000)
+K.lippe('splitter', .455, .94, lambda x, y: .030-.012*st(abs(y), .55, .85), lambda x, y: .012*st(abs(y), .62, .90), bb=((.44, .95), (0, 1.02), (.19, .38)))
+fl = lambda x, y, z, z0, st_: z-z0-st_*(.62-x)      # Flap: duenne Flosse um die Ecke, steigt nach hinten an
+half('flaps', 'gloss', lambda x, y, z: I(U(I(abs(fl(x, y, z, .318, .22))-.0032, slab(base(x, y, z), -.010, .042*st(x, .75, .66)*st(x, .435, .56)+.002), slab(x, .455, .745)), I(abs(fl(x, y, z, .272, .20))-.0032, slab(base(x, y, z), -.010, .034*st(x, .74, .66)*st(x, .435, .54)+.002), slab(x, .455, .735))), .70-y, r=.0015), ((.44, .76), (.66, 1.02), (.24, .39)), .0022, 40000)
 half('breathergrund', 'black', lambda x, y, z: I(BR(x, z)+.001, slab(base(x, y, z), -.024, -.015), .6-y), ((-.65, -.46), (.7, 1.02), (.49, .81)), .0030, 7000)
-half('breather', 'chrome', lambda x, y, z: I(slab(BR(x, z), -.0080, .0008), slab(base(x, y, z), -.014, .0040), -(x+.612-.10*(z-.55)), .6-y, r=.0018), ((-.65, -.46), (.7, 1.02), (.49, .81)), .0022, 20000)
-half('breathersteg', 'gloss', lambda x, y, z: I(BR(x, z)+.006, slab(base(x, y, z), -.016, -.002), abs(z-.748-.12*(x+.54))-.0125, .6-y, r=.002), ((-.65, -.46), (.7, 1.02), (.70, .80)), .0022, 8000)
+half('breather', 'gloss', lambda x, y, z: I(slab(BR(x, z), -.0080, .0008), slab(base(x, y, z), -.014, .0040), .6-y, r=.0018), ((-.65, -.46), (.7, 1.02), (.49, .81)), .0022, 20000)
 # ---------- Fenster, Leisten, Fugen ----------
 CHR = rpoly([(-.700, 1.092, .015), (-1.5, 1.127, 0), (-2.50, 1.163, .3), (-3.045, 1.186, .10), (-3.155, 1.222, .10), (-3.232, 1.298, .07), (-3.243, 1.352, .07), (-3.182, 1.436, .15), (-3.066, 1.522, .15), (-2.89, 1.597, .3), (-2.64, 1.637, .5), (-2.3, 1.648, .5), (-1.9, 1.643, .5), (-1.6, 1.624, .4), (-1.385, 1.592, .3), (-1.20, 1.514, .3), (-1.00, 1.342, .4), (-.86, 1.214, .3)])
 half('chromline', 'gloss', lambda x, y, z: I(slab(poly(x, z, CHR), 0, .0095), slab(gh(x, y, z), -.004, .0065), .4-y, r=.001), ((-3.28, -.67), (.4, .92), (1.07, 1.67)), .0028, 80000, nfun=gh)
@@ -145,21 +137,21 @@ half('heckwischer', 'black', lambda x, y, z: I(slab(gh(x, y, z), .004, .015), ab
 TB = ((-3.95, -3.47), (.30, .90), (.895, 1.19)); rot = lambda x, y, z: fTL(x, y, z)+.0035
 def zug(a, z, *p):      # Abstand zu einem Linienzug mit weichen Ecken
     q = [(np.hypot(a-x0-(x1-x0)*t, z-z0-(z1-z0)*t)) for (x0, z0), (x1, z1) in zip(p, p[1:]) for t in [clip(((a-x0)*(x1-x0)+(z-z0)*(z1-z0))/((x1-x0)**2+(z1-z0)**2), 0, 1)]]; return mn(q)
-def licht(x, y, z):      # zwei L-foermige Lichtbaender ueber die ganze Breite, aussen nach oben gezogen
+def licht(x, y, z):      # umlaufendes Lichtband und drei schraege Klingen in der Mitte
+    a = abs(y); k = (a+.55*(z-.99)-.500) % .105-.0525; return np.minimum(abs(fTL(x, y, z)+.0185)-.0060, I(abs(k)-.0085, slab(z, .957, 1.052), slab(a+.55*(z-.99), .500, .815), fTL(x, y, z)+.034))
     a = abs(y); return np.minimum(zug(a, z, (.350, 1.034), (.680, 1.050), (.712, 1.058), (.726, 1.080), (.730, 1.140))-.0095, zug(a, z, (.385, .996), (.70, 1.006), (.775, 1.012), (.800, 1.030), (.806, 1.060), (.800, 1.136))-.0085)
 half('tlbox', 'rotwanne', lambda x, y, z: (lambda q, b: I(U(I(q-.002, slab(b, -.047, -.036)), I(abs(q)-.0035, slab(b, -.047, -.003)))))(fTL(x, y, z), base(x, y, z)), TB, .0036, 60000)      # Wanne selbst rot, damit nirgends eine graue Luecke bleibt
 half('tlrillen', 'rotwanne', lambda x, y, z: I(rot(x, y, z), slab(base(x, y, z), -.038, -.0300-.0040*(abs((z+5) % .010-.005)/.005))), TB, .0024, 60000)
 half('tl', 'tailglow', lambda x, y, z: I(licht(x, y, z), rot(x, y, z)+.003, slab(base(x, y, z), -.026, -.012), r=.0015), TB, .0022, 70000)
 half('tlrahmen', 'red', lambda x, y, z: I(slab(licht(x, y, z), .0005, .0050), rot(x, y, z), slab(base(x, y, z), -.030, -.010), r=.001), TB, .0022, 60000)
-half('tlleiste', 'silver', lambda x, y, z: (lambda a: I(abs(z-.967-.010*(a-.6))-.0075*st(a, .405, .47)*(1-st(a, .77, .835))-.0002, rot(x, y, z), slab(a, .408, .830), slab(base(x, y, z), -.018, -.0100)))(abs(y)), TB, .0022, 16000)
 half('tlglass', 'tailglass', lambda x, y, z: I(fTL(x, y, z)+.0008, slab(base(x, y, z), -.0095, -.0002)), TB, .0032, 34000, nfun=base)
 half('tlrim', 'gloss', lambda x, y, z: I(slab(fTL(x, y, z), -.0010, .0022), slab(base(x, y, z), -.012, .0004)), TB, .0024, 36000, nfun=base)
 half('griffleiste', 'gloss', lambda x, y, z: I(slab(z, 1.052, 1.066), y-.330, slab(base(x, y, z), -.010, .0030), x+3.5, r=.003), ((-3.95, -3.8), (0, .34), (1.04, 1.08)), .0028, 9000)
 half('reflektor', 'red', lambda x, y, z: I(fREF(y, z)+.0015, slab(base(x, y, z), -.008, .0005), x+3.3, r=.001), ((-3.90, -3.4), (.78, .85), (.49, .67)), .0024, 12000)
 half('diffgrund', 'black', lambda x, y, z: I(np.minimum(I(fDIF(y, z)+.0005, slab(base(x, y, z), -.112, -.098)), I(abs(fDIF(y, z)+.0015)-.0035, slab(base(x, y, z), -.112, -.010))), x+3.5, .27-z), ((-3.98, -3.6), (0, .66), (.26, .47)), .0040, 30000)
-half('diffgitter', 'gloss', lambda x, y, z: I(fGIT(y, z)+.003, slab(base(x, y, z), -.034, -.020), netz(y, z*1.15, .040, .0030), x+3.5), ((-3.98, -3.7), (0, .34), (.34, .45)), .0026, 30000)
-half('diffwand', 'black', lambda x, y, z: I(fGIT(y, z)+.002, slab(base(x, y, z), -.060, -.050), x+3.5), ((-3.98, -3.7), (0, .34), (.34, .45)), .0040, 6000)
-half('diffrahmen', 'paint', lambda x, y, z: I(slab(fGIT(y, z), -.0040, .0110), z-.440, slab(base(x, y, z), -.040, .004+.010*st(.40-z, 0, .05)), x+3.5, r=.003), ((-3.99, -3.7), (0, .36), (.33, .45)), .0028, 30000)
+DP = P2([(-.02, .440, 0), (.318, .438, .012), (.300, .345, .02), (-.02, .335, 0)])
+half('diffusor', 'gloss', lambda x, y, z: I(DP(y, z), slab(base(x, y, z)+.55*np.maximum(z-.335, 0), -.020, .012), x+3.5, r=.003), ((-4.02, -3.65), (0, .34), (.32, .45)), .0030, 30000)      # schraege Platte zwischen den Rohren
+half('diffrippen', 'gloss', lambda x, y, z: I(mn([abs(abs(y)-c-.10*(z-.38))-.0050 for c in (.075, .215)]), slab(z, .322, .425), slab(base(x, y, z)+.55*np.maximum(z-.335, 0), -.010, .034-.25*np.maximum(z-.36, 0)), x+3.5, r=.002), ((-4.04, -3.65), (0, .25), (.31, .44)), .0028, 24000)
 half('sensorsh', 'black', lambda x, y, z: I(np.hypot(abs(y)-.305, z-.523)-.0105, slab(base(x, y, z), -.004, .0018), x+3.3), ((-3.99, -3.7), (.28, .33), (.50, .55)), .0024, 5000)
 XA = 3.910      # Lage der Rohrenden
 half('auspuff', 'chrome', lambda x, y, z: I(slab(fEND(y, z)+.0475-.0015*st(-x, XA-.06, XA), .0415, .0475), slab(-x, 3.74, XA-.10*(.36-z)), r=.0028), ((-3.985, -3.72), (.32, .55), (.30, .42)), .0024, 50000)

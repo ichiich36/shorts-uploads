@@ -10,8 +10,8 @@ export const FELGEN = {
   mono:    { name: 'Monoblock', n: 14, z: [0.074, 0.100, 2.4], disc: .60, arms: [[[.50, 0, .0200], [.70, 0, .0205], [.88, 0, .0190], [1, 0, .0240]]] },
   doppel:  { name: 'Doppelspeiche', n: 5, z: [0.050, 0.100, 2.0], arms: [1, -1].flatMap(q => [[[0, .30 * q, .0165], [.30, .205 * q, .0110], [.65, .165 * q, .0080], [1, .150 * q, .0088]], [[.18, .245 * q, .0115], [.42, .270 * q, .0088], [.70, .390 * q, .0072], [1, .475 * q, .0086]]]) },
   turbine: { name: 'Turbine', n: 14, z: [0.050, 0.100, 1.8], arms: [[[0, -.10, .0120], [.30, .05, .0085], [.65, .19, .0074], [1, .27, .0100]]] },
-  // kinked double spokes, all bent the same way, thin polished face on a wide black shoulder (Ali's pictures 24.12.2026)
-  mdoppel: { name: 'M-Doppelspeiche', n: 5, z: [0.060, 0.099, 1.7], schulter: 0.0050, arms: [[[0, .42, .0130], [.20, .20, .0108], [.42, .02, .0112], [.57, -.045, .0165], [.66, -.020, .0100], [1, .19, .0070]], [[0, -.36, .0150], [.20, -.35, .0115], [.42, -.375, .0114], [.57, -.400, .0165], [.66, -.365, .0100], [1, -.19, .0070]]] },
+  // five pairs of kinked spokes, each pair mirrored so that it opens to the rim like a Y (Ali 24.12.2026)
+  ypaar:   { name: 'Y-Doppelspeiche', n: 5, z: [0.060, 0.099, 1.7], schulter: 0.0050, arms: [1, -1].map(q => [[0, .30 * q, .0150], [.20, .170 * q, .0112], [.42, .118 * q, .0114], [.57, .135 * q, .0165], [.67, .190 * q, .0100], [1, .345 * q, .0072]]) },
 };
 // flanks, faces of the spokes, outer ring
 export const FINISH = { glanz: [0x0d0e10, 0xdcdee0, 0x141518], cut: [0x15161a, 0xd8dbde, 0xd8dbde], schwarz: [0x101114, 0x15161a, 0x17181c], bronze: [0x7a5226, 0x8c602f, 0x8c602f], silber: [0x9a9fa5, 0xb9bdc2, 0xd8dbde], grau: [0x34373c, 0x3f4348, 0x8d9197] };
