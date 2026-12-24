@@ -15,8 +15,9 @@ Stand: 23.12.2026 18:50 Berlin (Buffer geprüft)
 Die YouTube-Zeiten liegen absichtlich später. Meldet zeitplan.py deshalb „ABWEICHUNG“, NICHT mit --anpassen zurückschieben.
 
 ## Als Nächstes bauen
-- **Folge 29 für TikTok/IG 28.12. 16:57.** Gerader Tag, also Titel A (Frage). Vorschlag Sagrada Família: „Why Is the Sagrada Família Still Not Finished?“ (Baubeginn 1882). Stand der Bauarbeiten per Websuche prüfen, der ändert sich. Ort, Licht und Kamera anders als bei 26 bis 28 (z. B. Barcelona, Innenraum mit buntem Glaslicht, Gaudís hängendes Kettenmodell). YouTube zum ersten freien Termin ab 30.12. 18:57 (vorher Buffer prüfen).
-- Danach Folge 30 für 29.12. (Titel B).
+- **Folge 29 (Sagrada Família, für 28.12. 16:57): NICHT bauen, NICHT posten.** Sie entsteht seit 24.12. als Beispielvideo im Thread „3D-Vorlagen für How It Was Built finden“. Eingeplant wird sie erst nach Alis OK, das macht dieser Thread.
+- **Der Tageslauf baut Folge 30 für 29.12. (Titel B).** Thema aus dem Ideen-Vorrat, nicht Sagrada Família.
+- Vorlagen (Ali 23.12. 23:48: „kannst nehmen was du willst … nicht 1:1 kopieren“): freie 3D-Modelle nur ansehen und ausmessen, dann selbst mit Code bauen, aus mehreren Vorlagen, echten Maßen und eigenen Details. Nie eine fremde Datei oder Textur ins Video oder Repo. Suche: `tools/cars_compare/vorlagen/suche.py`, Übersicht: /mnt/project-files/bau-kanal/3d-vorlagen/.
 
 ## Aus Folge 28 gelernt
 - Reihenfolge, die gut lief: Skript und Stimme, `ep28/timing.py`, alle Welten, 4 Runden Standbilder mit `st4.sh`, Ruckeltest mit aufeinanderfolgenden Bildern, dann erst der Vollrender.
