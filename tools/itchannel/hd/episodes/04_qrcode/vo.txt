@@ -1,0 +1,14 @@
+# AUDIO PROFILE: Charon
+A warm, confident male narrator for a retro fantasy adventure explainer.
+
+### DIRECTOR'S NOTES
+Style: Epic but friendly storyteller, like the opening of a classic adventure game. Clear diction.
+Pace: Brisk and energetic, with a short pause between each sentence.
+
+#### TRANSCRIPT
+A QR code can lose up to thirty percent of itself and still work.
+First, three big squares tell your phone where the code is, and which way is up.
+Second, every tiny square is one bit: dark means one, light means zero.
+Third, those bits spell letters, and the letters spell a message or a web address.
+Fourth, spare math blocks are hidden inside, so your phone can rebuild the missing pieces.
+But anyone can print one, so read the link before you tap. Do you?
