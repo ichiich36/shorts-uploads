@@ -3,12 +3,12 @@ from teile import *
 def stoffe(H):
     T = lambda n, k, c=0xffffff, **x: dict(farbe=c, tex=n, kachel=k, **x); S = lambda c, rau=.5, met=0, **x: dict(farbe=c, rau=rau, metall=met, **x)
     H.M.update({
-        'boden': T('concrete_floor_worn_001', 3.2, 0xf2f4f8, rau=.62, boden=1, hell=1.55, mittel=(.27, .27, .27)), 'ziegel': T('red_brick_03', 2.2, 0xf0dccb, rau=.95, mittel=(.17, .085, .06)), 'blech': T('box_profile_metal_sheet', 2.6, 0xffffff, grau=0x767c80, rau=.55, metall=.3, mittel=(.19, .20, .21)), 'dach': T('corrugated_iron', 2.4, 0xb8bcc0, rau=.7, metall=.2, mittel=(.14, .15, .15)), 'tor': T('painted_metal_shutter', 1.6, 0xd8dad8, rau=.5, metall=.2, mittel=(.32, .34, .36)), 'sockel': S(0x4a4d4e, .8),
-        'holz': T('raw_plank_wall', 2.6, 0xd9c6ab, rau=.85, brett=1, mittel=(.36, .24, .13)), 'latte': T('raw_plank_wall', 2.2, 0xf4dfba, rau=.8, brett=1, mittel=(.48, .32, .16)), 'bank': T('wood_planks', 1.6, 0xc9a883, rau=.7, brett=1, mittel=(.22, .13, .07)), 'pappe': S(0xa98256, .95), 'klebeband': S(0xc9ae7c, .4),
+        'boden': T('concrete_floor_worn_001', 3.2, 0xf2f4f8, rau=.62, boden=1, hell=1.0, mittel=(.27, .27, .27)), 'ziegel': T('red_brick_03', 2.2, 0xf0dccb, rau=.95, mittel=(.17, .085, .06)), 'blech': T('box_profile_metal_sheet', 2.6, 0xffffff, grau=0x767c80, rau=.55, metall=.3, mittel=(.19, .20, .21)), 'dach': T('corrugated_iron', 2.4, 0xb8bcc0, rau=.7, metall=.2, mittel=(.14, .15, .15)), 'tor': T('painted_metal_shutter', 1.6, 0xd8dad8, rau=.5, metall=.2, mittel=(.32, .34, .36)), 'sockel': S(0x4a4d4e, .8),
+        'holz': T('raw_plank_wall', 2.6, 0xa9a7a4, rau=.85, brett=1, mittel=(.36, .24, .13)), 'latte': T('raw_plank_wall', 2.2, 0xc9ccd0, rau=.8, brett=1, mittel=(.48, .32, .16)), 'bank': T('wood_planks', 1.6, 0xc9a883, rau=.7, brett=1, mittel=(.22, .13, .07)), 'pappe': S(0x967a58, .95), 'klebeband': S(0xc9ae7c, .4),
         'gummi': S(0x1b1c1e, .85), 'gummimatte': S(0x222426, .8), 'schwarz': S(0x1c1e20, .55), 'stahl': S(0x8d9398, .38, .85), 'chrom': S(0xd6dade, .18, 1), 'alu': S(0xb9bec2, .35, .8), 'messing': S(0xb08a45, .3, .9), 'riffel': S(0x777d82, .5, .7), 'lochblech': S(0x7f868a, .6, .2, loch=1), 'griff': S(0x9c6a3a, .6),
-        'lackrot': S(0x8e1f18, .38, 0, lack=1), 'lackblau': S(0x234468, .42, 0, lack=1), 'lackgelb': S(0xbf8c1a, .45, 0, lack=1), 'lackgrau': S(0x5d666c, .5, .1), 'stahlgruen': S(0x47554f, .55, .1), 'weiss': S(0xdedfda, .5), 'kunstblau': S(0x2a6db4, .5), 'signal': S(0xd85a1c, .6), 'papier': S(0xe8e2d2, .9),
+        'lackrot': S(0x7c1c16, .38, 0, lack=1), 'lackblau': S(0x234468, .42, 0, lack=1), 'lackgelb': S(0xbf8c1a, .45, 0, lack=1), 'lackgrau': S(0x5d666c, .5, .1), 'stahlgruen': S(0x47554f, .55, .1), 'weiss': S(0xdedfda, .5), 'kunstblau': S(0x2a6db4, .5), 'signal': S(0xd85a1c, .6), 'papier': S(0xe8e2d2, .9),
         'rahmen': S(0x3c4245, .6, .2), 'fensterglas': dict(farbe=0xe8f1fa, licht=1.7, fenster=1, durch=1), 'roehre': dict(farbe=0xf4f6ff, licht=9., roehre=1), 'draussen': dict(farbe=0xf3f1ea, licht=2.2, fenster=1, durch=1), 'autoglas': S(0x10151a, .06, 0, glas=1) })
-    for n, c in dict(silber=0xb4b9bd, schwarz=0x101214, weiss=0xe9eaea, rot=0x8e1410, dunkelblau=0x15264a, gruen=0x24392c, sand=0xb29468, grau=0x4d5358, beige=0xc9bb9b, oliv=0x55583c, gelb=0xc8960f, blaugrau=0x5a6b78).items(): H.M['lack_' + n] = S(c, .30, 0, auto=1)
+    for n, c in dict(silber=0xb4b9bd, schwarz=0x101214, weiss=0xe9eaea, rot=0x6e100d, dunkelblau=0x15264a, gruen=0x24392c, sand=0xb29468, grau=0x4d5358, beige=0xc9bb9b, oliv=0x55583c, gelb=0xc8960f, blaugrau=0x5a6b78).items(): H.M['lack_' + n] = S(c, .30, 0, auto=1)
     for n, c, r, m in (('black', 0x0f1011, .5, 0), ('gloss', 0x0a0b0c, .25, 0), ('clad', 0x1b1c1e, .72, 0), ('rubber', 0x17181a, .85, 0), ('seam', 0x07080a, .9, 0), ('dark', 0x1d1f22, .6, .3), ('interior', 0x2a2420, .8, 0), ('steel', 0xb9bcbd, .38, .75), ('alu', 0xc3c6c9, .3, .9), ('gun', 0x55585c, .35, .85), ('chrome', 0xe8eaec, .1, 1), ('silver', 0xa9adb0, .42, .6), ('cast', 0x7b7f83, .55, .7), ('spring', 0x2f3338, .5, .6), ('amber', 0xd07810, .3, 0), ('red', 0x9a130d, .3, 0), ('lens', 0xdfe4e6, .12, .5), ('led', 0xf0f0f0, .3, 0), ('white', 0xe6e4dc, .4, 0), ('blau', 0x1c69c4, .4, 0)): H.M['auto_' + n] = S(c, r, m)
     for n, c, r, m in (('castold', 0x5b4a42, .6, .4), ('castneu', 0x8a8f92, .5, .6), ('dark', 0x24262a, .5, .4), ('alu2', 0xa9aeb2, .4, .7), ('copper', 0xa8683c, .4, .8), ('bluepaint', 0x2c5a8c, .4, 0), ('black', 0x141517, .6, 0), ('rust', 0x7a4a30, .8, .2), ('brass2', 0xb59a5a, .35, .8), ('brass', 0xb59a5a, .35, .8), ('cut', 0x7a7d80, .6, .5), ('oil', 0x2a1c0c, .3, 0), ('fuel', 0x9a7a30, .3, 0), ('paper', 0xd0c4a0, .9, 0)): H.M['motor_' + n] = S(c, r, m)
 def baue(H):
@@ -49,11 +49,12 @@ def baue(H):
         for i in range(8): x = X0 + .02 + i * (L - .04) / 7; H.binder(x, Z0, Z1, HW - .35, HF - .06, 'stahlgruen', 14); [H.traeger((x, 0, z), (x, HW - .1, z), .24, 'stahlgruen') for z in (Z0 + .16, Z1 - .16)]
         for z in (Z0 + 3.5, Z0 + 7, zm, Z1 - 7, Z1 - 3.5): y = HW + (HF - HW) * (1 - abs(z - zm) / (B / 2)) - .05; H.stab((X0, y, z), (X1, y, z), .05, 'stahlgruen', 6)
         for x in (-13.5, -9.5, -5.5, -1.5, 2.5, 6.5, 11, 15):
-            for z in (-9.5, -4.6, 0.8, 6.2, 11): H.roehre(x, 5.6, z, 1.5, True, HW - .35)
+            for z in (-9.5, -4.6, 0.8, 6.2, 11):
+                with H.an(g=f'lampe{x}_{z}'): H.roehre(x, 5.6, z, 1.5, True, HW - .35)
         [H.rohr([(X0 + .3, 6.75 + i * .12, Z0 + .28), (X1 - .3, 6.75 + i * .12, Z0 + .28)], .04, m) for i, m in enumerate(('stahl', 'lackrot'))]; H.rohr([(X0 + .28, 6.7, Z0 + .3), (X0 + .28, 6.7, Z1 - .3)], .055, 'stahl')
         for z in (-9.2, 5.0, 11.3): H.rohr([(X0 + .28, 6.7, z), (X0 + .28, 3.0, z)], .025, 'stahl')
-    for z in (-9.5, -4.6, 0.8, 6.2, 11): H.licht('AREA', 1750, 0xfff3e2, (.5, 5.5, z), (0, -1, 0), (.25, 30), laengs=False)
-    SD = (.62, -.50, .42); H.licht('SUN', 15., 0xffe2b8, dir=SD, winkel=.02)
+    for z in (-9.5, -4.6, 0.8, 6.2, 11): H.licht('AREA', 1150, 0xffefd8, (.5, 5.5, z), (0, -1, 0), (.25, 30), laengs=False)
+    SD = (.62, -.50, .42); H.licht('SUN', 9.5, 0xffe2b8, dir=SD, winkel=.02)
     H.extra['sonne'] = dict(dir=SD, fenster=[[[X0, 0, Z1 - (a - b / 2)], [0, 0, -1], b, 4.8, 6.35] for a, b in ((5.2, 6.4), (13.0, 5.6), (21.5, 6.4))] + [[[X0 + a - b / 2, 0, Z0], [1, 0, 0], b, 4.8, 6.35] for a, b in ((5, 6.4), (13, 6.4), (21, 6.4), (30, 6.4))])
     P = PI / 2
     # ---------- hinten: Buehnen, Werkbaenke, Werkzeugwaende ----------
@@ -71,7 +72,7 @@ def baue(H):
     with H.an(g='l3'): H.auto('fj40', -1.2, 0, -8.6, .55, 'lack_oliv', 'auto_white')
     with H.an(g='l4'): H.regal(-3.0, Z0 + .40, -P, 2.4); H.regal(-.4, Z0 + .40, -P, 2.4); H.lochwand(2.6, 1.25, Z0 + .05, -P, 3.0, 1.3); H.werkbank(2.6, Z0 + .55, -P, 2.8)
     with H.an(g='l5'): H.reifenstapel(-3.9, -6.9, 4); H.reifenstapel(-4.5, -7.4, 5, felge='alu'); H.reifenstapel(-3.95, -7.7, 3); H.reifen(-3.3, .32, -7.1, achse=(.3, .15, 1), felge='alu')
-    with H.an(g='l6'): H.auto('g79', 5.6, 0, -8.8, -.35, 'lack_sand')
+    with H.an(g='l6'): H.auto('g79', 8.9, 0, -9.0, -.35, 'lack_sand')
     # ---------- Paletten, Kisten, Kleinkram ----------
     with H.an(g='p1'):
         H.palette(-3.9, 0, 4.9, .15)
@@ -86,6 +87,8 @@ def baue(H):
     with H.an(g='r3'): H.auto('golf74', 13.2, 0, 11.6, 2.6, 'lack_weiss')
     with H.an(g='v1'): H.buehne2(12.2, -8.2, 1.7, PI, 'lackgrau'); H.auto('civic73', 11.1, 1.75, -8.2, PI, 'lack_beige')
     with H.an(g='v2'): H.palette(14.9, 0, 1.8, .1); H.kiste(14.9, .145, 1.8, 1.1, .8, .75, .1); H.kiste(14.85, .96, 1.8, .9, .5, .62, .2); H.palette(15.6, 0, 3.4, -.2); H.kiste(15.6, .145, 3.4, 1.1, .7, .75, -.2); H.fass(16.4, -.8); H.fass(16.5, -1.5, 'lackrot'); H.fass(15.8, -1.2, 'lackgrau'); H.werkzeugwagen(X1 - .5, .4, PI)
+    with H.an(g='z1'): H.palette(-4.7, 0, -.35, .35); H.kiste(-4.7, .145, -.35, 1.05, .62, .76, .35); H.karton(-4.6, .78, -.30, .46, .30, .36, .1); H.reifenstapel(-3.95, .72, 3); H.reifen(-3.75, .335, 1.28, achse=(1, .28, .25), felge='alu')
+    with H.an(g='z2'): H.rohr([(-6.6, .02, 4.6), (-5.2, .015, 3.4), (-3.4, .015, 3.9), (-1.6, .015, 3.2), (.2, .015, 3.9), (1.4, .015, 3.4)], .012, 'schwarz', rund=10); H.rohr([(X0 + .5, .02, -4.3), (-12, .015, -5.2), (-8, .015, -5.0), (-6, .015, -4.2), (-3, .015, -4.4), (-1.2, .015, -3.4)], .010, 'schwarz', rund=10); H.huetchen(-1.6, -3.7); H.huetchen(2.9, -3.6)
     with H.an(g='k1'): H.transporter(1.2, 10.6, PI - .25)
     with H.an(g='k2'): H.pritsche(-3.0, 8.9, .5)
     with H.an(g='k3'): H.stapler(8.6, -4.9, 2.7); H.palette(7.2, .10, -4.3, 2.7); H.kiste(7.2, .245, -4.3, 1.1, .8, .75, 2.7)

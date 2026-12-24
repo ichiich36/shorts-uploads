@@ -28,7 +28,7 @@ def obj(name, P, F, m, uv=None):
     if H.M[m].get('durch'): o.visible_shadow = o.visible_diffuse = o.visible_glossy = False   # Fensterflaechen: nur sichtbar, das Licht kommt von Sonne und Flaechenlichtern
     sc.collection.objects.link(o); return o
 # Huelle: Rechtecke in eine Lichtkarte packen
-AT = 1536 if PROBE else 3072; W = H.waende; tot = sum((w['w'] + .3) * (w['h'] + .3) * w['fein'] ** 2 for w in W); ppm = math.sqrt(AT * AT * .80 / tot)
+AT = 1536 if PROBE else 2560; W = H.waende; tot = sum((w['w'] + .3) * (w['h'] + .3) * w['fein'] ** 2 for w in W); ppm = math.sqrt(AT * AT * .80 / tot)
 while True:
     x = y = zh = 0; ok = True
     for w in sorted(W, key=lambda w: -w['h'] * w['fein']):
@@ -65,7 +65,7 @@ for l in H.lichter:
     else:
         d.shape = 'RECTANGLE'; d.size, d.size_y = l['groesse']; from mathutils import Vector; o.location = v3(l['p']); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Vector(v3(l['dir'])).to_track_quat('-Z', 'Y' if abs(l['dir'][1]) < .9 else ('X' if l.get('laengs') else 'Y'))
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (*lin(H.himmel[0]), 1); w.node_tree.nodes['Background'].inputs[1].default_value = H.himmel[1]
-sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.max_bounces = cy.diffuse_bounces = 6; cy.sample_clamp_indirect = 3; cy.max_bounces = cy.diffuse_bounces = 4; cy.use_denoising = False; sc.render.threads_mode = 'AUTO'
+w_n = w.node_tree.nodes['Background']; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.max_bounces = cy.diffuse_bounces = 6; cy.sample_clamp_indirect = 3; cy.max_bounces = cy.diffuse_bounces = 4; cy.use_denoising = False; sc.render.threads_mode = 'AUTO'
 b = sc.render.bake; b.use_pass_direct = b.use_pass_indirect = True; b.use_pass_color = False; b.margin = 6; b.use_clear = True
 img = bpy.data.images.new('licht', AT, AT, float_buffer=True, is_data=True)
 for m in mats.values(): m.node_tree.nodes[m['tex']].image = img
@@ -78,13 +78,20 @@ def vereint(L):
 mal = vereint([o for o, w in zip(huelle, W) if not H.M[w['mat']].get('licht')])
 dunkel = [q for q in teile if not H.M[q['mat']].get('licht')]; alle = vereint([q['o'] for q in dunkel]); sag('vereint', len(alle.data.polygons))
 _v = np.empty(len(alle.data.vertices) * 3, np.float32); alle.data.vertices.foreach_get('co', _v); assert np.abs(_v.reshape(-1, 3) - to_b(np.concatenate([q['P'] for q in dunkel]))).max() < 1e-3, 'Reihenfolge nach dem Vereinen'
-waehle([mal]); cy.samples = 24 if PROBE else 96; b.target = 'IMAGE_TEXTURES'; bpy.ops.object.bake(type='DIFFUSE'); sag('Huelle gebacken')
-A = np.empty(AT * AT * 4, np.float32); img.pixels.foreach_get(A); A = A.reshape(AT, AT, 4)[::-1, :, :3]
+waehle([mal]); cy.samples = 24 if PROBE else 48; b.target = 'IMAGE_TEXTURES'; bpy.ops.object.bake(type='DIFFUSE'); sag('Huelle gebacken')
+def bildpunkte(): A = np.empty(AT * AT * 4, np.float32); img.pixels.foreach_get(A); return A.reshape(AT, AT, 4)[::-1, :, :3].copy()
+A = bildpunkte(); SO = 0
+if any(l['art'] == 'SUN' for l in H.lichter):      # Sonnenflecken extra (scharf und rauschfrei), der Rest darf kraeftig geglaettet werden
+    for o in sc.objects:
+        if o.type == 'LIGHT' and o.data.type != 'SUN': o.hide_render = True
+    st = w_n.inputs[1].default_value; w_n.inputs[1].default_value = 0; b.use_pass_indirect = False; cy.samples = 16; bpy.ops.object.bake(type='DIFFUSE'); SO = bildpunkte(); b.use_pass_indirect = True; w_n.inputs[1].default_value = st
+    for o in sc.objects: o.hide_render = False
+    A = np.clip(A - SO, 0, None); sag('Sonne gebacken')
 import cv2
 A = np.clip(A, 0, 16).copy(); L0 = np.log1p(A * 4).astype(np.float32)
-if PROBE: L0 = cv2.GaussianBlur(L0, (0, 0), 2.0)
-else: L0 = cv2.bilateralFilter(cv2.bilateralFilter(L0, 9, .10, 3), 13, .06, 5)
-A = np.expm1(L0) / 4
+for _ in range(3): L0 = cv2.bilateralFilter(L0, 11, .30, 4)
+L0 = cv2.GaussianBlur(L0, (0, 0), 1.6)
+A = np.expm1(L0) / 4 + SO
 MAX = 4.0; enc = lambda a: np.clip(np.sqrt(np.clip(a, 0, MAX) / MAX) * 255 + .5, 0, 255).astype(np.uint8)
 cv2.imwrite(f'models/halle_{WAS}_licht.jpg', enc(A)[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, 95])
 # Licht je Eckpunkt: winziges unsichtbares Dreieck an jedem Punkt, ein Bildpunkt je Dreieck
@@ -92,7 +99,7 @@ P = np.concatenate([q['P'] for q in dunkel]); N = np.concatenate([q['N'] for q i
 Q = np.stack([c - u * e - v * e, c + u * e - v * e, c + v * e], 1).reshape(-1, 3); ix, iy = np.arange(n) % BR, np.arange(n) // BR; UV = np.stack([np.stack([(ix + a) / BR, (iy + b_) / BR], 1) for a, b_ in ((.02, .02), (1.2, .02), (.02, 1.2))], 1).reshape(-1, 2)
 UV = np.stack([np.stack([(ix + a) / BR, (iy + b_) / BR], 1) for a, b_ in ((.05, .05), (.95, .05), (.5, .95))], 1).reshape(-1, 2); H.M['probe'] = dict(farbe=0xffffff); pr = obj('probe', Q, np.arange(3 * n).reshape(-1, 3), 'probe', UV)
 for k in ('camera', 'diffuse', 'glossy', 'transmission', 'volume_scatter', 'shadow'): setattr(pr, 'visible_' + k, False)
-im2 = bpy.data.images.new('punkte', BR, BR, float_buffer=True, is_data=True); mats['probe'].node_tree.nodes[mats['probe']['tex']].image = im2; b.margin = 0; cy.samples = 40 if PROBE else 160; waehle([pr]); bpy.ops.object.bake(type='DIFFUSE'); sag('Teile gebacken', n)
+im2 = bpy.data.images.new('punkte', BR, BR, float_buffer=True, is_data=True); mats['probe'].node_tree.nodes[mats['probe']['tex']].image = im2; b.margin = 0; cy.samples = 40 if PROBE else 96; waehle([pr]); bpy.ops.object.bake(type='DIFFUSE'); sag('Teile gebacken', n)
 farb = np.empty(BR * BR * 4, np.float32); im2.pixels.foreach_get(farb); farb = farb.reshape(-1, 4)[:n, :3]; ab = 0; del H.M['probe']
 aus = open(f'models/halle_{WAS}.bin', 'wb'); J = dict(max=MAX, mat=H.M, gruppen=H.gruppen, waende=[], netze=[], extra=H.extra)
 def schreib(a): 

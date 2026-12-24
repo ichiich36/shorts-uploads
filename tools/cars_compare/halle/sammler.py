@@ -22,7 +22,7 @@ def baue(H):
         for z in (-14, -10.5, -5.2, 0, 5.2, 10.5, 14):
             for x in np.arange(X0 + 2.5, X1, 5.0): H.roehre(x, HH - 1.15, z, 2.4, True, HH - .3)
         H.rohr([(X0, HH - .5, -7.9), (X1, HH - .5, -7.9)], .06, 'lackrot'); H.rohr([(X0, HH - .42, 8.6), (X1, HH - .42, 8.6)], .16, 'alu', 16)
-    for z in (-14, -10.5, -5.2, 0, 5.2, 10.5, 14): H.licht('AREA', 900, 0xf6f8ff, ((X0 + X1) / 2, HH - 1.2, z), (0, -1, 0), (.3, L - 2)); H.licht('AREA', 160, 0xf6f8ff, ((X0 + X1) / 2, HH - 1.05, z), (0, 1, 0), (.3, L - 2))
+    for z in (-14, -10.5, -5.2, 0, 5.2, 10.5, 14): H.licht('AREA', 520, 0xf6f8ff, ((X0 + X1) / 2, HH - 1.2, z), (0, -1, 0), (.3, L - 2)); H.licht('AREA', 230, 0xf6f8ff, ((X0 + X1) / 2, HH - 1.05, z), (0, 1, 0), (.3, L - 2))
     for i, x in enumerate(np.arange(-25, 20, 10.)):
         for j, z in enumerate((-6.3, 6.3)):
             with H.an(x, 0, z, g=f's{i}{j}'): H.box(0, HH / 2, 0, .26, HH, .26, 'saeule', .012, 1, .8); H.box(0, .55, 0, .36, 1.1, .36, 'fuss', .02, 1); H.box(0, .015, 0, .5, .03, .5, 'stahl')
