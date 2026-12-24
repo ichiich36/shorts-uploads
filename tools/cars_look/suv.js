@@ -32,6 +32,7 @@ function materials(paint, frost, CB, flake = 0) {
     red: L(0xa50f12, { emissive: 0xff1a10, emissiveIntensity: 0 }), tailglow: P(0xff5a4a, 0.4, 0, { emissive: 0xff2214, emissiveIntensity: 0 }), led: P(0xf4f7fa, 0.25, 0, { emissive: 0xfff4e2, emissiveIntensity: 0.15 }), screen: P(0x0a1420, 0.2, 0, { emissive: 0x1c4a72, emissiveIntensity: 0.35 }),
     engine: P(0x9a9fa3, 0.45, 0.8), glow: P(0xffb347, 0.5, 0, { emissive: 0xff7a1a, emissiveIntensity: 0.9 }), turbo: P(0xd9743a, 0.4, 0.6, { emissive: 0x6a2205, emissiveIntensity: 0.6 }),
     rotwanne: new THREE.MeshPhysicalMaterial({ color: 0xb4161a, roughness: 0.35, metalness: 0.15, clearcoat: 0.8, emissive: 0x8a0a0a, emissiveIntensity: 0.22 }),      // tail lamp housing, red all over so that no part looks empty
+    rauch: new THREE.MeshPhysicalMaterial({ color: 0x6f7276, roughness: 0.32, metalness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.1 }),      // grey field inside the tail lamp
     bright: new THREE.MeshPhysicalMaterial({ color: 0xc9ced3, roughness: 0.24, metalness: 0.55, clearcoat: 0.6, clearcoatRoughness: 0.1 }),      // lamp housing: no baked shadow, light comes in through the clear cover
     amber: L(0xf08a12, { emissive: 0xff7a00, emissiveIntensity: 0 }), mirror: P(0xdfe6ea, 0.04, 1), liner: grain(P(0x3a3a3e, 0.85), 1), carpet: grain(P(0x141416, 0.96), 2),
     lens: new THREE.MeshPhysicalMaterial({ color: 0xe8f0f6, roughness: 0.04, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.6, emissive: 0xfff2d6, emissiveIntensity: 0.05 }),

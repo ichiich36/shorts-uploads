@@ -90,3 +90,4 @@
 2026-12-24 10:40 | Tech | Vergleich_06_Honda_Civic_1973_vs_Today | eingeplant 26.12. 17:00 TT 6b2ce884fbf01ead7303b66f / IG 6b2ce885f3f624c49fd1256f, 17:30 YT 6b2ce8acfbf01ead7303bde9 | -
 2026-12-24 10:45 | Bau | HowItWasBuilt_29_SagradaFamilia (3D, 82 s, Freigabe Ali) | Titel A | eingeplant TT/IG 28.12. 16:57: TikTok 6b2ce974b187c1e57cb10ab8 / Instagram 6b2ce974a67e7d5caa83c101, YT 30.12. 18:57: 6b2ce9942880381f194a17d1 | Quellen: tools/howitwasbuilt/3d/QUELLEN.md
 2026-12-24 | Autos | kein neues Video | Hauptauto `x5m.js` auf Alis Wunsch leicht verändert: kein Nierengrill, keine Nebelscheinwerfer, eigene Lichtformen, Flaps, Diffusor, fließende Verbreiterung, Y-Felgen `ypaar`, Schwarz glanz | -
+2026-12-24 | Autos | kein neues Video | Hauptauto `x5m.js`: Sandfarbe, moderne Matrix-Scheinwerfer, breiter schwarzer Diffusor mit kantigen Endrohren, zwei Rücklichter zur Wahl (Standard nach Alis Screenshot, `--licht2` Lichtband), Entscheidung Ali offen | -
