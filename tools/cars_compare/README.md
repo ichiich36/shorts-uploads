@@ -161,8 +161,9 @@ Alles liegt als Code in diesem Ordner; die grossen Modelldateien in `models/` en
 
 | Was | Wo | Bauen |
 |---|---|---|
-| Autos: Golf 1974/heute, BMW 3er 1975/heute, Mini 1959/heute, Mustang 1965/heute, Civic 1973/heute, G-Klasse 1979/heute, FJ40, LC250 | `golf74.py`, `golf24.py`, `bmw75.py`, `bmw24.py`, `mini59.py`, `mini24.py`, `mustang65.py`, `mustang24.py`, `civic*.py`, `gklasse.py alt/neu`, `fj40.py`, `lc250.py` | `/opt/b/bin/python <datei>`, je 30 bis 60 s |
+| Autos: Golf 1974/heute, BMW 3er 1975/heute, Mini 1959/heute, Mustang 1965/heute, Civic 1973/heute, G-Klasse 1979/heute, Dodge Charger 1969/Hellcat, FJ40, LC250 | `golf74.py`, `golf24.py`, `bmw75.py`, `bmw24.py`, `mini59.py`, `mini24.py`, `mustang65.py`, `mustang24.py`, `civic*.py`, `gklasse.py alt/neu`, `fj40.py`, `lc250.py` | `/opt/b/bin/python <datei>`, je 30 bis 60 s |
 | Motoren (Reihe 4, V8 mit Turbos, Hybrid, Getriebe, Sperre) | `motor/`, `*/motor.js` | siehe Folgen |
+| V8 mit Stoesselstangen und Vergaser (440), V8 Hemi mit Schraubenkompressor | `motoren_charger.py`, `motor/charger.js`, `charger/motor.js` | `motoren_charger.py alt` und `neu`, ansehen mit `look_ch.html` |
 | Crashtest-Dummy | `dummy.js` | |
 | Werkstatthalle, saubere Riesengarage | `halle/werk.py`, `halle/sammler.py`, Licht in `halle/bau.py`, Anzeige in `halle/halle.js` | `halle/klein.py` je Hintergrundauto, dann `halle/bau.py werk` oder `sammler` |
 | Requisiten: Hebebuehne, Palette, Kiste, Karton, Fass, Reifenstapel, Werkzeugwagen, Werkbank, Werkzeugwand, Regal, Motorstaender, Motorheber, Wagenheber, Kompressor, Gasflaschen, Mobiltoilette, Leiter, Lampen, Gabelstapler, Kastenwagen, Pick-up | `halle/teile.py`, je eine Funktion | |
@@ -252,3 +253,9 @@ Beim Land Cruiser stand in der Szene "LONGER" eine grosse Luecke in der Motorhau
 ## Hintergründe
 - Küste (`welt2.js` mit `kueste_teile.js`): Häuser mit Fenstern, Läden, Balkonen und Ziegeln, Berge mit echtem Relief, Laub und Palmen aus einzelnen Blättern.
 - Werkstätten (`garage.js`), dunkel im Untergrund-Stil: `garage(R, '1'|'2'|'3')` (Tiefgarage, Hinterhof, Nachtstadt) ersetzt das einfarbige `atelier()`. Auswahl über `cfg.garage` oder zum Testen `golf.html?garage=1`. Wände werden weichgezeichnet, der nasse Boden spiegelt Raum, Autos und Motor.
+
+## Folge 8: Dodge Charger, 1969 gegen Hellcat (fuer den 28.12.2026, in Arbeit)
+
+* Bauen: `/opt/b/bin/python charger69.py`, `charger24.py`, `motoren_charger.py alt`, `motoren_charger.py neu`. Film: `charger/film.js`, Ton: `charger/ton.py`.
+* 1969 R/T 440: 5.283 mm, Radstand 2.972, 1.346 hoch, rund 1.700 kg, 7,2 l, 375 hp (brutto). Hellcat 2023: 5.105 mm, Radstand 3.052, rund 2.080 kg, 6,2 l, 717 hp, Schraubenkompressor bis 14.600 U/min mit zwei Ladeluftkuehlern.
+* Nicht behaupten, es sei der letzte V8. `charger/zeiten.json` enthaelt bis zur Sprachaufnahme nur geschaetzte Zeiten.
