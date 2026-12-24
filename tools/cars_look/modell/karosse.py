@@ -88,8 +88,8 @@ class Karosse:
         nah = s.lampe; zh = s.topz(.60, 0)-.10
         # die Haube liegt 1 mm ueber dem Ausschnittrand der Karosserie und laeuft aussen auf null aus, sonst flimmert der Rand durch
         half('hood', 'paint', lambda x, y, z: I(base(x, y, z)-.0010*(1-st(y, .59, .635))*(1-st(x, .52, .59)), -(base(x, y, z)+.020), slab(x, -.60, .60), abs(y)-.64, zh-z, -(nah(x, y, z)-.006)), ((-.62, .62), (0, .66), (zh, zg+.12)), .0046, 40000, skin=base)
-        i, a = s.TR-.31, s.TR+.03
-        half('wells', 'dark', lambda x, y, z: np.minimum(I(abs(poly(x, z, s.A0)-.007)-.010, slab(y, i, a), .19-z), np.minimum(I(abs(poly(x, z, s.B0)-.007)-.010, slab(y, i, a), .19-z), I(wells(x, z), slab(y, i, i+.025), .17-z))), ((-WB-AR-.08, AR+.08), (i-.02, a+.02), (.17, R+AR+.04)), .008)
+        i, a = s.TR-.31, 1.08      # dunkle Radhausschale bis kurz vor die Blechkante, sonst sieht man dort Wagenfarbe
+        half('wells', 'dark', lambda x, y, z: np.minimum(I(np.minimum(abs(poly(x, z, s.A0)+.002)-.0065, abs(poly(x, z, s.B0)+.002)-.0065), y-1.1, i-y, base(x, y, z)+.016, .19-z), I(wells(x, z), slab(y, i, i+.025), .17-z)), ((-WB-AR-.08, AR+.08), (i-.02, a+.02), (.17, R+AR+.04)), .008)
         wins, GP = s.wins, s.GP; CB = ((s.gx[0]-.02, s.gx[1]+.02), (0, .92), (zg-.08, s.H+.03))
         def heckab(y, z): h, kh = s.fH(y, z); return lambda x: (-x-h)*kh+.006      # der Dachaufbau darf hinten nicht aus der Klappe ragen
         def cabin(x, y, z): d = np.maximum(gh(x, y, z), heckab(abs(y), z)(x)); return S(np.maximum(S(np.maximum(d, -(d+.04)), wins(x, y, z)), zg-.075-z), I(poly(x, abs(y), GP)+.050, z-zg-.015, slab(x, g0+.45, g1-.10)))
