@@ -35,6 +35,19 @@ Das alte Low-Poly-3D (`v3d/`) mochte er nicht. Dieser Stil ist anders: ein Model
 | Spannstäbe pressen Steine zusammen | `panelWorld` | `ep29/worlds.js` |
 | Turmkrone mit Gerüst, Kran setzt Platte | `topWorld` | `ep29/worlds.js` |
 | Balkon mit Mensch, Katze, Kisten, Wäsche | `homeWorld` | `ep29/worlds.js` |
+| Opernhaus Sydney (fertig, Podium, Rippen), Dachschalen als echte Kugelausschnitte | `opera({state,lit})`, `hall`, `half`, `patch`, `HALLS` | `ep30/house.js` |
+| Schale aus Fertigteilen, die Stück für Stück wächst | `ribSegs`, `ribMat`, `erectionArch` (mitfahrender Stahlbogen) | `ep30/house.js` |
+| Hafen mit Ufer, Stadt, Harbour Bridge, Fähren, Segelbooten, Möwen (Tag, Gold, Nacht) | `harbour(R,mood,{state,era,...})`, `bridge`, `ferry`, `yacht` | `ep30/house.js` |
+| Zeichentisch, Skizze entsteht live, Zettel schiebt sich darüber | `deskWorld` | `ep30/worlds.js` |
+| Keller im Schnitt, Säulen reißen, raus, dicker neu | `colWorld` | `ep30/worlds.js` |
+| Regal mit 12 Modellen, verschiedene Holzformen, Münzstapel | `shapesWorld` | `ep30/worlds.js` |
+| Riesen-Orange, aus der Stücke geschnitten werden | `baseWorld(R,{ball:1})` | `ep30/worlds.js` |
+| Betonwerk mit Stahlformen, Kübel, Portalkran | `castWorld` | `ep30/worlds.js` |
+| Betonfuge mit Kleber, Spannseilen, Pressen | `jointWorld` | `ep30/worlds.js` |
+| Fliesen fallen ins Muster, Kisten mit Flagge, Frachter | `tileWorld` | `ep30/worlds.js` |
+| Mensch geht mit Koffer, Flugzeug fliegt weg | `leaveWorld`, `jet` | `ep30/worlds.js` |
+| Feuerwerk über Wasser, Steg mit Zuschauern, Möwe klaut Pommes | `nightWorld` | `ep30/worlds.js` |
+| Allgemeine Helfer (Raum, Tisch, Dielen, Werkzeug, Bäume, `crew`, `place`) ohne Folge 29 | alle Exporte | `ep30/teile.js` |
 | Arbeiter mit Gelenken (Helm, Weste, Hut), Gaudí | `worker` in `props.js`, `crew`, `place`, `gaudi` | `ep29/worlds.js` |
 | Wolkenkratzer mit Stadt, Bohrpfähle, Betonmischer, Kletterschalung, Windkanal, Fassade mit Fensterputzern | `towerWorld`, `pileWorld`, `iceWorld`, `topWorld`, `windWorld`, `facadeWorld` | `ep28/worlds.js` |
 | Hängebrücke, Meeresboden mit Taucher, Kabel | `bridgeWorld`, `fenderWorld`, `cableWorld` | `ep27/worlds.js` |
@@ -124,3 +137,14 @@ Renderzeit kostet keine Tokens. Lieber 90 min rendern als ein leeres Bild. Für 
 - `focus: (t, d) => …` in einer Einstellung setzt die Schärfe auf eine Figur statt auf den Blickpunkt.
 - Stimme in 4 Stücken aufgenommen (`vo.py`), danach `stimme_verlauf.py`. Ein abweichendes Stück einzeln neu aufnehmen.
 - Weltwechsel mitten im Satz: `w` als Funktion von t, der Schnitt hängt am Wort (`w(satz, 'wort')`).
+
+## Folge 30 (Sydney Opera House) – was neu ist
+- `ep30/teile.js` enthält die allgemeinen Helfer aus Folge 29. Neue Folgen importieren von dort, nicht mehr aus `ep29/worlds.js`.
+- `ep30/st5.sh`: wie `st4.sh`, aber zusammenhängende Zeiten je Prozess. 14 Standbilder brauchen so 25 s. `lk.sh` zeigt einzelne Welten ohne Film.
+- `worker({hair: 0x…})` zeigt eine Figur mit Haaren statt Helm oder Hut.
+- Karte: Der Zoom ist exponentiell (gleichmäßig von 78.000 auf 1.500 Einheiten). `near`/`far` nicht fest setzen, sonst reicht die Tiefe nicht. Die Schatten-Kamera fährt mit (`D` in `set`). Bump mit großem `sc` macht nah Tarnmuster, deshalb `sc` 1500 und `bump` .09.
+- Nachtszenen: Eigenleuchten der Kacheln höchstens .24, Strahler um 3000, sonst wird das Haus eine weiße Fläche.
+- Liegen zwei Flächen auf gleicher Höhe, flackern sie erst in Bewegung (Deckplatte vor Schnittfläche). Der Test mit 4 aufeinanderfolgenden Bildern je Szene plus `flick.py` findet es.
+- Überschriften über 16 Zeichen werden klein. Hook „NOBODY KNEW HOW“ passt groß.
+- Füße von Schalen und Stützen immer bis zum Boden rechnen (`PT`), nicht mit fester Höhe. Zwei Dachfüße schwebten 2 m über dem Podium und fielen erst im Vollrender auf.
+- Bewegte Teile, die einem Zähler folgen (Kranhaken, Stahlbogen), nie direkt auf den Zähler setzen. Sie springen sonst jedes zweite Bild. Lösung: eigener Takt mit weicher Fahrt.

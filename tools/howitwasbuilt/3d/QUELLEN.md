@@ -38,3 +38,12 @@
 - Vorgespannte Steinplatten, Gewicht halbiert, Fundamente zu schwach, im Schnitt unter 30 min je Platte: arup.com
 - Hauptfassade (Glory) fehlt, zwei Wohnblöcke im Weg: theartnewspaper.com 4.6.2026, domusweb.it 15.7.2026
 - Vereinfacht: Gipsmodell, Fundament und Turm im Schnitt frei gestaltet, Stadt verkleinert, Tram-Unfall nur angedeutet, Hauptfassade als leuchtende Andeutung.
+
+## Folge 30: Sydney Opera House
+- Lage 33,8568° S, 151,2151° O, Kugelradius 75,2 m, 2.194 Fertigteile bis 15 t, Utzon ging im Februar 1966 und kam nie zurück: en.wikipedia.org/wiki/Sydney_Opera_House
+- 233 Entwürfe, Baubeginn 2.3.1959, Säulen des fertigen Podiums mussten neu gebaut werden, mindestens 12 Dachformen 1957 bis 1963, 1.056.006 Kacheln, geplant 7 Mio. A$, bezahlt 102 Mio. A$, eröffnet 20.10.1973, 10 Jahre zu spät: artsandculture.google.com (Sydney Opera House)
+- Eine Kugel für alle Schalen, Kacheln aus Höganäs in Schweden, 4.228 Deckel: sydneyoperahouse.com/our-story/the-spherical-solution
+- Abreise am 28.4.1966: sydneyoperahouse.com/our-story/utzon-departs-the-house
+- Kleber statt Mörtel, Spannseile, verstellbarer Stahlbogen: concretedesignblog.com, en.wikipedia.org/wiki/Joe_Bertony
+- Säulen im März 1963 abgerissen: behindagreatproject.com. Sprengung ist nicht belegt und wird deshalb nicht behauptet.
+- 102 Mio. gegen 7 Mio. ist 14,6-fach. Im Video: „more than 14 times“.
