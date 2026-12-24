@@ -1,0 +1,21 @@
+// Bewegliche Teile der beiden Supra-Sechszylinder: 2JZ-GTE (zwei Nockenwellen direkt auf den Tassen, Zahnriemen, zwei Turbos nacheinander) und die Laeufer/Klappe beider Turboanlagen.
+import * as THREE from 'three'; import { mesh, lathe, cylX, lobe, spring, valveG, liftAt, wheel, EX, IN, HW, V3, D } from './teile.js'; import { belt, rad } from './r4.js';
+const PI = Math.PI;
+export const TA = { z: .170, y: .160, ys: .292 };      // Schnittebene, Turboachse, Abgassammler (three-Koordinaten)
+/** 1993: Nocke drueckt ueber eine Tasse direkt auf das Ventil. s = +1 Auslass (vorn), -1 Einlass */
+export function r6Tassen(G, S, off, M) {
+  const { X } = S, t = 13.5 * D, Cy = .367, Cz = .052, base = .0145, lift = .0095, it = [], cams = [], L = .1156, y0 = Cy - (L + base) * Math.cos(t), z0 = Cz - (L + base) * Math.sin(t), vs = .0195, NL = .575, cx = .312, wd = .022, r1 = .026;
+  const gv = [valveG(.0158, L - .004, .0030), valveG(.0178, L - .004, .0030)], gs = spring(.0088, .050, 6, .0014), gt = lathe([[0, 0], [.0135, 0], [.0135, -.018], [.0125, -.018], [.0125, -.002], [0, -.002]], 32), gN = lobe(base, lift, HW, .013), front = new THREE.Group(), cw = [rad(r1, wd, M, 0, front, cx)]; G.add(front);
+  for (const s of [1, -1]) { const m = s > 0 ? M.camA : M.camB, c = new THREE.Group(); c.position.set(0, Cy, s * Cz); G.add(c); cams.push(c); mesh(cylX(.0105, NL), m, c); for (const x of S.lag) mesh(cylX(.0130, .013), M.steel, c).position.x = x;
+    const f = new THREE.Group(); f.position.set(0, Cy, s * Cz); front.add(f); rad(r1 * 2, wd, M, 1, f, cx); cw.push(f); mesh(cylX(.010, .05), M.steel, f).position.x = cx - .018; const pk = s > 0 ? EX : IN, psi = PI + s * t;
+    X.forEach((x, i) => [-vs, vs].forEach(dx => { const P = off[i] + pk, n = mesh(gN, m, c); n.position.x = x + dx; n.rotation.x = psi - P / 2; const g = new THREE.Group(); g.position.set(x + dx, y0, s * z0); g.rotation.x = s * t; G.add(g); const v = new THREE.Group(); g.add(v); mesh(gv[s > 0 ? 0 : 1], s > 0 ? M.vex : M.vin, v); mesh(gt, M.cup, v).position.y = L; const sp = mesh(gs, M.spring, g); sp.position.y = .055; it.push({ P, v, s: sp, i, side: s, x: x + dx }); })); }
+  const run = belt(front, [[0, 0, r1], [Cy, -Cz, r1 * 2], [Cy, Cz, r1 * 2]], cx, wd, M.belt, M.belt2); for (const s of [1, -1]) { const y = .17, z = s * (r1 + (Cz + r1) * y / Cy + .019); mesh(cylX(.017, wd + .002), M.steel, front).position.set(cx, y, z); mesh(cylX(.006, wd + .012), M.black, front).position.set(cx, y, z); }
+  const plug = lathe([[0, -.006], [.0022, -.006], [.0022, 0], [.0055, 0], [.0055, .016], [.0095, .018], [.0095, .028], [.0062, .030], [.0055, .062], [0, .062]], 24), sparks = X.map(x => { mesh(plug, M.ceramic, G).position.set(x, .247, 0); mesh(new THREE.CylinderGeometry(.0085, .0085, .085, 20), M.black, G).position.set(x, .350, 0); const f = new THREE.Mesh(new THREE.SphereGeometry(.006, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff2b0, toneMapped: false })); f.position.set(x, .239, 0); f.visible = false; G.add(f); return f; });
+  return { it, cams, front: [front], Cy, Cz, sparks, L, y0, z0, t, update(th) { for (const c of cams) c.rotation.x = th / 2; cw[0].rotation.x = th; cw[1].rotation.x = cw[2].rotation.x = th / 2; run(th * r1); for (const q of it) { const l = liftAt(th, q.P) * lift; q.v.position.y = -l; q.s.scale.y = (L - .004 - l - .055) / .050; } } };
+}
+/** Turbolaeufer: Turbinenrad (Abgas) links, Verdichterrad (Luft) rechts auf derselben Welle. b = [x, rAussen, rInnen, Laenge] */
+export function laeufer(M, tu, ve) {
+  const g = new THREE.Group(); g.position.set(0, TA.y, TA.z); const a = wheel(M.tur, 11, -1, tu[2], tu[1], tu[3], .9), b = wheel(M.ver, 12, 1, ve[2], ve[1], ve[3], -1); a.position.x = tu[0]; b.position.x = ve[0]; g.add(a, b); const s = mesh(cylX(.0045, ve[0] - tu[0] + .012), M.welle, g); s.position.x = (ve[0] + tu[0]) / 2; return g;
+}
+/** Klappe vor dem zweiten Turbo; auf 0 = zu, 1 = offen */
+export function klappe(M, x, y, r) { const g = new THREE.Group(); g.position.set(x, y, TA.z); const s = mesh(new THREE.CylinderGeometry(r, r, .0028, 40), M.klappe, g); mesh(new THREE.CylinderGeometry(.0026, .0026, r * 2 + .012, 16).rotateX(PI / 2), M.steel, g); return { g, s, stelle(auf) { g.rotation.z = -auf * 82 * D; } }; }

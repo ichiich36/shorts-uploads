@@ -1,10 +1,10 @@
 """Stimme aller Folgen (Ali, 23.12.2026: Stimme 8 der Hoerprobe) = Gemini "Schedar", ruhiger Mann, Modell gemini-3.1-flash-tts-preview.
-python3 stimme_gemini.py <folge> <roh.wav> [bloecke=5]     danach stimme_verlauf.py, wortzeiten.py <folge> <roh.wav> und neu rendern (nie strecken).
+python3 stimme_gemini.py <folge> <roh.wav> [bloecke=5]     danach stimme_klang.py <roh.wav>.*.wav (schwache Bloecke neu), wortzeiten.py, atempausen.py, wortzeiten.py, stimme_verlauf.py und neu rendern (nie strecken).
 Kurze Bloecke (je 10 bis 25 s, Ali 24.12.2026: lieber mehr Teile und auf Uebergaenge achten), weil die Stimme in einem langen Aufruf ab etwa 50 s leiser und gepresster wird ("bekommt keine Luft", Golf 23.12.2026).
 Jeder Block = 1 von 10 Aufrufen am Tag. Fertige Bloecke bleiben als <roh.wav>.0.wav usw. liegen; ein neuer Start holt nur, was fehlt."""
 import sys, os, json, base64, wave, urllib.request, urllib.error, numpy as np
 MODELL, NAME = 'gemini-3.1-flash-tts-preview', 'Schedar'
-STIL = 'Read aloud. Both speakers are calm, relaxed men with a natural, friendly tone, not whispering. End every sentence with a clear, strong last word.'   # genau wie in der Hoerprobe (Zwei-Sprecher-Form)
+STIL = 'Read aloud. Both speakers are relaxed, friendly men who tell a story to a friend. They speak with a full, open, energetic chest voice in a comfortable middle pitch, take a relaxed breath between sentences, and never sound tired, pressed or creaky. End every sentence with a clear, strong last word.'   # neue Regie seit 24.12.2026 (Ali zum Civic: "stimme kriegt kein luft"), Form mit zwei Sprechern wie in der Hoerprobe
 def aufnehmen(text, ziel):
     b = {"contents": [{"parts": [{"text": STIL+"\nSpeaker1: "+text.replace("\n", " ")}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [{"speaker": s, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for s, v in (("Speaker1", NAME), ("Speaker2", "Zubenelgenubi"))]}}}}
     r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODELL}:generateContent", data=json.dumps(b).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": os.environ[os.environ.get('TTS_KEY', 'GEMINI_KEY_BODY_ICHI')]})
