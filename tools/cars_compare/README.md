@@ -155,6 +155,22 @@ SEITE=civic.html node render.js <ordner> 0:<bilder>
 **Ab Folge 7 krasse Autos:** Sportwagen, Exoten und extreme Gelaendewagen ("nimm einfach krasse Autos", z. B. G-Klasse, Dodge, Ferrari, Exoten von Toyota). Nur keine Hypercars. Kein Fiat 500. Die fruehere Vorgabe "eher realistische Autos fuer die meisten Menschen" gilt nicht mehr. Claude waehlt selbst, ohne zu fragen.
 Reihenfolge: G-Klasse (27.12.), Dodge Charger (28.12.), Toyota Supra (29.12.), Ferrari (30.12.), Porsche 911 (31.12.), Land Rover Defender (1.1.).
 
+## Fundus: alles Gebaute zum Wiederverwenden
+
+Alles liegt als Code in diesem Ordner; die grossen Modelldateien in `models/` entstehen daraus neu (Befehle unter "Bauen") und stehen deshalb nicht im Repo.
+
+| Was | Wo | Bauen |
+|---|---|---|
+| Autos: Golf 1974/heute, BMW 3er 1975/heute, Mini 1959/heute, Mustang 1965/heute, Civic 1973/heute, G-Klasse 1979/heute, FJ40, LC250 | `golf74.py`, `golf24.py`, `bmw75.py`, `bmw24.py`, `mini59.py`, `mini24.py`, `mustang65.py`, `mustang24.py`, `civic*.py`, `gklasse.py alt/neu`, `fj40.py`, `lc250.py` | `/opt/b/bin/python <datei>`, je 30 bis 60 s |
+| Motoren (Reihe 4, V8 mit Turbos, Hybrid, Getriebe, Sperre) | `motor/`, `*/motor.js` | siehe Folgen |
+| Crashtest-Dummy | `dummy.js` | |
+| Werkstatthalle, saubere Riesengarage | `halle/werk.py`, `halle/sammler.py`, Licht in `halle/bau.py`, Anzeige in `halle/halle.js` | `halle/klein.py` je Hintergrundauto, dann `halle/bau.py werk` oder `sammler` |
+| Requisiten: Hebebuehne, Palette, Kiste, Karton, Fass, Reifenstapel, Werkzeugwagen, Werkbank, Werkzeugwand, Regal, Motorstaender, Motorheber, Wagenheber, Kompressor, Gasflaschen, Mobiltoilette, Leiter, Lampen, Gabelstapler, Kastenwagen, Pick-up | `halle/teile.py`, je eine Funktion | |
+| Foto-Oberflaechen (Beton, Ziegel, Blech, Tor, Holz), Poly Haven CC0 | `halle/tex/` | |
+| Vorlagensuche (freie 3D-Modelle, Massblaetter) und Ausmessen | `vorlagen/suche.py`, `vorlagen/glb.py`, `vorlagen/ansicht.js` | siehe naechster Abschnitt |
+
+**Look ab Folge 6 (Ali, 24.12.2026):** kein buntes Filmset mehr, keine farbigen Scheiben, kein Spielzeugkran. Grosse, echte Halle mit Hebebuehnen, weichem Licht und leichten Sonnenstrahlen. Autos in typischen Farben (G-Klasse sandfarben). Hallen ansehen: `node halle/probe.js werk "10,14,14,1.2,-2,0,50" /tmp/h`.
+
 ## Vorlagen: freie 3D-Modelle, Zeichnungen, Fotos (Pflicht ab Folge 7)
 
 Ohne Vorlage stimmten bei der G-Klasse die Proportionen nicht (Scheibe viel zu steil, Haube zu schmal, Radlaeufe zu rund). Mit Vorlage war sie nach einer Runde richtig. Ablauf je Auto:
@@ -163,7 +179,9 @@ Ohne Vorlage stimmten bei der G-Klasse die Proportionen nicht (Scheibe viel zu s
 2. `python3 -I vorlagen/suche.py hole <Ordner> <uid>`, dann ansehen: Datei nach `vorlagen/` verlinken, Server 8770, `node vorlagen/ansicht.js <datei.glb> /tmp/x "35,13,7.6;215,14,7.7"`.
 3. `python3 -I vorlagen/suche.py zeichnung "<Name>"`: Massblatt mit Seiten-, Vorder-, Heck- und Draufsicht. Ueber den Radstand in Meter umrechnen (x = 0 an der Vorderachse, z = 0 am Boden).
 4. Mit `vorlagen/glb.py` Schnitte messen: Hoehe z(x, y) fuer Haube und Dach, Breite y(x, z) fuer die Seiten, Bug x(y, z). Diese Zahlen als Tabellen (`T(...)` in `gklasse.py`) in die Bauanleitung.
-5. Bauen, aus denselben Winkeln neben die Vorlage legen, bis es passt. Urheber im Posttext nennen (z. B. "Shape reference: 3D scan by arttujulin, CC BY 4.0").
+5. Selbst bauen, aus denselben Winkeln neben die Vorlagen legen, bis die Proportionen stimmen.
+
+**Regel zu Vorlagen (Ali, 24.12.2026):** Vorlagen dienen nur zum Ablesen von Massen und Formen. Gebaut wird eigenstaendig mit Code, aus mehreren Vorlagen, echten Massen und eigenen Details; dann werden keine Urheber genannt. Keine fremde Datei und kein Teil davon (Netz, Textur) kommt ins Video oder ins Repo. Ginge ein Auto nur als enge Kopie eines einzelnen Modells, eine andere Vorlage nehmen. Je Auto mindestens zwei unabhaengige Quellen fuer die Karosserie festhalten (z. B. Massblatt und Scan). Oberflaechen fuer Raeume (Beton, Ziegel, Holz) stammen von Poly Haven, CC0, frei ohne Nennung.
 
 Wikimedia Commons ist fuer Suche frei, laedt Originale aber oft nicht (Fehler 429). Dann nicht weiter anfragen.
 
