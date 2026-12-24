@@ -145,7 +145,7 @@ const pas = [await person('crowd_spectator_man_gray_jacket'), await person('crow
 // conductor props: peaked cap, brass lantern in the right hand, coat buttons
 const head = con.bones['Cabeca'], handR = con.bones['Mao_D'];
 console.log(Object.keys(con.bones).join(','));
-const capG = G(head, [0, 0.2, 0.01]); add(cyl(0.125, 0.118, 0.085), toon(0x232838), [0, 0, 0], capG); add(cyl(0.12, 0.12, 0.02), toon(0x111111), [0, -0.035, 0], capG);
+const capG = G(head, [0, 0.262, -0.005]); capG.scale.setScalar(1.08); add(cyl(0.125, 0.118, 0.085), toon(0x232838), [0, 0, 0], capG); add(cyl(0.12, 0.12, 0.02), toon(0x111111), [0, -0.035, 0], capG);
 add(cyl(0.1, 0.1, 0.012), toon(0x0c0c0c, { roughness: .3 }), [0, -0.045, 0.085], capG, [0.3, 0, 0], [1, 1, .65]); add(box(0.05, 0.03, 0.01, .004), C.brass, [0, 0.0, 0.122], capG);
 const lantern = G(handR, [0, -0.2, 0.0]);
 add(cyl(0.065, 0.075, 0.03), C.brass, [0, -0.11, 0], lantern); add(cyl(0.05, 0.065, 0.045), C.brass, [0, 0.11, 0], lantern); add(new THREE.TorusGeometry(0.045, 0.007, 8, 20), C.brass, [0, 0.17, 0], lantern);
@@ -168,16 +168,17 @@ if (SHOT === 1) {            // the conductor walks up the aisle with his lanter
   look([-0.6, 1.22, 0.05], [0.0, 1.35, -3.0], 50); outside.visible = true;
 } else if (SHOT === 2) {     // close-up: "Ticket, please."
   place(con, 0.05, -1.0, -0.35); con.play('parado', 1.0); con.morph('boca', 0.5); handR.rotation.x -= 0; 
-  look([-0.6, 1.35, 0.1], [0.0, 1.6, -1.0], 30);
+  look([-0.5, 1.56, 0.0], [0.02, 1.66, -1.0], 26);
 } else if (SHOT === 3) {     // Marta across from you (part 2)
   seat(marta, -0.78, -1.45, 0); marta.morph('sobrancelha', 0.6);
   place(con, 0.1, -6.0, 0); con.play('parado', 0.4);
-  look([-0.62, 1.15, 0.05], [-0.72, 1.12, -1.4], 38); outside.visible = true;
+  look([-0.66, 1.15, -0.15], [-0.74, 1.12, -1.4], 30); outside.visible = true;
 } else {                     // Hollow Vale: the girl at the door
   con.o.visible = false; platform.visible = true; place(ivy, 2.2, 0.05, -Math.PI / 2); ivy.play('acenar', 0.5); ivy.o.position.y = -0.15; ivy.o.visible = true; ivy.morph('franze', 0.8); ivy.morph('boca', 0.6);
   doorL.position.z = 0.375 + 0.72; doorR.position.z = -0.375 - 0.72;
-  look([-0.6, 1.2, 0.06], [2.4, 1.0, 0.0], 36);
+  look([-0.6, 1.2, 0.06], [2.3, 1.08, 0.0], 24);
 }
+{ const fill = new THREE.PointLight(0xffe2c4, 0.9, 3, 1.5); fill.position.set(0.25, 0.1, 0.1); camera.add(fill); }
 scene.updateMatrixWorld(true);
 const comp = new EffectComposer(renderer); comp.setPixelRatio(1); comp.setSize(W, H); comp.addPass(new RenderPass(scene, camera));
 comp.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.55, 0.5, 0.85)); comp.addPass(new OutputPass());
