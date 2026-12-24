@@ -10,6 +10,6 @@ And the real secret: the locking differential.
 
 Which one would you drive?
 
-Our own simplified 3D models. Not affiliated with Mercedes-Benz. Shape references: 3D scan by arttujulin and model by Lexyc16 (Sketchfab, CC BY 4.0).
+Our own simplified 3D models. Not affiliated with Mercedes-Benz.
 
 #mercedes #gclass #gwagon #cars #howitworks
