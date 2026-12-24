@@ -15,8 +15,7 @@ Stand: 24.12.2026 17:20 Berlin (Buffer geprüft)
 - Die Figur wieder mehr anfassen und tragen lassen, in IT 13 stand sie fast nur.
 
 ## Von Ali (gilt weiter)
-- 24.12. 17:19: Ali will den Kanal doch auf die Horror-Serie „Northbound 307“ umstellen (Englisch, Look wie sein Beispielvideo: Toon-3D mit schwarzen Umrissen, Ich-Perspektive, schnelle Schnitte, Untertitel mit Sprechernamen). Folge 1 liegt als Entwurf in tools/horror/northbound307 (Video: Projektdateien horror-serie/). Umgestellt wird erst, wenn Ali den Entwurf freigibt. Bis dahin normal mit IT weiter und nichts von der Serie einplanen.
-- 23.12.: Der Kanal bleibt bei IT im HD-Pixel-Look („ja, bleib dabei“). Die Horror-Serie „Northbound 307“ ist geparkt und wird nur gebaut, wenn Ali sie ausdrücklich neu verlangt.
+- **24.12. 19:01 (ersetzt alles zur Horror-Serie): Horror ist gestoppt. Der Kanal wird ein Auto-Unterhaltungskanal.** Ali: „1 Kanal fürs Erklären (Autos/FactPulse), 1 fürs Vergleichen (Tech) und 1 für Leute und junge Menschen, die einfach coole Autos sehen und ihr Wissen erweitern möchten: Auto-Wissen, Kennungen, Geschichte usw. Eher Unterhaltung als Motor zeigen.“ Vorbild: Bogen `channels/agenten/massstab/autokultur_vorbild.jpg` (Low-Poly-Straße, viele echte Autos in 3D, Überschrift oben, ein Wort groß am Auto, z. B. „Autos aus deinem Geburtsjahr“). Autos aus 3D-Seiten (CC0/CC-BY, Quelle nennen) und Zeichnungen. Eine Pilotfolge baut der Horror-Thread und zeigt sie Ali. IT 13 (25.12.) bleibt eingeplant. Bis Ali die Pilotfolge freigibt: keine neue IT-Folge bauen und nichts Neues einplanen.
 - 22.12.: Bild nicht überladen, Geräusche leise, Stimme passt.
 - 23.12.: Lob gibt das Niveau vor, nicht die Szene (QUALITAET.md Punkt 11).
 - 24.12.: Ali hat an diesem Tag Posts vorziehen lassen („einmal um 22 Uhr“). Ein zweites fertiges IT-Video gab es nicht.

@@ -1,3 +1,5 @@
+> **NEU (Ali 24.12.2026 19:01): Der Kanal wird ein Auto-Unterhaltungskanal** für junge Leute, die coole Autos sehen und Auto-Wissen sammeln wollen (Kennungen, Geschichte, Legenden), Unterhaltung statt Technik. Abgrenzung: Erklären = Autos/FactPulse, Vergleichen = Tech. Vorbild: `channels/agenten/massstab/autokultur_vorbild.jpg`. Pilotfolge in Arbeit, bis zur Freigabe gilt der Stand in `channels/agenten/lauf/it.md`.
+
 # IT-Kanal (früher „Lit From Within“) – Handbuch
 
 > **Rendern ist das A und O (Ali 23.12.2026 23:03):** „lass dir einfach fürs rendern mehr zeit … schreib da mehr rein und code mehr und rendere länger … rendern, rendern, rendern, und schreiben und coden damit es gut aussieht.“ Mehr Code in Modelle, Material, Licht und Szenen stecken und länger rendern. Ablauf: `channels/agenten/QUALITAET.md` Punkt 9.
