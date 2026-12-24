@@ -1,0 +1,7 @@
+// test bench for the tuning rims: 0..5 one design each, 6 = all six as a chart (ours, seen slightly from the side)
+import * as THREE from 'three';
+import { Stage, V, loadTextures, sunLight } from '../stage.js'; import { wheel } from '../wheel.js'; import { FELGEN } from '../felgen.js';
+await loadTextures('/tools/cars_look/tex'); const S = new Stage(1500, 1000), s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(14, 1.5, 0.05, 60);
+S.studio(s, [[7, 3, V(0, 6, 3), 0xffffff, 3.2], [3, 5, V(-8, 2, 5), 0xdcebff, 2.6], [3, 5, V(8, 2, 5), 0xfff0dd, 2.6]], 0xc4c4c2, 1.25); sunLight(s, V(0.35, 0.8, 1.0), 0xfff4e6, 3.2, 3, V(0, 0.7, 0), 2048); s.background = new THREE.Color(0.62, 0.64, 0.67);
+const K = Object.keys(FELGEN), fin = ['cut', 'cut', 'schwarz', 'silber', 'cut', 'bronze'], W = K.map((k, i) => { const w = wheel({ style: k, finish: fin[i], valve: 0.9, caliper: 0xd9a514 }); w.group.position.set((i % 3 - 1) * 0.76, 0.40 + (1 - Math.floor(i / 3)) * 0.74, 0); s.add(w.group); return w; });
+window.renderFrame = t => { const n = Math.round(t); W.forEach((w, i) => { w.group.visible = n === 6 || n === i; }); const c = n === 6 ? V(0, 0.77, 0) : W[n].group.position.clone(), d = n === 6 ? 6.9 : 3.3; cam.position.copy(c).add(V(d * 0.30, d * 0.10, d * 0.95)); cam.lookAt(c); cam.updateProjectionMatrix(); return S.render(s, cam, { focus: d, blur: 0, aoR: 0.12, exposure: 1.0, bloom: 0.1 }).toDataURL('image/jpeg', 0.95); }; window.ready = true;

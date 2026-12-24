@@ -1,0 +1,13 @@
+// tuning versions on the ocean boulevard. 0-9 E-Class, 10-19 X5. 0 to 5 = front view with rim 1 to 6 of felgen.js, 6 rear, 7 front close, 8 rear close, 9 side from the kerb.
+import * as THREE from 'three';
+import { Stage, V, loadTextures, tallFov } from '../stage.js';
+import { cockpitScreen } from '../sportlimo.js'; import { loadET, eTuning, ET } from '../eklasse.js'; import { loadXT, xTuning, XT } from '../x5.js'; import { FELGEN } from '../felgen.js'; import { dummy } from '../dummy.js'; import { coast, coastLight } from '../kueste.js';
+await loadTextures('/tools/cars_look/tex'); await loadET(); await loadXT(); await Promise.all([600, 700, 800].map(k => document.fonts.load(`${k} 40px Inter`)));
+const W = 1080, H = 1920, S = new Stage(W, H), cam = new THREE.PerspectiveCamera(32, W / H, 0.05, 900), s = new THREE.Scene(); coastLight(S, s); s.add(coast());
+const ST = Object.keys(FELGEN), FI = ['cut', 'cut', 'schwarz', 'silber', 'cut', 'bronze'], std = [ST.indexOf('kreuz'), ST.indexOf('doppel')], P = [[V(7.6, 1.35, 5.6), V(0.15, 1.15, -0.2), 33, 2.5], [V(-7.6, 1.55, 5.6), V(-0.15, 1.15, -0.2), 33, 2.5], [V(3.9, 0.80, 2.05), V(1.95, 0.55, 0.45), 32, 4], [V(-4.0, 1.10, 1.7), V(-2.3, 0.70, 0.30), 32, 4], [V(0.3, 1.05, 11.2), V(0.0, 1.30, 0), 34, 2.5]];
+let now = null, key = '';
+const take = (k, r) => { if (key === k + '/' + r) return now; if (now) { s.remove(now.c.group); now.c.wheels.forEach(h => h.traverse(m => m.geometry?.dispose())); } const [mk, Q, up] = [[eTuning, ET, 0], [xTuning, XT, 0.175]][k], c = mk({ glass: 0.32, style: ST[r], finish: FI[r] }), d = dummy({ label: '01', scale: 0.82 }), p = dummy({ label: '02', scale: 0.82 }), l = new THREE.PointLight(0xffd9b8, 0.5, 2.8, 1.6);
+  l.position.set(-0.30, 1.20 + up, 0.05); c.body.add(d.group, p.group, l); c.screen(cockpitScreen); s.add(c.group); key = k + '/' + r; return now = { c, Q, up, d, p }; };
+window.renderFrame = t => { const n = Math.round(t), k = Math.floor(n / 10), m = n % 10, { c, Q, up, d, p } = take(k, m < 6 ? m : std[k]), i = m < 6 ? 0 : m - 5, [q0, l0, f, blur] = P[i], y = i > 1 && i < 4 ? up * 0.6 : 0, q = q0.clone(), z = l0.clone(); q.y += y; z.y += y; const a = i === 0 ? 0.30 : 0;
+  c.lights(1); c.brake(i === 1 || i === 3 ? 0.5 : 0); c.steer(a); c.roll(0, a * 0.8); d.drive(1, { ...Q.SEAT.driver, steer: a }); p.sit(1, { ...Q.SEAT.passenger, look: [2, 1.3, -6] });
+  cam.fov = tallFov(f * 0.72, W, H); cam.updateProjectionMatrix(); cam.position.copy(q); cam.lookAt(z); return S.render(s, cam, { focus: q.distanceTo(z), blur, aoR: 0.25, exposure: 1.05, bloom: 0.3 }).toDataURL('image/jpeg', 0.95); }; window.ready = true;

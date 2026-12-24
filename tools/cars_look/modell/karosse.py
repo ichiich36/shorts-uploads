@@ -9,6 +9,7 @@ import bpy
 from teile import *
 from scipy.ndimage import spline_filter
 from scipy.interpolate import PchipInterpolator, CubicSpline
+TUNE = '--tuning' in sys.argv      # Tuning-Ausfuehrung: breitere Radlaeufe, Carbon, andere Schuerzen; schreibt <name>_tuning.bin
 clip = np.clip; FAST = '--schnell' in sys.argv; Q = 1.6 if FAST else 1.
 mn = lambda L: U(*L)
 bmp = lambda x, c, w: np.exp(-((x-c)/w)**2)
@@ -40,9 +41,10 @@ class Karosse:
         s.name = name; s.M = Model(); s.__dict__.update(k); WB, AR, R = s.WB, s.AR, s.R
         arch = lambda cx: rpoly([(cx+AR*np.cos(a), R+AR*np.sin(a)) for a in np.linspace(-.62, np.pi+.62, 40)]); s.A0, s.B0 = arch(0), arch(-WB)
         xb, zt = (-s.L_h-.12, s.L_v+.12), (.05, s.H+.12)
+        fl = getattr(s, 'fluss', .115); fu = .04 if fl > .12 else 0.      # fluss = wie weit die Radlaufbreite ausfliesst; groesser = weicherer Uebergang
         def seite(x, z):
             w = s.Wb(x)+s.Ws(z)+s.falten(x, z)
-            for c, a in zip((0, -WB), s.radlauf): r = np.hypot(x-c, z-R); w = w+a*np.exp(-(np.maximum(r-AR, 0)/.115)**2)*st(z, R-.17, R+.03)*(1-st(z, R+AR+.09, R+AR+.24))
+            for c, a in zip((0, -WB), s.radlauf): r = np.hypot(x-c, z-R); w = w+a*np.exp(-(np.maximum(r-AR, 0)/fl)**2)*st(z, R-.17-fu, R+.03-fu)*(1-st(z, R+AR+.09-fu, R+AR+.24+fu))
             return w
         s.fW, s.fT = flaeche(seite, xb, zt), flaeche(s.oben, xb, (-.1, 1.15))
         s.fN = flaeche(lambda y, z: s.N0(z)-s.NY(abs(y))*s.nk(z), (-.1, 1.15), zt); s.fH = flaeche(lambda y, z: s.H0(z)-s.HY(abs(y)), (-.1, 1.15), zt)
@@ -124,7 +126,7 @@ class Karosse:
         yc = (y0+y1)/2; hw = (y1-y0)/2
         def sp(x, y, z, g=0.): return I(um(x-.35*(np.maximum(y-yc, 0))**2/hw, z-.12*(y-yc), g), abs(y-yc)-hw-g, glasx-x, r=.050)
         X, Y, Z = s.sbox; bb = (X, Y, Z); zm = um.zm
-        s.half('mirror', 'paint', lambda x, y, z: I(sp(x, y, z), zm-z+.10*(y-yc)), bb, .0036, 26000)
+        s.half('mirror', getattr(s, 'spiegelmat', 'paint'), lambda x, y, z: I(sp(x, y, z), zm-z+.10*(y-yc)), bb, .0036, 26000)
         s.half('mirrorfoot', 'gloss', lambda x, y, z: U(I(sp(x, y, z, -.0015), z-zm-.10*(y-yc)), tube(x, y, z, fuss, .019)), (X, (Y[0]-.08, Y[1]), (Z[0]-.04, Z[1])), .0034, 18000)
         s.half('mirrorglass', 'mirror', lambda x, y, z: I(sp(glasx+.02, y, z, -.012), slab(x, glasx-.004, glasx+.003)), ((glasx-.02, glasx+.02), Y, Z), .0030, 5000)
         s.half('mirrorled', 'amber', lambda x, y, z: I(streifen(x, y, z), slab(sp(x, y, z), -.004, .0020), y0+.06-y, glasx+.015-x), bb, .0024, 5000)
@@ -148,6 +150,10 @@ class Karosse:
             def coil_(M, name, c, r, h0, h1, *k): coil(s.M, name, (c[0]+dx, c[1]*ky, 0), r, h0+dz, h1+dz, *k)
             ns = dict(globals()); ns.update(half=wrap(s.half), full=wrap(s.full), M=MM, coil=coil_, WB=s.WB, R=R, base=s.base, gh=s.gh, wells=s.wells, PLAN=s.PLAN, GP=[(x-dx, y/ky, r) for x, y, r in s.GP]); exec(compile(code, 'limo.py', 'exec'), ns)
         lauf(q[a:b], dx, dz); lauf(q[b:c], 0, dr, ky, .328); lauf(q[c:e], 0, motor)
+    def lippe(s, name, x0, x1, vor, zo=lambda x, y: 0., dick=.020, bb=None):
+        """Carbonkante unter Front oder Schweller: folgt dem Umriss, steht vor(x, y) Meter vor"""
+        def f(x, y, z): u = s.unten(x)+zo(x, y); return I(slab(z-u, -dick+.006, .006), slab(s.base(x, y, np.maximum(z, s.unten(x)+.045)), -.070, vor(x, y)), slab(x, x0, x1), r=.004)
+        s.half(name, 'carbon', f, bb, .0036, 40000)
     def fertig(s):
         if '--noao' not in sys.argv: s.M.ao()
         s.M.ground = None; s.M.save(os.path.join(HERE, s.name))

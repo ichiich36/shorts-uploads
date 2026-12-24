@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { V, lerp, clamp, mat, plain, grid, curve, mesh, group, canvasTex, cyl, shadowy } from './stage.js';
 
+import { FELGEN, FINISH, felge } from './felgen.js';
+
 export const R = 0.335;
 const TAU = Math.PI * 2;
 // bead -> shoulder, [radius, z]
@@ -41,11 +43,11 @@ function ringFace(r0, r1, a0, a1, col, z, rough = 0.7, metal = 0) {
 }
 
 /* o.cut = [a0, a1]: front half of the tyre removed between these angles (a0 = 0, a1 = TAU removes all of it)
-   o.style = 'sport': low tyre on a bigger rim with six twin spokes, dark with polished faces (a cut tyre keeps its normal height); 'multi': ten slim twin spokes in silver; 'star': five V spokes; o.rim = colour of the alloy; o.brake = false hides disc + caliper; o.valve = angle of the valve stem; o.squash() deforms a soft tyre */
+   o.style = 'sport': low tyre on a bigger rim with six twin spokes, dark with polished faces (a cut tyre keeps its normal height); 'multi': ten slim twin spokes in silver; 'star': five V spokes; the tuning rims of felgen.js ('y', 'kreuz', 'klinge', 'mono', 'doppel', 'turbine') with o.finish; o.caliper = colour of the caliper; o.rim = colour of the alloy; o.brake = false hides disc + caliper; o.valve = angle of the valve stem; o.squash() deforms a soft tyre */
 // sport rims: n twin spokes, half width at hub and rim, spread at hub and rim (radians), colour of the flanks
 const RIMS = { sport: [6, 0.0135, 0.0145, 0.255, 0.105, 0x1d1f23], multi: [10, 0.0068, 0.0066, 0.135, 0.075, 0x8f949a], star: [5, 0.0150, 0.0125, 0.200, 0.300, 0x1d1f23] };
 export function wheel(o = {}) {
-  const { cut = null, style = null, rim = RIMS[style] ? RIMS[style][5] : 0xc9ccd1, brake = true, valve = Math.PI / 2, face = 0xffffff, sensor = false, sipes = 0 } = o, sport = !!RIMS[style], low = sport && !cut && !sensor;   // sipes: 0..1 winter slits (finer mesh)
+  const { cut = null, style = null, rim = RIMS[style] ? RIMS[style][5] : 0xc9ccd1, brake = true, valve = Math.PI / 2, face = 0xffffff, sensor = false, sipes = 0, finish = 'cut', caliper = 0xc4161c } = o, tune = !!FELGEN[style], sport = !!RIMS[style] || tune, BIG = tune ? 1.175 : 1.10, low = sport && !cut && !sensor;   // sipes: 0..1 winter slits (finer mesh)
   const spin = group(), fixed = group(), g = group(spin, fixed);
   const rubber = mat('rubber', { rep: [40, 4], bump: 0.7, color: 0xffffff }), wall = mat('sidewall', { bump: 1.6, color: 0xffffff }), wallBack = wall.clone();
   const liner = plain(0x4a4d54, 0.8, 0, { side: THREE.DoubleSide });
@@ -74,11 +76,11 @@ export function wheel(o = {}) {
     }
   }
   // low profile: rim 10 % bigger, sidewall squeezed, tread stays where it is
-  const LR = 0.2275, big = r => !low ? r : r < LR ? r * 1.10 : LR * 1.10 + (r - LR) * (R - LR * 1.10) / (R - LR);
+  const LR = 0.2275, big = r => !low ? r : r < LR ? r * BIG : LR * BIG + (r - LR) * (R - LR * BIG) / (R - LR);
   if (low) tire.children.forEach(m => { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), r = Math.hypot(x, y); if (r < 0.3285) { const k = big(r) / r; p.setXY(i, x * k, y * k); } } m.geometry.computeVertexNormals(); });
   // alloy rim
-  const alloy = mat('brushed', { rep: [6, 1], bump: 0.5, color: rim, metalness: 0.92, side: THREE.DoubleSide });
-  const paint = new THREE.MeshPhysicalMaterial({ color: rim, metalness: 0.85, roughness: 0.27, clearcoat: 0.8, clearcoatRoughness: 0.12 });
+  const alloy = mat('brushed', { rep: [6, 1], bump: 0.5, color: tune ? FINISH[finish][0] : rim, metalness: 0.92, side: THREE.DoubleSide });
+  const paint = new THREE.MeshPhysicalMaterial({ color: tune ? FINISH[finish][0] : rim, metalness: 0.85, roughness: 0.27, clearcoat: 0.8, clearcoatRoughness: 0.12 });
   const lip = [[0.2205, 0.092], [0.2275, 0.0975], [0.229, 0.1035], [0.2255, 0.107], [0.219, 0.105], [0.2125, 0.097], [0.2065, 0.080], [0.199, 0.052], [0.190, 0.010], [0.187, -0.05], [0.192, -0.085], [0.212, -0.098], [0.226, -0.104]];
   const lc = curve(lip, 60);
   spin.add(new THREE.Mesh(grid(128, 60, (s, v) => { const a = s * TAU, [r, z] = lc[Math.round(v * 60)]; const q = big(r); return [Math.cos(a) * q, Math.sin(a) * q, z, s, v]; }, true), alloy));
@@ -87,7 +89,9 @@ export function wheel(o = {}) {
     const z = 0.066 + 0.032 * Math.pow(s, 1.7) - th * 0.6, a = -v * TAU, c = Math.cos(a), q = Math.sin(a);
     const x = Math.sign(c) * Math.pow(Math.abs(c), 0.55) * hw, d = Math.sign(q) * Math.pow(Math.abs(q), 0.55) * th, an = ang + split / Math.max(r / 0.2, 0.5);
     return [Math.cos(an) * r - Math.sin(an) * x, Math.sin(an) * r + Math.cos(an) * x, z + d, s, v]; });
-  if (sport) { const [N, h0, h1, a0, a1] = RIMS[style];      // strong twin spokes with a deep groove: dark flanks, turned bright faces, bright outer ring
+  const nabe = group(); spin.add(nabe); let brakeK = 1;
+  if (tune) { nabe.position.z = felge(spin, style, finish, big).hub; brakeK = 1.16; }
+  else if (sport) { const [N, h0, h1, a0, a1] = RIMS[style];      // strong twin spokes with a deep groove: dark flanks, turned bright faces, bright outer ring
     const bright = new THREE.MeshPhysicalMaterial({ color: 0xd8dbde, metalness: 0.95, roughness: 0.22, clearcoat: 0.7, clearcoatRoughness: 0.1 }), E = big(0.2145), zAt = s => 0.064 + 0.036 * Math.pow(s, 1.5);
     const half = s => lerp(h0, h1, s) + (N > 6 ? 0.005 : 0.012) * Math.pow(s, 8), at = (i, sg, s, x) => { const r = lerp(0.050, E, s), a = Math.PI / 2 + (i + 0.5) * TAU / N + sg * lerp(a0, a1, Math.pow(s, 0.75)); return [Math.cos(a) * r - Math.sin(a) * x, Math.sin(a) * r + Math.cos(a) * x]; };
     for (let i = 0; i < N; i++) for (const sg of [-1, 1]) {
@@ -97,22 +101,22 @@ export function wheel(o = {}) {
     bright.side = THREE.DoubleSide;
   } else for (let i = 0; i < 5; i++) for (const s of [-1, 1]) spin.add(new THREE.Mesh(spoke(Math.PI / 2 + Math.PI / 5 + i * TAU / 5, s * 1.25), paint));
   const lathe = (pts, m, n = 64) => { const l = new THREE.Mesh(new THREE.LatheGeometry(pts.slice().reverse().map(([r, z]) => new THREE.Vector2(r, z)), n), m); l.rotation.x = Math.PI / 2; return l; };
-  spin.add(lathe([[0.0, 0.082], [0.026, 0.082], [0.029, 0.079], [0.030, 0.074], [0.036, 0.078], [0.062, 0.077], [0.070, 0.070], [0.072, 0.045], [0.072, 0.03]], paint));
-  spin.add(lathe([[0, 0.0845], [0.022, 0.0842], [0.0255, 0.0825]], plain(0x15171b, 0.3, 0.2)));
-  const cap = lathe([[0.0125, 0.0852], [0.0165, 0.0852]], plain(face, 0.3, 0.6)); spin.add(cap);
+  nabe.add(lathe([[0.0, 0.082], [0.026, 0.082], [0.029, 0.079], [0.030, 0.074], [0.036, 0.078], [0.062, 0.077], [0.070, 0.070], [0.072, 0.045], [0.072, 0.03]], paint));
+  nabe.add(lathe([[0, 0.0845], [0.022, 0.0842], [0.0255, 0.0825]], plain(0x15171b, 0.3, 0.2)));
+  const cap = lathe([[0.0125, 0.0852], [0.0165, 0.0852]], plain(face, 0.3, 0.6)); nabe.add(cap);
   for (let i = 0; i < 5; i++) { const a = i * TAU / 5 + Math.PI / 2, x = Math.cos(a) * 0.05, y = Math.sin(a) * 0.05;
     const hole = cyl(0.0125, 0.0125, 0.004, plain(0x1b1d21, 0.7), x, y, 0.0765, 24), nut = cyl(0.0088, 0.0088, 0.014, plain(0x8d9299, 0.3, 0.95), x, y, 0.078, 6);
-    hole.rotation.x = nut.rotation.x = Math.PI / 2; spin.add(hole, nut); }
+    hole.rotation.x = nut.rotation.x = Math.PI / 2; nabe.add(hole, nut); }
   if (brake) {
     const discTex = canvasTex(1024, 1024, (c, w) => { c.fillStyle = '#9fa3a8'; c.fillRect(0, 0, w, w); c.translate(w / 2, w / 2);
       for (let i = 0; i < 260; i++) { const s = 140 + Math.random() * 70; c.strokeStyle = `rgba(${s},${s},${s + 4},0.5)`; c.lineWidth = 1 + Math.random(); c.beginPath(); c.arc(0, 0, 210 + Math.random() * 300, 0, 7); c.stroke(); }
       c.fillStyle = '#17181b'; for (let i = 0; i < 24; i++) for (const [r, o2] of [[290, 0], [365, 0.09], [440, 0.18]]) { c.beginPath(); c.arc(Math.cos(i * TAU / 24 + o2) * r, Math.sin(i * TAU / 24 + o2) * r, 11, 0, 7); c.fill(); } });
     const dm = new THREE.MeshStandardMaterial({ map: discTex, roughness: 0.32, metalness: 0.9 }), disc = new THREE.Mesh(new THREE.RingGeometry(0.075, 0.160, 96), dm); disc.position.z = 0.030;
     const edge = cyl(0.160, 0.160, 0.024, plain(0x6d7177, 0.5, 0.8), 0, 0, 0.0178, 96); edge.rotation.x = Math.PI / 2; spin.add(disc, edge);
-    const red = plain(0xc4161c, 0.32, 0.1, { clearcoat: 1, clearcoatRoughness: 0.1 }), cal = new THREE.Shape(); cal.absarc(0, 0, 0.176, -0.52, 0.52, false); cal.absarc(0, 0, 0.108, 0.46, -0.46, true);
+    const red = plain(caliper, 0.32, 0.1, { clearcoat: 1, clearcoatRoughness: 0.1 }), cal = new THREE.Shape(); cal.absarc(0, 0, 0.176, -0.52, 0.52, false); cal.absarc(0, 0, 0.108, 0.46, -0.46, true);
     const cg = new THREE.ExtrudeGeometry(cal, { depth: 0.05, bevelEnabled: true, bevelSize: 0.005, bevelThickness: 0.006, bevelSegments: 3, curveSegments: 24 });
     const c = new THREE.Mesh(cg, red); c.position.z = -0.012; c.rotation.z = Math.PI - 0.25; fixed.add(c);
-    fixed.add(cyl(0.19, 0.19, 0.01, plain(0x141518, 0.9), 0, 0, -0.03, 48)); fixed.children.at(-1).rotation.x = Math.PI / 2;
+    fixed.add(cyl(0.19, 0.19, 0.01, plain(0x141518, 0.9), 0, 0, -0.03, 48)); fixed.children.at(-1).rotation.x = Math.PI / 2; for (const q of [c, disc, edge]) { q.scale.x *= brakeK; q.scale[q === edge ? 'z' : 'y'] *= brakeK; if (tune) q.position.z -= 0.012; }
   }
   // valve stem and (optional) direct TPMS sensor on the inside of the rim
   const vg = group(); vg.rotation.z = valve - Math.PI / 2; if (low) vg.position.set(Math.cos(valve) * 0.020, Math.sin(valve) * 0.020, 0); spin.add(vg);
