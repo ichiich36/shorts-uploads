@@ -71,7 +71,8 @@ class Bau:
         L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]); k = np.arange(len(p) * (n + 1)).reshape(len(p), n + 1); a, b, c, d = k[:-1, :-1], k[:-1, 1:], k[1:, 1:], k[1:, :-1]; F = np.concatenate([np.stack([a, b, c], -1).reshape(-1, 3), np.stack([a, c, d], -1).reshape(-1, 3)]); o = len(p) * (n + 1); F = [F]
         for e, i in ((-1, 0), (1, len(p) - 1)): P.append(np.concatenate([[p[i]], P[i]])); N.append(np.broadcast_to(T[i] * e, (n + 2, 3))); q = np.arange(n); f = np.stack([np.full(n, o), o + 1 + q, o + 2 + q], -1); F.append(f if e > 0 else f[:, ::-1]); o += n + 2
         P, N = np.concatenate(P), np.concatenate(N); tl = s.M[m].get('kachel', 1); U = np.zeros((len(P), 2)); U[:len(p) * (n + 1), 0] = np.repeat(L, n + 1) / tl; U[:len(p) * (n + 1), 1] = np.tile(th * r, len(p)) / tl; s.netz(P, N, U, np.concatenate(F), m, ton)
-    stab = lambda s, a, b, r, m, n=10, ton=1.: s.rohr([a, b], r, m, n, ton)
+    def stab(s, a, b, r, m, n=10, ton=1.):
+        a, b = np.asarray(a, float), np.asarray(b, float); k = int(np.clip(np.linalg.norm(b - a) / .35, 1, 60)) + 1; u = np.linspace(0, 1, k + 1) if k > 2 else np.linspace(0, 1, 2); s.rohr(a + (b - a) * u[:, None], r, m, n, ton)     # Zwischenringe fuer das Licht je Eckpunkt
     def platte(s, pts, d, m, ton=None):
         """Flaches Teil: Vieleck (x, y) in der xy-Ebene, Dicke d in z (sternfoermig um den Schwerpunkt)"""
         p = np.asarray(pts, float); n = len(p); c = p.mean(0); tl = s.M[m].get('kachel', 1); fl = np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1]); p = p if fl > 0 else p[::-1]; P, N, U, F = [], [], [], []; o = 0
