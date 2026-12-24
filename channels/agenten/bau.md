@@ -6,19 +6,17 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 **Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
 
 ## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
-- Ep28: Die Szenen unter der Erde (8 bis 29 s) sehen sich sehr ähnlich (viel Braun, rote Pfähle), die Wand im Windkanal ist glatt und grau. In Folge 29 die Orte stärker mischen und Innenwände mit Struktur und Dingen füllen.
-- Ep28: Stimme als eine lange Aufnahme, wurde ab Satz 6 rund 3 dB leiser (nachträglich angeglichen). Ab Folge 29 in kurzen Stücken aufnehmen.
+- Ep30: Werkstatt mit den Holzformen (32 bis 37 s) dunkel und viel Braun. Innenräume in Folge 31 heller und mit mehr Farbe bauen.
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 24.12. Ep30 Sydney Opera House (3D; Ort Hafen von Sydney, Licht: heller Tag, Regen im Keller, Goldlicht 1966, Feuerwerksnacht 1973, dazu Zeichenbüro und Modellraum): Dach hebt im ersten Satz ab, Dachteile werden aus einer Riesen-Orange geschnitten, Möwe klaut am Ende Pommes. Schwächer: Formen-Werkstatt ist dunkel und braun, Geisterdach 1959 wirkt etwas unruhig.
 - 24.12. Ep29 Sagrada Família (3D; Dämmerung, Goldlicht 1925, Feuernacht 1936, heller Tag, Abend auf dem Balkon): jeder Satz eigener Ort, Hook „144 YEARS. NOT DONE.“, Nahaufnahmen mit feiner Struktur und echten Blättern. Schwächer: schneller Kartenzoom, brennende Pläne wirken wie ein Gluthaufen.
 - 23.12. Ep28 Burj Khalifa (3D; Ort Dubai, Licht: Turm im Dämmerungsnebel, Betonieren bei Nacht mit Flutlicht, heller Tag, Goldlicht am Ende): Hook „BUILT WITH ICE?“ ab Bild 0, jeder Satz eine eigene Welt (Baugrund im Schnitt, aufgeschnittener Eis-Mischer, Kletterschalung, Windkanal mit berechneten Wirbeln, Spitze im Schnitt, Fensterputzer), Tisch steht ruhig.
 - 22.12. Ep27 Golden Gate Bridge (3D): Frage-Hook „NEVER DONE PAINTING?“ mit Rost am Turm im Abendnebel ab Bild 0, Frachter und Sturm am Steg, Fender im Schnitt leer gepumpt, Kabel-Querschnitt mit 27.572 Drähten, Netz mit fallendem Arbeiter, Karte mit Pazifik, Bucht, San Francisco und Marin.
 - 22.12. Ep26 Hoover Dam (3D): Hook „125 YEARS TO COOL“ mit glühendem Damm ab Bild 0, jeder Satz eine Szene (Tunnel im Schnitt, Fangdamm, Kletterer am Seil, 20-t-Kübel, glühende Blöcke, Kühlrohre warm/kalt, Fugen), Karte mit beschriftetem Pazifik und Nevada/Arizona.
 - 22.12. Ep24 Neuschwanstein: erste neue Folge direkt im Look v3 (Lichtstimmung je Szene, weiche Übergänge, gefüllter Vordergrund), Hook mit Wendung im ersten Satz („looks medieval … skeleton of steel“) und Röntgenblick auf das Stahlgerüst, Karte endet mit Adria-Küste im Bild, damit klar Land zu sehen ist.
 - 21.12. Ep23 Ellora Caves: Zuschauerwunsch umgesetzt, Hook „34 TEMPLES. ZERO BRICKS.“ ab Bild 0, Felswand mit Fassaden statt gebauter Mauern, Tafel „Bauen fügt hinzu, Meißeln nimmt weg“, Kailasa als drei Gräben von oben; 3 Fehler im 40-Bild-Raster gefunden und per Clip-Splice behoben (Kartenlabel, schwebende Mönche, Zahlen unter Untertiteln).
-- 20.12. Ep22 Terracotta Army: Hook mit Frage + Zahl („8,000 soldiers. No twins.“), eigene Statuen-Figur mit Querschnitt (Beine massiv, Rumpf aus Tonwülsten), Grube in Fluchtperspektive, Brennofen im Schnitt; Ende fragt „Körper bauen oder 8.000 Gesichter?“.
-- 19.12. Ep21 Mont-Saint-Michel: erste Folge wieder in 2D (Stil v3) mit mehr Schattierung und Details, Karte aus dem 3D-Look übernommen, Effekte 14 dB unter der Stimme, kein Abblenden am Ende.
 
 ## Titel-Test (aktiv seit 17.12.2026)
 - **Variante A (gerade Kalendertage):** Frage-Hook, z. B. „Why does …?“ / „How did they …?“
@@ -38,6 +36,10 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [x] (Ep27, 26.12., 3D) Golden Gate Bridge – „The paint job never ends“ – How the Golden Gate Bridge Was Built (Quelle: Trend Brücken, Eiffel-Erfolg Stahlbau)
 - [x] (Ep26, 25.12., 3D) Hoover Dam – „The concrete would still be cooling today without pipes“ – How the Hoover Dam Was Built (Quelle: Pantheon-Beton-Thema)
 - [ ] Kolosseum – „50,000 people out in 15 minutes“ – How the Colosseum Was Built (Quelle: Rom-Themen laufen, Pantheon/Aquädukt)
+- [x] (Ep30, 29.12., 3D) Sydney Opera House – „Nobody knew how to build the roof“ – 10 Years Late, 14x Over Budget (Quelle: Mini-Serie Bauwerke mit Problemen)
+- [ ] Eurotunnel – „Two teams dug toward each other under the sea“ – How Did Two Tunnels Meet Under the Sea? (Quelle: Megaprojekt-Reihe, Fakten noch prüfen)
+- [ ] Viadukt von Millau – „The road was pushed out over the valley“ – How Do You Push a Bridge Across a Valley? (Quelle: Brücken-Trend, Fakten noch prüfen)
+- [ ] Venedig – „A stone city standing on wooden poles“ – Why Doesn't Venice's Wood Rot? (Quelle: Frage-Hook, Fakten noch prüfen)
 - [x] (Ep29, 28.12., 3D) Sagrada Família – „Started in 1882, still not finished“ – Mini-Serie Unfertige Bauwerke Teil 1 (Quelle: Ideen-Vorrat)
 
 ## Wochen-Erkenntnisse (neueste oben)
