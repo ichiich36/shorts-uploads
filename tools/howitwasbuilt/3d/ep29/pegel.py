@@ -1,7 +1,7 @@
 # pegel.py: gleicht aus, dass die KI-Stimme in langen Aufnahmen leiser wird. Hebt jeden Satz auf den gleichen Pegel, Laenge bleibt gleich.
 # python3 pegel.py ein.wav aus.wav   (Schnitte C = Satzgrenzen aus film.js)
 import sys,wave,numpy as np
-C=[0,5.2,7.84,12.26,17.64,23.29,29.88,37.49,42.64,46.55,52.28,58.52,64.28,70.17,99]
+C=[0,7.03,9.65,16.64,22.47,30.74,36.86,45.38,49.4,53.95,62.37,66.99,74.28,80.32,99]
 w=wave.open(sys.argv[1]);sr=w.getframerate();ch=w.getnchannels();x=np.frombuffer(w.readframes(-1),np.int16).astype(float).reshape(-1,ch)/32768
 n=int(.05*sr);m=x[:,0];hnr=[]
 def db(a):
