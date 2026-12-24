@@ -222,6 +222,12 @@ Die Figur liegt in `../cars_look/dummy.js` (hier als Verknuepfung `dummy.js`). I
 * Ersatz ohne Tageslimit: `stimme_kokoro.py` (Kokoro, laeuft auf dem Rechner). Ali hat sie nicht gewaehlt.
 * Ueberholt: `stimme_neu.py`, `stimme_tauschen.py`, `../vo.py <Key> Charon` in den Folgen-Abschnitten oben.
 
+### "Stimme kriegt kein Luft" (Ali zum Civic, 24.12.2026)
+Ursache war nicht die Laenge, sondern einzelne Bloecke, in denen Schedar tief absackt und knarrt. Pflicht vor jedem Rendern:
+1. `python3 stimme_gemini.py <folge> /tmp/roh.wav 5` (neue Regie: volle Bruststimme, mittlere Tonhoehe, Atem zwischen den Saetzen).
+2. `python3 stimme_klang.py /tmp/roh.wav.*.wav`: jeder Block mindestens 140 Hz und hoechstens 20 % tief, sonst nur diesen Block loeschen und neu holen.
+3. `wortzeiten.py`, dann `atempausen.py <folge> /tmp/roh.wav /tmp/roh2.wav` (nach jedem Satz mindestens 0,62 s Luft, nur Stille, kein Strecken), dann `wortzeiten.py` mit der neuen Datei und `stimme_verlauf.py`.
+
 ## Filmstudio (Ali, 23.12.2026: "nummer 5 ... alles in so filmset darstellen", ab Folge 6)
 
 Alles spielt in einem Filmstudio mit mehreren Ecken, Dummies arbeiten darin. Freigegeben von Ali am 23.12.2026 ("perfekt. sieht super aus."). Vorlage: `channels/agenten/massstab/tech.jpg`, einzeln in `/mnt/project-files/autos-vergleich/filmstudio/`.
@@ -259,3 +265,9 @@ Beim Land Cruiser stand in der Szene "LONGER" eine grosse Luecke in der Motorhau
 * Bauen: `/opt/b/bin/python charger69.py`, `charger24.py`, `motoren_charger.py alt`, `motoren_charger.py neu`. Film: `charger/film.js`, Ton: `charger/ton.py`.
 * 1969 R/T 440: 5.283 mm, Radstand 2.972, 1.346 hoch, rund 1.700 kg, 7,2 l, 375 hp (brutto). Hellcat 2023: 5.105 mm, Radstand 3.052, rund 2.080 kg, 6,2 l, 717 hp, Schraubenkompressor bis 14.600 U/min mit zwei Ladeluftkuehlern.
 * Nicht behaupten, es sei der letzte V8. `charger/zeiten.json` enthaelt bis zur Sprachaufnahme nur geschaetzte Zeiten.
+
+## Folge 9: Toyota Supra, 1993 gegen GR Supra 2025 (fuer den 29.12.2026, in Arbeit)
+
+* Autos `supra93.py`, `supra25.py`; Motoren `motoren_supra.py alt|neu` (2JZ-GTE, B58), Bewegliches `motor/supra.js`, Film `supra/film.js`, Ton `supra/ton.py`. `supra/zeiten.json` ist vorlaeufig, bis die Stimme da ist.
+* Fundus daraus: Turbo im Schnitt (`T_heiss`, `verdichter`, `laeufer`), Klappe, Twin-Scroll-Schnecke, Reihensechszylinder mit Tassenstoesseln, Zahnriemen, Gasweg-Funktionen `abgas` und `frisch` im Film.
+* Zahlen: 1993 Turbo 3,0 l, 320 PS (US), 4,52 m, etwa 1570 kg; GR Supra 3.0 2025 382 PS, 368 lb-ft ab 1800/min, 1537 kg, 4,38 m, Motor von BMW (auto-data.net, cars.com, pressroom.toyota.com). Zweiter Turbo ab etwa 4000/min (supramania.com). Produktion endete im Maerz 2026, darum steht "2025" und nie "TODAY" (`duel(..., J, H)`).
