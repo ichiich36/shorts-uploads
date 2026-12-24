@@ -14,7 +14,7 @@ def lade(f):
         nonlocal off
         nd=J['nodes'][i]; M=P@mat(nd)
         if 'mesh' in nd:
-            for p in J['meshes'][nd['mesh']]['primitives']:
+            for p in [p for p in J['meshes'][nd['mesh']]['primitives'] if p.get('mode',4)==4]:
                 v=acc(p['attributes']['POSITION'])@M[:3,:3].T+M[:3,3]; f=acc(p['indices']).reshape(-1,3).astype(int) if 'indices' in p else np.arange(len(v)).reshape(-1,3)
                 V.append(v);F.append(f+off);N.append((nd.get('name'),off,len(v)));off+=len(v)
         for c in nd.get('children',[]): go(c,M)
