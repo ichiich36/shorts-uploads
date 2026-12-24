@@ -95,3 +95,4 @@
 2026-12-24 | Autos | kein neues Video | Hauptauto freigegeben („Jap, perfekt“), Elektro-Ausführung `x5m({ ev: true })`; zweites Auto `xc.js` nach Alis Bildern gebaut, Freigabe offen | -
 2026-12-24 12:15 | Tech | Vergleich_06_Honda_Civic_1973_vs_Today_v2 | eingeplant 26.12. 17:00 TT 6b2cfe71a67e7d5caa8a5cc7 / IG 6b2cfe72a67e7d5caa8a5cc8, 17:30 YT 6b2cfe9ccf4001168b71e075 | -
 2026-12-24 | Autos | kein neues Video | Zweites Auto `xc.js` mit Alis Ja verändert: eigener Grill, Scheinwerfer mit zwei Lichtlinien, Lichtband hinten, dunkelblau | -
+2026-12-24 13:20 | Autos | HowCarsWork_Part28_YellowHeadlights (63,5 s) | Titel B | eingeplant TT/IG 25.12. 18:38: TikTok 6b2d0dea19ced2050ab385b0 / Instagram 6b2d0deaa67e7d5caa8fffb5, YouTube ausgesetzt | Quellen: newsroom.aaa.com/2018/12/dangers-driving-cloudy-headlights, en.wikipedia.org/wiki/Plastic_headlight_restoration
