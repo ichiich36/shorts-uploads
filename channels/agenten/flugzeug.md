@@ -6,11 +6,12 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 **Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
 
 ## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
+- Teil 18: Szenen über dem Nebel und direkt im Nebel sind kontrastarm; nächste Folge wieder mit kräftigen Farben.
 - Länge 62–75 s statt 20–45 s (Kanal-Format wegen TikTok-Vergütung, bewusst so).
 - Serien-Titel oben (y 150–250) liegt in den oberen 15 %; bleibt vorerst, da sonst das Holo-Panel kollidiert.
 
 ## Letzte Videos – was war besser
-- Teil 11 (20.12.): Close-ups abgedunkelt (kein Überstrahlen mehr), Hook mit Jahreszahl 1954 im Holo, Titel A als Frage.
+- Teil 18 (25.12.): Neuer Ort und Licht: Herbstmorgen, Regionalflughafen im Nebel und Nebelmeer von oben, erstes echtes A320-Cockpit mit Piloten, Titel B mit 75 m Sicht. 65,7 s.
 - Teil 12 (21.12.): Echte 777-Maße (62 m, LD3-Container), Schnittbild mit drei Ebenen, Titel B mit Zahl „10 people sleep above your seat“. 74,7 s.
 - Teil 13 (22.12.): Ohr in echter Größe als Nahaufnahme (Trommelfell wölbt sich sichtbar, Luft entweicht durch die Röhre), Diorama ohne Altlasten, Titel A als Frage. 70,1 s.
 - Teil 16 (24.12.): Neuer Ort und Licht: Sommerabend über Wiese, Dorf und Mobilfunkmast statt Winterflughafen, Gras im Vordergrund, Titel A als Frage. 71,3 s.
@@ -26,6 +27,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Ideen-Vorrat (Ziel: immer 10, beste oben)
 Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Zahlen)`. Erledigte mit [x] markieren.
+- [x] (Teil 18) Landen im Nebel – „75 m of visibility“ (Quelle: Themenliste)
 - [ ] Folgen zu Flugangst-Fragen („Ist Turbulenz gefährlich?“) – viele Kommentare
 - [ ] Berühmte Flugzeugtypen im Vergleich (A380 vs. 747)
 - [x] Was Passagiere nie sehen: Frachtraum, Crew-Ruheräume (Teil 12, Teaser in Teil 11)
