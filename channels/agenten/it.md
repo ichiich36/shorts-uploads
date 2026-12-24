@@ -6,10 +6,11 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 **Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
 
 ## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
-- keine
+- IT 13: Der Held steht in den Raumszenen fast nur still und macht wenig. Nächste Folge: Figur wieder mehr anfassen und tragen lassen.
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- IT 13 QR-Codes (Mosaik-Werkstatt, heller Wintermorgen mit Sonnenstrahlen): echter, scanbarer Code im Bild, erste Folge im Hellen, zwei Nahaufnahmen (Handy in den Händen, Fliesen als Bits).
 
 ## Titel-Test (aktiv seit 17.12.2026)
 - **Variante A (gerade Kalendertage):** Frage-Hook, z. B. „Why does …?“ / „How did they …?“
@@ -22,12 +23,12 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [ ] „Boss-Kampf“-Folgen zu großen Begriffen (Hacker, Virus, Ransomware)
 - [ ] Wiederkehrende Heldenfigur mit Level-Anzeige über die Folgen
 - [ ] Kommentar-Quest: Zuschauer wählen das nächste Level-Thema
-- [ ] Ransomware-Boss – „Your files, locked for ransom“ – Boss Fight: Ransomware (Quelle: Ideen-Vorrat)
+- [x] (IT 11) Ransomware-Boss – „Your files, locked for ransom“ – Boss Fight: Ransomware (Quelle: Ideen-Vorrat)
 - [ ] Cookies – „Why every site asks you“ – What Cookies Really Do (Quelle: Alltagsfrage)
 - [x] (IT 09) RAM vs Speicher – „Your desk vs your shelf“ – RAM vs Storage (Quelle: CPU-Folge 20.12.)
-- [ ] Phishing – „Spot the fake in 3 seconds“ – Boss Fight: Phishing (Quelle: Passwort-Folge 18.12.)
+- [x] (IT 12) Phishing – „Spot the fake in 3 seconds“ – Boss Fight: Phishing (Quelle: Passwort-Folge 18.12.)
 - [ ] VPN – „A secret tunnel through the kingdom“ – What a VPN Does (Quelle: HTTPS-Folge)
-- [ ] QR-Code – „A pixel maze your phone reads“ – How QR Codes Work (Quelle: Alltag)
+- [x] (IT 13) QR-Code – „A pixel maze your phone reads“ – How QR Codes Work (Quelle: Alltag)
 - [ ] Cloud – „It's just someone else's computer“ – What the Cloud Really Is (Quelle: Grundlagen-Lücke)
 
 ## Wochen-Erkenntnisse (neueste oben)

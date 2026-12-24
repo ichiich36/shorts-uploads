@@ -28,3 +28,9 @@ Musik ~24 dB und Effekte ~18 dB unter der Stimme (`audio.py` misst und stellt da
 3. `episode.py`: `DURATION` (Stimmende + ~1 s), `CAPS`, `SFX`, `STEPS` und die Kamerapunkte in `camera()` auf die Satzanfänge legen. `build()` = feste Möbel (einmal gezeichnet), `world(t)` = wo Figur und Dinge sind, `frame(t)` = Zeichnen, Lampen, Luft.
 4. Dinge dürfen nie springen: Am Übergang zweier Abschnitte müssen Position von Figur, Hand und Gegenstand übereinstimmen (Standbilder kurz vor und nach jedem Satzanfang vergleichen).
 5. Prüfen: Gesicht sichtbar, Schrift nicht abgeschnitten, Figur hebt sich vom Hintergrund ab. Neue Figuren und Möbel in `props.py` ergänzen, damit spätere Folgen sie nutzen können.
+
+## Bausteine zum Wiederverwenden (seit IT 13, `episodes/04_qrcode/`)
+- `scene.py`: `phone()` + `thumb()` = Handy groß in beiden Händen mit frei drehbarem Kamerabild, `pill()` = Link-Vorschau, `big_tile()` = große glasierte Kachel, `slab()` = Schieferplatte, `jar()`, `crate()`, `bucket()`, `fern()`, `beams()` = Sonnenstrahlen mit Staub, `wall()` = Lehmputz mit Ziegelstellen, Wandfliesen und Terrakottaboden. Nur Bausteine übernehmen, nicht den ganzen Raum.
+- `vo_cut.py`: schneidet die 6 Sätze aus der Rohaufnahme (`CUT` anpassen), gleicht die Pegel an und druckt die Satzanfänge.
+- Helle Räume: Wandfarbe höchstens etwa (214, 182, 142) und Sonnenlampe höchstens etwa 1.1, sonst brennt die Wand weiß aus.
+- `audio.py` landet bei etwa −15,5 LUFS. Beim Zusammenfügen `-af "volume=1.7dB,alimiter=limit=0.84:level=false"` ergab −14,5; gemessen wird am fertigen Video.

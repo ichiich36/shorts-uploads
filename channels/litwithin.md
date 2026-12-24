@@ -41,7 +41,7 @@ Pro Netzwerk genau ein Versuch, nach 1–2 min `--status <ids>`, IDs in die Queu
 15 How Docker containers work · 16 How a load balancer works · 17 How video streaming adapts (ABR) · 18 How a CDN works ·
 19 How "Log in with Google" works (OAuth) · 20 How an SSD stores bits
 
-Fertig: 01, 02, 03, 04, 05 und 09, dazu außerhalb der Liste RAM vs. Storage (IT 09), RAM voll (IT 10) und Ransomware (IT 11). Maßgeblich ist `channels/litwithin_queue.md`, dort vor der Themenwahl nachsehen.
+Fertig: 01, 02, 03, 04, 05 und 09, dazu außerhalb der Liste RAM vs. Storage (IT 09), RAM voll (IT 10) , Ransomware (IT 11), gefälschte Mails (IT 12) und QR-Codes (IT 13). Maßgeblich ist `channels/litwithin_queue.md`, dort vor der Themenwahl nachsehen.
 
 ## Gelernt
 - Gemini liest fast immer Profil und Notizen mit (die ersten etwa 18 s): Anfang abschneiden, mit `tools/stimme_pruefen.py` prüfen. Kein dritter Aufruf, lieber die 6 Sätze einzeln ausschneiden und mit etwa 0,4 s Pause legen. Pausen findet `silencedetect` mit d=0.35. Höchstens atempo 1.2.
