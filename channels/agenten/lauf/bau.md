@@ -1,13 +1,15 @@
 # Bau: Stand für den nächsten Lauf
-Stand: 23.12.2026 18:50 Berlin (Buffer geprüft)
+Stand: 24.12.2026 14:45 Berlin (Buffer geprüft)
+
+**24.12. 14:44 auf Alis Wunsch vorgezogen** („postest auf alle Kanäle jetzt schon das Video und einmal um 22 Uhr“). Heute laufen deshalb zwei Videos auf TikTok/IG. Meldet zeitplan.py für den 24.12. „ZUVIEL“, ist das gewollt: nicht fragen, nichts löschen, normal weiterbauen. Am 25.12. steht dadurch kein TikTok/IG-Post, die übrigen Termine bleiben.
 
 ## Eingeplant (nichts davon neu posten, verschieben oder ändern; IDs in channels/howitwasbuilt_queue.md)
 | Folge | TikTok/IG | YouTube |
 |---|---|---|
 | 22 Terracotta Army | gepostet | 24.12. 17:57 |
 | 24 Neuschwanstein | gepostet | 25.12. 18:07 |
-| 25 Panamakanal (3D) | 24.12. 16:57 | 26.12. 18:17 |
-| 26 Hoover Dam (3D, v2) | 25.12. 16:57 | 27.12. 18:27 |
+| 25 Panamakanal (3D) | 24.12. 14:44 | 26.12. 18:17 |
+| 26 Hoover Dam (3D, v2) | 24.12. 22:00 | 27.12. 18:27 |
 | 27 Golden Gate (3D, v2) | 26.12. 16:57 | 28.12. 18:37 |
 | 28 Burj Khalifa (3D) | 27.12. 16:57 | 29.12. 18:47 |
 | 29 Sagrada Família (3D) | 28.12. 16:57 | 30.12. 18:57 |

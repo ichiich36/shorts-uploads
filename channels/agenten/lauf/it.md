@@ -1,11 +1,13 @@
 # IT: Stand für den nächsten Lauf
-Stand: 23.12.2026 21:20 Berlin (Buffer geprüft)
+Stand: 24.12.2026 14:45 Berlin (Buffer geprüft)
+
+**24.12. 14:44 auf Alis Wunsch vorgezogen** („postest auf alle Kanäle jetzt schon das Video und einmal um 22 Uhr“). Für 22:00 gab es hier kein zweites fertiges Video. „ZUVIEL“ am 24.12. kommt nur vom späteren YouTube-Post.
 
 ## Eingeplant (nichts davon neu posten, verschieben oder ändern; IDs in channels/litwithin_queue.md)
 | Folge | TikTok/IG | YouTube |
 |---|---|---|
 | IT 11 Ransomware | gepostet | gepostet |
-| IT 12 Gefälschte Mails | 24.12. 17:07 | 24.12. 18:07 |
+| IT 12 Gefälschte Mails | 24.12. 14:44 | 24.12. 18:07 |
 
 ## Als Nächstes bauen
 - **IT 13 für TikTok/IG 25.12. 17:07** (ungerader Tag, Titel B). IT 12 kündigt am Ende kein festes Thema an, also freie Wahl aus dem Ideen-Vorrat (channels/agenten/it.md) oder der Themenliste (channels/litwithin.md), nichts wiederholen. YouTube frühestens 25.12. 18:17 (24 h 10 min nach IT 12), Zeile YOUTUBE von zeitplan.py beachten.

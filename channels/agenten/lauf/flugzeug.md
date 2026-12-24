@@ -1,17 +1,19 @@
 # Flugzeug: Stand für den nächsten Lauf
-Stand: 24.12.2026 10:55 Berlin (Buffer geprüft)
+Stand: 24.12.2026 14:45 Berlin (Buffer geprüft)
+
+**24.12. 14:44 auf Alis Wunsch vorgezogen** („postest auf alle Kanäle jetzt schon das Video und einmal um 22 Uhr“). Heute laufen deshalb zwei Videos auf TikTok/IG. Der 25.12. ist dadurch auf TikTok/IG frei. „ZUVIEL“ am 24.12. ist gewollt.
 
 ## Eingeplant (nichts davon neu posten, verschieben oder ändern; IDs in fly/HANDBUCH.md, Warteschlange)
 | Teil | TikTok/IG | YouTube |
 |---|---|---|
 | 15 Fuel Dump | gepostet (Links im Handbuch) | 24.12. 19:37 |
-| 16 Airplane Mode | 24.12. 18:17 | 25.12. 19:47 |
-| 17 Turbulence | 25.12. 18:17 | 26.12. 19:57 |
+| 16 Airplane Mode | 24.12. 14:44 | 25.12. 19:47 |
+| 17 Turbulence | 24.12. 22:00 | 26.12. 19:57 |
 
 YouTube läuft seit Teil 14 einen Tag hinterher (24-Stunden-Grenze). Das ist gewollt. Meldet zeitplan.py deshalb „ZUVIEL“ oder „ABWEICHUNG“, nichts löschen und NICHT mit --anpassen verschieben.
 
 ## Als Nächstes bauen
-- **Teil 18 „How do planes land in thick fog?“ für TikTok/IG 26.12. 18:17** (gerader Tag, Titel A). In Teil 17 angekündigt. YouTube frühestens 27.12. 20:07. Dies ist die nächste Folge, die noch niemand baut.
+- **Teil 18 „How do planes land in thick fog?“ für den freien 25.12. 18:17 auf TikTok/IG** (ungerader Tag, Titel B). Wird sie nicht rechtzeitig fertig: 26.12. 18:17, Titel A. In Teil 17 angekündigt. YouTube frühestens 27.12. 20:07. Dies ist die nächste Folge, die noch niemand baut.
 - Vorlage `v3d/part17` und die Bausteine im HANDBUCH („Eigene 3D-Bausteine“). Andere Kulisse als Winterflughafen (14, 15), Sommerabend-Wiese (16) und Tropenflughafen (17), trotz Nebel hell bleiben.
 - Rendern mit `v3d/render_jobs.js` (neustartbar, rund 60 Minuten).
 

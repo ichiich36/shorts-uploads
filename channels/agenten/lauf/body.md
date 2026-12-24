@@ -1,5 +1,7 @@
 # Body: Stand für den nächsten Lauf
-Stand: 24.12.2026 15:45 Berlin (Buffer geprüft)
+Stand: 24.12.2026 14:45 Berlin (Buffer geprüft)
+
+**24.12. 14:44 auf Alis Wunsch vorgezogen** („postest auf alle Kanäle jetzt schon das Video und einmal um 22 Uhr“). Heute laufen deshalb zwei Videos auf TikTok/IG. Am 25.12. steht dadurch kein TikTok/IG-Post, nur Teil 20 auf YouTube.
 
 ## Von Ali (gilt immer)
 - **24.12. 02:06 zu Teil 21: „das ist gold … perfekt … ab jetzt immer in dem still halten, wenn du videos erstellst.“** Der Stil steht in `channels/body.md` unter „DER STIL“, Bild: `channels/agenten/massstab/body.jpg`, Code: `tools/body_zahn/` (Teil 21) und `tools/body_zittern/` (Teil 20).
@@ -9,8 +11,8 @@ Stand: 24.12.2026 15:45 Berlin (Buffer geprüft)
 ## Plan (nichts davon neu posten oder verschieben)
 | Teil | TikTok/IG | YouTube | Stand |
 |---|---|---|---|
-| 19 Gähnen | 24.12. 19:31 | 24.12. 19:31 | eingeplant (alter Stil) |
-| 20 Zittern | 25.12. 19:31 | 25.12. 19:41 | eingeplant, IDs in VERLAUF.md |
+| 19 Gähnen | 24.12. 14:44 | 24.12. 14:44 | vorgezogen (alter Stil) |
+| 20 Zittern | 24.12. 22:00 | 25.12. 19:41 | eingeplant, IDs in VERLAUF.md |
 | 21 Eis und Zähne | 26.12. 19:31 | 26.12. 19:51 | eingeplant |
 
 ## Als Nächstes bauen

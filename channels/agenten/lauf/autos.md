@@ -1,17 +1,19 @@
 # Autos: Stand für den nächsten Lauf
-Stand: 24.12.2026 13:25 Berlin (Buffer geprüft, beide neuen Posts „scheduled“)
+Stand: 24.12.2026 14:45 Berlin (Buffer geprüft)
+
+**24.12. 14:44 auf Alis Wunsch vorgezogen** („postest auf alle Kanäle jetzt schon das Video und einmal um 22 Uhr“). Heute laufen deshalb zwei Videos auf TikTok/IG. Der 25.12. ist dadurch auf TikTok/IG frei.
 
 ## Eingeplant (nichts davon neu posten, verschieben oder ändern; IDs in channels/factpulse.md)
 | Teil | TikTok/IG | YouTube |
 |---|---|---|
 | 25 | gepostet | 24.12. 19:58 |
-| 27 Scheibe beschlägt (v2) | 24.12. 18:38 | aus |
-| 28 Vergilbte Scheinwerfer | 25.12. 18:38 | aus |
+| 27 Scheibe beschlägt (v2) | 24.12. 14:44 | aus |
+| 28 Vergilbte Scheinwerfer | 24.12. 22:00 | aus |
 
 zeitplan.py meldet für den 24.12. „ZUVIEL“, weil es den YouTube-Post mitzählt. Das ist gewollt, nichts löschen oder verschieben.
 
 ## Als Nächstes bauen
-- **Teil 29 „Should you warm up your engine in winter?“ für TikTok/IG 26.12. 18:38** (gerader Tag, Titel A = Frage). In Teil 28 angekündigt. YouTube nach zeitplan.py.
+- **Teil 29 „Should you warm up your engine in winter?“ für TikTok/IG 26.12. 18:38** (gerader Tag, Titel A = Frage). Wird er am 25.12. rechtzeitig vor 18:38 fertig, auf den freien 25.12. 18:38 legen (dann Titel B). In Teil 28 angekündigt. YouTube nach zeitplan.py.
 - Titelideen: A „Should you warm up your car in winter? 🥶 #shorts“, B „10 minutes of idling hurts your engine 🥶 #shorts“ (B nur, wenn eine Quelle es genau so belegt). Fakten frisch prüfen: Öl bei Kälte, Kraftstoff an der Zylinderwand, sanft losfahren statt Leerlauf, Ausnahme freie Scheiben.
 - **Ab jetzt Hauptauto `x5m.js`** (Sandfarbe, Felgen `ypaar`, einmal `modell/x5m.py`, 3 min). Zweites Auto nur bei Bedarf: `xc.js`. Close-up-Idee: aufgeschnittener Motor (`motor.js`) mit zähem kaltem Öl.
 - Schon benutzte Orte: Strandpromenade Tag und Nacht (28), Parkhaus im Regen (27), Winterstraße (26). Der Teaser zeigt eine verschneite Einfahrt bei Nacht. Für Teil 29 besser anderes Licht, zum Beispiel klarer Frostmorgen vor einer Berghütte.
