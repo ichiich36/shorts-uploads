@@ -10,7 +10,7 @@ Stand: 23.12.2026 21:20 Berlin (Buffer geprüft)
 YouTube läuft seit Teil 14 einen Tag hinterher (24-Stunden-Grenze). Das ist gewollt. Meldet zeitplan.py deshalb „ZUVIEL“ oder „ABWEICHUNG“, nichts löschen und NICHT mit --anpassen verschieben.
 
 ## Als Nächstes bauen
-- **ACHTUNG, Teil 17 NICHT im Tageslauf bauen:** Er entsteht seit 24.12. 00:50 im Thread „3D-Vorlagen für Flugzeug-Kanal finden“ als Beispielvideo mit neuen Flugzeugen (787 usw.) und neuem Flughafen. Ali sieht ihn zuerst, vorher nichts einplanen. Der Tageslauf prüft nur, ob Teil 16 rausgeht. Ordner: fly `v3d/part17`.
+- **ACHTUNG, Teil 17 ist fertig gebaut (Beispielvideo mit neuen Modellen) und wartet auf Alis Go** im Thread „3D-Vorlagen für Flugzeug-Kanal finden“. Nicht neu bauen und nichts einplanen, bis Ali dort zugestimmt hat. Datei: `/mnt/project-files/flugzeug-kanal/video-17-turbulence/teil-17-turbulence.mp4`, Code `fly/v3d/part17`.
 - **Teil 17 „Is turbulence actually dangerous?“ für TikTok/IG 25.12. 18:17** (ungerader Tag, Titel B). In Teil 16 angekündigt. YouTube frühestens 26.12. 19:57.
 - Turbulenz war schon Teil 8 (Ursachen, Flügeltest 787, Gurt). Teil 17 deshalb NUR Zahlen und Vermeidung: wie selten schwere Verletzungen sind, ein echter Vorfall mit Quelle, wie Piloten ausweichen, warum Clear-Air-Turbulenz zunimmt. Genaueres im Handbuch beim Eintrag Teil 17.
 - Vorlage `v3d/part16`, aber andere Kulisse und Lichtstimmung als Winterflughafen (14, 15) und Sommerabend mit Wiese (16).
