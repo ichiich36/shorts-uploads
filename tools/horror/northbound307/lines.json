@@ -1,0 +1,19 @@
+[
+ ["YOU","Wait... where am I?"],
+ ["CONDUCTOR","Ticket, please."],
+ ["YOU","Ticket? I don't have a ticket."],
+ ["CONDUCTOR","Check your pocket."],
+ ["YOU","Northbound three-oh-seven. One way? I never bought this."],
+ ["CONDUCTOR","Nobody does."],
+ ["YOU","And my watch stopped. At three-oh-seven."],
+ ["SPEAKER","Next stop: Hollow Vale. Passengers in carriage three... stay seated."],
+ ["YOU","Carriage three. That's me."],
+ ["YOU","Hey... where did everyone go?"],
+ ["GIRL","There you are! Get off, quick!"],
+ ["YOU","Do I... know you?"],
+ ["GIRL","You promised you'd come home!"],
+ ["CONDUCTOR","Stay seated. Whatever she says."],
+ ["GIRL","Don't listen to him! He's lying!"],
+ ["SPEAKER","Doors closing."],
+ ["NARRATOR","Get off with the girl... or stay with the conductor? What would you choose?"]
+]
