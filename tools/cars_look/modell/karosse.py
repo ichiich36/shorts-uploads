@@ -2,7 +2,7 @@
 Masse in Metern, x = 0 an der Vorderachse (nach hinten negativ), y = 0 in der Mitte, z = 0 am Boden.
   K = Karosse(name, WB=..., R=..., AR=..., Wb, Ws, T0, krone, N0, NY, H0, HY, unten, RH, Gb, tumble, ...)      Linien ablesen: zeichnung.py
   K.half / K.full = Bauteil dazu, K.base = Blechhaut unten, K.gh = Dachaufbau, K.innenleben() = Sitze, Motor, Fahrwerk aus limo.py, K.fertig()
-Benutzt von eklasse.py und x5.py."""
+Benutzt von eklasse.py, x5.py und x5m.py."""
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bpy
@@ -47,7 +47,8 @@ class Karosse:
             for c, a in zip((0, -WB), s.radlauf): r = np.hypot(x-c, z-R); w = w+a*np.exp(-(np.maximum(r-AR, 0)/fl)**2)*st(z, R-.17-fu, R+.03-fu)*(1-st(z, R+AR+.09-fu, R+AR+.24+fu))
             return w
         s.fW, s.fT = flaeche(seite, xb, zt), flaeche(s.oben, xb, (-.1, 1.15))
-        s.fN = flaeche(lambda y, z: s.N0(z)-s.NY(abs(y))*s.nk(z), (-.1, 1.15), zt); s.fH = flaeche(lambda y, z: s.H0(z)-s.HY(abs(y)), (-.1, 1.15), zt)
+        nz, hz = getattr(s, 'bugz', None) or (lambda y, z: 0.), getattr(s, 'heckz', None) or (lambda y, z: 0.)      # Kanten, die nur in einem Teil der Breite laufen
+        s.fN = flaeche(lambda y, z: s.N0(z)-s.NY(abs(y))*s.nk(z)+nz(abs(y), z), (-.1, 1.15), zt); s.fH = flaeche(lambda y, z: s.H0(z)-s.HY(abs(y))+hz(abs(y), z), (-.1, 1.15), zt)
         s.fR = flaeche(s.dach, xb, (-.1, 1.1)); s.fG = flaeche(lambda x, z: s.Gb(x)-s.tumble(z), xb, (.8, s.H+.15))
         s.GP = [(s.kab[0], 0, 0)]+[(float(a), float(s.Gb(a)), 0) for a in np.linspace(s.kab[0]-.04, s.kab[1]+.05, 34)]+[(s.kab[1], 0, 0), (s.kab[1], -.5, 0), (s.kab[0], -.5, 0)]
         s.PLAN = [(s.L_v-.05, 0, 0), (s.L_v-.09, .40, 0)]+[(float(a), float(s.Wb(a))-.02, 0) for a in np.linspace(s.L_v-.24, -s.L_h+.28, 40)]+[(-s.L_h+.12, .5, 0), (-s.L_h+.05, 0, 0), (-s.L_h+.05, -.6, 0), (s.L_v-.05, -.6, 0)]
@@ -89,10 +90,11 @@ class Karosse:
         # die Haube liegt 1 mm ueber dem Ausschnittrand der Karosserie und laeuft aussen auf null aus, sonst flimmert der Rand durch
         half('hood', 'paint', lambda x, y, z: I(base(x, y, z)-.0010*(1-st(y, .59, .635))*(1-st(x, .52, .59)), -(base(x, y, z)+.020), slab(x, -.60, .60), abs(y)-.64, zh-z, -(nah(x, y, z)-.006)), ((-.62, .62), (0, .66), (zh, zg+.12)), .0046, 40000, skin=base)
         i, a = s.TR-.31, 1.08      # dunkle Radhausschale bis kurz vor die Blechkante, sonst sieht man dort Wagenfarbe
-        half('wells', 'dark', lambda x, y, z: np.minimum(I(np.minimum(abs(poly(x, z, s.A0)+.002)-.0065, abs(poly(x, z, s.B0)+.002)-.0065), y-1.1, i-y, base(x, y, z)+.016, .19-z), I(wells(x, z), slab(y, i, i+.025), .17-z)), ((-WB-AR-.08, AR+.08), (i-.02, a+.02), (.17, R+AR+.04)), .008)
+        half('wells', 'dark', lambda x, y, z: np.minimum(I(np.minimum(abs(poly(x, z, s.A0)+.002)-.0065, abs(poly(x, z, s.B0)+.002)-.0065), y-1.1, i-y, base(x, y, z)+.016, getattr(s, 'schalez', .19)-z), I(wells(x, z), slab(y, i, i+.025), getattr(s, 'schalez', .19)-.02-z)), ((-WB-AR-.08, AR+.08), (i-.02, a+.02), (.17, R+AR+.04)), .008)
         wins, GP = s.wins, s.GP; CB = ((s.gx[0]-.02, s.gx[1]+.02), (0, .92), (zg-.08, s.H+.03))
         def heckab(y, z): h, kh = s.fH(y, z); return lambda x: (-x-h)*kh+.006      # der Dachaufbau darf hinten nicht aus der Klappe ragen
-        def cabin(x, y, z): d = np.maximum(gh(x, y, z), heckab(abs(y), z)(x)); return S(np.maximum(S(np.maximum(d, -(d+.04)), wins(x, y, z)), zg-.075-z), I(poly(x, abs(y), GP)+.050, z-zg-.015, slab(x, g0+.45, g1-.10)))
+        lampe_h = getattr(s, 'ruecklicht', None) or (lambda x, y, z: 1.)      # auch das Blech des Dachaufbaus muss aus der Rueckleuchte heraus, sonst steht dort eine graue Flaeche
+        def cabin(x, y, z): d = np.maximum(gh(x, y, z), heckab(abs(y), z)(x)); d = S(np.maximum(S(np.maximum(d, -(d+.04)), wins(x, y, z)), zg-.075-z), I(poly(x, abs(y), GP)+.050, z-zg-.015, slab(x, g0+.45, g1-.10))); return S(d, np.maximum(lampe_h(x, y, z)-.001, x+2.9))
         half('cabin', 'paint', cabin, CB, .0050, 130000, skin=gh)
         half('headliner', 'liner', lambda x, y, z: I(slab(gh(x, y, z), -.052, -.041), -wins(x, y, z, .012), zg+.05-z), (CB[0], CB[1], (zg+.02, s.H)), .009, 30000)
         half('gasket', 'gloss', lambda x, y, z: np.maximum(np.maximum(abs(gh(x, y, z)-.0005)-.0045, abs(wins(x, y, z)-.005)-.0085), np.maximum(zg-.03-z, heckab(abs(y), z)(x))), CB, .0040, 90000, nfun=gh)
@@ -138,6 +140,7 @@ class Karosse:
             def wrap(mk):
                 def add(name, mat, f, bb, h=.006, tris=None, **k):
                     if '_rad' in name: h = max(h, .004)
+                    if name == 'exh': mat = getattr(s, 'topf', mat)
                     in_ = name in ('dash', 'dashtrim', 'tuer', 'floor', 'backwall', 'exh', 'vents')
                     def g(x, y, z): d = f(x-dx, y/ky, z-dz); d = np.maximum(d, -3.40-x) if name == 'exh' else np.maximum(d, x-.56) if name == 'belly' else d; return np.maximum(d, haut(x, y, z)) if in_ else d
                     if name in ('plate', 'rearplate'): g = f

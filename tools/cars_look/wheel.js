@@ -89,8 +89,8 @@ export function wheel(o = {}) {
     const z = 0.066 + 0.032 * Math.pow(s, 1.7) - th * 0.6, a = -v * TAU, c = Math.cos(a), q = Math.sin(a);
     const x = Math.sign(c) * Math.pow(Math.abs(c), 0.55) * hw, d = Math.sign(q) * Math.pow(Math.abs(q), 0.55) * th, an = ang + split / Math.max(r / 0.2, 0.5);
     return [Math.cos(an) * r - Math.sin(an) * x, Math.sin(an) * r + Math.cos(an) * x, z + d, s, v]; });
-  const nabe = group(); spin.add(nabe); let brakeK = 1;
-  if (tune) { nabe.position.z = felge(spin, style, finish, big).hub; brakeK = 1.16; }
+  const nabe = group(); spin.add(nabe); let brakeK = 1, hubM = paint;
+  if (tune) { const F = felge(spin, style, finish, big); nabe.position.z = F.hub; brakeK = 1.16; if (finish === 'glanz') hubM = F.face; }
   else if (sport) { const [N, h0, h1, a0, a1] = RIMS[style];      // strong twin spokes with a deep groove: dark flanks, turned bright faces, bright outer ring
     const bright = new THREE.MeshPhysicalMaterial({ color: 0xd8dbde, metalness: 0.95, roughness: 0.22, clearcoat: 0.7, clearcoatRoughness: 0.1 }), E = big(0.2145), zAt = s => 0.064 + 0.036 * Math.pow(s, 1.5);
     const half = s => lerp(h0, h1, s) + (N > 6 ? 0.005 : 0.012) * Math.pow(s, 8), at = (i, sg, s, x) => { const r = lerp(0.050, E, s), a = Math.PI / 2 + (i + 0.5) * TAU / N + sg * lerp(a0, a1, Math.pow(s, 0.75)); return [Math.cos(a) * r - Math.sin(a) * x, Math.sin(a) * r + Math.cos(a) * x]; };
@@ -101,7 +101,7 @@ export function wheel(o = {}) {
     bright.side = THREE.DoubleSide;
   } else for (let i = 0; i < 5; i++) for (const s of [-1, 1]) spin.add(new THREE.Mesh(spoke(Math.PI / 2 + Math.PI / 5 + i * TAU / 5, s * 1.25), paint));
   const lathe = (pts, m, n = 64) => { const l = new THREE.Mesh(new THREE.LatheGeometry(pts.slice().reverse().map(([r, z]) => new THREE.Vector2(r, z)), n), m); l.rotation.x = Math.PI / 2; return l; };
-  nabe.add(lathe([[0.0, 0.082], [0.026, 0.082], [0.029, 0.079], [0.030, 0.074], [0.036, 0.078], [0.062, 0.077], [0.070, 0.070], [0.072, 0.045], [0.072, 0.03]], paint));
+  nabe.add(lathe([[0.0, 0.082], [0.026, 0.082], [0.029, 0.079], [0.030, 0.074], [0.036, 0.078], [0.062, 0.077], [0.070, 0.070], [0.072, 0.045], [0.072, 0.03]], hubM));
   nabe.add(lathe([[0, 0.0845], [0.022, 0.0842], [0.0255, 0.0825]], plain(0x15171b, 0.3, 0.2)));
   const cap = lathe([[0.0125, 0.0852], [0.0165, 0.0852]], plain(face, 0.3, 0.6)); nabe.add(cap);
   for (let i = 0; i < 5; i++) { const a = i * TAU / 5 + Math.PI / 2, x = Math.cos(a) * 0.05, y = Math.sin(a) * 0.05;
