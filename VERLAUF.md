@@ -93,3 +93,4 @@
 2026-12-24 | Autos | kein neues Video | Hauptauto `x5m.js`: Sandfarbe, moderne Matrix-Scheinwerfer, breiter schwarzer Diffusor mit kantigen Endrohren, zwei Rücklichter zur Wahl (Standard nach Alis Screenshot, `--licht2` Lichtband), Entscheidung Ali offen | -
 2026-12-24 | Autos | kein neues Video | Hauptauto `x5m.js`: Ali wählt Rücklicht 1 (Screenshot), Variante Lichtband entfernt; Scheinwerfer flach und kantig mit Y-LED, klarer Blinker | -
 2026-12-24 | Autos | kein neues Video | Hauptauto freigegeben („Jap, perfekt“), Elektro-Ausführung `x5m({ ev: true })`; zweites Auto `xc.js` nach Alis Bildern gebaut, Freigabe offen | -
+2026-12-24 12:15 | Tech | Vergleich_06_Honda_Civic_1973_vs_Today_v2 | eingeplant 26.12. 17:00 TT 6b2cfe71a67e7d5caa8a5cc7 / IG 6b2cfe72a67e7d5caa8a5cc8, 17:30 YT 6b2cfe9ccf4001168b71e075 | -
