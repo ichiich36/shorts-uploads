@@ -91,3 +91,4 @@
 2026-12-24 10:45 | Bau | HowItWasBuilt_29_SagradaFamilia (3D, 82 s, Freigabe Ali) | Titel A | eingeplant TT/IG 28.12. 16:57: TikTok 6b2ce974b187c1e57cb10ab8 / Instagram 6b2ce974a67e7d5caa83c101, YT 30.12. 18:57: 6b2ce9942880381f194a17d1 | Quellen: tools/howitwasbuilt/3d/QUELLEN.md
 2026-12-24 | Autos | kein neues Video | Hauptauto `x5m.js` auf Alis Wunsch leicht verändert: kein Nierengrill, keine Nebelscheinwerfer, eigene Lichtformen, Flaps, Diffusor, fließende Verbreiterung, Y-Felgen `ypaar`, Schwarz glanz | -
 2026-12-24 | Autos | kein neues Video | Hauptauto `x5m.js`: Sandfarbe, moderne Matrix-Scheinwerfer, breiter schwarzer Diffusor mit kantigen Endrohren, zwei Rücklichter zur Wahl (Standard nach Alis Screenshot, `--licht2` Lichtband), Entscheidung Ali offen | -
+2026-12-24 | Autos | kein neues Video | Hauptauto `x5m.js`: Ali wählt Rücklicht 1 (Screenshot), Variante Lichtband entfernt; Scheinwerfer flach und kantig mit Y-LED, klarer Blinker | -
