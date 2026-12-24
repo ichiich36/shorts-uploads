@@ -10,13 +10,14 @@ Stand: 23.12.2026 18:50 Berlin (Buffer geprüft)
 | 26 Hoover Dam (3D, v2) | 25.12. 16:57 | 27.12. 18:27 |
 | 27 Golden Gate (3D, v2) | 26.12. 16:57 | 28.12. 18:37 |
 | 28 Burj Khalifa (3D) | 27.12. 16:57 | 29.12. 18:47 |
+| 29 Sagrada Família (3D) | 28.12. 16:57 | 30.12. 18:57 |
 
 21 bis 24 sind auf TikTok und Instagram raus, 21 seit 23.12. auch auf YouTube. Alle Links stehen in der Warteschlange. 23 geht nicht auf YouTube.
 Die YouTube-Zeiten liegen absichtlich später. Meldet zeitplan.py deshalb „ABWEICHUNG“, NICHT mit --anpassen zurückschieben.
 
 ## Als Nächstes bauen
-- **Folge 29 (Sagrada Família, für 28.12. 16:57): NICHT bauen, NICHT posten.** Sie entsteht seit 24.12. als Beispielvideo im Thread „3D-Vorlagen für How It Was Built finden“. Eingeplant wird sie erst nach Alis OK, das macht dieser Thread.
-- **Der Tageslauf baut Folge 30 für 29.12. (Titel B).** Thema aus dem Ideen-Vorrat, nicht Sagrada Família.
+- Folge 29 (Sagrada Família) ist fertig, von Ali freigegeben (24.12. 10:42: „sieht gut aus.“) und eingeplant. Nicht neu bauen.
+- **Der Tageslauf baut Folge 30 für 29.12. 16:57 (Titel B), YouTube frühestens 31.12. 19:07.** Zuerst „Teile-Bibliothek“ in tools/howitwasbuilt/3d/README.md ansehen. Thema aus dem Ideen-Vorrat, nicht Sagrada Família.
 - Vorlagen (Ali 23.12. 23:48: „kannst nehmen was du willst … nicht 1:1 kopieren“): freie 3D-Modelle nur ansehen und ausmessen, dann selbst mit Code bauen, aus mehreren Vorlagen, echten Maßen und eigenen Details. Nie eine fremde Datei oder Textur ins Video oder Repo. Suche: `tools/cars_compare/vorlagen/suche.py`, Übersicht: /mnt/project-files/bau-kanal/3d-vorlagen/.
 
 ## Aus Folge 28 gelernt
