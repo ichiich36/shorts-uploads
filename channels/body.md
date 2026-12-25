@@ -27,12 +27,16 @@ Diese Datei, `channels/agenten/lauf/body.md` und `channels/agenten/QUALITAET.md`
 | `dentin.js` | `dentinBlock()` Zellen, Röhrchen, Nervenenden, Blutgefäße unter dem Mikroskop, Haar als Maßstab |
 | `mund.js` | `mouth()` Mundraum mit Zunge, Gaumen, zwei Zahnreihen |
 | `hirn.js` | `brain({hotAt})` Gehirn mit Kleinhirn und Hirnstamm, `userData.hot(0..1)` lässt die Stelle `hotAt` glühen (Hypothalamus: `[0.28, -0.32, 0.03]` auf der Schnittfläche) |
-| `magen.js` | `stomach()` aufgeschnittener Magen mit Säure und Blasen (für Teil 22) |
+| `magen.js` | `stomach()` einfacher aufgeschnittener Magen mit Säure und Blasen (nur Teaser in Teil 21, besser `bauch.js`) |
+| `bauch.js` | `belly()` Magen mit Deckel, 3 Muskelschichten, Essen, Dünn- und Dickdarm auf Ständer, `update(t,{waves, open, fill, drop, shake, gut, gutShake, glow})`, `schlauch()` für beliebige Schläuche |
+| `darmrohr.js` | `gutTube()` Dünndarm längs offen mit Zotten, Saft, Luftblasen, Essensresten, Besen, Hormonperlen, `update(t,{waves:[[x, amp, breite]], gas, crumbs, broom, motilin, dry})` |
+| `glattmuskel.js` | `smoothMuscle()` glatte Muskelzellen, Schrittmacherzellen, Haar als Maßstab, `update(t,{beat, wave, pace, glow})` |
+| `bibliothek.js` | `library()` alte Bibliothek bei Nacht, dazu `sign()`, `pillow()`, `drum()`, `classroom()`, `bed()`, `stand()` |
 | `haut.js` | `skinBlock()` Hautblock mit Haar, Muskel, Kältesensor |
 | `muskel.js` | `muscle()` aufgeschnittenes Muskelbündel, `update(t,{shake, heat, glow})` zittert, Wärme steigt auf |
 | `gefaess.js` | `vessel()` Blutgefäß längs offen mit roten Blutkörperchen, `update(t,{narrow, flow, glow})` |
 | `eis.js` | `parlour()` Eisdiele als Ort, `scoop()`, `cone()`, `sprinkles()`, `marble()`, Nebel `puffs()` |
-| `pruef.js` | Prüfstand für alle Modelle |
+| `pruef.js`, `pruef2.js` | Prüfstand für alle Modelle (`pruef2.js`: Teil 22) |
 | `tools/body_zahn/shots.js` | dazu Blitz `lightning()`, Schilder `chip()` und `call()`, Funkeln `star()`, Nervenkabel mit Impulsen bis ins Gehirn |
 
 Neue Organe immer als eigene Datei in `tools/body_look/` bauen und hier eintragen. Freie 3D-Modelle nur ansehen und ausmessen, aus mehreren Vorlagen und echten Maßen selbst bauen. Nie eine fremde Datei oder Textur ins Video oder Repo, nie ein einzelnes Modell 1:1 nachbauen (Ali 23.12.: „nicht 1:1 kopieren“).
@@ -44,7 +48,7 @@ Neue Organe immer als eigene Datei in `tools/body_look/` bauen und hier eintrage
 3. Stimme: zuerst in `vo.py` `START, END = [0, 0], [0, 0]` setzen (die Werte dort schneiden nur die Aufnahme von Teil 21 zu), dann `python3 vo.py GEMINI_KEY_BODY_ICHI` (Name des Schlüssels, den Wert nie ausgeben; 2 kurze Blöcke, höchstens 2 Aufrufe). **Nur den reinen Text schicken, eine Stil-Anweisung wird sonst vorgelesen.** Danach `tools/stimme_pruefen.py`, `tools/rauschen_pruefen.py`, `tools/cars_compare/stimme_verlauf.py`, dann `align.py`.
 4. Einmal pro Container: `cd tools/cars_look && npm i`. Standbilder: `node tools/cars_look/render.mjs tools/body_<thema>/shots.js /tmp/s 1.0,2.4,… 4`. Jede Einstellung ansehen, mindestens 3 Runden ausbessern, dann neben `massstab/body.jpg` legen.
 5. Alle Bilder: `node tools/cars_look/render.mjs … tools/body_<thema>/frames 0:<N> 4` (Teil 21: rund 45 Minuten; bricht es ab, einfach neu starten, fertige Bilder bleiben). Rund 2 Stunden für Standbilder und Rendern einplanen.
-6. `python3 tools/build.py tools/body_<thema> videos/HowBodyWorks_PartN_<Thema>.mp4`, dann Stimme, Rauschen, Standbilder am fertigen Video prüfen. Unter 100 MB bleiben, nicht weiter verkleinern.
+6. `python3 tools/build.py tools/body_<thema> videos/HowBodyWorks_PartN_<Thema>.mp4`, dann Stimme, Rauschen, Standbilder am fertigen Video prüfen. Unter 100 MB bleiben, nicht weiter verkleinern (wird es zu groß: `-crf` in `render.py` um 1 erhöhen; Teil 22 kam mit 18 auf 107 MB, mit 19 auf 93 MB).
 7. Hochladen: `python3 tools/upload/video_repo.py videos/<Datei>.mp4` (landet in shorts-videos; das Video nicht in dieses Repo committen).
 8. Einplanen über Buffer: `BUFFER_KEY_BODY="$BUFFER_KEY_TINY" python3 tools/upload/buffer_post.py --niche body --video-url <Adresse> --thumb-offset <ms> --networks tiktok,instagram --due-at … --title … --text …`, YouTube getrennt mit eigener Zeit, `#shorts` im Titel und Quellen in der Beschreibung. Bei Fehler nicht blind wiederholen, erst Buffer prüfen.
 9. ✓ im Serienplan, Log (höchstens 3 Einträge), `VERLAUF.md`, `lauf/body.md`, committen, pushen. Kurze Nachricht an Ali mit Bildern und der schwächsten Stelle.
@@ -68,7 +72,7 @@ Neue Organe immer als eigene Datei in `tools/body_look/` bauen und hier eintrage
 
 ## Serienplan
 1 Heart ✓ · 2 Lungs ✓ · 3 Brain ✓ · 4 Muscles ✓ · 5 Bones ✓ · 6 Stomach ✓ · 7 Eyes ✓ · 8 Sleep ✓ · 9 Blood ✓ · 10 Immune System ✓ (YouTube offen) ·
-11 Skin ✓ (16.12.) · 12 Ears ✓ (17.12.) · 13 Liver ✓ (18.12.) · 14 Kidneys ✓ (19.12.) · 15 Nerves & Reflexes ✓ (20.12.) · 16 Taste (eingeplant 21.12.) · 17 Goosebumps (gebaut 21.12., am 22.12. im v3-Look neu gerendert, eingeplant 22.12., Ende sagt „Next: why you get hiccups“) · 18 Hiccups ✓ (gebaut 22.12. im v3-Look, eingeplant 23.12.) · 19 Yawning ✓ (gebaut 24.12., eingeplant 24.12., letzter Teil im alten Stil) · 20 Why you shiver ✓ (gebaut 24.12. im neuen Stil, eingeplant 25.12.) · 21 Ice cream and teeth (eingeplant 26.12.) · 22 Stomach growling (in Teil 21 angekündigt)
+11 Skin ✓ (16.12.) · 12 Ears ✓ (17.12.) · 13 Liver ✓ (18.12.) · 14 Kidneys ✓ (19.12.) · 15 Nerves & Reflexes ✓ (20.12.) · 16 Taste (eingeplant 21.12.) · 17 Goosebumps (gebaut 21.12., am 22.12. im v3-Look neu gerendert, eingeplant 22.12., Ende sagt „Next: why you get hiccups“) · 18 Hiccups ✓ (gebaut 22.12. im v3-Look, eingeplant 23.12.) · 19 Yawning ✓ (gebaut 24.12., eingeplant 24.12., letzter Teil im alten Stil) · 20 Why you shiver ✓ (gebaut 24.12. im neuen Stil, eingeplant 25.12.) · 21 Ice cream and teeth ✓ (eingeplant 26.12.) · 22 Stomach growling ✓ (gebaut 25.12., eingeplant 27.12.) · 23 Wrinkly fingers in water (in Teil 22 angekündigt)
 Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hier das ✓ setzen.
 
 ## Was funktioniert (aus den alten Teilen, gilt weiter)
@@ -78,6 +82,6 @@ Teil N = höchste Nummer in `videos/HowBodyWorks_Part*` + 1. Nach dem Posten hie
 - Teaser verbindet das nächste Thema mit dem aktuellen. IG-Erstkommentar nicht versuchen.
 
 ## Log (neueste unten, max. 3)
-- 2026-12-24 09:30 Teil 19 Yawning fertig (66,7 s, Zephyr in 2 Aufnahmen, alter Look, Titel A), eingeplant 24.12. 19:31 TT/IG/YT: TikTok 6b2cd74ff4651c6202e4df7f / IG 6b2cd74f2880381f19442833 / YouTube 6b2cd750f3f624c49fcb28f4. Quellcode tools/body_explainer/part19_yawning. Nächster neuer Teil = 20 Why you shiver (neuer Stil, YouTube 25.12. spätestens 19:41).
 - 2026-12-24 02:09 Teil 21 Ice cream and teeth (76 s, Zephyr, neuer fester Stil, Titel A), eingeplant 26.12.: TikTok 6b2c709bfd474052d293bfd1 / IG 6b2c709c3bd26f9f130d87e1 um 19:31, YouTube 6b2c70b2fd474052d293c2b7 um 19:51. Quellcode tools/body_zahn. Nächster Teil danach = 22 Magenknurren.
 - 2026-12-24 15:40 Teil 20 Why you shiver (66,8 s, Zephyr in 2 Aufnahmen, neuer Stil, Titel B), eingeplant 25.12.: TikTok 6b2d1fa0f3f624c49fe425c7 / IG 6b2d1fa03c91e9ee39a6e755 um 19:31, YouTube 6b2d1fc73c91e9ee39a6fa24 um 19:41. Quellcode tools/body_zittern. Nächster neuer Teil = 22 Magenknurren (21 steht schon).
+- 2026-12-25 14:45 Teil 22 Stomach growling (67,5 s, Zephyr in 2 Aufnahmen, neuer Stil, Titel B), eingeplant 27.12.: TikTok 6b2e734b1190b2fe849a842f / IG 6b2e734c1190b2fe849a8430 um 19:31, YouTube 6b2e736473b72b98a4b07d96 um 20:01. Quellcode tools/body_knurren. Nächster neuer Teil = 23 Schrumpelfinger im Wasser.
