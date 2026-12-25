@@ -30,3 +30,4 @@ YouTube läuft seit Teil 14 hinterher (24-Stunden-Grenze). Das ist gewollt. Meld
 - Vollrender: Server auf 8766 in `v3d`, `PORT=8766 nohup node render_jobs.js partNN /tmp/bilder 3`, im Vordergrund mit kurzen sleeps warten. Teil 18 brauchte rund 40 Minuten.
 - Vor der ersten Kopie nach shorts-videos einmal pro Sitzung `add_repo(owner="ichiich36", repo="shorts-videos", access="push")`.
 - Eigene Geräusche in cues.json mit absolutem Pfad möglich.
+- **25.12.2026, 19:45:** Alle eingeplanten Posts sind auf 1440p getauscht (Datei `…_1440p.mp4` in shorts-videos, IDs, Zeiten und Titel unverändert). Die alten 1080p-Namen in den Tabellen oben nicht zurücktauschen (QUALITAET.md Punkt 13).
