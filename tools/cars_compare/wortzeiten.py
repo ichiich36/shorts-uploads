@@ -2,7 +2,7 @@
 python3 wortzeiten.py <folge> <roh.wav>  ->  <folge>/voice.wav (Rauschstoss am Ende weg) und <folge>/zeiten.json. Ersetzt zeiten.py ab Folge 5."""
 import sys, re, json, wave, subprocess, difflib, numpy as np
 from pocketsphinx import Decoder, Config
-U = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); T = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split(); SPEC = {'bmw': 'b m w', 'vw': 'v w', 'v8': 'v eight'}
+U = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); T = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split(); SPEC = {'hellcat': 'hell cat', 'supercharger': 'super charger', 'gr': 'g r', 'g-class': 'g class', 'bmw': 'b m w', 'vw': 'v w', 'v8': 'v eight'}
 def zahl(n): return U[n] if n < 20 else T[n//10]+(' '+U[n % 10] if n % 10 else '') if n < 100 else U[n//100]+' hundred'+(' '+zahl(n % 100) if n % 100 else '') if n < 1000 else zahl(n//1000)+' thousand'+(' '+zahl(n % 1000) if n % 1000 else '')
 def sprich(w):
     k = w.lower().strip('.,:?!"').replace(',', '')
