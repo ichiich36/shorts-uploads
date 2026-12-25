@@ -3,9 +3,9 @@
 import * as THREE from 'three';
 export const BOX = { w: 9.4, d: 5.4, h: 4.7, L: 5.2 };
 const srgb = h => new THREE.Color(h);
-const VS = `attribute float licht;attribute float ao;varying float vL;varying float vA;varying vec3 vP;varying vec3 vN;void main(){vL=licht;vA=ao;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`;
+export const VS = `attribute float licht;attribute float ao;varying float vL;varying float vA;varying vec3 vP;varying vec3 vN;void main(){vL=licht;vA=ao;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`;
 export const TON = `vec3 ton(vec3 c){c*=uEV;vec3 a=AgXToneMapping(c);float l=dot(a,vec3(.2126,.7152,.0722));a=mix(a,a*a*(3.-2.*a),uKon);a=mix(vec3(dot(a,vec3(.2126,.7152,.0722))),a,1.12);return a;}`;
-const FS = `uniform vec3 farbe;uniform float rau,metall,klar,durch,leucht,uEV,uKon,uL,wand,roh;uniform samplerCube raum;varying float vL;varying float vA;varying vec3 vP;varying vec3 vN;
+export const FS = `uniform vec3 farbe;uniform float rau,metall,klar,durch,leucht,uEV,uKon,uL,wand,roh;uniform samplerCube raum;varying float vL;varying float vA;varying vec3 vP;varying vec3 vN;
 #include <common>
 #include <tonemapping_pars_fragment>
 ${TON}
@@ -21,10 +21,13 @@ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);if(dot(N,V)<0.)N
   gl_FragColor=vec4(roh>.5?c:ton(c),a);if(durch>0.)gl_FragColor.rgb=ton(c);if(roh<.5)gl_FragColor=vec4(sRGBTransferOETF(vec4(gl_FragColor.rgb,1.)).rgb,a);}`;
 const U = { raum: { value: null }, uEV: { value: 1 }, uKon: { value: .35 }, uL: { value: BOX.L }, roh: { value: 0 } };
 export const licht = U;
-const M = (farbe, rau, metall = 0, o = {}) => { const m = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide, toneMapped: false, uniforms: { ...U, farbe: { value: srgb(farbe) }, rau: { value: rau }, metall: { value: metall }, klar: { value: o.klar ?? 0 }, durch: { value: o.durch ?? 0 }, leucht: { value: o.leucht ?? 0 }, wand: { value: o.wand ?? 0 } } }); if (o.durch) { m.transparent = true; m.depthWrite = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; } return m; };
-export const lacke = (lack, dach) => { const L = (c, r = .32) => M(c, r, 0, { klar: 1 }); return { paint: L(lack, .35), roof: L(dach), gloss: L(0x050607, .2), white: M(0xd8d6d0, .45), black: M(0x0b0c0e, .42), clad: M(0x141517, .6), rubber: M(0x0d0e0f, .75), seam: M(0x030304, .9), dark: M(0x0c0d0e, .7), interior: M(0x2a2521, .7), steel: M(0xb9bcbd, .3, 1), gun: M(0x4b4e53, .28, 1), chrome: M(0xe8eaec, .06, 1), silver: M(0xa0a4a9, .3, 1), cast: M(0x5d6165, .5, 1), spring: M(0x222529, .5), amber: L(0xe07808), red: L(0x9c0c08), lens: M(0xdfe6ea, .1, 1), led: M(0xffffff, .3, 0, { leucht: 7 }), glass: M(0, 0, 0, { durch: .5 }), glas_klar: M(0, 0, 0, { durch: .9 }) }; };
-function halb(b) { const u = new Uint16Array(b), f = new Float32Array(u.length); for (let i = 0; i < u.length; i++) f[i] = THREE.DataUtils.fromHalfFloat(u[i]); return f; }
-const holen = async u => (await fetch(u)).arrayBuffer(), B = (a, n) => new THREE.BufferAttribute(a, n);
+// Werkstoffe: fabrik(Shader, Uniforms) liefert denselben Lack auch fuer andere Orte (tunnel2.js)
+export const fabrik = (FS_, U_) => (farbe, rau, metall = 0, o = {}) => { const m = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS_, side: THREE.DoubleSide, toneMapped: false, uniforms: { ...U_, farbe: { value: srgb(farbe) }, rau: { value: rau }, metall: { value: metall }, klar: { value: o.klar ?? 0 }, durch: { value: o.durch ?? 0 }, leucht: { value: o.leucht ?? 0 }, wand: { value: o.wand ?? 0 } } }); if (o.durch) { m.transparent = true; m.depthWrite = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; } return m; };
+const M = fabrik(FS, U);
+export const lackeVon = M => (lack, dach) => { const L = (c, r = .32) => M(c, r, 0, { klar: 1 }); return { paint: L(lack, .35), roof: L(dach), gloss: L(0x050607, .2), white: M(0xd8d6d0, .45), black: M(0x0b0c0e, .42), clad: M(0x141517, .6), rubber: M(0x0d0e0f, .75), seam: M(0x030304, .9), dark: M(0x0c0d0e, .7), interior: M(0x2a2521, .7), steel: M(0xb9bcbd, .3, 1), gun: M(0x4b4e53, .28, 1), chrome: M(0xe8eaec, .06, 1), silver: M(0xa0a4a9, .3, 1), cast: M(0x5d6165, .5, 1), spring: M(0x222529, .5), amber: L(0xe07808), red: L(0x9c0c08), lens: M(0xdfe6ea, .1, 1), led: M(0xffffff, .3, 0, { leucht: 7 }), glass: M(0, 0, 0, { durch: .5 }), glas_klar: M(0, 0, 0, { durch: .9 }) }; };
+export const lacke = lackeVon(M);
+export function halb(b) { const u = new Uint16Array(b), f = new Float32Array(u.length); for (let i = 0; i < u.length; i++) f[i] = THREE.DataUtils.fromHalfFloat(u[i]); return f; }
+export const holen = async u => (await fetch(u)).arrayBuffer(), B = (a, n) => new THREE.BufferAttribute(a, n);
 export async function studioAuto(name, mats, cx, x, yaw, dir) {
   const meta = await (await fetch('/cars_compare/models/' + name + '.json')).json(), buf = await holen('/cars_compare/models/' + name + '.bin'), li = halb(await holen(dir + name + '.f16')), g = new THREE.Group(); let k = 0;
   for (const m of meta) { if (m.name[0] === '_') continue; const gl = m.mat === 'glass' || m.mat === 'glas_klar'; let o = m.off; const v = new Float32Array(buf.slice(o, o += m.nv * 12)), q = new Int16Array(buf.slice(o, o += m.nv * 6)); o = (o + 3) & ~3; const a = new Uint8Array(buf.slice(o, o += m.nv)); o = (o + 3) & ~3; const f = new Uint32Array(buf.slice(o, o + m.nf * 12));

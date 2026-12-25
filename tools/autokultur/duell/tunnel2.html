@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:AB;src:url(/cars_compare/node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2)}</style><canvas id=out width=1080 height=1920></canvas>
+<script type=importmap>{"imports":{"three":"/cars_compare/node_modules/three/build/three.module.js"}}</script><script type=module>
+import * as THREE from 'three'; import { tunnel2, tunnelAuto, lacke, licht, autos } from './tunnel2.js'; import { grad } from './grad.js';
+const gl = document.createElement('canvas'), X = out.getContext('2d'); const R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); const s = await tunnel2(R), c = new THREE.PerspectiveCamera(50, 1080 / 1920, .05, 400);
+const A = [];
+window.laden = async L => { for (const [n, l, cx, tr, r, x, z] of L) { const g = await tunnelAuto(n, lacke(l, l), cx, tr, r); g.position.set(x, 0, z); autos.value[A.length].set(x, z, 2.3, .9); A.push(g); s.userData.wagen.add(g); } };
+window.shot = async (dist, o, z, f, ev = 1, kon = .3, L) => { if (L) await window.laden(L); licht.uEV.value = ev; licht.uKon.value = kon; s.userData.update(dist); c.fov = f; c.position.set(...o); c.lookAt(...z); c.updateProjectionMatrix(); const t = performance.now(); s.userData.render(c); grad(X, gl, { kon: 1.04, sat: 1.05, schein: .3, rand: .2 }); const u = out.toDataURL('image/jpeg', .93); console.log('ms ' + Math.round(performance.now() - t) + ' tris ' + R.info.render.triangles); return u; }; window.ready = true;
+</script>

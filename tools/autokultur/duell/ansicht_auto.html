@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><script type=importmap>{"imports":{"three":"/cars_compare/node_modules/three/build/three.module.js"}}</script><script type=module>
+// Automodell ansehen: window.shot(modell, lack, x, y, z, azimut, hoehe, abstand). Azimut 0 = von vorn.
+import * as THREE from 'three'; import { studioEnv, materials, loadCar } from '/cars_compare/auto.js';
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(1100, 760, false); R.toneMapping = THREE.NeutralToneMapping; R.shadowMap.enabled = true; const s = new THREE.Scene(); s.background = new THREE.Color(0xb9bbbd); s.environment = studioEnv(R);
+const l = new THREE.DirectionalLight(0xfff4e4, 2); l.position.set(4, 10, 6); s.add(l); const C = {}, cam = new THREE.PerspectiveCamera(28, 1100 / 760, .05, 100);
+window.shot = async (m, lack, tr, r, x, y, z, az, el, d) => { if (!C[m]) { C[m] = await loadCar('/cars_compare/models/' + m, materials(lack, lack, { glass: .32 }), { track: tr, R: r }); s.add(C[m]); } for (const k in C) C[k].visible = k === m; const a = az * Math.PI / 180, b = el * Math.PI / 180; cam.position.set(x + d * Math.cos(b) * Math.cos(a), y + d * Math.sin(b), z + d * Math.cos(b) * Math.sin(a)); cam.lookAt(x, y, z); R.render(s, cam); return R.domElement.toDataURL('image/jpeg', .9); }; window.ready = true;
+</script>
