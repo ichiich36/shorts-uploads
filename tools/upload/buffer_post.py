@@ -23,8 +23,8 @@ from seite_live import auffrischen  # noqa: E402
 from video_repo import oeffentlich  # noqa: E402
 
 API = "https://api.buffer.com"
-NICHES = ["tech", "autos", "body", "bau", "lit", "fly"]
-YT_CATEGORY = {"tech": "28", "autos": "28", "body": "27", "bau": "27", "lit": "22", "fly": "28"}
+NICHES = ["tech", "autos", "body", "bau", "lit", "fly", "story"]
+YT_CATEGORY = {"tech": "28", "autos": "28", "body": "27", "bau": "27", "lit": "22", "fly": "28", "story": "1"}
 
 
 def gql(key, query, variables=None):
@@ -61,7 +61,7 @@ def main():
     a = ap.parse_args()
 
     var = f"BUFFER_KEY_{a.niche.upper()}"
-    alias = {"bau": "BUFFER_KEY_HOWITWASBUILT", "lit": "BUFFER_KEY_LITWITHIN"}.get(a.niche)
+    alias = {"bau": "BUFFER_KEY_HOWITWASBUILT", "lit": "BUFFER_KEY_LITWITHIN", "story": "Story"}.get(a.niche)
     key = os.environ.get(var) or (alias and os.environ.get(alias))
     if not key:
         raise SystemExit(f"Umgebungsvariable {var} fehlt (Ali legt sie in den Projekt-Einstellungen an).")

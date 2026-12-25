@@ -47,6 +47,17 @@ Das alte Low-Poly-3D (`v3d/`) mochte er nicht. Dieser Stil ist anders: ein Model
 | Fliesen fallen ins Muster, Kisten mit Flagge, Frachter | `tileWorld` | `ep30/worlds.js` |
 | Mensch geht mit Koffer, Flugzeug fliegt weg | `leaveWorld`, `jet` | `ep30/worlds.js` |
 | Feuerwerk über Wasser, Steg mit Zuschauern, Möwe klaut Pommes | `nightWorld` | `ep30/worlds.js` |
+| Tunnelbohrmaschine im Schnitt (Bohrkopf mit Zähnen, Pressen, Förderband, Ringe) in jeder Farbe | `tbm`, `cutHead`, `ringGeo`, `segGeo`, `ringMat` | `ep31/tunnel.js` |
+| Runde Löcher und Tunnel in Fels schneiden, ohne das Modell umzubauen | `holeMat` (Shader), `clipMat` (Schnittebene für drehende Teile) | `ep31/tunnel.js` |
+| Hochgeschwindigkeitszug, Meer mit Fischen und Seegras, Tunnelröhre | `train`, `sea`, `tube` | `ep31/tunnel.js` |
+| Meeresboden mit Schichten und zwei Maschinen, trocken oder nass (Risse, Tropfen) | `seaWorld(R,{wet})` | `ep31/worlds.js` |
+| Baustelle von oben: Tunnel biegt ab, wird mit Beton gefüllt, Kabel als Erdung | `planWorld`, `pathB(s)` | `ep31/worlds.js` |
+| Drei Röhren mit Querstollen, Bohrkopf von vorn, Laser im Tunnel | `triWorld`, `faceWorld`, `laserWorld` | `ep31/worlds.js` |
+| Schichtmodell mit welliger Tunnel-Linie und Regen auf dem Fels | `layerWorld`, `FY` | `ep31/worlds.js` |
+| Kreideküste: Becken wird verfüllt und zum Park (Schafe, Drachen, Picknick) | `hoeWorld` | `ep31/worlds.js` |
+| Wand bricht in Brocken, zwei Arbeiter geben sich die Hand, Flaggen | `breakWorld`, `flagMesh` | `ep31/worlds.js` |
+| Zugabteil mit Fenster, Koffern, Tisch | `rideWorld` | `ep31/worlds.js` |
+| Karte Ärmelkanal mit beiden Küsten | `mapWorld`, `FOLK`, `CALA` | `ep31/worlds.js` |
 | Allgemeine Helfer (Raum, Tisch, Dielen, Werkzeug, Bäume, `crew`, `place`) ohne Folge 29 | alle Exporte | `ep30/teile.js` |
 | Arbeiter mit Gelenken (Helm, Weste, Hut), Gaudí | `worker` in `props.js`, `crew`, `place`, `gaudi` | `ep29/worlds.js` |
 | Wolkenkratzer mit Stadt, Bohrpfähle, Betonmischer, Kletterschalung, Windkanal, Fassade mit Fensterputzern | `towerWorld`, `pileWorld`, `iceWorld`, `topWorld`, `windWorld`, `facadeWorld` | `ep28/worlds.js` |
@@ -148,3 +159,13 @@ Renderzeit kostet keine Tokens. Lieber 90 min rendern als ein leeres Bild. Für 
 - Überschriften über 16 Zeichen werden klein. Hook „NOBODY KNEW HOW“ passt groß.
 - Füße von Schalen und Stützen immer bis zum Boden rechnen (`PT`), nicht mit fester Höhe. Zwei Dachfüße schwebten 2 m über dem Podium und fielen erst im Vollrender auf.
 - Bewegte Teile, die einem Zähler folgen (Kranhaken, Stahlbogen), nie direkt auf den Zähler setzen. Sie springen sonst jedes zweite Bild. Lösung: eigener Takt mit weicher Fahrt.
+
+## Folge 31 (Channel Tunnel) – was neu ist
+- `ep31/tunnel.js` enthält alles rund um Tunnel (Maschine, Ringe, Löcher, Zug). Farben je Land: England orange (`UK`), Frankreich blau (`FR`). So versteht man ohne Text, wer gräbt.
+- Kamera blickt nach +z, dadurch ist **rechts im Bild = −x**. England steht deshalb auf +x (links), Frankreich auf −x (rechts), passend zur Karte.
+- Löcher per `discard` im Shader: im GLSL nie Ganzzahl mit Kommazahl vergleichen (`.toFixed(2)`). `transparent: true`, sonst zeigt der Tiefen-Durchlauf das Loch nicht. Drehende Bohrköpfe mit Schnittebene brauchen `R.localClippingEnabled = true`.
+- Biegt eine lange Maschine ab, mit ihrer **Mitte** auf die Bahn setzen, nicht mit der Spitze. Vorher prüfen, ob sie den anderen Tunnel trifft (Radius 18, Abstand 11,5).
+- Bleibt die Seite beim Standbild ohne Meldung hängen, ist es fast immer ein Syntaxfehler in `worlds.js`. `node --check` auf eine Kopie mit Endung `.mjs` zeigt ihn sofort.
+- Punktlichter in Maschinen höchstens 45, sonst werden Beton und Kreide weiß. Beim Betonieren die Lichter mit herunterfahren.
+- Ton: Aufnahmen haben oft 0,1 bis 0,5 s Stille am Anfang, dadurch kam der Schlag zu spät und kurze Klicks waren stumm. `put` in `ep31/ton.py` schneidet das jetzt weg. `tief()` spielt eine Aufnahme langsamer ab und macht daraus ein Maschinen-Grollen.
+- Stimme: Stück 1 war 5 % zu tief. Mit PSOLA (parselmouth) angehoben statt neu aufgenommen. Gemini 429 ist oft nur das Minuten-Limit, nach einer Minute geht es wieder.

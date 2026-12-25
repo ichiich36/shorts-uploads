@@ -47,3 +47,10 @@
 - Kleber statt Mörtel, Spannseile, verstellbarer Stahlbogen: concretedesignblog.com, en.wikipedia.org/wiki/Joe_Bertony
 - Säulen im März 1963 abgerissen: behindagreatproject.com. Sprengung ist nicht belegt und wird deshalb nicht behauptet.
 - 102 Mio. gegen 7 Mio. ist 14,6-fach. Im Video: „more than 14 times“.
+
+## Folge 31: Channel Tunnel (Eurotunnel)
+- 11 Bohrmaschinen, drei Tunnel (zwei mit 7,6 m, einer mit 4,8 m), 37,9 km unter dem Meer, Kreidemergel, Abraum wurde zu Samphire Hoe (30 ha), Sondierbohrung 30.10.1990, Durchbruch 1.12.1990 (Graham Fagg, Philippe Cozette), vergrabene Maschinen dienen als elektrische Erdung: en.wikipedia.org/wiki/Channel_Tunnel
+- 6 britische und 5 französische Maschinen, Abweichung 358 mm seitlich (14 Zoll) und 58 mm in der Höhe: ice.org.uk (The Channel Tunnel)
+- Sondierbohrung bei rund 100 m Abstand, britische Maschine bog rechts ab und wurde einbetoniert, französischer Schild zerlegt, Rest mit Presslufthämmern: batisseurs-tunnel.com/?p=3845
+- 6 vergraben, 5 zerlegt: dailygeekshow.com. Laser als Führung, rund 5 Mio. m³ Abraum: discoveryuk.com
+- Vereinfacht: Abstände, Schichtdicken, Kurvenradius und die Lücke von 14 Zoll sind gestaucht. Das Handy mit „NO SIGNAL“ ist ein Gag. 35 Minuten Fahrzeit: leshuttle.com („35 minutes to destination“).
