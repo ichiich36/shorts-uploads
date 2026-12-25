@@ -5,7 +5,7 @@
 
 | Was | Fest |
 |---|---|
-| Gus | roter kleiner Wagen mit großen glänzenden Augen, rosa Bäckchen, zwei kleinen Milchzähnen nur bei offenem Mund (Alis Wahl 25.12., große Zähne wirkten gruselig), Kennzeichen GUS (`figuren.js`). Trocken, stolz, gierig, immer unschuldig |
+| Gus | roter kleiner Wagen mit großen glänzenden Augen, Wangen in Wagenfarbe (Ali 26.12.: keine hellen oder rosa Bäckchen), zwei kleinen Milchzähnen nur bei offenem Mund (Alis Wahl 25.12., große Zähne wirkten gruselig), Kennzeichen GUS (`figuren.js`). Trocken, stolz, gierig, immer unschuldig |
 | Dave | Besitzer, Halbglatze, Schnauzbart, türkises Hemd, nachts Schlafmütze. Keine Ähnlichkeit mit bekannten Figuren |
 | **Stimme Gus** | **Stimme 4, von Ali am 25.12. gewählt:** Gemini TTS Puck (Modell 3.8), jamaikanischer Akzent, schnell und empört, die ganze Folge an einem Stück gesprochen (`probe.py`, kurze Regie wie `[Jamaican accent, excited, fast]`), danach wie ein Tonband 1,17-mal schneller (`schnitt.py`). Kein Hochpitchen, das klang künstlich. Der Witz kommt aus Gus' Charakter, nie über Jamaika, Jamaikaner oder Hautfarben. **Am Ende jeder Aufnahme ist ein lautes Rauschen, immer wegschneiden** |
 | Stimme Dave und alle anderen | normales amerikanisches Englisch, Dave = Umbriel |
