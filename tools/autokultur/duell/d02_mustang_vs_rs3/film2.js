@@ -4,8 +4,8 @@ const W = 1080, H = 1920, gl = document.createElement('canvas'); gl.width = W; g
 const R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true }); R.setSize(W, H, false);
 const out = document.getElementById('out'), X = out.getContext('2d'); await document.fonts.load('80px AB');
 const Z = await (await fetch('zeiten.json')).json(), ST = Z.starts, END = Z.dur, BLAU = 0x0b3f9e, GELB = 0xf2ae00, FARBE = { A: 'rgba(14,58,160,.93)', B: 'rgba(250,190,22,.96)' };
-const FA = { hip: [-1.74, .58, -.39], wheel: [-1.33, .98, -.39], r: .178, tilt: .411, scale: .74, lean: -.34, feet: { R: { p: [-.98, .42, -.30], pitch: .7 }, L: { p: [-1.02, .42, -.48], pitch: .6 } } };
-const FB = { hip: [-1.50, .58, -.37], wheel: [-1.12, .97, -.37], r: .175, tilt: .411, scale: .76, lean: -.28, feet: { R: { p: [-.74, .42, -.28], pitch: .7 }, L: { p: [-.78, .42, -.46], pitch: .6 } } };
+const FA = { hip: [-1.74, .63, -.39], wheel: [-1.33, .98, -.39], r: .178, tilt: .411, scale: .74, lean: -.34, feet: { R: { p: [-.98, .42, -.30], pitch: .7 }, L: { p: [-1.02, .42, -.48], pitch: .6 } } };
+const FB = { hip: [-1.50, .62, -.37], wheel: [-1.12, .97, -.37], r: .175, tilt: .411, scale: .76, lean: -.28, feet: { R: { p: [-.74, .42, -.28], pitch: .7 }, L: { p: [-.78, .42, -.46], pitch: .6 } } };
 let STU, TUN, A, B; const cam = new THREE.PerspectiveCamera(30, W / H, .05, 400), N = window.subs ?? 5;
 async function wagen(name, cx, tr, r, lack, dach, wer, F, l) { const g = await tunnelAuto(name, tLacke(lack, dach), cx, tr, r), d = wer({ scale: F.scale }), k = new THREE.Group(); k.position.x = cx; k.add(d.group); g.userData.body.add(k); Object.assign(g.userData, { dummy: d, F, l }); TUN.userData.wagen.add(g); return g; }
 async function ort(o) { if (o === 'stu' && !STU) { STU = await studio2(R, '/licht/'); STU.add(await studioAuto('mustang_gt', lacke(BLAU, BLAU), 1.45, -2.35, -48, '/licht/'), await studioAuto('rs3', lacke(GELB, GELB), 1.265, 2.35, 228, '/licht/')); }
