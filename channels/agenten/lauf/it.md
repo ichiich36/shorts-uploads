@@ -12,7 +12,7 @@ Stand: 25.12.2026 20:35 Berlin
 
 **Duell 3 rendert gerade neu in 1440x2560** (Thread „Auto-Duell 3 bauen“). Fehlt es morgen in der Warteschlange: `videos/Duel_03_AMG_A_35_vs_Golf_R.mp4` (1080p, geprüft) mit `hochskalieren.py` hochrechnen und einplanen.
 
-**Stimme von Gus offen (Ali 25.12. 22:01):** hochgepitchte Stimme abgelehnt („künstlich, nicht lustig“). Sechs neue Proben liegen in /mnt/project-files/auto-kultur/gus/stimmproben (`zuordnung.txt`), aufgenommen mit `tools/autokultur/gus/probe.py`, gestrafft mit `straff.py`. Nach Alis Wahl Folge 1, 2 (`f02`) und 3 (`f03`) neu vertonen und rendern, Folge 1 bis 27.12. 17:07 in den Posts tauschen. Gus 02 ist für den 28.12. gedacht, Gus 03 für den 29.12.
+**Stimme von Gus:** Ali hat am 25.12. Probe 4 gewählt (Puck, siehe Handbuch). Folge 1, 2 und 3 rendern damit neu. Folge 1 muss bis 27.12. 17:07 in den drei Posts getauscht sein, sonst läuft die abgelehnte Stimme. Gus 02 ist für den 28.12. gedacht, Gus 03 für den 29.12.
 
 ## Von Ali (gilt weiter)
 - 25.12. 20:20: Gus' Stimme jamaikanisch, „das ist ja der Witz. Die anderen können so bleiben.“

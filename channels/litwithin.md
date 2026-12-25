@@ -7,7 +7,7 @@
 |---|---|
 | Gus | roter kleiner Wagen mit Kulleraugen, Zähnen, Kennzeichen GUS (`figuren.js`). Trocken, stolz, gierig, immer unschuldig |
 | Dave | Besitzer, Halbglatze, Schnauzbart, türkises Hemd, nachts Schlafmütze. Keine Ähnlichkeit mit bekannten Figuren |
-| **Stimme Gus** | **starker jamaikanischer Akzent (Ali 25.12.: „Das ist ja der Witz“)**, Text in leichtem Patois („Mi owner seh“, „Just a likkle sip“), aber für alle verständlich. Gemini TTS, Stimme Algenib, danach 6 Halbtöne höher (Ali 25.12., macht `schnitt.py`), vor jeder Zeile `[thick Jamaican accent, …]`. Der Witz kommt aus Gus' Charakter, nie über Jamaika oder Jamaikaner |
+| **Stimme Gus** | **Stimme 4, von Ali am 25.12. gewählt:** Gemini TTS Puck (Modell 3.8), jamaikanischer Akzent, schnell und empört, die ganze Folge an einem Stück gesprochen (`probe.py`, kurze Regie wie `[Jamaican accent, excited, fast]`), danach wie ein Tonband 1,17-mal schneller (`schnitt.py`). Kein Hochpitchen, das klang künstlich. Der Witz kommt aus Gus' Charakter, nie über Jamaika, Jamaikaner oder Hautfarben. **Am Ende jeder Aufnahme ist ein lautes Rauschen, immer wegschneiden** |
 | Stimme Dave und alle anderen | normales amerikanisches Englisch, Dave = Umbriel |
 | Ablauf | 35 bis 40 s: Problem in Satz 1 · Übertreibung · heimlicher Plan · fast erwischt · trockene Ausrede · Knall · letzter Satz als Pointe |
 | Sätze | sehr kurz, ein Gedanke pro Satz, stumme Blicke stehen lassen |

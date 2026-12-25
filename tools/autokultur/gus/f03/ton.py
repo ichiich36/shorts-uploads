@@ -18,7 +18,7 @@ whoosh = lambda d=.32: fil(rau(d), [500, 4200], 'band') * np.sin(np.pi * tt(d) /
 def motor(d, f, g=1.): p = np.cumsum(np.interp(tt(d), np.linspace(0, d, len(f)), f)) / SR; x = sum(np.sin(2 * np.pi * p * k) / k ** .7 * (1 if k % 2 else .6) for k in range(1, 9)); return np.tanh(fil(x * (1 + .5 * np.sin(np.pi * p)), 900) * .8) * env(d, .05, .12) * g
 schlag = lambda: np.tanh(2 * (sin([110, 55, 42], .7) * np.exp(-tt(.7) * 6) + .3 * fil(rau(.7), 700) * np.exp(-tt(.7) * 22)))
 glock = lambda f, d=.6, k=7: (sin(f, d) + .4 * sin(f * 2.76, d) * np.exp(-tt(d) * 16)) * np.exp(-tt(d) * k)
-HATSCHI = e(6) + .30; RUSS = HATSCHI + .62; WEG = e(9) + .02; FAHRT = e(16) + .22; MORGEN = a(17) - .16
+HATSCHI = e(6) + .30; RUSS = HATSCHI + .62; WEG = e(9) + .02; FAHRT = e(16) + .85; MORGEN = a(17) - .16
 kling = lambda s, g=.09, L=(1047, 1568, 2093): [put(fx, glock(m, 1.0, 4), s + i * .07, g) for i, m in enumerate(L)]
 schritte = lambda s, n=4, f=500: [put(fx, fil(rau(.08), f) * np.exp(-tt(.08) * 45), s + i * .2, .26) for i in range(n)]
 klapper = lambda s, d: [put(fx, glock(500 + 900 * rng.random(), .08, 45), s + q, .10) for q in np.arange(0, d, .055)]
@@ -35,13 +35,13 @@ put(fx, np.tanh(3 * fil(rau(.55), [250, 3200], 'band')) * np.exp(-tt(.55) * 7), 
 for q in (.50, .74): put(fx, glock(1200, .12, 30), RUSS + q, .12)
 put(fx, plopp(240), RUSS + .05, .35)
 put(fx, glock(1319, .9, 4), a(7) - .30, .12); put(fx, glock(1047, .9, 4), a(7) - .12, .10); schritte(a(7) + .02, 4, 380)
-put(fx, motor(.7, [80, 130, 200]), a(9) + 1.0, .10); put(fx, motor(1.1, [180, 420, 330, 460, 300]) * np.linspace(1, .15, int(SR * 1.1)), WEG, .26); put(fx, fil(sin([1500, 1100, 1300], .4) + .4 * rau(.4), [900, 3000], 'band') * env(.4, .02, .2), WEG, .13); put(fx, whoosh(.5), WEG + .1, .25)
+put(fx, motor(.7, [80, 130, 200]), a(9) + .80, .10); put(fx, motor(1.1, [180, 420, 330, 460, 300]) * np.linspace(1, .15, int(SR * 1.1)), WEG, .26); put(fx, fil(sin([1500, 1100, 1300], .4) + .4 * rau(.4), [900, 3000], 'band') * env(.4, .02, .2), WEG, .13); put(fx, whoosh(.5), WEG + .1, .25)
 for q in (1.05, 1.32): put(fx, glock(1200, .12, 30), WEG + q, .08)
 put(fx, sin([110, 104], 1.0) * env(1.0, .05, .6) + .5 * sin([165, 156], 1.0) * env(1.0, .05, .6), a(10) - .10, .10); schritte(a(10) + .05, 4, 700); kling(a(11) - .06, .05)
 x = a(12) - .06; klapper(x, 1.05); put(fx, motor(1.1, [90, 260, 80, 300, 90]), x, .14); put(fx, sin([200, 900, 300, 1000, 250], 1.05) * env(1.05, .05, .1), x + 1.13, .07); put(fx, boing(240, .8), x + 1.14, .22); put(fx, glock(700, .4, 12), x + 2.40, .20); put(fx, boing(120, .6), x + 2.52, .25)
 for i in range(3): put(fx, plopp(260 - 40 * i), x + 2.62 + i * .28, .30 - .07 * i)
 kling(a(13) - .05, .06, (1319, 1568, 2093)); put(fx, whoosh(.25), a(14) + .45, .14); put(fx, fil(rau(.12), 3000, 'high') * env(.12, .01, .08), a(14) + .60, .10)
-put(fx, glock(2093, 1.0, 4), a(15) - .02, .16); put(fx, glock(2637, 1.0, 4), a(15) + .10, .16); put(fx, fil(rau(.10), 2500, 'high') * env(.10, .005, .08), a(15) - .02, .10); put(fx, schlag(), a(16) + .50, .60)
+put(fx, glock(2093, 1.0, 4), a(15) - .02, .16); put(fx, glock(2637, 1.0, 4), a(15) + .10, .16); put(fx, fil(rau(.10), 2500, 'high') * env(.10, .005, .08), a(15) - .02, .10); put(fx, schlag(), a(16) + .44, .60)
 d = MORGEN - FAHRT; put(fx, motor(d, [95, 130, 110, 140, 120]) * env(d, .1, .3), FAHRT, .09)
 for q in (.35, .60): put(fx, (sin(415, .18) + sin(523, .18)) * env(.18, .01, .04), FAHRT + q, .06)
 put(fx, plopp(380), a(17) + .16, .20); put(fx, boing(150, .4), a(18) - .22, .10); put(fx, glock(2093, .8, 5), e(18) + .45, .10); put(fx, plopp(500), e(18) + .45, .2)

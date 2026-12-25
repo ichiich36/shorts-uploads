@@ -27,7 +27,7 @@ put(fx, boing(150), .02, .20); put(fx, motor(.5, [70, 95, 60]), a(0) - .10, .05)
 for i, m in enumerate((1319, 1568, 2093, 2637)): put(fx, glock(m, 1.2, 4), a(1) + .55 + i * .06, .08)
 put(fx, sin([240, 190], .5) * env(.5, .1, .3), a(2) - .25, .05); grillen(e(2) + .12, a(4) - .1, .07)
 put(fx, schlag()[:9000] * env(9000 / SR, .001, .1), a(3) - .55, .22); put(fx, plopp(300), a(3) - .53, .25)
-for i in range(5): put(fx, fil(rau(.09), [900, 3800], 'band') * env(.09, .03, .04), a(4) + .84 + i * .125, .12)
+for i in range(5): put(fx, fil(rau(.09), [900, 3800], 'band') * env(.09, .03, .04), a(4) + .70 + i * .125, .12)
 put(fx, whoosh(), a(5) - .22, .20); put(fx, schlag(), a(5) + .40, .42); put(fx, sin([330, 180], .5) * env(.5, .05, .3), a(6) - .15, .06)
 # Nacht: Schritte, Graben, Traenen
 grillen(a(7) - .1, a(14) - .7, .028)
