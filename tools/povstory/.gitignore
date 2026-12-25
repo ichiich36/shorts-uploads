@@ -1,4 +1,5 @@
 figuren/modelle/
 ton/roh/
 ton/*.npz
+ton/roh_mix.wav
 figuren/__pycache__/

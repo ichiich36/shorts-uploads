@@ -31,7 +31,7 @@ for i in range(4): put(fx, fil(rau(.12), 260) * np.exp(-tt(.12) * 34) * 2.2 + fi
 for i in range(6): put(fx, fil(rau(.10), 300) * np.exp(-tt(.10) * 40) * 2.2, 35.8 + i * .27, .20)
 for i in range(5): put(fx, fil(rau(.10), [700, 3800], 'band') * np.exp(-tt(.10) * 30), 37.35 + i * .25, .10)   # Schnee
 # Lichtflackern, Gong, Tueren, Warnton, Wind
-x = (np.sign(sin(100, 2.2)) * .25 + rau(2.2) * .12) * (np.sin(tt(2.2) * 37) + np.sin(tt(2.2) * 23) < -.0); put(fx, fil(x, 2600), 28.1, .10)
+for a in (26.42, 27.35, 28.35, 29.25, 29.95): x = (np.sign(sin(100, .34)) * .25 + rau(.34) * .12) * env(.34, .02, .12); put(fx, fil(x, 2600), a - .17, .11)
 for f, d in ((659.3, 0), (523.3, .42)): put(fx, (sin(f, 1.2) + .3 * sin(2 * f, 1.2)) * np.exp(-tt(1.2) * 3.6), 28.62 + d, .10); 
 put(fx, (sin(523.3, .9) + .3 * sin(1046.6, .9)) * np.exp(-tt(.9) * 5), 54.02, .09)
 zisch = lambda d: fil(rau(d), 1800, 'high') * env(d, .04, d * .7); put(fx, zisch(.9), 36.8, .13); put(fx, zisch(1.1), 54.6, .10); put(fx, fil(rau(.3), 240) * np.exp(-tt(.3) * 16) * 2, 37.38, .3)
