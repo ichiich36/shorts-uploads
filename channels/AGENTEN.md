@@ -10,7 +10,7 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 | Flugzeug | cyan | AeroPulse – How Planes Work | täglich 18:17 | Repo fly: HANDBUCH.md |
 | Tech | lila | Autovergleiche früher gegen heute (ab 22.12.) | täglich 17:00 | channels/tech.md |
 | Body | pink | How Your Body Works (Tiny Tales) | täglich 19:31 | channels/body.md |
-| IT | grün | Lit Within (HD-Pixel-Look) | täglich 17:07 | channels/litwithin.md |
+| IT | grün | Lit Within (Gus, 3D-Zeichentrick) | täglich 17:07 | channels/litwithin.md |
 
 ## Frische Läufe (ab 23.12.2026)
 Bau, Autos, Body, IT, Flugzeug und die Post-Kontrolle starten jeden Tag in einem neuen Thread und lesen ihren Stand aus `channels/agenten/lauf/`. Nachrichten für diese Läufe dort eintragen, nicht in den alten Thread schreiben (Regeln: `channels/agenten/lauf/README.md`).
@@ -38,7 +38,7 @@ In shorts-videos nur fertige Videos, nie Code, Texte oder Schlüssel; nichts lö
 | Flugzeug | Tagesstil 3D (v3d/part14) | Repo fly: HANDBUCH.md oben, v3d/ANLEITUNG.md |
 | Tech | Ab 22.12. nur noch Autovergleiche (wie Land Cruiser 1960 vs. heute, 3D, Motor-Nahaufnahmen detaillierter) | channels/tech.md, tools/cars_compare/README.md |
 | Body | 3D, aufgeschnittene Organe ohne Menschen (Vorlage Teil 21, tools/body_zahn) | channels/body.md oben |
-| IT | HD-Pixel wie IT 10 „RAM voll“ | channels/litwithin.md oben, tools/itchannel/hd/README.md |
+| IT | Gus 01 „Gas-Diät“ | channels/litwithin.md, tools/autokultur/gus/README.md |
 
 ## Aufgaben (gleich für alle Agenten)
 Alle aktiv seit Ali 17.12.2026 („übernimm alle Aufgaben“):

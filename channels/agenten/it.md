@@ -1,4 +1,4 @@
-# Agent litwithin – Arbeitsblatt (Auto-Duelle, seit 25.12.2026)
+# Agent litwithin – Arbeitsblatt (Gus, seit 25.12.2026)
 
 Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei von main.
 
@@ -6,8 +6,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 **Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
 
 ## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
-- Duelle: Motorklang fehlt noch (keine freie Aufnahme gefunden).
-- Duell 3: Felswand am Bergpass zieht stellenweise senkrechte Schlieren, Räder lenken in der Kurve nicht sichtbar ein.
+- (keine)
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
@@ -21,18 +20,18 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 - Auswertung nach 2 Wochen (ab 03.01.2027): bessere Variante wird Standard, dann neuer Test.
 
 ## Ideen-Vorrat (Ziel: immer 10, beste oben)
-Paarung, Art, Ort. Vorher im ADAC-Katalog prüfen, ob beide noch neu bestellbar sind und wie der Preis steht. Vorhandene Modelle in Klammern.
-- [x] Mercedes G 450 d gegen Toyota Land Cruiser – gleiche Klasse – Canyon (Duell 1)
-- [x] Ford Mustang GT gegen Audi RS 3 – gleicher Preis – Tunnel (Duell 2)
-- [x] VW Golf R gegen Mercedes-AMG A 35 – gleiche Klasse – verschneiter Bergpass (Duell 3)
-- [ ] VW Golf GTI gegen Honda Civic Type R oder Hyundai i30 N – gleiche Klasse – Landstraße im Sommer (Golf R als Grundlage, `kompakt.py`)
-- [ ] Land Rover Defender gegen Mercedes G-Klasse oder Land Cruiser – gleiche Klasse – Canyon/Wald (G und Land Cruiser vorhanden)
-- [ ] BMW 3er (G50) gegen Mercedes C-Klasse Facelift – gleiche Klasse – Landstraße (beide neu bauen)
-- [ ] Mini Cooper JCW gegen Abarth 600e oder VW Polo GTI – gleicher Preis – Landstraße (Mini vorhanden, prüfen)
-- [ ] BMW M2 gegen Porsche 718/911 oder Mustang Dark Horse – gleicher Preis – Tunnel
-- [ ] Tesla Model Y gegen VW ID.4/ID. Tiguan – gleiche Klasse – Landstraße
-- [ ] Porsche 911 gegen Corvette C8 – gleiche Klasse – Tunnel
-- [ ] Ford Ranger Raptor gegen Toyota Hilux – gleiche Klasse – Canyon
+Folgen mit Gus. Handbuch `channels/litwithin.md`. Vor dem Bauen prüfen: Problem in Satz 1, eine Lüge, ein Knall, letzter Satz als Pointe.
+- [x] Gas-Diät: ein Tropfen Benzin, nachts zur Tankstelle, „Tire pressure.“ (Folge 1)
+- [ ] Der Neue: in der Garage steht plötzlich ein leises Elektroauto, Gus hält es für tot und will es begraben
+- [ ] Waschanlage: Gus hat Angst, tut mutig, kommt rosa und flauschig wieder heraus
+- [ ] TÜV-Tag: die Warnlampe leuchtet, Gus klebt sie zu und schwitzt Öl
+- [ ] Der Strafzettel: Gus parkt sich nachts selbst um und erklärt Dave drei Strafzettel
+- [ ] Navi: die Stimme im Navi widerspricht ihm, am Ende stehen beide im See
+- [ ] Winterreifen: Gus findet neue Schuhe peinlich, bis er den ersten Hügel hinunterrutscht
+- [ ] Zu verkaufen: Dave stellt ein Schild auf, Gus vergrault jeden Käufer
+- [ ] Der Anhänger: Gus soll ziehen und verliert unterwegs unauffällig alles
+- [ ] Hupen-Streit: nachts mit der Alarmanlage des Nachbarn
+- [ ] Drive-in: Gus bestellt für sich selbst
 
 ## Wochen-Erkenntnisse (neueste oben)
 - 20.12.2026: YouTube ~2.740 Views, Instagram ~830. Top YT: alte Motivations-Shorts „Two kinds of pain“ (1.288) und „Monday never comes“ (815); bestes Tech-Video: Browser lädt Seite (249). IG-Top: Passwörter (165). Flop: HTTPS (TikTok 2 s Wiedergabe), URL (IG 22).
