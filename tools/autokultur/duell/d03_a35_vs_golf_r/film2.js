@@ -18,9 +18,9 @@ const S = [
   { ort: 'stu', head: 'PRICE', data: ['€60,208', '€56,155', 'B'], f: u => u < .5 ? mix([-4.9, -9.2, 1.1, -1.0, 0, 1.45, 50], [-3.2, -9.0, 1.25, -1.2, 0, 1.4, 50], u * 2) : mix([3.4, -9.0, 1.25, 1.3, 0, 1.4, 50], [5.0, -9.0, 1.1, 1.2, 0, 1.4, 50], u * 2 - 1) },
   { ort: 'stu', head: 'POWER', data: ['306 HP', '333 HP', 'B'], sub: ['+ mild hybrid boost', '2.0-liter turbo'], f: u => u < .55 ? mix([.4, -6.9, .7, -1.35, -.6, .95, 48], [-.8, -6.7, .8, -1.55, -.6, .92, 48], u / .55) : mix([-.2, -6.9, .75, 1.5, -.6, .95, 48], [1.0, -6.7, .85, 1.6, -.6, .92, 48], (u - .55) / .45) },
   { ort: 'pas', head: '0–100 KM/H', data: ['4.7 s', '4.6 s', 'B'], d0: 14, v: [5, 24], f: u => ({ a: [.3, 1.75], b: [.3 + 1.1 * u * u, -1.75], k: [.6 + .4 * u, 1.75, -.15 + .15 * u, 20 - 30 * sm(u), 4.5, 13.3, 48] }) },
-  { ort: 'pas', head: 'WEIGHT', data: ['1,645 kg', '1,548 kg', 'B'], d0: 104, v: [20, 20], f: u => ({ a: [-1.2, 1.75], b: [.9 + .5 * u, -1.75], k: [.3, 1.65, -.25 - .25 * u, -24 + 34 * u, 4, 12.4, 48] }) },
+  { ort: 'pas', head: 'WEIGHT', data: ['1,645 kg', '1,548 kg', 'B'], d0: 104, v: [20, 20], f: u => ({ a: [-1.2, 1.75], b: [.9 + .5 * u, -1.75], k: [.3, 1.65, -.22 - .04 * u, -24 + 34 * u, 4, 12.9, 48] }) },
   { ort: 'pas', head: 'TRUNK', data: ['350 L', '341 L', 'A'], d0: 30, v: [18, 18], f: u => ({ a: [-.4, -1.75], b: [-.4 - .5 * u, 1.75], k: [-.4, 1.75, .05, 191 - 18 * u, 7, 13, 49] }) },
-  { ort: 'pas', head: 'PRICE DIFFERENCE', data: ['', '–€4,053', 'B'], d0: 60, v: [21, 21], f: u => ({ a: [-6.4, 1.75], b: [.8, -1.75], k: [.5, 1.55, -.75 - .35 * u, -14 + 24 * u, 4, 10.6, 48] }) },
+  { ort: 'pas', head: 'PRICE DIFFERENCE', data: ['', '–€4,053', 'B'], d0: 60, v: [21, 21], f: u => ({ a: [-6.4, 1.75], b: [.8, -1.75], k: [.5, 1.55, -.75 - .12 * u, -14 + 24 * u, 4, 10.6, 48] }) },
   { ort: 'stu', head: 'WHO WINS FOR YOU?', f: u => mix([.7, -14.0, 1.3, 0, 0, 2.2, 52], [-.6, -15.0, 1.1, 0, 0, 2.35, 52], u) },
 ];
 function stelle(g, x, z, t, dist, k) { const U = g.userData; g.position.set(x, -.021, z); U.body.position.y = Math.sin(t * 13 + z) * .003; U.body.rotation.x = Math.sin(t * 2.3 + z) * .005; U.body.rotation.z = U.nick ?? 0; for (const w in U.wheels) U.wheels[w].userData.spin.rotation.z = -(dist + x) / U.R; U.dummy.drive(t + z, { ...U.F, steer: Math.sin(t * .9 + z) * .06 }); autos.value[k].set(x, z, U.l, .88); }

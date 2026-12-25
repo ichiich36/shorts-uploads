@@ -9,7 +9,7 @@
 | Zahlen | ADAC-Autokatalog (Herstellerangaben, Deutschland), Preise in Euro, alles in `fakten.md` der Folge mit Quelle. Aktuelles Modelljahr prüfen |
 | Ablauf | 8 Sätze, 50–55 s: Vorstellung · Preis · Leistung (Studio) · 3 Werte und Pointe (Fahrt) · Frage an die Zuschauer (Studio) |
 | Studio | dunkler, matter Raum, große Lichtdecke sichtbar im Bild, glänzender Lack, Autos stehen sich gegenüber (`studio2.js`) |
-| Fahrt | Geländewagen: Canyon mit Furt (`canyon2.js`), Sportwagen: Tunnel (`tunnel2.js`). Ideen: Landstraße im Abendlicht (Alis Bild), Wald, Schnee |
+| Fahrt | Geländewagen: Canyon mit Furt (`canyon2.js`), Sportwagen: Tunnel (`tunnel2.js`). Winter: Bergpass im Schnee (`pass.js`, Duell 3). Ideen: Landstraße im Abendlicht (Alis Bild), Wald |
 | Fahrer | Dummies im Wechsel: Iron Man, Batman, Superman, normale (`cars_compare/dummy*.js`) |
 | Stimme | **Probe 16** = Supertonic 3, Stimme M5, Tempo 1.1 (`duell/stimme.py`), lokal, ohne Limit, ohne Atemgeräusche |
 | Ton | Musik leise unter der Stimme, Whoosh am Schnitt, −14 LUFS (`duell/ton.py`) |
