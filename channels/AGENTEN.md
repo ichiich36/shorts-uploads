@@ -15,6 +15,8 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 ## Frische Läufe (ab 23.12.2026)
 Bau, Autos, Body, IT, Flugzeug und die Post-Kontrolle starten jeden Tag in einem neuen Thread und lesen ihren Stand aus `channels/agenten/lauf/`. Nachrichten für diese Läufe dort eintragen, nicht in den alten Thread schreiben (Regeln: `channels/agenten/lauf/README.md`).
 
+**Startzeiten ab 26.12.2026** (Ali 25.12.: früh anfangen, viel Renderzeit, Vorrat; Regeln in QUALITAET.md Punkt 12): Tech 07:41, Autos 08:11, Body 09:37, Flugzeug 10:47, IT 11:53, Bau 13:11. Die Postzeiten in der Tabelle oben bleiben die Zieltermine in Buffer.
+
 ### Sparsam arbeiten (Ali 23.12.2026: weniger Verbrauch, gleiche Qualität)
 Jeder einzelne Schritt liest den ganzen bisherigen Verlauf neu. Gespart wird bei Schritten und Textausgaben, nie an Code für Modelle und Szenen, an Prüfrunden, Details oder Renderzeit (QUALITAET.md Punkt 9, Ali 23.12.: „rendern, rendern, rendern, und schreiben und coden damit es gut aussieht“).
 - Zusammengehörige Befehle in einem Aufruf bündeln, alle Pflichtdateien am Anfang auf einmal lesen und danach nicht noch einmal.
@@ -24,7 +26,7 @@ Jeder einzelne Schritt liest den ganzen bisherigen Verlauf neu. Gespart wird bei
 
 ## Videos für Buffer (ab 22.12.2026, Ali: „Extra-Repo nur für Videos“)
 shorts-uploads wird nach dem 27.12. privat, Buffer lädt aus dem öffentlichen Repo `ichiich36/shorts-videos`. Ablauf bleibt: Video nach `videos/` auf main,
-dann `tools/upload/buffer_post.py` mit der gewohnten shorts-uploads-Adresse; es kopiert das Video nach shorts-videos und schreibt die Adresse um. Am Ende frischt es die Agenten-Seite auf (Zeile „Agenten-Seite: ok“), dafür ist nichts weiter zu tun. Wer Posts ohne `buffer_post.py` oder `buffer_swap_video.py` ändert, ruft danach `python3 tools/agenten/seite/build.py --live` auf.
+vorher **immer** `tools/upload/hochskalieren.py` (alle Kanäle 1440×2560, QUALITAET.md Punkt 13), dann `tools/upload/buffer_post.py` mit der gewohnten shorts-uploads-Adresse; es kopiert das Video nach shorts-videos und schreibt die Adresse um. Am Ende frischt es die Agenten-Seite auf (Zeile „Agenten-Seite: ok“), dafür ist nichts weiter zu tun. Wer Posts ohne `buffer_post.py` oder `buffer_swap_video.py` ändert, ruft danach `python3 tools/agenten/seite/build.py --live` auf.
 Einmal pro Thread: `add_repo(owner="ichiich36", repo="shorts-videos", access="push")`. „Raw-URL prüfen“ (200, Größe) macht das Skript selbst.
 In shorts-videos nur fertige Videos, nie Code, Texte oder Schlüssel; nichts löschen, was noch eingeplant ist.
 

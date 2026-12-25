@@ -2,7 +2,7 @@
 
 > **Rendern ist das A und O (Ali 23.12.2026 23:03):** „lass dir einfach fürs rendern mehr zeit … schreib da mehr rein und code mehr und rendere länger … rendern, rendern, rendern, und schreiben und coden damit es gut aussieht.“ Mehr Code in Modelle, Material, Licht und Szenen stecken und länger rendern. Ablauf: `channels/agenten/QUALITAET.md` Punkt 9.
 
-> **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf auch 2 Stunden dauern. Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
+> **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf 3 bis 5 Stunden dauern (QUALITAET.md Punkt 12). Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
 
 > **Einstellungen (Videos pro Tag, Uhrzeit, an/aus): `PLAN_EINSTELLUNGEN.md` im Repo-Hauptordner, gilt vor jeder Angabe zum Rhythmus unten.**
 
@@ -25,7 +25,7 @@ Diese Datei und `tools/cars_look/README.md` reichen für einen kompletten Lauf. 
 - Konto dmax04105@gmail.com. Englisch, professionell, keine Gags im Sprechertext. Serie, jede Folge alleine verständlich.
 - Rhythmus: **täglich** 18:38 Berlin (geplante Aufgabe „Autos“, Ali 11.12.: jeder Kanal postet jeden Tag). Genau 1 Teil pro Tag.
 - Stimme: **Gemini TTS, Stimme Puck**, Modell `gemini-3.8-flash-tts` (Kontingent leer → `gemini-3.1-flash-tts-preview`), Key `GEMINI_KEY_ATUO_DMAX` (nie ausgeben). **Ab Teil 28 in 2 Blöcken aufnehmen** (je höchstens 35 s, Schnitt am Satzende, Pegel angleichen, 0,6 s Pause; Funktionen `teile` und `putzen` aus `tools/cars_compare/stimme_gemini.py`), sonst klingt die Stimme zum Schluss atemlos (Ali 23.12.). Danach muss `tools/cars_compare/stimme_verlauf.py <voice.wav>` „gleichmaessig“ melden, und mindestens alle 5 s braucht es eine Satzpause ab 0,25 s. Max. 2 Aufrufe pro Video. ElevenLabs/Todd nicht mehr benutzen.
-- Datei: `videos/HowCarsWork_PartN_<Topic>.mp4`, 1080x1920, 30 fps, 65–70 s (TikTok zahlt nur > 1 min).
+- Datei: `videos/HowCarsWork_PartN_<Topic>.mp4`, gestaltet auf 1080x1920, gepostet in 1440x2560, 30 fps, 65–70 s (TikTok zahlt nur > 1 min). **Vor dem Einplanen immer `tools/upload/hochskalieren.py` (1440×2560, QUALITAET.md Punkt 13).**
 
 ## Serienplan
 Teile 1 bis 29 sind gebaut und gepostet oder eingeplant, nichts davon nochmal bauen: 1 Engine · 2 Manual gearbox · 3 Automatic · 4 Differential · 5 Brakes · 6 Steering · 7 Suspension · 8 Turbocharger · 9 Electric motor · 10 EV battery · 11 ABS · 12 Airbags · 13 Cooling system · 14 Fuel injection · 15 Hybrid · 16 entfällt (Thema = 23) · 17 Engine oil · 18 Why cars stall · 19 Fogged windows · 20 Pulls to one side · 21 ESP · 22 Hydroplaning · 23 Brake squeal · 24 Won't start in the cold · 25 Tire light in winter · 26 Winter tires · 27 Windshield fog · 28 Yellow headlights · 29 Warm up in winter

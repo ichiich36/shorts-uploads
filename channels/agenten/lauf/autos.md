@@ -27,6 +27,6 @@ Stand: 25.12.2026 13:59 Berlin (Buffer geprüft)
 - Gemini hängt oft Rauschen oder einen kurzen Knacks ans Blockende: `strip_tail`, danach `rauschen_pruefen.py`.
 - Rendern mit 3 Workern, 1.905 Bilder dauern 45 bis 75 min. Schon währenddessen fertige Shots mit Untertiteln ansehen (`python3 render.py stills <Sekunden>`). Schilder nur bis y = 900 im Raster setzen.
 - Einzelne Shots nachrendern: in einen eigenen Ordner, dann über die alten Bilder kopieren.
-- Über 50 MB: mit `-crf 20 -maxrate 9M -bufsize 18M` neu kodieren.
+- Dateigröße: nicht mehr selbst kleinrechnen, Vor dem Einplanen immer `tools/upload/hochskalieren.py` (1440×2560, QUALITAET.md Punkt 13).
 - Wörter, die mehrfach vorkommen, in shots.js mit Nummer ansprechen: `w('E','and',2)`.
 - Neue Fallen (Röntgenblick, Schnee, Pedal): „Lehren aus Teil 29“ in `tools/cars_look/README.md`.

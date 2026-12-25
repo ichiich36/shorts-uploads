@@ -2,7 +2,7 @@
 
 > **Rendern ist das A und O (Ali 23.12.2026 23:03):** „lass dir einfach fürs rendern mehr zeit … schreib da mehr rein und code mehr und rendere länger … rendern, rendern, rendern, und schreiben und coden damit es gut aussieht.“ Mehr Code in Modelle, Material, Licht und Szenen stecken und länger rendern. Ablauf: `channels/agenten/QUALITAET.md` Punkt 9.
 
-> **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf auch 2 Stunden dauern. Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
+> **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf 3 bis 5 Stunden dauern (QUALITAET.md Punkt 12). Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
 
 - **Design-Vorlage (Go von Ali, 23.12.2026: „sieht gut aus. kannst so übernehmen.“): `channels/agenten/massstab/bau.jpg`.** 4 Standbilder aus Golden Gate v2 (Totale, Hauptmotiv, Nahaufnahme mit Malern, Umgebung mit Küste am Horizont). Jede neue Folge muss mindestens so viel Struktur, Textur und Leben zeigen: Fels mit Rissen, Beton mit Fugen, Stahl mit Platten und Nieten, Häuser, Bäume, Boote, Leute, Verkehr. Kein leerer Horizont, keine Meereskante, kein leerer Boden unter Schnitten. Standbild vor dem Vollrender neben `bau.jpg` legen.
 
@@ -20,7 +20,7 @@ Dieses Handbuch, das README oben und `channels/howitwasbuilt_kritik.md` reichen 
 - **Zeitplan (Ali 11.12.):** Wie oft und wann gepostet wird, steht in `PLAN_EINSTELLUNGEN.md` auf main (Abschnitt Bau, fehlt er: 1 Post um 16:57). Zuerst `python3 tools/zeitplan.py bau`: „FREI … SOFORT“ = jetzt posten, „FREI … --due-at <Zeit>“ = mit `--due-at` einplanen, danach `--status` muss „scheduled“ zeigen.
 
 ## Format
-- 1080x1920, 30 fps, 65–80 s, immer länger als 62 s (TikTok zahlt erst ab 1 Minute), Englisch, 190–225 Wörter, 12 bis 14 Sätze. Lautheit −14 LUFS.
+- **Vor dem Einplanen immer `tools/upload/hochskalieren.py` (1440×2560, QUALITAET.md Punkt 13).** Gestaltet auf 1080x1920, 30 fps, 65–80 s, immer länger als 62 s (TikTok zahlt erst ab 1 Minute), Englisch, 190–225 Wörter, 12 bis 14 Sätze. Lautheit −14 LUFS.
 - Stimme: **Gemini-TTS Sadachbia** (Alis Wahl 08.12.), Key-Env `Bau_Gemini_API_Key` (nie ausgeben, nie den Key eines anderen Kanals). Nur reiner Text, keine Regie, ganzes Skript in einem Request (10 pro Tag, Reset etwa 9 Uhr). Pipeline: 3d/README.md.
 - Satzgrenzen immer mit `silencedetect` gegen die Pausen prüfen, Gemini und die Hilfsskripte liegen oft daneben (normal sind 2,7–3,3 Wörter/s je Satz). Zu langsam gesprochen: höchstens `atempo=1.1`.
 - Text und Bild exakt synchron: Ereignisse auf die Wortzeiten legen. Titel und Untertitel ohne schwarzen Kasten.

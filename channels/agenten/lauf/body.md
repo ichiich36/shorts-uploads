@@ -21,7 +21,7 @@ Stand: 25.12.2026 14:50 Berlin (Buffer geprüft)
 - Gemini liest Stil-Anweisungen vor: nur reinen Text schicken. `strip_tail` in `vo.py` vor dem Säubern anwenden.
 - Blöcke so teilen, dass jeder unter 35 s bleibt. TEMPO 1.0, Pausen 0,38 s: 189 Wörter = 65,5 s Stimme.
 - Rendern mit 4 Workern, rund 1,1 s pro Bild, 2024 Bilder in 4 Blöcken à 570 s im Vordergrund.
-- Das Video war mit crf 18 zu groß (107 MB). `-crf` in `render.py` auf 19 ergab 93 MB. Vor dem Hochladen die Größe prüfen.
+- Dateigröße: Master crf 16, dann `tools/upload/hochskalieren.py` (1440×2560, QUALITAET.md Punkt 13).
 - `stimme_pruefen.py` braucht als zweites Argument die ersten Sätze des Textes.
 - `buffer_post.py` immer mit der shorts-videos-Adresse aufrufen (vorher `video_repo.py`). Fehler im Beschreibungstext lassen sich vor dem Posten mit `buffer_swap_video.py --text-ersetzen` ändern, ohne neu einzuplanen.
 - Quellen in der Beschreibung genau so nennen, wie sie benutzt wurden (Autor vorher nachsehen).

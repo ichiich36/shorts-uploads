@@ -100,7 +100,7 @@ Kartenausschnitt: `node mkmap.mjs node_modules/world-atlas/land-10m.json map_lan
 - Kamera nicht ins Gelände stellen (schwarzes oder leeres Bild): Höhe mit `H(x, z)` prüfen.
 - Alles ist eine reine Funktion von t, weil vier Prozesse gleichzeitig verschiedene Stücke rendern. Zufall nur über `hash`/`seeded`.
 - Nachbessern ohne alles neu zu rendern: Bilder in `fr/` löschen, ihre Nummern (eine je Zeile) in `rest.txt` schreiben, `bash rest.sh`.
-- Endfassung unter 100 MB halten (GitHub-Grenze): `-b:v 8000k -maxrate 13000k -bufsize 20000k`. Keine weißen Blitze an den Schnitten.
+- Master mit crf 16, danach `tools/upload/hochskalieren.py` (1440×2560, unter 100 MB, QUALITAET.md Punkt 13). Keine weißen Blitze an den Schnitten.
 - Quellen und Vereinfachungen je Folge: `QUELLEN.md` (nur beim Schreiben ergänzen, nicht lesen).
 
 ## Mehr Details, mehr Renderzeit (Ali 23.12.2026: „sehr leer und glatt … der Tisch fürs Erklären hat geruckelt“)

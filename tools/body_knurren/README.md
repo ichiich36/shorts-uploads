@@ -16,5 +16,5 @@ Gags: Schild „QUIET", Trommel mit Kissen, Besen im Darm.
 
 Stimme: Zephyr, 2 Aufrufe, TEMPO 1.0, Pausen 0,38 s, 189 Wörter = 65,5 s.
 Bauen: `node tools/cars_look/render.mjs tools/body_knurren/shots.js tools/body_knurren/frames 0:2024 4` (4 Blöcke à 570 s), dann
-`python3 tools/build.py tools/body_knurren <ziel.mp4>` (crf 19, mit 18 über 100 MB).
+`python3 tools/build.py tools/body_knurren <ziel.mp4>` (Master crf 16, danach `tools/upload/hochskalieren.py`).
 Quellen: Scientific American „Why does your stomach growl", Takahashi 2012 (PMC3400812), Harvard Health.

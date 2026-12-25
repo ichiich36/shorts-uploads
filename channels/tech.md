@@ -2,7 +2,7 @@
 
 > **Rendern ist das A und O (Ali 23.12.2026 23:03):** „lass dir einfach fürs rendern mehr zeit … schreib da mehr rein und code mehr und rendere länger … rendern, rendern, rendern, und schreiben und coden damit es gut aussieht.“ Mehr Code in Modelle, Material, Licht und Szenen stecken und länger rendern. Ablauf: `channels/agenten/QUALITAET.md` Punkt 9.
 
-> **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf auch 2 Stunden dauern. Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
+> **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf 3 bis 5 Stunden dauern (QUALITAET.md Punkt 12). Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
 
 Ali 22.12.: „lade ab jetzt auf tech nicht mehr die jetztigen videos sondern die auto vergleich videos hoch. es ist perfekt geworden. nur motor ist sehr simple aufgebaut, kannst es so lassen, aber mache dann closeup vergleiche wo du es dann detalierter darstellst. kannst es wenn es gar nicht geht 2 d darstellen.“
 
@@ -14,5 +14,5 @@ Ali 22.12.: „lade ab jetzt auf tech nicht mehr die jetztigen videos sondern di
 - **FESTE REGEL (Ali, 23.12.2026): Jedes Video wird im Filmset gedreht.** „das filstudio war kein maßstab, sondern alle videos sollte so gedreht werden. in dem fildset. mit kullisen meinte ich im hintergrund den wand, oder das weise tuch was da war.“ Das Filmset bleibt in jeder Folge dasselbe: Laufband, Werkstatt mit Motorkran, Motorbühne, Lampen, Kameraschienen, Filmklappe, arbeitende Dummies, grüner Riese. **Von Folge zu Folge wechselt nur der Hintergrund:** die bemalte Wand und Leinwand oder das Tuch, passend zum Herkunftsland der Autos. Dazu kleine neue Aufgaben für die Dummies. Punkt 11 in QUALITAET.md (neue Orte) gilt hier nur für diesen Hintergrund. So sieht es aus: `channels/agenten/massstab/tech.jpg`. Golf, BMW und Mini bleiben, wie sie sind.
 - **Autoauswahl (Ali, 23.12.2026 abends, gilt ab Folge 7):** krasse Autos statt Mittelklasse: Sportwagen, Exoten, extreme Geländewagen (z. B. G-Klasse, Dodge, Ferrari, Toyota-Exoten). Nur keine Hypercars. Reihenfolge ab 27.12.: G-Klasse, Dodge Charger, Toyota Supra, Ferrari, Porsche 911, Land Rover Defender. Claude wählt selbst, ohne zu fragen.
 - Stil: Englisch, Hochformat, etwa 70 s, Stimme Gemini Schedar mit gemini-3.1-flash-tts-preview (von Ali am 23.12.2026 gewählt, „Stimme 8“), keine Musik; Blau = damals, Orange = heute. Bauanleitung und Code: `tools/cars_compare/README.md`.
-- Vor dem Posten immer hochskalieren (Ali 22.12., TikTok-Qualität): `python3 tools/upload/hochskalieren.py <datei> videos/Vergleich_NN_<Modell>.mp4` → 1440x2560, schärfer, höhere Bitrate, unter 90 MB. Diese Datei einplanen.
+- **Vor dem Einplanen immer `tools/upload/hochskalieren.py` (1440×2560, QUALITAET.md Punkt 13).**
 - Rate-Spiele (Format-Rotation, 2D und 3D) sind eingestellt und werden nicht mehr gepostet. Alte Regeln dazu liegen in `channels/archiv/` (nicht lesen, ebenso wenig tech_3d.md, tech_zen.md, tech_zuschauer_analyse.md).
