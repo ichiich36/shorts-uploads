@@ -6,7 +6,7 @@ dazu({ kev: kev.g, hu, sch, hue, blu, lo, hau, st, ke1, ke2 }); tr.forEach((o, i
 const T = i => a(i) - .06, P = V(4.7, 0, 3.2), GX = -1.62, KX = .72, BUMS = e(17) + .62, MORGEN = BUMS + .72, km = o => Object.assign(kev.m, { an: 0, auf: 0, blick: 0, zu: 0 }, o);
 const redK = t => { const m = mund('kevin', t); kev.m.auf = m[0]; return m[0]; };
 const huete = (dy = 0, kipp = 0) => { hu.visible = true; hu.position.set(0, 1.47 + dy, -.12).applyEuler(gus.o.rotation).add(gus.o.position); hu.position.applyEuler(gus.g.rotation).add(gus.g.position); hu.rotation.set(gus.o.rotation.x, gus.g.rotation.y, gus.o.rotation.z + .10 + kipp); };
-const imMaul = (dreh = 0) => { sch.visible = true; sch.position.set(0, .46, 1.12).applyEuler(gus.o.rotation).add(gus.o.position).applyEuler(gus.g.rotation).add(gus.g.position); sch.rotation.set(0, gus.g.rotation.y, gus.o.rotation.z + dreh); };
+const imMaul = (dreh = 0) => { sch.visible = true; sch.position.set(0, .485, 1.13).applyEuler(gus.o.rotation).add(gus.o.position).applyEuler(gus.g.rotation).add(gus.g.position); sch.rotation.set(0, gus.g.rotation.y, gus.o.rotation.z + dreh); };
 const tag = (tor = 0) => { haus.stell({ tor }); show('haus'); }, nacht = o => { haus.stell({ nacht: 1, tor: 1 }); show('haus'); o.licht = 'nacht'; o.gr = 7; o.ziel = V(P.x - .4, 1, P.z - .5); };
 const paar = () => { show('gus', 'kev'); gus.voll = 0; gus.g.position.set(GX, 0, .2); kev.g.position.set(KX, 0, 0); kev.g.rotation.set(0, 0, 0); };
 const grab = (...n) => { show('hue', 'st', 'ke1', 'ke2', ...n); hue.position.copy(P); st.position.set(P.x, .26, P.z - 1.75); ke1.position.set(P.x - .95, -.02, P.z - 1.35); ke2.position.set(P.x + .95, -.02, P.z - 1.35); for (const [k, s] of [[ke1, 1], [ke2, 2]]) k.scale.set(1, 1 + .05 * sin(H.w + s * 9), 1); };
