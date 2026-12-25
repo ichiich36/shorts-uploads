@@ -8,3 +8,5 @@ Eigenes Unterhaltungsformat fuer Lit Within, angelehnt an die Erzaehlweise eines
 Dateien: `licht.js` Bildaufbau und Bauteile, `figuren.js` Gus und Dave, `welt.js` Haus, Tankstelle, Strasse, `film.js` alle Einstellungen ueber die Zeit.
 
 **Ab Folge 2** hat jede Folge einen eigenen Ordner (`f02/`: `zeilen.json`, `stimmen.json`, `folge.py` mit Schnitt und Untertiteln, `ton.py`, `film.js`, Requisiten in `kevin.js`). Gemeinsames steht in `buehne.js`. Ablauf im Ordner der Folge: `python3 ../aufnahme.py <rolle> <modell>`, `python3 ../schnitt.py`, `python3 ton.py`, danach eine Ebene hoeher `FOLGE=f02 node dreh.js <ordner> 0:1027 1440 36`. Entwurf: `270 6` (ganze Folge in 2 Minuten).
+
+Stimme: `probe.py <Gemini-Stimme> <name> "[kurze Regie]" "<text>"` nimmt Proben auf (lange Regieanweisungen werden mitgesprochen, also hoechstens 3 bis 4 Woerter je Klammer, das Modell 3.8 klingt am lebendigsten, wenn der ganze Text am Stueck gesprochen wird). `straff.py <ein> <aus> <tempo>` kuerzt Pausen und spielt wie ein Tonband schneller ab, das klingt natuerlicher als Hochpitchen.
