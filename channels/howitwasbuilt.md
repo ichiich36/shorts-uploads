@@ -2,7 +2,7 @@
 
 > **Rendern ist das A und O (Ali 23.12.2026 23:03):** „lass dir einfach fürs rendern mehr zeit … schreib da mehr rein und code mehr und rendere länger … rendern, rendern, rendern, und schreiben und coden damit es gut aussieht.“ Mehr Code in Modelle, Material, Licht und Szenen stecken und länger rendern. Ablauf: `channels/agenten/QUALITAET.md` Punkt 9.
 
-> **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf auch 2 Stunden dauern. Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
+> **Maßstab (Ali 23.12.2026):** mehr Renderzeit, mehr Details, Struktur und Textur; Rendern darf 3 bis 5 Stunden dauern (QUALITAET.md Punkt 12). Vor jedem Video `channels/agenten/QUALITAET.md` abarbeiten (Details Punkt 9, Maßstab Punkt 10, **Abwechslung Punkt 11**).
 
 - **Design-Vorlage (Go von Ali, 23.12.2026: „sieht gut aus. kannst so übernehmen.“): `channels/agenten/massstab/bau.jpg`.** 4 Standbilder aus Golden Gate v2 (Totale, Hauptmotiv, Nahaufnahme mit Malern, Umgebung mit Küste am Horizont). Jede neue Folge muss mindestens so viel Struktur, Textur und Leben zeigen: Fels mit Rissen, Beton mit Fugen, Stahl mit Platten und Nieten, Häuser, Bäume, Boote, Leute, Verkehr. Kein leerer Horizont, keine Meereskante, kein leerer Boden unter Schnitten. Standbild vor dem Vollrender neben `bau.jpg` legen.
 

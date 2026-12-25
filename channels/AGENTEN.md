@@ -15,6 +15,8 @@ Die täglichen geplanten Aufgaben tragen den Agenten-Namen vorne („Agent Bau �
 ## Frische Läufe (ab 23.12.2026)
 Bau, Autos, Body, IT, Flugzeug und die Post-Kontrolle starten jeden Tag in einem neuen Thread und lesen ihren Stand aus `channels/agenten/lauf/`. Nachrichten für diese Läufe dort eintragen, nicht in den alten Thread schreiben (Regeln: `channels/agenten/lauf/README.md`).
 
+**Startzeiten ab 26.12.2026** (Ali 25.12.: früh anfangen, viel Renderzeit, Vorrat; Regeln in QUALITAET.md Punkt 12): Tech 07:41, Autos 08:11, Body 09:37, Flugzeug 10:47, IT 11:53, Bau 13:11. Die Postzeiten in der Tabelle oben bleiben die Zieltermine in Buffer.
+
 ### Sparsam arbeiten (Ali 23.12.2026: weniger Verbrauch, gleiche Qualität)
 Jeder einzelne Schritt liest den ganzen bisherigen Verlauf neu. Gespart wird bei Schritten und Textausgaben, nie an Code für Modelle und Szenen, an Prüfrunden, Details oder Renderzeit (QUALITAET.md Punkt 9, Ali 23.12.: „rendern, rendern, rendern, und schreiben und coden damit es gut aussieht“).
 - Zusammengehörige Befehle in einem Aufruf bündeln, alle Pflichtdateien am Anfang auf einmal lesen und danach nicht noch einmal.
