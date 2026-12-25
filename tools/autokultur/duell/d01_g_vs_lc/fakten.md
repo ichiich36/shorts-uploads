@@ -11,3 +11,4 @@
 | Böschungswinkel v/h | 30,6° / 29,9° | 31° / 22° |
 | Leergewicht | 2625 kg | 2415 kg |
 Quellen: ADAC Autokatalog (Herstellerangaben), adac.de …/g-klasse/465/339166 und …/land-cruiser…/j25/345916. G-Klasse: drei 100-%-Differenzialsperren (Mercedes-Benz). Preisunterschied 43.602 €.
+- Drei Differenzialsperren der G-Klasse mit 100 % Sperrwirkung: Pressetext Mercedes-Benz USA (media.mbusa.com, The new Mercedes-Benz G-Class), geprueft 25.12.2026.

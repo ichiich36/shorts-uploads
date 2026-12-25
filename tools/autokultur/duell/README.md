@@ -15,3 +15,4 @@ Ablauf neues Duell: Modelle bauen (`mkdir cars_compare/models`), dann mit Blende
 2. `licht_glaetten.py <auto> 90` gegen Schlieren auf dem Lack.
 3. Canyon nur, wenn /tmp/cyc/licht/canyon* fehlt: `canyon_bau.py`, dann `canyon_backen.py 32`.
 4. Webordner: Ordner mit Verweisen `autokultur`, `cars_compare`, `licht` (-> /tmp/cyc/licht), darin `python3 -m http.server 8780`. Dann `node render2.js <ordner> <von>:<bis>`, zwei Laeufe nebeneinander.
+5. Schnitt: `ffmpeg -framerate 30 -i v/%05d.jpg -i mix.wav -vf "gradfun=1.6:20,noise=alls=5:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -crf 20 -maxrate 14M -bufsize 24M` (feines Korn, sonst Stufen auf der dunklen Studiowand).
