@@ -14,7 +14,7 @@ vec3 weg(vec3 P,vec3 R,float r){R=normalize(R+vec3(0.,1e-4,1e-4));float ty=R.y>0
   return c;}`;
 const KOPF = 'uniform float uWeg,uWisch,uSp;', a0 = FS.indexOf('vec3 weg('), a1 = FS.indexOf('void main()');
 const FA = KOPF + (FS.slice(0, a0) + WEG + '\n' + FS.slice(a1)).replace('vec3 N=normalize(vN),V=normalize(cameraPosition-vP);', 'vec3 sp=vec3(1.,uSp,1.),PW=vP*sp;vec3 N=normalize(vN)*sp,V=normalize(cameraPosition-vP)*sp;').replaceAll('weg(vP,', 'weg(PW,').replace('farbe*leucht', 'farbe*leucht').replace('gl_FragColor=vec4(roh>.5?c:ton(c),a);', 'gl_FragColor=vec4(roh>.5?c:ton(c),a);');
-const M = fabrik(FA, licht); export const lacke = lackeVon(M);
+const M = fabrik(FA, licht), LV = lackeVon(M); export const lacke = (l, d) => Object.assign(LV(l, d), { glass: M(0, 0, 0, { durch: .85 }) });
 const B_ = (a, n) => new THREE.BufferAttribute(a, n);
 // Auto fuer die Fahrt: gebackenes Tunnellicht, Raeder drehen sich (ihr Licht ist ueber den Umfang gemittelt)
 export async function tunnelAuto(name, mats, cx, track, R, dir = D) {
@@ -85,5 +85,5 @@ void main(){vec3 c=texture2D(t,u).rgb*${art === 'exit' ? '1.1' : '2.6'};float d=
   const W2 = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }), c2 = new THREE.CubeCamera(.2, 200, W2); c2.position.set(0, 1.6, 0); s.add(c2); c2.update(R, s); s.environment = new THREE.PMREMGenerator(R).fromCubemap(W2.texture).texture; licht.roh.value = 0;
   const SP = new THREE.WebGLRenderTarget(540, 960, { type: THREE.HalfFloatType, samples: 4 });
   s.userData = { wagen, update(dist) { const x = ((dist % P) + P) % P; roll.position.x = -x; licht.uWeg.value = x; },
-    render(cam) { const cl = R.getClearColor(new THREE.Color()), ca = R.getClearAlpha(), bg = s.background, tm = R.toneMapping; roll.visible = false; s.background = null; wagen.scale.y = -1; licht.uSp.value = -1; licht.roh.value = 1; R.toneMapping = THREE.NoToneMapping; R.setClearColor(0, 0); R.setRenderTarget(SP); R.clear(); R.render(s, cam); R.setRenderTarget(null); R.setClearColor(cl, ca); R.toneMapping = tm; licht.roh.value = 0; licht.uSp.value = 1; wagen.scale.y = 1; roll.visible = true; s.background = bg; licht.spiegel.value = SP.texture; R.render(s, cam); } }; return s;
+    render(cam, spiegeln = true) { if (!spiegeln) return R.render(s, cam); const cl = R.getClearColor(new THREE.Color()), ca = R.getClearAlpha(), bg = s.background, tm = R.toneMapping; roll.visible = false; s.background = null; wagen.scale.y = -1; licht.uSp.value = -1; licht.roh.value = 1; R.toneMapping = THREE.NoToneMapping; R.setClearColor(0, 0); R.setRenderTarget(SP); R.clear(); R.render(s, cam); R.setRenderTarget(null); R.setClearColor(cl, ca); R.toneMapping = tm; licht.roh.value = 0; licht.uSp.value = 1; wagen.scale.y = 1; roll.visible = true; s.background = bg; licht.spiegel.value = SP.texture; R.render(s, cam); } }; return s;
 }

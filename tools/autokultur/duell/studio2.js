@@ -10,7 +10,8 @@ export const FS = `uniform vec3 farbe;uniform float rau,metall,klar,durch,leucht
 #include <tonemapping_pars_fragment>
 ${TON}
 vec3 weg(vec3 P,vec3 R,float r){ // Lichtdecke mit weicher Kante je nach Rauheit, sonst Raum (Wuerfelbild, auf die Raumwaende korrigiert)
-  vec3 q=max((vec3(15.,20.,11.)*sign(R)-P*vec3(1.,1.,1.)+vec3(0.,0.,0.))/R,vec3(0.));if(R.z<0.)q.z=max(-P.z/R.z,0.);float t=min(q.x,min(q.y,q.z));vec3 H=P+R*t-vec3(0.,0.,1.4);vec3 c=textureLod(raum,H,r*7.).rgb;
+  vec3 q=max((vec3(15.,20.,11.)*sign(R)-P*vec3(1.,1.,1.)+vec3(0.,0.,0.))/R,vec3(0.));if(R.z<0.)q.z=max(-P.z/R.z,0.);float t=min(q.x,min(q.y,q.z));vec3 H=P+R*t-vec3(0.,0.,1.4);vec3 c=textureLod(raum,H,max(r,.42)*7.).rgb; // Raum weich, sonst zackt die Grenze Boden-Wand im Lack; Lichtdecke bleibt scharf
+ 
   if(R.z>.001){float s=(${BOX.h.toFixed(2)}-P.z)/R.z;vec2 h=abs(P.xy+R.xy*s)-vec2(${(BOX.w / 2).toFixed(2)},${(BOX.d / 2).toFixed(2)});float b=.012+s*r*r*2.2+s*r*.10;float k=(1.-smoothstep(-b,b,h.x))*(1.-smoothstep(-b,b,h.y));if(s>0.)c=mix(c,vec3(1.,.985,.955)*uL,k);}
   return c;}
 void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);if(dot(N,V)<0.)N=-N;float nv=max(dot(N,V),0.001);vec3 R=reflect(-V,N);float occ=mix(.25,1.,smoothstep(.15,.9,vA));vec3 E=vec3(1.,.988,.962)*vL;
