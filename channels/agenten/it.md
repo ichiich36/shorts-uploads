@@ -28,7 +28,7 @@ Folgen mit Gus. Handbuch `channels/litwithin.md`. Vor dem Bauen prüfen: Problem
 - [ ] Der Strafzettel: Gus parkt sich nachts selbst um und erklärt Dave drei Strafzettel
 - [ ] Navi: die Stimme im Navi widerspricht ihm, am Ende stehen beide im See
 - [ ] Winterreifen: Gus findet neue Schuhe peinlich, bis er den ersten Hügel hinunterrutscht
-- [ ] Zu verkaufen: Dave stellt ein Schild auf, Gus vergrault jeden Käufer
+- [x] Zu verkaufen: Dave stellt ein Schild auf, Gus vergrault die Käufer, Granny nimmt ihn trotzdem (Folge 3, `gus/f03`, rendert nach Folge 2, 951 Bilder)
 - [ ] Der Anhänger: Gus soll ziehen und verliert unterwegs unauffällig alles
 - [ ] Hupen-Streit: nachts mit der Alarmanlage des Nachbarn
 - [ ] Drive-in: Gus bestellt für sich selbst
