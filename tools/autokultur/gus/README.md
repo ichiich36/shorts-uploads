@@ -6,3 +6,5 @@ Eigenes Unterhaltungsformat fuer Lit Within, angelehnt an die Erzaehlweise eines
 4. Ordner ueber einen Webserver auf Port 8782 anbieten, mit `three/` (three.js 0.170) und `schrift/` (aus `../../povstory/schrift`) daneben.
 5. Entwurf: `node dreh.js <ordner> 0:921 360 8`, fertig: `node dreh.js <ordner> 0:921 1440 36` (24 Bilder je Sekunde, etwa 9 s je Bild). Einzelbilder: `s1.2,5.0`.
 Dateien: `licht.js` Bildaufbau und Bauteile, `figuren.js` Gus und Dave, `welt.js` Haus, Tankstelle, Strasse, `film.js` alle Einstellungen ueber die Zeit.
+
+**Ab Folge 2** hat jede Folge einen eigenen Ordner (`f02/`: `zeilen.json`, `stimmen.json`, `folge.py` mit Schnitt und Untertiteln, `ton.py`, `film.js`, Requisiten in `kevin.js`). Gemeinsames steht in `buehne.js`. Ablauf im Ordner der Folge: `python3 ../aufnahme.py <rolle> <modell>`, `python3 ../schnitt.py`, `python3 ton.py`, danach eine Ebene hoeher `FOLGE=f02 node dreh.js <ordner> 0:1027 1440 36`. Entwurf: `270 6` (ganze Folge in 2 Minuten).

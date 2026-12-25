@@ -1,3 +1,6 @@
 ton/*.wav
 ton/*.npz
 ton/roh/
+f*/ton/*.wav
+f*/ton/*.npz
+f*/ton/roh/

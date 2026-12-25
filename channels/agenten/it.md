@@ -22,7 +22,7 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 ## Ideen-Vorrat (Ziel: immer 10, beste oben)
 Folgen mit Gus. Handbuch `channels/litwithin.md`. Vor dem Bauen prüfen: Problem in Satz 1, eine Lüge, ein Knall, letzter Satz als Pointe.
 - [x] Gas-Diät: ein Tropfen Benzin, nachts zur Tankstelle, „Tire pressure.“ (Folge 1)
-- [ ] Der Neue: in der Garage steht plötzlich ein leises Elektroauto, Gus hält es für tot und will es begraben
+- [x] Der Neue: das leise Elektroauto Kevin, Gus hält es für tot und begräbt es (Folge 2, `gus/f02`, rendert)
 - [ ] Waschanlage: Gus hat Angst, tut mutig, kommt rosa und flauschig wieder heraus
 - [ ] TÜV-Tag: die Warnlampe leuchtet, Gus klebt sie zu und schwitzt Öl
 - [ ] Der Strafzettel: Gus parkt sich nachts selbst um und erklärt Dave drei Strafzettel
