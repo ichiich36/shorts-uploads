@@ -6,7 +6,7 @@ Am 25.12. lief gewollt nichts auf TikTok/IG (Folge 26 kam am 24.12. um 22 Uhr au
 ## Eingeplant (nichts davon neu posten, verschieben oder ändern; IDs in channels/howitwasbuilt_queue.md)
 | Folge | TikTok/IG | YouTube |
 |---|---|---|
-| 24 Neuschwanstein | gepostet | 25.12. 18:07 |
+| 24 Neuschwanstein | gepostet | gepostet |
 | 25 Panamakanal (3D) | gepostet | 26.12. 18:17 |
 | 26 Hoover Dam (3D, v2) | gepostet | 27.12. 18:27 |
 | 27 Golden Gate (3D, v2) | 26.12. 16:57 | 28.12. 18:37 |
@@ -15,7 +15,7 @@ Am 25.12. lief gewollt nichts auf TikTok/IG (Folge 26 kam am 24.12. um 22 Uhr au
 | 30 Sydney Opera House (3D) | 29.12. 16:57 | 31.12. 19:07 |
 | 31 Channel Tunnel (3D) | 30.12. 16:57 | 01.01. 19:17 |
 
-21 bis 26 sind auf TikTok und Instagram raus, 21 und 22 auch auf YouTube. Fehlende Links nachtragen: 24 YouTube (25.12. 18:07), 25 YouTube (26.12. 18:17), 27 TikTok/IG (26.12. 16:57). 23 geht nicht auf YouTube.
+21 bis 26 sind auf TikTok und Instagram raus, 21, 22 und 24 auch auf YouTube. Fehlende Links nachtragen: 25 YouTube (26.12. 18:17), 27 TikTok/IG (26.12. 16:57). 23 geht nicht auf YouTube.
 Die YouTube-Zeiten liegen absichtlich später. Meldet zeitplan.py deshalb „ABWEICHUNG“, NICHT mit --anpassen zurückschieben.
 
 ## Als Nächstes bauen
