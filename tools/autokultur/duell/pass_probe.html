@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf8><canvas id=out width=1080 height=1920></canvas>
+<script type=importmap>{"imports":{"three":"/cars_compare/node_modules/three/build/three.module.js"}}</script><script type=module>
+import * as THREE from 'three'; import { pass } from './pass.js'; import { grad } from './grad.js';
+const gl = document.createElement('canvas'), X = out.getContext('2d'); const R = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.toneMapping = THREE.AgXToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; const s = await pass(R), c = new THREE.PerspectiveCamera(50, 1080 / 1920, .1, 6000);
+window.shot = (dist, o, z, f, ev = 1) => { s.userData.update(1, dist); R.toneMappingExposure = ev; c.fov = f; c.position.set(...o); c.lookAt(...z); c.updateProjectionMatrix(); const t = performance.now(); R.render(s, c); grad(X, gl, {}); const u = out.toDataURL('image/jpeg', .93); console.log('ms ' + Math.round(performance.now() - t) + ' tris ' + R.info.render.triangles); return u; }; window.ready = true;
+</script>

@@ -16,7 +16,7 @@ def lacke(lack, dach, flocken=.0):
     L = lambda n, c, r=.32, me=0: stoff(n, c, r, me, Coat_Weight=1, Coat_Roughness=.03)
     M = {'paint': L('paint', lack, .35, flocken), 'roof': L('roof', dach), 'gloss': L('gloss', 0x050607, .2), 'white': stoff('white', 0xd8d6d0, .45), 'black': stoff('black', 0x0b0c0e, .42), 'clad': stoff('clad', 0x141517, .6), 'rubber': stoff('rubber', 0x0d0e0f, .75),
          'seam': stoff('seam', 0x030304, .9), 'dark': stoff('dark', 0x0c0d0e, .7), 'interior': stoff('interior', 0x2a2521, .7), 'steel': stoff('steel', 0xb9bcbd, .3, 1), 'gun': stoff('gun', 0x3b3e42, .28, .9), 'chrome': stoff('chrome', 0xe8eaec, .06, 1), 'silver': stoff('silver', 0xa0a4a9, .3, .9),
-         'cast': stoff('cast', 0x5d6165, .5, .8), 'spring': stoff('spring', 0x222529, .5, .5), 'amber': L('amber', 0xe07808), 'red': L('red', 0x9c0c08), 'lens': stoff('lens', 0xdfe6ea, .1, .6, Coat_Weight=1)}
+         'cast': stoff('cast', 0x5d6165, .5, .8), 'spring': stoff('spring', 0x222529, .5, .5), 'amber': L('amber', 0xe07808), 'red': L('red', 0x9c0c08), 'blau': L('blau', 0x1c69c4), 'lens': stoff('lens', 0xdfe6ea, .1, .6, Coat_Weight=1)}
     M['led'] = stoff('led', 0xffffff, .3, 0, Emission_Color=(1, 1, 1, 1), Emission_Strength=2.5)
     for n, f, a in (('glass', (.06, .075, .07), .62), ('glas_klar', (.92, .95, .96), .9)):   # Durchsicht + Spiegelung nach Fresnel
         m = bpy.data.materials.new(n); m.use_nodes = True; t = m.node_tree; N = t.nodes; N.clear(); o = N.new('ShaderNodeOutputMaterial'); mix = N.new('ShaderNodeMixShader'); fr = N.new('ShaderNodeFresnel'); fr.inputs['IOR'].default_value = 1.5
