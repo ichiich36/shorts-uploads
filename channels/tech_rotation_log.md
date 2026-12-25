@@ -70,3 +70,6 @@ ANGEHALTEN (v1 NICHT posten, auf v2 mit neuer Stimme warten) – 2026-12-27 17:0
 2026-12-26 | 17:00 TT+IG, 17:30 YT | Autovergleich 6: Honda Civic (neuer Look Werkstatthalle) | Vergleich_06_Honda_Civic_1973_vs_Today.mp4 | v1 GELÖSCHT (Stimme atemlos), auf v2 warten, dann 17:00 TT+IG, 17:30 YT einplanen
 2026-12-26 | 17:00 TT+IG, 17:30 YT | Civic v2 (neue Stimme) | Vergleich_06_Honda_Civic_1973_vs_Today_v2.mp4 | TT 6b2cfe71a67e7d5caa8a5cc7, IG 6b2cfe72a67e7d5caa8a5cc8, YT 6b2cfe9ccf4001168b71e075 ← BEREITS EINGEPLANT
 24.12. 14:44: Auf Alis Wunsch vorgezogen (gleiche Buffer-IDs): BMW v6 TT+IG 24.12. 14:44 (YT 17:10 bleibt), Mini v5 TT+IG 24.12. 22:00 (YT 25.12. 17:20 bleibt). Civic v2 bleibt 26.12. Am 25.12. dadurch kein TT/IG-Post, nichts doppelt posten.
+24.12. 14:41 (anderer Thread, Ali „jetzt schon und um 22 Uhr“): BMW v6 TT/IG vorgezogen auf 24.12. 14:44, Mini v5 TT/IG auf 24.12. 22:00 (gleiche IDs). YouTube unverändert (BMW 24.12. 17:10, Mini 25.12. 17:20). 25.12. KEIN neuer TT/IG-Post. Civic v2 bleibt 26.12.
+2026-12-27 | 17:00 TT+IG, 17:40 YT | Autovergleich 7: Mercedes G-Klasse v2 | Vergleich_07_Mercedes_G_Class_1979_vs_Today_v2.mp4 | TT 6b2e41849150bd720a3218de, IG 6b2e41856a8dfd2bf7b93a25, YT 6b2e41a82b0a871074c39917 ← BEREITS EINGEPLANT
+Nächste: Dodge Charger (28.12.), Toyota Supra (29.12.) vom Auto-Thread.
