@@ -6,10 +6,12 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 **Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
 
 ## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
-- Teil 21: Die zwei Bilder zur Schlussfrage (gebissen, geleckt) unterscheiden sich zu wenig. Bei der nächsten Frage zwei klar verschiedene Bilder zeigen.
+- Teil 22: Fünf Einstellungen zeigen Bauchmodell und Bibliothek fast aus demselben Winkel (Sekunde 24, 39, 46, 50, 56). Beim nächsten Teil die Kamera öfter um das Organ herumfahren.
+- Teil 22: In den ersten 1,5 s bewegt sich wenig (Stille als Pointe). Zahlen der ersten Sekunden prüfen, sobald da.
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 25.12. Teil 22 Magenknurren (alte Bibliothek bei Nacht, Regen am Fenster, warme Lampen): Wellen laufen wirklich durch Magen und Darm, eigene Muskelzellen-Ebene, Trommel mit Kissen als Vergleich, zwei klar verschiedene Bilder zur Schlussfrage (Schule, Bett).
 - 24.12. Teil 21 Eis und Zähne (Mundraum, Eisdiele am Abend, Mikroskop): erster Teil im neuen festen Stil, Ali: „das ist gold“. Gut war: Organ wird geöffnet, Fahrt bis in die Zellen, ein echter Ort, viel Bewegung zum Wort.
 - 22.12. Teil 17 v3: gemalte Orte mit Licht und Textur, echter Hautschnitt, Kamerafahrt von der Person in die Haut, Katze, Fuchs und Stachelschwein mit echtem Fell, Ereignisse auf die gesprochenen Wörter gelegt.
 
@@ -20,15 +22,16 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 - Auswertung nach 2 Wochen (ab 03.01.2027): bessere Variante wird Standard, dann neuer Test.
 
 ## Ideen-Vorrat (Ziel: immer 10, beste oben)
-- [ ] (Teil 22, schon angekündigt) Magenknurren – „Your stomach growls even when it is full“ – Why Does Your Stomach Growl? (Baustein `magen.js` ist fertig)
+- [ ] (Teil 23, schon angekündigt) Schrumpelfinger im Wasser – „Your fingers don't soak up water, your nerves do this“ (Fakt vor dem Bau prüfen) – Why Do Your Fingers Wrinkle in Water? (Bausteine `haut.js`, `gefaess.js`)
+- [x] (Teil 22) Magenknurren – „Your stomach growls even when it's full“
 Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Zahlen)`. Erledigte mit [x] markieren.
 - [ ] „Was passiert, wenn …“-Folgen (… du nicht schläfst, … du Gänsehaut bekommst)
 - [ ] Körper-Rekorde und Kuriositäten als Zwischenformat
 - [ ] Quellen-Liste im Kommentar anpinnen, stärkt Vertrauen
 - [x] (Teil 17) Gänsehaut – „A leftover from when we had fur“ – Why Do You Get Goosebumps? (Quelle: Was-passiert-wenn-Reihe)
 - [x] (Teil 18) Schluckauf – „Your diaphragm glitches“ – Why Do You Get Hiccups? (Quelle: Alltagsfrage)
-- [ ] Gähnen – „Contagious even in dogs“ – Why Is Yawning Contagious? (Quelle: Kuriosität)
-- [ ] Kälte-Zittern – „Shivering burns energy like a workout“ – Why Do You Shiver? (Quelle: Saison Winter)
+- [x] (Teil 19) Gähnen – „Contagious even in dogs“ – Why Is Yawning Contagious? (Quelle: Kuriosität)
+- [x] (Teil 20) Kälte-Zittern – „Shivering burns energy like a workout“ – Why Do You Shiver? (Quelle: Saison Winter)
 - [ ] Kein Schlaf – „After 24 h you act drunk“ – What Happens If You Don't Sleep? (Quelle: Ideen-Vorrat)
 - [x] (Teil 16) Zunge – „No two tongue prints are the same“ – How Your Tongue Tastes (Quelle: Sinne-Serie nach Teil 12 Ohr)
 - [ ] Nase – „You can smell a trillion scents“ – How Your Nose Works (Quelle: Sinne-Serie)
