@@ -1,7 +1,7 @@
 # litwithin.daily: Gus – Handbuch
 **Seit 25.12.2026 (Ali: „Nur noch Gus“) ist das der Kanal.** Junge, internationale Zuschauer, Englisch, reine Unterhaltung: kurze, kantige 3D-Zeichentrickfolgen mit Gus, einem kleinen, dicken, beleidigten V8. Duell 3 (26.12.) ist das letzte Auto-Duell, altes Handbuch: `archiv/litwithin_handbuch_duelle_2026-12-25.md`.
 
-**Maßstab:** Folge 1, `videos/Gus_01_Gas_Diet_v4.mp4`. Jede neue Folge mindestens auf diesem Niveau, `channels/agenten/QUALITAET.md` gilt.
+**Maßstab:** Folge 1, `videos/Gus_01_Gas_Diet_v5.mp4`. Jede neue Folge mindestens auf diesem Niveau, `channels/agenten/QUALITAET.md` gilt.
 
 | Was | Fest |
 |---|---|
