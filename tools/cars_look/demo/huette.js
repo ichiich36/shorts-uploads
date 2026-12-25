@@ -1,0 +1,9 @@
+// Prüfstand Berghütte: 0 Hof, 1 Heck, 2 Hütte nah, 3 Passstraße, 4 Schneemann
+import * as THREE from 'three';
+import { Stage, tallFov, V, clamp, loadTextures } from '/tools/cars_look/stage.js'; import { loadX5M, x5m, XM } from '/tools/cars_look/x5m.js'; import { cockpitScreen } from '/tools/cars_look/sportlimo.js'; import { dummy } from '/tools/cars_look/dummy.js';
+import { alpenLight, hut, passRoad, snowman } from '/tools/cars_look/berghuette.js'; import { Overlay } from '/tools/cars_look/overlay.js';
+const W = 1080, H = 1920; await loadTextures('/tools/cars_look/tex'); await loadX5M(); const S = new Stage(W, H), O = new Overlay(W, H), cam = new THREE.PerspectiveCamera(34, W / H, 0.05, 900); const look = (p, l, fov = 34) => { cam.fov = tallFov(fov, W, H); cam.position.copy(p); cam.lookAt(l); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); };
+const mk = road => { const s = new THREE.Scene(); alpenLight(S, s); const g = road ? passRoad() : hut(); s.add(g); const c = x5m({ glass: 0.3, snow: road ? 0 : 0.6, frost: road ? 0 : 0.6 }); c.screen(cockpitScreen); s.add(c.group); const d = dummy({ label: '01', scale: 0.82 }); c.body.add(d.group); d.drive(0, { ...XM.SEAT.driver, steer: 0 }); const m = snowman(); m.position.set(2.9, 0, 1.7); m.rotation.y = -0.5; m.visible = !road; s.add(m); return { s, g, c, m }; };
+let a, b; const V_ = [[V(6.2, 1.7, 5.2), V(0.2, 1.3, 0)], [V(-6.4, 1.7, 5.0), V(-0.5, 1.2, 0)], [V(1.5, 1.8, 0), V(-0.3, 1.9, -9)], [V(8.5, 2.0, 3.0), V(0, 1.4, -0.6)], [V(5.0, 1.0, 1.0), V(2.9, 0.8, 1.7)]];
+window.renderFrame = t => { const i = Math.round(t), q = i === 3 ? (b ??= mk(true)) : (a ??= mk(false)); q.g.userData.update?.(3); look(...V_[i], 36); O.begin(S.render(q.s, cam, { exposure: 0.95, bloom: 0.3, threshold: 1.45, focus: V_[i][0].distanceTo(V_[i][1]), blur: 4 })); return O.url(); };
+window.ready = true;
