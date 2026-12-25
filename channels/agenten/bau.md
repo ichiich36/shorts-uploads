@@ -6,17 +6,17 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 **Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
 
 ## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
-- Ep30: Werkstatt mit den Holzformen (32 bis 37 s) dunkel und viel Braun. Innenräume in Folge 31 heller und mit mehr Farbe bauen.
+- Ep31: Die Baustelle von oben (48 bis 64 s, drei Sätze) zeigt lange denselben hellgrünen Kreideboden mit wenig Wechsel. In Folge 32 höchstens zwei Sätze am selben Ort und wechselndes Licht (Abend, Nebel, Nacht).
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 25.12. Ep31 Channel Tunnel (3D; Ort unter dem Meeresboden, dazu Kreideküste, Lasertunnel, Zugabteil; Licht: warmes Maschinenlicht im Fels, heller Tag an der Küste, dunkler Tunnel): England orange, Frankreich blau, aufgeschnittene Bohrmaschinen, Maschine gräbt ihr eigenes Grab, Gag „GREAT VIEW“ mit Fels vor dem Fenster. Schwächer: drei Sätze hintereinander auf derselben Baustelle von oben.
 - 24.12. Ep30 Sydney Opera House (3D; Ort Hafen von Sydney, Licht: heller Tag, Regen im Keller, Goldlicht 1966, Feuerwerksnacht 1973, dazu Zeichenbüro und Modellraum): Dach hebt im ersten Satz ab, Dachteile werden aus einer Riesen-Orange geschnitten, Möwe klaut am Ende Pommes. Schwächer: Formen-Werkstatt ist dunkel und braun, Geisterdach 1959 wirkt etwas unruhig.
 - 24.12. Ep29 Sagrada Família (3D; Dämmerung, Goldlicht 1925, Feuernacht 1936, heller Tag, Abend auf dem Balkon): jeder Satz eigener Ort, Hook „144 YEARS. NOT DONE.“, Nahaufnahmen mit feiner Struktur und echten Blättern. Schwächer: schneller Kartenzoom, brennende Pläne wirken wie ein Gluthaufen.
 - 23.12. Ep28 Burj Khalifa (3D; Ort Dubai, Licht: Turm im Dämmerungsnebel, Betonieren bei Nacht mit Flutlicht, heller Tag, Goldlicht am Ende): Hook „BUILT WITH ICE?“ ab Bild 0, jeder Satz eine eigene Welt (Baugrund im Schnitt, aufgeschnittener Eis-Mischer, Kletterschalung, Windkanal mit berechneten Wirbeln, Spitze im Schnitt, Fensterputzer), Tisch steht ruhig.
 - 22.12. Ep27 Golden Gate Bridge (3D): Frage-Hook „NEVER DONE PAINTING?“ mit Rost am Turm im Abendnebel ab Bild 0, Frachter und Sturm am Steg, Fender im Schnitt leer gepumpt, Kabel-Querschnitt mit 27.572 Drähten, Netz mit fallendem Arbeiter, Karte mit Pazifik, Bucht, San Francisco und Marin.
 - 22.12. Ep26 Hoover Dam (3D): Hook „125 YEARS TO COOL“ mit glühendem Damm ab Bild 0, jeder Satz eine Szene (Tunnel im Schnitt, Fangdamm, Kletterer am Seil, 20-t-Kübel, glühende Blöcke, Kühlrohre warm/kalt, Fugen), Karte mit beschriftetem Pazifik und Nevada/Arizona.
 - 22.12. Ep24 Neuschwanstein: erste neue Folge direkt im Look v3 (Lichtstimmung je Szene, weiche Übergänge, gefüllter Vordergrund), Hook mit Wendung im ersten Satz („looks medieval … skeleton of steel“) und Röntgenblick auf das Stahlgerüst, Karte endet mit Adria-Küste im Bild, damit klar Land zu sehen ist.
-- 21.12. Ep23 Ellora Caves: Zuschauerwunsch umgesetzt, Hook „34 TEMPLES. ZERO BRICKS.“ ab Bild 0, Felswand mit Fassaden statt gebauter Mauern, Tafel „Bauen fügt hinzu, Meißeln nimmt weg“, Kailasa als drei Gräben von oben; 3 Fehler im 40-Bild-Raster gefunden und per Clip-Splice behoben (Kartenlabel, schwebende Mönche, Zahlen unter Untertiteln).
 
 ## Titel-Test (aktiv seit 17.12.2026)
 - **Variante A (gerade Kalendertage):** Frage-Hook, z. B. „Why does …?“ / „How did they …?“
@@ -37,8 +37,10 @@ Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Z
 - [x] (Ep26, 25.12., 3D) Hoover Dam – „The concrete would still be cooling today without pipes“ – How the Hoover Dam Was Built (Quelle: Pantheon-Beton-Thema)
 - [ ] Kolosseum – „50,000 people out in 15 minutes“ – How the Colosseum Was Built (Quelle: Rom-Themen laufen, Pantheon/Aquädukt)
 - [x] (Ep30, 29.12., 3D) Sydney Opera House – „Nobody knew how to build the roof“ – 10 Years Late, 14x Over Budget (Quelle: Mini-Serie Bauwerke mit Problemen)
-- [ ] Eurotunnel – „Two teams dug toward each other under the sea“ – How Did Two Tunnels Meet Under the Sea? (Quelle: Megaprojekt-Reihe, Fakten noch prüfen)
+- [x] (Ep31, 30.12., 3D) Eurotunnel – „Two teams dug toward each other under the sea“ – How Did Two Tunnels Meet Under the Sea? (Quelle: Megaprojekt-Reihe)
 - [ ] Viadukt von Millau – „The road was pushed out over the valley“ – How Do You Push a Bridge Across a Valley? (Quelle: Brücken-Trend, Fakten noch prüfen)
+- [ ] Akashi-Kaikyō-Brücke – „An earthquake made the bridge longer“ – Titel B: An Earthquake Stretched This Bridge (Quelle: Brücken-Trend, Fakten noch prüfen)
+- [ ] Gotthard-Basistunnel – „The longest rail tunnel runs under a whole mountain range“ – How Do You Dig Under the Alps? (Quelle: Fortsetzung Eurotunnel, Bausteine aus Ep31, nicht direkt danach bringen, Fakten noch prüfen)
 - [ ] Venedig – „A stone city standing on wooden poles“ – Why Doesn't Venice's Wood Rot? (Quelle: Frage-Hook, Fakten noch prüfen)
 - [x] (Ep29, 28.12., 3D) Sagrada Família – „Started in 1882, still not finished“ – Mini-Serie Unfertige Bauwerke Teil 1 (Quelle: Ideen-Vorrat)
 
