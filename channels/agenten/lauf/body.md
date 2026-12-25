@@ -33,3 +33,4 @@ Stand: 25.12.2026 14:50 Berlin (Buffer geprüft)
 - Mehrere Einstellungen vom Bauchmodell sehen sich ähnlich. Kamera öfter ums Organ herumführen.
 - Die ersten 1,5 s sind ruhig, das Knurren kommt erst danach.
 - Gehirn (`hirn.js`) zerfasert in sehr nahen Einstellungen, Abstand halten.
+- **25.12.2026, 19:45:** Alle eingeplanten Posts sind auf 1440p getauscht (Datei `…_1440p.mp4` in shorts-videos, IDs, Zeiten und Titel unverändert). Die alten 1080p-Namen in den Tabellen oben nicht zurücktauschen (QUALITAET.md Punkt 13).
