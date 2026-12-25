@@ -1,0 +1,7 @@
+# Auto-Duelle (litwithin, Ali 25.12.2026)
+**Format:** Zwei Neuwagen verschiedener Marken. Entweder gleiche Klasse und gleiche Voraussetzungen (G-Klasse gegen Land Cruiser/Defender, Golf GTI gegen Civic Type R) oder gleicher Neupreis laut Hersteller (z. B. C-Klasse gegen 3er). Abwechseln. Nur Neuwagen, nur Herstellerpreise (ADAC-Autokatalog = Herstellerangabe), Preise in Euro.
+**Ablauf (~55 s, 8 Sätze):** 1 Intro im Studio (Autos stehen sich gespiegelt gegenüber) · 2–3 Daten im Studio (Preis, Leistung, Heldenaufnahmen je Auto) · 4–6 Spezialgebiet (Geländewagen: Canyon/Wald, Sportwagen: Autobahn/Tunnel) mit je einem Wert · 7 Pointe · 8 Frage an die Zuschauer.
+**Bild:** `studio.js` (Softbox wie Alis Bild 1: dunkler Raum, Lichtfläche oben, glänzender Lack), `canyon.js` (stilisierter roter Canyon mit Furt). Kopf: VS-Leiste (links schwarz, rechts weiß, gelbes VS), Kategorie darunter, unten zwei Datenkarten, Gewinner gelb umrandet mit Haken. Dummies am Steuer (Iron Man, Batman, Superman, normale), `cars_compare/dummy*.js`.
+**Stimme (Ali 25.12.2026: Probe 7):** Kokoro `af_heart`, en-us, Tempo 1.05, lokal. `/opt/k/bin/python d01_g_vs_lc/stimme.py <folge> /tmp/roh.wav`, dann `cars_compare/wortzeiten.py <folge> /tmp/roh.wav`, `tools/rauschen_pruefen.py`.
+**Autos:** aus `tools/cars_compare` (eigener Code nach Maßblättern und Scans, siehe dort „Vorlagen“). Neue Autos dort bauen.
+**Rendern:** Server in `tools/` auf 8780, `node render.js /tmp/fr a:b` in 4 Prozessen (~25 min), `python3 ton.py music/upbeat/02_upbeat_happy_corporate.mp3`, dann ffmpeg wie in folge01.
