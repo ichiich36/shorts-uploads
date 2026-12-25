@@ -278,3 +278,7 @@ Beim Land Cruiser stand in der Szene "LONGER" eine grosse Luecke in der Motorhau
 * Zahlen: Testarossa 4943 cm3, Boxer-Form mit 180 Grad, 82 x 78 mm, 48 Ventile, 2 Zahnriemen, 380 PS (US) bzw. 390 PS, 4485 x 1975 x 1130 mm, Radstand 2550, Spur 1520/1660 (ferrari.com, auto-data.net, supercarnostalgia.com). 296 GTB: 2992 cm3, V6 120 Grad, 88 x 82 mm, 830 PS (819 hp), E-Motor 123 kW zwischen Motor und Getriebe, 25 km elektrisch, 4565 x 1958 x 1187 mm, Radstand 2600 (Wikipedia, corporate.ferrari.com).
 * Zeichnung Testarossa und Modelle `82b38bec`, `eb4aaa86` (siehe Vorlagen) nur zum Messen.
 * TTS: hoechstens 3 Aufrufe je Minute und Schluessel, 10 am Tag. Beim Rendern nur 1 bis 2 Probebilder-Laeufe daneben, sonst wird der Speicher knapp.
+
+## Kompaktwagen-Bausatz (25.12.2026)
+`kompakt.py` baut aus Profilen (LOW Seitenlinie, PLAN Draufsicht, FRT Querschnitt, GP/GH Kabine) die ganze Hülle eines modernen Fünftürers samt Fugen, Spiegeln, Innenraum, Reifen und Felgen. Jede Datei (`a35.py` Mercedes-AMG A 35, `golf_r.py` VW Golf R) liefert nur Maße, Gesicht und Heck. Bau etwa 1 min mit `--noao`, 2,5 min mit Verdeckung. Für den nächsten Kompakten (BMW M135, Civic Type R, GTI) eine der beiden kopieren.
+Gelernt: Scheinwerferkante nicht bis auf die flache Haube ziehen (sonst Treppen), `tyre` aus `teile.py` wirkt nah wie ein Geländereifen (dafür `reifen`), Motorhaube nicht als zweites Blech auf dieselbe Fläche legen (flimmert).

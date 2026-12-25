@@ -17,6 +17,13 @@ def stern(u, v, R):
     """Dreizackstern im Ring"""
     r = np.hypot(u, v); a = np.arctan2(u, v); k = (a+np.pi/3) % (2*np.pi/3)-np.pi/3; p, q = r*np.cos(k), ay(r*np.sin(k))
     return np.minimum(np.maximum(q-.17*R*clip(1-p/(R*.97), 0, 1)-.0006, r-R*.96), ay(r-R*.95)-R*.055)
+def reifen(M, R, W, rim, blocks=64):
+    """Strassen-/Winterreifen: glatte Flanke, vier Laengsrillen, feine Querrillen nur in der Laufflaeche (tyre aus teile.py wirkt in der Naehe wie ein Gelaendereifen)"""
+    def f(x, y, z):
+        r = np.hypot(x, z); a = np.arctan2(z, x); d = I(slab(r, rim, R), abs(y)-W/2, r=.030); d = U(d, I(abs(r-(rim+(R-rim)*.50))-.010, abs(y)-W/2-.002), r=.008); p = 2*np.pi/blocks; ya = abs(y)
+        quer = np.maximum(abs((a+.5*(ya/W)) % p-p/2)*R-.0030, ya-W*.445); rillen = np.minimum(abs(ya-W*.29), abs(ya-W*.10))-.0045
+        return np.maximum(d, -np.maximum(np.minimum(quer, rillen), R-.0085-r))
+    M.add('tyre', 'rubber', f, ((-R-.01, R+.01), (-W/2-.02, W/2+.02), (-R-.01, R+.01)), .0034, mirror=False, tris=36000)
 class Wagen:
     def __init__(s, C):
         s.C = C; s.M = Model(); s.WB, s.R, s.AR = C['WB'], C['R'], C['AR']; s.taschen = []; W = s
@@ -39,7 +46,7 @@ class Wagen:
     def inner(s, P, a, b, g=.003, vorn=True, r=0.): return lambda x, y, z: I(poly(ay(y), z, P)-g, slab(s.base(x, y, z), a, b), (s.C['xv']-.02-x) if vorn else (x-s.C['xh']-.02), r=r)
     def schale(s):
         C, base, half, WB, R, x0, x1 = s.C, s.base, s.half, s.WB, s.R, s.x0, s.x1
-        half('body', 'paint', s.body, ((x0-.03, x1+.03), (0, .94), (.13, 1.10)), .0042, 240000)
+        half('body', 'paint', s.body, ((x0-.03, x1+.03), (0, .94), (.13, 1.10)), .0038, 320000)
         wy = C.get('spurweite', .885)
         half('wells', 'dark', lambda x, y, z: np.minimum(I(abs(poly(x, z, s.A0)-.007)-.010, slab(y, .48, wy-.005), .19-z), np.minimum(I(abs(poly(x, z, s.B0)-.007)-.010, slab(y, .48, wy-.01), .19-z), I(s.wells(x, z), slab(y, .48, .505), .17-z))), ((-WB-.44, .44), (.46, .90), (.17, .74)), .008)
         sy = C.get('schweller', .895); half('sill', 'paint', lambda x, y, z: I(poly(y, z, [(.60, .19), (sy-.015, .19, .01), (sy, .235, .012), (sy-.05, .29, .02), (.60, .30)]), slab(x, -WB+.37, -.375), r=.012), ((-WB+.35, -.36), (.58, .94), (.18, .32)), .005, 14000)
@@ -93,7 +100,7 @@ class Wagen:
     def raeder(s, W_f, W_r, speichen, farbe, sattel, TF, TB, innen=.247):
         ri = innen
         def rad(W_):
-            W = Model(); tyre(W, s.R, W_, ri, 44)
+            W = Model(); reifen(W, s.R, W_, ri)
             def rim(x, y, z):
                 r = np.hypot(x, z); a = np.arctan2(z, x); f = W_/2-.018-.030*clip((ri-.013-r)/.18, 0, 1)
                 return U(I(speichen(r, a), abs(y-f+.014)-.016, r-ri+.007, r=.004), I(r-.062, abs(y-f+.016)-.020, r=.008), I(abs(r-ri+.006)-.008, abs(y)-W_/2+.010), np.hypot(r-ri-.001, abs(y)-W_/2+.012)-.008, r=.006)

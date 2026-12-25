@@ -18,3 +18,9 @@ Ablauf neues Duell: Modelle bauen (`mkdir cars_compare/models`), dann mit Blende
 3. Canyon nur, wenn /tmp/cyc/licht/canyon* fehlt: `canyon_bau.py`, dann `canyon_backen.py 32`.
 4. Webordner: Ordner mit Verweisen `autokultur`, `cars_compare`, `licht` (-> /tmp/cyc/licht), darin `python3 -m http.server 8780`. Dann `node render2.js <folge> <ordner> <von>:<bis>`, zwei Laeufe nebeneinander.
 5. Schnitt: `ffmpeg -framerate 30 -i v/%05d.jpg -i mix.wav -vf "gradfun=1.6:20,noise=alls=5:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -crf 20 -maxrate 14M -bufsize 24M` (feines Korn, sonst Stufen auf der dunklen Studiowand).
+
+## Bergpass im Winter (Duell 3, 25.12.2026)
+- **Pass** `pass.js`: Gelände als Höhenfeld (`cycles/pass_bau.py`, 10 s), Umgebungslicht gebacken (`cycles/pass_backen.py 32`, 1 min), echte tiefe Sonne mit Schatten, Fichten mit Schneelast, Leitplanke, Fernring aus Bergen. `pass_probe.html` zeigt nur den Ort. Die Straße biegt vor und hinter den Autos um den Berg (`biege` im Vertex-Shader, gleiche Krümmung in `pass_bau.py`), deshalb ist das Straßenende nie zu sehen. Etwa 5 s je Teilbild.
+- Andere Stimmung ohne Neubau der Geometrie: `SONNE`, `SF`, `luft()` in `pass.js` und Sonne/Himmel in `pass_backen.py` gemeinsam ändern.
+- `staub(s, { farbe, dichte })`: Staubfarbe je Ort (Schnee weiß).
+- Neue Reihenfolge je Auto: bauen, `cars_compare/normalen_glatt.py`, `backen.py <auto> … 24` (6 bis 8 min je Auto), dann `licht_raeumlich.py <auto>` und `licht_raeumlich.py <auto> ao`.
