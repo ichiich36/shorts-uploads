@@ -26,7 +26,7 @@ Die YouTube-Zeiten liegen absichtlich später. Meldet zeitplan.py deshalb „ABW
 ## Aus Folge 30 und 31 gelernt
 - Vorlage kopieren: `ep31/` (nicht ep30). Allgemeine Helfer in `ep31/teile.js`, Tunnel-Teile in `ep31/tunnel.js`, Standbilder mit `ep31/st5.sh` (12 Bilder in 20 s). `ton.py` aus ep31 nehmen, dort sitzen die Schläge genau.
 - Vollrender: 2241 Bilder in 26 min mit 4 Prozessen. Nur `fr/` der betroffenen Bilder löschen, `render.js` überspringt fertige.
-- Kodieren mit `-b:v 9000k -maxrate 14000k -bufsize 22000k` (86 MB). Mit `-crf 19` wurde Folge 31 über 128 MB groß. Nie zwei ffmpeg auf dieselbe Datei.
+- Master mit crf 16 kodieren, dann `tools/upload/hochskalieren.py` (1440×2560, QUALITAET.md Punkt 13). Nie zwei ffmpeg auf dieselbe Datei.
 - Vor dem Vollrender jede Szene am Anfang, in der Mitte und am ENDE ansehen, auch die Schilder: bei Kamerafahrten wandern sie in die Überschrift. Dazu 4 aufeinanderfolgende Bilder je Szene (springende Teile).
 - Reihenfolge, die gut lief: Skript und Stimme, `timing.py`, alle Welten, 4 Runden Standbilder, Vollrender starten und währenddessen Ton und Notizen machen.
 - **Stimme in 3 bis 4 kurzen Stücken aufnehmen** (nicht 75 s am Stück), Pegel je Satz messen und mit `ep28/pegel.py` angleichen. In langen Aufnahmen wird Gemini leiser und kann atemlos klingen, das hat Ali beim Autovergleich gestört.

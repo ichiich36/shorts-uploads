@@ -20,7 +20,7 @@ Dieses Handbuch, das README oben und `channels/howitwasbuilt_kritik.md` reichen 
 - **Zeitplan (Ali 11.12.):** Wie oft und wann gepostet wird, steht in `PLAN_EINSTELLUNGEN.md` auf main (Abschnitt Bau, fehlt er: 1 Post um 16:57). Zuerst `python3 tools/zeitplan.py bau`: „FREI … SOFORT“ = jetzt posten, „FREI … --due-at <Zeit>“ = mit `--due-at` einplanen, danach `--status` muss „scheduled“ zeigen.
 
 ## Format
-- 1080x1920, 30 fps, 65–80 s, immer länger als 62 s (TikTok zahlt erst ab 1 Minute), Englisch, 190–225 Wörter, 12 bis 14 Sätze. Lautheit −14 LUFS.
+- **Vor dem Einplanen immer `tools/upload/hochskalieren.py` (1440×2560, QUALITAET.md Punkt 13).** Gestaltet auf 1080x1920, 30 fps, 65–80 s, immer länger als 62 s (TikTok zahlt erst ab 1 Minute), Englisch, 190–225 Wörter, 12 bis 14 Sätze. Lautheit −14 LUFS.
 - Stimme: **Gemini-TTS Sadachbia** (Alis Wahl 08.12.), Key-Env `Bau_Gemini_API_Key` (nie ausgeben, nie den Key eines anderen Kanals). Nur reiner Text, keine Regie, ganzes Skript in einem Request (10 pro Tag, Reset etwa 9 Uhr). Pipeline: 3d/README.md.
 - Satzgrenzen immer mit `silencedetect` gegen die Pausen prüfen, Gemini und die Hilfsskripte liegen oft daneben (normal sind 2,7–3,3 Wörter/s je Satz). Zu langsam gesprochen: höchstens `atempo=1.1`.
 - Text und Bild exakt synchron: Ereignisse auf die Wortzeiten legen. Titel und Untertitel ohne schwarzen Kasten.

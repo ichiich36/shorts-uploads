@@ -26,7 +26,7 @@ Jeder einzelne Schritt liest den ganzen bisherigen Verlauf neu. Gespart wird bei
 
 ## Videos für Buffer (ab 22.12.2026, Ali: „Extra-Repo nur für Videos“)
 shorts-uploads wird nach dem 27.12. privat, Buffer lädt aus dem öffentlichen Repo `ichiich36/shorts-videos`. Ablauf bleibt: Video nach `videos/` auf main,
-dann `tools/upload/buffer_post.py` mit der gewohnten shorts-uploads-Adresse; es kopiert das Video nach shorts-videos und schreibt die Adresse um. Am Ende frischt es die Agenten-Seite auf (Zeile „Agenten-Seite: ok“), dafür ist nichts weiter zu tun. Wer Posts ohne `buffer_post.py` oder `buffer_swap_video.py` ändert, ruft danach `python3 tools/agenten/seite/build.py --live` auf.
+vorher **immer** `tools/upload/hochskalieren.py` (alle Kanäle 1440×2560, QUALITAET.md Punkt 13), dann `tools/upload/buffer_post.py` mit der gewohnten shorts-uploads-Adresse; es kopiert das Video nach shorts-videos und schreibt die Adresse um. Am Ende frischt es die Agenten-Seite auf (Zeile „Agenten-Seite: ok“), dafür ist nichts weiter zu tun. Wer Posts ohne `buffer_post.py` oder `buffer_swap_video.py` ändert, ruft danach `python3 tools/agenten/seite/build.py --live` auf.
 Einmal pro Thread: `add_repo(owner="ichiich36", repo="shorts-videos", access="push")`. „Raw-URL prüfen“ (200, Größe) macht das Skript selbst.
 In shorts-videos nur fertige Videos, nie Code, Texte oder Schlüssel; nichts löschen, was noch eingeplant ist.
 

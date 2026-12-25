@@ -5,3 +5,5 @@ Alles, was ein Lauf vom vorigen wissen muss, steht hier in `<kanal>.md`: Stand, 
 - Der Lauf liest seine Datei zuerst und schreibt sie am Ende neu. Kurz halten (höchstens 60 Zeilen), Erledigtes löschen. Regeln und Kritik gehören ins Handbuch, nicht hierher.
 - **Andere Threads:** Nachrichten an umgestellte Kanäle hier unter „Nachrichten an den nächsten Lauf“ eintragen (Datum, Absender-Thread, Alis Wortlaut), committen und pushen. Der alte Thread liest sie nicht mehr.
 - Schreibt Ali „stopp“: oben `PAUSE: <Datum, Wortlaut>` eintragen. Solange die Zeile da steht, wird nichts gepostet oder eingeplant.
+
+**Vor dem Einplanen immer `tools/upload/hochskalieren.py` (1440×2560, QUALITAET.md Punkt 13).** Die Upload-Werkzeuge lehnen 1080p ab.

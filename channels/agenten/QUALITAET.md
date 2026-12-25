@@ -12,7 +12,7 @@ Der Look, die Stimme und das Format jedes Kanals bleiben wie im Handbuch. Diese 
 - Spätestens alle 2 bis 3 Sekunden passiert etwas Neues: ein Schnitt, ein Zoom, ein neues Element oder eine Bewegung. Kein Standbild länger als 3 s.
 - Text liegt in der sicheren Zone: oben 15 % frei, unten 20 % frei, rechts 15 % frei, weil dort die Knöpfe der Apps liegen.
 - Untertitel sind groß (mindestens 6 % der Bildhöhe) und haben Kontur oder Schatten. Pro Einblendung stehen höchstens 2 Zeilen.
-- Das Video ist 1080×1920, gestochen scharf und hat keine leeren oder schwarzen Frames.
+- Das Video ist postfertig in 1440×2560 (Punkt 13), gestochen scharf und hat keine leeren oder schwarzen Frames.
 
 ## 3. Ton
 - Die Stimme ist klar. Die Musik liegt deutlich darunter, etwa 15 bis 18 dB leiser als die Stimme.
@@ -34,7 +34,7 @@ Der Look, die Stimme und das Format jedes Kanals bleiben wie im Handbuch. Diese 
 
 ## 6. Selbst-Check vor dem Hochladen
 - Mit ffmpeg werden Standbilder bei 0 s, 1 s, in der Mitte und am Ende gezogen und angesehen. Sie werden gegen die Punkte 1, 2 und 5 geprüft.
-- Mit `ffprobe` werden Auflösung, Länge und Tonspur geprüft.
+- Mit `ffprobe` werden Länge und Tonspur geprüft, mit `python3 tools/upload/hochskalieren.py --pruefen <Datei>` Auflösung, Größe und Bitrate (Punkt 13).
 - Im Arbeitsblatt kommt in die Zeile „Letzte Videos“ ein Satz: was diesmal besser war als beim letzten Video.
 
 ## 7. YouTube-Limit (Ali 22.12.2026: „Beides“)
@@ -114,3 +114,11 @@ Ali: „Lass dir allgemein für alle Kanäle richtig viel Zeit fürs Rendern …
 - **Vorrat:** Ziel sind 2 bis 3 fertige, eingeplante Folgen je Kanal. Ist morgen schon belegt, baut der Lauf trotzdem 1 Folge für den nächsten freien Tag. Erst wenn der nächste freie TikTok/IG-Termin mehr als 3 Tage entfernt ist (Bau: 5), pausiert er.
 - **Pro Lauf 1 Folge.** Mehrere Folgen in einem Thread kosten mehr Tokens, weil jeder Schritt den längeren Verlauf neu liest.
 - **Warten kostet wenig, aber nicht nichts:** Beim Rendern Blöcke von etwa 9 min, eine Zeile Ausgabe, nichts dazwischen erzählen.
+
+## 13. Schärfe auf den Plattformen (Ali 22.12. und 25.12.2026, geht vor allen Angaben zu Auflösung, MB und crf in Handbüchern, READMEs und Aufgabentexten)
+Ali: „Die Videos sind gut, aber wenn du es hochlädst, nimmt die Qualität einfach ab … sieht aus wie 720p.“ Diese Regel stand bis 25.12. nur bei Tech, deshalb gingen alle anderen Kanäle in 1080p raus. **Sie gilt für jeden Kanal und jedes Video und darf beim Aufräumen nicht gelöscht werden.**
+- **Pflicht als letzter Schritt vor dem Einplanen:** `python3 tools/upload/hochskalieren.py <fertig.mp4> videos/<Name>.mp4`. Ergebnis: 1440×2560, H.264, bis 13,5 Mbit/s, unter 100 MB, Farben bt709. Nur diese Datei committen und einplanen. `buffer_post.py` und `buffer_swap_video.py` lehnen alles andere ab; die Prüfung nie umgehen.
+- **Noch besser: direkt in 1440×2560 rendern** (Punkt 12). Das bringt echte Details, Hochskalieren nur mehr Bitrate. Das Skript übernimmt eine passende Datei unverändert.
+- **Master nicht kleinrechnen:** Vor dem Skript mit crf 14 bis 16 exportieren, ohne Bitraten- oder MB-Grenze („unter 50 MB“, `-crf 19/20`, `-b:v 9000k` gelten nicht mehr). Der Master bleibt lokal und kommt nicht ins Repo, die Größe regelt das Skript. Nie zweimal hintereinander klein komprimieren.
+- **Warum (gemessen 25.12.2026):** Buffer reicht die Datei unverändert weiter, solange sie unter 15 Mbit/s liegt. Verkleinert wird erst auf den Plattformen. Instagram nennt bei allen 40 geprüften Reels vom 20. bis 25.12. 720p als Standardfassung, auch bei 1440p-Uploads; das lässt sich über Buffer nicht abschalten. YouTube bietet für 1440p-Videos eine zusätzliche, schärfere Stufe an. Bei TikTok ist nicht gemessen, was ankommt.
+- **Deshalb für 720p gestalten:** Vor dem Einplanen eine Handy-Probe ansehen: `ffmpeg -i <Datei> -vf scale=720:-2 -c:v libx264 -b:v 1500k -maxrate 2000k -bufsize 3000k -an /tmp/probe.mp4`, daraus 4 Standbilder in voller Größe, auch aus schnellen Szenen. Schrift und Hauptmotiv müssen dort noch klar sein. Sonst größer ins Bild holen, mehr Kontrast geben, Filmkorn und flimmernde Feinstruktur in großen Flächen verringern.

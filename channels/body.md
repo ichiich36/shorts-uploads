@@ -48,7 +48,7 @@ Neue Organe immer als eigene Datei in `tools/body_look/` bauen und hier eintrage
 3. Stimme: zuerst in `vo.py` `START, END = [0, 0], [0, 0]` setzen (die Werte dort schneiden nur die Aufnahme von Teil 21 zu), dann `python3 vo.py GEMINI_KEY_BODY_ICHI` (Name des Schlüssels, den Wert nie ausgeben; 2 kurze Blöcke, höchstens 2 Aufrufe). **Nur den reinen Text schicken, eine Stil-Anweisung wird sonst vorgelesen.** Danach `tools/stimme_pruefen.py`, `tools/rauschen_pruefen.py`, `tools/cars_compare/stimme_verlauf.py`, dann `align.py`.
 4. Einmal pro Container: `cd tools/cars_look && npm i`. Standbilder: `node tools/cars_look/render.mjs tools/body_<thema>/shots.js /tmp/s 1.0,2.4,… 4`. Jede Einstellung ansehen, mindestens 3 Runden ausbessern, dann neben `massstab/body.jpg` legen.
 5. Alle Bilder: `node tools/cars_look/render.mjs … tools/body_<thema>/frames 0:<N> 4` (Teil 21: rund 45 Minuten; bricht es ab, einfach neu starten, fertige Bilder bleiben). Rund 2 Stunden für Standbilder und Rendern einplanen.
-6. `python3 tools/build.py tools/body_<thema> videos/HowBodyWorks_PartN_<Thema>.mp4`, dann Stimme, Rauschen, Standbilder am fertigen Video prüfen. Unter 100 MB bleiben, nicht weiter verkleinern (wird es zu groß: `-crf` in `render.py` um 1 erhöhen; Teil 22 kam mit 18 auf 107 MB, mit 19 auf 93 MB).
+6. `python3 tools/build.py tools/body_<thema> videos/HowBodyWorks_PartN_<Thema>.mp4`, dann Stimme, Rauschen, Standbilder am fertigen Video prüfen. Master mit crf 16, danach `hochskalieren.py` (QUALITAET.md Punkt 13), das hält die Datei unter 100 MB.
 7. Hochladen: `python3 tools/upload/video_repo.py videos/<Datei>.mp4` (landet in shorts-videos; das Video nicht in dieses Repo committen).
 8. Einplanen über Buffer: `BUFFER_KEY_BODY="$BUFFER_KEY_TINY" python3 tools/upload/buffer_post.py --niche body --video-url <Adresse> --thumb-offset <ms> --networks tiktok,instagram --due-at … --title … --text …`, YouTube getrennt mit eigener Zeit, `#shorts` im Titel und Quellen in der Beschreibung. Bei Fehler nicht blind wiederholen, erst Buffer prüfen.
 9. ✓ im Serienplan, Log (höchstens 3 Einträge), `VERLAUF.md`, `lauf/body.md`, committen, pushen. Kurze Nachricht an Ali mit Bildern und der schwächsten Stelle.
@@ -63,7 +63,7 @@ Neue Organe immer als eigene Datei in `tools/body_look/` bauen und hier eintrage
 6. **Quellen** in die YouTube-Beschreibung: 1–2 Zeilen „Sources: …“ (nur Namen, keine Links mit < >).
 
 ## Feste Vorgaben
-1080×1920, 30 fps, −14 LUFS, über 62 s (TikTok zahlt erst ab 1 Minute). Englisch. Sachlich erklären, **keine medizinischen Ratschläge, keine Gesundheitstipps.**
+**Vor dem Einplanen immer `tools/upload/hochskalieren.py` (1440×2560, QUALITAET.md Punkt 13).** Gestaltet auf 1080×1920, 30 fps, −14 LUFS, über 62 s (TikTok zahlt erst ab 1 Minute). Englisch. Sachlich erklären, **keine medizinischen Ratschläge, keine Gesundheitstipps.**
 
 ## Kanal
 - Konto ichiichii631@gmail.com. Englisch. Rhythmus täglich 19:31 Berlin, genau 1 Teil pro Tag.

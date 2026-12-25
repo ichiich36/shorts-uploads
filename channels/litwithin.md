@@ -22,3 +22,5 @@ Neue Paarung etwa 3–5 Stunden, das meiste davon rechnet der Computer (Autos ba
 Täglich höchstens eins, 17:07 Berlin, TikTok und Instagram zusammen, YouTube mindestens 24 h + 10 min nach dem letzten YouTube-Post. Buffer-Konto „lit“ (Key `BUFFER_KEY_LITWITHIN`, nie ausgeben). Pro Netzwerk ein Versuch, IDs in `litwithin_queue.md`, danach Status prüfen.
 - Titel an geraden Tagen als Frage (A), an ungeraden mit Zahl (B). Hashtags 5: #cars #carcomparison #supercars … passend zu den Marken.
 - Gibt es kein fertiges Duell, fällt der Tag aus. Nichts Halbfertiges posten.
+
+**Vor dem Einplanen immer `tools/upload/hochskalieren.py` (1440×2560, QUALITAET.md Punkt 13).** Die Upload-Werkzeuge lehnen 1080p ab.

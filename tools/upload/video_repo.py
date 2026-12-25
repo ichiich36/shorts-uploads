@@ -108,6 +108,18 @@ def oeffentlich(url):
         raise SystemExit(f"Nichts eingeplant, Video nicht öffentlich ablegbar: {e}\n{hilfe}")
 
 
+def postfertig(url):
+    """Bricht ab, wenn das Video hinter url nicht 1440x2560 und passend für Buffer ist (QUALITAET.md Punkt 13)."""
+    from hochskalieren import maengel
+    try:
+        fehler = maengel(url)
+    except (subprocess.CalledProcessError, OSError, KeyError, IndexError) as e:
+        raise SystemExit(f"Nichts eingeplant, Video nicht prüfbar (ffprobe): {e}")
+    if fehler:
+        raise SystemExit("Nichts eingeplant, Video ist nicht postfertig: " + "; ".join(fehler)
+                         + "\nErst: python3 tools/upload/hochskalieren.py <fertig.mp4> videos/<Name>.mp4, dann diese Datei nehmen.")
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)

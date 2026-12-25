@@ -20,7 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _http import request  # noqa: E402
 from seite_live import auffrischen  # noqa: E402
-from video_repo import oeffentlich  # noqa: E402
+from video_repo import oeffentlich, postfertig  # noqa: E402
 
 API = "https://api.buffer.com"
 NICHES = ["tech", "autos", "body", "bau", "lit", "fly", "story"]
@@ -84,6 +84,7 @@ def main():
         raise SystemExit("--video-url fehlt")
 
     video = {"url": oeffentlich(a.video_url)}  # shorts-uploads wird privat: Video kommt aus shorts-videos
+    postfertig(video["url"])  # nur 1440x2560 geht raus (QUALITAET.md Punkt 13)
     if a.thumb_offset is not None:
         video["metadata"] = {"thumbnailOffset": a.thumb_offset}
     mutation = """mutation($input: CreatePostInput!) { createPost(input: $input) {

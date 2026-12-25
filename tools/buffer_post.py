@@ -15,7 +15,7 @@ import time
 import urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'upload'))
-from video_repo import oeffentlich  # noqa: E402
+from video_repo import oeffentlich, postfertig  # noqa: E402
 
 NICHES = {  # key env, [tiktok, youtube, instagram] channel ids, youtube category
     'tech': ('BUFFER_KEY_TECH', ['6b19c2225ead0a865d746937', '6b19c2015ead0a865d746203', '6b19c1d05ead0a865d745c64'], '28'),
@@ -38,6 +38,7 @@ def main():
     key, ch, cat = NICHES[c['niche']]
     base = dict(schedulingType='automatic', mode='shareNow', needsApproval=False,
                 assets=[{'video': {'url': oeffentlich(RAW.replace('/main/', '/%s/' % c.get('branch', 'main')) + c['file']), 'metadata': {'thumbnailOffset': int(c.get('thumb', 1000))}}}])
+    postfertig(base['assets'][0]['video']['url'])  # nur 1440x2560 geht raus (QUALITAET.md Punkt 13)
     posts = [('tiktok', dict(channelId=ch[0], text=c['tiktok'], metadata={'tiktok': {'isAiGenerated': True}})),
              ('youtube', dict(channelId=ch[1], text=c['yt_desc'], metadata={'youtube': {
                  'title': c['yt_title'], 'privacy': 'public', 'categoryId': cat, 'madeForKids': False,
