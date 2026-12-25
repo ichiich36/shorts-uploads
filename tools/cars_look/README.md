@@ -23,6 +23,8 @@ Alles im Bild ist echtes 3D mit Textur, Licht, Schatten, Umgebung und Tiefenunsc
 | `nacht.js` | **Nacht und Schneefahrbahn:** `night()`, `roadSnow()`, `headlights()`, `beam()`, `exhaust()`, siehe „Nacht, Schnee, Panne“ |
 | `klima.js` | **Klima und Beschlag (Teil 27):** `fogGlass(c).set({fog, clear, wipe, smile})` beschlagene Scheiben, Freiblasen, Wischspur, Finger-Smiley; `hvac()` Klimakasten aufgeschnitten (Gebläse, Verdampfer, Wärmetauscher, Ablauf) mit `update(t,{fan,cold,hot,drip})` und `glow('coil'|'core')`; `breath()` Atemwolken |
 | `scheinwerfer.js` | **Scheinwerfer (Teil 28):** `agedLens(c).set({age, clean, edge, lit, back})` vergilbte Lampen am Auto, `lensCut()` Streuscheibe aufgeschnitten (Schutzlack, UV-Strahlen, Molekülketten), `lampCut()` Projektor-Scheinwerfer aufgeschnitten, `glassLamp()` mit `smash()`, `polisher()`, `hammer()`, `sprayBottle()`, `crate()`, `bucket()`, `newLampBox()`; für `kueste.js`: `noon()`, `nightCoast()`, `landSide()` (Häuser und Hügel gegenüber), `nightLights(c).set(power, yellow)` |
+| `berghuette.js` | **Berghütte am Frostmorgen und Passstraße (Teil 29):** `alpenLight(S, s, {dir, half, target, k})`, `peaks()` Berge, `hut({walks, z, stop, bare, trees})` Hof mit Hütte, Tannen, Spuren (`userData.update(t)` für Rauch), `passRoad()`, `snowman(scale)` mit `userData.grow(0..1)`, `scraper()`, `keyFob()`, `plume()` Rauch oder Abgas. Prüfstand `demo/huette.js` |
+| `zylinder.js` | **Zylinder von innen (Teil 29):** `cylinderCut()` mit `update(t, {piston, spray, wash, heat})`: Ölfilm (gold), Benzintropfen (türkis), Kolbenringe; `oilWays(motor)` mit `update(t, pump, bearings, cams)`: Öl läuft durch `motor('neu')` |
 | `parkhaus.js` | **Parkhaus-Deck im Morgenregen (Teil 27):** `parkhaus()` + `parkLight(S, s)`, offene Seite mit Brüstung bei x = 3,4, Regen, Stadt; nicht in der nächsten Folge wieder als Kulisse nehmen |
 | `panne.js` | **Pannen-Werkzeug:** Wagenheber, Radkreuz, Kiste, Warndreieck, Laterne, Taschenlampe, Radmutter, Schraube im Reifen, Warnung im Cockpit |
 | `motor.js` | **Aufgeschnittene Motoren für Close-ups** (aus dem Land-Cruiser-Film): `await loadMotor('neu')`, dann `motor('neu', {scale})`; `update()`, `glow()`, `orbit()` |
@@ -119,3 +121,9 @@ h.capeOn(false);                                       // im Auto den Umhang abn
 - Nahaufnahme, wenn ein Bauteil erklärt wird: nah heran, `blur` 5 bis 11, Linie vom Text zum Teil.
 - `still: true`, wenn sich im Shot nichts bewegt, das Schatten wirft (spart ein Drittel der Zeit).
 - Große helle Flächen in der Sonne (Manometer) mit `bloom: 0.22, threshold: 1.6`, sonst überstrahlen sie.
+
+## Lehren aus Teil 29
+- `xray(k)` lässt die Rückleuchten deckend: `fadeLamps(c)` aus `tools/cars_warmup/shots.js` übernehmen, sonst schwebt ein roter Klotz im Bild.
+- `xray` im Schnee nicht über 0.80, sonst verschwindet das Auto vor dem hellen Boden.
+- Morgensonne im Schnee: Nebel und Himmel blau halten, sonst wirkt alles lila. Berge brauchen große ruhige Felsflächen, keine kleinen Flecken.
+- Fuß am Pedal: Zielpunkt aus dem Pedal holen (`localToWorld`), dann folgt der Fuß dem Zittern.

@@ -10,13 +10,13 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 25.12. Teil 29 Warmlaufen: Ort Berghütte und Passstraße, klarer Frostmorgen mit erster Sonne; im Zylinder sieht man, wie Benzin den Ölfilm abwäscht, Öl läuft sichtbar zu Lagern und Nockenwellen, Schneemann als mitfahrender Dummy.
 - 25.12. Teil 28 Vergilbte Scheinwerfer: Ort Strandpromenade, heller Mittag und Mondnacht; Hook schaltet live von 22 auf 100 Prozent Licht um, Streuscheibe bis zu den Molekülen aufgeschnitten, Scheinwerfer mit streuendem Licht, Dummy zerschlägt Glas und scheitert am Kunststoff.
 - 23.12. Teil 27 Scheibe beschlägt: Ort Parkhaus-Deck, Morgendämmerung mit Regen und Neonröhren; Innenraum-Blick von der Rückbank, Scheibe beschlägt und wird freigeblasen, zwei aufgeschnittene Close-ups (Scheibe, Klimakasten), Gag Finger-Smiley.
 - 24.12.: Ali will ein richtig gutes **Hauptauto** genau nach Zeichnung. **Entscheidung: X5 M von 2015 (`x5m.js`)**, von Ali als perfekt gelobt, danach auf seinen Wunsch leicht verändert, weil ein 1-zu-1-Nachbau rechtlich riskant ist (eigener Grill, eigene Lichter, Flaps, Diffusor, Y-Felgen), danach Sandfarbe, flache Scheinwerfer mit liegendem Y-LED (Ali: wie beim Urus), Rücklicht nach seinem Screenshot (seine Wahl), breiter schwarzer Diffusor, ohne Embleme, gilt ab der Folge nach Teil 28. E-Klasse (`eklasse.js`) bleibt als zweites Auto gespeichert, Teil 28 läuft mit `sportlimo.js`. Ali achtet auf Lampen (keine Lücken), kleine Nieren, Felgen und Farbe.
 - 24.12. mittags: Hauptauto mit Y-LED freigegeben („Jap, perfekt“). E-Auto-Themen mit `x5m({ ev: true })` (kein Auspuff, geschlossener Grill). Zweites Auto `xc.js` nach Alis Bildern gebaut und mit seinem Ja verändert (eigener Grill, eigene Lichter, dunkelblau), für Szenen mit zwei Autos. Ali: „wunderschön geworden. Es passt alles.“ Beide Autos so lassen.
 - 24.12. nachts: Wunsch Ali: beide leicht getunt (Carbon, Verbreiterung, Ducktail, Felgen). Gebaut als `eTuning` und `xTuning` mit sechs Felgen in `felgen.js`; Auswahl von Auto und Felge offen.
 - 23.12. abends: ab **Teil 28** gilt die sportliche Limousine `sportlimo.js` mit der Seitenlinie einer E-Klasse, ohne Stern und Namen (Wunsch Ali, von ihm am 23.12. freigegeben), dazu die Strandpromenade `kueste.js`. Teil 25 bis 27 nicht mehr anfassen, gepostete Folgen nie neu bauen.
-- 23.12. Neues Auto (Wunsch Ali): Limousine `limo.js` statt SUV ab Teil 27, dazu Kostüme `dummy_kostueme.js` und eine detailreichere Straße, alles in `tools/cars_look/README.md`.
 
 ## Titel-Test (aktiv seit 17.12.2026)
 - **Variante A (gerade Kalendertage):** Frage-Hook, z. B. „Why does …?“ / „How did they …?“
@@ -27,12 +27,12 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 ## Ideen-Vorrat (Ziel: immer 10, beste oben)
 Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Zahlen)`. Erledigte mit [x] markieren.
 - [ ] „Warum macht mein Auto dieses Geräusch?“-Reihe aus Zuschauerfragen
-- [ ] Mythos-Check-Folgen (z. B. „Warmlaufen lassen im Winter?“)
+- [ ] Mythos-Check-Folgen (Warmlaufen war Teil 29, nächste zum Beispiel „Neutral an der Ampel?“)
 - [ ] Saisonthemen vorziehen: Winterreifen, Batterie bei Kälte
 - [x] (Teil 24) Batterie bei Kälte – „Your battery loses a third of its power at -18 °C“ – Why Cars Won't Start in the Cold (Quelle: Saison Winter)
-- [ ] Warmlaufen-Mythos – „Idling for 10 minutes does more harm than good“ – Should You Warm Up Your Car? (Quelle: Mythos-Check)
+- [x] (Teil 29) Warmlaufen-Mythos – „Idling for 10 minutes does more harm than good“ – Should You Warm Up Your Car? (Quelle: Mythos-Check)
 - [ ] Winterreifen – „Same car, half the braking distance on snow“ – Why Winter Tires Matter (Quelle: Saison)
-- [ ] ABS-Rattern – „That buzzing pedal means it's working“ – Why Your Brake Pedal Shakes (Quelle: Geräusch-Reihe, Teil 23 Bremsen-Quietschen)
+- [ ] (nächster, Teil 30) ABS-Rattern – „That buzzing pedal means it's working“ – Why Your Brake Pedal Shakes (Quelle: Geräusch-Reihe, Teil 23 Bremsen-Quietschen)
 - [ ] Zündkerze – „A spark 50 times a second per cylinder“ – How a Spark Plug Works (Quelle: Motor-Grundlagen-Lücke)
 - [ ] Klimaanlage im Winter – „Your AC clears fog faster than heat“ – Why AC Defogs Windows (Quelle: Teil 19 beschlagene Scheibe)
 - [x] (Teil 25) Reifendruck-Licht – „Cold air drops 1 psi per 10 °F“ – Why the Tire Light Comes On in Winter (Quelle: Saison, Zuschauerfrage-typisch)
