@@ -1,13 +1,13 @@
 # litwithin.daily: Gus – Handbuch
 **Seit 25.12.2026 (Ali: „Nur noch Gus“) ist das der Kanal.** Junge, internationale Zuschauer, Englisch, reine Unterhaltung: kurze, kantige 3D-Zeichentrickfolgen mit Gus, einem kleinen, dicken, beleidigten V8. Duell 3 (26.12.) ist das letzte Auto-Duell, altes Handbuch: `archiv/litwithin_handbuch_duelle_2026-12-25.md`.
 
-**Maßstab:** Folge 1, `videos/Gus_01_Gas_Diet_v2.mp4`. Jede neue Folge mindestens auf diesem Niveau, `channels/agenten/QUALITAET.md` gilt.
+**Maßstab:** Folge 1, `videos/Gus_01_Gas_Diet_v3.mp4`. Jede neue Folge mindestens auf diesem Niveau, `channels/agenten/QUALITAET.md` gilt.
 
 | Was | Fest |
 |---|---|
 | Gus | roter kleiner Wagen mit Kulleraugen, Zähnen, Kennzeichen GUS (`figuren.js`). Trocken, stolz, gierig, immer unschuldig |
 | Dave | Besitzer, Halbglatze, Schnauzbart, türkises Hemd, nachts Schlafmütze. Keine Ähnlichkeit mit bekannten Figuren |
-| **Stimme Gus** | **starker jamaikanischer Akzent (Ali 25.12.: „Das ist ja der Witz“)**, Text in leichtem Patois („Mi owner seh“, „Just a likkle sip“), aber für alle verständlich. Gemini TTS, Stimme Algenib, vor jeder Zeile `[thick Jamaican accent, …]`. Der Witz kommt aus Gus' Charakter, nie über Jamaika oder Jamaikaner |
+| **Stimme Gus** | **starker jamaikanischer Akzent (Ali 25.12.: „Das ist ja der Witz“)**, Text in leichtem Patois („Mi owner seh“, „Just a likkle sip“), aber für alle verständlich. Gemini TTS, Stimme Algenib, danach 6 Halbtöne höher (Ali 25.12., macht `schnitt.py`), vor jeder Zeile `[thick Jamaican accent, …]`. Der Witz kommt aus Gus' Charakter, nie über Jamaika oder Jamaikaner |
 | Stimme Dave und alle anderen | normales amerikanisches Englisch, Dave = Umbriel |
 | Ablauf | 35 bis 40 s: Problem in Satz 1 · Übertreibung · heimlicher Plan · fast erwischt · trockene Ausrede · Knall · letzter Satz als Pointe |
 | Sätze | sehr kurz, ein Gedanke pro Satz, stumme Blicke stehen lassen |
