@@ -7,10 +7,8 @@ Stand: 25.12.2026 20:35 Berlin
 | Folge | TikTok/IG | YouTube |
 |---|---|---|
 | Duell 2 Mustang GT / Audi RS 3 | 25.12. 20:00 | 26.12. 18:30 |
-| Duell 3 A 35 / Golf R | siehe Warteschlange, Ziel 26.12. 17:07 | 27.12. 18:45 |
+| Duell 3 A 35 / Golf R (letztes Duell) | 26.12. 17:07 | 27.12. 18:45 |
 | Gus 01 Gas-Diät | 27.12. 17:07 | 28.12. 19:00 |
-
-**Duell 3 rendert gerade neu in 1440x2560** (Thread „Auto-Duell 3 bauen“). Fehlt es morgen in der Warteschlange: `videos/Duel_03_AMG_A_35_vs_Golf_R.mp4` (1080p, geprüft) mit `hochskalieren.py` hochrechnen und einplanen.
 
 **Stimme von Gus:** Ali hat am 25.12. Probe 4 gewählt (Puck, siehe Handbuch). Folge 1, 2 und 3 rendern damit neu. Folge 1 muss bis 27.12. 17:07 in den drei Posts getauscht sein, sonst läuft die abgelehnte Stimme. Gus 02 ist für den 28.12. gedacht, Gus 03 für den 29.12.
 

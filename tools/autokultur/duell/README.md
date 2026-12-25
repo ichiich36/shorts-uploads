@@ -24,3 +24,6 @@ Ablauf neues Duell: Modelle bauen (`mkdir cars_compare/models`), dann mit Blende
 - Andere Stimmung ohne Neubau der Geometrie: `SONNE`, `SF`, `luft()` in `pass.js` und Sonne/Himmel in `pass_backen.py` gemeinsam ändern.
 - `staub(s, { farbe, dichte })`: Staubfarbe je Ort (Schnee weiß).
 - Neue Reihenfolge je Auto: bauen, `cars_compare/normalen_glatt.py`, `backen.py <auto> … 24` (6 bis 8 min je Auto), dann `licht_raeumlich.py <auto>` und `licht_raeumlich.py <auto> ao`.
+
+## Direkt in 1440x2560 rendern (seit Duell 3)
+`d03_a35_vs_golf_r/film2.js` als Vorlage nehmen: `W`/`H` auf 1440/2560, Beschriftung bleibt auf 1080 gestaltet und wird skaliert, `wackel()` versetzt die Teilbilder um Bruchteile eines Bildpunkts (Studio 4, Straße 3). `render2.js` überspringt fertige Bilder: nach einem Abbruch einfach denselben Bereich noch einmal starten. Bei 4 Kernen vier Bereiche nebeneinander rendern (etwa 15 Bilder je Minute, 1.571 Bilder in gut 2 Stunden). Vorher Anfang und Ende jeder Kamerafahrt als Standbild ansehen, ob ein Heck angeschnitten ist.
