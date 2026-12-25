@@ -1,0 +1,5 @@
+// Einzelbilder zum Ansehen: window.probe(js) -> Bild (halbe Groesse mit ?h=1)
+import * as THREE from 'three'; import { V, Bild, W } from './licht.js'; import { Gus, Dave } from './figuren.js'; import * as X from './welt.js';
+window.G=1.3333;const q = new URLSearchParams(location.search), k = q.get('h') ? .5 : 4/3, w = 1080 * k, h = 1920 * k, R = new THREE.WebGLRenderer({ preserveDrawingBuffer: true }); R.setSize(w, h); document.body.append(R.domElement); const B = new Bild(R, w, h, +(q.get('n') || 26)), S = new THREE.Scene(), K = new THREE.PerspectiveCamera();
+const T = { gus: new Gus(), dave: new Dave(), daveN: new Dave(true), haus: new X.Haus(), tanke: new X.Tanke(), strasse: new X.Strasse() }; T.dave.g.add(X.beine()); for (const n in T) S.add(T[n].g);
+window.probe = js => { for (const n in T) T[n].g.visible = false; const o = { ziel: V(0, 1, 0), gr: 5, licht: 'tag' }; new Function('o', 'K', 'V', 'T', 'X', 'S', js)(o, K, V, T, X, S); const L = X.LICHT[o.licht]; B.zeichne(S, K, L, o.ziel, o.gr, L.hg); return R.domElement.toDataURL('image/jpeg', .92); }; window.ready = 1;
