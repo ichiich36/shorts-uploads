@@ -8,11 +8,11 @@ Stand: 25.12.2026 20:35 Berlin
 |---|---|---|
 | Duell 2 Mustang GT / Audi RS 3 | 25.12. 20:00 | 26.12. 18:30 |
 | Duell 3 A 35 / Golf R | siehe Warteschlange, Ziel 26.12. 17:07 | 27.12. 18:45 |
-| Gus 01 Gas-Diät (Fassung mit neuer Stimme rendert, danach Video tauschen) | 27.12. 17:07 | 28.12. 19:00 |
+| Gus 01 Gas-Diät | 27.12. 17:07 | 28.12. 19:00 |
 
 **Duell 3 rendert gerade neu in 1440x2560** (Thread „Auto-Duell 3 bauen“). Fehlt es morgen in der Warteschlange: `videos/Duel_03_AMG_A_35_vs_Golf_R.mp4` (1080p, geprüft) mit `hochskalieren.py` hochrechnen und einplanen.
 
-**Nächste Folge:** Gus 02 für den 28.12. 17:07 gibt es noch nicht.
+**Nächste Folgen:** Gus 02 (Kevin) und Gus 03 (For Sale) sind gebaut (`tools/autokultur/gus/f02`, `f03`) und rendern im Thread „IT-Kanal-Videos weiter produzieren“. Fertig liegen sie in `videos/`. Gus 02 ist für den 28.12. 17:07 gedacht, Gus 03 für den 29.12.
 
 ## Von Ali (gilt weiter)
 - 25.12. 20:20: Gus' Stimme jamaikanisch, „das ist ja der Witz. Die anderen können so bleiben.“
