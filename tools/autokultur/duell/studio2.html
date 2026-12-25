@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><canvas id=out width=1080 height=1920></canvas>
+<script type=importmap>{"imports":{"three":"/cars_compare/node_modules/three/build/three.module.js"}}</script><script type=module>
+import * as THREE from 'three'; import { studio2, studioAuto, lacke, licht } from './studio2.js';
+const R = new THREE.WebGLRenderer({ canvas: out, antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); const D = '/licht/', s = await studio2(R, D); s.add(await studioAuto('g25', lacke(0x08090b, 0x08090b), 1.42, -2.35, -48, D), await studioAuto('lc250', lacke(0xe6e5e0, 0x101113), 1.575, 2.35, 228, D));
+const c = new THREE.PerspectiveCamera(54, 1080 / 1920, .05, 100); c.up.set(0, 0, 1);
+window.shot = (o, z, f, ev = 1) => { licht.uEV.value = ev; c.fov = f; c.position.set(...o); c.lookAt(...z); c.updateProjectionMatrix(); const t = performance.now(); R.render(s, c); const u = out.toDataURL('image/jpeg', .93); console.log('ms ' + Math.round(performance.now() - t)); return u; }; window.ready = true;
+</script>

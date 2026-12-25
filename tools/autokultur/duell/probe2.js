@@ -1,0 +1,4 @@
+// node probe2.js <seite> <praefix> '<json: [[argumente fuer window.shot], ...]>'
+const { chromium } = require('playwright'), fs = require('fs'), [seite, pre, js] = process.argv.slice(2);
+(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', e => { console.log('ERR', e.message); process.exit(1); }); p.on('console', m => { const t = m.text(); if (!/GPU stall/.test(t)) console.log(t.slice(0, 700)); });
+  await p.goto('http://127.0.0.1:8780/autokultur/duell/' + seite); await p.waitForFunction(() => window.ready, null, { timeout: 100000 }); let i = 0; for (const a of JSON.parse(js)) { const u = await p.evaluate(a => window.shot(...a), a); fs.writeFileSync(`/tmp/cyc/${pre}${i++}.jpg`, Buffer.from(u.split(',')[1], 'base64')); } await b.close(); })();

@@ -29,7 +29,7 @@ def cutarch(d, x, y, z): return S(d, I(np.minimum(poly(x, z, A0), poly(x, z, B0)
 FACE = lambda y, z, g=0.: rect(y, z, 0, .985, .845+g, .098+g, .035)       # schwarzes Gesichtsband
 def body(x, y, z):
     d = cutarch(solid(x, y, z), x, y, z)
-    d = S(d, I(FACE(y, z), .74-x)); d = S(d, I(rect(x, y, -1.9, 0, 1.75, .80), slab(z, .62, 1.6)))
+    d = S(d, I(FACE(y, z), .74-x)); d = S(d, I(rect(x, y, -1.9, 0, 1.75, .80), slab(z, .62, 1.6), -I(-.82-x, 1.165-z)))   # vorn bleibt der Windlauf unter der Frontscheibe stehen
     d = S(d, I(slab(x, -.55, .66), y-.60, slab(z, .3, 1.10)))             # Motorraum
     return np.maximum(d, .50-z+.0)
 half('body', 'paint', body, ((-4.06, .91), (0, 1.0), (.48, 1.30)))

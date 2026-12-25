@@ -5,3 +5,13 @@
 **Stimme (Ali 25.12.2026: Probe 7):** Kokoro `af_heart`, en-us, Tempo 1.05, lokal. `/opt/k/bin/python d01_g_vs_lc/stimme.py <folge> /tmp/roh.wav`, dann `cars_compare/wortzeiten.py <folge> /tmp/roh.wav`, `tools/rauschen_pruefen.py`.
 **Autos:** aus `tools/cars_compare` (eigener Code nach Maßblättern und Scans, siehe dort „Vorlagen“). Neue Autos dort bauen.
 **Rendern:** Server in `tools/` auf 8780, `node render.js /tmp/fr a:b` in 4 Prozessen (~25 min), `python3 ton.py music/upbeat/02_upbeat_happy_corporate.mp3`, dann ffmpeg wie in folge01.
+
+## Bildqualitaet, Fassung 2 (25.12.2026, Ali: Studio eleganter mit sichtbarer Lichtquelle, Wueste nicht mehr nach Plastik)
+- **Studio** `studio2.js`: matter Raum, Lichtdecke 9.4 x 5.4 m in 4.7 m Hoehe sichtbar im Bild. Das Licht backt Cycles in die Punkte (`cycles/backen.py`), der Browser rechnet nur die Spiegelung der Decke im Lack. Etwa 2 s je Bild.
+- **Canyon** `canyon2.js`: Felssaeulen und Sand als echte Geometrie (`cycles/canyon_bau.py`), Umgebungslicht gebacken (`cycles/canyon_backen.py`), Fotostrukturen und Himmel CC0 (`tex/`). Etwa 10 s je Bild.
+- `grad.js` Farbabstimmung, `staub.js` Staub und Gischt, `d01_g_vs_lc/film2.js` und `render2.js` die aktuelle Fassung (film.js, studio.js, canyon.js sind Fassung 1).
+Ablauf neues Duell: Modelle bauen (`mkdir cars_compare/models`), dann mit Blender-Python (bpy)
+1. `backen.py raum|<auto1>|<auto2> <auto1>:<cx>:<grau>:-2.35:-48 <auto2>:<cx>:<grau>:2.35:228 24` (Raum 96). Einmal je Paarung, G-Klasse 25 min, Land Cruiser 13 min.
+2. `licht_glaetten.py <auto> 90` gegen Schlieren auf dem Lack.
+3. Canyon nur, wenn /tmp/cyc/licht/canyon* fehlt: `canyon_bau.py`, dann `canyon_backen.py 32`.
+4. Webordner: Ordner mit Verweisen `autokultur`, `cars_compare`, `licht` (-> /tmp/cyc/licht), darin `python3 -m http.server 8780`. Dann `node render2.js <ordner> <von>:<bis>`, zwei Laeufe nebeneinander.

@@ -1,0 +1,5 @@
+// Bildendkontrolle auf der 2D-Flaeche: Kontrast, Saettigung, zarter Lichtschein, Randabdunklung
+const k = document.createElement('canvas'); k.width = 270; k.height = 480; const K = k.getContext('2d');
+export function grad(X, gl, { kon = 1.2, sat = 1.25, hell = 1, schein = .16, rand = .28, ton = null } = {}) { const W = gl.width, H = gl.height; X.save(); X.filter = `brightness(${hell}) contrast(${kon}) saturate(${sat})`; X.drawImage(gl, 0, 0); X.filter = 'none';
+  K.filter = 'brightness(.8) contrast(1.9) blur(7px)'; K.drawImage(gl, 0, 0, 270, 480); X.globalCompositeOperation = 'screen'; X.globalAlpha = schein; X.drawImage(k, 0, 0, W, H); X.globalAlpha = 1;
+  if (ton) { X.globalCompositeOperation = 'soft-light'; X.fillStyle = ton; X.fillRect(0, 0, W, H); } X.globalCompositeOperation = 'multiply'; const g = X.createRadialGradient(W / 2, H * .5, H * .3, W / 2, H * .5, H * .68); g.addColorStop(0, 'rgba(255,255,255,1)'); const v = Math.round(255 * (1 - rand)); g.addColorStop(1, `rgb(${v},${v},${v})`); X.fillStyle = g; X.fillRect(0, 0, W, H); X.restore(); }
