@@ -37,7 +37,7 @@ def netz(f, bb, h):
     if (c*n[t[:, 0]]).sum() < 0: t = t[:, ::-1]
     return v, n.astype(np.float32), t.astype(np.uint32)
 # ---------- Skelett ----------
-FING = {'i': (.031, [.043, .027, .021], .0098, .10), 'm': (.0105, [.047, .030, .022], .0102, .02), 'r': (-.0105, [.043, .028, .021], .0098, -.05), 'k': (-.030, [.034, .021, .018], .0086, -.13)}
+FING = {'i': (.0335, [.043, .027, .021], .0094, .09), 'm': (.0113, [.047, .030, .022], .0097, .02), 'r': (-.0109, [.043, .028, .021], .0093, -.05), 'k': (-.0322, [.034, .021, .018], .0083, -.12)}
 def skelett(s=1., schulter=.185, arm=1., bein=1., hand=1., hals=1.):
     B = {}
     def b(n, e, p, ende): B[n] = (e, v3(*p), v3(*ende))
@@ -52,18 +52,16 @@ def skelett(s=1., schulter=.185, arm=1., bein=1., hand=1., hals=1.):
         for i in range(3): b(f'd{i}_{l}', e, W+hand*v3(q*T[i][0], *T[i][1:]), W+hand*v3(q*T[i+1][0], *T[i+1][1:])); e = f'd{i}_{l}'
         h = v3(q*.088, H-.02, 0); k = v3(q*.094, .50*bein, .012); a = v3(q*.098, .085, -.015); b('ober_'+l, 'becken', h, k); b('schien_'+l, 'ober_'+l, k, a); b('fuss_'+l, 'schien_'+l, a, a+v3(q*.012, -.05, .14))
     return {n: (e, p*s, q*s) for n, (e, p, q) in B.items()}
-def hand_sdf(P, B, l, g=1.):
-    q = 1 if l == 'l' else -1; W = B['hand_'+l][1]; d = None
+def hand_sdf(P, B, l, g=1.):   # klare Form: Handteller als Block, Finger einzeln, kaum Haut dazwischen
+    q = 1 if l == 'l' else -1; W = B['hand_'+l][1]; Q = (P-W)/g; y = -Q[..., 1]; X = q*Q[..., 0]
+    br = np.interp(y, [.0, .02, .05, .088, .10], [.0235, .030, .0385, .0425, .0415]); mi = np.interp(y, [0, .05, .09], [.0, .001, .001]); di = np.interp(y, [0, .03, .07, .095], [.0165, .0165, .0140, .0112])
+    d = ((np.abs((Q[..., 2]-mi)/br)**3.2+np.abs((X+.001)/di)**2.6)**(1/2.9)-1)*di; d = smax(smax(d, y-.098, .012), -.02-y, .01)
+    d = smin(d, ell(np.stack([X, Q[..., 1], Q[..., 2]], -1), (-.009, -.040, .021), (.0135, .030, .0165)), .012); d = smin(d, ell(np.stack([X, Q[..., 1], Q[..., 2]], -1), (-.007, -.045, -.022), (.0115, .032, .013)), .012)   # Ballen
+    F = None
     for f, (z, L, r, a) in FING.items():
-        k0 = B[f'{f}0_{l}'][1]; r *= g; m = caps(P, W+g*v3(0, -.012, z*.55), k0, .0135*g, r*1.28); d = m if d is None else smin(d, m, .014*g)
-    d = smin(d, ell(P, W+g*v3(-q*.004, -.052, .002), (.0165*g, .044*g, .038*g)), .012*g)
-    for f, (z, L, r, a) in FING.items():
-        r *= g; pts = [B[f'{f}{i}_{l}'][1] for i in range(3)]+[B[f'{f}2_{l}'][2]]; R = [r*1.10, r*1.0, r*.93, r*.80]
-        c = kette(P, [(*p, rr) for p, rr in zip(pts, R)], .002*g)
-        for i in (1, 2): c = smin(c, np.linalg.norm(P-pts[i], axis=-1)-R[i]*1.06, .004*g)
-        d = smin(d, c, .0055*g)
-    pts = [B[f'd{i}_{l}'][1] for i in range(3)]+[B[f'd2_{l}'][2]]; d = smin(d, kette(P, [(*p, rr*g) for p, rr in zip(pts, (.0165, .0135, .0118, .0098))], .004*g), .014*g)
-    return smin(d, caps(P, W+v3(0, .05*g, 0), W+g*v3(0, -.015, 0), .021*g, .0215*g), .014*g)
+        pts = [(B[f'{f}{i}_{l}'][1]-W)/g for i in range(3)]+[(B[f'{f}2_{l}'][2]-W)/g]; c = kette(Q, [(*p, rr) for p, rr in zip(pts, (r*1.06, r*1.0, r*.95, r*.84))], .0012); F = c if F is None else smin(F, c, .0012)
+    d = smin(d, F, .0065); pts = [(B[f'd{i}_{l}'][1]-W)/g for i in range(3)]+[(B[f'd2_{l}'][2]-W)/g]; d = smin(d, kette(Q, [(*p, rr) for p, rr in zip(pts, (.0165, .0128, .0116, .0100))], .003), .010)
+    return smin(d, caps(Q, (0, .032, 0), (0, -.012, 0), .0195, .0205), .012)*g
 def nagel_sdf(P, B, l, g=1.):
     q = 1 if l == 'l' else -1; d = None
     for f in 'imrk':
@@ -74,12 +72,15 @@ class Figur:
     def add(s, name, mat, f, bb, h, bones, sig=.016):
         v, n, t = netz(f, bb, h); D = []
         for b in bones: _, a, e = s.B[b]; D.append(caps(v, a, e, 0.))
-        D = np.stack(D, 1); W = np.exp(-(D-D.min(1, keepdims=True))/sig); o = np.argsort(-W, 1)[:, :4]; w = np.take_along_axis(W, o, 1)
+        D = np.stack(D, 1)
+        if name.startswith('hand_'):
+            l = name[-1]; w0 = s.B['hand_'+l][1]; D[:, 0] = np.min([caps(v, w0, s.B[f'{f}0_{l}'][1], 0.) for f in 'imrk'], 0); kn = np.array(['imrkd'.index(b[0]) if b[0] in 'imrkd' and b[1] in '012' else -1 for b in bones]); m = np.stack([D[:, kn == k].min(1) for k in range(5)], 1); nah = m.argmin(1); D[(kn[None] >= 0) & (kn[None] != nah[:, None])] = 9.
+        W = np.exp(-(D-D.min(1, keepdims=True))/sig); o = np.argsort(-W, 1)[:, :4]; w = np.take_along_axis(W, o, 1)
         if w.shape[1] < 4: z = 4-w.shape[1]; w = np.pad(w, ((0, 0), (0, z))); o = np.pad(o, ((0, 0), (0, z)))
         w /= w.sum(1, keepdims=True); idx = np.array([s.namen.index(b) for b in bones], np.uint8)[o]; s.teile.append((name, mat, v, n, t, idx, w.astype(np.float32))); print(' ', s.name, name, len(v))
-    def haende(s, mat='haut', h=.0021):
+    def haende(s, mat='haut', h=.0017):
         for l in 'lr':
-            W = s.B['hand_'+l][1]; g = s.g; bb = (W-g*v3(.045, .215, .062), W+g*v3(.045, .055, .092)); fb = [n for n in s.namen if n[0] in 'imrkd' and n.endswith('_'+l) and n[1] in '012']
+            W = s.B['hand_'+l][1]; g = s.g; bb = (W-g*v3(.045, .215, .066), W+g*v3(.045, .055, .092)); fb = [n for n in s.namen if n[0] in 'imrkd' and n.endswith('_'+l) and n[1] in '012']
             s.add('hand_'+l, mat, lambda P: hand_sdf(P, s.B, l, g), bb, h*g, ['hand_'+l]+fb, .0045*g); s.add('nagel_'+l, 'nagel', lambda P: nagel_sdf(P, s.B, l, g), bb, .0016*g, [n for n in fb if n[1] == '2'], .003)
     def schreiben(s):
         off = 0; meta = {'bones': [{'n': n, 'e': s.namen.index(e) if e else -1, 'p': [round(float(x), 5) for x in p], 'q': [round(float(x), 5) for x in q]} for n, (e, p, q) in s.B.items()], 'teile': []}
