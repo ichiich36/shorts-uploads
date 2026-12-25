@@ -1,0 +1,4 @@
+figuren/modelle/
+ton/roh/
+ton/*.npz
+figuren/__pycache__/

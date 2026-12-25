@@ -49,7 +49,7 @@ window.frame = async t => {
       TUN.userData.update(dist); A.userData.nick = B.userData.nick = s.v[1] > s.v[0] ? .012 * (1 - w * .6) : 0; stelle(A, ...r.a, tt, dist, 0); stelle(B, ...r.b, tt, dist, 1);
       const [x, y, z, az, el, d, f] = r.k, a = az * Math.PI / 180, e = el * Math.PI / 180, wk = s.v[1] / 25; cam.up.set(0, 1, 0); cam.fov = f; cam.position.set(x + d * Math.cos(e) * Math.cos(a), y + d * Math.sin(e) + Math.sin(tt * 9.1) * .006 * wk, z + d * Math.cos(e) * Math.sin(a) + Math.sin(tt * 6.3) * .006 * wk); cam.lookAt(x, y, z); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); TUN.userData.render(cam, j === 0); MB.globalAlpha = 1 / (j + 1); MB.drawImage(gl, 0, 0); }
     grad(X, mb, { kon: 1.05, sat: 1.06, schein: .26, rand: .2 }); }
-  const cut = Math.min(t - t0, (ST[i + 1] ?? END) - t); if (cut < .1 && i > 0) { X.fillStyle = `rgba(255,255,255,${.45 * (1 - cut / .1)})`; X.fillRect(0, 0, W, H); }
+  const cut = Math.min(t - t0, (ST[i + 1] ?? 1e9) - t); if (cut < .1 && i > 0) { X.fillStyle = `rgba(255,255,255,${.45 * (1 - cut / .1)})`; X.fillRect(0, 0, W, H); }
   if (!window.ohneText) overlay(i, t, u); return out.toDataURL('image/jpeg', .92);
 };
 window.dbg = () => ({ R, TUN, STU, A, B, cam }); window.ready = true;
