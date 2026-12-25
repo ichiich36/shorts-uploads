@@ -271,3 +271,10 @@ Beim Land Cruiser stand in der Szene "LONGER" eine grosse Luecke in der Motorhau
 * Autos `supra93.py`, `supra25.py`; Motoren `motoren_supra.py alt|neu` (2JZ-GTE, B58), Bewegliches `motor/supra.js`, Film `supra/film.js`, Ton `supra/ton.py`. `supra/zeiten.json` ist vorlaeufig, bis die Stimme da ist.
 * Fundus daraus: Turbo im Schnitt (`T_heiss`, `verdichter`, `laeufer`), Klappe, Twin-Scroll-Schnecke, Reihensechszylinder mit Tassenstoesseln, Zahnriemen, Gasweg-Funktionen `abgas` und `frisch` im Film.
 * Zahlen: 1993 Turbo 3,0 l, 320 PS (US), 4,52 m, etwa 1570 kg; GR Supra 3.0 2025 382 PS, 368 lb-ft ab 1800/min, 1537 kg, 4,38 m, Motor von BMW (auto-data.net, cars.com, pressroom.toyota.com). Zweiter Turbo ab etwa 4000/min (supramania.com). Produktion endete im Maerz 2026, darum steht "2025" und nie "TODAY" (`duel(..., J, H)`).
+
+## Folge 10: Ferrari Testarossa 1984 gegen 296 GTB 2022 (fuer den 30.12.2026, in Arbeit)
+
+* Text steht in `ferrari/script.json`. Noch zu bauen: `testarossa84.py`, `f296.py`, `motoren_ferrari.py`, `ferrari/motor.js`, `ferrari/film.js`, `ferrari/ton.py`.
+* Zahlen: Testarossa 4943 cm3, Boxer-Form mit 180 Grad, 82 x 78 mm, 48 Ventile, 2 Zahnriemen, 380 PS (US) bzw. 390 PS, 4485 x 1975 x 1130 mm, Radstand 2550, Spur 1520/1660 (ferrari.com, auto-data.net, supercarnostalgia.com). 296 GTB: 2992 cm3, V6 120 Grad, 88 x 82 mm, 830 PS (819 hp), E-Motor 123 kW zwischen Motor und Getriebe, 25 km elektrisch, 4565 x 1958 x 1187 mm, Radstand 2600 (Wikipedia, corporate.ferrari.com).
+* Zeichnung Testarossa und Modelle `82b38bec`, `eb4aaa86` (siehe Vorlagen) nur zum Messen.
+* TTS: hoechstens 3 Aufrufe je Minute und Schluessel, 10 am Tag. Beim Rendern nur 1 bis 2 Probebilder-Laeufe daneben, sonst wird der Speicher knapp.
