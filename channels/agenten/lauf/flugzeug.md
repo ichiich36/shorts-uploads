@@ -1,5 +1,5 @@
 # Flugzeug: Stand für den nächsten Lauf
-Stand: 26.12.2026 13:15 Berlin (Buffer geprüft)
+Stand: 26.12.2026 12:12 Berlin (Buffer geprüft)
 
 ## Eingeplant (nichts davon neu posten, verschieben oder ändern; IDs in fly/HANDBUCH.md, Warteschlange)
 | Teil | TikTok/IG | YouTube |
