@@ -55,9 +55,9 @@ def badge(text, col=WHITE):
 
 
 BADGES = [(0.0, badge('NORMAL OR WORN?', YEL)), (ws('A', 'and') - 0.1, badge('SOMETIMES WORN', RED)), (PART_S - 0.1, badge('HOW BRAKES TALK TO YOU', CYAN)),
-          (T['B'] - 0.1, badge('HARD BRAKING = ABS', GREEN)), (T['C'] - 0.1, badge('INSIDE THE ABS UNIT', CYAN)), (T['D'] - 0.1, badge('WHAT TO DO', GREEN)),
+          (T['B'] - 0.1, badge('HARD BRAKING = ABS', GREEN)), (T['C'] - 0.1, badge('INSIDE THE ABS UNIT', CYAN)), (ws('C', 'you') - 0.1, badge('THAT IS THE SHAKING', GREEN)), (T['D'] - 0.1, badge('WHAT TO DO', GREEN)),
           (T['E'] - 0.1, badge('GENTLE BRAKING = NOT ABS', ORANGE)), (T['F'] - 0.1, badge('THE BRAKE DISC', ORANGE)), (T['G'] - 0.1, badge('THINNER THAN A HAIR', YEL)),
-          (T['H'] - 0.1, badge('HOW IT STARTS', RED)), (T['I'] - 0.1, badge('YOUR CALL', CYAN)), (T['K'] - 0.1, badge('NEXT PART', YEL))]
+          (ws('G', 'every') - 0.1, badge('WHAT YOUR FOOT FEELS', ORANGE)), (T['H'] - 0.1, badge('HOW IT STARTS', RED)), (T['I'] - 0.1, badge('MACHINE OR REPLACE?', CYAN)), (T['K'] - 0.1, badge('NEXT PART', YEL))]
 
 # the 3D picture fills the whole screen; soft dark areas keep header and captions readable on snow and sky
 _y = np.arange(H, dtype=np.float32)
