@@ -5,7 +5,7 @@ import { mesh, lathe, cylX, gear, plate, lobe, spring, valveG, chain, liftAt, ku
 const PI = Math.PI;
 export function baenke(G, Q) { const b = {}; for (const s of [-1, 1]) { const g = b[s] = new THREE.Group(); g.rotation.x = -s * Q; G.add(g); } return b; }
 /** Zuendwinkel: Bank -1 nach Reihenfolge, Bank +1 um den Bankwinkel versetzt (gemeinsame Hubzapfen, darum gleichmaessig) */
-export const zuend = (S, s, i) => S.order.indexOf(i + 1) * 4 * PI / S.X.length + (s > 0 ? 2 * S.Q : 0);
+export const zuend = (S, s, i) => S.order.indexOf(i + 1) * 4 * PI / S.X.length + (s > 0 ? (S.boxer ? 2 * PI : 2 * S.Q) : 0);
 export function vDrive(G, BK, S, M) {
   const { X, off, r, l, dk, B, rp, rm, web } = S, comp = dk - r - l - .0008, { pist, ring, gB, gF, gE, gS, bolt, gW } = kurbelTeile(S, comp), cr = new THREE.Group(), cyl = []; G.add(cr); mesh(cylX(rm, S.len), M.crank, cr);
   X.forEach((x, i) => { const t = new THREE.Group(); t.rotation.x = S.Q + zuend(S, -1, i); t.position.x = x; cr.add(t); mesh(cylX(rp, web * 2), M.crank, t).position.y = r; for (const s of [-1, 1]) mesh(gW, M.crank, t).position.x = s * web; });
