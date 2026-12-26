@@ -2,7 +2,7 @@
 import json, os, subprocess, sys, wave, numpy as np
 from scipy.signal import resample_poly, butter, sosfilt
 FPS = 24; SR = 48000; TEMPO = 1.12
-BAND = {'gus'}  # Stimme Puck (Alis Wahl, Probe 4): wie ein Tonband schneller, Tempo und Hoehe zusammen
+BAND = {'gus', 'namir'}  # Stimme Puck (Alis Wahl, Probe 4): wie ein Tonband schneller, Tempo und Hoehe zusammen
 # Rolle, von, bis, Pause davor, Untertitel (*gelb und gross*)
 Z = [("gus", 0.00, 1.85, .12, "Mi owner seh mi drink too much."), ("gus", 1.85, 2.41, .22, "Him seh:"), ("dave", .28, 2.74, .12, "You're drinking too much gas!"), ("gus", 2.58, 3.42, .16, "*TOO MUCH?!*"), ("gus", 3.53, 4.54, .14, "Mi a *V8!*"),
      ("gus", 5.16, 5.60, .40, "Anyway."), ("gus", 6.00, 7.68, .25, "Him give mi one drop a gas."), ("gus", 7.68, 8.41, .45, "*ONE!*"), ("gus", 9.03, 10.22, .35, "Dat's not a meal."), ("gus", 10.22, 11.26, .22, "Dat's a *smell.*"),
