@@ -88,3 +88,13 @@ def bmw(M, name, uv, tiefe, bb, R, font, h=.0013):
     M.add(name+'_weiss', 'white', lage(lambda u, v, r: np.maximum(r-R*.58, -np.where(u*v > 0, 1, -1)*np.minimum(abs(u), abs(v))), -.003, .0036), bb, h, False, tris=5000)
     M.add(name+'_blau', 'blau', lage(lambda u, v, r: np.maximum(r-R*.58, np.where(u*v > 0, 1, -1)*np.minimum(abs(u), abs(v))), -.003, .0036), bb, h, False, tris=5000)
     M.add(name+'_text', 'chrome', lage(lambda u, v, r: np.minimum.reduce([text(u, v, c, R*.27, font, R*.79*np.cos(a), R*.79*np.sin(a), 1.0) for c, a in (('B', 2.45), ('M', np.pi/2), ('W', .69))]), -.001, .0052), bb, h, False, tris=9000)
+
+ROSS = [(-.30, .98), (-.20, 1.0), (-.12, .92), (.02, .80), (.12, .62), (.20, .44), (.34, .36), (.44, .50), (.52, .70), (.66, .78), (.58, .60), (.54, .38), (.42, .24), (.34, .16), (.36, .02), (.20, -.14), (.30, -.34), (.22, -.52), (.10, -.52), (.14, -.34), (.02, -.14), (-.04, -.30), (.02, -.54), (-.12, -.54), (-.14, -.28), (-.12, -.02), (-.10, .18), (-.26, .14), (-.44, .02), (-.52, .10), (-.32, .26), (-.22, .32), (-.40, .36), (-.58, .30), (-.62, .40), (-.36, .50), (-.16, .54), (-.14, .68), (-.24, .74), (-.42, .70), (-.46, .80), (-.34, .90)]
+def ross(u, v, h, cu=0, cv=0):
+    """Steigendes Pferd als 2D-Abstand (Hoehe h, Kopf oben bei -u)."""
+    k = h/1.54; return poly((u-cu).astype(F), (v-cv-.23*-k).astype(F), rpoly([(a*k, b*k) for a, b in ROSS], .02*k))
+
+def glatt(pts, n=60):
+    """Weiche Kurve durch die Punkte (fuer Tuerfugen mit Schwung)."""
+    from scipy.interpolate import PchipInterpolator
+    P = np.array(pts, float); t = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; g = np.linspace(0, t[-1], n); return np.column_stack([PchipInterpolator(t, P[:, i])(g) for i in (0, 1)]).tolist()

@@ -112,6 +112,7 @@ class Model:
                 n = np.vstack([n, sample_n(mv)]); fc = np.vstack([fc[~big], np.stack([A, mid, D], 1), np.stack([mid, B, D], 1)])
         # Knickkanten: weicht die weiche Normale stark von der Flaeche ab, gilt die Flaeche
         t = v[fc]; fn = np.cross(t[:, 1]-t[:, 0], t[:, 2]-t[:, 0]); fn /= np.linalg.norm(fn, axis=1, keepdims=True)+1e-12
+        um = (n[fc].mean(1)*fn).sum(1) < -.2; fc = np.where(um[:, None], fc[:, ::-1], fc); fn[um] *= -1      # beim Ausduennen umgeklappte Dreiecke wieder richtig herum (sonst schwarze Punkte)
         cn = n[fc]; hard = (cn*fn[:, None]).sum(2) < (.955 if nfun is None else -9); cn = np.where(hard[:, :, None], fn[:, None], cn).reshape(-1, 3); key = np.column_stack([fc.reshape(-1), np.round(cn*60).astype(np.int64)*hard.reshape(-1, 1)])
         _, ix, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); v = v[fc.reshape(-1)[ix]]; n = cn[ix]; fc = inv.reshape(-1, 3)
         if mirror:
