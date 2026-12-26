@@ -40,8 +40,8 @@ Q = """query($o: OrganizationId!, $s: DateTime!, $e: DateTime!) { posts(first: 1
 def titel(datei):
     """HowCarsWork_Part24_ColdBattery.mp4 -> Cold Battery"""
     s = re.sub(r"\.mp4$", "", datei)
-    s = re.sub(r"^(HowItWasBuilt|HowCarsWork|HowPlanesWork|HowBodyWorks|IT|Short_Zen|Short|Vergleich)_(Part)?\d+_(Color_Battle_\d+_)?", "", s)
-    s = re.sub(r"(_(3D|2D|Holo|Day|RPG|HD|nomusic|v\d+))+$", "", s)
+    s = re.sub(r"^(HowItWasBuilt|HowCarsWork|HowPlanesWork|HowBodyWorks|IT|Duel|Gus|Short_Zen|Short|Vergleich)_(Part)?\d+_(Color_Battle_\d+_)?", "", s)
+    s = re.sub(r"(_(3D|2D|Holo|Day|RPG|HD|nomusic|1440p|v\d+))+$", "", s)
     if s in CFG["titel"]:
         return CFG["titel"][s]
     return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", s.replace("_", " "))
