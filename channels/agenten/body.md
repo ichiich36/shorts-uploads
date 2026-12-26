@@ -6,11 +6,12 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 **Vor jedem Video: `channels/agenten/QUALITAET.md` abarbeiten (Ali 18.12.2026: „alles 100x besser“).**
 
 ## Offene Mängel (vom täglichen Lauf gepflegt, erledigte löschen)
-- Teil 22: Fünf Einstellungen zeigen Bauchmodell und Bibliothek fast aus demselben Winkel (Sekunde 24, 39, 46, 50, 56). Beim nächsten Teil die Kamera öfter um das Organ herumfahren.
+- Teil 23: Das Schrumpfen von innen (Sekunde 39 bis 44) ist schwach zu sehen, die Pfeile tragen es. Veränderungen am Organ beim nächsten Teil deutlicher übertreiben.
 - Teil 22: In den ersten 1,5 s bewegt sich wenig (Stille als Pointe). Zahlen der ersten Sekunden prüfen, sobald da.
 
 ## Letzte Videos – was war besser
 - (der tägliche Lauf ergänzt hier 1 Satz pro Video, neueste oben, höchstens 7 Zeilen)
+- 26.12. Teil 23 Schrumpelfinger (sonniger Pool): Falten schon im ersten Bild, 23 Einstellungen mit wechselnder Kamera, Gags mit Schwamm, Rosine, Schere und Gummiente.
 - 25.12. Teil 22 Magenknurren (alte Bibliothek bei Nacht, Regen am Fenster, warme Lampen): Wellen laufen wirklich durch Magen und Darm, eigene Muskelzellen-Ebene, Trommel mit Kissen als Vergleich, zwei klar verschiedene Bilder zur Schlussfrage (Schule, Bett).
 - 24.12. Teil 21 Eis und Zähne (Mundraum, Eisdiele am Abend, Mikroskop): erster Teil im neuen festen Stil, Ali: „das ist gold“. Gut war: Organ wird geöffnet, Fahrt bis in die Zellen, ein echter Ort, viel Bewegung zum Wort.
 - 22.12. Teil 17 v3: gemalte Orte mit Licht und Textur, echter Hautschnitt, Kamerafahrt von der Person in die Haut, Katze, Fuchs und Stachelschwein mit echtem Fell, Ereignisse auf die gesprochenen Wörter gelegt.
@@ -22,7 +23,8 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 - Auswertung nach 2 Wochen (ab 03.01.2027): bessere Variante wird Standard, dann neuer Test.
 
 ## Ideen-Vorrat (Ziel: immer 10, beste oben)
-- [ ] (Teil 23, schon angekündigt) Schrumpelfinger im Wasser – „Your fingers don't soak up water, your nerves do this“ (Fakt vor dem Bau prüfen) – Why Do Your Fingers Wrinkle in Water? (Bausteine `haut.js`, `gefaess.js`)
+- [ ] (Teil 24, schon angekündigt) Fäden im Auge – „The threads you see are shadows inside your eye“ (Fakt vor dem Bau prüfen) – What Are Those Threads Floating in Your Eye? (Baustein `auge.js`)
+- [x] (Teil 23) Schrumpelfinger – „It's not soaked skin“
 - [x] (Teil 22) Magenknurren – „Your stomach growls even when it's full“
 Format: `- [ ] Thema – Hook-Satz – Titelvorschlag (Quelle: Kommentar/Trend/Zahlen)`. Erledigte mit [x] markieren.
 - [ ] „Was passiert, wenn …“-Folgen (… du nicht schläfst, … du Gänsehaut bekommst)
