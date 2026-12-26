@@ -164,6 +164,8 @@ Alles liegt als Code in diesem Ordner; die grossen Modelldateien in `models/` en
 | Autos: Golf 1974/heute, BMW 3er 1975/heute, Mini 1959/heute, Mustang 1965/heute, Civic 1973/heute, G-Klasse 1979/heute, Dodge Charger 1969/Hellcat, FJ40, LC250 | `golf74.py`, `golf24.py`, `bmw75.py`, `bmw24.py`, `mini59.py`, `mini24.py`, `mustang65.py`, `mustang24.py`, `civic*.py`, `gklasse.py alt/neu`, `fj40.py`, `lc250.py` | `/opt/b/bin/python <datei>`, je 30 bis 60 s |
 | Motoren (Reihe 4, V8 mit Turbos, Hybrid, Getriebe, Sperre) | `motor/`, `*/motor.js` | siehe Folgen |
 | V8 mit Stoesselstangen und Vergaser (440), V8 Hemi mit Schraubenkompressor | `motoren_charger.py`, `motor/charger.js`, `charger/motor.js` | `motoren_charger.py alt` und `neu`, ansehen mit `look_ch.html` |
+| Sportwagen: Supra 1993/heute, Ferrari Testarossa/296 GTB, Porsche 911 Turbo 1975/2025 | `supra*.py`, `testarossa84.py`, `f296.py`, `porsche75.py`, `porsche25.py` | wie oben |
+| Boxermotor luftgekuehlt mit Geblaese und einem Turbo, Boxer wassergekuehlt mit zwei Turbos und E-Motor auf der Welle, Doppelkupplungsgetriebe | `motoren_porsche.py`, `motor/porsche.js`, `porsche/motor.js` | `motoren_porsche.py alt` und `neu`, ansehen mit `look_po.html` |
 | Crashtest-Dummy | `dummy.js` | |
 | Werkstatthalle, saubere Riesengarage | `halle/werk.py`, `halle/sammler.py`, Licht in `halle/bau.py`, Anzeige in `halle/halle.js` | `halle/klein.py` je Hintergrundauto, dann `halle/bau.py werk` oder `sammler` |
 | Requisiten: Hebebuehne, Palette, Kiste, Karton, Fass, Reifenstapel, Werkzeugwagen, Werkbank, Werkzeugwand, Regal, Motorstaender, Motorheber, Wagenheber, Kompressor, Gasflaschen, Mobiltoilette, Leiter, Lampen, Gabelstapler, Kastenwagen, Pick-up | `halle/teile.py`, je eine Funktion | |
@@ -285,3 +287,10 @@ Beim Land Cruiser stand in der Szene "LONGER" eine grosse Luecke in der Motorhau
 ## Kompaktwagen-Bausatz (25.12.2026)
 `kompakt.py` baut aus Profilen (LOW Seitenlinie, PLAN Draufsicht, FRT Querschnitt, GP/GH Kabine) die ganze Hülle eines modernen Fünftürers samt Fugen, Spiegeln, Innenraum, Reifen und Felgen. Jede Datei (`a35.py` Mercedes-AMG A 35, `golf_r.py` VW Golf R) liefert nur Maße, Gesicht und Heck. Bau etwa 1 min mit `--noao`, 2,5 min mit Verdeckung. Für den nächsten Kompakten (BMW M135, Civic Type R, GTI) eine der beiden kopieren.
 Gelernt: Scheinwerferkante nicht bis auf die flache Haube ziehen (sonst Treppen), `tyre` aus `teile.py` wirkt nah wie ein Geländereifen (dafür `reifen`), Motorhaube nicht als zweites Blech auf dieselbe Fläche legen (flimmert).
+
+## Folge 11: Porsche 911 Turbo 1975 gegen 911 Turbo S 2025 (fuer den 31.12.2026)
+
+* Text `porsche/script.json`, Autos `porsche75.py` und `porsche25.py`, Motoren `motoren_porsche.py` (`alt` 930, `neu` 992.2), Bewegung `porsche/motor.js`, Film `porsche/film.js`, Ton `porsche/ton.py`.
+* Achtung: beim Porsche-Motor zeigt +x (Riemen, Geblaese) im Auto nach HINTEN. Nach `inCar` deshalb `g.rotation.y = PI` setzen. Der Turbo sitzt unten bei z = +-0,30.
+* Turbodrehzahl als Kurve: `dreh(t, [[Zeit, Tempo], ...])` im Film. So laeuft der alte Turbo traege an und der neue sofort.
+* Zahlen: 1975 2994 cm3, 260 PS (256 hp), 4291 mm, Radstand 2272, luftgekuehlt. 2025 Turbo S 3591 cm3, 711 PS (701 hp), zwei eTurbos (E-Motor zwischen den Raedern, erzeugt auch Strom), E-Motor im Getriebe, 4551 mm, Radstand 2450 (newsroom.porsche.com, auto-data.net, stuttcars.com).
