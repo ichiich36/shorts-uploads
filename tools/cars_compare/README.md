@@ -165,6 +165,7 @@ Alles liegt als Code in diesem Ordner; die grossen Modelldateien in `models/` en
 | Motoren (Reihe 4, V8 mit Turbos, Hybrid, Getriebe, Sperre) | `motor/`, `*/motor.js` | siehe Folgen |
 | V8 mit Stoesselstangen und Vergaser (440), V8 Hemi mit Schraubenkompressor | `motoren_charger.py`, `motor/charger.js`, `charger/motor.js` | `motoren_charger.py alt` und `neu`, ansehen mit `look_ch.html` |
 | Sportwagen: Supra 1993/heute, Ferrari Testarossa/296 GTB, Porsche 911 Turbo 1975/2025 | `supra*.py`, `testarossa84.py`, `f296.py`, `porsche75.py`, `porsche25.py` | wie oben |
+| Gelaendewagen: Land Rover 110 (1983), Defender Octa (2025) samt Rohkarosserie und Fahrwerken | `landrover83.py`, `defender25.py [roh]`, `fahrwerke_land.py alt/neu` | wie oben |
 | Boxermotor luftgekuehlt mit Geblaese und einem Turbo, Boxer wassergekuehlt mit zwei Turbos und E-Motor auf der Welle, Doppelkupplungsgetriebe | `motoren_porsche.py`, `motor/porsche.js`, `porsche/motor.js` | `motoren_porsche.py alt` und `neu`, ansehen mit `look_po.html` |
 | Crashtest-Dummy | `dummy.js` | |
 | Werkstatthalle, saubere Riesengarage | `halle/werk.py`, `halle/sammler.py`, Licht in `halle/bau.py`, Anzeige in `halle/halle.js` | `halle/klein.py` je Hintergrundauto, dann `halle/bau.py werk` oder `sammler` |
@@ -294,3 +295,10 @@ Gelernt: Scheinwerferkante nicht bis auf die flache Haube ziehen (sonst Treppen)
 * Achtung: beim Porsche-Motor zeigt +x (Riemen, Geblaese) im Auto nach HINTEN. Nach `inCar` deshalb `g.rotation.y = PI` setzen. Der Turbo sitzt unten bei z = +-0,30.
 * Turbodrehzahl als Kurve: `dreh(t, [[Zeit, Tempo], ...])` im Film. So laeuft der alte Turbo traege an und der neue sofort.
 * Zahlen: 1975 2994 cm3, 260 PS (256 hp), 4291 mm, Radstand 2272, luftgekuehlt. 2025 Turbo S 3591 cm3, 711 PS (701 hp), zwei eTurbos (E-Motor zwischen den Raedern, erzeugt auch Strom), E-Motor im Getriebe, 4551 mm, Radstand 2450 (newsroom.porsche.com, auto-data.net, stuttcars.com).
+
+## Folge 12: Land Rover 110 (1983) gegen Defender Octa (2025) (fuer den 01.01.2027)
+
+* Text `land/script.json`, Autos `landrover83.py` und `defender25.py` (`roh` baut die nackte Alu-Karosserie), Fahrwerke `fahrwerke_land.py alt|neu`, Bewegung `land/fahrwerk.js`, Motoren `land/motor.js` (nutzt die V8 aus `mustang/` und `gklasse/`), Film `land/film.js`. Ansehen: `look_la.html` (Fahrwerke), `look_lm.html` (Motoren), `look.html?car=d83|d25`.
+* Fundus daraus: Leiterrahmen, Starrachse mit Schraubenfedern (`feder`), Luftfeder (`balg`), Querlenker, Daempfer mit Oelleitungen, Hubstempel, Gurte und Haken zum Anheben der Karosserie, Glasbecken mit steigendem Wasser, `neig` (Auto in der Kurve neigen). `nackt(E, auto, Stellung, Hoehe)` stellt ein Auto auf das blanke Fahrwerk um.
+* Falle: `material.clone()` macht aus `userData.c` eine Zahl, danach wird alles weiss. Nach dem Klonen neu setzen.
+* Zahlen: 110 V8: 3528 cm3, 85 kW (114 hp), zwei Stromberg-Vergaser, dauernder Allradantrieb, Watttiefe 50 cm (archive.commercialmotor.com, oocities.org/guide2landrover). Octa: 4395 cm3, 626 hp, hydraulisch verbundene Daempfer ohne Stabilisatoren, Luftfedern, Watttiefe 1 m (carmagazine.co.uk, popsci.com, landrover.co.uk).

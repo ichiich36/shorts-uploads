@@ -1,0 +1,7 @@
+<!doctype html><body style="margin:0"><script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script><script type=module>
+import * as THREE from 'three'; import { studioEnv } from './auto.js'; import { fahrwerk } from './land/fahrwerk.js';
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(1100, 760); R.shadowMap.enabled = true; R.toneMapping = THREE.ACESFilmicToneMapping; document.body.append(R.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0xd9d4c8); S.environment = studioEnv(R); const L = new THREE.DirectionalLight(0xffffff, 1.8); L.position.set(3, 6, 5); L.castShadow = true; L.shadow.mapSize.set(2048, 2048); Object.assign(L.shadow.camera, { left: -4, right: 4, top: 3, bottom: -3 }); S.add(L); const b = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0xbdb7aa, roughness: .9 })); b.rotation.x = -Math.PI / 2; b.receiveShadow = true; S.add(b);
+const A = await fahrwerk(true), N = await fahrwerk(false); S.add(A.g, N.g); const cam = new THREE.PerspectiveCamera(32, 1100 / 760, .05, 60);
+window.shot = (alt, x, y, z, az, el, d, o = {}) => { A.g.visible = alt; N.g.visible = !alt; (alt ? A : N).setze(o); if (!alt) N.zeigeFluss(1, o.fluss ?? 0); az *= Math.PI / 180; el *= Math.PI / 180; cam.position.set(x + d * Math.cos(el) * Math.sin(az), y + d * Math.sin(el), z + d * Math.cos(el) * Math.cos(az)); cam.lookAt(x, y, z); R.render(S, cam); return R.domElement.toDataURL('image/jpeg', .9); }; window.ready = 1;
+</script>
