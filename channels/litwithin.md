@@ -8,6 +8,8 @@
 | Gus | roter kleiner Wagen mit großen glänzenden Augen, Wangen in Wagenfarbe (Ali 26.12.: keine hellen oder rosa Bäckchen), zwei kleinen Milchzähnen nur bei offenem Mund (Alis Wahl 25.12., große Zähne wirkten gruselig), Kennzeichen GUS (`figuren.js`). Trocken, stolz, gierig, immer unschuldig |
 | Dave | Besitzer, Halbglatze, Schnauzbart, türkises Hemd, nachts Schlafmütze. Keine Ähnlichkeit mit bekannten Figuren |
 | **Stimme Gus** | **Stimme 4, von Ali am 25.12. gewählt:** Gemini TTS Puck (Modell 3.8), jamaikanischer Akzent, schnell und empört, die ganze Folge an einem Stück gesprochen (`probe.py`, kurze Regie wie `[Jamaican accent, excited, fast]`), danach wie ein Tonband 1,17-mal schneller (`schnitt.py`). Kein Hochpitchen, das klang künstlich. Der Witz kommt aus Gus' Charakter, nie über Jamaika, Jamaikaner oder Hautfarben. **Am Ende jeder Aufnahme ist ein lautes Rauschen, immer wegschneiden** |
+| Namir (ab Folge 4) | Daves grauer Kater mit gelben Augen und rotem Halsband (`f04/namir.js`), hält sich für den Chef. Hauptfigur oder Gegenspieler von Gus |
+| **Stimme Namir** | **Stimme 3, von Ali am 26.12. gewählt:** Gemini TTS Sadachbia, sehr starker Patois-Akzent (`[very heavy Jamaican Patois, hyped]`, Text in Patois geschrieben: yaad, owna, staat, bredda), Tonband 1,17. Ali will den Akzent ab jetzt extremer, auch bei Gus (`[very heavy Jamaican Patois, sly]`) |
 | Stimme Dave und alle anderen | normales amerikanisches Englisch, Dave = Umbriel |
 | Ablauf | 35 bis 40 s: Problem in Satz 1 · Übertreibung · heimlicher Plan · fast erwischt · trockene Ausrede · Knall · letzter Satz als Pointe |
 | Sätze | sehr kurz, ein Gedanke pro Satz, stumme Blicke stehen lassen |
