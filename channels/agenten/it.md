@@ -22,13 +22,14 @@ Gepflegt von der Wochenrunde (sonntags). Der tägliche Lauf liest diese Datei vo
 ## Ideen-Vorrat (Ziel: immer 10, beste oben)
 Folgen mit Gus. Handbuch `channels/litwithin.md`. Vor dem Bauen prüfen: Problem in Satz 1, eine Lüge, ein Knall, letzter Satz als Pointe.
 - [x] Gas-Diät: ein Tropfen Benzin, nachts zur Tankstelle, „Tire pressure.“ (Folge 1)
-- [x] Der Neue: das leise Elektroauto Kevin, Gus hält es für tot und begräbt es (Folge 2, `gus/f02`, rendert)
+- [x] Der Neue: das leise Elektroauto Kevin, Gus hält es für tot und begräbt es (Folge 2, `gus/f02`)
 - [ ] Waschanlage: Gus hat Angst, tut mutig, kommt rosa und flauschig wieder heraus
 - [ ] TÜV-Tag: die Warnlampe leuchtet, Gus klebt sie zu und schwitzt Öl
 - [ ] Der Strafzettel: Gus parkt sich nachts selbst um und erklärt Dave drei Strafzettel
 - [ ] Navi: die Stimme im Navi widerspricht ihm, am Ende stehen beide im See
 - [ ] Winterreifen: Gus findet neue Schuhe peinlich, bis er den ersten Hügel hinunterrutscht
-- [x] Zu verkaufen: Dave stellt ein Schild auf, Gus vergrault die Käufer, Granny nimmt ihn trotzdem (Folge 3, `gus/f03`, rendert nach Folge 2, 951 Bilder)
+- [x] Zu verkaufen: Dave stellt ein Schild auf, Gus vergrault die Käufer, Granny nimmt ihn trotzdem (Folge 3, `gus/f03`)
+- [x] Tierarzt: Kater Namir besticht Gus mit Thunfisch, Gus verrät ihn für einen vollen Tank (Folge 4, `gus/f04`)
 - [ ] Der Anhänger: Gus soll ziehen und verliert unterwegs unauffällig alles
 - [ ] Hupen-Streit: nachts mit der Alarmanlage des Nachbarn
 - [ ] Drive-in: Gus bestellt für sich selbst
