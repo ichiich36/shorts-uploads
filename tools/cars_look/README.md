@@ -25,6 +25,8 @@ Alles im Bild ist echtes 3D mit Textur, Licht, Schatten, Umgebung und Tiefenunsc
 | `scheinwerfer.js` | **Scheinwerfer (Teil 28):** `agedLens(c).set({age, clean, edge, lit, back})` vergilbte Lampen am Auto, `lensCut()` Streuscheibe aufgeschnitten (Schutzlack, UV-Strahlen, Molekülketten), `lampCut()` Projektor-Scheinwerfer aufgeschnitten, `glassLamp()` mit `smash()`, `polisher()`, `hammer()`, `sprayBottle()`, `crate()`, `bucket()`, `newLampBox()`; für `kueste.js`: `noon()`, `nightCoast()`, `landSide()` (Häuser und Hügel gegenüber), `nightLights(c).set(power, yellow)` |
 | `berghuette.js` | **Berghütte am Frostmorgen und Passstraße (Teil 29):** `alpenLight(S, s, {dir, half, target, k})`, `peaks()` Berge, `hut({walks, z, stop, bare, trees})` Hof mit Hütte, Tannen, Spuren (`userData.update(t)` für Rauch), `passRoad()`, `snowman(scale)` mit `userData.grow(0..1)`, `scraper()`, `keyFob()`, `plume()` Rauch oder Abgas. Prüfstand `demo/huette.js` |
 | `zylinder.js` | **Zylinder von innen (Teil 29):** `cylinderCut()` mit `update(t, {piston, spray, wash, heat})`: Ölfilm (gold), Benzintropfen (türkis), Kolbenringe; `oilWays(motor)` mit `update(t, pump, bearings, cams)`: Öl läuft durch `motor('neu')` |
+| `herbst.js` | **Nasse Herbststraße (Teil 30):** `autumnLight(S, s, {half, target, k, env})`, `herbst({light, standAt})` Straße mit Pfützen, Ahornbäumen, Mauer, Kürbisstand, Zebrastreifen und Ampel (`userData.signal('red'/'amber'/'green')`), `pumpkin(R, seed, mark)`, `leafFall()`, `spray()` Gischt am Rad, `contact()` weicher Schatten unter dem Auto. Prüfstand `demo/herbst.js` |
+| `bremse.js` | **Bremsen-Bauteile (Teil 30):** `absBlock()` mit `update(t, {cycle})`, `discRig()` Scheibe mit aufgeschnittenem Sattel (`update({ang, dtv, heat, tilt, nut, nutGlow})`), `dialGauge()` Messuhr, `wheelWrench()`, `footwell()` mit Pedalen (`update` gibt den Punkt für die Sohle zurück, `userData.console` ausblenden, wenn die Kamera von der Mitte kommt), `hairScene()`, `garage(workshop())` geschlossene Werkstatt im Abendrot. Prüfstand `demo/bremse.js` |
 | `parkhaus.js` | **Parkhaus-Deck im Morgenregen (Teil 27):** `parkhaus()` + `parkLight(S, s)`, offene Seite mit Brüstung bei x = 3,4, Regen, Stadt; nicht in der nächsten Folge wieder als Kulisse nehmen |
 | `panne.js` | **Pannen-Werkzeug:** Wagenheber, Radkreuz, Kiste, Warndreieck, Laterne, Taschenlampe, Radmutter, Schraube im Reifen, Warnung im Cockpit |
 | `motor.js` | **Aufgeschnittene Motoren für Close-ups** (aus dem Land-Cruiser-Film): `await loadMotor('neu')`, dann `motor('neu', {scale})`; `update()`, `glow()`, `orbit()` |
@@ -127,3 +129,11 @@ h.capeOn(false);                                       // im Auto den Umhang abn
 - `xray` im Schnee nicht über 0.80, sonst verschwindet das Auto vor dem hellen Boden.
 - Morgensonne im Schnee: Nebel und Himmel blau halten, sonst wirkt alles lila. Berge brauchen große ruhige Felsflächen, keine kleinen Flecken.
 - Fuß am Pedal: Zielpunkt aus dem Pedal holen (`localToWorld`), dann folgt der Fuß dem Zittern.
+
+## Lehren aus Teil 30
+- **Direkt in 1440 × 2560 rendern:** `&q=1.3334` an den Modulpfad hängen (in Anführungszeichen), `Q` steht oben in `cars_pedal/shots.js`. Für schnelle Bewegungsprüfung `&q=0.36` und 3 Bilder pro Sekunde über das ganze Video: 2 Minuten, zeigt falsche Abstände und Zeiten, die man auf Standbildern nicht sieht.
+- Fuß am Pedal: Hüfte höchstens 0,70 m vom Pedal weg, sonst reicht das Bein nicht und der Fuß schwebt davor (`sit`, scale 0.82).
+- Messuhr: Taster senkrecht auf die Scheibe, Zifferblatt seitlich zur Kamera, Kamera von der Seite.
+- Werkstatt: ohne zwei Lampen unter der Decke werden Wände und Dach schwarz.
+- `walk()` nimmt jetzt `hands`, damit die Figur beim Gehen etwas tragen kann.
+- Bremsweg nachrechnen, bevor etwas vor dem Auto liegt: v² / (2a), sonst fährt es darüber.
